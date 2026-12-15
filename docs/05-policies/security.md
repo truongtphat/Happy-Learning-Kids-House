@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -71,3 +71,4 @@ The review covers:
 |---|---|---|---|
 | Planning | 2026-12-15 | Repo and history scanned: no secrets or personal data | – |
 | M0 | 2026-12-15 | Pass: secrets, hooks, CI scanning, dependency audits, container/compose exposure checked ([M0-12](../08-delivery/tasks/m0/m0-12-security-review.md)) | 3 low → M2-19, M3-13, M3-14 |
+| M1 | 2026-12-16 | Pass: 4/4 scanners clean; image pipeline is tooling only and strips metadata; committed art has no EXIF/XMP/IPTC; kids screens have no external links or network calls ([M1-08](../08-delivery/tasks/m1/m1-08-security-review.md)) | – |
