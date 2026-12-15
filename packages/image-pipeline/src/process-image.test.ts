@@ -13,6 +13,8 @@ describe('processImage', () => {
   let entry: ImageEntry;
 
   beforeAll(async () => {
+    // sharp's cache keeps files open, and Windows can't delete open files.
+    sharp.cache(false);
     dir = await mkdtemp(join(tmpdir(), 'dl-images-'));
     outDir = join(dir, 'out');
     const sourcePath = join(dir, 'source.png');
@@ -26,7 +28,7 @@ describe('processImage', () => {
   });
 
   afterAll(async () => {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { recursive: true, force: true, maxRetries: 5 });
   });
 
   it('writes every planned file', async () => {

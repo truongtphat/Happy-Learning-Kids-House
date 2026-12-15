@@ -1,3 +1,4 @@
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import sharp from 'sharp';
@@ -23,6 +24,7 @@ export async function processImage(
   // .rotate() applies the EXIF orientation; sharp drops all metadata unless asked to keep it.
   const { width = 0, height = 0 } = await sharp(sourcePath).rotate().metadata();
   const name = toAssetName(sourceFileName);
+  await mkdir(outDir, { recursive: true });
   const sources: ImageSource[] = [];
   for (const output of planOutputs(name, width)) {
     const resized = sharp(sourcePath)
