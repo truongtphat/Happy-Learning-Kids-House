@@ -116,8 +116,12 @@ Use `render`, `screen`, `userEvent`, as in `Button.test.tsx`.
 Screens and routing (M1-06), real art, audio buttons (M2), bottom navigation (M2).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the four child-UI layout components (ScreenFrame, TopBar, ChoiceTile, IslandCard) with their tests in `@dreamylearn/ui`, and exported them and their prop types from `index.ts`. Components take all labels as props; no user-facing strings.
+- **Files changed:** `packages/ui/src/components/{ScreenFrame,TopBar,ChoiceTile,IslandCard}/*.tsx` (component + `.test.tsx` each), `packages/ui/src/index.ts`, this card's Report section.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter @dreamylearn/ui typecheck`: exit 0
+  - `pnpm lint`: exit 0
+  - `pnpm format:check`: exit 0 (after `prettier --write` on the new files)
+  - hex grep over `packages/ui/src` `*.tsx`: no matches
+- **Deviations from the card:** none in code. Tests were written but not run, per the card. `pnpm install --frozen-lockfile` was needed in the worktree before checks could run; the lockfile did not change.
+- **Notes for the next agent:** `IslandId` is exported from `IslandCard` as a type alias for the five island keys. The coming-soon card has no `onOpen` and no button, as specified. Test gate M1-TB runs the tests.
