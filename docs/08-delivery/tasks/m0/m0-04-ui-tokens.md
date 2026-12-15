@@ -156,8 +156,13 @@ File `src/components/Button/Button.test.tsx` (`describe('Button')`), using `rend
 Font files (apps self-host them), other components.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** `@dreamylearn/ui` package with the calm palette as a Tailwind v4 `@theme` (`theme.css`) and the child-sized `Button` (md 56 px, lg 64 px). Tests written, not run.
+- **Files changed:** `packages/ui/package.json`, `packages/ui/tsconfig.json`, `packages/ui/vitest.config.ts`, `packages/ui/vitest.setup.ts`, `packages/ui/src/theme.css`, `packages/ui/src/components/Button/Button.tsx`, `packages/ui/src/components/Button/Button.test.tsx`, `packages/ui/src/index.ts`, `pnpm-lock.yaml` (via `pnpm add`).
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm install`: exit 0
+  - `pnpm --filter @dreamylearn/ui typecheck`: exit 0
+  - `pnpm lint`: exit 0 (after `eslint --fix` sorted the exports in `index.ts`)
+  - `pnpm format:check`: exit 0 (after `prettier --write` on `Button.tsx` and `theme.css`)
+  - `grep -rEn "#[0-9a-fA-F]{3,6}" packages/ui/src --include=*.tsx`: no output
+- **Deviations from the card:** none in content. Formatting-only changes were applied by the project's own fixers to satisfy the lint and format gates.
+- **Notes for the next agent:** `tailwindcss` is not a dependency of this package (the card's list omits it). Apps that consume `theme.css` and the Button classes must add Tailwind v4. The test file imports `vitest` explicitly, so the gate's `vitest` run works with or without the globals.

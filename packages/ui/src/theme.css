@@ -1,0 +1,41 @@
+@theme {
+  --color-paper: #faf7f2;
+  --color-card: #fffdf9;
+  --color-surface-muted: #f1ece3;
+  --color-border: #ddd5c8;
+  --color-ink: #2f3437;
+  --color-ink-soft: #5b6166;
+  --color-primary: #3a7699;
+  --color-primary-soft: #dceaf2;
+  --color-reward: #f2cb6b;
+  --color-success: #4f8a5f;
+  --color-success-soft: #e3f0e5;
+  --color-retry: #b86e45;
+  --color-retry-soft: #f7e5d9;
+  --color-island-language: #7fa6c4;
+  --color-island-math: #d2b26e;
+  --color-island-science: #8fb48d;
+  --color-island-logic: #a99cc8;
+  --color-island-stories: #cf9e91;
+
+  --font-heading: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --text-body: 1.25rem;
+  --text-prompt: 1.75rem;
+  --radius-card: 20px;
+  --radius-button: 16px;
+  --shadow-soft: 0 2px 8px rgb(47 52 55 / 0.08);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  :lang(vi) {
+    line-height: 1.6;
+  }
+}
