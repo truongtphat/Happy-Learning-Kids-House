@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TA Feature A tests: workspace and API"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
@@ -71,3 +71,5 @@ Row 8 (health check): curl exit 7 (connection refused / no listener) on every at
 Note on row 9: the card's `down -v && rm .env` was split so `.env` is removed even if `down` fails.
 
 Test runners **never change code or config**: only run, observe, report.
+
+**Orchestrator follow-up (2026-12-15):** #7/#8 failed because the Docker Desktop engine dropped out while pulling the .NET SDK image (environment, not code). Rerun by the orchestrator once the engine was back: #7 stack up (db healthy, api running), #8 `{"status":"ok"}`, #9 down + `.env` removed; the db port is not reachable from the host. Gate passed.
