@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import '@dreamylearn/ui/theme.css';
+@source '../../../packages/ui/src';
+
+#root {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
