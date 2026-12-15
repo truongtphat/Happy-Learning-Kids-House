@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M1-04 Palette contrast check"
-status: in-progress
+status: done
 updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md

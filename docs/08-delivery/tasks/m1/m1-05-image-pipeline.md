@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M1-05 Image pipeline"
-status: review
+status: done
 updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
