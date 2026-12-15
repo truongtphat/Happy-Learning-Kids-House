@@ -153,8 +153,13 @@ export async function processImage(sourcePath: string, sourceFileName: string, o
 Running it on real art (none yet), wiring it into apps or CI, audio.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built the `@dreamylearn/image-pipeline` package: pure planning (`plan.ts`), sharp-based processing (`process-image.ts`) and the `images` CLI. Tests written, not run (gate M1-TA runs them).
+- **Files changed:** `packages/image-pipeline/` (package.json, tsconfig.json, vitest.config.ts, src/plan.ts, src/plan.test.ts, src/process-image.ts, src/process-image.test.ts, scripts/images.ts), `pnpm-lock.yaml`, this card.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm install` → pass (sharp, tsx, typescript, vitest, @types/node added via pnpm add)
+  - `pnpm --filter @dreamylearn/image-pipeline typecheck` → pass
+  - `pnpm --filter @dreamylearn/image-pipeline images` → usage line, exit 1 (expected)
+  - `pnpm lint` → pass
+  - `pnpm format:check` → pass
+- **Deviations from the card:** `plan.ts` uses `Math.max(...IMAGE_WIDTHS)` instead of `IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1]`, because `noUncheckedIndexedAccess` makes the indexed form `number | undefined`. Same value.
+- **Notes for the next agent:** `pnpm install` reports ignored build scripts for lefthook and esbuild; sharp is not listed, so its prebuilt binary should be in use. Tests have not been run.
