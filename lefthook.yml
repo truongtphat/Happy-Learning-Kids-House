@@ -1,0 +1,20 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: node scripts/check-gitleaks.mjs
+    prettier:
+      glob: "*.{ts,tsx,js,mjs,json,css,yml,yaml}"
+      run: pnpm prettier --write {staged_files}
+      stage_fixed: true
+    eslint:
+      glob: "*.{ts,tsx,js,mjs}"
+      run: pnpm eslint --fix {staged_files}
+      stage_fixed: true
+    dotnet-format:
+      glob: "*.cs"
+      run: dotnet format api/DreamyLearn.slnx --include {staged_files}
+      stage_fixed: true
+    docs:
+      glob: "{docs/**/*.md,.claude/skills/**/*.md}"
+      run: python .claude/skills/project-docs/scripts/check_docs.py
