@@ -14,6 +14,11 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-15 | Calm, low-saturation, mostly neutral palette (replaces the bright session palette) + eye-health features | Bright, varied colors distract and tire young eyes; myopia risk is driven mainly by long close-up screen time, so we also add breaks and time limits | [Color & eye comfort](../02-brand/color-and-eye-comfort.md) |
+| 2026-12-15 | Tablet-first responsive UI for phone, iPad and desktop; 56 px child targets, ≥ 20 px text, one primary action, max 3 navigation levels | Children 6–8 must use it alone, mostly on tablets | [UX/UI guidelines](../02-brand/ux-ui-guidelines.md) |
+| 2026-12-15 | Security is a priority: no secrets in GitHub (layered: gitignore, gitleaks hook + CI, GitHub push protection), secure-by-default rules, and a security review closing every milestone | The app holds children's and parents' data | [Security](../05-policies/security.md) |
+| 2026-12-15 | Delivery model: orchestrator (Opus) plans and reviews; sub-agents (Haiku/Sonnet) execute self-contained task cards in parallel waves in isolated worktrees; `status.md` is the handoff entry point | Lower cost, parallel speed, quality through review, and instant handoff to any agent | [Execution model](../08-delivery/execution-model.md) |
+| 2026-12-15 | Package repeated workflows as thin project skills in `.claude/skills/` (docs remain the source of truth), maintained every milestone | Save tokens and keep the three AI agents consistent | [Project skills](../07-engineering/skills.md) |
 | 2026-12-15 | Coding standards: clean, modular, reusable, clear names, minimal *why*-comments; refactor only behind green tests | Keep code maintainable by one developer + AI agents without breaking existing behavior | [Coding standards](../07-engineering/coding-standards.md) · [Testing](../07-engineering/testing-and-refactoring.md) |
 | 2026-12-15 | Every doc carries front-matter metadata (category, title, status, updated, related) | Category and status are visible inside each file, not only from its folder | [docs/README.md](../README.md) |
 | 2026-12-15 | Docs are organized into numbered category folders with an index | Keeps project knowledge findable for the developer and all AI agents | [docs/README.md](../README.md) |

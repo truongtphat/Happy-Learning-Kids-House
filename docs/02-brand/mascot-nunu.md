@@ -39,7 +39,7 @@ The child is the **explorer** (their own avatar), and Nunu is their **companion*
 
 ## Look (original design)
 - Chubby baby capybara, soft rounded 3D cartoon shapes, warm brown fur, big friendly eyes.
-- Explorer backpack + sunny-yellow scarf; **a tiny sky-blue bird sits on its head**.
+- Dusty-blue explorer backpack + warm muted-mustard scarf; **a tiny soft blue-gray bird sits on its head**. All colors muted (see [color & eye comfort](color-and-eye-comfort.md)).
 - Must not resemble existing capybara characters (e.g. Japan's *Kapibara-san*, other capybara apps).
 
 ### Outfit per island
@@ -58,9 +58,9 @@ Wave · point · clap/jump · thinking · encouraging thumbs-up ("try again") ·
 AI-generated + manual cleanup for the MVP; hire an illustrator or 3D artist when there is budget or an investor. Keep a log of the prompts and tools used for every published image.
 
 ### Starter AI prompt (character sheet)
-> Original 3D cartoon mascot character sheet for a children's learning app (ages 6–8): a cute, chubby baby capybara named Nunu, soft rounded shapes, warm brown fur, big friendly eyes, gentle smile. Wears a small explorer backpack and a sunny-yellow scarf; a tiny sky-blue bird sits on its head. Calm, kind, curious personality. Show front, side and back views plus 6 poses: waving, pointing, clapping happily, thinking, encouraging thumbs-up, sleeping. Soft studio lighting, pastel palette (sky blue #73C8F5, grass green #8ED69A, sunny yellow #FFD36E, coral #FFAB9C, purple #BBA8F5), plain white background, consistent character design, no text.
+> Original 3D cartoon mascot character sheet for a children's learning app (ages 6–8): a cute, chubby baby capybara named Nunu, soft rounded shapes, warm brown fur, big friendly eyes, gentle smile. Wears a small dusty-blue explorer backpack and a muted mustard scarf; a tiny soft blue-gray bird sits on its head. Calm, kind, curious personality. Show front, side and back views plus 6 poses: waving, pointing, clapping happily, thinking, encouraging thumbs-up, sleeping. Soft diffuse lighting, **muted low-saturation pastel colors** (soft blue-gray bird, warm muted mustard scarf, dusty blue backpack), gentle contrast, plain warm off-white background (#FAF7F2), consistent character design, no text.
 
-Brand palette and typography: see the [session summary](../00-ideas/DreamyLearn_Session_Summary.md) §7.
+Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-comfort.md). v1 is a bit saturated, so v2 should use softer, muted tones.
 
 ## Character sheet versions
 
@@ -72,7 +72,7 @@ Brand palette and typography: see the [session summary](../00-ideas/DreamyLearn_
 **Fix in v2:**
 1. **Looks like a bear cub.** Real capybaras have a **boxy, longer head with a flat, blunt snout** and **small ears set high**. v1 has round bear ears and a short snout. Prompt addition: *"boxy rectangular head, long flat blunt capybara snout, tiny rounded ears set high on the head"*.
 2. **Tail in the back view.** Capybaras have almost no visible tail, so remove it. Prompt addition: *"no tail"*.
-3. **The bird changes.** In the thumbs-up pose it has a green belly; elsewhere it is blue and white. Keep it identical everywhere. Prompt addition: *"the same small sky-blue bird with a white belly in every pose"*.
-4. **The backpack changes in the sleeping pose** (different straps, extra grey/green pouch). Prompt addition: *"identical sky-blue backpack in every pose"*.
+3. **The bird changes.** In the thumbs-up pose it has a green belly; elsewhere it is blue and white. Keep it identical everywhere. Prompt addition: *"the same small soft blue-gray bird with a white belly in every pose"*.
+4. **The backpack changes in the sleeping pose** (different straps, extra grey/green pouch). Prompt addition: *"identical dusty-blue backpack in every pose"*.
 
 **Next step:** generate v2 with the starter prompt plus the additions above, then save it as `assets/nunu-character-sheet-v2.png` and add a new section here.

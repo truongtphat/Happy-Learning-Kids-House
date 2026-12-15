@@ -24,6 +24,9 @@ related:
 - No external links and no free-text content visible to other users.
 - The parent area (settings, data, account) sits behind a **parent gate** (a simple adult math question or the parent password).
 
+## Security
+Technical protection of this data: see [security](security.md).
+
 ## Kind UX (from the session summary)
 - No shaming language, harsh error states or punishing timers.
 - No aggressive streak reminders or competitive leaderboards.

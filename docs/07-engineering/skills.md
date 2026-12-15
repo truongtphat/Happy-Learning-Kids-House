@@ -1,0 +1,44 @@
+---
+category: engineering
+title: "Project skills (AI agent workflows)"
+status: living
+updated: 2026-12-15
+related:
+  - 07-engineering/coding-standards.md
+  - 07-engineering/testing-and-refactoring.md
+---
+
+# Project skills
+
+**Skills** are short, reusable workflow guides for AI agents, stored in `.claude/skills/<name>/SKILL.md`. Claude Code loads them automatically; Gemini and Codex are told to read them through `AGENTS.md`. They save tokens and keep work consistent, because an agent follows a short checklist (and runs scripts) instead of re-reading every doc or re-inventing the steps.
+
+## Principles
+- **The docs are the source of truth; skills are thin checklists** that link to the docs. Never duplicate doc content in a skill.
+- **Mechanical work goes in scripts** that print only problems.
+- **Create a skill only after a workflow has been done twice**, has 3+ steps, and will repeat.
+- **Maintain them continuously:** when a doc path, command or rule changes, update the affected skill in the same commit. Review all skills at the end of each milestone (the `skill-upkeep` skill).
+
+## Registry
+
+| Skill | Purpose | Scripts | Added |
+|---|---|---|---|
+| `project-docs` | Create/update docs, log decisions, close open questions | `scripts/check_docs.py`: validates front-matter, index and links | 2026-12-15 |
+| `brand-art` | AI art prompts for Nunu and other brand art, image review checklist, versioning | – | 2026-12-15 |
+| `safe-refactor` | Behavior-preserving refactors and extracting reusable code, behind tests | – | 2026-12-15 |
+| `skill-upkeep` | Spot, create, update and retire skills; milestone review | – | 2026-12-15 |
+| `orchestrate` | Main agent: run waves of task cards with parallel sub-agents, review, request fixes, merge, update status | `scripts/tasks.py`: `status`, `ready`, `set` | 2026-12-15 |
+| `security-review` | Secret/dependency scans and policy review at every milestone end | `scripts/security_scan.py`: gitleaks (or fallback pattern scan of files + full history), tracked secret files, pnpm audit, dotnet vulnerable packages | 2026-12-15 |
+| `ux-review` | Build or review child UI: responsive phone/iPad/desktop, calm palette, targets, text, navigation, accessibility | (backlog: `contrast_check` script in M1-04) | 2026-12-15 |
+| `run-task` | Worker sub-agent: execute one task card inside its owned paths, verify, report, commit | – | 2026-12-15 |
+
+## Backlog (create when the code exists)
+
+| Candidate skill | Trigger | Ready at | Likely scripts |
+|---|---|---|---|
+| `author-lesson` | Write a lesson pack: EN+VI text, curriculum tags, activity template, audio slots | M2 (schema + seed packs) | Validate pack against `lesson-schema`, size budget check |
+| `new-activity-template` | Add a lesson activity type: schema, player component, tests, CMS editor | M2 | Scaffold generator |
+| `api-feature` | Add a .NET vertical slice: endpoint, records, service, tests, regenerate TS client | M3 | Scaffold + `api-client` regen |
+| `ui-component` | Add a reusable component to `packages/ui` with tokens, i18n and tests | M2 | – |
+| `i18n-check` | Find missing or unused EN/VI keys | M2 | Key diff script |
+| `perf-budget` | Check the bundle size and pack size budgets, and suggest fixes | M2 | Budget report script |
+| `release` | Deploy Pages/R2/API through Tunnel, plus a smoke test | M3 | Deploy + smoke scripts |

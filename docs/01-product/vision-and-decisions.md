@@ -29,6 +29,8 @@ Visual/UX direction: [session summary](../00-ideas/DreamyLearn_Session_Summary.m
 | Audio | **Human-recorded and AI TTS voices**; the user picks a voice and English accent or accepts the system's suggestion | [Audio & voices](../03-content/audio-and-voices.md) |
 | Curriculum | **Both** Vietnam GDPT 2018 (Grades 1–2) and Cambridge Pre-A1 Starters | [Curriculum](../03-content/curriculum.md) |
 | Art | **AI-generated + manual cleanup** for the MVP; hire an artist when there is budget or an investor | [Mascot](../02-brand/mascot-nunu.md) |
+| UX/UI | Works on **phone, iPad (tablet-first) and desktop**; one task and one primary action per screen; large targets and text; icon + label + audio | [UX/UI guidelines](../02-brand/ux-ui-guidelines.md) |
+| Colors | **Calm, low-saturation, mostly neutral** palette, color only with meaning; eye-health features (break reminder, time limit) | [Color & eye comfort](../02-brand/color-and-eye-comfort.md) |
 | Mascot | **Nunu the capybara** | [Mascot](../02-brand/mascot-nunu.md) |
 | Name | "DreamyLearn" is a working name; **trademark check before buying a domain** | [Naming & trademark](../02-brand/naming-and-trademark.md) |
 | Stack | **React + Vite PWA**, **ASP.NET Core Minimal API**, **PostgreSQL** | [Tech stack](../04-architecture/tech-stack.md) |

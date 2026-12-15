@@ -1,0 +1,72 @@
+---
+category: policies
+title: "Security"
+status: decided
+updated: 2026-12-15
+related:
+  - 05-policies/child-safety-and-privacy.md
+  - 04-architecture/hosting.md
+  - 08-delivery/roadmap-tasks.md
+---
+
+# Security
+
+**Security is a priority, not a final step.** DreamyLearn holds data about children and their parents, so it is built secure by default, checked automatically on every commit, and **reviewed at the end of every milestone**.
+
+## 1. Secrets: never in GitHub
+**No keys, passwords, tokens, connection strings, certificates or personal data are ever committed** (code, docs, tests, issues, PRs, CI logs).
+
+| Secret | Where it lives |
+|---|---|
+| Local development values | `.env` (git-ignored). Only `.env.example` with fake placeholders is committed |
+| CI values | GitHub Actions **encrypted secrets** (`${{ secrets.NAME }}`), never echoed in logs |
+| Production (VPS) values | `.env` on the server only (`chmod 600`), or Docker secrets |
+| Cloudflare Tunnel token, R2 keys, TTS/LLM/email API keys | Production `.env` + GitHub secrets for deploy jobs; scoped to the minimum permission |
+
+**Automatic protection (several layers):**
+1. `.gitignore` excludes `.env`, `*.pem`, `*.key`, `*.pfx`, `appsettings.*.local.json`, `secrets/`.
+2. **gitleaks** runs in the pre-commit hook and blocks a commit that contains a secret.
+3. **gitleaks** runs again in CI on every push and PR.
+4. GitHub **secret scanning + push protection** is enabled in the repo settings (user action).
+
+**If a secret is ever committed:** treat it as leaked. **Rotate it immediately** (deleting the commit is not enough, because it may already be cached), then clean the history, and record it in the security review.
+
+## 2. Secure-by-default rules
+| Area | Rule |
+|---|---|
+| **Auth** | Passwords hashed with ASP.NET Core Identity (PBKDF2) or Argon2. Short-lived JWT access tokens (≤ 15 min); refresh tokens rotated on each use, stored hashed, revocable. Rate-limit login, register and reset |
+| **Tokens in the browser** | Refresh token in an `HttpOnly; Secure; SameSite=Strict` cookie. The access token is kept in memory, **never in `localStorage`** |
+| **Authorization** | Every endpoint checks ownership: a parent can only reach their own children's data. Staff roles are checked server-side. Deny by default |
+| **Input** | Validate every request (schema/validators) and every lesson pack (`lesson-schema`). Parameterized queries only (EF Core) |
+| **Output** | No `dangerouslySetInnerHTML` with user or CMS content. Escape everything |
+| **HTTP** | HTTPS only (Cloudflare). Headers: CSP (no inline scripts, no third-party origins), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`. CORS restricted to our own origins |
+| **Uploads (CMS)** | Allowed types and size limits; re-encode images and audio; store on R2 with random keys; never execute or serve uploads as HTML |
+| **AI features** | LLM output is untrusted: schema-validated and human-reviewed before publishing. Never send child data to an LLM |
+| **Errors and logs** | No stack traces to clients. Never log passwords, tokens or child data beyond IDs |
+| **Infrastructure** | The VPS has no open inbound ports (Cloudflare Tunnel only), SSH by key only, automatic security updates, containers run as non-root, DB not exposed publicly, encrypted backups |
+| **Dependencies** | Minimal dependencies; Dependabot for npm, NuGet and GitHub Actions; `pnpm audit` and `dotnet list package --vulnerable` in CI; actions pinned to versions |
+| **Child data** | See [child safety & privacy](child-safety-and-privacy.md): minimal data, parental consent, export and delete |
+
+## 3. Automated checks (on every change)
+| Check | Where |
+|---|---|
+| Secret scan (gitleaks) | Pre-commit + CI |
+| Dependency vulnerabilities (`pnpm audit --audit-level high`, `dotnet list package --vulnerable --include-transitive`) | CI |
+| Static analysis (CodeQL for JS/TS and C#) | CI (GitHub) |
+| .NET analyzers + warnings as errors | Build |
+| Dependabot updates | GitHub (weekly) |
+
+## 4. Security review: after every milestone
+Every milestone ends with a **security review task** (run with the `security-review` skill) **before** the milestone review. The milestone is not closed until high and critical findings are fixed.
+
+The review covers:
+1. **Automated:** run all scanners (`.claude/skills/security-review/scripts/security_scan.py`) and resolve the findings.
+2. **Secrets:** scan the full git history; check that `.env.example` contains only placeholders.
+3. **Changes this milestone:** review new endpoints, auth and authorization, input handling, uploads, headers and dependencies against §2 and the matching **OWASP ASVS Level 1** items.
+4. **Child data:** any new data collected? Is it still minimal, consented and deletable?
+5. **Report:** findings with severity (critical / high / medium / low), each fixed or turned into a task card. Logged in [security reviews](#security-review-log).
+
+## Security review log
+| Milestone | Date | Result | Open findings |
+|---|---|---|---|
+| Planning | 2026-12-15 | Repo and history scanned: no secrets or personal data | – |

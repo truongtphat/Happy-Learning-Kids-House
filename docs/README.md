@@ -18,12 +18,13 @@ All project knowledge lives in this folder, organized by category. **Start with 
 |---|---|---|
 | `00-ideas/` | Raw brainstorming and early session notes. Kept as history and not updated | [DreamyLearn_Session_Summary](00-ideas/DreamyLearn_Session_Summary.md) (visual/UX direction) |
 | `01-product/` | What we build and why: vision, decisions, scope, roadmap, open questions | [Vision & decisions](01-product/vision-and-decisions.md) · [MVP scope & roadmap](01-product/mvp-scope-and-roadmap.md) · [Open questions](01-product/open-questions.md) |
-| `02-brand/` | Identity: mascot, name, visual style, art production | [Mascot: Nunu](02-brand/mascot-nunu.md) · [Naming & trademark](02-brand/naming-and-trademark.md) |
+| `02-brand/` | Identity: mascot, name, visual style, art production | [Mascot: Nunu](02-brand/mascot-nunu.md) · [Naming & trademark](02-brand/naming-and-trademark.md) · [UX/UI guidelines](02-brand/ux-ui-guidelines.md) · [Color & eye comfort](02-brand/color-and-eye-comfort.md) |
 | `03-content/` | Learning content: languages, audio, curriculum, lesson format, authoring workflow | [Bilingual model](03-content/bilingual-model.md) · [Audio & voices](03-content/audio-and-voices.md) · [Curriculum](03-content/curriculum.md) · [Lesson pack format](03-content/lesson-pack-format.md) · [Content workflow](03-content/content-workflow.md) |
 | `04-architecture/` | How it is built: architecture, stack, data, hosting | [Overview & performance](04-architecture/overview.md) · [Tech stack & repo layout](04-architecture/tech-stack.md) · [Data model](04-architecture/data-model.md) · [Hosting](04-architecture/hosting.md) |
-| `05-policies/` | Rules we must follow: child safety, privacy, legal | [Child safety & privacy](05-policies/child-safety-and-privacy.md) |
+| `05-policies/` | Rules we must follow: child safety, privacy, legal | [Child safety & privacy](05-policies/child-safety-and-privacy.md) · [Security](05-policies/security.md) |
 | `06-decisions/` | Decision log: what was decided, when and why | [Decision log](06-decisions/decision-log.md) |
-| `07-engineering/` | How we write code: standards, naming, comments, testing, refactoring | [Coding standards](07-engineering/coding-standards.md) · [Testing & safe refactoring](07-engineering/testing-and-refactoring.md) |
+| `07-engineering/` | How we write code: standards, naming, comments, testing, refactoring | [Coding standards](07-engineering/coding-standards.md) · [Testing & safe refactoring](07-engineering/testing-and-refactoring.md) · [Project skills](07-engineering/skills.md) |
+| `08-delivery/` | How work gets done: execution process, live status, task breakdown, task cards (`tasks/mN/`, indexed in the roadmap) | [**Status (start here when executing)**](08-delivery/status.md) · [Execution model](08-delivery/execution-model.md) · [Roadmap tasks](08-delivery/roadmap-tasks.md) · [Task template](08-delivery/task-template.md) |
 
 ## Rules for writing docs
 1. **Put every new doc in the matching category folder.** If none fits, add a new numbered folder and list it here.
@@ -51,5 +52,6 @@ related:                     # paths relative to docs/ ([] if none)
 
 | Field | Allowed values |
 |---|---|
-| `category` | `index`, `ideas`, `product`, `brand`, `content`, `architecture`, `policies`, `decisions`, `engineering` (must match the folder) |
+| `category` | `index`, `ideas`, `product`, `brand`, `content`, `architecture`, `policies`, `decisions`, `engineering`, `delivery` (must match the folder) |
+| Task cards (`08-delivery/tasks/`) | Extra fields `id`, `milestone`, `wave`, `depends_on`, `model`, `owns`; `status` is `todo`, `in-progress`, `review`, `done` or `blocked` (see the [task template](08-delivery/task-template.md)) |
 | `status` | `draft` (being written), `in-progress` (partly decided), `decided` (agreed; change only through the decision log), `living` (updated continuously, e.g. logs and lists), `history` (kept for reference, do not edit), `deprecated` (replaced; link to the replacement) |
