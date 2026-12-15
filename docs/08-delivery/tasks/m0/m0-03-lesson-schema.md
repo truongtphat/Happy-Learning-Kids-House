@@ -153,8 +153,13 @@ File `packages/lesson-schema/src/lesson-pack.test.ts` (`describe('validateLesson
 drag-match, count-objects, sequence (M2-01). Any UI.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built `@dreamylearn/lesson-schema`: Zod 4 lesson-pack schemas (localized text, audio slots, curriculum tags, choice, listen-and-pick, tap-choice), cross-field rules in `superRefine`, `validateLessonPack()`, test builder, and a JSON Schema emitter. Tests written, not run.
+- **Files changed:** `packages/lesson-schema/` (package.json, tsconfig.json, vitest.config.ts, scripts/emit-json-schema.ts, src/**), `pnpm-lock.yaml`, this card's Report section.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm install`: exit 0
+  - `pnpm --filter @dreamylearn/lesson-schema typecheck`: exit 0
+  - `pnpm --filter @dreamylearn/lesson-schema build`: prints `OK: wrote dist/lesson-pack.schema.json`
+  - `pnpm lint`: exit 0 (1 warning: `no-console` in scripts/emit-json-schema.ts, from the card's `console.log`)
+  - `pnpm format:check`: exit 0
+- **Deviations from the card:** none in behavior. Duplicate choice ids are also rejected (`duplicate choice id`), which the card's rules did not spell out. Test file details (fixtures and casts) were written to the card's test names and expectations.
+- **Notes for the next agent:** `esbuild` build script was ignored by pnpm (warning only); `tsx` still ran the build. The `no-console` warning could be removed by a logger or `process.stdout.write` if the team wants zero warnings.
