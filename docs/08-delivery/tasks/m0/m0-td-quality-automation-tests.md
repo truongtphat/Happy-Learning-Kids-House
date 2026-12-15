@@ -39,7 +39,30 @@ owns: []
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | PASS | lint, format:check, typecheck, test (kids 4, admin 3, ui 6, lesson-schema 8 tests), build, kids size 117.06 kB gzipped (limit 150 kB), content validate "OK: 1 lessons valid" |
+| 2 | PASS | dotnet format --verify-no-changes, build Release (0 warnings, 0 errors), test Release (1 passed) |
+| 3 | PASS | check_docs.py: "OK: 44 docs valid" |
+| 4 | PASS | pnpm audit --audit-level high exit 0 (6 vulnerabilities reported: 4 moderate, 2 high, all listed as ignored) |
+| 5 | PASS | no vulnerable NuGet packages for DreamyLearn.Api or DreamyLearn.Api.Tests |
+| 6 | PASS | commit succeeded; prettier reformatted file to `export const x = { a: 1 };` |
+| 7 | FAIL | commit NOT blocked: lefthook `docs` job skipped ("no matching staged files") for staged `docs/README.md`; `check_docs.py` run directly reports `README.md: broken link: missing-doc.md`. The throwaway commit was reset; `docs/README.md` restored |
+| 8 | PASS | commit blocked by gitleaks secrets hook ("leaks found: 1"); file deleted, `git reset` done |
+| 9 | PASS | tmp/hook-tests deleted; back on worktree branch `worktree-agent-a08865c15c2ee6f8c` (milestone/m0 is checked out elsewhere), git status clean |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+Environment note: rows 6–8 needed `gitleaks` on PATH for the lefthook `secrets` job; without it every commit is blocked with "gitleaks is required for commits" (a false block, not a leak).
+
+**Failure details:**
+
+Row 7 (commit not blocked):
+```
+$ git add docs/README.md && git commit -m "test"
+│ secrets  ✓ (no leaks found)
+○ docs   · no matching staged files
+[tmp/hook-tests 16caafa] test
+ 1 file changed, 1 insertion(+)
+$ python .claude/skills/project-docs/scripts/check_docs.py
+README.md: broken link: missing-doc.md
+```
+Likely cause: the lefthook `docs` glob `{docs/**/*.md,.claude/skills/**/*.md}` does not match staged `docs/README.md`.
 
 Test runners **never change code or config**: only run, observe, report.
