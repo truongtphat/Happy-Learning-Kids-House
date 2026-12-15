@@ -108,8 +108,8 @@ None. Gate M0-TD runs the CI commands locally.
 Deployment workflows (M3-11).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the CI workflow (web, api, docs, security jobs), CodeQL workflow, Dependabot config and PR template, exactly as the card specifies.
+- **Files changed:** `.github/workflows/ci.yml`, `.github/workflows/codeql.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`.
+- **Static checks + results:** YAML parse of the three YAML files: pass (exit 0). `grep -rn "secrets\." .github | grep -v GITHUB_TOKEN`: pass (no output).
+- **Deviations from the card:** CodeQL `build-mode` is set with an expression (`csharp` → `autobuild`, otherwise `none`) in `init`, which gives the same result as the card's per-language rule.
+- **Notes for the next agent:** Tests were not run (per the card). The `security` job uses `pnpm audit` and a NuGet vulnerability grep. Both run only in CI.
