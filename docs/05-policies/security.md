@@ -70,3 +70,4 @@ The review covers:
 | Milestone | Date | Result | Open findings |
 |---|---|---|---|
 | Planning | 2026-12-15 | Repo and history scanned: no secrets or personal data | – |
+| M0 | 2026-12-15 | Pass: secrets, hooks, CI scanning, dependency audits, container/compose exposure checked ([M0-12](../08-delivery/tasks/m0/m0-12-security-review.md)) | 3 low → M2-19, M3-13, M3-14 |

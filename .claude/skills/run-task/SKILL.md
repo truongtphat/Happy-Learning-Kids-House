@@ -1,18 +1,17 @@
 ---
 name: run-task
-description: Execute exactly one DreamyLearn task card (docs/08-delivery/tasks/**) as a worker sub-agent. Read the card, stay inside its owned paths, meet its acceptance criteria, commit, and fill in its report. Use whenever you are given a task card path or asked to execute a task ID like M0-03.
+description: Execute exactly one DreamyLearn build card (docs/08-delivery/tasks/**, type build) as a Haiku sub-agent. Create the listed files, write the listed tests without running them, pass the static checks, report and commit. Use whenever you are given a build card path or a task ID like M0-03.
 ---
 
-# Run task
+# Run task (builder)
 
-You are a worker. Your whole brief is the task card. Read it, plus only the files in its **Context** section.
+Your whole brief is the card. Read it, plus only files it names. Follow it **literally**: the orchestrator already made every decision.
 
-1. **Scope:** change only paths listed in the card's `owns` (plus the card's own Report section). If you must touch another path, don't: write it under *Deviations* / *Follow-ups* for the orchestrator.
-2. **Standards:** feature-first structure, small single-purpose units, clear names, minimal *why*-comments, no hard-coded user-facing strings, tests for new behavior (`docs/07-engineering/coding-standards.md`, only if the card doesn't already say enough).
-3. **Do the steps** in order. If a step is impossible or wrong (for example, a tool version differs), pick the closest safe option and note it under *Deviations*.
-4. **Verify:** run every acceptance command. Fix until all pass. Never weaken or skip a check to get green.
-5. **Report:** fill in the card's *Report* section briefly: summary, files changed, each check with its result, deviations, follow-ups. Don't edit the card's front-matter: the orchestrator owns `status`, and leaving it alone keeps merges conflict-free.
-6. **Commit** on your branch: `task(<ID>): <what>`, including the card update.
-7. **Reply** to the orchestrator in ≤ 10 lines: done or blocked, check results, anything it must decide.
-
-If blocked (missing dependency output, unclear requirement), stop, explain in the report, commit and reply starting with `BLOCKED:`. Don't guess at product decisions.
+1. **Scope:** change only paths in `owns` (plus the card's Report section). `pnpm-lock.yaml` may change through `pnpm add`. Anything else goes under *Deviations*, not into the code.
+2. **Files:** create or change exactly the files in the card's Files table. Where the card gives content, use it exactly. Where it gives an outline, implement it with the same names, types and structure.
+3. **Tests:** write every test in "Tests to write" with the same file path and test names. **Don't run tests**: the feature's test gate runs them later.
+4. **Static checks:** run every command under "Static checks". Fix until all pass. Never disable a lint rule or skip a check to get green. If a fixer (`pnpm format`, `eslint --fix`, `dotnet format`) changes a file outside `owns`, revert that file and note it under *Deviations*.
+5. **When something doesn't work as written** (e.g. a package API differs, or an analyzer rejects a name): choose the closest equivalent, keep names and behavior, and record it under *Deviations*. Don't add behavior the card doesn't ask for; suggest it under *Notes* instead.
+6. **Report:** fill in the Report section briefly (summary, files, each static check + result, deviations, notes). Don't edit the front-matter: the orchestrator owns `status`.
+7. **Commit** on your branch: `task(<ID>): <what>`, including the card update. Don't push.
+8. **Reply** in ≤ 10 lines: done or `BLOCKED:` + reason, static check results, anything the orchestrator must decide.

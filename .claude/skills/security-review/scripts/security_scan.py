@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+
 ROOT = Path(__file__).resolve().parents[4]
 SECRET_PATTERNS = re.compile(
     r"(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}"
@@ -15,6 +17,7 @@ ALLOWED_VALUES = ("change-me", "example", "placeholder", "dummy", "your-")
 
 
 def run(cmd):
+    cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]  # resolves pnpm.cmd shims on Windows
     result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return result.returncode, (result.stdout + result.stderr).strip()
 

@@ -30,6 +30,11 @@ related:
 6. Auth and parent gate: a child can't reach parent-only screens.
 7. EN/VI switching: no missing translation keys.
 
+## 1b. When tests run
+- **Per feature, not per task.** Build tasks write their tests and run only fast static checks (build, typecheck, lint). When all build tasks of a feature are done, a Haiku **test gate** runs the feature's full test plan (see [execution model](../08-delivery/execution-model.md)).
+- **CI** runs every test on every push and PR automatically.
+- **Refactors:** run the affected tests before you start and after you finish (the refactor is the feature).
+
 ## 2. How to write tests
 - **Test behavior, not implementation.** Assert what the user or caller sees, not private details. Then refactoring doesn't break tests needlessly.
 - **One behavior per test**, named as a sentence: `it('keeps the best stars when a lesson is replayed')`.

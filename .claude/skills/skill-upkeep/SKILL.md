@@ -23,4 +23,8 @@ A workflow qualifies when it has **been done twice**, has **3+ steps** or rules 
 4. If a skill references a doc path or command that changed, fix the skill in the same commit as the change.
 
 ## Milestone review
-At the end of each milestone: for each skill, still accurate? still used? Update, merge or delete it, and promote backlog items that are now ready.
+At the end of each milestone, judge each skill **by evidence**: card reports, review-fix commits and handoff notes.
+- **Keep** steps that prevented or would have prevented a real mistake; **add** one line for each new mistake that repeated or cost a review round.
+- **Cut** steps that agents get right without being told (general good practice, or text a linked doc already says). Retire a skill that adds nothing over `AGENTS.md` + its docs.
+- No evidence yet (skill unused) → keep it unchanged, and say so.
+- Check it's still accurate, promote backlog items that are now ready, and record the verdicts under *Review notes* in `skills.md`.

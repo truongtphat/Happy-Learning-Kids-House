@@ -45,6 +45,8 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - Tests: Vitest for TS, xUnit for .NET. New logic ships with tests; sync/merge logic must be tested.
 - After any API change: regenerate `packages/api-client` from OpenAPI.
 - Update the docs when a decision changes, and say so in the commit message.
+- Temp files go in your scratchpad, not the repo; merged worktrees, temp branches and build/test artifacts are removed at every milestone end ([execution model](docs/08-delivery/execution-model.md)).
+- **New or changed rule from the user** → follow the `project-rules` skill (topic doc + one line here + decision log + update affected skills, cards and checks).
 
 ## Documentation rules
 - **Everything written about the project is a doc in `docs/`, in the matching category folder** (`01-product`, `02-brand`, `03-content`, `04-architecture`, `05-policies`, `06-decisions`, `07-engineering`, `08-delivery`; `00-ideas` is history and stays read-only).

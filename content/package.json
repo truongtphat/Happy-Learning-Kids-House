@@ -1,0 +1,17 @@
+{
+  "name": "@dreamylearn/content",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "tsx scripts/validate-seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dreamylearn/lesson-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}

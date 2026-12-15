@@ -3,12 +3,14 @@ import re
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+
 DOCS = Path(__file__).resolve().parents[4] / "docs"
 CATEGORIES = {"index", "ideas", "product", "brand", "content", "architecture",
               "policies", "decisions", "engineering", "delivery"}
 STATUSES = {"draft", "in-progress", "decided", "living", "history", "deprecated"}
 TASK_STATUSES = {"todo", "in-progress", "review", "done", "blocked"}
-TASK_FIELDS = ("id", "milestone", "wave", "depends_on", "model", "owns")
+TASK_FIELDS = ("id", "milestone", "feature", "type", "wave", "depends_on", "model", "owns")
 FOLDER_CATEGORY = {"00-ideas": "ideas", "01-product": "product", "02-brand": "brand",
                    "03-content": "content", "04-architecture": "architecture",
                    "05-policies": "policies", "06-decisions": "decisions",
@@ -66,7 +68,7 @@ def check_doc(path, problems):
             in_code = not in_code
         if in_code:
             continue
-        for target in LINK.findall(line):
+        for target in LINK.findall(re.sub(r"`[^`]*`", "", line)):
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
             if not (path.parent / target).resolve().exists():

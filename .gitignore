@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.log
+.DS_Store
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+appsettings.*.local.json
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+# tools
+.idea/
+playwright-report/
+test-results/
+.claude/worktrees/

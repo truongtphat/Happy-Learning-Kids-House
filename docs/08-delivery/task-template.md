@@ -1,15 +1,17 @@
 ---
 category: delivery
-title: "Task card template"
+title: "Task card templates (build + test gate)"
 status: decided
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
 ---
 
-# Task card template
+# Task card templates
 
-Copy this into `docs/08-delivery/tasks/mN/mN-XX-short-name.md`. A worker must be able to finish the task by reading **only this card** and the files listed under *Context*.
+Cards live in `docs/08-delivery/tasks/mN/`. They are executed by **Haiku** sub-agents, so they must follow the "Haiku-ready" rules in the [execution model](execution-model.md): exact files, exact content or code outline, exact commands, exact tests, small scope.
+
+## Build card: `mN-XX-short-name.md`
 
 ````markdown
 ---
@@ -21,42 +23,68 @@ related:
   - 08-delivery/roadmap-tasks.md
 id: MN-XX
 milestone: MN
+feature: MN-FA
+type: build
 wave: 1
 depends_on: []
-model: sonnet
+model: haiku
 owns: [path/one/, path/two.ts]
 ---
 
 # MN-XX Short task name
 
 ## Goal
-One or two sentences: what exists when this is done, and why.
+One or two sentences.
 
-## Context (read only these)
-- `docs/...md` §section: why it matters for this task
-- `path/to/existing/file.ts`: pattern to follow
+## Files
+| File | Purpose |
+|---|---|
+| `path/file.ts` | what it does |
 
 ## Steps
-1. Concrete step.
-2. Concrete step.
+1. Exact step, with full content or a code outline for anything non-trivial.
 
-## Acceptance criteria
-- [ ] `command to run` → expected result
-- [ ] Observable behavior or file that must exist
+## Tests to write (don't run; the feature's test gate runs them)
+| Test file | Test name | Asserts |
+|---|---|---|
+
+## Static checks (run these, all must pass)
+- `command` → expected result
+- Always include, for any card that changes code or config: `pnpm lint` → exit 0 · `pnpm format:check` → exit 0
 
 ## Out of scope
-- Things the worker must not do (belong to other cards).
+- ...
 
-## Report (filled in by the worker)
+## Report (filled in by the sub-agent)
 - **Summary:**
 - **Files changed:**
-- **Checks run + results:**
+- **Static checks + results:**
 - **Deviations from the card:**
-- **Follow-ups / notes for the next agent:**
+- **Notes for the next agent:**
 ````
 
-## Rules for writing cards
-- **Self-contained:** include versions, file paths, names and commands. Don't say "see the docs" without a section.
-- **Verifiable:** every acceptance criterion is a command or a concrete observable fact.
-- **Small:** about 1–3 hours of human work. Split anything bigger.
-- **Non-overlapping `owns`** with other cards in the same wave.
+## Test gate card: `mN-tX-feature-name-tests.md`
+
+````markdown
+---
+(same front-matter, with) id: MN-TA · feature: MN-FA · type: test · depends_on: [all build cards of the feature] · model: haiku · owns: []
+---
+
+# MN-TA Feature A tests
+
+## Preconditions
+- Things that must be true before running (e.g. Docker Desktop running).
+
+## Test commands (run in order; continue after a failure)
+| # | Command | Pass when |
+|---|---|---|
+| 1 | `pnpm install --frozen-lockfile` | exit 0 |
+
+## Report (fill in exactly this table, then the failure details)
+| # | Result (PASS/FAIL) | Notes |
+|---|---|---|
+
+**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+````
+
+Test runners **never change code**: they only run and report. The orchestrator diagnoses failures and assigns fixes.
