@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -29,16 +29,16 @@ related:
 | M2–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. Orchestrator: M1-07 milestone review (needs the art cards M1-01…M1-03 done first).
-2. Gate M1-TB, then M1-08 security review.
-3. M1-07 milestone review (visual UX check at 4 widths, art swap, M2 cards).
-4. In parallel (user): M1-01 Nunu v2, M1-02 logo/app icon, then M1-03 world map + islands, with the `brand-art` skill. Prototype screens don't wait for them (placeholder art).
+1. **User:** M1-01 Nunu v2 and M1-02 logo/app icon (don't run in parallel: overlapping paths), then M1-03 world map + islands, with the `brand-art` skill.
+2. Orchestrator: M1-07 milestone review once M1-01…M1-03 are done (visual UX check at 4 widths, art swap, M2 cards).
 
 ## Waiting on the user
+- **M1 art cards M1-01, M1-02, M1-03** (all agent work for M1 is done; M1-07 is blocked on them).
 - Approval of this plan.
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-16: All M1 build cards, gates and the security review are done. Only the user art cards (M1-01…M1-03) remain before the M1-07 milestone review.
 - 2026-12-15: M1 cards written (M0-11 step 5 had been skipped). M1-06 now uses placeholder art and depends on the new M1-09 layout components instead of M1-03 (decision log).
 - 2026-12-15: gitleaks installed (winget); this shell's PATH may lack it: prefix `export PATH="$PATH:$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe"` (Git Bash; `cygpath` is required, the raw Windows path breaks PATH) if the hook says it's missing. Hooks are active again (no more `LEFTHOOK=0`).
 - 2026-12-15: Commits currently use `LEFTHOOK=0` because gitleaks isn't installed; run `security_scan.py` before each such commit. `content` package renamed `@dreamylearn/content` (pnpm-audit false positive, see decision log).
