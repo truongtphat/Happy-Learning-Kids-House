@@ -15,30 +15,31 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M0 Foundations ✅ done** (merged to `main` 2026-12-15, CI green). M1 not started: cards not written yet (user's call)
-- **Process:** all sub-agents run on Haiku; tests run once per feature at test gates M0-TA…M0-TD
+- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) running
+- **Process:** all sub-agents run on Haiku; tests run once per feature at gates M1-TA, M1-TB
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m0` (created from `main`; planning docs merged into `main` locally, not pushed yet)
+- **Branch:** `milestone/m1` (from `main`)
 
 ## Milestones
 | Milestone | State |
 |---|---|
 | Planning (docs, decisions, skills, task cards) | ✅ done |
 | M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
-| M1 Visual identity | 📝 planned (rows in `roadmap-tasks.md`); M1-01 Nunu v2 can start anytime (user) |
+| M1 Visual identity | 🚧 in progress (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
 | M2–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. Orchestrator: review and merge M0-06, M0-07, M0-08, M0-10.
-2. Then M0-TA (needs Docker Desktop running), M0-09 and the feature test gates.
-3. Continue wave by wave; finish with M0-11 (milestone review + M1 cards).
-4. In parallel (user): generate Nunu v2 with the `brand-art` skill.
+1. Orchestrator: review and merge wave 1 (M1-04, M1-05, M1-09), then M1-06 and gate M1-TA.
+2. Gate M1-TB, then M1-08 security review.
+3. M1-07 milestone review (visual UX check at 4 widths, art swap, M2 cards).
+4. In parallel (user): M1-01 Nunu v2, M1-02 logo/app icon, then M1-03 world map + islands, with the `brand-art` skill. Prototype screens don't wait for them (placeholder art).
 
 ## Waiting on the user
 - Approval of this plan.
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-15: M1 cards written (M0-11 step 5 had been skipped). M1-06 now uses placeholder art and depends on the new M1-09 layout components instead of M1-03 (decision log).
 - 2026-12-15: gitleaks installed (winget); this shell's PATH may lack it: prefix `export PATH="$PATH:$LOCALAPPDATA/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe"` if the hook says it's missing. Hooks are active again (no more `LEFTHOOK=0`).
 - 2026-12-15: Commits currently use `LEFTHOOK=0` because gitleaks isn't installed; run `security_scan.py` before each such commit. `content` package renamed `@dreamylearn/content` (pnpm-audit false positive, see decision log).
 - 2026-12-15: Evidence-based skill review after M0-01…05 (see [skills review notes](../07-engineering/skills.md#review-notes)). `run-task`/`orchestrate` got lines for the mistakes seen; `safe-refactor` trimmed; card states no longer copied here.

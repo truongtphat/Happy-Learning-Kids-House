@@ -38,17 +38,20 @@ Milestone goals: [MVP scope & roadmap](../01-product/mvp-scope-and-roadmap.md). 
 | M0-12 | **Security review** | – | review | 6 | all gates | M | [card](tasks/m0/m0-12-security-review.md) |
 | M0-11 | Milestone review: CI green, visual UX check, skills review, plan M1 cards, PR | – | review | 7 | all gates, M0-12 | M | [card](tasks/m0/m0-11-milestone-review.md) |
 
-## M1: Visual identity
-| ID | Task | W | Depends on | Model |
-|---|---|---|---|---|
-| M1-01 | Nunu character sheet v2 (fixes from v1) with the `brand-art` skill | 1 | – | U |
-| M1-02 | Logo + app icon (PWA icon sizes) | 1 | – | U |
-| M1-03 | World map + 5 island landmark illustrations | 2 | M1-01 | U |
-| M1-04 | Verify tokens against the calm palette + WCAG contrast script (`ux-review` skill gets a `contrast_check` script) | 1 | M0-04 | H |
-| M1-05 | Image pipeline script: source PNG → AVIF/WebP sizes + blur placeholders | 1 | M0-01 | H |
-| M1-06 | Screen designs: Home, Island, Lesson as clickable low-fi prototypes **at phone, iPad (portrait + landscape) and desktop widths**, reviewed with `ux-review` | 3 | M1-03, M1-04 | H |
-| M1-08 | Security review (light: tokens/assets, no code secrets, image metadata stripped) | 4 | all M1 | M |
-| M1-07 | Milestone review + plan M2 cards | 5 | all M1 incl. M1-08 | M |
+## M1: Visual identity (Haiku-ready cards ✅)
+| ID | Task | Feature | Type | W | Depends on | Model | Card |
+|---|---|---|---|---|---|---|---|
+| M1-01 | Nunu character sheet v2 (fixes from v1) with the `brand-art` skill | ART | art | 1 | – | U | [card](tasks/m1/m1-01-nunu-v2.md) |
+| M1-02 | Logo + app icon (PWA icon sizes) | ART | art | 1 | – | U | [card](tasks/m1/m1-02-logo-app-icon.md) |
+| M1-03 | World map + 5 island landmark illustrations | ART | art | 2 | M1-01 | U | [card](tasks/m1/m1-03-world-map-islands.md) |
+| M1-04 | Palette contrast check: WCAG tests over `theme.css` + `contrast` command for `ux-review` | FA | build | 1 | – | H | [card](tasks/m1/m1-04-contrast-check.md) |
+| M1-05 | Image pipeline: source PNG → AVIF/WebP sizes + blur placeholders, metadata stripped | FA | build | 1 | – | H | [card](tasks/m1/m1-05-image-pipeline.md) |
+| **M1-TA** | **Feature A tests:** contrast check, image pipeline | FA | test | 2 | M1-04, M1-05 | H | [card](tasks/m1/m1-ta-design-tooling-tests.md) |
+| M1-09 | UI layout components: `ScreenFrame`, `TopBar`, `ChoiceTile`, `IslandCard` | FB | build | 1 | – | H | [card](tasks/m1/m1-09-ui-layout-components.md) |
+| M1-06 | Clickable low-fi prototype screens (Welcome → Map → Island → Lesson) with placeholder art, phone/iPad/desktop | FB | build | 2 | M1-04, M1-09 | H | [card](tasks/m1/m1-06-prototype-screens.md) |
+| **M1-TB** | **Feature B tests:** layout components, prototype screens | FB | test | 3 | M1-09, M1-06 | H | [card](tasks/m1/m1-tb-screens-tests.md) |
+| M1-08 | **Security review** (light: deps, no secrets, image metadata stripped) | – | review | 4 | M1-TA, M1-TB | M | [card](tasks/m1/m1-08-security-review.md) |
+| M1-07 | Milestone review: visual `ux-review` at 4 widths, art in, plan M2 cards | – | review | 5 | M1-01…03, M1-08 | M | [card](tasks/m1/m1-07-milestone-review.md) |
 
 ## M2: Kids player (offline, no backend)
 | ID | Task | W | Depends on | Model |

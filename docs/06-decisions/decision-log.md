@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-15 | M1 prototype screens use placeholder art and no longer wait for the user's art (M1-03); shared layout components split out as M1-09 | Code work isn't blocked by art; M2 swaps placeholders for real art through the image pipeline | [Roadmap M1](../08-delivery/roadmap-tasks.md) |
 | 2026-12-15 | Bundle budget uses `@size-limit/file` (gzip size only) instead of `@size-limit/preset-app`; `.npmrc` hoists `@size-limit/*` | preset-app pulls a headless Chrome toolchain with 7 high-severity advisories, for a load-time metric we don't use | [M0-06](../08-delivery/tasks/m0/m0-06-kids-app-shell.md) |
 | 2026-12-15 | `pnpm audit` ignores GHSA-x6wp-rfwh-hcx7 and GHSA-5854-jvxx-2cg9 (`package.json` → `pnpm.auditConfig`); workspace package renamed to `@dreamylearn/content` | False positive: pnpm audit treats our `content/` workspace folder as the unrelated npm package `content`, which is not installed. Remove the ignore if that package is ever added | [Security](../05-policies/security.md) |
 | 2026-12-15 | **Skills are judged by evidence**: they keep only steps that agents would otherwise miss. Steps agents already do well are cut, and a line is added only for a mistake that actually happened. Reviewed at each milestone (`skill-upkeep`) | Shorter skills cost fewer tokens and agents follow them more reliably; the M0 Haiku runs showed which steps matter | [Skills](../07-engineering/skills.md#review-notes) |
