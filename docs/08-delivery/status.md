@@ -15,7 +15,7 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M0 Foundations**: all build cards merged except M0-09; gate M0-TB ✅ passed; running M0-TC and M0-09; M0-TA waits for Docker Desktop
+- **Phase:** **M0 Foundations**: all 10 build cards merged; gates M0-TB ✅ M0-TC ✅; **blocked on user**: M0-TA needs Docker Desktop running, M0-TD needs gitleaks installed
 - **Process:** all sub-agents run on Haiku; tests run once per feature at test gates M0-TA…M0-TD
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
 - **Branch:** `milestone/m0` (created from `main`; planning docs merged into `main` locally, not pushed yet)
