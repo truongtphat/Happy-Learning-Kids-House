@@ -71,8 +71,8 @@ None as unit tests; gate M0-TB runs the validator on a valid and a deliberately 
 Real media files, more lessons (M2-15).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the `content` workspace package with the seed lesson `lang-alpha-01` (3 activities: two listen-and-pick, one tap-choice) and the seed validator script.
+- **Files changed:** `content/package.json`, `content/tsconfig.json`, `content/seed/lang-alpha-01/lesson.json`, `content/scripts/validate-seed.ts`, `pnpm-lock.yaml` (new workspace deps), this card's Report.
+- **Static checks + results:** `pnpm install` exit 0; `pnpm --filter content typecheck` exit 0; `pnpm --filter content validate` prints `OK: 1 lessons valid`; `pnpm format:check` exit 0 (after prettier --write on the two new files).
+- **Deviations from the card:** Prettier reformatted `lesson.json` and `validate-seed.ts` (line wrapping only, no content change). The a2 `promptAudio` filenames use `a2-prompt-*` (same shape as a1). The a3 tap-choice has no `promptAudio`, since the card does not list one.
+- **Notes for the next agent:** Audio and image filenames are placeholders; the media files do not exist yet (out of scope, M2-15). The validator does not check that referenced files exist.

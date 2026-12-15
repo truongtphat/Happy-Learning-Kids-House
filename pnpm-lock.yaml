@@ -39,6 +39,22 @@ importers:
         specifier: ^8.76.0
         version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
 
+  content:
+    dependencies:
+      '@dreamylearn/lesson-schema':
+        specifier: workspace:*
+        version: link:../packages/lesson-schema
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   packages/lesson-schema:
     dependencies:
       zod:
