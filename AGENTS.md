@@ -3,6 +3,7 @@
 This repo is built by one developer with several AI coding agents. These rules keep the agents consistent.
 
 ## Read first
+
 0. **Executing or continuing work?** Read `docs/08-delivery/status.md` and run `python .claude/skills/orchestrate/scripts/tasks.py ready`; then open only the task cards you'll work on (`orchestrate` / `run-task` skills). You don't need the rest of this list for that.
 1. `docs/README.md`: the documentation index (docs are organized by category folder).
 2. `docs/01-product/vision-and-decisions.md`: key decisions. **Do not contradict them.** If a change is needed, propose it and record it in `docs/06-decisions/decision-log.md` first.
@@ -10,17 +11,21 @@ This repo is built by one developer with several AI coding agents. These rules k
 4. `docs/00-ideas/DreamyLearn_Session_Summary.md`: visual and UX direction.
 
 ## Skills (reusable workflows)
+
 Before a task, check `.claude/skills/*/SKILL.md` for a matching workflow and follow it (Claude Code loads them automatically; Gemini and Codex read the file). Registry and rules: `docs/07-engineering/skills.md`. When you change a doc path, command or rule that a skill uses, update that skill in the same commit.
 
 ## Product in one line
+
 DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for children aged 6–8. World map → island → lesson. Free MVP, Language + Math islands only.
 
 ## Stack (do not change without a decision-log entry)
+
 - Frontend: React + Vite + TypeScript, Tailwind, i18next, Dexie, TanStack Query, Zustand, vite-plugin-pwa. pnpm workspaces.
 - Backend: .NET 10 ASP.NET Core Minimal API, EF Core + Npgsql, PostgreSQL.
 - Hosting: Cloudflare Pages + R2; API on a small VPS behind Cloudflare Tunnel.
 
 ## Non-negotiable rules
+
 - **Offline-first:** the kids app must never block gameplay on a network request. Progress goes to the IndexedDB queue first, then syncs.
 - **Performance budgets** (`docs/04-architecture/overview.md`): kids app initial JS ≤ 150 KB gzipped. No heavy libraries in `apps/kids` without justification. Lazy-load anything not needed for the first screen.
 - **i18n:** no hard-coded user-facing strings. UI text goes in `en.json` + `vi.json`; lesson text is `{ en, vi }`. Add both languages in the same change (mark machine translations `// TODO(review-vi)` if unsure).
@@ -32,13 +37,15 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - **Security first (`docs/05-policies/security.md`):** never commit secrets, keys, tokens, passwords, connection strings or personal data, anywhere (code, docs, tests, CI). Real values live only in a git-ignored `.env`, GitHub encrypted secrets, or the server. `.env.example` holds placeholders only. Follow the secure-by-default rules (auth, authorization per parent, input validation, no unsafe HTML, CSP). If you see a secret, stop and tell the user: it must be rotated. Every milestone ends with a security review (`security-review` skill).
 
 ## Code quality (full rules: `docs/07-engineering/`)
+
 - **Clean, modular, component-based, reusable.** Feature-first folders; small single-purpose functions and components; logic in hooks/services/pure functions, not in UI or endpoints.
 - **Reuse** shared code via `shared/` or `packages/*` once it appears 2–3 times. Don't abstract speculatively.
 - **Clear, meaningful names**; no vague abbreviations; one domain vocabulary (island, level, lesson, activity, lesson pack, voice, child profile, progress event, reward).
-- **Minimal comments:** short and only where they explain *why*. No commented-out code.
+- **Minimal comments:** short and only where they explain _why_. No commented-out code.
 - **Refactor safely:** green tests first → add characterization tests if coverage is missing → small steps → all tests green. Never mix refactors with behavior changes; never delete or weaken a test to pass CI.
 
 ## Working conventions
+
 - Small, focused changes; one milestone task per branch: `feat/m2-lesson-player`, `fix/...`.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
 - TypeScript `strict`. C# nullable enabled, warnings as errors.
@@ -47,6 +54,7 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - Update the docs when a decision changes, and say so in the commit message.
 
 ## Documentation rules
+
 - **Everything written about the project is a doc in `docs/`, in the matching category folder** (`01-product`, `02-brand`, `03-content`, `04-architecture`, `05-policies`, `06-decisions`, `07-engineering`, `08-delivery`; `00-ideas` is history and stays read-only).
 - One topic per file, kebab-case names; add every new doc to the index in `docs/README.md`.
 - Every doc starts with YAML front-matter (`category`, `title` in quotes, `status`, `updated`, `related`). Allowed values are listed in `docs/README.md`. Bump `updated` (and `status` if needed) on every change.

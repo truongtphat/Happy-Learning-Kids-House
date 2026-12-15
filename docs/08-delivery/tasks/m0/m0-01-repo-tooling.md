@@ -211,8 +211,17 @@ None (configuration only). Gate M0-TA verifies the tooling.
 Any `apps/`, `packages/`, `api/`, `content/` folders; git hooks; CI.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Root pnpm monorepo tooling created: package.json, pnpm-workspace.yaml, tsconfig.base.json, eslint.config.js, Prettier config and ignore, hygiene files, lockfile. Dev deps installed.
+- **Files changed:** package.json, pnpm-workspace.yaml, pnpm-lock.yaml, tsconfig.base.json, eslint.config.js, .prettierrc.json, .prettierignore, .editorconfig, .gitattributes, .gitignore, .npmrc, .nvmrc (plus AGENTS.md, formatting only, see Deviations).
 - **Static checks + results:**
+  - `pnpm install` → exit 0, `pnpm-lock.yaml` exists.
+  - `pnpm lint` → exit 0.
+  - `pnpm format:check` → exit 0 (after one `pnpm format` run).
+  - `git status --short` → no `node_modules/` listed.
+  - `security_scan.py` → `OK: 3/3 scanners clean`. Run through a wrapper because the Windows `pnpm` shim (pnpm.ps1) cannot be spawned directly by Python.
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - WIP merge: the WIP branch's `.claude/skills` changes were reverted to milestone/m0; its config files were replaced with the card's exact content.
+  - `package.json` keeps the `pnpm.overrides` `@babel/core: 7.29.19` block: `eslint-plugin-react-hooks@7.1.1` needs `@babel/helpers@^7.29.20`, which is not published, so install fails without it.
+  - `typescript` pinned to `^6` (6.0.3), not 7: typescript-eslint 8.76 refuses TS 7.0.2 at lint time.
+  - `pnpm format` also reformatted `AGENTS.md` (blank lines after headings, `*why*` to `_why_`). It is outside `owns`; revert it if the rules doc should stay untouched, but then format:check fails unless the root markdown is ignored.
+- **Notes for the next agent:** Revisit the typescript pin and the @babel/core override when typescript-eslint supports TS 7 or the @babel/helpers release is fixed. Consider adding `AGENTS.md` (and root markdown) to `.prettierignore` if the card is revised.
