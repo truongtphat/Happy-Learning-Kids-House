@@ -15,10 +15,9 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** planning complete → **M0 Foundations** ready to execute
+- **Phase:** **M0 Foundations**: wave 1 running (M0-01, M0-02)
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `docs/mvp-planning` (all planning docs; not merged yet)
-- **Next milestone branch:** `milestone/m0` (to be created from `main` after merging the docs)
+- **Branch:** `milestone/m0` (created from `main`; planning docs merged into `main` locally, not pushed yet)
 
 ## Milestones
 | Milestone | State |
@@ -29,8 +28,8 @@ related:
 | M2–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. User: approve the plan; merge `docs/mvp-planning` → `main`; create `milestone/m0`.
-2. Orchestrator: run wave 1 (M0-01, M0-02) in parallel with the `orchestrate` skill.
+1. Orchestrator: review and merge wave 1 (M0-01, M0-02).
+2. Then wave 2 (M0-03, M0-04, M0-05).
 3. Continue wave by wave; finish with M0-11 (milestone review + M1 cards).
 4. In parallel (user): generate Nunu v2 with the `brand-art` skill.
 
