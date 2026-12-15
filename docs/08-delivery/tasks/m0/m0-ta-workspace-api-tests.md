@@ -40,7 +40,34 @@ owns: []
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | PASS | pnpm install --frozen-lockfile exit 0 |
+| 2 | PASS | pnpm lint exit 0 |
+| 3 | PASS | pnpm format:check exit 0 |
+| 4 | PASS | dotnet build: 0 Warning(s), 0 Error(s) |
+| 5 | PASS | dotnet test: Passed 1, Failed 0 |
+| 6 | PASS | dotnet format --verify-no-changes exit 0 |
+| 7 | FAIL | `.env` created; `up -d --build` failed while pulling the base image (`failed to receive status: rpc error ... EOF`). Docker engine pipe `dockerDesktopLinuxEngine` then disappeared; `docker info` now fails. Stack never came up. |
+| 8 | FAIL | `curl http://localhost:8080/health` returned nothing (curl exit 7) on all 10 retries (3 s apart). API not running. |
+| 9 | PASS | `compose down -v` exit 0 (run while engine unreachable; no output). `.env` deleted separately with `rm` after the `down` step. |
+| 10 | PASS | `compose config` on `.env.example` exit 0; `db` has no `ports` entry |
+| 11 | PASS | security_scan.py: `OK: 4/4 scanners clean` |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:**
+
+Row 7 (docker compose up --build):
+```
+#6 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8e275ae1...
+#6 sha256:38eb18bf... 77.59MB / 197.40MB 38.7s
+failed to receive status: rpc error: code = Unavailable desc = error reading from server: EOF
+```
+Follow-up (same shell session):
+```
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+```
+(`docker info` at the start of the run exited 0; it failed after the build error.)
+
+Row 8 (health check): curl exit 7 (connection refused / no listener) on every attempt. No body returned.
+
+Note on row 9: the card's `down -v && rm .env` was split so `.env` is removed even if `down` fails.
 
 Test runners **never change code or config**: only run, observe, report.
