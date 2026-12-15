@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M1-TB Feature B tests: layout components and prototype screens"
-status: in-progress
+status: done
 updated: 2026-12-16
 related:
   - 08-delivery/execution-model.md
@@ -34,7 +34,14 @@ Repo root, branch `milestone/m1`, `pnpm install` done.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | PASS | 29 tests passed in 7 files (≥ 29 required) |
+| 2 | PASS | 15 tests passed in 5 files (≥ 15 required) |
+| 3 | PASS | `tsc --noEmit` exit 0 |
+| 4 | PASS | Vite build exit 0; PWA precache 7 entries |
+| 5 | PASS | 119.98 kB gzipped (limit 150 kB) |
+| 6 | PASS | `eslint .` exit 0 |
+| 7 | PASS | No hard-coded hex colors in `apps/kids/src` or `packages/ui/src` (grep exit 1, no matches) |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:** none (no FAIL rows).
 
 Test runners **never change code or config**: only run, observe, report.
