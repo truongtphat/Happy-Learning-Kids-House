@@ -23,7 +23,7 @@ Repo root, branch `milestone/m0`, `pnpm install` done.
 ## Test commands (run in order; continue after a failure)
 | # | Command | Pass when |
 |---|---|---|
-| 1 | `pnpm --filter @dreamylearn/lesson-schema test` | all pass, **≥ 7 tests** |
+| 1 | `pnpm --filter @dreamylearn/lesson-schema test` | all pass, **≥ 8 tests** |
 | 2 | `pnpm --filter @dreamylearn/lesson-schema typecheck && pnpm --filter @dreamylearn/lesson-schema build` | exit 0; `packages/lesson-schema/dist/lesson-pack.schema.json` exists and is valid JSON |
 | 3 | `pnpm --filter @dreamylearn/ui test` | all pass, **≥ 6 tests** |
 | 4 | `pnpm --filter @dreamylearn/ui typecheck` | exit 0 |

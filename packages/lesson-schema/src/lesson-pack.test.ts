@@ -47,6 +47,19 @@ describe('validateLessonPack', () => {
     expect(result.errors.some((error) => error.includes('duplicate activity id'))).toBe(true);
   });
 
+  it('rejects duplicate choice ids', () => {
+    const base = buildLessonPack();
+    const activity = base.activities[0];
+    if (!activity) throw new Error('fixture changed');
+    const [first, second] = activity.choices;
+    if (!first || !second) throw new Error('fixture changed');
+    const duplicated = { ...activity, choices: [first, { ...second, id: first.id }] };
+    const result = validateLessonPack(buildLessonPack({ activities: [duplicated] }));
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('duplicate choice id'))).toBe(true);
+  });
+
   it('rejects an unknown activity type', () => {
     const base = buildLessonPack();
     const activity = base.activities[0];

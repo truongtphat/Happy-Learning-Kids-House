@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-03 Lesson schema v1"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md

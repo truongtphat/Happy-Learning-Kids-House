@@ -26,4 +26,6 @@ export default tseslint.config(
       'no-console': 'warn',
     },
   },
+  // Command-line scripts report through the console.
+  { files: ['**/scripts/**'], rules: { 'no-console': 'off' } },
 );
