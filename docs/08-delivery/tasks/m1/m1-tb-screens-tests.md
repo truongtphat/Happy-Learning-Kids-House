@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-TB Feature B tests: layout components and prototype screens"
-status: todo
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 related:
   - 08-delivery/execution-model.md
 id: M1-TB
