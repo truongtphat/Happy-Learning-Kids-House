@@ -15,7 +15,7 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M0 Foundations**: all builds merged, all 4 gates ✅, security review ✅ (3 low follow-ups), cleanup ✅. Remaining: M0-11 milestone review (push + CI on GitHub, PR to main, M1 cards)
+- **Phase:** **M0 Foundations ✅ done** (merged to `main` 2026-12-15, CI green). M1 not started: cards not written yet (user's call)
 - **Process:** all sub-agents run on Haiku; tests run once per feature at test gates M0-TA…M0-TD
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
 - **Branch:** `milestone/m0` (created from `main`; planning docs merged into `main` locally, not pushed yet)
@@ -24,7 +24,7 @@ related:
 | Milestone | State |
 |---|---|
 | Planning (docs, decisions, skills, task cards) | ✅ done |
-| M0 Foundations | ⏳ in progress: 16 cards (10 build, 4 feature test gates, 2 main-agent reviews) |
+| M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
 | M1 Visual identity | 📝 planned (rows in `roadmap-tasks.md`); M1-01 Nunu v2 can start anytime (user) |
 | M2–M7 | 📝 planned |
 
