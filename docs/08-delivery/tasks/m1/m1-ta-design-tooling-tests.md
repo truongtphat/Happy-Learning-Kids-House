@@ -34,6 +34,13 @@ Repo root, branch `milestone/m1`, `pnpm install` done.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | PASS | ui `vitest run`: 7 files, 29 tests passed (≥ 15 required) |
+| 2 | PASS | ui `contrast`: `All 17 pairs pass`, exit 0 |
+| 3 | PASS | ui `tsc --noEmit`: exit 0 |
+| 4 | PASS | image-pipeline `vitest run`: 2 files, 10 tests passed (≥ 10 required) |
+| 5 | PASS | image-pipeline `tsc --noEmit`: exit 0 |
+| 6 | PASS | `Processed 1 images`; out folder had `images.json` + 6 files (avif/webp at 480, 960, 1536). Source PNG 1,849,153 B; webp 17,996 / 43,792 / 85,262 B (all smaller). Scratch folders deleted. |
+| 7 | PASS | `git status --porcelain` empty |
 
 **Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
 
