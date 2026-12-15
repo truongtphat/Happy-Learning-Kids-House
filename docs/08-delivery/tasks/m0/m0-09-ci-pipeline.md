@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-09 CI pipeline"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md
