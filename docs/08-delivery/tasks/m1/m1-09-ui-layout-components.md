@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-09 UI layout components"
-status: todo
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
   - 02-brand/ux-ui-guidelines.md

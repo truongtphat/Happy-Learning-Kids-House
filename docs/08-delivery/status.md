@@ -15,7 +15,7 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) ready to launch (first launch stopped at the usage limit; delete the empty `worktree-agent-*` branches)
+- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) running
 - **Process:** all sub-agents run on Haiku; tests run once per feature at gates M1-TA, M1-TB
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
 - **Branch:** `milestone/m1` (from `main`)

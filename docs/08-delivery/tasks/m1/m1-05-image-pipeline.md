@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-05 Image pipeline"
-status: todo
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
   - 04-architecture/overview.md
