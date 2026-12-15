@@ -37,7 +37,20 @@ Visual checks (responsive layout at 375 / 820 / 1366 px, offline reload) are don
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | FAIL | 3 of 4 pass (1 failed, 1 test file failed); needs ≥ 4 passing |
+| 2 | PASS | Built in 635 ms; `sw.js` and `manifest.webmanifest` exist |
+| 3 | PASS | 117.06 kB gzipped (limit 150 kB) |
+| 4 | PASS | 3 of 3 pass (2 files) |
+| 5 | PASS | Build exit 0; no `apps/admin/dist/sw.js` |
+| 6 | PASS | No raw hex colors in `.tsx` under `apps/kids/src` or `apps/admin/src` |
+| 7 | PASS | One match in `apps/kids/index.html` (line 5) |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:**
+
+Row 1 `apps/kids/src/features/welcome/WelcomeScreen.test.tsx > WelcomeScreen > remembers the chosen language`:
+```
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Tiếng Việt"
+```
+The screen rendered in Vietnamese (heading "Xin chào, nhà thám hiểm!") and shows a button named "English", not "Tiếng Việt". The test's expected button label does not match the rendered state. Test not changed (runner rule); needs fixing by the builder or the test author.
 
 Test runners **never change code or config**: only run, observe, report.
