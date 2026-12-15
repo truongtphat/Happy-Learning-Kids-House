@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M1-TA Feature A tests: contrast check and image pipeline"
-status: in-progress
+status: done
 updated: 2026-12-16
 related:
   - 08-delivery/execution-model.md

@@ -15,7 +15,7 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) merged; M1-06 and gate M1-TA running
+- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) merged, gate M1-TA passed; M1-06 running
 - **Process:** all sub-agents run on Haiku; tests run once per feature at gates M1-TA, M1-TB
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
 - **Branch:** `milestone/m1` (from `main`)
@@ -29,7 +29,7 @@ related:
 | M2–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. Orchestrator: review and merge M1-06; gate M1-TA results.
+1. Orchestrator: review and merge M1-06.
 2. Gate M1-TB, then M1-08 security review.
 3. M1-07 milestone review (visual UX check at 4 widths, art swap, M2 cards).
 4. In parallel (user): M1-01 Nunu v2, M1-02 logo/app icon, then M1-03 world map + islands, with the `brand-art` skill. Prototype screens don't wait for them (placeholder art).
