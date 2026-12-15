@@ -16,5 +16,5 @@ Rules: `docs/02-brand/ux-ui-guidelines.md` (§8 is the checklist) and `docs/02-b
 ## When reviewing
 1. Run the UI at phone (375), tablet (820 portrait + 1180 landscape) and desktop (1366) widths, in EN and VI. Use Playwright screenshots if available, otherwise the browser's responsive mode.
 2. Go through the §8 checklist. Report only failures, each with file, element and fix.
-3. Color check: count the accent colors per screen (≤ 2 + island marker); no colored text on colored backgrounds; meaning never by color alone.
+3. Color check: count the accent colors per screen (≤ 2 + island marker); no colored text on colored backgrounds; meaning never by color alone. If `theme.css` changed, run `pnpm --filter @dreamylearn/ui contrast` (every pair must PASS).
 4. A failure on targets, contrast, navigation or overflow blocks `done`.
