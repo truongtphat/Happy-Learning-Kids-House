@@ -26,10 +26,11 @@ related:
 | `brand-art` | AI art prompts for Nunu and other brand art, image review checklist, versioning | – | 2026-12-15 |
 | `safe-refactor` | Behavior-preserving refactors and extracting reusable code, behind tests | – | 2026-12-15 |
 | `skill-upkeep` | Spot, create, update and retire skills; milestone review | – | 2026-12-15 |
-| `orchestrate` | Main agent: run waves of task cards with parallel sub-agents, review, request fixes, merge, update status | `scripts/tasks.py`: `status`, `ready`, `set` | 2026-12-15 |
+| `orchestrate` | Main agent: write Haiku-ready cards, run parallel Haiku builders and test gates, diagnose failures, merge, update status | `scripts/tasks.py`: `status`, `ready`, `set` | 2026-12-15 |
 | `security-review` | Secret/dependency scans and policy review at every milestone end | `scripts/security_scan.py`: gitleaks (or fallback pattern scan of files + full history), tracked secret files, pnpm audit, dotnet vulnerable packages | 2026-12-15 |
 | `ux-review` | Build or review child UI: responsive phone/iPad/desktop, calm palette, targets, text, navigation, accessibility | (backlog: `contrast_check` script in M1-04) | 2026-12-15 |
-| `run-task` | Worker sub-agent: execute one task card inside its owned paths, verify, report, commit | – | 2026-12-15 |
+| `run-task` | Haiku builder: execute one build card, write its tests (not run), pass static checks, report, commit | – | 2026-12-15 |
+| `run-tests` | Haiku test runner: run a feature's test gate in order, report results in a fixed table, change no code | – | 2026-12-15 |
 
 ## Backlog (create when the code exists)
 

@@ -8,9 +8,11 @@ related:
   - 07-engineering/skills.md
 id: M0-11
 milestone: M0
-wave: 6
-depends_on: [M0-01, M0-02, M0-03, M0-04, M0-05, M0-06, M0-07, M0-08, M0-09, M0-10, M0-12]
-model: opus
+feature: M0-REVIEW
+type: review
+wave: 7
+depends_on: [M0-TA, M0-TB, M0-TC, M0-TD, M0-12]
+model: main
 owns: [docs/, .claude/skills/, AGENTS.md]
 ---
 
@@ -21,11 +23,12 @@ Close M0 cleanly and make M1 ready to execute.
 
 ## Steps
 0. M0-12 security review is done, with no open critical/high findings.
-1. On `milestone/m0`: `pnpm install && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build`, the `dotnet` build/test/format steps, and the docs check. All green.
+1. All four feature gates (M0-TA…M0-TD) passed; push `milestone/m0` and confirm CI is green on GitHub.
+1b. Visual check of the kids shell with the `ux-review` skill at 375 / 820 / 1180 / 1366 px, plus an offline reload.
 2. Collect the "Follow-ups" from every M0 card report; turn real ones into cards or backlog rows.
 3. Update docs that changed during M0 (e.g. tech-stack versions) and the decision log.
 4. Run the `skill-upkeep` milestone review.
-5. Write the detailed M1 task cards (`tasks/m1/`) from `roadmap-tasks.md`, and update `status.md`.
+5. Write Haiku-ready M1 cards (`tasks/m1/`): build cards + one test gate per feature (see `task-template.md`), and update `status.md`.
 6. Open a PR `milestone/m0 → main` and summarize it for the user.
 
 ## Acceptance criteria

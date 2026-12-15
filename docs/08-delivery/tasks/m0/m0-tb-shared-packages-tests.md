@@ -1,0 +1,40 @@
+---
+category: delivery
+title: "M0-TB Feature B tests: lesson schema, UI package, seed"
+status: todo
+updated: 2026-12-15
+related:
+  - 08-delivery/execution-model.md
+id: M0-TB
+milestone: M0
+feature: M0-FB
+type: test
+wave: 4
+depends_on: [M0-03, M0-04, M0-08]
+model: haiku
+owns: []
+---
+
+# M0-TB Feature B tests: lesson schema, UI package, seed
+
+## Preconditions
+Repo root, branch `milestone/m0`, `pnpm install` done.
+
+## Test commands (run in order; continue after a failure)
+| # | Command | Pass when |
+|---|---|---|
+| 1 | `pnpm --filter @dreamylearn/lesson-schema test` | all pass, **≥ 7 tests** |
+| 2 | `pnpm --filter @dreamylearn/lesson-schema typecheck && pnpm --filter @dreamylearn/lesson-schema build` | exit 0; `packages/lesson-schema/dist/lesson-pack.schema.json` exists and is valid JSON |
+| 3 | `pnpm --filter @dreamylearn/ui test` | all pass, **≥ 6 tests** |
+| 4 | `pnpm --filter @dreamylearn/ui typecheck` | exit 0 |
+| 5 | `pnpm --filter content validate` | prints `OK: 1 lessons valid` |
+| 6 | Copy `content/seed/lang-alpha-01` to `content/seed/zz-broken`, set every `"correct": true` in its `lesson.json` to `false`, run `pnpm --filter content validate`, then **delete `content/seed/zz-broken`** | exit 1 and the output mentions `exactly one correct choice`; folder deleted afterwards |
+| 7 | `grep -cE "^\s*--color-" packages/ui/src/theme.css` | prints `18` (only the documented palette) |
+
+## Report (fill in exactly this table, then the failure details)
+| # | Result (PASS/FAIL) | Notes |
+|---|---|---|
+
+**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+
+Test runners **never change code or config**: only run, observe, report.

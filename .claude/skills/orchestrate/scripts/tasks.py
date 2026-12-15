@@ -34,7 +34,7 @@ def load_cards():
 def print_card(card, note=""):
     title = card["title"].strip('"')
     rel = card["path"].relative_to(TASKS.parents[1]).as_posix()
-    print(f"{card['id']:7} {card['status']:11} W{card['wave']:2} {card['model']:6} {title}  ({rel}){note}")
+    print(f"{card['id']:7} {card['status']:11} W{card['wave']:2} {card.get('type', ''):6} {card['model']:6} {title}  ({rel}){note}")
 
 
 def overlaps(a, b):

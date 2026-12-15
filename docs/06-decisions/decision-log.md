@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-15 | **All sub-agents run on Haiku** (builders and test runners); the main agent writes Haiku-ready cards (exact files, content/outlines, commands, tests) and diagnoses failures. **Tests run once per completed feature** (test gate), not per task; CI still runs everything on every push | Lowest cost with quality kept through precise planning, review and feature-level testing | [Execution model](../08-delivery/execution-model.md) |
 | 2026-12-15 | Calm, low-saturation, mostly neutral palette (replaces the bright session palette) + eye-health features | Bright, varied colors distract and tire young eyes; myopia risk is driven mainly by long close-up screen time, so we also add breaks and time limits | [Color & eye comfort](../02-brand/color-and-eye-comfort.md) |
 | 2026-12-15 | Tablet-first responsive UI for phone, iPad and desktop; 56 px child targets, ≥ 20 px text, one primary action, max 3 navigation levels | Children 6–8 must use it alone, mostly on tablets | [UX/UI guidelines](../02-brand/ux-ui-guidelines.md) |
 | 2026-12-15 | Security is a priority: no secrets in GitHub (layered: gitignore, gitleaks hook + CI, GitHub push protection), secure-by-default rules, and a security review closing every milestone | The app holds children's and parents' data | [Security](../05-policies/security.md) |

@@ -1,6 +1,6 @@
 ---
 category: delivery
-title: "Execution model (orchestrator + sub-agents)"
+title: "Execution model (orchestrator + Haiku sub-agents)"
 status: decided
 updated: 2026-12-15
 related:
@@ -11,64 +11,75 @@ related:
 
 # Execution model
 
-**Idea:** plan thoroughly once with a strong model, then execute with cheaper models in parallel. Every task is a **self-contained task card**, so any agent (Claude, Gemini, Codex, or a new session) can pick up work from `status.md` + one card, without re-reading all docs and code.
+**Idea:** the main agent plans thoroughly, so **every sub-agent can run on Haiku** (the cheapest model). Work is split into **features**; each feature has small **build tasks** and one **test gate**. Tests run **once, when a feature is complete**, not after every task. Every card is self-contained, so any agent can pick up work from `status.md` + one card.
 
 ## Roles
 
-| Role | Who | Does |
+| Role | Model | Does |
 |---|---|---|
-| **Orchestrator** (main agent) | Strong model (Opus) | Plans milestones into task cards, launches workers, **reviews** results, requests fixes, merges, updates `status.md` |
-| **Worker** (sub-agent) | Cost-optimized model from the card's `model` field | Executes **one** task card in an isolated git worktree, runs its checks, fills in the card's report |
-| **User** | You | Approves plans, does human-only tasks (art generation, recordings, accounts, VI review), decides open questions |
+| **Orchestrator** (main agent) | Opus | Writes Haiku-ready cards (code + test plans), launches sub-agents, reviews diffs, diagnoses test failures, writes exact fix instructions, merges, runs security and milestone reviews, updates `status.md` |
+| **Builder** (sub-agent) | **Haiku** | Executes one build card: creates/changes the listed files, writes the listed tests (doesn't run them), runs only the fast static checks |
+| **Test runner** (sub-agent) | **Haiku** | Executes one test-gate card when its feature is complete: runs the test commands and reports results in a fixed format. Changes no code |
+| **User** | You | Approves plans; human-only tasks (art, recordings, accounts, VI review); open questions |
 
-### Model choice per card
-| `model` | Use for | Examples |
-|---|---|---|
-| `haiku` | Mechanical, well-specified, low-risk work | Config files, git hooks, seed data from a template, renames |
-| `sonnet` | Standard feature work with clear acceptance criteria (the default) | Components, endpoints, schema, tests |
-| `opus` | Ambiguous design, tricky logic, or a task that failed twice on `sonnet` | Sync merge algorithm, architecture spikes |
-| `user` | Needs a human | Generating art, recording voice, creating cloud accounts |
+Card `model` values: `haiku` (all sub-agent cards), `main` (done by the orchestrator itself: reviews, hard diagnosis), `user`.
 
-## Task lifecycle
+## Structure: milestone → features → tasks
+
+```
+Milestone M0
+ ├─ Feature A ── build M0-01 ─┐
+ │             ── build M0-02 ─┼─► test gate M0-TA (Haiku runs all feature tests)
+ │             ── build M0-05 ─┘
+ ├─ Feature B ── ... ─► test gate M0-TB
+ └─ security review (main) ─► milestone review (main)
+```
+
+- **Build card** (`type: build`): implementation + the tests for it, written but not run. Acceptance = **static checks only** (install, build/compile, typecheck, lint, format): fast and cheap.
+- **Test gate** (`type: test`): depends on all build cards of its feature. It runs the feature's full test plan (unit, integration, runtime checks) and reports.
+- CI on GitHub still runs everything on every push; that is automatic and costs no agent tokens.
+
+## Writing Haiku-ready cards (orchestrator rules)
+Haiku is fast and cheap but needs precise instructions. Every card must have:
+1. **Exact files:** a table of every file to create or change, with its purpose.
+2. **Exact content or code outline:** config files written out in full; for code, signatures, types and key logic as a snippet. Nothing left to "choose the best approach".
+3. **Exact commands** with the expected result (e.g. `→ prints OK`, `→ exit 0`).
+4. **Exact tests to write:** test file path + each test's name and assertion (given / when / then).
+5. **Small scope:** ≤ ~8 files or ~300 lines of new code. Split anything bigger.
+6. **No product decisions** inside a card. If something is undecided, the orchestrator decides first.
+
+## Lifecycle
 
 ```
 todo ──► in-progress ──► review ──► done
   │            │            │
-  └────────────┴──► blocked ◄┘   (needs a decision or a fix outside the card)
+  └────────────┴──► blocked ◄┘
 ```
 
-- **todo → in-progress:** the orchestrator launches a worker (`tasks.py set <ID> in-progress`).
-- **in-progress → review:** the worker finishes, its checks pass, and the report is filled in.
-- **Only the orchestrator changes `status`** (with `tasks.py set`). Workers write only the Report section, so card merges never conflict. The orchestrator commits the `in-progress` statuses before launching a wave, so worktrees branch from that commit.
-- **review → done:** the orchestrator verifies the acceptance criteria and merges.
-- **review → in-progress:** the orchestrator sends numbered fixes **to the same worker** (it keeps its context). After **2 failed fix rounds**, the orchestrator fixes it itself, rescopes the card, or retries with a stronger model.
+- **Only the orchestrator changes `status`** (with `tasks.py set`) and commits it before launching, so worktrees branch from that commit. Sub-agents write only the card's Report section, so merges never conflict.
+- **Build card review:** static checks pass, diff stays inside `owns`, code matches the card and the coding standards → merge into the milestone branch → `done`.
+- **Test gate:** when all build cards of the feature are `done`, launch the Haiku test runner. **All pass** → gate `done`, feature complete. **Failures** → the orchestrator reads the failure report, finds the cause, and sends **exact fix instructions** (file, line, change) to a Haiku builder (the original one via SendMessage if still available, otherwise a new fix card). Then rerun the gate.
+- **Escalation:** if Haiku fails the same fix twice, the orchestrator makes the fix itself.
 
 ## Waves and parallelism
-- Tasks in a milestone are grouped into **waves**. A task's `depends_on` must all be `done` before it starts.
-- All ready tasks in the same wave run **in parallel**, one worker each.
-- **Each worker runs in its own git worktree** (`isolation: "worktree"`) and commits on its own branch. Parallel work never collides; the orchestrator merges the branches after review.
-- Each card's `owns` lists the paths it may change. Cards in the same wave must not own overlapping paths. This keeps merges clean. Shared files (e.g. `pnpm-lock.yaml`) are regenerated by the orchestrator after merging (`pnpm install`).
+- `depends_on` must all be `done` before a card starts. Cards whose dependencies are done run **in parallel**, one sub-agent each.
+- **Each sub-agent runs in its own git worktree** (`isolation: "worktree"`) and commits on its own branch.
+- Cards that can run at the same time must not have overlapping `owns`. Shared generated files (e.g. `pnpm-lock.yaml`) are regenerated by the orchestrator after merging (`pnpm install`).
 
-## Review checklist (orchestrator)
-Review the **diff and the report**, not the whole repo:
-1. Run the card's acceptance commands yourself; all must pass.
-2. Diff stays inside `owns`; nothing out of scope.
-3. Follows `docs/07-engineering/coding-standards.md` (names, small units, minimal *why*-comments, no hard-coded strings).
-4. Tests cover the new behavior; no test was deleted or weakened.
-5. Report is complete: deviations and follow-ups are noted.
-
-A fix request lists numbered, concrete changes with file paths, e.g. *"1. `apps/kids/src/features/world-map/IslandCard.tsx`: move the progress logic into `useIslandProgress`. 2. Add a test for the locked state."*
+## Review checklist (orchestrator, per build card)
+1. Report present; static checks passed (rerun them only if the report is unclear).
+2. `git diff <base>...<branch> --stat` stays inside `owns`.
+3. Spot-check the main files against the card (names, structure, no hard-coded strings or colors, minimal *why*-comments).
+4. The tests listed in the card were written (they run at the gate).
 
 ## Commits and merges
-- Worker commit: `task(M0-03): add lesson-schema v1 with validator` (plus the co-author trailer if used).
-- The orchestrator merges each reviewed branch into the milestone branch (`milestone/m0`), runs the full checks, then sets the task to `done`.
-- When a milestone is complete: open a PR `milestone/mN → main`.
+- Sub-agent commit: `task(M0-03): add lesson-schema v1 with validator`.
+- The orchestrator merges reviewed branches into `milestone/mN`. When the milestone is complete: PR `milestone/mN → main`.
 
 ## Handoff (any agent, any time)
 1. Read `AGENTS.md`, then `docs/08-delivery/status.md`.
-2. Run `python .claude/skills/orchestrate/scripts/tasks.py ready` to see what can start now.
-3. Open only the task cards you will work on. Each card lists the exact docs and files it needs.
+2. Run `python .claude/skills/orchestrate/scripts/tasks.py ready`.
+3. Open only the cards you will work on.
 
 ## Planning depth
-- The **current milestone** always has full, detailed task cards.
-- Later milestones have a task list in `roadmap-tasks.md` (ID, title, dependencies, wave, model). They become detailed cards **at the start of that milestone**, because their details depend on what earlier milestones built. This avoids writing plans that go stale.
+The current milestone has full Haiku-ready cards. Later milestones are rows in `roadmap-tasks.md` and become cards at the start of their milestone.

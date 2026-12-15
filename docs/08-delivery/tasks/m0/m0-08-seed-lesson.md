@@ -8,6 +8,8 @@ related:
   - 03-content/lesson-pack-format.md
 id: M0-08
 milestone: M0
+feature: M0-FB
+type: build
 wave: 3
 depends_on: [M0-03]
 model: haiku
@@ -17,28 +19,60 @@ owns: [content/]
 # M0-08 Seed lesson
 
 ## Goal
-One valid sample lesson pack in `content/seed`, plus a command that validates every seed lesson. This proves the schema works on real files and gives M2 something to load.
+One valid sample lesson in `content/seed`, plus `pnpm --filter content validate`, which checks every seed lesson against the schema.
 
-## Context (read only these)
-- `docs/03-content/lesson-pack-format.md` (example lesson)
-- `packages/lesson-schema/src/index.ts` (from M0-03): `validateLessonPack`
+## Files
+| File | Purpose |
+|---|---|
+| `content/package.json` | Workspace package `content` |
+| `content/tsconfig.json` | Extends the base config |
+| `content/seed/lang-alpha-01/lesson.json` | Sample lesson |
+| `content/scripts/validate-seed.ts` | Validator CLI |
 
 ## Steps
-1. `content/seed/lang-alpha-01/lesson.json`: based on the doc example, with 3 activities (`listen-and-pick` ×2, `tap-choice` ×1), EN + VI text, curriculum tags. Audio/image file names may point to files that don't exist yet.
-2. `content/package.json` (`"name": "content"`, private) with dependency `@dreamylearn/lesson-schema` (`workspace:*`) and script `validate` → `scripts/validate-seed.ts`, run with `tsx`.
-3. `scripts/validate-seed.ts`: finds every `content/seed/*/lesson.json`, validates it, prints only failures, and exits 1 on any failure. Prints `OK: N lessons valid` on success.
+1. **`content/package.json`**: `{ "name": "content", "private": true, "type": "module", "scripts": { "validate": "tsx scripts/validate-seed.ts", "typecheck": "tsc --noEmit" } }`. Then `pnpm --filter content add @dreamylearn/lesson-schema@workspace:*` and `pnpm --filter content add -D tsx typescript @types/node`.
+2. **`content/tsconfig.json`**: `{ "extends": "../tsconfig.base.json", "compilerOptions": { "types": ["node"] }, "include": ["scripts"] }`
+3. **`lesson.json`**: copy the example in `docs/03-content/lesson-pack-format.md` § Example (remove the `//` comment line), then make it 3 activities:
+   - `a1` listen-and-pick (as in the doc, correct = B)
+   - `a2` listen-and-pick: same shape, target audio `letter-d-emma.webm`, choices C, D (correct), E
+   - `a3` tap-choice: prompt `{ "en": "Which one is the letter A?", "vi": "Đâu là chữ A?" }`, choices A (correct), E, C, same feedback; no `targetAudio`
+   Keep the `curriculum` array; set the vn-gdpt-2018 `code` to `"english-g1-letters"`.
+4. **`scripts/validate-seed.ts`**
+```ts
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { validateLessonPack } from '@dreamylearn/lesson-schema';
 
-## Acceptance criteria
-- [ ] `pnpm --filter content validate` prints `OK: 1 lessons valid`
-- [ ] Breaking the JSON (e.g. removing the correct choice) makes it exit 1 with a clear message (check, then revert)
-- [ ] `pnpm format:check` exits 0
+const SEED_DIR = join(import.meta.dirname, '..', 'seed');
+const lessonFolders = readdirSync(SEED_DIR, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+let failures = 0;
+for (const folder of lessonFolders) {
+  const file = join(SEED_DIR, folder.name, 'lesson.json');
+  const result = validateLessonPack(JSON.parse(readFileSync(file, 'utf8')));
+  if (!result.ok) {
+    failures += 1;
+    console.error(`✗ ${folder.name}\n  ${result.errors.join('\n  ')}`);
+  }
+}
+if (failures > 0) process.exit(1);
+console.log(`OK: ${lessonFolders.length} lessons valid`);
+```
+
+## Tests to write
+None as unit tests; gate M0-TB runs the validator on a valid and a deliberately broken copy.
+
+## Static checks (all must pass)
+- `pnpm install` → exit 0
+- `pnpm --filter content typecheck` → exit 0
+- `pnpm --filter content validate` → prints `OK: 1 lessons valid`
+- `pnpm format:check` → exit 0
 
 ## Out of scope
-- Real media files, more lessons (M2-15).
+Real media files, more lessons (M2-15).
 
-## Report (filled in by the worker)
+## Report (filled in by the sub-agent)
 - **Summary:**
 - **Files changed:**
-- **Checks run + results:**
+- **Static checks + results:**
 - **Deviations from the card:**
-- **Follow-ups / notes for the next agent:**
+- **Notes for the next agent:**

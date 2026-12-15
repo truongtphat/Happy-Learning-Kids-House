@@ -8,9 +8,11 @@ related:
   - 08-delivery/roadmap-tasks.md
 id: M0-12
 milestone: M0
-wave: 5
-depends_on: [M0-01, M0-02, M0-03, M0-04, M0-05, M0-06, M0-07, M0-08, M0-09, M0-10]
-model: opus
+feature: M0-REVIEW
+type: review
+wave: 6
+depends_on: [M0-TA, M0-TB, M0-TC, M0-TD]
+model: main
 owns: [docs/05-policies/security.md]
 ---
 
