@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TA Feature A tests: workspace and API"
-status: todo
+status: in-progress
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md

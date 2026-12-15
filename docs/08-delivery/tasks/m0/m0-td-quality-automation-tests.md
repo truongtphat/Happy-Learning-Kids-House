@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TD Feature D tests: CI commands and git hooks"
-status: todo
+status: in-progress
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
