@@ -50,8 +50,8 @@ Follow **`m0-06-kids-app-shell.md`** steps 1–10 and 13 with these differences 
 Auth, lesson editor, API calls (M4).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Built the `admin` ("DreamyLearn Studio") desktop shell in `apps/admin/`: Vite + React + Router + i18next (EN default, VI), Tailwind with the shared `@dreamylearn/ui` theme, a `DashboardScreen` with the studio title, empty state and language toggle. No PWA, no service worker, no offline cache.
+- **Files changed:** `apps/admin/package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `vitest.setup.ts`, `src/main.tsx`, `src/index.css`, `src/app/App.tsx`, `src/shared/i18n/i18n.ts`, `src/locales/en.json`, `src/locales/vi.json`, `src/features/dashboard/DashboardScreen.tsx`, plus the three test files (`DashboardScreen.test.tsx`, `src/locales/locales.test.ts`, written, not run); `pnpm-lock.yaml`.
+- **Static checks + results:** `pnpm install` exit 0 · `pnpm --filter admin typecheck` exit 0 · `pnpm --filter admin build` exit 0, no `dist/sw.js` · `pnpm lint` exit 0 · `pnpm format:check` exit 0.
+- **Deviations from the card:** `index.html` title is "DreamyLearn Studio" and adds `<meta name="robots" content="noindex">` (internal tool). `main.tsx` loads Nunito only (no Fredoka, as the card says), so headings fall back to the theme's `ui-rounded, system-ui` stack. The Vite config omits the PWA plugin, and the `.size-limit.json`, icons and `size` script were skipped per the table.
+- **Notes for the next agent:** Shell build output is about 118 KB gzipped JS, but no budget applies to admin. The kids shell (M0-06) was not on this branch, so the admin setup was built from its steps directly. Reconcile the shared pieces (i18n module, locale parity test) if M0-06 changes them.
