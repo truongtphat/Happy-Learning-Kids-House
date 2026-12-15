@@ -144,8 +144,14 @@ Import `../../shared/i18n/i18n` in the component tests so i18n is initialized.
 Map, lessons, Dexie, TanStack Query, Zustand (M2).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built the kids PWA shell in `apps/kids`: Vite + React + Tailwind, react-router, i18next EN/VI with saved language, one welcome screen using `@dreamylearn/ui` Button, PWA manifest and service worker, placeholder icons. Tests written, not run.
+- **Files changed:** everything listed in the card's Files table under `apps/kids/`, plus `pnpm-lock.yaml` (from `pnpm add`). Icons were generated with a stdlib-only Python script and are committed as PNG output.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm install`: exit 0
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm --filter kids build`: exit 0, `apps/kids/dist/sw.js` exists
+  - `pnpm --filter kids size`: 117.06 kB gzipped, within the 150 kB limit
+  - `pnpm lint`: exit 0 (after `eslint --fix` import sorting in two test/setup files)
+  - `pnpm format:check`: exit 0 (after `prettier --write` on four kids files)
+- **Deviations from the card:** Lint and Prettier auto-fixes reformatted `WelcomeScreen.test.tsx`, `WelcomeScreen.tsx`, `index.css`, `.size-limit.json` and `vitest.setup.ts` (import order and line wrapping only, no rule changes). `pnpm install` reported ignored build scripts for `esbuild`; the build still succeeded.
+- **Notes for the next agent:** The test files were not run (per the card); gate M0-TC runs them. Bundle is 117 kB gzipped, leaving headroom for M2 code. The root `README.md` and other docs were not touched.
