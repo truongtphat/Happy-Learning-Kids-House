@@ -1,0 +1,72 @@
+---
+category: engineering
+title: "Testing & safe refactoring"
+status: decided
+updated: 2026-12-15
+related:
+  - 07-engineering/coding-standards.md
+  - 04-architecture/overview.md
+---
+
+# Testing & safe refactoring
+
+**Goal:** we can refactor freely to make code cleaner and more reusable, **while existing behavior keeps working exactly as before**. Tests are the safety net that makes this possible.
+
+## 1. Test levels
+
+| Level | What it checks | Tools | Amount |
+|---|---|---|---|
+| **Unit** | Pure logic: scoring, voice fallback, sync merge, schema validation, mappers | Vitest (TS), xUnit (.NET) | Many, fast |
+| **Component** | A component renders and reacts to the user correctly | Vitest + React Testing Library | For every shared/UI component and activity template |
+| **Integration** | API endpoints with a real database; offline queue + sync together | `WebApplicationFactory` + Testcontainers (PostgreSQL); Vitest + fake IndexedDB | For every endpoint and critical flow |
+| **End-to-end** | Real user journeys in a browser | Playwright (incl. offline mode and slow-network throttling) | A few critical journeys only |
+
+### Must always be covered (critical paths)
+1. Lesson flow: open lesson → answer → feedback → stars → completion.
+2. **Offline:** play a whole lesson in airplane mode; progress survives a reload.
+3. **Sync:** idempotent events, `best_stars = max`, no lost or duplicated progress.
+4. **Voice fallback:** chosen voice → same accent → any voice → text.
+5. Lesson-pack schema validation (valid passes, invalid is rejected with a clear error).
+6. Auth and parent gate: a child can't reach parent-only screens.
+7. EN/VI switching: no missing translation keys.
+
+## 2. How to write tests
+- **Test behavior, not implementation.** Assert what the user or caller sees, not private details. Then refactoring doesn't break tests needlessly.
+- **One behavior per test**, named as a sentence: `it('keeps the best stars when a lesson is replayed')`.
+- **Arrange, act, assert** structure. No logic (loops, ifs) inside tests.
+- **Deterministic:** no real time, randomness or network. Inject a clock and use fakes.
+- **Shared test helpers** (builders such as `buildLessonPack()`, `buildChildProfile()`) live in a `testing/` folder per app or package and are reused across tests.
+- In components, query by role or label text (what a child or screen reader perceives), not by CSS classes.
+
+## 3. Coverage targets
+| Area | Target |
+|---|---|
+| Pure logic (scoring, sync merge, voice resolution, validation) | ~100% of branches |
+| Shared packages (`packages/*`) | ≥ 90% lines |
+| Feature code overall | ≥ 80% lines |
+| E2E | All critical paths above |
+
+Coverage is a guide, not a goal: a meaningful test beats a high number.
+
+## 4. Safe refactoring process
+
+Use this whenever code is moved, renamed, split or extracted into something reusable:
+
+1. **Check the safety net.** Run all tests; they must be green before you start.
+2. **Add missing tests first.** If the code you're about to change isn't well tested, write *characterization tests* that lock in its current behavior, and commit them on their own.
+3. **Refactor in small steps.** Run the tests after each step. Never mix a refactor with a behavior change or new feature.
+4. **Keep the public contract.** The inputs and outputs of a feature's public API (or an API endpoint) don't change during a refactor. If they must change, that's a feature change: update the docs and the decision log.
+5. **Run everything again.** Unit, integration, E2E, typecheck, lint and bundle-size checks must all pass.
+6. **Separate commits:** `test: lock behavior of X` → `refactor: extract X into packages/ui` → (later, if needed) `feat: ...`.
+
+### When to extract something reusable
+- The same logic or UI appears in 2–3 places → extract it to the right shared location (see [coding standards](coding-standards.md#where-reusable-code-lives)).
+- Move the existing tests along with it; add tests for every caller variation.
+- Replace the old copies one at a time, running the tests after each replacement.
+
+## 5. Definition of done
+A change is done only when:
+- [ ] New behavior has tests; changed behavior has updated tests.
+- [ ] **All existing tests pass**; no test was deleted or weakened just to make CI green.
+- [ ] Lint, typecheck and format are clean; the kids-app bundle is within budget.
+- [ ] Docs are updated if a decision, contract or format changed.

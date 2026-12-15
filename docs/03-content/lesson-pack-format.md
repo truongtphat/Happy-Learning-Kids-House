@@ -1,0 +1,67 @@
+---
+category: content
+title: "Lesson pack format"
+status: draft
+updated: 2026-12-15
+related:
+  - 03-content/audio-and-voices.md
+  - 03-content/curriculum.md
+  - 04-architecture/overview.md
+---
+
+# Lesson pack format (draft, schema v1)
+
+A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `packs/{lessonId}/v{n}/`. The pack holds `lesson.json` plus its images and audio. The source of truth for the format is `packages/lesson-schema` (JSON Schema + TS types), validated in the CMS, the API and the player.
+
+## Example
+
+```jsonc
+// packs/{lessonId}/v3/lesson.json
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-alpha-01",
+  "island": "language",
+  "level": 1,
+  "objective": { "en": "Recognize letters A–E", "vi": "Nhận biết chữ A–E" },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    { "framework": "cambridge-yle", "level": "pre-a1-starters", "code": "alphabet" },
+    { "framework": "vn-gdpt-2018", "subject": "english", "grade": 1, "code": "TBD" }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "listen-and-pick",
+      "prompt": { "en": "Tap the letter you hear", "vi": "Chạm vào chữ con nghe thấy" },
+      "promptAudio": {
+        "en": { "voice-emma-gb": "a1-prompt-en-emma.webm", "voice-jack-us": "a1-prompt-en-jack.webm" },
+        "vi": { "voice-lan-vi": "a1-prompt-vi-lan.webm" }
+      },
+      "targetAudio": { "en": { "voice-emma-gb": "letter-b-emma.webm" } },
+      "choices": [
+        { "id": "c1", "image": "letter-a.webp", "label": "A" },
+        { "id": "c2", "image": "letter-b.webp", "label": "B", "correct": true },
+        { "id": "c3", "image": "letter-c.webp", "label": "C" }
+      ],
+      "feedback": {
+        "correct": { "en": "Great job!", "vi": "Giỏi quá!" },
+        "retry":   { "en": "Let's try again!", "vi": "Mình thử lại nhé!" }
+      }
+    }
+  ],
+  "rewards": { "stars": 3, "xp": 20 }
+}
+```
+
+- Audio is keyed by **voice id** from the [voice catalog](audio-and-voices.md), so the player can apply the user's choice and fallback order.
+- The pack manifest lists files per language and voice, so a device downloads **only the variants it needs**.
+- Size budget: ≤ 800 KB per pack (typically 300–500 KB) for one language and voice.
+
+## MVP activity templates (reusable across islands)
+1. **listen-and-pick**: hear a word, letter or number and tap the right picture
+2. **tap-choice**: a question with 2–4 picture or text choices
+3. **drag-match**: drag items onto matching targets (word↔picture, number↔dots)
+4. **count-objects**: count items and pick or enter the number
+5. **sequence**: put 3–5 items in order (letters, numbers, story steps)
+
+New content means new data, not new code. Add a template only when a lesson truly needs one.
