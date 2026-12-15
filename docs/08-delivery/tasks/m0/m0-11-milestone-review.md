@@ -27,7 +27,8 @@ Close M0 cleanly and make M1 ready to execute.
 1b. Visual check of the kids shell with the `ux-review` skill at 375 / 820 / 1180 / 1366 px, plus an offline reload.
 2. Collect the "Follow-ups" from every M0 card report; turn real ones into cards or backlog rows.
 3. Update docs that changed during M0 (e.g. tech-stack versions) and the decision log.
-4. Run the `skill-upkeep` milestone review.
+4. Run the `skill-upkeep` milestone review and the `project-rules` milestone check (`check_rules.py`).
+4b. Cleanup: `python .claude/skills/orchestrate/scripts/cleanup.py`, review, then `--apply`; delete any leftover unmerged WIP branches that are superseded.
 5. Write Haiku-ready M1 cards (`tasks/m1/`): build cards + one test gate per feature (see `task-template.md`), and update `status.md`.
 6. Open a PR `milestone/m0 → main` and summarize it for the user.
 

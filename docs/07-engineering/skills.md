@@ -25,8 +25,9 @@ related:
 | `project-docs` | Create/update docs, log decisions, close open questions | `scripts/check_docs.py`: validates front-matter, index and links | 2026-12-15 |
 | `brand-art` | AI art prompts for Nunu and other brand art, image review checklist, versioning | – | 2026-12-15 |
 | `safe-refactor` | Behavior-preserving refactors and extracting reusable code, behind tests | – | 2026-12-15 |
+| `project-rules` | Capture a new or changed user rule: topic doc, one line in `AGENTS.md`, decision log, propagate to skills/cards/checks; milestone check | `scripts/check_rules.py`: `AGENTS.md` ≤ 80 lines, referenced paths and skills exist, every skill is in this registry | 2026-12-15 |
 | `skill-upkeep` | Spot, create, update and retire skills; milestone review | – | 2026-12-15 |
-| `orchestrate` | Main agent: write Haiku-ready cards, run parallel Haiku builders and test gates, diagnose failures, merge, update status | `scripts/tasks.py`: `status`, `ready`, `set` | 2026-12-15 |
+| `orchestrate` | Main agent: write Haiku-ready cards, run parallel Haiku builders and test gates, diagnose failures, merge, update status | `scripts/tasks.py` (status/ready/set), `scripts/cleanup.py` (milestone cleanup, dry run by default) | 2026-12-15 |
 | `security-review` | Secret/dependency scans and policy review at every milestone end | `scripts/security_scan.py`: gitleaks (or fallback pattern scan of files + full history), tracked secret files, pnpm audit, dotnet vulnerable packages | 2026-12-15 |
 | `ux-review` | Build or review child UI: responsive phone/iPad/desktop, calm palette, targets, text, navigation, accessibility | (backlog: `contrast_check` script in M1-04) | 2026-12-15 |
 | `run-task` | Haiku builder: execute one build card, write its tests (not run), pass static checks, report, commit | – | 2026-12-15 |

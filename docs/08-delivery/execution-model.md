@@ -76,6 +76,11 @@ todo ──► in-progress ──► review ──► done
 - Sub-agent commit: `task(M0-03): add lesson-schema v1 with validator`.
 - The orchestrator merges reviewed branches into `milestone/mN`. When the milestone is complete: PR `milestone/mN → main`.
 
+## Temporary files and milestone cleanup
+- **Where temp files go:** throwaway scripts, outputs and notes go in the agent's scratchpad or OS temp folder, never in the repo. Test-gate scratch (e.g. `tmp/*` branches, broken-copy folders) is deleted by the gate itself.
+- **Clean up at every milestone end** (milestone review card): `python .claude/skills/orchestrate/scripts/cleanup.py` (dry run), check the list, then `--apply`. It removes merged agent worktrees and branches (`worktree-agent-*`, `tmp/*`) and build/test artifacts (`coverage/`, `test-results/`, `TestResults/`, `dev-dist/`, `*.log`). It keeps anything unmerged, uncommitted or still in use; review and delete those by hand only if they are truly abandoned.
+- Run it only when no sub-agents are running.
+
 ## Handoff (any agent, any time)
 1. Read `AGENTS.md`, then `docs/08-delivery/status.md`.
 2. Run `python .claude/skills/orchestrate/scripts/tasks.py ready`.

@@ -3,6 +3,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+
 DOCS = Path(__file__).resolve().parents[4] / "docs"
 CATEGORIES = {"index", "ideas", "product", "brand", "content", "architecture",
               "policies", "decisions", "engineering", "delivery"}

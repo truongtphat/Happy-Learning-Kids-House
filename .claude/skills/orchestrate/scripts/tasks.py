@@ -8,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+
 TASKS = Path(__file__).resolve().parents[4] / "docs" / "08-delivery" / "tasks"
 STATUSES = {"todo", "in-progress", "review", "done", "blocked"}
 

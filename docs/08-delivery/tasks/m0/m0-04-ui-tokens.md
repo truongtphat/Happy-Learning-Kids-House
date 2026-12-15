@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-04 UI package: tokens and Button"
-status: todo
+status: in-progress
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md

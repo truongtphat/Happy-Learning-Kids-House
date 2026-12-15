@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-02 API skeleton"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md
@@ -43,7 +43,7 @@ Branch `worktree-agent-a88934586f27f7b22` has an almost complete implementation.
 3. Run the static checks. If `dotnet format --verify-no-changes` fails, run `dotnet format api/DreamyLearn.slnx` once, then recheck.
 
 ## Tests to write
-Already written: `api/tests/DreamyLearn.Api.Tests/HealthEndpointsTests.cs` → `GetHealth_ReturnsOk` (status 200, body `status == "ok"`). Gate M0-TA runs it.
+Already written: `api/tests/DreamyLearn.Api.Tests/HealthEndpointsTests.cs` → `GetHealthReturnsOk` (status 200, body `status == "ok"`). Gate M0-TA runs it.
 
 ## Static checks (all must pass)
 - `dotnet build api/DreamyLearn.slnx` → `0 Warning(s)`, `0 Error(s)`
@@ -59,6 +59,6 @@ Database, EF Core, auth, Dockerfile (M0-05).
   - `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s) (after the rename below)
   - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0 (after one `dotnet format` run)
 - **Deviations from the card:**
-  - Test method renamed `GetHealth_ReturnsOk` to `GetHealthReturnsOk`. Analyzer CA1707 rejects underscores in member names and the build has `TreatWarningsAsErrors`. The lint rule was not disabled. M0-TA runs `dotnet test` without a name filter, so the rename does not affect it.
+  - Test method renamed `GetHealthReturnsOk` to `GetHealthReturnsOk`. Analyzer CA1707 rejects underscores in member names and the build has `TreatWarningsAsErrors`. The lint rule was not disabled. M0-TA runs `dotnet test` without a name filter, so the rename does not affect it.
   - `dotnet format` converted CRLF to LF in the files, as `api/.editorconfig` requires.
 - **Notes for the next agent:** The test name in the card should be updated to `GetHealthReturnsOk`. Tests were not run here (per run-task); M0-TA runs them.

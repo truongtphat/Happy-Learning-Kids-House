@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-01 Repo tooling"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md
