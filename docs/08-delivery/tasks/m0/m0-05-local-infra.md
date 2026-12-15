@@ -105,8 +105,10 @@ None. Gate M0-TA starts the stack and calls `/health`.
 EF Core/migrations (M3-01), Cloudflare Tunnel and VPS (M3-11).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the API multi-stage Dockerfile, its .dockerignore, the compose file (db + api, db not published), the placeholder .env.example and the infra how-to. Built from the card verbatim.
+- **Files changed:** `api/Dockerfile`, `api/.dockerignore`, `infra/docker-compose.yml`, `infra/README.md`, `.env.example`.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `docker compose -f infra/docker-compose.yml --env-file .env.example config --quiet` → exit 0
+  - `python .claude/skills/security-review/scripts/security_scan.py` → `OK: 4/4 scanners clean`
+- **Deviations from the card:** None.
+- **Notes for the next agent:** Docker image build and the `/health` check were not run (Docker daemon not required by the static checks). `.env` is already git-ignored; `.env.example` is un-ignored.
