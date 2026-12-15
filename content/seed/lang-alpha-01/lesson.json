@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-alpha-01",
+  "island": "language",
+  "level": 1,
+  "objective": { "en": "Recognize letters A–E", "vi": "Nhận biết chữ A–E" },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    { "framework": "cambridge-yle", "level": "pre-a1-starters", "code": "alphabet" },
+    { "framework": "vn-gdpt-2018", "subject": "english", "grade": 1, "code": "english-g1-letters" }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "listen-and-pick",
+      "prompt": { "en": "Tap the letter you hear", "vi": "Chạm vào chữ con nghe thấy" },
+      "promptAudio": {
+        "en": {
+          "voice-emma-gb": "a1-prompt-en-emma.webm",
+          "voice-jack-us": "a1-prompt-en-jack.webm"
+        },
+        "vi": { "voice-lan-vi": "a1-prompt-vi-lan.webm" }
+      },
+      "targetAudio": { "en": { "voice-emma-gb": "letter-b-emma.webm" } },
+      "choices": [
+        { "id": "c1", "image": "letter-a.webp", "label": "A" },
+        { "id": "c2", "image": "letter-b.webp", "label": "B", "correct": true },
+        { "id": "c3", "image": "letter-c.webp", "label": "C" }
+      ],
+      "feedback": {
+        "correct": { "en": "Great job!", "vi": "Giỏi quá!" },
+        "retry": { "en": "Let's try again!", "vi": "Mình thử lại nhé!" }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": { "en": "Tap the letter you hear", "vi": "Chạm vào chữ con nghe thấy" },
+      "promptAudio": {
+        "en": {
+          "voice-emma-gb": "a2-prompt-en-emma.webm",
+          "voice-jack-us": "a2-prompt-en-jack.webm"
+        },
+        "vi": { "voice-lan-vi": "a2-prompt-vi-lan.webm" }
+      },
+      "targetAudio": { "en": { "voice-emma-gb": "letter-d-emma.webm" } },
+      "choices": [
+        { "id": "c1", "image": "letter-c.webp", "label": "C" },
+        { "id": "c2", "image": "letter-d.webp", "label": "D", "correct": true },
+        { "id": "c3", "image": "letter-e.webp", "label": "E" }
+      ],
+      "feedback": {
+        "correct": { "en": "Great job!", "vi": "Giỏi quá!" },
+        "retry": { "en": "Let's try again!", "vi": "Mình thử lại nhé!" }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": { "en": "Which one is the letter A?", "vi": "Đâu là chữ A?" },
+      "choices": [
+        { "id": "c1", "image": "letter-a.webp", "label": "A", "correct": true },
+        { "id": "c2", "image": "letter-e.webp", "label": "E" },
+        { "id": "c3", "image": "letter-c.webp", "label": "C" }
+      ],
+      "feedback": {
+        "correct": { "en": "Great job!", "vi": "Giỏi quá!" },
+        "retry": { "en": "Let's try again!", "vi": "Mình thử lại nhé!" }
+      }
+    }
+  ],
+  "rewards": { "stars": 3, "xp": 20 }
+}
