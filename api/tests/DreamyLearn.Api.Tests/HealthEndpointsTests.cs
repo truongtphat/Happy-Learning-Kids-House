@@ -9,7 +9,7 @@ public sealed class HealthEndpointsTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
     [Fact]
-    public async Task GetHealth_ReturnsOk()
+    public async Task GetHealthReturnsOk()
     {
         using var client = factory.CreateClient();
 

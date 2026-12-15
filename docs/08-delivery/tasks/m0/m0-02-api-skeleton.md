@@ -53,8 +53,12 @@ Already written: `api/tests/DreamyLearn.Api.Tests/HealthEndpointsTests.cs` → `
 Database, EF Core, auth, Dockerfile (M0-05).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Merged WIP branch `worktree-agent-a88934586f27f7b22` into the worktree; API skeleton builds clean. Fixed a CA1707 build error and the CRLF/LF format failure.
+- **Files changed:** `api/tests/DreamyLearn.Api.Tests/HealthEndpointsTests.cs` (test renamed), `api/src/DreamyLearn.Api/Features/Health/HealthEndpoints.cs` and `api/src/DreamyLearn.Api/Program.cs` (line endings only, from `dotnet format`). `appsettings*.json` checked: logging only, no secrets.
 - **Static checks + results:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s) (after the rename below)
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0 (after one `dotnet format` run)
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - Test method renamed `GetHealth_ReturnsOk` to `GetHealthReturnsOk`. Analyzer CA1707 rejects underscores in member names and the build has `TreatWarningsAsErrors`. The lint rule was not disabled. M0-TA runs `dotnet test` without a name filter, so the rename does not affect it.
+  - `dotnet format` converted CRLF to LF in the files, as `api/.editorconfig` requires.
+- **Notes for the next agent:** The test name in the card should be updated to `GetHealthReturnsOk`. Tests were not run here (per run-task); M0-TA runs them.
