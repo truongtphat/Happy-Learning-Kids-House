@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TC Feature C tests: kids and admin app shells"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
@@ -54,3 +54,5 @@ TestingLibraryElementError: Unable to find an accessible element with the role "
 The screen rendered in Vietnamese (heading "Xin chào, nhà thám hiểm!") and shows a button named "English", not "Tiếng Việt". The test's expected button label does not match the rendered state. Test not changed (runner rule); needs fixing by the builder or the test author.
 
 Test runners **never change code or config**: only run, observe, report.
+
+**Orchestrator follow-up (2026-12-15):** #1 failed because the i18n singleton kept Vietnamese between tests. Fixed in `apps/{kids,admin}/vitest.setup.ts` (reset language before each test). Rerun: kids 4/4, admin 3/3 pass. Gate passed.
