@@ -34,7 +34,14 @@ Repo root, branch `milestone/m0`, `pnpm install` done.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1 | PASS | 8 tests passed (lesson-schema) |
+| 2 | PASS | typecheck exit 0; build wrote `dist/lesson-pack.schema.json`, valid JSON |
+| 3 | PASS | 6 tests passed (ui) |
+| 4 | PASS | typecheck exit 0 |
+| 5 | PASS | `OK: 1 lessons valid` |
+| 6 | PASS | exit 1; `exactly one correct choice` reported for activities 0, 1, 2; `zz-broken` deleted |
+| 7 | PASS | prints `18` |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:** none.
 
 Test runners **never change code or config**: only run, observe, report.
