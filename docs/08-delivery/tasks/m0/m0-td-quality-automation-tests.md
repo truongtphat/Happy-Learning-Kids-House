@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TD Feature D tests: CI commands and git hooks"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
@@ -66,3 +66,5 @@ README.md: broken link: missing-doc.md
 Likely cause: the lefthook `docs` glob `{docs/**/*.md,.claude/skills/**/*.md}` does not match staged `docs/README.md`.
 
 Test runners **never change code or config**: only run, observe, report.
+
+**Orchestrator follow-up (2026-12-15):** #7 failed because the lefthook `docs` glob `docs/**/*.md` doesn't match top-level files such as `docs/README.md`. Changed it to `*.md` (the check scans every doc anyway). Rerun of #7: commit blocked with `broken link: missing-doc.md`. Gate passed.

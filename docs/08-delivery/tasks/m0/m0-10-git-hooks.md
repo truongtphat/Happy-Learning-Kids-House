@@ -67,7 +67,7 @@ pre-commit:
       run: dotnet format api/DreamyLearn.slnx --include {staged_files}
       stage_fixed: true
     docs:
-      glob: "{docs/**/*.md,.claude/skills/**/*.md}"
+      glob: "*.md"
       run: python .claude/skills/project-docs/scripts/check_docs.py
 ```
 4. Run `pnpm install` (this installs the hooks through `prepare`).
