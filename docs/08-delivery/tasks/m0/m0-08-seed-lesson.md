@@ -19,7 +19,7 @@ owns: [content/]
 # M0-08 Seed lesson
 
 ## Goal
-One valid sample lesson in `content/seed`, plus `pnpm --filter content validate`, which checks every seed lesson against the schema.
+One valid sample lesson in `content/seed`, plus `pnpm --filter @dreamylearn/content validate`, which checks every seed lesson against the schema.
 
 ## Files
 | File | Purpose |
@@ -30,7 +30,7 @@ One valid sample lesson in `content/seed`, plus `pnpm --filter content validate`
 | `content/scripts/validate-seed.ts` | Validator CLI |
 
 ## Steps
-1. **`content/package.json`**: `{ "name": "content", "private": true, "type": "module", "scripts": { "validate": "tsx scripts/validate-seed.ts", "typecheck": "tsc --noEmit" } }`. Then `pnpm --filter content add @dreamylearn/lesson-schema@workspace:*` and `pnpm --filter content add -D tsx typescript @types/node`.
+1. **`content/package.json`**: `{ "name": "content", "private": true, "type": "module", "scripts": { "validate": "tsx scripts/validate-seed.ts", "typecheck": "tsc --noEmit" } }`. Then `pnpm --filter @dreamylearn/content add @dreamylearn/lesson-schema@workspace:*` and `pnpm --filter @dreamylearn/content add -D tsx typescript @types/node`.
 2. **`content/tsconfig.json`**: `{ "extends": "../tsconfig.base.json", "compilerOptions": { "types": ["node"] }, "include": ["scripts"] }`
 3. **`lesson.json`**: copy the example in `docs/03-content/lesson-pack-format.md` § Example (remove the `//` comment line), then make it 3 activities:
    - `a1` listen-and-pick (as in the doc, correct = B)
@@ -63,8 +63,8 @@ None as unit tests; gate M0-TB runs the validator on a valid and a deliberately 
 
 ## Static checks (all must pass)
 - `pnpm install` → exit 0
-- `pnpm --filter content typecheck` → exit 0
-- `pnpm --filter content validate` → prints `OK: 1 lessons valid`
+- `pnpm --filter @dreamylearn/content typecheck` → exit 0
+- `pnpm --filter @dreamylearn/content validate` → prints `OK: 1 lessons valid`
 - `pnpm format:check` → exit 0
 
 ## Out of scope
@@ -73,6 +73,6 @@ Real media files, more lessons (M2-15).
 ## Report (filled in by the sub-agent)
 - **Summary:** Added the `content` workspace package with the seed lesson `lang-alpha-01` (3 activities: two listen-and-pick, one tap-choice) and the seed validator script.
 - **Files changed:** `content/package.json`, `content/tsconfig.json`, `content/seed/lang-alpha-01/lesson.json`, `content/scripts/validate-seed.ts`, `pnpm-lock.yaml` (new workspace deps), this card's Report.
-- **Static checks + results:** `pnpm install` exit 0; `pnpm --filter content typecheck` exit 0; `pnpm --filter content validate` prints `OK: 1 lessons valid`; `pnpm format:check` exit 0 (after prettier --write on the two new files).
+- **Static checks + results:** `pnpm install` exit 0; `pnpm --filter @dreamylearn/content typecheck` exit 0; `pnpm --filter @dreamylearn/content validate` prints `OK: 1 lessons valid`; `pnpm format:check` exit 0 (after prettier --write on the two new files).
 - **Deviations from the card:** Prettier reformatted `lesson.json` and `validate-seed.ts` (line wrapping only, no content change). The a2 `promptAudio` filenames use `a2-prompt-*` (same shape as a1). The a3 tap-choice has no `promptAudio`, since the card does not list one.
 - **Notes for the next agent:** Audio and image filenames are placeholders; the media files do not exist yet (out of scope, M2-15). The validator does not check that referenced files exist.

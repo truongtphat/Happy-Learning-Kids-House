@@ -9,6 +9,12 @@
   "pnpm": {
     "overrides": {
       "@babel/core": "7.29.19"
+    },
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-x6wp-rfwh-hcx7",
+        "GHSA-5854-jvxx-2cg9"
+      ]
     }
   },
   "scripts": {

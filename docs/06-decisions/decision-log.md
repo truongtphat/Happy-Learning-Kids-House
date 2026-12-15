@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-15 | `pnpm audit` ignores GHSA-x6wp-rfwh-hcx7 and GHSA-5854-jvxx-2cg9 (`package.json` → `pnpm.auditConfig`); workspace package renamed to `@dreamylearn/content` | False positive: pnpm audit treats our `content/` workspace folder as the unrelated npm package `content`, which is not installed. Remove the ignore if that package is ever added | [Security](../05-policies/security.md) |
 | 2026-12-15 | **Skills are judged by evidence**: they keep only steps that agents would otherwise miss. Steps agents already do well are cut, and a line is added only for a mistake that actually happened. Reviewed at each milestone (`skill-upkeep`) | Shorter skills cost fewer tokens and agents follow them more reliably; the M0 Haiku runs showed which steps matter | [Skills](../07-engineering/skills.md#review-notes) |
 | 2026-12-15 | **Temporary files are cleaned up at every milestone end** (`cleanup.py`, dry run first); agents keep throwaway files out of the repo | Keep the repo and disk lean; avoid stale worktrees/branches confusing later agents | [Execution model](../08-delivery/execution-model.md) |
 | 2026-12-15 | **Project rules are maintained with the `project-rules` skill**: full rule in its topic doc, one line in `AGENTS.md` (always loaded), decision-log entry, propagated to skills/cards/checks; checked at each milestone | One source per rule, no drift, low token cost | [Skills](../07-engineering/skills.md) |

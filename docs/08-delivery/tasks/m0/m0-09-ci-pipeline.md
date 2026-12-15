@@ -56,7 +56,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm --filter kids size
-      - run: pnpm --filter content validate
+      - run: pnpm --filter @dreamylearn/content validate
   api:
     runs-on: ubuntu-latest
     steps:
