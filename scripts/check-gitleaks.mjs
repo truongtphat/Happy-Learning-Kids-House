@@ -1,4 +1,3 @@
-/* global console, process */
 import { spawnSync } from 'node:child_process';
 
 const INSTALL_HELP =

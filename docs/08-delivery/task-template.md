@@ -50,6 +50,7 @@ One or two sentences.
 
 ## Static checks (run these, all must pass)
 - `command` → expected result
+- Always include, for any card that changes code or config: `pnpm lint` → exit 0 · `pnpm format:check` → exit 0
 
 ## Out of scope
 - ...

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { validateLessonPack } from '@dreamylearn/lesson-schema';
 
 const SEED_DIR = join(import.meta.dirname, '..', 'seed');
