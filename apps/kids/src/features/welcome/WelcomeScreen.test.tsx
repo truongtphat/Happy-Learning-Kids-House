@@ -2,11 +2,18 @@ import '../../shared/i18n/i18n';
 
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { App } from '../../app/App';
+import { App, appRoutes } from '../../app/App';
 
 describe('WelcomeScreen', () => {
+  it('starts the journey', async () => {
+    render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ['/'] })} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(await screen.findByRole('heading', { name: 'Your world' })).toBeInTheDocument();
+  });
+
   it('shows the English welcome by default', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Hello, Explorer!' })).toBeInTheDocument();

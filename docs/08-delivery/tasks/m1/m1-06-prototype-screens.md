@@ -128,8 +128,21 @@ Render with `render(<RouterProvider router={createMemoryRouter(appRoutes, { init
 Real art, audio, lesson-pack loading, progress saving, bottom navigation, animations (all M2).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built the Welcome → Map → Island → Lesson prototype in `apps/kids` from the M1-09 components, fixtures and placeholder art; routes exported as `appRoutes`; all new strings added to `en.json` and `vi.json`.
+- **Files changed:** `apps/kids/src/shared/fixtures/islands.ts`, `apps/kids/src/shared/ui/ArtPlaceholder.tsx`, `apps/kids/src/features/world-map/WorldMapScreen.tsx` + `.test.tsx`, `apps/kids/src/features/island/IslandScreen.tsx` + `.test.tsx`, `apps/kids/src/features/lesson/LessonScreen.tsx` + `.test.tsx`, `apps/kids/src/features/welcome/WelcomeScreen.tsx` + `.test.tsx` (one test added), `apps/kids/src/app/App.tsx`, `apps/kids/src/locales/en.json`, `apps/kids/src/locales/vi.json`.
 - **Static checks + results:**
+  - `pnpm --filter kids typecheck` → pass (exit 0)
+  - `pnpm --filter kids build` → pass (exit 0)
+  - `pnpm --filter kids size` → pass, 119.98 kB gzipped (limit 150 kB)
+  - `pnpm lint` → pass (exit 0), 1 warning: `react-refresh/only-export-components` on `apps/kids/src/app/App.tsx` (exports `appRoutes`)
+  - `pnpm format:check` → pass
+  - `grep -rEn "#[0-9a-fA-F]{3,6}" apps/kids/src --include=*.tsx` → no output
 - **Deviations from the card:**
+  - Tests were not run (per the card). `WelcomeScreen.test.tsx` gained the `starts the journey` test using `createMemoryRouter(appRoutes)`; existing tests still use `<App />`.
+  - `eslint --fix` and `prettier --write` reformatted the new files (import order, line wrapping). Nothing outside `owns` changed.
+  - `LessonScreen` tile state is computed in a helper (`tileState`) and the Check button handler is inline; no behavior change from the card.
 - **Notes for the next agent:**
+  - `appRoutes` is exported from `App.tsx`, which triggers the react-refresh warning. Moving routes into their own module (e.g. `app/routes.tsx`) would clear it; left as the card specifies.
+  - Strings needing a native-speaker check in `vi.json` (no `// TODO(review-vi)` possible in JSON): all Vietnamese values, notably `island.notFound`, `lesson.retryMessage`, `island.levelLabel_*`, `islands.logic` ("Tư duy").
+  - `IslandCard` from `@dreamylearn/ui` renders the coming-soon label as its own text node, so `getAllByText('Coming soon!')` matches as the card expects.
+  - Lesson "Next" goes back to the island (`navigate(-1)`) as specified; M2 will replace this with real next-level routing.

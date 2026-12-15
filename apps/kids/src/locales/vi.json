@@ -2,6 +2,51 @@
   "welcome": {
     "title": "Xin chào, nhà thám hiểm!",
     "subtitle": "Sẵn sàng học và chơi chưa?",
-    "switchLanguage": "English"
+    "switchLanguage": "English",
+    "start": "Bắt đầu"
+  },
+  "common": {
+    "backToMap": "Về bản đồ"
+  },
+  "nav": {
+    "home": "Trang chính",
+    "back": "Quay lại"
+  },
+  "map": {
+    "title": "Thế giới của em",
+    "artLabel": "Bản đồ các hòn đảo",
+    "stars_one": "{{count}} ngôi sao",
+    "stars_other": "{{count}} ngôi sao",
+    "comingSoon": "Sắp ra mắt!"
+  },
+  "islands": {
+    "language": "Ngôn ngữ",
+    "math": "Toán",
+    "science": "Khoa học",
+    "logic": "Tư duy",
+    "stories": "Truyện"
+  },
+  "levels": {
+    "letters": "Chữ cái",
+    "sounds": "Âm",
+    "words": "Từ",
+    "counting": "Đếm",
+    "adding": "Phép cộng"
+  },
+  "island": {
+    "notFound": "Mình quay lại chọn đảo nhé.",
+    "play": "Chơi",
+    "levelLabel_one": "Cấp {{number}}: {{title}}, {{count}} ngôi sao",
+    "levelLabel_other": "Cấp {{number}}: {{title}}, {{count}} ngôi sao"
+  },
+  "lesson": {
+    "nunuLabel": "Nunu",
+    "prompt": "Đâu là chữ A?",
+    "check": "Kiểm tra",
+    "next": "Tiếp theo",
+    "correct": "Đúng rồi",
+    "tryAgain": "Thử lại",
+    "correctMessage": "Giỏi lắm!",
+    "retryMessage": "Gần đúng rồi! Mình thử lại nhé."
   }
 }

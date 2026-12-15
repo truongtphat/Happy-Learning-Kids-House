@@ -2,6 +2,51 @@
   "welcome": {
     "title": "Hello, Explorer!",
     "subtitle": "Ready to learn and play?",
-    "switchLanguage": "Tiếng Việt"
+    "switchLanguage": "Tiếng Việt",
+    "start": "Start"
+  },
+  "common": {
+    "backToMap": "Back to the map"
+  },
+  "nav": {
+    "home": "Home",
+    "back": "Back"
+  },
+  "map": {
+    "title": "Your world",
+    "artLabel": "Map of the islands",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "comingSoon": "Coming soon!"
+  },
+  "islands": {
+    "language": "Language",
+    "math": "Math",
+    "science": "Science",
+    "logic": "Logic",
+    "stories": "Stories"
+  },
+  "levels": {
+    "letters": "Letters",
+    "sounds": "Sounds",
+    "words": "Words",
+    "counting": "Counting",
+    "adding": "Adding"
+  },
+  "island": {
+    "notFound": "Let's go back and pick an island.",
+    "play": "Play",
+    "levelLabel_one": "Level {{number}}: {{title}}, {{count}} star",
+    "levelLabel_other": "Level {{number}}: {{title}}, {{count}} stars"
+  },
+  "lesson": {
+    "nunuLabel": "Nunu",
+    "prompt": "Which one is the letter A?",
+    "check": "Check",
+    "next": "Next",
+    "correct": "Correct",
+    "tryAgain": "Try again",
+    "correctMessage": "Great job!",
+    "retryMessage": "Almost! Let's try again."
   }
 }
