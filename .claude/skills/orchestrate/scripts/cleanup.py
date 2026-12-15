@@ -26,6 +26,12 @@ def git(*args):
     return result.returncode, result.stdout.strip()
 
 
+def remove_tree(path):
+    # Windows: the extended-length prefix lifts the 260-character limit that deep node_modules paths exceed.
+    target = "\\\\?\\" + str(path.resolve()) if sys.platform == "win32" else str(path)
+    shutil.rmtree(target, ignore_errors=True)
+
+
 def is_merged(ref):
     return git("merge-base", "--is-ancestor", ref, "HEAD")[0] == 0
 
@@ -89,16 +95,24 @@ def main():
         if not apply:
             continue
         if kind == "worktree":
-            git("worktree", "remove", str(path))
+            if git("worktree", "remove", str(path))[0] != 0:
+                remove_tree(path)
+                git("worktree", "prune")
             git("branch", "-d", branch)
         elif kind == "branch":
             git("branch", "-d", branch)
         elif path.is_dir():
-            shutil.rmtree(path)
+            remove_tree(path)
         else:
             path.unlink()
     if apply:
         git("worktree", "prune")
+        registered = {w["path"].resolve() for w in find_worktrees()}
+        worktree_root = ROOT / ".claude" / "worktrees"
+        for leftover in worktree_root.glob("agent-*") if worktree_root.exists() else []:
+            if leftover.resolve() not in registered:
+                remove_tree(leftover)
+                print(f"{'removed' if not leftover.exists() else 'FAILED to remove'} leftover folder: {leftover.name}")
     for line in kept:
         print(f"kept {line}")
     mode = "applied" if apply else "dry run (use --apply to delete)"
