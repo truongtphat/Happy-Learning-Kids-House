@@ -5,7 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { App, appRoutes } from '../../app/App';
+import { App } from '../../app/App';
+import { appRoutes } from '../../app/routes';
 
 describe('WelcomeScreen', () => {
   it('starts the journey', async () => {
