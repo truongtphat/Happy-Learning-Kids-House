@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-06 Kids app shell"
-status: in-progress
+status: done
 updated: 2026-12-15
 related:
   - 08-delivery/roadmap-tasks.md
@@ -41,7 +41,7 @@ An installable, offline-capable PWA shell for children: EN/VI i18n, routing, the
 ## Steps
 1. **`package.json`**: `{ "name": "kids", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview", "typecheck": "tsc --noEmit", "test": "vitest run", "size": "size-limit" } }`
    Dependencies: `pnpm --filter kids add react react-dom react-router i18next react-i18next @fontsource/fredoka @fontsource/nunito @dreamylearn/ui@workspace:*`
-   Dev: `pnpm --filter kids add -D vite @vitejs/plugin-react tailwindcss @tailwindcss/vite vite-plugin-pwa typescript @types/react @types/react-dom vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom size-limit @size-limit/preset-app`
+   Dev: `pnpm --filter kids add -D vite @vitejs/plugin-react tailwindcss @tailwindcss/vite vite-plugin-pwa typescript @types/react @types/react-dom vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom size-limit @size-limit/file`
 2. **`tsconfig.json`**: `{ "extends": "../../tsconfig.base.json", "compilerOptions": { "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"] }, "include": ["src", "vite.config.ts", "vitest.setup.ts"] }`
 3. **`vite.config.ts`**
 ```ts

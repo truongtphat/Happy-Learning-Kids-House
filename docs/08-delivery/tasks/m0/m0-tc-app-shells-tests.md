@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M0-TC Feature C tests: kids and admin app shells"
-status: todo
+status: in-progress
 updated: 2026-12-15
 related:
   - 08-delivery/execution-model.md
