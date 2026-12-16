@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-01 Nunu character sheet v2"
-status: todo
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
   - 02-brand/mascot-nunu.md
@@ -26,9 +26,9 @@ Nunu v2 character sheet that fixes the v1 issues listed in `docs/02-brand/mascot
 2. Save the approved sheet as `docs/02-brand/assets/nunu-character-sheet-v2.png` (the skill versions files).
 
 ## Acceptance criteria
-- [ ] Approved by the user after a `brand-art` review
-- [ ] Original art only (no copied IP); muted, soft-light style (color doc rule 6)
+- [x] Approved by the user after a `brand-art` review
+- [x] Original art only (no copied IP); muted, soft-light style (color doc rule 6)
 
 ## Report (filled in by the user / orchestrator)
-- **Summary:**
-- **Files added:**
+- **Summary:** v2 sheet approved by the user 2026-12-16 after a `brand-art` review; all four v1 fixes landed (details in the mascot doc).
+- **Files added:** `docs/02-brand/assets/nunu-character-sheet-v2.png`

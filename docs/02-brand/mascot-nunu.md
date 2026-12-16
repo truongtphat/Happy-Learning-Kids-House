@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -75,4 +75,15 @@ Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-
 3. **The bird changes.** In the thumbs-up pose it has a green belly; elsewhere it is blue and white. Keep it identical everywhere. Prompt addition: *"the same small soft blue-gray bird with a white belly in every pose"*.
 4. **The backpack changes in the sleeping pose** (different straps, extra grey/green pouch). Prompt addition: *"identical dusty-blue backpack in every pose"*.
 
-**Next step:** generate v2 with the starter prompt plus the additions above, then save it as `assets/nunu-character-sheet-v2.png` and add a new section here.
+**Next step:** done, see v2.
+
+### v2: `assets/nunu-character-sheet-v2.png` (2026-12-16, AI-generated; approved)
+![Nunu character sheet v2](assets/nunu-character-sheet-v2.png)
+
+**Prompt:** the starter prompt plus all v1 fixes, a 3×3 grid layout, "at most 4 main hues" and "no text, no letters, no symbols, no question marks, no zzz, no sparkles". Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, bright yellow, sky blue, text, letters, symbols, pure white background, green bird, extra pouches*. Tool: not recorded.
+
+**Good:** all four v1 fixes landed. The side view shows a clear capybara: boxy head and a long, flat, blunt snout. The back view has no tail. The bird (blue-gray, white belly), the mustard scarf and the dusty-blue backpack with brown buckles are identical in all 9 poses, including sleeping. The colors are muted (4 main hues) on a warm off-white background, and there is no text and there are no symbols.
+
+**Fix in v3 (optional):**
+1. In the front views the ears are still a bit large and round, and the head is rounder than in the side view. Prompt addition: *"tiny ears set high, boxy head in the front view too"*.
+2. The image tool's sparkle watermark sits in the bottom-right corner. Crop it out when cutting poses from the sheet.
