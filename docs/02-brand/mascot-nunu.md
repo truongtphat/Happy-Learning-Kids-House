@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-16
+updated: 2026-12-17
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -94,7 +94,7 @@ Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-
 ![Logo v1](assets/logo-v1.png)
 ![App icon v1](assets/app-icon-v1.png)
 
-**Prompts:** made with the v2 character sheet as the reference image. **Logo:** Nunu sitting behind an open book, on warm off-white, with no text (the wordmark is set separately in Fredoka, so the working name "DreamyLearn" stays easy to change; see [naming](naming-and-trademark.md)). **App icon:** a head-and-shoulders portrait on flat soft dusty blue (`#DCEAF2`) with a ≥ 10% margin and no text. Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, text, letters, watermark*. Tool: not recorded.
+**Prompts:** made with the v2 character sheet as the reference image. **Logo:** Nunu sitting behind an open book, on warm off-white, with no text (the wordmark is set separately in the heading font (Baloo 2), so the working name "DreamyLearn" stays easy to change; see [naming](naming-and-trademark.md)). **App icon:** a head-and-shoulders portrait on flat soft dusty blue (`#DCEAF2`) with a ≥ 10% margin and no text. Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, text, letters, watermark*. Tool: not recorded.
 
 **Good:** the same Nunu as sheet v2 (bird, scarf, backpack). Calm colors. The icon reads clearly at 48 px, and the face and the bird stay inside the round maskable crop (80% safe circle).
 

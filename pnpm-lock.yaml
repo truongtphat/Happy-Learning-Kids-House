@@ -108,7 +108,7 @@ importers:
       '@dreamylearn/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@fontsource/fredoka':
+      '@fontsource/baloo-2':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/nunito':
@@ -997,8 +997,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/fredoka@5.3.1':
-    resolution: {integrity: sha512-SlxQ/5ycMIup/ydXYrXJylo2b1Mw9h4efFKtbJQc2HsKtJDz0229qr5wY7McOiwIxpY5xJKBk6y+sLyOAf1E+g==}
+  '@fontsource/baloo-2@5.3.1':
+    resolution: {integrity: sha512-2rhPp7Ael9UFdXDTN5jTXfc4EiLUSzR6XsTBlE4o5n500mzcgb+BOVN9O7w7cx4I9mPg3+K3eVYbCEJJoQZRLA==}
 
   '@fontsource/nunito@5.3.1':
     resolution: {integrity: sha512-3/rJbalkzyF1Hj6lXnS15AJc+B8fLWLmSGtseDLYFKaNyamJXz6fMNUMbvpnkAQShRaLiS+su5t7oap4UpvlIA==}
@@ -4192,7 +4192,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/fredoka@5.3.1': {}
+  '@fontsource/baloo-2@5.3.1': {}
 
   '@fontsource/nunito@5.3.1': {}
 
