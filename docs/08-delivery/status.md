@@ -29,15 +29,16 @@ related:
 | M2–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. **User:** M1-01 Nunu v2 and M1-02 logo/app icon (don't run in parallel: overlapping paths), then M1-03 world map + islands, with the `brand-art` skill.
-2. Orchestrator: M1-07 milestone review once M1-01…M1-03 are done (visual UX check at 4 widths, art swap, M2 cards).
+1. **User:** M1-03 world map + 5 islands, with the `brand-art` skill (M1-01 Nunu v2 and M1-02 logo/app icon are done).
+2. Orchestrator: M1-07 milestone review once M1-03 is done (visual UX check at 4 widths, art swap, M2 cards).
 
 ## Waiting on the user
-- **M1 art cards M1-01, M1-02, M1-03** (all agent work for M1 is done; M1-07 is blocked on them).
+- **M1-03 world map + islands** (the last M1 art card; M1-07 is blocked on it).
 - Approval of this plan.
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-16: M1-01 (Nunu v2) and M1-02 (logo, app icon, new PWA icons incl. maskable) approved and merged. Art masters in `docs/02-brand/assets/`; the image tool adds a corner sparkle watermark, so crop or fill it in derived app files.
 - 2026-12-16: All M1 build cards, gates and the security review are done. Only the user art cards (M1-01…M1-03) remain before the M1-07 milestone review.
 - 2026-12-15: M1 cards written (M0-11 step 5 had been skipped). M1-06 now uses placeholder art and depends on the new M1-09 layout components instead of M1-03 (decision log).
 - 2026-12-15: gitleaks installed (winget); this shell's PATH may lack it: prefix `export PATH="$PATH:$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe"` (Git Bash; `cygpath` is required, the raw Windows path breaks PATH) if the hook says it's missing. Hooks are active again (no more `LEFTHOOK=0`).
