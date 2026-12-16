@@ -101,3 +101,27 @@ Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-
 **App files:** `apps/kids/public/icon-192.png` and `icon-512.png` are made from `app-icon-v1.png` with the image tool's corner watermark filled with the background color (the masters are kept as delivered) and saved as palette PNGs (130 KB for 512 px). `icon-512.png` is also the `maskable` icon in the PWA manifest.
 
 **Fix in v2 (optional):** in both images the ears are still a bit large and round (same note as sheet v3). A transparent-background logo would make placing the wordmark easier.
+
+## World map and island versions
+
+**Style rule:** maps, islands and scene backgrounds use a soft **2D hand-drawn watercolor storybook** style; Nunu and other characters stay **3D cartoon** and stand in front of them. The flat, quiet backgrounds keep the focus on Nunu and the lesson ([decision log](../06-decisions/decision-log.md)).
+
+### v1: `assets/world-map-v1.png` and `assets/island-<subject>-v1.png` (2026-12-16, AI-generated; approved)
+![World map v1](assets/world-map-v1.png)
+
+| Island | File | Landmark |
+|---|---|---|
+| Language | [island-language-v1.png](assets/island-language-v1.png) | Open book on a hill, reading tree with lanterns, bench |
+| Math | [island-math-v1.png](assets/island-math-v1.png) | Tower of wooden building blocks with a small crane |
+| Science | [island-science-v1.png](assets/island-science-v1.png) | Domed glass greenhouse, telescope on a deck |
+| Logic | [island-logic-v1.png](assets/island-logic-v1.png) | Lavender puzzle-piece hill, hedge maze |
+| Stories | [island-stories-v1.png](assets/island-stories-v1.png) | Cosy cottage under a willow holding a crescent moon |
+
+**Prompts:** world map first (five islands joined by a dotted sandy path, landmark tints from [color & eye comfort](color-and-eye-comfort.md), empty sea and sky for UI, no characters), then each island alone with the map as the reference image. Style lock and negative prompt from the [brand-art skill](../../.claude/skills/brand-art/SKILL.md) (no text, no symbols, muted colors). Tool: not recorded. Sizes: map 2688×1512, islands 1728×2304 (portrait).
+
+**Good:** calm, muted colors on a pale sea; each island reads in its marker tint; the five landmarks are easy to tell apart at phone size; no text (the book pages only show scribble lines); lots of empty space for titles and buttons; the map and the single islands match.
+
+**Fix in v2 (optional):**
+1. The image tool's sparkle watermark sits in the bottom-right corner of every image. Fill it with the sea color in the derived app files (M1-05 pipeline).
+2. The sea is slightly cyan compared with the `primary-soft` tint; fine behind UI, but a warmer, grayer sea would sit closer to the palette.
+3. The Logic maze hedges are a fairly strong green next to the lavender; prompt addition: *"sage-green hedges, muted"*.

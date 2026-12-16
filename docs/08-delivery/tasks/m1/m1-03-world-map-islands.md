@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-03 World map and island landmarks"
-status: todo
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
   - 02-brand/mascot-nunu.md
@@ -27,9 +27,9 @@ World map plus the 5 island landmark illustrations (Language, Math, Science, Log
 3. The orchestrator runs the M1-05 image pipeline on them when M2 swaps the prototype placeholders for real art.
 
 ## Acceptance criteria
-- [ ] Approved by the user; landmarks readable at phone size
-- [ ] No text baked into the images (UI text must be translatable)
+- [x] Approved by the user; landmarks readable at phone size
+- [x] No text baked into the images (UI text must be translatable)
 
 ## Report (filled in by the user / orchestrator)
-- **Summary:**
-- **Files added:**
+- **Summary:** World map + 5 islands v1 approved 2026-12-16 (2D watercolor style, see decision log). Review notes in `02-brand/mascot-nunu.md`.
+- **Files added:** `docs/02-brand/assets/world-map-v1.png`, `island-{language,math,science,logic,stories}-v1.png`

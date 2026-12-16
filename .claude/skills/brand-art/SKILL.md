@@ -11,7 +11,7 @@ Source of truth: `docs/02-brand/mascot-nunu.md` (look, outfits, poses, starter p
 Build it from the starter prompt in the mascot doc, then add:
 - **Every open "Fix in vN" item** from the latest version section, so old mistakes don't come back.
 - The style lock: *original 3D cartoon, soft rounded shapes, soft diffuse lighting, muted low-saturation colors, gentle contrast, warm off-white background, consistent design, no text*. Avoid neon, high saturation, busy patterns and many competing colors: the art must stay calm behind lesson content.
-- For island or scene art: the island's landmark and outfit from the docs, and leave space for UI (title, buttons).
+- For maps, islands and scene backgrounds: swap "original 3D cartoon" in the style lock for *soft 2D hand-drawn watercolor storybook illustration* (characters stay 3D; see the mascot doc's style rule), and use no characters in the background. Add the island's landmark and outfit from the docs, and leave space for UI (title, buttons).
 
 Never reference or imitate existing brands or characters (KeyJoy, other capybara apps, League of Legends' Nunu).
 
