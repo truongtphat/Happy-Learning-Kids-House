@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-16
+updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -15,27 +15,30 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M1 Visual identity**: cards written 2026-12-15 (`tasks/m1/`); wave 1 (M1-04, M1-05, M1-09) merged, M1-06 merged, gate M1-TA passed and M1-TB passed; M1-08 security review passed
-- **Process:** all sub-agents run on Haiku; tests run once per feature at gates M1-TA, M1-TB
+- **Phase:** **M2 Kids player (offline, no backend)**: 32 Haiku-ready cards in `tasks/m2/` (23 build, 5 gates, 3 reviews), waves 1–11. Wave 1 is ready.
+- **Process:** all sub-agents run on Haiku; tests run once per feature at gates M2-TA…M2-TE
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m1` (from `main`)
+- **Branch:** `milestone/m2` (from `main`)
 
 ## Milestones
 | Milestone | State |
 |---|---|
 | Planning (docs, decisions, skills, task cards) | ✅ done |
 | M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
-| M1 Visual identity | 🚧 in progress (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
-| M2–M7 | 📝 planned |
+| M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
+| M2 Kids player | 🚧 cards ready (32: 23 build, 5 gates, 3 reviews) |
+| M3–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. Orchestrator: M1-07 milestone review (visual UX check at 4 widths, art swap, M2 cards). All M1 art is done.
+1. Orchestrator: launch M2 wave 1 (M2-01, M2-02, M2-05, M2-14, M2-20, M2-23) on Haiku, review, merge; then follow `tasks.py ready`.
+2. Watch the kids initial-JS budget (120 of 150 KB before M2): lazy-load the player and Dexie as the cards say.
 
 ## Waiting on the user
 - Approval of this plan.
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M1 closed (M1-07). Visual review fixed the 375 px island title and the VI heading font (Baloo 2 replaces Fredoka). M2 cards written with all EN/VI strings added up front (cards don't own locale files). New: `ux-review/scripts/screens.mjs` for 4-width EN/VI screenshots (needs `playwright-core` in a scratchpad until M2-16 adds Playwright).
 - 2026-12-16: M1-03 world map + 5 islands v1 approved. They came out 2D watercolor; the user chose to keep them: backgrounds 2D, characters 3D (decision log; brand-art skill updated). All M1 art done; M1-07 is next.
 - 2026-12-16: M1-01 (Nunu v2) and M1-02 (logo, app icon, new PWA icons incl. maskable) approved and merged. Art masters in `docs/02-brand/assets/`; the image tool adds a corner sparkle watermark, so crop or fill it in derived app files.
 - 2026-12-16: All M1 build cards, gates and the security review are done. Only the user art cards (M1-01…M1-03) remain before the M1-07 milestone review.

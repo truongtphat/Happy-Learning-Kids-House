@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-07 Milestone review"
-status: todo
-updated: 2026-12-15
+status: done
+updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
   - 08-delivery/status.md
@@ -33,10 +33,10 @@ Close M1 and make M2 ready to execute.
 8. Merge `milestone/m1` → `main` (PR or local merge, as in M0) and summarize for the user.
 
 ## Acceptance criteria
-- [ ] All checks green locally and in CI
-- [ ] UX review passed at all four widths, EN + VI
-- [ ] `status.md` points to M2, with its ready tasks listed
+- [x] All checks green locally and in CI
+- [x] UX review passed at all four widths, EN + VI
+- [x] `status.md` points to M2, with its ready tasks listed
 
 ## Report (filled in by the orchestrator)
-- **Summary:**
-- **Follow-ups:**
+- **Summary:** M1 closed 2026-12-17. Security review M1-08 passed; gates M1-TA/TB passed; local checks and GitHub CI green. Visual UX review at 375 / 820p / 1180l / 1366 in EN + VI (32 screens, new `ux-review/scripts/screens.mjs`) found and fixed two problems: the island title was clipped to zero width at 375 px (TopBar now wraps the title to its own row), and the heading font Fredoka had no Vietnamese glyphs (replaced by Baloo 2, decision log). All M1 art approved (Nunu v2, logo/icon v1, world map + 5 islands v1; backgrounds 2D, characters 3D); PWA icons were replaced in M1-02. Skill review done (`skills.md` review notes), `check_rules.py` OK, cleanup applied (3 merged worktree branches, 6 leftover folders). 32 Haiku-ready M2 cards written.
+- **Follow-ups:** (all in M2 cards or the M2 review) art into the app with the watermark covered (M2-23); real data on map/island (M2-06/07); native review of the VI seed text and removal of unused prototype locale keys (M2-18); Nunu pose cutouts as user art to replace the Nunu placeholders (M2-18 backlog); optional art v2 fixes (grayer sea, softer Logic hedges) noted in the mascot doc.
