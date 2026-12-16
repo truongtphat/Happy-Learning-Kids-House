@@ -2,7 +2,7 @@
 category: architecture
 title: "Architecture overview"
 status: decided
-updated: 2026-12-16
+updated: 2026-12-17
 related:
   - 04-architecture/tech-stack.md
   - 04-architecture/data-model.md
@@ -38,7 +38,7 @@ related:
 | Item | Budget |
 |---|---|
 | Kids app JS (initial, gzipped) | ≤ 150 KB |
-| First meaningful screen on "Slow 3G" | ≤ 3 s (repeat visit: instant from cache) |
+| First meaningful screen on the 3G test profile (750 kbit/s down, 250 kbit/s up, 300 ms RTT) | ≤ 3 s (repeat visit from the service worker: ≤ 1 s) |
 | One lesson pack (one language + voice) | ≤ 800 KB, typically 300–500 KB |
 | Images | AVIF/WebP, responsive sizes, blurred placeholder first |
 | Audio | Opus/WebM ~24–32 kbps mono (AAC/M4A fallback for old iOS) |

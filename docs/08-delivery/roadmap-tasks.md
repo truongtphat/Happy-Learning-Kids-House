@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M7)"
 status: living
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -53,30 +53,43 @@ Milestone goals: [MVP scope & roadmap](../01-product/mvp-scope-and-roadmap.md). 
 | M1-08 | **Security review** (light: deps, no secrets, image metadata stripped) | – | review | 4 | M1-TA, M1-TB | M | [card](tasks/m1/m1-08-security-review.md) |
 | M1-07 | Milestone review: visual `ux-review` at 4 widths, art in, plan M2 cards | – | review | 5 | M1-01…03, M1-08 | M | [card](tasks/m1/m1-07-milestone-review.md) |
 
-## M2: Kids player (offline, no backend)
-| ID | Task | W | Depends on | Model |
-|---|---|---|---|---|
-| M2-01 | Lesson schema: all 5 activity types + fixtures | 1 | M0-03 | H |
-| M2-02 | Pure logic: scoring/stars, voice resolver (with tests) | 1 | M0-03 | H |
-| M2-03 | Pack loader: manifest variant selection, Cache Storage, prefetch (card includes the full algorithm, written by the main agent) | 2 | M2-01 | H |
-| M2-04 | Audio player hook (uses voice resolver; text fallback) | 2 | M2-02 | H |
-| M2-05 | Local progress store (Dexie) + event queue | 2 | M2-02 | H |
-| M2-06 | World map screen (islands, progress stars, "Coming soon") | 2 | M1-06 | H |
-| M2-07 | Island screen + level path | 3 | M2-06 | H |
-| M2-08 | Lesson player shell: activity flow, feedback, Nunu reactions, completion | 3 | M2-03, M2-04, M2-05 | H |
-| M2-09 | Activity: listen-and-pick | 4 | M2-08 | H |
-| M2-10 | Activity: tap-choice | 4 | M2-08 | H |
-| M2-11 | Activity: drag-match (touch + keyboard) | 4 | M2-08 | H |
-| M2-12 | Activity: count-objects | 4 | M2-08 | H |
-| M2-13 | Activity: sequence | 4 | M2-08 | H |
-| M2-14 | Rewards + celebration (reduced-motion aware) | 4 | M2-08 | H |
-| M2-15 | Seed packs: 3 Language + 3 Math lessons, EN/VI | 4 | M2-01 | H |
-| M2-20 | Eye-health features: 15-min break reminder with Nunu, short-lesson guard | 4 | M2-08 | H |
-| M2-16 | E2E: full lesson offline, reload keeps progress, EN/VI switch, **on Playwright phone, iPad and desktop projects** | 5 | M2-09…M2-15, M2-20 | H |
-| M2-17 | Perf budget pass on throttled 3G | 5 | M2-09…M2-15 | H |
-| M2-21 | **UX review** of all child screens on the device test matrix (`ux-review` skill) | 5 | M2-09…M2-15, M2-20 | M |
-| M2-19 | Security review: CSP-safe rendering, no unsafe HTML, offline storage contents, dependency audit | 6 | M2-01…M2-17 | M |
-| M2-18 | Milestone review; create skills `author-lesson`, `new-activity-template`, `ui-component`, `i18n-check`, `perf-budget`; plan M3 cards | 6 | all M2 | M |
+## M2: Kids player (offline, no backend) (Haiku-ready cards ✅)
+| ID | Task | Feature | Type | W | Depends on | Model | Card |
+|---|---|---|---|---|---|---|---|
+| M2-01 | Lesson schema: all 5 activity types | FA | build | 1 | – | H | [card](tasks/m2/m2-01-lesson-schema-activities.md) |
+| M2-02 | Pure logic: scoring, voice resolver, text helpers | FA | build | 1 | – | H | [card](tasks/m2/m2-02-pure-logic.md) |
+| M2-05 | Local progress store (Dexie) + event queue | FB | build | 1 | – | H | [card](tasks/m2/m2-05-progress-store.md) |
+| M2-14 | Rewards: lesson completion view and celebration | FC | build | 1 | – | H | [card](tasks/m2/m2-14-completion-view.md) |
+| M2-20 | Eye health: gentle 15-minute break reminder | FC | build | 1 | – | H | [card](tasks/m2/m2-20-break-reminder.md) |
+| M2-23 | World map and island art in the app | FB | build | 1 | – | H | [card](tasks/m2/m2-23-art-in-app.md) |
+| M2-04 | Audio player hook with text fallback | FB | build | 2 | M2-02 | H | [card](tasks/m2/m2-04-audio-hook.md) |
+| M2-08 | Lesson player core: template contract and session state | FC | build | 2 | M2-01, M2-02 | H | [card](tasks/m2/m2-08-player-core.md) |
+| M2-22 | Pack manifest, catalog and voice schemas | FA | build | 2 | M2-01 | H | [card](tasks/m2/m2-22-manifest-catalog-schemas.md) |
+| M2-28 | Activity building blocks: item picture and choice grid | FC | build | 2 | M2-01, M2-02 | H | [card](tasks/m2/m2-28-activity-building-blocks.md) |
+| M2-03 | Pack loader: Cache Storage, validation, prefetch | FB | build | 3 | M2-22 | H | [card](tasks/m2/m2-03-pack-loader.md) |
+| M2-09 | Activity: listen-and-pick | FC | build | 3 | M2-08, M2-28 | H | [card](tasks/m2/m2-09-activity-listen-and-pick.md) |
+| M2-10 | Activity: tap-choice | FC | build | 3 | M2-08, M2-28 | H | [card](tasks/m2/m2-10-activity-tap-choice.md) |
+| M2-11 | Activity: drag-match (touch, mouse and keyboard) | FC | build | 3 | M2-08, M2-28 | H | [card](tasks/m2/m2-11-activity-drag-match.md) |
+| M2-12 | Activity: count-objects | FC | build | 3 | M2-08, M2-28 | H | [card](tasks/m2/m2-12-activity-count-objects.md) |
+| M2-13 | Activity: sequence | FC | build | 3 | M2-08, M2-28 | H | [card](tasks/m2/m2-13-activity-sequence.md) |
+| M2-15 | Seed packs: 3 Language + 3 Math lessons, EN/VI | FA | build | 3 | M2-22 | H | [card](tasks/m2/m2-15-seed-packs.md) |
+| M2-25 | Catalog queries and pack file selection | FA | build | 3 | M2-22 | H | [card](tasks/m2/m2-25-catalog-queries.md) |
+| M2-06 | World map screen: catalog, art and progress stars | FD | build | 4 | M2-03, M2-05, M2-23, M2-25 | H | [card](tasks/m2/m2-06-world-map-screen.md) |
+| M2-24 | Lesson player screen: activity flow, feedback, completion | FC | build | 4 | M2-03, M2-04, M2-05, M2-08, M2-09, M2-10, M2-11, M2-12, M2-13, M2-14, M2-25 | H | [card](tasks/m2/m2-24-lesson-player-screen.md) |
+| M2-27 | build-packs: seed content to player packs | FA | build | 4 | M2-15 | H | [card](tasks/m2/m2-27-build-packs.md) |
+| M2-TB | Feature B tests: offline data layer and art | FB | test | 4 | M2-03, M2-04, M2-05, M2-23 | H | [card](tasks/m2/m2-tb-offline-data-tests.md) |
+| M2-07 | Island screen: level path, you are here, prefetch | FD | build | 5 | M2-06, M2-24 | H | [card](tasks/m2/m2-07-island-screen.md) |
+| M2-TA | Feature A tests: content model and packs | FA | test | 5 | M2-01, M2-02, M2-15, M2-22, M2-25, M2-27 | H | [card](tasks/m2/m2-ta-content-model-tests.md) |
+| M2-TC | Feature C tests: lesson player, templates, rewards, break reminder | FC | test | 5 | M2-08, M2-09, M2-10, M2-11, M2-12, M2-13, M2-14, M2-20, M2-24, M2-28 | H | [card](tasks/m2/m2-tc-lesson-player-tests.md) |
+| M2-16 | E2E: lesson journey, offline, progress, EN/VI on phone, iPad and desktop | FE | build | 6 | M2-07, M2-15, M2-20, M2-24, M2-27 | H | [card](tasks/m2/m2-16-e2e-journeys.md) |
+| M2-TD | Feature D tests: world map and island screens | FD | test | 6 | M2-06, M2-07 | H | [card](tasks/m2/m2-td-map-island-tests.md) |
+| M2-17 | Performance budget on the 3G profile | FE | build | 7 | M2-16 | H | [card](tasks/m2/m2-17-perf-budget.md) |
+| M2-TE | Feature E tests: E2E journeys, performance, full check | FE | test | 8 | M2-16, M2-17 | H | [card](tasks/m2/m2-te-e2e-perf-tests.md) |
+| M2-21 | UX review of all child screens | REVIEW | review | 9 | M2-TE | M | [card](tasks/m2/m2-21-ux-review.md) |
+| M2-19 | Security review | REVIEW | review | 10 | M2-21 | M | [card](tasks/m2/m2-19-security-review.md) |
+| M2-18 | Milestone review | REVIEW | review | 11 | M2-19 | M | [card](tasks/m2/m2-18-milestone-review.md) |
+
+Features: **FA** content model and packs · **FB** offline data layer and art · **FC** lesson player · **FD** map and island · **FE** E2E and performance. IDs M2-22…M2-28 were added when the cards were written (2026-12-17); M2-26 is unused.
 
 ## M3: API, accounts, sync, first deploy
 | ID | Task | W | Depends on | Model |
