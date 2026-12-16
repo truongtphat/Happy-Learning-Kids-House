@@ -87,3 +87,17 @@ Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-
 **Fix in v3 (optional):**
 1. In the front views the ears are still a bit large and round, and the head is rounder than in the side view. Prompt addition: *"tiny ears set high, boxy head in the front view too"*.
 2. The image tool's sparkle watermark sits in the bottom-right corner. Crop it out when cutting poses from the sheet.
+
+## Logo and app icon versions
+
+### v1: `assets/logo-v1.png` and `assets/app-icon-v1.png` (2026-12-16, AI-generated; approved)
+![Logo v1](assets/logo-v1.png)
+![App icon v1](assets/app-icon-v1.png)
+
+**Prompts:** made with the v2 character sheet as the reference image. **Logo:** Nunu sitting behind an open book, on warm off-white, with no text (the wordmark is set separately in Fredoka, so the working name "DreamyLearn" stays easy to change; see [naming](naming-and-trademark.md)). **App icon:** a head-and-shoulders portrait on flat soft dusty blue (`#DCEAF2`) with a ≥ 10% margin and no text. Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, text, letters, watermark*. Tool: not recorded.
+
+**Good:** the same Nunu as sheet v2 (bird, scarf, backpack). Calm colors. The icon reads clearly at 48 px, and the face and the bird stay inside the round maskable crop (80% safe circle).
+
+**App files:** `apps/kids/public/icon-192.png` and `icon-512.png` are made from `app-icon-v1.png` with the image tool's corner watermark filled with the background color (the masters are kept as delivered) and saved as palette PNGs (130 KB for 512 px). `icon-512.png` is also the `maskable` icon in the PWA manifest.
+
+**Fix in v2 (optional):** in both images the ears are still a bit large and round (same note as sheet v3). A transparent-background logo would make placing the wordmark easier.
