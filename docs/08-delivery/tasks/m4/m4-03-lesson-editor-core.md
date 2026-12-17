@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-03 Lesson editor core: metadata, activity list, live validation"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 03-content/lesson-pack-format.md

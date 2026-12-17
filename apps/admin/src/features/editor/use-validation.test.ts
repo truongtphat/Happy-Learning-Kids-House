@@ -10,7 +10,7 @@ describe('useValidationIssues', () => {
     const { result } = renderHook(() => useValidationIssues({}, 0));
 
     expect(result.current.length).toBeGreaterThan(0);
-    expect(result.current.map((issue) => issue.path)).toContain('objective.en');
+    expect(result.current.map((issue) => issue.path)).toContain('objective');
   });
 
   it('reports no errors for a valid pack once the draft settles', async () => {
