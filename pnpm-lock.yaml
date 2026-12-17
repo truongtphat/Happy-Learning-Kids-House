@@ -44,6 +44,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@dreamylearn/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@dreamylearn/ui':
         specifier: workspace:*
         version: link:../../packages/ui
