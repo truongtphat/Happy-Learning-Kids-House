@@ -8,6 +8,7 @@ using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
+using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -126,6 +127,7 @@ app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapStaffAuthEndpoints();
+app.MapLessonEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
 

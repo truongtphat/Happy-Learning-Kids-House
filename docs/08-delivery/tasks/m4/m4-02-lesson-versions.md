@@ -67,8 +67,18 @@ Staff can list lessons, create a draft version, edit its content, and move it th
 Schema validation of lesson content, pack building, preview, creating lessons or levels (the catalog import creates them).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Lesson list, detail, version read, create draft, content edit (draft only) and status transition endpoints under `/staff/lessons`, with the pure transition rules and request validator. Tests written, not run (gate).
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Lessons/` (LessonEndpoints, LessonRequests, LessonTransitions, LessonResponses); `api/src/DreamyLearn.Api/Program.cs` (one line); `api/tests/DreamyLearn.Api.Tests/Lessons/` (LessonTransitionsTests, LessonRequestsTests, LessonFlowTests, LessonAuthorizationTests, LessonTestData); `api/openapi/DreamyLearn.Api.json` and `packages/api-client/src/schema.d.ts` (regenerated, additions only).
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 warnings, 0 errors · `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0 · `pnpm api:generate` OK · `pnpm lint` 0 errors (1 pre-existing react-refresh warning in the kids app, not in this change) · `pnpm format:check` OK · `check_docs.py` OK (107 docs).
 - **Deviations from the card:**
+  - Added `Features/Lessons/LessonResponses.cs` (response records and mapper), not in the Files table.
+  - `LessonTransitions.Allowed(...)` returns `LessonTransitionDecision` (`Allowed`, `InvalidTransition`, `ReviewerIsAuthor`) instead of a bool, so `reviewer_is_author` can be reported separately.
+  - PUT body is `{ "content": { ... } }` (wrapper record `LessonVersionContentRequest`).
+  - Unknown transition target returns 400 `invalid_status`; a `to: "draft"` without a note returns 400 `note_required`; a note over 2000 chars returns 400 `note_too_long`.
+  - Errors: 404 `not_found`, 403 `not_version_author` (non-admin PUT on another author's draft), 409 `not_draft`, 409 `version_conflict` (unique race on create).
 - **Notes for the next agent:**
+  - Archiving (`published→archived`) does not clear `Lesson.CurrentPublishedVersion`; decide in M4-09 or the editor card.
+  - Any transition that carries a `note` stores it as `ReviewNote`.
+  - Detail endpoint loads version rows including `ContentJson` but does not return it.
+  - A fresh worktree needs `pnpm install --frozen-lockfile` before `pnpm api:generate`.
+  - Gate M4-TB runs the integration tests (needs Docker).
