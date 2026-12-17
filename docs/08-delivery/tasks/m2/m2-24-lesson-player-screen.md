@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-24 Lesson player screen: activity flow, feedback, completion"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
