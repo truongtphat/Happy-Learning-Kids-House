@@ -71,8 +71,8 @@ Apply the HTTP rules of [security §2](../../../05-policies/security.md): securi
 Account lockout beyond rate limits, password reset, the kids-app static headers (done in M2, `apps/kids/public/_headers`), WAF/Cloudflare rules (M3-11), the JwtBearer 10.0.3 pin (decided at the M3-13 security review).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added security headers middleware, the `kids-app` CORS policy (no policy outside Development without origins), `auth` and `pin` rate limits plus a global limit, forwarded headers, the register race fix (409 on unique violation) and the dummy-hash login timing fix. Wired the order in `Program.cs`.
+- **Files changed:** `Features/Hardening/{SecurityHeaders,CorsSettings,RateLimiting,UniqueViolation}.cs` (new); `Features/Auth/AuthEndpoints.cs`; `Features/Children/ChildEndpoints.cs`; `Program.cs`; `api/tests/DreamyLearn.Api.Tests/Hardening/{SecurityHeadersTests,CorsSettingsTests,RateLimitingTests,UniqueViolationTests}.cs` (new).
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s). `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0. `pnpm lint`: exit 0 (one pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched). `pnpm format:check`: exit 0. `check_docs.py`: OK. Tests not run (per card).
+- **Deviations from the card:** Private static readonly fields renamed to `_dummyHash` (test: `_validOrigins`) because IDE1006 rejects the plain names. Test factory-based cases are placed in the files that own them (`SecurityHeadersTests`, `RateLimitingTests`) rather than a separate `HardeningEndpointsTests` class.
+- **Notes for the next agent:** The card's middleware order puts `UseRateLimiter` before `UseAuthentication`, so `HttpContext.User` is empty when the pin limiter runs. The pin partition key therefore uses `Guid.Empty` for the parent and effectively limits per child id (child ids are already owned per parent). If the orchestrator wants the true `parent:child` key, move `UseAuthentication` before `UseRateLimiter`. Deploy (M3-11) must keep the API port unpublished, as the forwarded-headers comment states.

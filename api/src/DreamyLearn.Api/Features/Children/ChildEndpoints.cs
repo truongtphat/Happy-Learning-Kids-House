@@ -2,6 +2,7 @@ using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Hardening;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,7 +26,8 @@ public static class ChildEndpoints
         group.MapDelete("/{id:guid}", DeleteChild).WithName("DeleteChild");
         group.MapPut("/{id:guid}/pin", SetChildPin).WithName("SetChildPin");
         group.MapDelete("/{id:guid}/pin", ClearChildPin).WithName("ClearChildPin");
-        group.MapPost("/{id:guid}/pin/verify", VerifyChildPin).WithName("VerifyChildPin");
+        group.MapPost("/{id:guid}/pin/verify", VerifyChildPin).WithName("VerifyChildPin")
+            .RequireRateLimiting(RateLimiting.PinPolicy);
 
         return endpoints;
     }

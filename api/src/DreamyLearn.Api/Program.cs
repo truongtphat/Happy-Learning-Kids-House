@@ -5,10 +5,12 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
+using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -18,9 +20,31 @@ const int MaxRequestBodyBytes = 256 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = MaxRequestBodyBytes);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = MaxRequestBodyBytes;
+    options.AddServerHeader = false;
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+
+// Only the Cloudflare Tunnel container can reach the API port (the deploy keeps it unpublished), so its forwarded client IP is trusted.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 1;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+builder.Services.AddApiRateLimiting();
+
+var corsOrigins = CorsSettings.ResolveOrigins(
+    builder.Configuration.GetSection(CorsOptions.SectionName).Get<CorsOptions>()?.AllowedOrigins,
+    builder.Environment.IsDevelopment());
+if (corsOrigins.Count > 0)
+{
+    builder.Services.AddKidsCors(corsOrigins);
+}
 
 var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? (builder.Environment.IsDevelopment()
@@ -68,8 +92,16 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
+app.UseSecurityHeaders(app.Environment.IsDevelopment());
+if (corsOrigins.Count > 0)
+{
+    app.UseCors(CorsSettings.PolicyName);
+}
+
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 

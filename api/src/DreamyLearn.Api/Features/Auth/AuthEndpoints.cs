@@ -1,9 +1,11 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Hardening;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using System.Security.Cryptography;
 
 namespace DreamyLearn.Api.Features.Auth;
 
@@ -12,9 +14,14 @@ public static class AuthEndpoints
     private const string RefreshCookieName = "dl_refresh";
     private const string RefreshCookiePath = "/auth";
 
+    // Verified against when the email is unknown so both login paths cost about one password hash.
+    private static readonly string _dummyHash = new PasswordHasher<ParentAccount>().HashPassword(
+        ThrowAwayAccount(),
+        Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
+
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/auth").AllowAnonymous();
+        var group = endpoints.MapGroup("/auth").AllowAnonymous().RequireRateLimiting(RateLimiting.AuthPolicy);
 
         group.MapPost("/register", Register).WithName("Register");
         group.MapPost("/login", Login).WithName("Login");
@@ -42,7 +49,7 @@ public static class AuthEndpoints
         var email = AuthRequestValidator.NormalizeEmail(request.Email);
         if (await db.ParentAccounts.AnyAsync(parent => parent.Email == email, cancellationToken))
         {
-            return AuthProblem(StatusCodes.Status409Conflict, "Email already registered.", "email_taken");
+            return EmailTaken();
         }
 
         var now = DateTimeOffset.UtcNow;
@@ -59,7 +66,15 @@ public static class AuthEndpoints
         db.ParentAccounts.Add(parent);
 
         var session = IssueSession(db, tokenService, authOptions.Value, response, parent.Id, Guid.NewGuid(), now);
-        await db.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (UniqueViolation.IsUniqueViolation(exception))
+        {
+            // Two registrations for the same email raced past the check above.
+            return EmailTaken();
+        }
 
         return TypedResults.Json(session, statusCode: StatusCodes.Status201Created);
     }
@@ -83,6 +98,7 @@ public static class AuthEndpoints
         var parent = await db.ParentAccounts.FirstOrDefaultAsync(account => account.Email == email, cancellationToken);
         if (parent is null)
         {
+            passwordHasher.VerifyHashedPassword(ThrowAwayAccount(), _dummyHash, request.Password!);
             return InvalidCredentials();
         }
 
@@ -215,6 +231,19 @@ public static class AuthEndpoints
             title: "Invalid request.",
             statusCode: StatusCodes.Status400BadRequest,
             extensions: new Dictionary<string, object?> { ["errors"] = errors });
+
+    private static ParentAccount ThrowAwayAccount() => new()
+    {
+        Id = Guid.Empty,
+        Email = string.Empty,
+        PasswordHash = string.Empty,
+        UiLocale = string.Empty,
+        ConsentAt = DateTimeOffset.UnixEpoch,
+        CreatedAt = DateTimeOffset.UnixEpoch,
+    };
+
+    private static ProblemHttpResult EmailTaken() =>
+        AuthProblem(StatusCodes.Status409Conflict, "Email already registered.", "email_taken");
 
     private static ProblemHttpResult InvalidCredentials() =>
         AuthProblem(StatusCodes.Status401Unauthorized, "Invalid credentials.", "invalid_credentials");
