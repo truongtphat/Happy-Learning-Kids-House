@@ -130,8 +130,11 @@ export function localize(text: TranslatableText | undefined, language: Language)
 Playing audio (M2-04), the voice catalog and voice settings (M2-04 / M3), React hooks.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the three pure modules (`scoreLesson`, `resolveAudio` + `contentLanguage`, `localize`) with their test files exactly as the card specifies. No React, no I/O.
+- **Files changed:** `apps/kids/src/features/lesson-player/scoring.ts`, `scoring.test.ts`; `apps/kids/src/features/audio/voice-resolver.ts`, `voice-resolver.test.ts`; `apps/kids/src/shared/i18n/localize.ts`, `localize.test.ts`. Card update: this file (Report section).
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm lint`: exit 0 (after `eslint --fix` on the three new test files: import order only)
+  - `pnpm format:check`: exit 0 (after `prettier --write` on the two new test files: formatting only)
+- **Deviations from the card:** The test files were not run, as the card requires. The fixers changed only files inside `owns`. The test files' imports and line wrapping differ from the card text, but the test names and assertions are unchanged.
+- **Notes for the next agent:** `pnpm install` was needed in this worktree before the checks could run. `resolveAudio` picks the same-accent fallback by looking up the preferred voice's accent in `voices`, so the preferred voice must be included in the voice list for the accent fallback to work.
