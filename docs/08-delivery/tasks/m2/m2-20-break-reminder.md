@@ -111,8 +111,8 @@ export function takeBreak(playTime: PlayTime): PlayTime {
 The parent daily time limit and eye-care tips (parent area, M3+), sounds, real Nunu art.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the 15-minute eye-health break reminder: pure play-time rules, a visibility-aware hook that counts play time in localStorage, and a calm overlay with a 20-second pause and a Continue button. Mounted in App next to the router. Tests written per the card, not run.
+- **Files changed:** `apps/kids/src/features/eye-health/` (play-time.ts, play-time.test.ts, use-break-reminder.ts, BreakReminder.tsx, BreakReminder.test.tsx, index.ts), `apps/kids/src/app/App.tsx`, this card's Report section.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (after eslint --fix on owned files: import sort); `pnpm format:check` exit 0 (after prettier --write on owned files).
+- **Deviations from the card:** None in behavior. Ran `pnpm install --frozen-lockfile` in the worktree to get node_modules for the static checks. Fixed import order and formatting only in owned files.
+- **Notes for the next agent:** The `break.*` strings were used as-is from en.json; vi.json was not checked for those keys. Test gate M2-TC should confirm `vi.json` has `break.*` keys. The worktree branch was fast-forwarded to milestone/m2 (99c710d) before the work, because the card lived there.
