@@ -66,14 +66,18 @@ describe('ImagePathField', () => {
 
   it('typed value still works', async () => {
     vi.mocked(listMedia).mockResolvedValue({ ok: true, data: [] });
-    const { onChange } = renderField();
+    const typed = renderField();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Image' }), {
+      target: { value: 'seed-cat.webp' },
+    });
+    expect(typed.onChange).toHaveBeenLastCalledWith('seed-cat.webp');
+  });
 
-    const input = screen.getByRole('textbox', { name: 'Image' });
-    fireEvent.change(input, { target: { value: 'seed-cat.webp' } });
-    expect(onChange).toHaveBeenLastCalledWith('seed-cat.webp');
-
-    fireEvent.change(input, { target: { value: '' } });
-    expect(onChange).toHaveBeenLastCalledWith(undefined);
+  it('clearing the typed value reports undefined', async () => {
+    vi.mocked(listMedia).mockResolvedValue({ ok: true, data: [] });
+    const cleared = renderField({ value: 'seed-cat.webp' });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Image' }), { target: { value: '' } });
+    expect(cleared.onChange).toHaveBeenLastCalledWith(undefined);
   });
 
   it('falls back to the text input when the list fails', async () => {

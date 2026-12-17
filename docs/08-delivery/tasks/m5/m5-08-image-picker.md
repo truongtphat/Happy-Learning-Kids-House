@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-08 Admin image picker for activity forms"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md

@@ -151,7 +151,6 @@
       "symbolHelp": "Up to 8 characters, such as an emoji.",
       "hideLabel": "Hide the text on the button",
       "image": "Image path (optional)",
-      "imageHelp": "Type the file path for now. The media picker comes later.",
       "correct": "Correct answer",
       "add": "Add choice",
       "remove": "Remove choice {{number}}",
