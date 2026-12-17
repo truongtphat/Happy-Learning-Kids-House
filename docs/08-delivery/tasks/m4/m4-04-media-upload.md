@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-04 Media upload (API, storage abstraction)"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 03-content/lesson-pack-format.md
