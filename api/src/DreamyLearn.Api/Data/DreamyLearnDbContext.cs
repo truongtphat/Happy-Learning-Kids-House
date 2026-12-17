@@ -7,6 +7,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
 {
     public DbSet<ParentAccount> ParentAccounts => Set<ParentAccount>();
     public DbSet<ChildProfile> ChildProfiles => Set<ChildProfile>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<StaffUser> StaffUsers => Set<StaffUser>();
     public DbSet<Island> Islands => Set<Island>();
     public DbSet<Level> Levels => Set<Level>();
@@ -39,6 +40,17 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasMany(parent => parent.Children)
                 .WithOne()
                 .HasForeignKey(child => child.ParentId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<RefreshToken>(entity =>
+        {
+            entity.ToTable("refresh_token");
+            entity.HasKey(token => token.Id);
+            entity.HasIndex(token => token.TokenHash).IsUnique();
+            entity.HasOne<ParentAccount>()
+                .WithMany()
+                .HasForeignKey(token => token.ParentId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
 

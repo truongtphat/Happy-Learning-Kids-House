@@ -83,8 +83,22 @@ Parents sign up and log in with email + password (rules in [security §2](../../
 Rate limiting and login lockout (M3-14), email verification and password reset (later), child profiles (M3-03), CORS and security headers (M3-14), endpoint tests against PostgreSQL (M3-09), the kids app login screen (M3-07).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Parent auth built: register, login, refresh (rotating, reuse revokes the family) and logout under `/auth`; JWT access tokens (15 min) and `dl_refresh` HttpOnly cookie; fallback policy denies anonymous access except `/health`, `/auth/*` and dev OpenAPI. Tests written, not run.
+- **Files changed:** `api/Directory.Packages.props`, `api/src/DreamyLearn.Api/DreamyLearn.Api.csproj`, `Program.cs`, `Features/Auth/{AuthOptions,AuthRequests,TokenService,RefreshTokenRules,AuthEndpoints}.cs`, `Features/Health/HealthEndpoints.cs`, `Data/Entities/RefreshToken.cs`, `Data/DreamyLearnDbContext.cs`, `Data/Migrations/20261217040816_AddRefreshToken*.cs` + snapshot, `api/tests/DreamyLearn.Api.Tests/Auth/{AuthRequestValidatorTests,TokenServiceTests,RefreshTokenRulesTests}.cs`.
 - **Static checks + results:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s)
+  - `dotnet ef migrations script --idempotent --project api/src/DreamyLearn.Api`: exit 0, contains `CREATE TABLE refresh_token`
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0
+  - `git grep -n -i "signingkey"` (non-md, non-test): only configuration reads and the generated dev key; no literal key
+  - `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched)
+  - `pnpm format:check`: exit 0
 - **Deviations from the card:**
+  - `Microsoft.AspNetCore.Authentication.JwtBearer` pinned to **10.0.3**, not 10.0.16. 10.0.16 pulls `Microsoft.IdentityModel.Tokens` 8.19.2, which depends on `Microsoft.Bcl.Cryptography` 10.0.2; NU1903 (GHSA-jhxf-6qff-p2jg) is reported for every 10.0.x Bcl.Cryptography tried (10.0.2 to 10.0.12) and warnings-as-errors fails restore. Pinning IdentityModel to 8.14.0 was a downgrade error. 10.0.3 restores clean. Needs a security-review look.
+  - `Microsoft.Extensions.Identity.Core` not added: it is part of the ASP.NET Core shared framework (NU1510 rejects the reference). `PasswordHasher<T>` is available as-is.
+  - Private static readonly fields named `_emailPattern` and `_now` (IDE1006 requires the `_` prefix).
+  - Login with empty email or password returns 400 with `errors: ["missing_credentials"]` (card did not name a code). All auth failures are ProblemDetails with an `errors` array of codes.
 - **Notes for the next agent:**
+  - Register race: two concurrent registrations of the same email hit the unique index and return 500, not 409 `email_taken`. Handle `DbUpdateException` in M3-09 or later.
+  - Login for an unknown email skips the password hash, so response time can reveal which emails exist. Consider a dummy verify in the rate-limit work (M3-14).
+  - `ef` tools are 10.0.1 vs runtime 10.0.16 (warning only).
+  - Endpoint tests against PostgreSQL are M3-09. `Program` now throws at startup when `Jwt:SigningKey` is missing outside Development, so `HealthEndpointsTests` (WebApplicationFactory) needs Development or a configured key. Check this in the test gate; not run here.

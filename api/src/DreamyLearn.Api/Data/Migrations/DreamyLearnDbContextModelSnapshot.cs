@@ -510,6 +510,55 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("progress_event", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RefreshToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<Guid>("FamilyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("family_id");
+
+                    b.Property<Guid>("ParentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_id");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("token_hash");
+
+                    b.Property<DateTimeOffset?>("UsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("used_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_refresh_token");
+
+                    b.HasIndex("ParentId")
+                        .HasDatabaseName("ix_refresh_token_parent_id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_refresh_token_token_hash");
+
+                    b.ToTable("refresh_token", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Reward", b =>
                 {
                     b.Property<Guid>("Id")
@@ -759,6 +808,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_progress_event_lesson_lesson_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RefreshToken", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ParentAccount", null)
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_refresh_token_parent_account_parent_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>

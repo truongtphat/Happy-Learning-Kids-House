@@ -5,7 +5,8 @@ public static class HealthEndpoints
     public static IEndpointRouteBuilder MapHealthEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGet("/health", () => TypedResults.Ok(new HealthResponse("ok")))
-            .WithName("GetHealth");
+            .WithName("GetHealth")
+            .AllowAnonymous();
 
         return endpoints;
     }
