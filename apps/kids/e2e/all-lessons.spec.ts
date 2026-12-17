@@ -47,7 +47,13 @@ test.describe('every catalog lesson', () => {
 
         const consoleErrors: string[] = [];
         page.on('console', (message) => {
-          if (message.type() === 'error') consoleErrors.push(message.text());
+          if (message.type() === 'error') {
+            consoleErrors.push(`${message.text()} ${message.location().url}`);
+          }
+        });
+        page.on('response', (response) => {
+          if (response.status() >= 400)
+            consoleErrors.push(`${response.status()} ${response.url()}`);
         });
 
         await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
