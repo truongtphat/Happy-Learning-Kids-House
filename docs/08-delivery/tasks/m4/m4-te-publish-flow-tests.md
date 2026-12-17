@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-TE Feature F tests: AI draft, preview and pack publish"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
@@ -36,14 +36,19 @@ Repo root, branch `milestone/m4`, every card in `depends_on` merged. Docker runn
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
+| 1 | PASS | frozen lockfile |
+| 2 | PASS | 0 warnings, 0 errors |
+| 3 | PASS | 256 passed after 4 test fixes (see below) |
+| 4 | PASS | exit 0 |
+| 5 | PASS | typecheck ok; admin 125, kids 188, packages ok |
+| 6 | PASS | kids initial JS 124.19 kB of 150 |
+| 7 | PASS | lint 0 errors, format ok |
+| 8 | PASS | 4/4 scanners clean |
+| 9 | PASS | clean |
 
 Test runners **never change code or config**: only run, observe, report.
+
+## Failures found and fixed (by the orchestrator, test code only)
+- `PublishFlowTests` posted to `/versions/transition` (no version number), which hit the author-only create route: 403. Now `1/transition`.
+- Pack tests referenced `letter-a.webp` but media is stored as `{guid}.{ext}`: content must reference the stored name; tests now do.
+- Manifest test lacked `lesson.json` in its input and expected a non-ordinal order.
