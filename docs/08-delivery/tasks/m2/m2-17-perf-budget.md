@@ -68,8 +68,12 @@ The spec above (don't run it; gate M2-TE runs it).
 Fixing a missed budget (the orchestrator decides the fix from the gate's numbers), Lighthouse CI, low-end Android frame-rate testing (M7).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added `apps/kids/e2e/perf.spec.ts` with three desktop-only timing tests (first visit within 3 s, repeat visit from the service worker within 1 s, lesson player chunk loaded only when a lesson starts). Tests were not run; gate M2-TE runs them.
+- **Files changed:** `apps/kids/e2e/perf.spec.ts` (new), this card's Report section.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm --filter kids exec playwright test --list`: lists the 3 perf tests per project (21 tests total)
+  - `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, outside `owns`)
+  - `pnpm format:check`: exit 0
+- **Deviations from the card:** none in content. Ran Prettier on the new spec file so it passes `format:check`.
+- **Notes for the next agent:** The third test waits for the text `Your world` via `getByText`. The first-visit and repeat-visit tests depend on the `Hello, Explorer!` heading on `/`.
