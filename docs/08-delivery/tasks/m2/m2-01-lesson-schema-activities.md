@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-01 Lesson schema: all 5 activity types"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md

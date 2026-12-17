@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-20 Eye health: gentle 15-minute break reminder"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
