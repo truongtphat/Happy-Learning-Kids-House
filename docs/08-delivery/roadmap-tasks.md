@@ -117,7 +117,7 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 ## M4: CMS
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M4-01 | Staff auth + roles (admin/author/reviewer) | 1 | M3-02 | H |
+| M4-01 | Staff auth + roles (admin/author/reviewer) | 1 | M3-02 | H | [card](tasks/m4/m4-01-staff-auth.md) |
 | M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H |
 | M4-03 | Lesson editor: per-template forms, EN/VI fields, live schema validation | 3 | M4-02 | H |
 | M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H |
