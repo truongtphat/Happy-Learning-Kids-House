@@ -53,6 +53,10 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
+      },
+      "hint": {
+        "en": "Think of a pet that says meow.",
+        "vi": "Con nghĩ đến con vật kêu meo meo nhé."
       }
     },
     {
@@ -69,17 +73,17 @@
       },
       "choices": [
         {
+          "id": "c2",
+          "label": "cat",
+          "symbol": "🐱",
+          "hideLabel": true
+        },
+        {
           "id": "c1",
           "label": "dog",
           "symbol": "🐶",
           "hideLabel": true,
           "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "cat",
-          "symbol": "🐱",
-          "hideLabel": true
         },
         {
           "id": "c3",
@@ -165,12 +169,6 @@
       },
       "choices": [
         {
-          "id": "c1",
-          "label": "bird",
-          "symbol": "🐦",
-          "correct": true
-        },
-        {
           "id": "c2",
           "label": "fish",
           "symbol": "🐟"
@@ -179,6 +177,12 @@
           "id": "c3",
           "label": "dog",
           "symbol": "🐶"
+        },
+        {
+          "id": "c1",
+          "label": "bird",
+          "symbol": "🐦",
+          "correct": true
         }
       ],
       "feedback": {
