@@ -23,7 +23,7 @@ export function collectArtNeeds(lesson: LessonPack): ArtNeed[] {
   );
 }
 
-function itemsOf(activity: Activity): Item[] {
+export function itemsOf(activity: Activity): Item[] {
   switch (activity.type) {
     case 'listen-and-pick':
     case 'tap-choice':
@@ -47,6 +47,6 @@ function toArtNeed(lessonId: string, activityId: string, item: Item): ArtNeed | 
   return { lessonId, activityId, slug, label, symbol: item.symbol };
 }
 
-function englishLabel(label: ItemLabel): string {
+export function englishLabel(label: ItemLabel): string {
   return typeof label === 'string' ? label : label.en;
 }
