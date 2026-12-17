@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "validate": "tsx scripts/validate-seed.ts",
-    "typecheck": "tsc --noEmit"
+    "build-packs": "tsx scripts/build-packs.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@dreamylearn/lesson-schema": "workspace:*"
@@ -12,6 +14,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
