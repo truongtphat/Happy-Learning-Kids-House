@@ -2,7 +2,7 @@
 category: architecture
 title: "Data model"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 04-architecture/overview.md
   - 05-policies/child-safety-and-privacy.md
@@ -20,7 +20,7 @@ staff_user        (id, email, password_hash, role: admin|author|reviewer)
 -- Content structure
 island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon)
 level             (id, island_id, sort, title jsonb)
-lesson            (id, level_id, slug, sort, current_published_version?)
+lesson            (id, level_id, slug, sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
