@@ -75,8 +75,8 @@ Sync runs only when **all** are true: a parent is signed in (access token in mem
 UI for sync status, conflict screens, service-worker Background Sync API, pushing local progress for the **local** (no-account) child, reward awarding, parent dashboard (M6), encrypting local data.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Background sync wired: pure request/merge/backoff modules, `runSync()` (single-flight, injectable `{ client, now, restore }`), scheduler started lazily from `App.tsx`. Sync code lands in its own lazy chunk (`sync-*.js`); kids initial JS 123.96 KB gzipped.
+- **Files changed:** `apps/kids/src/features/sync/` (sync-request, merge-server-progress, run-sync, backoff, scheduler, index, 4 test files), `apps/kids/src/features/progress/progress-store.ts` (dispatch `dl:progress-recorded`, `getSetting`/`setSetting`, `putLessonProgress`), `apps/kids/src/app/App.tsx`.
+- **Static checks + results:** typecheck exit 0; build + size exit 0 (123.96 kB of 150 kB); i18n-check no output; lint exit 0 (one pre-existing warning in `ItemPicture.tsx`, not touched); format:check exit 0; check_docs OK (101 docs).
+- **Deviations from the card:** `runSync` takes a `restore` dep as well as `client` and `now` (so the 401 test can observe it). Rejected events are not counted or logged: a `console.warn` would break the `no-console` lint rule and the card forbids logging payloads. `mergeServerProgress` returns only rows the server sent, not local-only rows. `getPendingEvents` is not per-child, so the loop filters by child after fetching; a backlog of another child's events could hide this child's events for a run.
+- **Notes for the next agent:** A 404 resets the active child to local. `nextDelay(n)` is 30 s · 2^(n-1), capped at 10 min. Tests were written but not run (the M3 test gate runs them).
