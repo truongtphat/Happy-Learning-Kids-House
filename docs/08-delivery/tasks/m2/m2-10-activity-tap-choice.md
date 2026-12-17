@@ -104,8 +104,8 @@ function renderView(props: Partial<ActivityViewProps<TapChoiceActivity, ChoiceAn
 Registering the template (M2-24), the prompt and buttons (player, M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the `tap-choice` activity template: `TapChoiceView` renders the answer tiles via the shared `ChoiceGrid`, `tapChoiceTemplate` is registered with `registerTemplate`, and `index.ts` exports it. Tests written, not run.
+- **Files changed:** `apps/kids/src/features/activities/tap-choice/TapChoiceView.tsx`, `tap-choice-template.ts`, `tap-choice.test.tsx`, `index.ts`.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing `react-refresh` warning in `ItemPicture.tsx`, not in owned files); `pnpm format:check` exit 0.
+- **Deviations from the card:** Ran `eslint --fix` on the new folder to sort imports in `tap-choice.test.tsx` (lint error otherwise). No other deviations.
+- **Notes for the next agent:** Template is not yet registered in the player (M2-24). The view ignores `uiLanguage`/`playAudio` as the card's code does.
