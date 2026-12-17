@@ -58,6 +58,37 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
+      },
+      "hint": {
+        "en": "Count on your fingers as you listen.",
+        "vi": "Vừa nghe vừa đếm trên ngón tay nhé."
+      }
+    },
+    {
+      "id": "a5",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many stars?",
+        "vi": "Có mấy ngôi sao?"
+      },
+      "object": {
+        "label": {
+          "en": "star",
+          "vi": "ngôi sao"
+        },
+        "symbol": "⭐"
+      },
+      "count": 4,
+      "choices": [3, 4, 5],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
       }
     },
     {
@@ -117,6 +148,47 @@
       }
     },
     {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which word is 7?",
+        "vi": "Số 7 đọc là gì?"
+      },
+      "choices": [
+        {
+          "id": "c2",
+          "label": "seven",
+          "correct": true
+        },
+        {
+          "id": "c1",
+          "label": "six"
+        },
+        {
+          "id": "c3",
+          "label": "eight"
+        },
+        {
+          "id": "c4",
+          "label": "nine"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "hint": {
+        "en": "Count up from one on your fingers.",
+        "vi": "Con đếm từ một trên ngón tay nhé."
+      }
+    },
+    {
       "id": "a3",
       "type": "sequence",
       "prompt": {
@@ -145,70 +217,6 @@
           "label": "five"
         }
       ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a4",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which word is 7?",
-        "vi": "Số 7 đọc là gì?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "six"
-        },
-        {
-          "id": "c2",
-          "label": "seven",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "eight"
-        },
-        {
-          "id": "c4",
-          "label": "nine"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a5",
-      "type": "count-objects",
-      "prompt": {
-        "en": "How many stars?",
-        "vi": "Có mấy ngôi sao?"
-      },
-      "object": {
-        "label": {
-          "en": "star",
-          "vi": "ngôi sao"
-        },
-        "symbol": "⭐"
-      },
-      "count": 4,
-      "choices": [3, 4, 5],
       "feedback": {
         "correct": {
           "en": "Great job!",

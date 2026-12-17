@@ -17,6 +17,39 @@
   ],
   "activities": [
     {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is this in Vietnamese: grandma?",
+        "vi": "Từ grandma nghĩa là gì?"
+      },
+      "hint": {
+        "en": "Look at the picture.",
+        "vi": "Con nhìn hình nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "bà",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "mẹ"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
       "id": "a1",
       "type": "tap-choice",
       "prompt": {
@@ -53,56 +86,10 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "listen-and-pick",
-      "prompt": {
-        "en": "Tap the picture you hear",
-        "vi": "Chạm vào hình con nghe thấy"
       },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "dad",
-        "vi": "dad"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "baby",
-          "symbol": "👶",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "dad",
-          "symbol": "👨",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "grandma",
-          "symbol": "👵",
-          "hideLabel": true
-        },
-        {
-          "id": "c4",
-          "label": "mum",
-          "symbol": "👩",
-          "hideLabel": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
+      "hint": {
+        "en": "Find the grown-up lady in the family.",
+        "vi": "Tìm người phụ nữ lớn tuổi trong gia đình nhé."
       }
     },
     {
@@ -159,39 +146,6 @@
       }
     },
     {
-      "id": "a4",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "What is this in Vietnamese: grandma?",
-        "vi": "Từ grandma nghĩa là gì?"
-      },
-      "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "bà",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "mẹ"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a5",
       "type": "sequence",
       "prompt": {
@@ -213,6 +167,56 @@
           "id": "s3",
           "label": "grandma",
           "symbol": "👵"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the picture you hear",
+        "vi": "Chạm vào hình con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "dad",
+        "vi": "dad"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "baby",
+          "symbol": "👶",
+          "hideLabel": true
+        },
+        {
+          "id": "c2",
+          "label": "dad",
+          "symbol": "👨",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "grandma",
+          "symbol": "👵",
+          "hideLabel": true
+        },
+        {
+          "id": "c4",
+          "label": "mum",
+          "symbol": "👩",
+          "hideLabel": true
         }
       ],
       "feedback": {

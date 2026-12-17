@@ -17,148 +17,6 @@
   ],
   "activities": [
     {
-      "id": "a1",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which one is the eye?",
-        "vi": "Đâu là mắt (eye)?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "eye",
-          "symbol": "👁️",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "ear",
-          "symbol": "👂",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "nose",
-          "symbol": "👃",
-          "hideLabel": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "listen-and-pick",
-      "prompt": {
-        "en": "Tap the picture you hear",
-        "vi": "Chạm vào hình con nghe thấy"
-      },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "ear",
-        "vi": "ear"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "nose",
-          "symbol": "👃",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "ear",
-          "symbol": "👂",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "mouth",
-          "symbol": "👄",
-          "hideLabel": true
-        },
-        {
-          "id": "c4",
-          "label": "eye",
-          "symbol": "👁️",
-          "hideLabel": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "drag-match",
-      "prompt": {
-        "en": "Match the word to the picture",
-        "vi": "Nối từ với hình"
-      },
-      "pairs": [
-        {
-          "id": "p1",
-          "item": {
-            "label": "eye"
-          },
-          "target": {
-            "label": "eye",
-            "symbol": "👁️",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p2",
-          "item": {
-            "label": "ear"
-          },
-          "target": {
-            "label": "ear",
-            "symbol": "👂",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p3",
-          "item": {
-            "label": "nose"
-          },
-          "target": {
-            "label": "nose",
-            "symbol": "👃",
-            "hideLabel": true
-          }
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
-        }
-      }
-    },
-    {
       "id": "a4",
       "type": "tap-choice",
       "prompt": {
@@ -223,6 +81,102 @@
       }
     },
     {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the eye?",
+        "vi": "Đâu là mắt (eye)?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "eye",
+          "symbol": "👁️",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "ear",
+          "symbol": "👂",
+          "hideLabel": true
+        },
+        {
+          "id": "c3",
+          "label": "nose",
+          "symbol": "👃",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "hint": {
+        "en": "Find the part you use to blink.",
+        "vi": "Tìm bộ phận con dùng để chớp mắt nhé."
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the word to the picture",
+        "vi": "Nối từ với hình"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "eye"
+          },
+          "target": {
+            "label": "eye",
+            "symbol": "👁️",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "ear"
+          },
+          "target": {
+            "label": "ear",
+            "symbol": "👂",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "nose"
+          },
+          "target": {
+            "label": "nose",
+            "symbol": "👃",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
       "id": "a6",
       "type": "tap-choice",
       "prompt": {
@@ -245,6 +199,56 @@
           "id": "c3",
           "label": "ear",
           "symbol": "👂"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the picture you hear",
+        "vi": "Chạm vào hình con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "ear",
+        "vi": "ear"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "nose",
+          "symbol": "👃",
+          "hideLabel": true
+        },
+        {
+          "id": "c2",
+          "label": "ear",
+          "symbol": "👂",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "mouth",
+          "symbol": "👄",
+          "hideLabel": true
+        },
+        {
+          "id": "c4",
+          "label": "eye",
+          "symbol": "👁️",
+          "hideLabel": true
         }
       ],
       "feedback": {
