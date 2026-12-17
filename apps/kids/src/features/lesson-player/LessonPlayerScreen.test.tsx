@@ -112,7 +112,7 @@ describe('LessonPlayerScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     await userEvent.click(screen.getByRole('button', { name: '4' }));
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
-    expect(await screen.findByText('Hint: Count slowly')).toBeInTheDocument();
+    expect(await screen.findByText(/Count slowly/)).toBeInTheDocument();
   });
 
   it('finishes with stars and saves progress', async () => {

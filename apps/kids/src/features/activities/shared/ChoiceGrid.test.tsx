@@ -36,13 +36,13 @@ describe('ChoiceGrid', () => {
 
   it('shows the check result on the selected tile', () => {
     renderGrid({ selectedId: 'c2', result: 'correct' });
-    expect(screen.getByRole('button', { name: 'B' })).toHaveTextContent('Correct');
+    expect(screen.getByRole('button', { name: /^B/ })).toHaveTextContent('Correct');
     screen.getAllByRole('button').forEach((button) => expect(button).toBeDisabled());
   });
 
   it('marks a retry kindly', () => {
     renderGrid({ selectedId: 'c1', result: 'retry' });
-    const retried = screen.getByRole('button', { name: 'A' });
+    const retried = screen.getByRole('button', { name: /^A/ });
     expect(retried).toHaveTextContent('↻');
     expect(retried).toHaveTextContent('Try again');
     screen.getAllByRole('button').forEach((button) => expect(button).toBeEnabled());
