@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-count-01",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Count up to 5",
+    "vi": "Đếm đến 5"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "counting-to-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many apples?",
+        "vi": "Có mấy quả táo?"
+      },
+      "hint": {
+        "en": "Touch each apple as you count.",
+        "vi": "Chạm vào từng quả khi đếm nhé."
+      },
+      "object": {
+        "label": {
+          "en": "apple",
+          "vi": "quả táo"
+        },
+        "symbol": "🍎"
+      },
+      "count": 3,
+      "choices": [2, 3, 4],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many fish?",
+        "vi": "Có mấy con cá?"
+      },
+      "object": {
+        "label": {
+          "en": "fish",
+          "vi": "con cá"
+        },
+        "symbol": "🐟"
+      },
+      "count": 5,
+      "choices": [4, 5, 6],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is four?",
+        "vi": "Đâu là số bốn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "3"
+        },
+        {
+          "id": "c2",
+          "label": "4",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order",
+        "vi": "Xếp các số theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "i1",
+          "label": "1"
+        },
+        {
+          "id": "i2",
+          "label": "2"
+        },
+        {
+          "id": "i3",
+          "label": "3"
+        },
+        {
+          "id": "i4",
+          "label": "4"
+        },
+        {
+          "id": "i5",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the number to the dots",
+        "vi": "Nối số với số chấm"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "1"
+          },
+          "target": {
+            "label": {
+              "en": "one dot",
+              "vi": "một chấm"
+            },
+            "symbol": "●",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "2"
+          },
+          "target": {
+            "label": {
+              "en": "two dots",
+              "vi": "hai chấm"
+            },
+            "symbol": "●●",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "3"
+          },
+          "target": {
+            "label": {
+              "en": "three dots",
+              "vi": "ba chấm"
+            },
+            "symbol": "●●●",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}
