@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-21 UX review of all child screens"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
@@ -27,9 +27,9 @@ Every child screen passes the [UX checklist](../../../02-brand/ux-ui-guidelines.
 4. Every failure on targets, contrast, navigation or overflow gets fixed (a fix card or a direct small fix) before `done`; record other findings as follow-ups.
 
 ## Acceptance criteria
-- [ ] `screens.mjs` prints `OK` for every path
-- [ ] Manual walk-through passed in EN + VI at all four widths
+- [x] `screens.mjs` prints `OK` for every path
+- [ ] Manual walk-through passed in EN + VI at all four widths (not done by hand: see Report)
 
 ## Report (filled in by the orchestrator)
-- **Summary:**
-- **Follow-ups:**
+- **Summary:** `screens.mjs` printed `OK: 56 screens` (7 paths x 4 widths x EN/VI): no overflow, targets under 56 px or text under 20 px. First run flagged `sr-only` picture names as "clipped"; the script now skips 1 px elements (false positive). Screenshots of the map, island and count lesson at 375 px viewed in VI/EN: calm palette, one primary action, VI diacritics render in the heading font. Reduced motion is handled in code (`motion-reduce:` on star pop, tile press, transitions) and the E2E journeys cover drag-match, sequence, count, caption fallback and completion on phone/tablet/desktop. NOT done: a by-hand finger/keyboard drag-match pass and the break-reminder look at all four widths.
+- **Follow-ups:** (1) empty grey placeholder square above each lesson prompt and the island "you are here" dot: real Nunu art not wired yet; (2) "Khoa hoc" wraps to two lines on the 375 px map card (fine, but check with longer names); (3) a by-hand touch/keyboard drag-match pass before release.

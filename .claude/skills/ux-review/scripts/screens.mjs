@@ -41,7 +41,7 @@ for (const lang of ['en', 'vi']) {
         }
         const clipped = [];
         for (const el of document.querySelectorAll('h1,h2,h3,p,span,button,a')) {
-          if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible')
+          if (el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible')
             clipped.push(`${el.tagName} "${el.textContent.trim().slice(0, 30)}"`);
         }
         const fontSizes = [...document.querySelectorAll('p, button, a, span, li')]
