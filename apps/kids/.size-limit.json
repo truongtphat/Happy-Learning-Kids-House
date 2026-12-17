@@ -1,1 +1,1 @@
-[{ "name": "kids initial JS", "path": "dist/assets/index-*.js", "limit": "150 KB", "gzip": true }]
+[{ "name": "kids initial JS", "path": "dist/assets/entry-*.js", "limit": "150 KB", "gzip": true }]

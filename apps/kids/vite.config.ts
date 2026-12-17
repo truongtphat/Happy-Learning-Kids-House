@@ -34,5 +34,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: { entryFileNames: 'assets/entry-[hash].js' },
+    },
+  },
   test: { environment: 'jsdom', globals: true, setupFiles: ['./vitest.setup.ts'] },
 });
