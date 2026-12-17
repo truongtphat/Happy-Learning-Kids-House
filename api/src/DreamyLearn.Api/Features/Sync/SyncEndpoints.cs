@@ -155,12 +155,16 @@ public static class SyncEndpoints
             return [];
         }
 
-        return await db.Lessons
+        // PostgreSQL has no min(uuid), so the lowest id per slug is picked in memory.
+        var matches = await db.Lessons
             .AsNoTracking()
             .Where(lesson => slugs.Contains(lesson.Slug))
-            .GroupBy(lesson => lesson.Slug)
-            .Select(group => new { Slug = group.Key, Id = group.Min(lesson => lesson.Id) })
-            .ToDictionaryAsync(entry => entry.Slug, entry => entry.Id, cancellationToken);
+            .Select(lesson => new { lesson.Slug, lesson.Id })
+            .ToListAsync(cancellationToken);
+
+        return matches
+            .GroupBy(match => match.Slug)
+            .ToDictionary(group => group.Key, group => group.Min(match => match.Id));
     }
 
     private static async Task<List<SyncEvent>> SelectNewEventsAsync(
