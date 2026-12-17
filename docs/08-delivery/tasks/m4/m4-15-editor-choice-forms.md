@@ -58,8 +58,17 @@ Per-template forms for three activity types, registered in the `activityForms` r
 Image upload/picker, audio editing, drag-match and sequence forms (M4-16).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added pure choice operations, a shared ItemLabelField and ChoiceListEditor, and the TapChoice, ListenAndPick and CountObjects forms. The three forms are registered in `activityForms`. en/vi keys added under `editor.choice.*` and `editor.count.*`. Tests written but not run (per card).
+- **Files changed:** `apps/admin/src/features/editor/forms/choice/` (choice-ops.ts, ItemLabelField.tsx, ChoiceListEditor.tsx, TapChoiceForm.tsx, ListenAndPickForm.tsx, CountObjectsForm.tsx, and their .test files), `apps/admin/src/features/editor/activity-forms.ts`, `apps/admin/src/locales/en.json`, `apps/admin/src/locales/vi.json`, this card.
 - **Static checks + results:**
+  - `pnpm --filter admin typecheck`: pass
+  - `pnpm lint`: pass (one pre-existing warning in `apps/kids/.../ItemPicture.tsx`, outside owns)
+  - `pnpm format:check`: pass
+  - `python .claude/skills/project-docs/scripts/check_docs.py`: pass (116 docs valid; run via `py -3`, since `python` is not on PATH)
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - `ActivityFormProps` stays non-generic (`onChange(patch: Partial<Activity>)`) as already defined in M4-03. Forms type their own activity and are registered with a narrowing cast.
+  - Added `ItemLabelField.tsx` (plain vs translated label toggle) and reused it for choices and the count object label.
+  - `choice-ops.ts` also exports `clampInteger`, `addNumberChoice` and `MIN/MAX` constants for the count form.
+  - count-objects shows an inline `role="alert"` when count is missing from choices, as the card asks. The card's general "no errors here" rule applies elsewhere.
+  - Vietnamese strings are my own drafts. JSON cannot hold the `// TODO(review-vi)` marker, so they need review.
+- **Notes for the next agent:** Choice ids are generated as `c{n}`, skipping ids in use. Image and audio pickers are still out of scope (M4-16). `ListenAndPickForm` lists existing audio slot files read-only.

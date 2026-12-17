@@ -135,6 +135,38 @@
       "count-objects": "Đếm vật",
       "sequence": "Sắp xếp theo thứ tự"
     },
+    "choice": {
+      "heading": "Lựa chọn",
+      "choiceNumber": "Lựa chọn {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "labelField": "Nội dung lựa chọn {{number}}",
+      "sameInBoth": "Giống nhau ở cả hai ngôn ngữ",
+      "translated": "Dịch riêng",
+      "symbol": "Biểu tượng (không bắt buộc)",
+      "symbolHelp": "Tối đa 8 ký tự, ví dụ một emoji.",
+      "hideLabel": "Ẩn chữ trên nút",
+      "image": "Đường dẫn hình ảnh (không bắt buộc)",
+      "imageHelp": "Hiện tại nhập đường dẫn tệp. Bộ chọn media sẽ có sau.",
+      "correct": "Đáp án đúng",
+      "add": "Thêm lựa chọn",
+      "remove": "Xóa lựa chọn {{number}}",
+      "limitHelp": "Dùng từ 2 đến 4 lựa chọn.",
+      "targetCaption": "Chú thích đáp án",
+      "audioLater": "Âm thanh sẽ được tạo hoặc tải lên sau.",
+      "audioFiles": "Tệp âm thanh hiện có",
+      "noAudioFiles": "Chưa có tệp âm thanh nào."
+    },
+    "count": {
+      "objectLabel": "Tên vật thể",
+      "count": "Số lượng vật thể",
+      "countHelp": "Từ 1 đến 10.",
+      "choices": "Các số lựa chọn",
+      "choiceNumber": "Số lựa chọn {{number}}",
+      "removeChoice": "Xóa số lựa chọn {{number}}",
+      "add": "Thêm số lựa chọn",
+      "choicesHelp": "Dùng từ 2 đến 4 số, từ 0 đến 20.",
+      "missingCount": "Các lựa chọn phải có {{count}}."
+    },
     "validation": {
       "title": "Kiểm tra",
       "ok": "Không có lỗi nào.",
