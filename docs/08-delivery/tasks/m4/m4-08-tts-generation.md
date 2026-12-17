@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-08 TTS generation service (API, provider-agnostic)"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 03-content/audio-and-voices.md
