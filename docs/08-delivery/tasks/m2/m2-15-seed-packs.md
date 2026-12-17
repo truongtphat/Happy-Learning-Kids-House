@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-15 Seed packs: 3 Language + 3 Math lessons, EN/VI"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
