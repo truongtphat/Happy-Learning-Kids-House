@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-03 Child profiles and picture-PIN"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 04-architecture/data-model.md

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-05 Sync endpoint"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 04-architecture/data-model.md
