@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-TB Feature B tests: lessons, voices and media API"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md

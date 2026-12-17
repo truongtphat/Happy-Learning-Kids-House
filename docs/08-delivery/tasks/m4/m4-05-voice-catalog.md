@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-05 Voice catalog management (API)"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 03-content/audio-and-voices.md
