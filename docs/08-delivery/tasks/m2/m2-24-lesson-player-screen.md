@@ -151,8 +151,17 @@ const template = activity ? getTemplate(activity.type) : undefined;
 Map and island screens (M2-06, M2-07), real Nunu art, sounds, sync (M3).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built the real lesson player at /lesson/:lessonId: activity registry (five templates), load-lesson, LessonPlayerScreen (loading/error/run), LessonRun (session, feedback, hint after the 2nd try, prompt audio, fire-and-forget progress events and completion), FeedbackPanel. The route is lazy-loaded; the M1 features/lesson prototype is removed; the entry chunk is named entry-[hash].js so the size budget measures only it.
+- **Files changed:** apps/kids/src/features/activities/registry.ts (+ registry.test.ts); apps/kids/src/features/lesson-player/LessonPlayerScreen.tsx, LessonRun.tsx, FeedbackPanel.tsx, load-lesson.ts, index.ts, LessonPlayerScreen.test.tsx; apps/kids/src/app/routes.tsx; apps/kids/vite.config.ts; apps/kids/.size-limit.json; deleted apps/kids/src/features/lesson/ (git rm).
 - **Static checks + results:**
+  - pnpm --filter kids typecheck: exit 0
+  - pnpm --filter kids build: exit 0; dist/assets has entry-*.js (388.78 kB raw, 123.51 kB gzip) and a separate lesson-player-*.js chunk
+  - pnpm --filter kids size: pass (122.03 kB gzipped of the 150 kB limit)
+  - pnpm lint: exit 0 (one pre-existing warning in activities/shared/ItemPicture.tsx, not owned)
+  - pnpm format:check: exit 0
+  - git grep "features/lesson/" apps/kids/src: no output
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - Tests were not run (per run-task). The test file follows the card's names, with one change: the hint test goes through the tap-choice activity first, because the count activity is second in the lesson.
+  - useAudio result is destructured (play) so the prompt-audio effect has exact deps; behavior is unchanged.
+  - Import order in LessonRun.tsx and formatting fixed with eslint --fix and prettier, on owned files only.
+- **Notes for the next agent:** The M2-TC test gate still needs to run LessonPlayerScreen.test.tsx and registry.test.ts. The started event fires once per mount (StrictMode in dev may fire it twice). Prompt audio replays when the UI language changes.

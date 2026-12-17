@@ -1,0 +1,155 @@
+import {
+  buildCatalog,
+  buildLessonPack,
+  SAMPLE_ACTIVITIES,
+} from '@dreamylearn/lesson-schema/testing';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import i18n from '../../shared/i18n/i18n';
+import { recordCompletion, recordEvent } from '../progress';
+import { LessonPlayerScreen } from './LessonPlayerScreen';
+
+vi.mock('../progress', () => ({
+  recordEvent: vi.fn(async () => ({})),
+  recordCompletion: vi.fn(async () => ({})),
+}));
+
+const lessonPack = buildLessonPack({
+  lessonId: 'lang-letters-01',
+  activities: [
+    SAMPLE_ACTIVITIES['tap-choice'],
+    { ...SAMPLE_ACTIVITIES['count-objects'], hint: { en: 'Count slowly' } },
+  ],
+});
+
+function jsonResponse(body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+function renderPlayer(lessonPath = '/lesson/lang-letters-01') {
+  const router = createMemoryRouter(
+    [
+      { path: '/lesson/:lessonId', element: <LessonPlayerScreen /> },
+      { path: '/island/:islandId', element: <p>island page</p> },
+      { path: '/map', element: <p>map page</p> },
+    ],
+    { initialEntries: [lessonPath] },
+  );
+  render(<RouterProvider router={router} />);
+}
+
+describe('LessonPlayerScreen', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url === '/packs/catalog.json') return jsonResponse(buildCatalog());
+        if (url === '/packs/lang-letters-01/v1/lesson.json') return jsonResponse(lessonPack);
+        return new Response('not found', { status: 404 });
+      }),
+    );
+  });
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+    await i18n.changeLanguage('en');
+  });
+
+  it('loads the lesson', async () => {
+    renderPlayer();
+    expect(screen.getByRole('status')).toHaveTextContent('Getting your lesson ready…');
+    expect(await screen.findByRole('heading', { name: 'Which one is B?' })).toBeInTheDocument();
+    expect(screen.getByText('1 of 2')).toBeInTheDocument();
+  });
+
+  it('unknown lesson shows a calm way back', async () => {
+    renderPlayer('/lesson/nope');
+    expect(
+      await screen.findByText("We couldn't open this lesson. Let's go back to the map."),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Back to the map' }));
+    expect(screen.getByText('map page')).toBeInTheDocument();
+  });
+
+  it('check waits for an answer', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled();
+  });
+
+  it('kind retry, then next', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'A' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Try again');
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Great job!');
+    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+  });
+
+  it('hint after the second wrong try', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'A' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: '2' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: '4' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText('Hint: Count slowly')).toBeInTheDocument();
+  });
+
+  it('finishes with stars and saves progress', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: '3' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByText('You did it!')).toBeInTheDocument();
+    expect(screen.getByText('3 of 3 stars')).toBeInTheDocument();
+    expect(recordCompletion).toHaveBeenCalledWith({
+      lessonId: 'lang-letters-01',
+      lessonVersion: 1,
+      stars: 3,
+    });
+    expect(recordEvent).toHaveBeenCalled();
+  });
+
+  it('goes back to the island', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: '3' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Back to the island' }));
+    expect(screen.getByText('island page')).toBeInTheDocument();
+  });
+
+  it('speaks Vietnamese', async () => {
+    await i18n.changeLanguage('vi');
+    renderPlayer();
+    expect(await screen.findByRole('heading', { name: 'Đâu là chữ B?' })).toBeInTheDocument();
+  });
+});
