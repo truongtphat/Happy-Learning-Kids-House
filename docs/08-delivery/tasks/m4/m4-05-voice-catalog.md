@@ -57,8 +57,11 @@ Admins manage the `voice` table (human or TTS voices per locale); other staff ca
 Generating TTS audio (M4-08), uploading sample files (M4-04), admin screens.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Staff voice catalog API: `GET /staff/voices` (StaffOnly), `POST`/`PUT`/`DELETE /staff/voices` (StaffAdmin). Pure validator (`VoiceRequestValidator.Validate` with an injected sample-host delegate), soft delete, duplicate check in the endpoint. Client regenerated.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Voices/VoiceEndpoints.cs`, `Features/Voices/VoiceRequests.cs`, `api/src/DreamyLearn.Api/Program.cs` (one `using` and one `MapVoiceEndpoints()` line), `api/tests/DreamyLearn.Api.Tests/Voices/VoiceRequestsTests.cs`, `VoiceFlowTests.cs`, `VoiceAuthorizationTests.cs`, `api/openapi/DreamyLearn.Api.json`, `packages/api-client/src/schema.d.ts`.
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 warnings, 0 errors; `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0; `pnpm lint` exit 0 (1 pre-existing warning in kids app, not this change); `pnpm format:check` exit 0; `check_docs.py` OK (107 docs). Tests written, not run.
+- **Deviations from the card:** none in behavior. The validator returns the single code `invalid_voice` as the card specifies. Duplicate names are checked against all rows, including inactive ones, so a soft-deleted voice still blocks reuse of its (locale, name).
+- **Notes for the next agent:** `sampleUrl` is only accepted when `Media:PublicHost` is configured (it is unset by default, so any sample URL is refused until config is set). The `ToEntity` mapping relies on the validator having run first.
+
+### Pre-commit notes
+- Branch was fast-forwarded to `milestone/m4` (`dc657ee`) before the work started; the worktree branch was previously at `main`.
