@@ -9,6 +9,7 @@ using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -70,6 +71,7 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
@@ -130,6 +132,7 @@ app.MapStaffAuthEndpoints();
 app.MapLessonEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
+app.MapMediaEndpoints();
 
 app.Run();
 return 0;

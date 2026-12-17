@@ -65,8 +65,26 @@ Authors upload images and human audio. The R2 account (M3-10) is not required ye
 R2 implementation, re-encoding, thumbnails, deleting media in use, admin screens, audio duration extraction (leave `durationMs` null).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built `POST /staff/media` (StaffAuthor, multipart) and `GET /staff/media` (StaffOnly). Validation is by magic bytes (`MediaSniffer.Detect`), size caps 2 MB image / 3 MB audio, generated keys `media/{kind}/{id}.{ext}`, and `IMediaStorage` with a local-disk implementation. The upload writes a `media_asset` row (the entity already existed) and compensates by deleting the stored file if the save fails. OpenAPI and `packages/api-client/src/schema.d.ts` regenerated; the diff is additive only.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Media/` (MediaEndpoints.cs, MediaSniffer.cs, MediaRequests.cs, IMediaStorage.cs, LocalMediaStorage.cs), `api/src/DreamyLearn.Api/Program.cs` (one storage registration, one `MapMediaEndpoints()` line), `api/tests/DreamyLearn.Api.Tests/Media/` (MediaSnifferTests, LocalMediaStorageTests, MediaUploadTests, MediaAuthorizationTests, plus helper MediaTestFiles.cs), `api/openapi/DreamyLearn.Api.json`, `packages/api-client/src/schema.d.ts`, `.gitignore` (`media-data/`), this card.
 - **Static checks + results:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 warnings, 0 errors.
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0 (after renaming sniffer fields to `_`-prefixed, per IDE1006).
+  - `pnpm lint`: 0 errors. One pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx` (react-refresh), not touched by this task.
+  - `pnpm format:check`: OK.
+  - `check_docs.py`: OK (107 docs valid).
+  - `pnpm api:generate`: OK (after `pnpm install --frozen-lockfile`; lockfile unchanged).
+  - Tests written, not run (per card).
 - **Deviations from the card:**
+  - Branch base: the card exists only on `milestone/m4`, so the worktree branch was fast-forwarded to `milestone/m4` (fa48951) before starting.
+  - Unknown `voiceId` returns 400 `voice_not_found` (the card gave no code; without the check the FK violation would surface as a 500).
+  - Body limit: the endpoint raises `IHttpMaxRequestBodySizeFeature` to 3 MB + 64 KB; the global Kestrel 256 KB limit is kept for all other routes.
+  - Upload response is 201 with no Location header (there is no GET-by-id endpoint).
+  - `MediaAsset` has no timestamp column and `Data/` is outside `owns`, so "newest first" orders by `Id` descending, with ids from `Guid.CreateVersion7()`.
+  - Added the helper `Media/MediaTestFiles.cs` (inside the owned test folder).
 - **Notes for the next agent:**
+  - Form files are buffered by ASP.NET's form reader (to a temp file above 64 KB) and then copied to storage; nothing is read into a string.
+  - New error codes (`missing_file`, `invalid_kind`, `invalid_locale`, `invalid_voice_id`, `file_too_large`, `unsupported_media`, `voice_not_found`) still need EN/VI strings in `apps/kids/src/shared/api/error-codes.ts` (api-feature step 7), which is outside `owns`.
+  - Suggest a `created_at` column (migration) before relying on ordering; the UUIDv7 ordering is reasoned, not yet test-verified.
+  - Integration tests write to `./media-data` under the test bin folder; nothing cleans it up.
+  - `durationMs` is always null; re-encoding and R2 are out of scope, as the card says.

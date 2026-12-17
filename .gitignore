@@ -20,6 +20,7 @@ obj/
 *.user
 .vs/
 TestResults/
+media-data/
 # tools
 .idea/
 playwright-report/
