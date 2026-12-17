@@ -60,8 +60,8 @@ Import `'../../../shared/i18n/i18n'` first. Base: `SAMPLE_ACTIVITIES['sequence']
 Dragging to reorder (taps are enough for 3–5 items), registering the template (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Built the `sequence` activity view (slots + shuffled pool, tap to place, tap to take back), its template object registered via `registerTemplate`, the index export and the six tests from the card. Tests were written but not run (gate M2-TC runs them).
+- **Files changed:** `apps/kids/src/features/activities/sequence/SequenceView.tsx`, `sequence-template.ts`, `sequence.test.tsx`, `index.ts`; this card (Report only).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (1 warning, pre-existing in `shared/ItemPicture.tsx`, not touched); `pnpm format:check` exit 0.
+- **Deviations from the card:** M2-10 (`tap-choice`) is not on `milestone/m2` yet, so its code shape could not be read. The view follows the `ActivityViewProps` contract in `lesson-player/template.ts` and the M2-28 shared blocks (`ItemPicture`, `seededShuffle`) instead. Formatting was applied to the `sequence/` folder only.
+- **Notes for the next agent:** `pnpm install` was needed in the fresh worktree. Once M2-10 merges, compare the tile classes with `ChoiceTile` in `packages/ui` for consistency.
