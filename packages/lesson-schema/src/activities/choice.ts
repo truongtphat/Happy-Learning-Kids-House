@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-export const choiceSchema = z.object({
+import { itemSchema } from '../item';
+
+export const choiceSchema = itemSchema.extend({
   id: z.string().min(1),
-  label: z.string().optional(),
-  image: z.string().optional(),
   correct: z.boolean().optional(),
 });
 

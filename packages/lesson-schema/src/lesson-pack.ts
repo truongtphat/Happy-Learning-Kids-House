@@ -1,18 +1,33 @@
 import { z } from 'zod';
 
 import type { Choice } from './activities/choice';
+import { type CountObjectsActivity, countObjectsSchema } from './activities/count-objects';
+import { dragMatchSchema } from './activities/drag-match';
 import { listenAndPickSchema } from './activities/listen-and-pick';
+import { sequenceSchema } from './activities/sequence';
 import { tapChoiceSchema } from './activities/tap-choice';
 import { curriculumTagSchema } from './curriculum';
 import { localizedTextSchema } from './localized-text';
 
-export const activitySchema = z.discriminatedUnion('type', [listenAndPickSchema, tapChoiceSchema]);
+export const activitySchema = z.discriminatedUnion('type', [
+  listenAndPickSchema,
+  tapChoiceSchema,
+  dragMatchSchema,
+  countObjectsSchema,
+  sequenceSchema,
+]);
+
+export type Activity = z.infer<typeof activitySchema>;
+export type ActivityType = Activity['type'];
+
+export const islandIdSchema = z.enum(['language', 'math', 'science', 'logic', 'stories']);
+export type IslandId = z.infer<typeof islandIdSchema>;
 
 export const lessonPackSchema = z
   .object({
     schemaVersion: z.literal(1),
     lessonId: z.string().min(1),
-    island: z.enum(['language', 'math', 'science', 'logic', 'stories']),
+    island: islandIdSchema,
     level: z.number().int().min(1),
     objective: localizedTextSchema,
     estimatedMinutes: z.number().int().min(1).max(15),
@@ -36,12 +51,45 @@ export const lessonPackSchema = z
       }
       seenActivityIds.add(activity.id);
 
-      checkSingleCorrectChoice(activity.choices, activityIndex, ctx);
-      checkUniqueChoiceIds(activity.choices, activityIndex, ctx);
+      checkActivity(activity, activityIndex, ctx);
     });
   });
 
 export type LessonPack = z.infer<typeof lessonPackSchema>;
+
+function checkActivity(activity: Activity, activityIndex: number, ctx: z.RefinementCtx): void {
+  switch (activity.type) {
+    case 'listen-and-pick':
+    case 'tap-choice':
+      checkSingleCorrectChoice(activity.choices, activityIndex, ctx);
+      checkUniqueIds(
+        activity.choices,
+        ['activities', activityIndex, 'choices'],
+        'duplicate choice id',
+        ctx,
+      );
+      return;
+    case 'drag-match':
+      checkUniqueIds(
+        activity.pairs,
+        ['activities', activityIndex, 'pairs'],
+        'duplicate pair id',
+        ctx,
+      );
+      return;
+    case 'sequence':
+      checkUniqueIds(
+        activity.items,
+        ['activities', activityIndex, 'items'],
+        'duplicate item id',
+        ctx,
+      );
+      return;
+    case 'count-objects':
+      checkCountChoices(activity, activityIndex, ctx);
+      return;
+  }
+}
 
 function checkSingleCorrectChoice(
   choices: Choice[],
@@ -58,20 +106,35 @@ function checkSingleCorrectChoice(
   }
 }
 
-function checkUniqueChoiceIds(
-  choices: Choice[],
+function checkUniqueIds(
+  list: { id: string }[],
+  basePath: (string | number)[],
+  message: string,
+  ctx: z.RefinementCtx,
+): void {
+  const seenIds = new Set<string>();
+  list.forEach((entry, entryIndex) => {
+    if (seenIds.has(entry.id)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [...basePath, entryIndex, 'id'],
+        message,
+      });
+    }
+    seenIds.add(entry.id);
+  });
+}
+
+function checkCountChoices(
+  activity: CountObjectsActivity,
   activityIndex: number,
   ctx: z.RefinementCtx,
 ): void {
-  const seenChoiceIds = new Set<string>();
-  choices.forEach((choice, choiceIndex) => {
-    if (seenChoiceIds.has(choice.id)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['activities', activityIndex, 'choices', choiceIndex, 'id'],
-        message: 'duplicate choice id',
-      });
-    }
-    seenChoiceIds.add(choice.id);
-  });
+  const path = ['activities', activityIndex, 'choices'];
+  if (new Set(activity.choices).size !== activity.choices.length) {
+    ctx.addIssue({ code: 'custom', path, message: 'duplicate number choice' });
+  }
+  if (!activity.choices.includes(activity.count)) {
+    ctx.addIssue({ code: 'custom', path, message: 'choices must include the count' });
+  }
 }
