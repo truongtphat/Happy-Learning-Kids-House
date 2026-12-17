@@ -69,8 +69,8 @@ Run the real API against a real PostgreSQL (Testcontainers) and prove the rules 
 Running the integration tests (gate M3-TC, needs Docker), CI wiring of Docker (M3-11), performance tests, tests of the kids app.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the Testcontainers-backed API integration tests (PostgreSQL 17 container, real migrations, seeded catalog) covering auth flow, cross-family authorization, children/PIN rules, sync idempotency/merge/cursor and catalog publish filtering. Tests were written, not run (gate M3-TC runs them). Auth rate limit is now configurable via `RateLimiting:AuthPermitPerMinute` (default 10).
+- **Files changed:** `api/Directory.Packages.props` (Testcontainers.PostgreSql 4.17.0), `api/tests/DreamyLearn.Api.Tests/DreamyLearn.Api.Tests.csproj`, `api/src/DreamyLearn.Api/Features/Hardening/RateLimiting.cs`, new `api/tests/DreamyLearn.Api.Tests/Integration/` (`PostgresApiFactory.cs`, `ApiTestClient.cs`, `AuthFlowTests.cs`, `AuthorizationTests.cs`, `SyncTests.cs`, `CatalogTests.cs`, `ChildrenTests.cs`).
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` → 0 Warning(s), 0 Error(s); `dotnet format api/DreamyLearn.slnx --verify-no-changes` → exit 0; `pnpm lint` → exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` → exit 0; `python .claude/skills/project-docs/scripts/check_docs.py` → OK.
+- **Deviations from the card:** (1) Seed adds a third, unpublished lesson (`it-draft-lesson`), because `CatalogTests` needs an unpublished lesson to assert against. (2) Collection fixture class is `PostgresFixtureGroup` (analyzer CA1711 forbids the `Collection` suffix); the xunit collection name stays `postgres`. (3) Container built with `new PostgreSqlBuilder(image)` (parameterless ctor is obsolete in 4.17.0). (4) `RateLimiting` reads the auth limit per request from `IConfiguration` inside the policy lambda, so `Program.cs` is unchanged. (5) `CursorReturnsOnlyNewerProgress` checks inclusive cursor behaviour, then a second cursor after a later completion.
+- **Notes for the next agent:** The global limiter (300 req/min per client IP) is not overridden by the factory. TestServer requests have no remote IP, so they share the `unknown` partition across the whole fixture. Watch for 429s in the gate run; if they appear, raise the limit through config (needs a card, since `RateLimiting.cs` GlobalPermitsPerMinute is a const). Docker must be running. `git merge milestone/m3` was done into this branch before the work.

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Threading.RateLimiting;
 using DreamyLearn.Api.Features.Auth;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Configuration;
 
 namespace DreamyLearn.Api.Features.Hardening;
 
@@ -11,6 +12,7 @@ public static class RateLimiting
     public const string PinPolicy = "pin";
 
     private const int GlobalPermitsPerMinute = 300;
+    private const string AuthPermitsSetting = "RateLimiting:AuthPermitPerMinute";
     private const int AuthPermitsPerMinute = 10;
     private const int PinPermitsPerMinute = 5;
     private const int RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -34,7 +36,7 @@ public static class RateLimiting
             options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
                 FixedWindow(ClientIpKey(context), GlobalPermitsPerMinute));
 
-            options.AddPolicy<string>(AuthPolicy, context => FixedWindow(ClientIpKey(context), AuthPermitsPerMinute));
+            options.AddPolicy<string>(AuthPolicy, context => FixedWindow(ClientIpKey(context), ConfiguredAuthPermits(context)));
             options.AddPolicy<string>(PinPolicy, context => FixedWindow(PinKey(context), PinPermitsPerMinute));
         });
 
@@ -47,6 +49,9 @@ public static class RateLimiting
             Window = TimeSpan.FromMinutes(1),
             QueueLimit = 0,
         });
+
+    private static int ConfiguredAuthPermits(HttpContext context) =>
+        context.RequestServices.GetRequiredService<IConfiguration>().GetValue(AuthPermitsSetting, AuthPermitsPerMinute);
 
     private static string ClientIpKey(HttpContext context) =>
         context.Connection.RemoteIpAddress?.ToString() ?? UnknownClientKey;
