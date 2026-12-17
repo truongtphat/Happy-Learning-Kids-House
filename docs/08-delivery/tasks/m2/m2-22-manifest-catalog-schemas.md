@@ -175,8 +175,12 @@ export const validateCatalog = (data: unknown): Validated<Catalog> => validateWi
 Catalog queries and file selection (M2-25), loading files (M2-03), seed content (M2-15).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added Zod schemas for the pack manifest (`packManifestSchema`, flat file paths, exactly one `lesson.json`, unique paths, audio needs `lang` and `voiceId`), the catalog (`catalogSchema` with duplicate island, live-island-needs-level, duplicate level and duplicate lesson checks), and the voice schema. Added `validateManifest` and `validateCatalog` beside `validateLessonPack` through a shared `validateWith` helper, plus the `buildCatalog` and `buildManifest` fixtures and the test file. Tests were written but not run, per the builder rules.
+- **Files changed:** `packages/lesson-schema/src/pack-manifest.ts` (new), `catalog.ts` (new), `voice.ts` (new), `validate.ts`, `index.ts`, `testing/build-catalog.ts` (new), `testing/build-lesson-pack.ts` (re-export), `manifest-catalog.test.ts` (new).
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter @dreamylearn/lesson-schema typecheck`: exit 0
+  - `pnpm --filter @dreamylearn/content typecheck`: exit 0
+  - `pnpm lint`: exit 0 (after `eslint --fix` on owned files: import and export sorting)
+  - `pnpm format:check`: exit 0 (after `prettier --write` on owned files)
+- **Deviations from the card:** None in substance. The `superRefine` body for the catalog was left as an outline in the card, so it was implemented with the four named checks, each issue path pointing at the offending element.
+- **Notes for the next agent:** `package.json` was not changed; the `./testing` export still points at `build-lesson-pack.ts`, which now re-exports the catalog and manifest fixtures. `pnpm install --frozen-lockfile` was run in the worktree and did not change the lockfile.

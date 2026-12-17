@@ -87,3 +87,5 @@ export function buildLessonPack(overrides: Partial<LessonPack> = {}): LessonPack
   };
   return pack;
 }
+
+export { buildCatalog, buildManifest } from './build-catalog';
