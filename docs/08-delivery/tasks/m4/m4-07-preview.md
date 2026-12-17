@@ -14,7 +14,7 @@ type: build
 wave: 9
 depends_on: [M4-03, M4-13]
 model: haiku
-owns: [apps/kids/src/features/preview/, apps/kids/src/app/routes.tsx, apps/admin/src/features/preview/, apps/admin/src/features/lessons/VersionScreen.tsx, apps/admin/src/locales/, apps/kids/src/locales/]
+owns: [apps/kids/src/features/preview/, apps/kids/src/app/routes.tsx, apps/admin/src/features/preview/, apps/admin/src/features/lessons/VersionScreen.tsx, apps/admin/src/locales/, apps/kids/src/locales/, apps/kids/src/features/lesson-player/LessonRun.tsx, apps/kids/.env.example, apps/admin/.env.example]
 ---
 
 # M4-07 Lesson preview in the real player
