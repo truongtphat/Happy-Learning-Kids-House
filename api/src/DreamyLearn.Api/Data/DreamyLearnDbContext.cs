@@ -1,0 +1,224 @@
+using DreamyLearn.Api.Data.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace DreamyLearn.Api.Data;
+
+public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> options) : DbContext(options)
+{
+    public DbSet<ParentAccount> ParentAccounts => Set<ParentAccount>();
+    public DbSet<ChildProfile> ChildProfiles => Set<ChildProfile>();
+    public DbSet<StaffUser> StaffUsers => Set<StaffUser>();
+    public DbSet<Island> Islands => Set<Island>();
+    public DbSet<Level> Levels => Set<Level>();
+    public DbSet<Lesson> Lessons => Set<Lesson>();
+    public DbSet<LessonVersion> LessonVersions => Set<LessonVersion>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<Voice> Voices => Set<Voice>();
+    public DbSet<CurriculumTag> CurriculumTags => Set<CurriculumTag>();
+    public DbSet<LessonCurriculum> LessonCurriculums => Set<LessonCurriculum>();
+    public DbSet<ProgressEvent> ProgressEvents => Set<ProgressEvent>();
+    public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
+    public DbSet<Reward> Rewards => Set<Reward>();
+    public DbSet<ChildReward> ChildRewards => Set<ChildReward>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        ConfigureAccounts(modelBuilder);
+        ConfigureContent(modelBuilder);
+        ConfigureProgress(modelBuilder);
+    }
+
+    private static void ConfigureAccounts(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ParentAccount>(entity =>
+        {
+            entity.ToTable("parent_account");
+            entity.HasKey(parent => parent.Id);
+            entity.Property(parent => parent.Email).HasMaxLength(320);
+            entity.HasIndex(parent => parent.Email).IsUnique();
+            entity.HasMany(parent => parent.Children)
+                .WithOne()
+                .HasForeignKey(child => child.ParentId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ChildProfile>(entity =>
+        {
+            entity.ToTable("child_profile");
+            entity.HasKey(child => child.Id);
+            entity.Property(child => child.Nickname).HasMaxLength(40);
+            entity.HasOne<Voice>()
+                .WithMany()
+                .HasForeignKey(child => child.VoiceEnId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Voice>()
+                .WithMany()
+                .HasForeignKey(child => child.VoiceViId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<StaffUser>(entity =>
+        {
+            entity.ToTable("staff_user");
+            entity.HasKey(staff => staff.Id);
+            entity.Property(staff => staff.Email).HasMaxLength(320);
+            entity.HasIndex(staff => staff.Email).IsUnique();
+            entity.Property(staff => staff.Role).HasConversion<string>();
+        });
+    }
+
+    private static void ConfigureContent(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Island>(entity =>
+        {
+            entity.ToTable("island");
+            entity.HasKey(island => island.Id);
+            entity.Property(island => island.Slug).HasMaxLength(100);
+            entity.HasIndex(island => island.Slug).IsUnique();
+            entity.Property(island => island.NameJson).HasColumnType("jsonb");
+            entity.Property(island => island.Status).HasConversion<string>();
+            entity.HasMany(island => island.Levels)
+                .WithOne()
+                .HasForeignKey(level => level.IslandId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Level>(entity =>
+        {
+            entity.ToTable("level");
+            entity.HasKey(level => level.Id);
+            entity.Property(level => level.TitleJson).HasColumnType("jsonb");
+            entity.HasMany(level => level.Lessons)
+                .WithOne()
+                .HasForeignKey(lesson => lesson.LevelId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Lesson>(entity =>
+        {
+            entity.ToTable("lesson");
+            entity.HasKey(lesson => lesson.Id);
+            entity.Property(lesson => lesson.Slug).HasMaxLength(100);
+            entity.HasIndex(lesson => new { lesson.LevelId, lesson.Slug }).IsUnique();
+            entity.Property(lesson => lesson.TitleJson).HasColumnType("jsonb");
+            entity.HasMany(lesson => lesson.Versions)
+                .WithOne()
+                .HasForeignKey(version => version.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<LessonVersion>(entity =>
+        {
+            entity.ToTable("lesson_version");
+            entity.HasKey(version => version.Id);
+            entity.HasIndex(version => new { version.LessonId, version.Version }).IsUnique();
+            entity.Property(version => version.ContentJson).HasColumnType("jsonb");
+            entity.Property(version => version.Status).HasConversion<string>();
+            entity.HasOne<StaffUser>()
+                .WithMany()
+                .HasForeignKey(version => version.AuthorId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<StaffUser>()
+                .WithMany()
+                .HasForeignKey(version => version.ReviewerId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<MediaAsset>(entity =>
+        {
+            entity.ToTable("media_asset");
+            entity.HasKey(asset => asset.Id);
+            entity.Property(asset => asset.Kind).HasConversion<string>();
+            entity.HasOne<Voice>()
+                .WithMany()
+                .HasForeignKey(asset => asset.VoiceId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Voice>(entity =>
+        {
+            entity.ToTable("voice");
+            entity.HasKey(voice => voice.Id);
+            entity.Property(voice => voice.Kind).HasConversion<string>();
+        });
+
+        modelBuilder.Entity<CurriculumTag>(entity =>
+        {
+            entity.ToTable("curriculum_tag");
+            entity.HasKey(tag => tag.Id);
+            entity.Property(tag => tag.DescriptionJson).HasColumnType("jsonb");
+        });
+
+        modelBuilder.Entity<LessonCurriculum>(entity =>
+        {
+            entity.ToTable("lesson_curriculum");
+            entity.HasKey(link => new { link.LessonId, link.CurriculumTagId });
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(link => link.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<CurriculumTag>()
+                .WithMany()
+                .HasForeignKey(link => link.CurriculumTagId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+    }
+
+    private static void ConfigureProgress(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ProgressEvent>(entity =>
+        {
+            entity.ToTable("progress_event");
+            entity.HasKey(progressEvent => progressEvent.Id);
+            entity.Property(progressEvent => progressEvent.Id).ValueGeneratedNever();
+            entity.HasIndex(progressEvent => new { progressEvent.ChildId, progressEvent.ReceivedAt });
+            entity.Property(progressEvent => progressEvent.PayloadJson).HasColumnType("jsonb");
+            entity.Property(progressEvent => progressEvent.Type).HasConversion<string>();
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(progressEvent => progressEvent.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(progressEvent => progressEvent.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<LessonProgress>(entity =>
+        {
+            entity.ToTable("lesson_progress");
+            entity.HasKey(progress => new { progress.ChildId, progress.LessonId });
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(progress => progress.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(progress => progress.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Reward>(entity =>
+        {
+            entity.ToTable("reward");
+            entity.HasKey(reward => reward.Id);
+            entity.Property(reward => reward.Slug).HasMaxLength(100);
+            entity.HasIndex(reward => reward.Slug).IsUnique();
+            entity.Property(reward => reward.NameJson).HasColumnType("jsonb");
+        });
+
+        modelBuilder.Entity<ChildReward>(entity =>
+        {
+            entity.ToTable("child_reward");
+            entity.HasKey(earned => new { earned.ChildId, earned.RewardId });
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(earned => earned.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Reward>()
+                .WithMany()
+                .HasForeignKey(earned => earned.RewardId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+    }
+}
