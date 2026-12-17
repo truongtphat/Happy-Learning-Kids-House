@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
+import type { LessonDraft } from '../editor/draft-ops';
+import { LessonEditor } from '../editor/LessonEditor';
+import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
 import { useSession } from '../session/session';
 import {
   availableActions,
@@ -91,10 +94,13 @@ function VersionBody({
   onChanged,
 }: VersionBodyProps) {
   const { t } = useTranslation();
-  const [draftText, setDraftText] = useState(() => JSON.stringify(version.content, null, 2));
+  const [draft, setDraft] = useState<LessonDraft>(() => version.content as LessonDraft);
+  const [savedJson, setSavedJson] = useState(() => JSON.stringify(version.content));
   const [note, setNote] = useState('');
   const [errorKey, setErrorKey] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const hasUnsavedChanges = JSON.stringify(draft) !== savedJson;
+  useUnsavedChangesGuard(hasUnsavedChanges);
 
   if (!isStatus(version.status)) {
     return (
@@ -106,7 +112,10 @@ function VersionBody({
   const status: LessonStatus = version.status;
   const isAuthor = version.authorId === currentStaffId;
   const editable = canEditContent(role, status, isAuthor);
-  const actions = availableActions(role, status, isAuthor);
+  // Submitting for review stays in the editor, where it is blocked while the draft has problems.
+  const actions = availableActions(role, status, isAuthor).filter(
+    (action) => action !== 'submitForReview',
+  );
 
   async function run(call: () => Promise<{ ok: true } | { ok: false; errorKey: string }>) {
     setBusy(true);
@@ -117,19 +126,12 @@ function VersionBody({
     else setErrorKey(result.errorKey);
   }
 
-  function saveDraft() {
-    let content: unknown;
-    try {
-      content = JSON.parse(draftText);
-    } catch {
-      setErrorKey('lessons.invalidJson');
-      return;
-    }
-    if (typeof content !== 'object' || content === null || Array.isArray(content)) {
-      setErrorKey('lessons.errors.invalidContent');
-      return;
-    }
-    void run(() => saveContent(lessonId, versionNumber, content));
+  function saveDraft(nextDraft: LessonDraft) {
+    void run(async () => {
+      const result = await saveContent(lessonId, versionNumber, nextDraft);
+      if (result.ok) setSavedJson(JSON.stringify(nextDraft));
+      return result;
+    });
   }
 
   function transition(action: LessonAction) {
@@ -147,22 +149,16 @@ function VersionBody({
       </h1>
       <StatusBadge status={status} />
 
-      {editable ? (
-        <div className="flex flex-col gap-3">
-          <label className="flex flex-col gap-2 text-base">
-            {t('lessons.contentLabel')}
-            <textarea
-              className="min-h-64 rounded-md border border-border p-3 font-mono text-base"
-              value={draftText}
-              onChange={(event) => setDraftText(event.target.value)}
-            />
-          </label>
-          <div>
-            <Button onClick={saveDraft} disabled={busy}>
-              {t('lessons.saveDraft')}
-            </Button>
-          </div>
-        </div>
+      {status === 'draft' ? (
+        <LessonEditor
+          draft={draft}
+          onChange={setDraft}
+          onSave={saveDraft}
+          onSubmitForReview={() => transition('submitForReview')}
+          hasUnsavedChanges={hasUnsavedChanges}
+          busy={busy}
+          readOnly={!editable}
+        />
       ) : (
         <pre className="overflow-x-auto rounded-md border border-border p-3 text-base">
           {JSON.stringify(version.content, null, 2)}

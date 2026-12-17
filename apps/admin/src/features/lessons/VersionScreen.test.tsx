@@ -1,8 +1,9 @@
 import '../../shared/i18n/i18n';
 
+import { buildLessonPack } from '@dreamylearn/lesson-schema/testing';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '../session/session';
@@ -20,7 +21,7 @@ vi.mock('./lessons-api', async (importOriginal) => ({
 
 const STAFF_ID = 'staff-1';
 
-function version(status: string, authorId: string) {
+function version(status: string, authorId: string, content: unknown = { title: 'Counting' }) {
   return {
     version: 2,
     status,
@@ -28,24 +29,30 @@ function version(status: string, authorId: string) {
     reviewerId: null,
     reviewNote: null,
     publishedAt: null,
-    content: { title: 'Counting' },
+    content,
   };
 }
 
 function renderScreen() {
-  return render(
-    <MemoryRouter initialEntries={['/lessons/lesson-1/versions/2']}>
-      <Routes>
-        <Route path="/lessons/:lessonId/versions/:version" element={<VersionScreen />} />
-      </Routes>
-    </MemoryRouter>,
+  const router = createMemoryRouter(
+    [{ path: '/lessons/:lessonId/versions/:version', element: <VersionScreen /> }],
+    { initialEntries: ['/lessons/lesson-1/versions/2'] },
   );
+  return render(<RouterProvider router={router} />);
 }
 
-function givenSession(role: string, status: string, authorId: string) {
+function givenSession(
+  role: string,
+  status: string,
+  authorId: string,
+  content: unknown = { title: 'Counting' },
+) {
   vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role });
   vi.mocked(getCurrentStaffId).mockResolvedValue({ ok: true, data: STAFF_ID });
-  vi.mocked(getVersion).mockResolvedValue({ ok: true, data: version(status, authorId) as never });
+  vi.mocked(getVersion).mockResolvedValue({
+    ok: true,
+    data: version(status, authorId, content) as never,
+  });
 }
 
 describe('VersionScreen', () => {
@@ -93,19 +100,20 @@ describe('VersionScreen', () => {
     givenSession('author', 'draft', STAFF_ID);
     renderScreen();
 
-    fireEvent.change(await screen.findByLabelText('Lesson content (JSON)'), {
+    await userEvent.click(await screen.findByRole('button', { name: 'Advanced JSON' }));
+    fireEvent.change(screen.getByLabelText('Lesson content (JSON)'), {
       target: { value: '{ not json' },
     });
-    await userEvent.click(screen.getByRole('button', { name: 'Save draft' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'The content is not valid JSON. Fix it and save again.',
     );
+    expect(screen.getByRole('button', { name: 'Save draft' })).toBeDisabled();
     expect(saveContent).not.toHaveBeenCalled();
   });
 
   it('lets the author of a draft submit it for review', async () => {
-    givenSession('author', 'draft', STAFF_ID);
+    givenSession('author', 'draft', STAFF_ID, buildLessonPack());
     vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
     renderScreen();
 

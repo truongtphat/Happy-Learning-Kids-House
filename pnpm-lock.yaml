@@ -47,6 +47,9 @@ importers:
       '@dreamylearn/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@dreamylearn/lesson-schema':
+        specifier: workspace:*
+        version: link:../../packages/lesson-schema
       '@dreamylearn/ui':
         specifier: workspace:*
         version: link:../../packages/ui

@@ -83,6 +83,64 @@
       "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
     }
   },
+  "editor": {
+    "viMissing": "Thiếu tiếng Việt",
+    "unsupportedActivity": "Loại hoạt động này chưa có biểu mẫu. Hãy sửa trong chế độ JSON nâng cao.",
+    "unsavedWarning": "Bạn có thay đổi chưa lưu. Vẫn rời trang này?",
+    "submitBlocked": "Hãy sửa các lỗi trong mục Kiểm tra trước.",
+    "submitUnsaved": "Hãy lưu bản nháp trước khi gửi.",
+    "views": {
+      "form": "Chế độ biểu mẫu",
+      "json": "JSON nâng cao"
+    },
+    "metadata": {
+      "title": "Thông tin bài học"
+    },
+    "fields": {
+      "objective": "Mục tiêu",
+      "minutes": "Thời gian ước tính (phút)",
+      "stars": "Số sao",
+      "xp": "Điểm kinh nghiệm",
+      "curriculum": "Chương trình học",
+      "framework": "Khung chương trình",
+      "code": "Mã",
+      "addTag": "Thêm mã chương trình",
+      "removeTag": "Xóa mã",
+      "prompt": "Câu hỏi",
+      "hint": "Gợi ý",
+      "correct": "Phản hồi khi đúng",
+      "retry": "Phản hồi khi cần thử lại",
+      "enLabel": "{{label}} (tiếng Anh)",
+      "viLabel": "{{label}} (tiếng Việt)"
+    },
+    "frameworks": {
+      "cambridge-yle": "Cambridge YLE",
+      "vn-gdpt-2018": "GDPT Việt Nam 2018"
+    },
+    "activities": {
+      "title": "Hoạt động",
+      "empty": "Chưa có hoạt động nào. Thêm hoạt động đầu tiên bên dưới.",
+      "item": "Hoạt động {{number}}",
+      "addType": "Loại hoạt động",
+      "add": "Thêm hoạt động",
+      "moveUp": "Lên",
+      "moveDown": "Xuống",
+      "remove": "Xóa",
+      "confirmRemove": "Xóa hoạt động này?"
+    },
+    "activityTypes": {
+      "listen-and-pick": "Nghe và chọn",
+      "tap-choice": "Chạm để chọn đáp án",
+      "drag-match": "Nối cặp",
+      "count-objects": "Đếm vật",
+      "sequence": "Sắp xếp theo thứ tự"
+    },
+    "validation": {
+      "title": "Kiểm tra",
+      "ok": "Không có lỗi nào.",
+      "goTo": "Đến hoạt động {{number}}"
+    }
+  },
   "voices": {
     "title": "Giọng đọc",
     "loading": "Đang tải giọng đọc…",
