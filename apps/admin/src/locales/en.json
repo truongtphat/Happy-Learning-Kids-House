@@ -29,5 +29,49 @@
     "admin": "Admin",
     "author": "Author",
     "reviewer": "Reviewer"
+  },
+  "lessons": {
+    "title": "Lessons",
+    "loading": "Loading lessons…",
+    "empty": "No lessons yet.",
+    "noVersions": "No versions yet",
+    "notPublished": "Not published",
+    "backToList": "Back to lessons",
+    "backToVersions": "Back to versions",
+    "publishedVersion": "Published version",
+    "newDraft": "New draft",
+    "versionLabel": "Version {{version}}",
+    "contentLabel": "Lesson content (JSON)",
+    "saveDraft": "Save draft",
+    "noteLabel": "Note for the author (required to request changes)",
+    "invalidJson": "The content is not valid JSON. Fix it and save again.",
+    "columns": {
+      "title": "Title",
+      "level": "Level",
+      "published": "Published",
+      "latest": "Latest"
+    },
+    "status": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "actions": {
+      "submitForReview": "Submit for review",
+      "requestChanges": "Request changes",
+      "publish": "Approve and publish",
+      "archive": "Archive"
+    },
+    "errors": {
+      "invalidTransition": "This status change is not allowed right now.",
+      "reviewerIsAuthor": "A reviewer cannot publish a version they wrote.",
+      "notDraft": "Only drafts can be edited.",
+      "noteRequired": "Add a note for the author.",
+      "invalidContent": "The content must be a JSON object.",
+      "notFound": "This lesson or version was not found.",
+      "notVersionAuthor": "Only the author or an admin can edit this draft.",
+      "versionConflict": "Someone else created a version at the same time. Reload and try again."
+    }
   }
 }
