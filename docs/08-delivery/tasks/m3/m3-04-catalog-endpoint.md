@@ -67,8 +67,8 @@ Build entities in memory (`new Island { … }`); no database.
 Authentication (the endpoint is public), ETags, pagination, lesson pack URLs (arrive with the CMS/R2 in M4), the kids app calling this endpoint (M3-07/M3-08 and a later card).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** `GET /catalog` (anonymous, `Cache-Control: public, max-age=300`) returns islands → levels → published lessons via a pure `CatalogMapper.ToResponse`; the endpoint is wired in `Program.cs` after `MapHealthEndpoints`.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Catalog/CatalogResponse.cs`, `CatalogMapper.cs`, `CatalogEndpoints.cs`; `api/src/DreamyLearn.Api/Program.cs`; `api/tests/DreamyLearn.Api.Tests/Catalog/CatalogMapperTests.cs` (7 tests, not run).
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 Warning(s), 0 Error(s); `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0; `pnpm lint` exit 0 (1 pre-existing warning in a frontend file, no errors); `pnpm format:check` exit 0.
+- **Deviations from the card:** `Program.cs` also needed `using DreamyLearn.Api.Features.Catalog;`. The private static JSON options field is named `_jsonOptions` to satisfy IDE1006.
+- **Notes for the next agent:** `Cache-Control` is set in the handler, not via an endpoint filter. Endpoint-level tests belong to M3-09.

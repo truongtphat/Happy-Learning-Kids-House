@@ -3,6 +3,7 @@ using System.Text;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Health;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -72,6 +73,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapHealthEndpoints();
+app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 
 app.Run();
