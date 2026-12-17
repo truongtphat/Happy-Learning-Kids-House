@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-TC Feature C tests: kids wiring and integration"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md

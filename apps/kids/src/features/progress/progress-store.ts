@@ -64,11 +64,11 @@ export async function getAllLessonProgress(): Promise<LessonProgress[]> {
   return db.lessonProgress.where('childId').equals(childId).toArray();
 }
 
-export async function getPendingEvents(limit = 100): Promise<ProgressEvent[]> {
+export async function getPendingEvents(limit = 100, childId?: string): Promise<ProgressEvent[]> {
   const db = await database();
   return db.progressEvents
     .orderBy('occurredAt')
-    .filter((event) => !event.syncedAt)
+    .filter((event) => !event.syncedAt && (childId === undefined || event.childId === childId))
     .limit(limit)
     .toArray();
 }

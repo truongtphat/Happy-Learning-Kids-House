@@ -15,7 +15,7 @@ describe('PicturePin', () => {
     await user.click(screen.getByRole('button', { name: /Moon/ }));
     expect(confirm).toBeDisabled();
 
-    await user.click(screen.getByRole('button', { name: /Star/ }));
+    await user.click(screen.getByRole('button', { name: /^Star$/ }));
     expect(confirm).toBeEnabled();
 
     await user.click(screen.getByRole('button', { name: /Cloud/ }));

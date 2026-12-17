@@ -97,8 +97,7 @@ function isOnline(): boolean {
 }
 
 async function nextBatch(childId: string): Promise<ProgressEvent[]> {
-  const pending = await getPendingEvents(BATCH_SIZE);
-  return pending.filter((event) => event.childId === childId);
+  return getPendingEvents(BATCH_SIZE, childId);
 }
 
 async function sendBatch(deps: SyncDeps, request: SyncRequest): Promise<SendResult> {
