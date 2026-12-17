@@ -46,8 +46,11 @@ The spec is the test.
 - Changing the solver or any lesson; offline checks (already in `journey.spec.ts`).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added `apps/kids/e2e/all-lessons.spec.ts`. It reads `content/catalog.json`, takes every lesson of `live` islands, and generates one test per lesson per language (`en`, `vi`). Each test sets `dreamylearn.language` via `addInitScript`, opens `/lesson/<id>`, solves every activity with `solveActivity` (reused from `solve.ts`), expects the completion heading (`You did it!` / `Con làm được rồi!`), and asserts no console errors. Runs only on the `desktop` project. Tests not run, per card.
+- **Files changed:** `apps/kids/e2e/all-lessons.spec.ts` (new), this card's Report section.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter kids typecheck` → exit 0
+  - `pnpm lint` → exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched)
+  - `pnpm format:check` → exit 0
+- **Deviations from the card:** Language is set through the `dreamylearn.language` localStorage key (the app has no switch on `/`), as the card allows. Ran `pnpm install --frozen-lockfile` in the worktree to get the static checks to run (no lockfile change).
+- **Notes for the next agent:** Gate M5-06 must confirm that lessons open directly at `/lesson/<id>` without the island/map flow. The completion heading is found by role heading; if VI copy changes in `vi.json`, update `COMPLETION_HEADINGS`.
