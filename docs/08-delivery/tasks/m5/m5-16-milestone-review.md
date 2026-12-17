@@ -22,6 +22,7 @@ owns: []
 Close M5: run the `project-rules` and `skill-upkeep` checks, update `docs/08-delivery/status.md`, the roadmap and the outline status, run `cleanup.py --apply` in the background, merge `milestone/m5` into `main`, and plan M6 cards.
 
 ## Checks
+- **README pass** ([rule](../../../07-engineering/readme-maintenance.md)): refresh Highlights and AI factor, and add a new screenshot or short GIF of the lesson player with real art and the admin editor (capture with the run-local stack and Playwright), saved small in `docs/readme-media/`.
 - All M5 gates and the security review are done.
 - `docs/03-content/mvp-lesson-outline.md` matches what shipped; unverified codes are verified or removed.
 - Carried forward: publish to production (after M3-10/M3-11), real TTS audio and R2 clients (provider keys), the backlog items from M4.

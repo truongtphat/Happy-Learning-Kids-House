@@ -15,7 +15,7 @@ Process: `docs/08-delivery/execution-model.md`. Handoff state: `docs/08-delivery
 4. **Test gate:** runs only when all of its feature's build cards are `done`. `ALL PASS` → merge the report, `set <ID> done`. Failures → you diagnose (read the failing code), then send **exact** fix instructions to a Haiku builder (the original via SendMessage, or a new fix card), merge the fix, and rerun the gate.
 5. **Escalate:** if Haiku fails the same fix twice, make the fix yourself.
 6. **Record:** card states live only in the cards (`tasks.py`); don't copy them into `status.md`. After each round, update `status.md` (phase, next steps, one dated handoff note) whenever they changed, and commit `chore(status): …`.
-7. When all gates pass: do the `main` review cards (security review, then milestone review).
+7. When all gates pass: do the `main` review cards (security review, then milestone review). The milestone review includes the README pass ([rule](../../../docs/07-engineering/readme-maintenance.md)).
 
 ## Writing cards (Haiku-ready)
 Use `docs/08-delivery/task-template.md`. Group the milestone's build cards into features, and add one test gate per feature. Scaffolding, dependencies, migrations and generated code use the framework CLI (exact command in the card, see coding standards §8). Every build card has exact files, exact content or a code outline, exact commands with expected results, and exact tests to write (≤ ~8 files / ~300 lines). Names in cards must pass the analyzers (C#: no underscores in member names, CA1707). Every gate lists commands with "pass when" conditions. Link cards in the roadmap, then run the docs check.

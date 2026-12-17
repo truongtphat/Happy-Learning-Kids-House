@@ -55,3 +55,4 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - Every doc starts with YAML front-matter (`category`, `title` in quotes, `status`, `updated`, `related`). Allowed values are listed in `docs/README.md`. Bump `updated` (and `status` if needed) on every change.
 - Record every decision in `docs/06-decisions/decision-log.md` (date, decision, why, link).
 - Link between docs instead of copying text, so each fact lives in one place.
+- **README after every milestone:** update Highlights and AI factor, and add or refresh an image or short GIF in `docs/readme-media/` ([rule](docs/07-engineering/readme-maintenance.md)).
