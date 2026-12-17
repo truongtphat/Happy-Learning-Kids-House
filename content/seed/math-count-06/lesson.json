@@ -79,8 +79,12 @@
       "id": "a3",
       "type": "count-objects",
       "prompt": {
-        "en": "How many fishs?",
+        "en": "How many fish?",
         "vi": "Có mấy con cá?"
+      },
+      "hint": {
+        "en": "Count from 1 and say each number out loud.",
+        "vi": "Đếm từ 1 và nói to từng số nhé."
       },
       "object": {
         "label": {

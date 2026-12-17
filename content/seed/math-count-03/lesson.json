@@ -49,6 +49,33 @@
       }
     },
     {
+      "id": "a3",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many fish?",
+        "vi": "Có mấy con cá?"
+      },
+      "object": {
+        "label": {
+          "en": "fish",
+          "vi": "con cá"
+        },
+        "symbol": "🐟"
+      },
+      "count": 1,
+      "choices": [1, 2],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
       "id": "a2",
       "type": "count-objects",
       "prompt": {
@@ -72,33 +99,6 @@
         "retry": {
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
-        }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "count-objects",
-      "prompt": {
-        "en": "How many fishs?",
-        "vi": "Có mấy con cá?"
-      },
-      "object": {
-        "label": {
-          "en": "fish",
-          "vi": "con cá"
-        },
-        "symbol": "🐟"
-      },
-      "count": 1,
-      "choices": [1, 2],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
         }
       }
     }

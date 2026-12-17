@@ -90,6 +90,35 @@
       }
     },
     {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What comes before 5?",
+        "vi": "Số nào đứng trước số 5?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "4",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "6"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
       "id": "a3",
       "type": "sequence",
       "prompt": {
@@ -97,8 +126,8 @@
         "vi": "Sắp xếp các số từ 6 đến 9"
       },
       "hint": {
-        "en": "Start with 6.",
-        "vi": "Con bắt đầu từ số 6 nhé."
+        "en": "Start with the smallest number, then count up.",
+        "vi": "Bắt đầu từ số nhỏ nhất, rồi đếm lên nhé."
       },
       "items": [
         {
@@ -136,6 +165,10 @@
         "en": "What comes after 7?",
         "vi": "Số nào đứng sau số 7?"
       },
+      "hint": {
+        "en": "Count on one more from 7.",
+        "vi": "Đếm thêm một số nữa từ số 7 nhé."
+      },
       "choices": [
         {
           "id": "c1",
@@ -159,35 +192,6 @@
         "retry": {
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a5",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "What comes before 5?",
-        "vi": "Số nào đứng trước số 5?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "4",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "6"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
     }
