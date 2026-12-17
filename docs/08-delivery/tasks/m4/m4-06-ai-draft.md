@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-06 AI lesson draft (API, provider-agnostic)"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 03-content/content-workflow.md

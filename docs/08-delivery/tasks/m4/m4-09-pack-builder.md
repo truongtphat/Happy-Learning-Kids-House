@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-09 Pack builder and publish (API)"
-status: in-progress
+status: review
 updated: 2026-12-17
 related:
   - 03-content/lesson-pack-format.md
