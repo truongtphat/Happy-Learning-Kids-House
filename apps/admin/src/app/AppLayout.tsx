@@ -5,7 +5,10 @@ import { NavLink, Outlet } from 'react-router';
 import { logout, useSession } from '../features/session/session';
 import { changeLanguage } from '../shared/i18n/i18n';
 
-const NAV_ITEMS = [{ to: '/', labelKey: 'nav.dashboard', roles: ['admin', 'author', 'reviewer'] }];
+const NAV_ITEMS = [
+  { to: '/', labelKey: 'nav.dashboard', roles: ['admin', 'author', 'reviewer'], end: true },
+  { to: '/lessons', labelKey: 'nav.lessons', roles: ['admin', 'author', 'reviewer'], end: false },
+];
 
 export function AppLayout() {
   const { t, i18n } = useTranslation();
@@ -35,7 +38,12 @@ export function AppLayout() {
       <div className="flex flex-1 flex-col gap-6 md:flex-row">
         <nav aria-label={t('nav.title')} className="flex gap-2 p-4 md:w-56 md:flex-col">
           {visibleItems.map((item) => (
-            <NavLink key={item.to} to={item.to} end className="rounded-md px-3 py-2 text-base">
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className="rounded-md px-3 py-2 text-base"
+            >
               {t(item.labelKey)}
             </NavLink>
           ))}

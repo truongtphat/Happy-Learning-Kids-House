@@ -14,7 +14,7 @@ type: build
 wave: 5
 depends_on: [M4-13, M4-04, M4-05]
 model: haiku
-owns: [apps/admin/src/features/voices/, apps/admin/src/features/media/, apps/admin/src/app/routes.tsx, apps/admin/src/locales/]
+owns: [apps/admin/src/app/AppLayout.tsx, apps/admin/src/features/voices/, apps/admin/src/features/media/, apps/admin/src/app/routes.tsx, apps/admin/src/locales/]
 ---
 
 # M4-14 Admin voices and media library screens
@@ -26,7 +26,7 @@ Admins manage voices (`/voices`); authors upload and browse media (`/media`). It
 - Voices: table (name, locale, kind, accent, active) + form (create/edit) for admins; other roles see a read-only table. "Deactivate" calls `DELETE` (soft). Form fields follow the server validator in `Features/Voices/VoiceRequests.cs`: TTS voices require a provider voice id, human voices must not have one; `sampleUrl` is not editable here.
 - Media: file input (accept `image/png,image/jpeg,image/webp,audio/ogg,audio/mpeg,audio/mp4`), kind and locale selectors, size check before upload (image ≤ 2 MB, audio ≤ 3 MB, show the limit), `multipart/form-data` with `fetch` through the client's FormData support. List with filters kind/locale; show kind, locale, size and the key. No previews (media is not publicly served yet).
 - Upload error codes shown with mapped messages: `unsupported_media`, `file_too_large`, `missing_file`, `invalid_kind`, `invalid_locale`, `voice_not_found`; add them to `shared/api/error-codes.ts` (this card may edit that file and its test) with EN and VI strings.
-- Nav links appear per role (voices: all can view, admin edits; media: authors and admins upload).
+- Add the `Voices` and `Media` entries to `NAV_ITEMS` in `app/AppLayout.tsx` (keys `nav.voices`, `nav.media`). Nav links appear per role (voices: all can view, admin edits; media: authors and admins upload).
 
 ## Files
 | File | Purpose |

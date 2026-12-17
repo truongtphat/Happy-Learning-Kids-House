@@ -76,6 +76,7 @@ describe('VersionScreen', () => {
 
   it('requires a note before requesting changes', async () => {
     givenSession('reviewer', 'in_review', 'other-author');
+    vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
     renderScreen();
 
     const requestChanges = await screen.findByRole('button', { name: 'Request changes' });
