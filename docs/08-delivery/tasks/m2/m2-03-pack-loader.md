@@ -203,8 +203,8 @@ Mock `fetch` with `vi.stubGlobal('fetch', vi.fn(...))` returning `new Response(J
 Choosing which files to prefetch (M2-25 + M2-07), building the pack files (M2-27), screens.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the pack loader in `apps/kids/src/features/packs/`: URL builders, `cachedFetch` over Cache Storage (cache-first and network-first), `loadCatalog` / `loadLessonPack` / `loadManifest` with `@dreamylearn/lesson-schema` validation, best-effort `prefetchFiles`, `shouldPrefetch` / `browserConnection`, `useLoad` / `useCatalog` hooks, an in-memory cache for tests, and the public `index.ts`. Tests written per the card, not run.
+- **Files changed:** `apps/kids/src/features/packs/{index.ts, pack-urls.ts, pack-cache.ts, pack-cache.test.ts, load-pack.ts, load-pack.test.ts, use-load.ts, use-load.test.tsx, testing/memory-cache.ts}`; this card's Report section.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not in `owns`); `pnpm format:check` exit 0.
+- **Deviations from the card:** `useLoad` is written without a synchronous `setState` in the effect (lint rule `react-hooks/set-state-in-effect` rejects the card's loading reset). The status is instead derived from the last settled request (key + version), so the behavior is the same: loading until the current key/version settles, then ready or error. Test `use-load.test.tsx` uses `waitFor` for async transitions.
+- **Notes for the next agent:** `pnpm install --frozen-lockfile` was needed in this worktree (no `node_modules`). `load-pack.test.ts` builds the prefetch file list with literal `PackFile` objects. `useLoad` compares keys with `===`, so pass primitive keys.
