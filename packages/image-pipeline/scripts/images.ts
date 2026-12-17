@@ -4,7 +4,8 @@ import { join, resolve } from 'node:path';
 import { isSourceImage } from '../src/plan';
 import { type ImageEntry, processImage } from '../src/process-image';
 
-const USAGE = 'Usage: pnpm --filter @dreamylearn/image-pipeline images <inDir> <outDir>';
+const USAGE =
+  'Usage: pnpm --filter @dreamylearn/image-pipeline images <inDir> <outDir> [--cover-watermark]';
 
 function resolveArgument(argument: string): string {
   return resolve(process.env.INIT_CWD ?? process.cwd(), argument);
@@ -19,7 +20,9 @@ async function isFolder(path: string): Promise<boolean> {
 }
 
 async function main(): Promise<void> {
-  const [inArgument, outArgument] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const coverWatermark = args.includes('--cover-watermark');
+  const [inArgument, outArgument] = args.filter((arg) => !arg.startsWith('--'));
   if (!inArgument || !outArgument) {
     console.error(USAGE);
     process.exitCode = 1;
@@ -38,7 +41,9 @@ async function main(): Promise<void> {
   const sourceFileNames = (await readdir(inDir)).filter(isSourceImage).sort();
   const entries: ImageEntry[] = [];
   for (const sourceFileName of sourceFileNames) {
-    entries.push(await processImage(join(inDir, sourceFileName), sourceFileName, outDir));
+    entries.push(
+      await processImage(join(inDir, sourceFileName), sourceFileName, outDir, { coverWatermark }),
+    );
   }
 
   await writeFile(join(outDir, 'images.json'), `${JSON.stringify({ images: entries }, null, 2)}\n`);

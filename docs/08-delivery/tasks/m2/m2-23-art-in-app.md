@@ -148,8 +148,23 @@ workbox: {
 Using `ArtImage` in screens (M2-06, M2-07), Nunu pose cutouts (needs new art), changing the masters.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the `--cover-watermark` step to the image pipeline, generated 36 AVIF/WebP files plus `images.json` from the six M1-03 masters into `apps/kids/public/art/`, added `ArtImage` + `art.ts`, and added `/art/` CacheFirst caching (`dl-art-v1`) to the PWA config. Masters unchanged. Tests written, not run.
+- **Files changed:** `packages/image-pipeline/src/cover-watermark.ts` (+ `.test.ts`), `packages/image-pipeline/src/process-image.ts`, `packages/image-pipeline/scripts/images.ts`, `apps/kids/public/art/` (37 files), `apps/kids/src/shared/ui/art.ts`, `apps/kids/src/shared/ui/ArtImage.tsx` (+ `.test.tsx`), `apps/kids/vite.config.ts`.
 - **Static checks + results:**
+  - `pnpm --filter @dreamylearn/image-pipeline typecheck`: exit 0
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm --filter @dreamylearn/image-pipeline images <scratch> apps/kids/public/art --cover-watermark`: `Processed 6 images`
+  - `ls apps/kids/public/art | wc -l`: 37
+  - `find ... -name "*-1600.webp" -size +400k`: no output (0 files over 400 KB). Folder total 1.7 MB.
+  - Visual check: `world-map-v1-1600.webp` and `island-math-v1-1600.webp` viewed. Main sparkle is gone from both. **Partial:** faint leftover fragments of the sparkle (a small diamond and a triangle) remain just left of and above the covered square on the map. Island art is clean.
+  - `pnpm --filter kids build`: exit 0; `dist/sw.js` contains `dl-art-v1`
+  - `pnpm lint`: exit 0 (after eslint --fix on new files)
+  - `pnpm format:check`: exit 0 (after prettier --write on new files)
 - **Deviations from the card:**
+  - `IslandId` is imported from `@dreamylearn/ui` (already exported there). `@dreamylearn/lesson-schema` does not export it yet (M2-01 not merged into this branch).
+  - Branch was fast-forwarded to `milestone/m2` (99c710d) before starting, because the card is only on that branch.
+  - Python was not available, so the Vite config edit was made with the Edit tool. The result is the same.
 - **Notes for the next agent:**
+  - The 9% watermark box in `cover-watermark.ts` does not fully cover the map's sparkle: the sparkle extends a little past the box on the left and top. Suggest the orchestrator decide whether to widen `WATERMARK_SHARE` (for example to about 0.12) and regenerate. That change needs a card or decision, so it is not made here. Re-run the images command after the change.
+  - Once M2-01 lands, switch `art.ts` to the `lesson-schema` `IslandId` if that is the canonical source.
+  - `pnpm install` was required in the worktree (sharp native binary loaded fine; pnpm reported blocked build scripts, which did not affect the run).
