@@ -120,6 +120,10 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | M4-01 | Staff auth + roles (admin/author/reviewer) | 1 | M3-02 | H | [card](tasks/m4/m4-01-staff-auth.md) |
 | M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H | [card](tasks/m4/m4-02-lesson-versions.md) |
 | M4-TB | Feature B tests: lessons, voices and media API | 3 | M4-02, M4-04, M4-05 | H | [card](tasks/m4/m4-tb-lessons-voices-media-tests.md) |
+| M4-12 | Admin shell: staff sign-in, session, layout | 3 | M4-01 | H | [card](tasks/m4/m4-12-admin-shell.md) |
+| M4-13 | Admin lesson list and version workflow | 4 | M4-12, M4-02 | H | [card](tasks/m4/m4-13-admin-lessons.md) |
+| M4-14 | Admin voices and media library screens | 5 | M4-13, M4-04, M4-05 | H | [card](tasks/m4/m4-14-admin-voices-media.md) |
+| M4-TC | Feature C tests: admin shell and screens | 6 | M4-12, M4-13, M4-14 | H | [card](tasks/m4/m4-tc-admin-screens-tests.md) |
 | M4-03 | Lesson editor: per-template forms, EN/VI fields, live schema validation | 3 | M4-02 | H |
 | M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H | [card](tasks/m4/m4-04-media-upload.md) |
 | M4-05 | Voice catalog management | 2 | M4-01 | H | [card](tasks/m4/m4-05-voice-catalog.md) |
