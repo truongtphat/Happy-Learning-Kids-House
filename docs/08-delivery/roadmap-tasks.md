@@ -100,18 +100,19 @@ Features: **FA** content model and packs · **FB** offline data layer and art ·
 | M3-04 | Catalog endpoint (islands, levels, published lessons) | 2 | M3-01 | H | [card](tasks/m3/m3-04-catalog-endpoint.md) |
 | M3-05 | `/sync`: idempotent events, merge rules, cursor (card includes the full algorithm + edge cases, written by the main agent) | 3 | M3-03 | H | [card](tasks/m3/m3-05-sync.md) |
 | M3-06 | OpenAPI → `packages/api-client` generation | 4 | M3-TB | H | [card](tasks/m3/m3-06-api-client.md) |
-| M3-07 | Kids app: parent login, profile picker, parent gate | 4 | M3-03, M3-06 | H | |
-| M3-08 | Kids app: background sync of the event queue | 4 | M3-05, M3-06 | H | |
-| M3-09 | Integration tests with Testcontainers Postgres, **including authorization tests** (a parent can't read another family's data) | 4 | M3-05 | H | |
+| M3-07 | Kids app: parent area (gate, login, children, picture-PIN) and profile picker | 4 | M3-TB, M3-06 | H | [card](tasks/m3/m3-07-parent-area.md) |
+| M3-08 | Kids app: background sync of the event queue | 4 | M3-07 | H | [card](tasks/m3/m3-08-client-sync.md) |
+| M3-09 | Integration tests with Testcontainers Postgres, **including authorization tests** (a parent can't read another family's data) | 4 | M3-TB | H | [card](tasks/m3/m3-09-integration-tests.md) |
 | M3-14 | Security hardening: security headers + CSP, CORS, rate limiting, forwarded headers, auth follow-ups (rotation already done in M3-02) | 3 | M3-05 | H | [card](tasks/m3/m3-14-api-hardening.md) |
 | M3-TA | Feature A tests: data model, catalog and auth | 3 | M3-01, M3-02, M3-04 | H | [card](tasks/m3/m3-ta-data-auth-tests.md) |
 | M3-TB | Feature B tests: profiles, sync and hardening | 3 | M3-03, M3-05, M3-14 | H | [card](tasks/m3/m3-tb-profiles-sync-hardening-tests.md) |
+| M3-TC | Feature C tests: kids wiring and integration (needs Docker) | 4 | M3-07, M3-08, M3-09 | H | [card](tasks/m3/m3-tc-kids-wiring-integration-tests.md) |
 | M3-10 | Accounts: Cloudflare, server (Oracle/Hetzner), R2 bucket | 1 | – | U | [card](tasks/m3/m3-10-accounts.md) |
 | M3-11 | Deploy: Docker on VPS, Cloudflare Tunnel, Pages, R2, backups | 5 | M3-10, M3-09 | H | |
 | M3-13 | **Security review (major):** auth/session, access control per parent, rate limits, headers/CSP/CORS, Tunnel-only VPS, SSH keys, backups encrypted, secrets only in server `.env` + GitHub secrets | 6 | M3-01…M3-11 | M | |
 | M3-12 | Milestone review; create skills `api-feature`, `release`; plan M4 cards | 6 | all M3 | M | |
 
-Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · later features (profiles and sync, client generation, kids-app wiring, hardening, deploy) are carded at the start of their wave, because their exact files depend on the code the first two waves create. Cards written 2026-12-17: M3-01, M3-02, M3-04, M3-10, M3-TA, then M3-03, M3-05, M3-14, M3-TB, M3-06. **FB** profiles, sync and hardening (M3-03, M3-05, M3-14 run in sequence because all edit `Program.cs`; gate M3-TB) · **FC** client generation (M3-06). M3-07, M3-08, M3-09 and M3-11 are carded after M3-TB.
+Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · later features (profiles and sync, client generation, kids-app wiring, hardening, deploy) are carded at the start of their wave, because their exact files depend on the code the first two waves create. Cards written 2026-12-17: M3-01, M3-02, M3-04, M3-10, M3-TA, then M3-03, M3-05, M3-14, M3-TB, M3-06. **FB** profiles, sync and hardening (M3-03, M3-05, M3-14 run in sequence because all edit `Program.cs`; gate M3-TB) · **FC** client generation (M3-06). **FC** kids wiring and integration (M3-07 → M3-08 in sequence because both edit `progress-store.ts`; M3-09 in parallel; gate M3-TC). M3-11 is carded after M3-10.
 
 ## M4: CMS
 | ID | Task | W | Depends on | Model |
