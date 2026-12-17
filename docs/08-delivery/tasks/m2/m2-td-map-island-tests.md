@@ -35,14 +35,14 @@ Repo root, branch `milestone/m2`, every card in `depends_on` merged.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
-| 4 |  |  |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
-| 8 |  |  |
+| 1 | PASS | pnpm install --frozen-lockfile exit 0 |
+| 2 | PASS | 3 files, 18 tests passed (≥ 12 required) |
+| 3 | PASS | 152 tests passed (152 total, 0 failed) |
+| 4 | PASS | tsc --noEmit exit 0 |
+| 5 | PASS | build exit 0; dist/assets has db-CQ1B30cz.js (Dexie chunk) |
+| 6 | PASS | size-limit 121.58 kB gzipped (limit 150 kB) |
+| 7 | PASS | git grep found no matches (exit 1 = no match) |
+| 8 | PASS | git status --porcelain empty |
 
 **Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
 
