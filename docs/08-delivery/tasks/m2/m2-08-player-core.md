@@ -199,8 +199,11 @@ export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
 The player screen (M2-24), the five templates (M2-09…M2-13), shared views (M2-28), the template registry (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the activity template contract (`template.ts`), the pure lesson session reducer (`session.ts`) with `createSession` and `showHint`, and the deterministic `seededShuffle`. Tests written per the card, not run.
+- **Files changed:** `apps/kids/src/features/lesson-player/template.ts`, `apps/kids/src/features/lesson-player/session.ts`, `apps/kids/src/features/lesson-player/session.test.ts`, `apps/kids/src/features/activities/shared/seeded-shuffle.ts`, `apps/kids/src/features/activities/shared/seeded-shuffle.test.ts`.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm lint`: exit 0
+  - `pnpm format:check`: exit 0 (after `prettier --write` on the three owned files that failed it)
+- **Deviations from the card:** Worktree was reset to `milestone/m2` as instructed. Ran `pnpm install --frozen-lockfile` (worktree had no `node_modules`). Prettier reformatted line breaks in `session.ts`, `session.test.ts` and `seeded-shuffle.test.ts`; no code or test content changed.
+- **Notes for the next agent:** `session.ts` imports `ActivityOutcome` from `./scoring`, which already exists from M2-02. Tests have not been run; the M2-TC gate runs them.
