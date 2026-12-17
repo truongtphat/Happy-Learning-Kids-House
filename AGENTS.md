@@ -36,6 +36,7 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - **Reuse** shared code via `shared/` or `packages/*` once it appears 2–3 times. Don't abstract speculatively.
 - **Clear, meaningful names**; no vague abbreviations; one domain vocabulary (island, level, lesson, activity, lesson pack, voice, child profile, progress event, reward).
 - **Minimal comments:** short and only where they explain *why*. No commented-out code.
+- **Framework CLI first:** scaffold projects, add dependencies and generate migrations/clients with the tools (`dotnet new`, `pnpm create vite@<pinned>`, `pnpm add`, `dotnet add package`, `dotnet ef`), then trim the output; hand-write only domain logic ([rule](docs/07-engineering/coding-standards.md#8-use-the-framework-cli-for-mechanical-work)).
 - **Refactor safely:** green tests first → add characterization tests if coverage is missing → small steps → all tests green. Never mix refactors with behavior changes; never delete or weaken a test to pass CI.
 
 ## Working conventions

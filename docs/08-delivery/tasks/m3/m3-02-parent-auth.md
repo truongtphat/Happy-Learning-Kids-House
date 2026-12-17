@@ -38,7 +38,7 @@ Parents sign up and log in with email + password (rules in [security §2](../../
 | `api/tests/DreamyLearn.Api.Tests/Auth/*.cs` | unit tests |
 
 ## Steps
-1. **Packages:** `Directory.Packages.props` `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 and `Microsoft.Extensions.Identity.Core` 10.0.16; reference both from the API `.csproj`.
+1. **Packages:** run `dotnet add api/src/DreamyLearn.Api package Microsoft.AspNetCore.Authentication.JwtBearer --version 10.0.16` and the same for `Microsoft.Extensions.Identity.Core` (central package management writes `Directory.Packages.props` and the `.csproj` reference).
 2. **Entity `RefreshToken`:** Id: Guid, ParentId: Guid (FK to `ParentAccount`, cascade), FamilyId: Guid, TokenHash: string (unique index), CreatedAt, ExpiresAt: DateTimeOffset, UsedAt: DateTimeOffset?, RevokedAt: DateTimeOffset?. Table `refresh_token`. Then `dotnet ef migrations add AddRefreshToken --project api/src/DreamyLearn.Api --output-dir Data/Migrations`.
 3. **`AuthRequestValidator`** (static, returns `IReadOnlyList<string>` error codes; empty = valid):
    - Register: email matches `^[^@\s]+@[^@\s]+\.[^@\s]+$` and ≤ 320 chars (`invalid_email`); password length ≥ 10 and ≤ 128 (`weak_password`); `uiLocale` is `en` or `vi` (`invalid_locale`); `consent` is true (`consent_required`).

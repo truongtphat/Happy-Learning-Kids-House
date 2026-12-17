@@ -2,7 +2,7 @@
 category: engineering
 title: "Coding standards"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 07-engineering/testing-and-refactoring.md
   - 04-architecture/tech-stack.md
@@ -136,7 +136,25 @@ TODOs must say what and why: `// TODO(m4): replace polling with background sync 
 | Pre-commit | lint + format on staged files |
 | CI | lint → typecheck → tests → bundle-size check → build. A red CI blocks the merge |
 
-## 8. Code review checklist (people and AI agents)
+## 8. Use the framework CLI for mechanical work
+Generated or resolved output comes from the tool, not from tokens. Hand-write only domain logic.
+
+| Task | Command |
+|---|---|
+| New .NET project, solution, test project | `dotnet new` (`web`, `xunit`, `sln`), then `dotnet sln add` |
+| New React app or package | `pnpm create vite@<pinned version> <path> --template react-ts`, or `pnpm init` for plain packages |
+| Add a dependency | `pnpm add [-D] <pkg>` / `dotnet add package <pkg> --version <v>` (with central package management this edits `Directory.Packages.props`); never type versions into `package.json` or `.csproj` by hand |
+| EF Core migration | `dotnet ef migrations add <Name>`; never hand-write migration files |
+| Generated clients | the OpenAPI generator script for `packages/api-client` |
+| Tool config | `tsc --init`, `dotnet new editorconfig`, `lefthook install` and similar |
+
+How to apply:
+- **Pin the scaffolder version** in the card or script, and use flags so it never prompts.
+- **Trim the output right away:** delete demo files (`App.css`, logos, counter) and align names, strict TS, nullable and folder layout with these standards.
+- **Check the budgets afterwards:** a scaffold must not add dependencies that break the kids-app bundle budget.
+- Cards name the exact command and what to delete, instead of asking an agent to write the same files by hand.
+
+## 9. Code review checklist (people and AI agents)
 - [ ] Is the name of every new file, function and variable clear without explanation?
 - [ ] Does each unit do one thing? Could anything be split or reused?
 - [ ] Is there duplicated logic that should move to `shared/` or a package?
@@ -144,3 +162,4 @@ TODOs must say what and why: `// TODO(m4): replace polling with background sync 
 - [ ] Are tests added or updated (see [testing & refactoring](testing-and-refactoring.md))?
 - [ ] Do all existing tests still pass?
 - [ ] Are there no hard-coded strings or colors, and is the kids-app bundle still within budget?
+- [ ] Was boilerplate, a dependency or a migration made with the framework CLI, not typed by hand?
