@@ -135,7 +135,7 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | M4-08 | TTS job: generate missing audio → Opus → R2 | 3 | M4-05 | H | [card](tasks/m4/m4-08-tts-generation.md) |
 | M4-09 | Pack builder + publish (version bump, immutable paths) | 5 | M4-07, M4-08 | H | [card](tasks/m4/m4-09-pack-builder.md) |
 | M4-TE | Feature F tests: AI draft, preview, pack publish | 10 | M4-06, M4-07, M4-09 | H | [card](tasks/m4/m4-te-publish-flow-tests.md) |
-| M4-11 | **Security review (major):** staff roles, upload validation/re-encoding, R2 permissions, LLM output handling, no child data to AI | 6 | M4-01…M4-09 | M |
+| M4-11 | **Security review (major):** staff roles, upload validation/re-encoding, R2 permissions, LLM output handling, no child data to AI | 6 | M4-01…M4-09 | M | [card](tasks/m4/m4-11-security-review.md) |
 | M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M |
 
 ## M5: Content
