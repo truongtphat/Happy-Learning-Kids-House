@@ -171,6 +171,30 @@
       "title": "Checks",
       "ok": "No problems found.",
       "goTo": "Go to activity {{number}}"
+    },
+    "pairs": {
+      "heading": "Pairs",
+      "pairNumber": "Pair {{number}}",
+      "idLabel": "ID: {{id}}",
+      "itemLabel": "Pair {{number}} item",
+      "targetLabel": "Pair {{number}} target",
+      "symbol": "Symbol (optional)",
+      "hideLabel": "Hide the text on the button",
+      "add": "Add pair",
+      "remove": "Remove pair {{number}}",
+      "limitHelp": "Use 2 to 4 pairs."
+    },
+    "sequence": {
+      "heading": "Correct order",
+      "help": "Players see these items shuffled. Put them in the correct order here, first to last.",
+      "position": "Position {{number}}",
+      "idLabel": "ID: {{id}}",
+      "itemLabel": "Item {{number}} text",
+      "moveUp": "Move item {{number}} up",
+      "moveDown": "Move item {{number}} down",
+      "remove": "Remove item {{number}}",
+      "add": "Add item",
+      "limitHelp": "Use 3 to 5 items."
     }
   },
   "voices": {

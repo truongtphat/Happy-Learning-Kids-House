@@ -171,6 +171,30 @@
       "title": "Kiểm tra",
       "ok": "Không có lỗi nào.",
       "goTo": "Đến hoạt động {{number}}"
+    },
+    "pairs": {
+      "heading": "Các cặp",
+      "pairNumber": "Cặp {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "itemLabel": "Nội dung cặp {{number}}",
+      "targetLabel": "Đích của cặp {{number}}",
+      "symbol": "Biểu tượng (không bắt buộc)",
+      "hideLabel": "Ẩn chữ trên nút",
+      "add": "Thêm cặp",
+      "remove": "Xóa cặp {{number}}",
+      "limitHelp": "Dùng từ 2 đến 4 cặp."
+    },
+    "sequence": {
+      "heading": "Thứ tự đúng",
+      "help": "Người chơi sẽ thấy các mục bị xáo trộn. Hãy sắp xếp đúng thứ tự từ đầu đến cuối tại đây.",
+      "position": "Vị trí {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "itemLabel": "Nội dung mục {{number}}",
+      "moveUp": "Đưa mục {{number}} lên",
+      "moveDown": "Đưa mục {{number}} xuống",
+      "remove": "Xóa mục {{number}}",
+      "add": "Thêm mục",
+      "limitHelp": "Dùng từ 3 đến 5 mục."
     }
   },
   "voices": {

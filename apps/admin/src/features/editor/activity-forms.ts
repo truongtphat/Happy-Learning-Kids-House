@@ -4,8 +4,10 @@ import type { ComponentType } from 'react';
 import { CountObjectsForm } from './forms/choice/CountObjectsForm';
 import { ListenAndPickForm } from './forms/choice/ListenAndPickForm';
 import { TapChoiceForm } from './forms/choice/TapChoiceForm';
+import { DragMatchForm } from './forms/pairs/DragMatchForm';
+import { SequenceForm } from './forms/pairs/SequenceForm';
 
-// Template forms (M4-15, M4-16) register here; until then every type falls back to the JSON view.
+// Every activity type has a form; the JSON view stays available for advanced edits.
 export interface ActivityFormProps {
   activity: Activity;
   readOnly: boolean;
@@ -17,4 +19,6 @@ export const activityForms: Partial<Record<ActivityType, ComponentType<ActivityF
   'tap-choice': TapChoiceForm as ComponentType<ActivityFormProps>,
   'listen-and-pick': ListenAndPickForm as ComponentType<ActivityFormProps>,
   'count-objects': CountObjectsForm as ComponentType<ActivityFormProps>,
+  'drag-match': DragMatchForm as ComponentType<ActivityFormProps>,
+  sequence: SequenceForm as ComponentType<ActivityFormProps>,
 };
