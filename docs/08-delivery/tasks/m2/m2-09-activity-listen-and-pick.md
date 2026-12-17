@@ -61,8 +61,8 @@ Import `'../../../shared/i18n/i18n'` first. Base activity: `SAMPLE_ACTIVITIES['l
 Registering the template (M2-24), the prompt audio (player), voice settings (M3).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Built the `listen-and-pick` activity: `ListenAndPickView` (Listen button, caption fallback, `ChoiceGrid`), the template object registered via `registerTemplate`, and the `index.ts` export. Tests written, not run.
+- **Files changed:** `apps/kids/src/features/activities/listen-and-pick/` (`ListenAndPickView.tsx`, `listen-and-pick-template.ts`, `listen-and-pick.test.tsx`, `index.ts`).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing warning in `shared/ItemPicture.tsx`, not owned by this card); `pnpm format:check` exit 0.
+- **Deviations from the card:** `tap-choice` (M2-10) is not on `milestone/m2` yet, so the view follows the card's described shape directly and imports only from `shared/`. The view keeps the playback outcome keyed to its activity and language instead of calling `setState(null)` in the effect body, which the `react-hooks/set-state-in-effect` lint rule rejects. The rendered behavior is the same.
+- **Notes for the next agent:** The `listen-and-pick` tests depend on `SAMPLE_ACTIVITIES` and the EN/VI strings already present. Run the M2-TC gate to execute them.
