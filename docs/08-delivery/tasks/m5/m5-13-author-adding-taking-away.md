@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-13 Polish Math lessons: adding and taking away"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md

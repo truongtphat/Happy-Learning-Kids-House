@@ -189,28 +189,28 @@
         {
           "id": "p2",
           "item": {
-            "label": "7 - 3"
+            "label": "8 - 2"
           },
           "target": {
-            "label": "4"
+            "label": "6"
           }
         },
         {
           "id": "p3",
           "item": {
-            "label": "9 - 5"
+            "label": "9 - 6"
           },
           "target": {
-            "label": "4"
+            "label": "3"
           }
         },
         {
           "id": "p4",
           "item": {
-            "label": "10 - 6"
+            "label": "10 - 5"
           },
           "target": {
-            "label": "4"
+            "label": "5"
           }
         }
       ],
