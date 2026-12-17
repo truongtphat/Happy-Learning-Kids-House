@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-01 Staff auth and roles"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 05-policies/security.md
