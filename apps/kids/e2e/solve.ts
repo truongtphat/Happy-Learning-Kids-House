@@ -1,0 +1,46 @@
+import { readFileSync } from 'node:fs';
+
+import type { Activity, ItemLabel, LessonPack } from '@dreamylearn/lesson-schema';
+import type { Page } from '@playwright/test';
+
+function labelText(label: ItemLabel, language: 'en' | 'vi'): string {
+  return typeof label === 'string' ? label : (label[language] ?? label.en);
+}
+
+export function readSeedLesson(lessonId: string): LessonPack {
+  const json = readFileSync(
+    new URL(`../../../content/seed/${lessonId}/lesson.json`, import.meta.url),
+    'utf8',
+  );
+  return JSON.parse(json) as LessonPack;
+}
+
+export async function solveActivity(
+  page: Page,
+  activity: Activity,
+  language: 'en' | 'vi' = 'en',
+): Promise<void> {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  switch (activity.type) {
+    case 'tap-choice':
+    case 'listen-and-pick': {
+      const correct = activity.choices.find((choice) => choice.correct);
+      await button(labelText(correct!.label, language)).click();
+      break;
+    }
+    case 'count-objects':
+      await button(String(activity.count)).click();
+      break;
+    case 'sequence':
+      for (const item of activity.items) await button(labelText(item.label, language)).click();
+      break;
+    case 'drag-match':
+      for (const pair of activity.pairs) {
+        await page.locator(`[data-item-id="${pair.id}"]`).click();
+        await page.locator(`[data-target-id="${pair.id}"]`).click();
+      }
+      break;
+  }
+  await button(language === 'vi' ? 'Kiểm tra' : 'Check').click();
+  await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
+}
