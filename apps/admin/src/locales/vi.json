@@ -85,6 +85,10 @@
     }
   },
   "editor": {
+    "image": {
+      "pick": "Chọn ảnh đã tải lên",
+      "none": "Không có ảnh"
+    },
     "viMissing": "Thiếu tiếng Việt",
     "unsupportedActivity": "Loại hoạt động này chưa có biểu mẫu. Hãy sửa trong chế độ JSON nâng cao.",
     "unsavedWarning": "Bạn có thay đổi chưa lưu. Vẫn rời trang này?",

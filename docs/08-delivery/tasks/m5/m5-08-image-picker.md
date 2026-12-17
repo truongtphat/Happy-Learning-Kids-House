@@ -58,8 +58,11 @@ Authors pick an uploaded image from the media library instead of typing a file n
 - Uploading from the form, image thumbnails, the media list `locale` field.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Added `ImagePathField` (typed path plus a `<select>` of uploaded image keys from `listMedia({ kind: 'image' })`, falling back to text-only when the list fails or is empty). `ChoiceListEditor` now uses it for the choice image. Added `editor.image.pick` and `editor.image.none` in EN and VI.
+- **Files changed:** `apps/admin/src/features/editor/forms/ImagePathField.tsx` (new), `apps/admin/src/features/editor/forms/ImagePathField.test.tsx` (new, 6 tests written, not run), `apps/admin/src/features/editor/forms/choice/ChoiceListEditor.tsx`, `apps/admin/src/locales/en.json`, `apps/admin/src/locales/vi.json`, this card.
+- **Static checks + results:** `pnpm --filter admin typecheck` exit 0. `pnpm lint` exit 0 for the admin app (eslint reports 1 warning in `apps/kids/.../ItemPicture.tsx`, outside `owns`, not touched). `pnpm format:check` exit 0.
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  1. `forms/pairs/ItemFields.tsx` has no image input (it only has label, symbol and hideLabel), so there was nothing to replace. No image field was added, since the card does not ask for one.
+  2. The old `editor.choice.imageHelp` span ("Type the file path for now. The media picker comes later.") was removed with the old input, because it is now wrong. The key itself is kept in both locale files, as the card asks. It is now unused, so the i18n-check may flag it.
+  3. VI strings are machine text and need review (`// TODO(review-vi)` is not possible in JSON; flagged here).
+- **Notes for the next agent:** The picker only lists `r2Key` values, which are GUID-style file names. Showing the original name would need a field the API does not return. M5-TA should run the six tests in `ImagePathField.test.tsx`. The `ChoiceListEditor` test may need its image-input query updated, since the input is now inside `ImagePathField`.
