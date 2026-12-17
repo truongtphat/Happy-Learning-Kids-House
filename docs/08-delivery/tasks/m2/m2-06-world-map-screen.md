@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-06 World map screen: catalog, art and progress stars"
-status: in-progress
+status: review
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
