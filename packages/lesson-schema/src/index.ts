@@ -15,6 +15,16 @@ export {
 } from './activities/sequence';
 export { type TapChoiceActivity, tapChoiceSchema } from './activities/tap-choice';
 export { type AudioSlot, audioSlotSchema } from './audio';
+export {
+  type Catalog,
+  type CatalogIsland,
+  catalogIslandSchema,
+  catalogSchema,
+  type LessonRef,
+  lessonRefSchema,
+  type Level,
+  levelSchema,
+} from './catalog';
 export { type CurriculumTag, curriculumTagSchema } from './curriculum';
 export { type Item, type ItemLabel, itemLabelSchema, itemSchema } from './item';
 export {
@@ -27,4 +37,20 @@ export {
   lessonPackSchema,
 } from './lesson-pack';
 export { type LocalizedText, localizedTextSchema } from './localized-text';
-export { validateLessonPack, type ValidationResult } from './validate';
+export {
+  type Language,
+  languageSchema,
+  type PackFile,
+  packFilePathSchema,
+  packFileSchema,
+  type PackManifest,
+  packManifestSchema,
+} from './pack-manifest';
+export {
+  validateCatalog,
+  type Validated,
+  validateLessonPack,
+  validateManifest,
+  type ValidationResult,
+} from './validate';
+export { type Voice, voiceSchema } from './voice';
