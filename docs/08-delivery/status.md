@@ -18,7 +18,7 @@ related:
 - **Phase:** **M3 API, accounts, sync, first deploy.** M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m3` (from `main`)
+- **Branch:** `milestone/m4` (from `main`; M3 is merged except M3-11 deploy and M3-12 review, waiting on M3-10)
 
 ## Milestones
 | Milestone | State |
@@ -40,6 +40,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M4-01 merged (104 API tests green). The gate-less run found that parent `/auth/refresh` accepted staff refresh tokens: fixed (parent lookups filter `AccountKind.Parent`). M4 wave 2 carded: M4-02 lessons, M4-04 media (local-disk `IMediaStorage`, R2 later), M4-05 voices, gate M4-TB. They all edit `Program.cs` and the generated client: merge one at a time and rerun `pnpm api:generate` after the last. For M4-11: refresh rows lost the parent FK; staff refresh logic duplicates the parent one.
 - 2026-12-17: M3-12 prep done: local gate green (lint, format, typecheck, kids 179, content 6, admin 3, API 78, kids JS 123.96 kB), cleanup applied, skill `api-feature` created (`release` waits for M3-11), M4 wave 1 carded (M4-01 staff auth; separate `account` claim so staff and parent tokens never mix). M3-12 stays open until M3-11 (deploy, needs M3-10) and the merge to `main`.
 - 2026-12-17: Local run checked by the user. Found that nothing loaded lessons into the API database (catalog empty, sync rejected every event as `unknown_lesson`): added `import-catalog` (`Features/Import`, idempotent, rejects duplicate lesson ids, 2 integration tests; see `infra/README.md`). M3-11 must run it after migrations.
 - 2026-12-17: M3-13 security review done (no critical/high; scanners 4/4 clean). Two medium items go to M3-11: keep the API port unpublished (forwarded headers are trusted) and pass `Jwt__SigningKey` + `Cors__AllowedOrigins` in compose; also set `AllowedHosts`. Report: `tasks/m3/m3-13-security-review.md`.

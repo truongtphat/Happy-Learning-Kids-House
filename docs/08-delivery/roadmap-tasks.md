@@ -118,10 +118,11 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
 | M4-01 | Staff auth + roles (admin/author/reviewer) | 1 | M3-02 | H | [card](tasks/m4/m4-01-staff-auth.md) |
-| M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H |
+| M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H | [card](tasks/m4/m4-02-lesson-versions.md) |
+| M4-TB | Feature B tests: lessons, voices and media API | 3 | M4-02, M4-04, M4-05 | H | [card](tasks/m4/m4-tb-lessons-voices-media-tests.md) |
 | M4-03 | Lesson editor: per-template forms, EN/VI fields, live schema validation | 3 | M4-02 | H |
-| M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H |
-| M4-05 | Voice catalog management | 2 | M4-01 | H |
+| M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H | [card](tasks/m4/m4-04-media-upload.md) |
+| M4-05 | Voice catalog management | 2 | M4-01 | H | [card](tasks/m4/m4-05-voice-catalog.md) |
 | M4-06 | AI draft: LLM → schema-validated lesson JSON (card includes prompt + validation flow, written by the main agent) | 4 | M4-03 | H |
 | M4-07 | Review flow + preview in the real player | 4 | M4-03 | H |
 | M4-08 | TTS job: generate missing audio → Opus → R2 | 3 | M4-05 | H |
