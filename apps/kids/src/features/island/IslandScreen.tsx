@@ -22,7 +22,7 @@ export function IslandScreen() {
   const navigate = useNavigate();
   const { islandId } = useParams();
   const catalog = useCatalog();
-  const { progress } = useLessonProgress();
+  const { progress, ready: progressReady } = useLessonProgress();
   const uiLanguage = i18n.language === 'vi' ? 'vi' : 'en';
 
   const catalogValue: Catalog | undefined = catalog.status === 'ready' ? catalog.value : undefined;
@@ -34,9 +34,9 @@ export function IslandScreen() {
     : undefined;
 
   useEffect(() => {
-    if (!catalogValue || !liveIsland || !next) return;
+    if (!progressReady || !catalogValue || !liveIsland || !next) return;
     void prefetchLessons(lessonsToPrefetch(catalogValue, next), liveIsland.id, uiLanguage);
-  }, [catalogValue, liveIsland, next, uiLanguage]);
+  }, [progressReady, catalogValue, liveIsland, next, uiLanguage]);
 
   const backTopBar = (
     <TopBar

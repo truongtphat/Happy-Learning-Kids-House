@@ -2,7 +2,7 @@ export type StarRowProps = { stars: number; max: number; label: string; animate?
 
 export function StarRow({ stars, max, label, animate = false }: StarRowProps) {
   return (
-    <p className="flex items-center justify-center gap-3">
+    <span className="flex items-center justify-center gap-3">
       <span className="sr-only">{label}</span>
       {Array.from({ length: max }, (_, index) => {
         const filled = index < stars;
@@ -21,6 +21,6 @@ export function StarRow({ stars, max, label, animate = false }: StarRowProps) {
           </span>
         );
       })}
-    </p>
+    </span>
   );
 }
