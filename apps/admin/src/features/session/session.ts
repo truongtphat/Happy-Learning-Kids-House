@@ -1,0 +1,104 @@
+import { useSyncExternalStore } from 'react';
+
+import { getApiClient } from '../../shared/api/api-client';
+import { describeApiError } from '../../shared/api/error-codes';
+import { readProblemCodes } from '../../shared/api/problem';
+import { setAccessToken } from './session-token';
+
+export type SessionState =
+  { status: 'unknown' } | { status: 'signedOut' } | { status: 'signedIn'; role: string };
+
+export type SessionResult = { ok: true } | { ok: false; errorKey: string };
+
+type Listener = () => void;
+
+let state: SessionState = { status: 'unknown' };
+let pendingRestore: Promise<void> | undefined;
+const listeners = new Set<Listener>();
+
+function setState(next: SessionState) {
+  state = next;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: Listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function useSession(): SessionState {
+  return useSyncExternalStore(subscribe, getSessionState);
+}
+
+export function getSessionState(): SessionState {
+  return state;
+}
+
+function failure(status: number, error: unknown): SessionResult {
+  return { ok: false, errorKey: describeApiError(status, readProblemCodes(error)) };
+}
+
+function signOutLocally() {
+  setAccessToken(undefined);
+  setState({ status: 'signedOut' });
+}
+
+// The server is the authority on roles; the client only shows what /staff/me reports.
+async function loadRole(): Promise<SessionResult> {
+  const { data, error, response } = await getApiClient().GET('/staff/me');
+  if (!data) {
+    signOutLocally();
+    return failure(response?.status ?? 0, error);
+  }
+  setState({ status: 'signedIn', role: data.role });
+  return { ok: true };
+}
+
+export async function login(email: string, password: string): Promise<SessionResult> {
+  const { data, error, response } = await getApiClient().POST('/staff/login', {
+    body: { email, password },
+  });
+  if (!data) return failure(response?.status ?? 0, error);
+  setAccessToken(data.accessToken);
+  return loadRole();
+}
+
+export async function logout(): Promise<void> {
+  try {
+    await getApiClient().POST('/staff/logout');
+  } finally {
+    signOutLocally();
+  }
+}
+
+async function refreshSession(): Promise<void> {
+  const { data } = await getApiClient().POST('/staff/refresh');
+  if (!data) return signOutLocally();
+  setAccessToken(data.accessToken);
+  await loadRole();
+}
+
+// Called on app load and once after a 401. Concurrent calls share one refresh, because refresh tokens rotate.
+export function restore(): Promise<void> {
+  pendingRestore ??= refreshSession().finally(() => {
+    pendingRestore = undefined;
+  });
+  return pendingRestore;
+}
+
+// Runs a signed-in call; on 401 restores the session once and retries once.
+export async function withSession<T extends { response: Response }>(
+  call: () => Promise<T>,
+): Promise<T> {
+  const first = await call();
+  if (first.response.status !== 401) return first;
+  await restore();
+  if (state.status !== 'signedIn') return first;
+  return call();
+}
+
+export function resetSessionForTests(): void {
+  pendingRestore = undefined;
+  setAccessToken(undefined);
+  setState({ status: 'unknown' });
+}

@@ -66,8 +66,16 @@ The admin app (`apps/admin`) gets staff sign-in, an in-memory session restored f
 Lesson, voice and media screens, token decoding, MFA, password reset, staff management UI.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Admin shell built: staff sign-in (`/staff/login`), in-memory session restored from the refresh cookie (`/staff/refresh`), role read from `/staff/me`, protected layout with role-filtered nav, sign-out, error-code to i18n mapping. Tests written, not run.
+- **Files changed:** `apps/admin/package.json` (+ `@dreamylearn/api-client@workspace:*`), `pnpm-lock.yaml`, `apps/admin/.env.example` (new), `src/shared/api/{api-client,problem,error-codes,error-codes.test}.ts`, `src/features/session/{session-token,session,session.test,SignInScreen,SignInScreen.test}.ts(x)`, `src/app/{AppLayout,RequireStaff,RequireStaff.test,routes}.tsx`, `src/app/App.tsx`, `src/locales/en.json`, `src/locales/vi.json`.
+- **Static checks + results:** `pnpm --filter admin typecheck` exit 0 · `pnpm lint` exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched) · `pnpm format:check` pass · `check_docs.py` OK (111 docs).
 - **Deviations from the card:**
+  - `apps/admin/.env.example` is written although it is outside `owns` (card Step 4 asks for it).
+  - `restore()` shares one in-flight refresh call, so StrictMode's double effect does not rotate the refresh token twice. Not in the card.
+  - Error keys: `errors.invalid_credentials`, `errors.invalid_request` (for `invalid_email` / `missing_credentials`), `errors.rate_limited`, `errors.offline`, `errors.generic`. The card's list of codes was reworded to match the server's actual codes.
+  - `DashboardScreen` is unchanged, so its own language switch now sits next to the header switch.
 - **Notes for the next agent:**
+  - VI strings that need review (`// TODO(review-vi)` cannot go in JSON): every `nav.*`, `signIn.*`, `errors.*`, `roles.*` value in `vi.json`.
+  - Nav items are in `NAV_ITEMS` (`src/app/AppLayout.tsx`) with a `roles` list; later cards add screens as children in `src/app/routes.tsx`.
+  - Role is typed as `string` from the generated client; no client-side authority.
+  - `pnpm install` was needed in the worktree before typecheck would resolve `react` and `openapi-fetch`.

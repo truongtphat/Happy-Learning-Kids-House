@@ -3,5 +3,31 @@
     "title": "DreamyLearn Studio",
     "empty": "Chưa có bài học. Công cụ soạn bài sẽ có ở giai đoạn sau.",
     "switchLanguage": "English"
+  },
+  "nav": {
+    "title": "DreamyLearn Studio",
+    "dashboard": "Bảng điều khiển",
+    "signOut": "Đăng xuất",
+    "switchLanguage": "English",
+    "loading": "Đang tải…"
+  },
+  "signIn": {
+    "title": "Đăng nhập nhân viên",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "submitting": "Đang đăng nhập…"
+  },
+  "errors": {
+    "invalid_credentials": "Email hoặc mật khẩu chưa đúng.",
+    "invalid_request": "Hãy kiểm tra email và mật khẩu, rồi thử lại.",
+    "rate_limited": "Thử quá nhiều lần. Hãy đợi một lát rồi thử lại.",
+    "offline": "Không có kết nối. Hãy kiểm tra mạng rồi thử lại.",
+    "generic": "Đã có lỗi xảy ra. Hãy thử lại."
+  },
+  "roles": {
+    "admin": "Quản trị viên",
+    "author": "Tác giả",
+    "reviewer": "Người duyệt"
   }
 }

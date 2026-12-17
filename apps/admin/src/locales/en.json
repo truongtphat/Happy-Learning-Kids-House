@@ -3,5 +3,31 @@
     "title": "DreamyLearn Studio",
     "empty": "No lessons yet. Lesson tools arrive in a later milestone.",
     "switchLanguage": "Tiếng Việt"
+  },
+  "nav": {
+    "title": "DreamyLearn Studio",
+    "dashboard": "Dashboard",
+    "signOut": "Sign out",
+    "switchLanguage": "Tiếng Việt",
+    "loading": "Loading…"
+  },
+  "signIn": {
+    "title": "Staff sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…"
+  },
+  "errors": {
+    "invalid_credentials": "Email or password is not right.",
+    "invalid_request": "Check the email and password, then try again.",
+    "rate_limited": "Too many attempts. Wait a moment and try again.",
+    "offline": "No connection. Check your network and try again.",
+    "generic": "Something went wrong. Try again."
+  },
+  "roles": {
+    "admin": "Admin",
+    "author": "Author",
+    "reviewer": "Reviewer"
   }
 }

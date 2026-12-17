@@ -1,8 +1,8 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
-import { DashboardScreen } from '../features/dashboard/DashboardScreen';
+import { appRoutes } from './routes';
 
-const router = createBrowserRouter([{ path: '/', element: <DashboardScreen /> }]);
+const router = createBrowserRouter(appRoutes);
 
 export function App() {
   return <RouterProvider router={router} />;
