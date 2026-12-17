@@ -18,15 +18,48 @@ public static class ChildEndpoints
 
     public static IEndpointRouteBuilder MapChildEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/children").RequireAuthorization();
+        var group = endpoints.MapGroup("/children")
+            .WithTags("Children")
+            .RequireAuthorization();
 
-        group.MapGet("", ListChildren).WithName("ListChildren");
-        group.MapPost("", CreateChild).WithName("CreateChild");
-        group.MapPut("/{id:guid}", UpdateChild).WithName("UpdateChild");
-        group.MapDelete("/{id:guid}", DeleteChild).WithName("DeleteChild");
-        group.MapPut("/{id:guid}/pin", SetChildPin).WithName("SetChildPin");
-        group.MapDelete("/{id:guid}/pin", ClearChildPin).WithName("ClearChildPin");
-        group.MapPost("/{id:guid}/pin/verify", VerifyChildPin).WithName("VerifyChildPin")
+        group.MapGet("", ListChildren)
+            .WithName("ListChildren")
+            .Produces<IReadOnlyList<ChildResponse>>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
+        group.MapPost("", CreateChild)
+            .WithName("CreateChild")
+            .Produces<ChildResponse>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapPut("/{id:guid}", UpdateChild)
+            .WithName("UpdateChild")
+            .Produces<ChildResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapDelete("/{id:guid}", DeleteChild)
+            .WithName("DeleteChild")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapPut("/{id:guid}/pin", SetChildPin)
+            .WithName("SetChildPin")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapDelete("/{id:guid}/pin", ClearChildPin)
+            .WithName("ClearChildPin")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapPost("/{id:guid}/pin/verify", VerifyChildPin)
+            .WithName("VerifyChildPin")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests)
             .RequireRateLimiting(RateLimiting.PinPolicy);
 
         return endpoints;

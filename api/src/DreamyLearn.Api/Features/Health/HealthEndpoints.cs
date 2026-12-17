@@ -6,6 +6,8 @@ public static class HealthEndpoints
     {
         endpoints.MapGet("/health", () => TypedResults.Ok(new HealthResponse("ok")))
             .WithName("GetHealth")
+            .WithTags("Health")
+            .Produces<HealthResponse>(StatusCodes.Status200OK)
             .AllowAnonymous();
 
         return endpoints;

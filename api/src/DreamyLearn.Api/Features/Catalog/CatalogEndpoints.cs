@@ -23,6 +23,8 @@ public static class CatalogEndpoints
                 return TypedResults.Ok(CatalogMapper.ToResponse(islands));
             })
             .WithName("GetCatalog")
+            .WithTags("Catalog")
+            .Produces<CatalogResponse>(StatusCodes.Status200OK)
             .AllowAnonymous();
 
         return endpoints;

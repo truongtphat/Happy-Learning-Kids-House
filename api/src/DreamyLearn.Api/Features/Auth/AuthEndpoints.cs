@@ -21,12 +21,32 @@ public static class AuthEndpoints
 
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/auth").AllowAnonymous().RequireRateLimiting(RateLimiting.AuthPolicy);
+        var group = endpoints.MapGroup("/auth")
+            .WithTags("Auth")
+            .AllowAnonymous()
+            .RequireRateLimiting(RateLimiting.AuthPolicy);
 
-        group.MapPost("/register", Register).WithName("Register");
-        group.MapPost("/login", Login).WithName("Login");
-        group.MapPost("/refresh", Refresh).WithName("Refresh");
-        group.MapPost("/logout", Logout).WithName("Logout");
+        group.MapPost("/register", Register)
+            .WithName("Register")
+            .Produces<AuthResponse>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        group.MapPost("/login", Login)
+            .WithName("Login")
+            .Produces<AuthResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        group.MapPost("/refresh", Refresh)
+            .WithName("Refresh")
+            .Produces<AuthResponse>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+        group.MapPost("/logout", Logout)
+            .WithName("Logout")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
 
         return endpoints;
     }

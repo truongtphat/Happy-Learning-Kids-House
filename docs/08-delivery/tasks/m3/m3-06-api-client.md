@@ -61,8 +61,8 @@ owns: [api/src/DreamyLearn.Api/DreamyLearn.Api.csproj, api/src/DreamyLearn.Api/F
 Using the client in `apps/kids` (M3-07, M3-08), a runtime schema validator for responses, publishing the package.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** OpenAPI document generated from the API and committed; `@dreamylearn/api-client` is a typed `openapi-fetch` client generated from it; root `api:generate` runs the chain. Endpoints carry tags and response metadata. No test run (per card).
+- **Files changed:** `api/Directory.Packages.props` (pin ApiDescription.Server), `api/src/DreamyLearn.Api/DreamyLearn.Api.csproj` (OpenAPI generation props), `Features/{Auth,Catalog,Children,Health,Sync}/*Endpoints.cs` (tags and Produces/ProducesProblem only), `api/openapi/DreamyLearn.Api.json` (new), `packages/api-client/**` (package.json, tsconfig.json, vitest.config.ts, src/index.ts, src/index.test.ts, src/schema.d.ts generated), `package.json` (api:generate), `pnpm-lock.yaml`, `.prettierignore`.
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 Warning(s), 0 Error(s); spec contains `/sync` and `/children`; `pnpm --filter @dreamylearn/api-client typecheck` exit 0; `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0; `pnpm lint` 0 errors (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` exit 0; `check_docs.py` OK.
+- **Deviations from the card:** (1) ApiDescription.Server pinned to 10.0.5, not 10.0.16: 10.0.16 bundles Microsoft.OpenApi 2.13, which clashes with the centrally pinned 2.7.5 and fails the build. (2) Build-time generation is off (`OpenApiGenerateDocumentsOnBuild=false`): the tool needs ConnectionStrings and a Development environment, so a normal build would fail. Generation runs through root `api:generate`, which sets `ASPNETCORE_ENVIRONMENT=Development` and passes `-p:OpenApiGenerateDocumentsOnBuild=true`. The committed JSON satisfies the build check. (3) `createApiClient` takes an optional `fetch` option (beyond `baseUrl`/`getAccessToken`) so tests can stub it. (4) `.prettierignore` gained `packages/api-client/src/schema.d.ts`. (5) `api/openapi` is written by the generator with the default file name, which matches `DreamyLearn.Api.json`.
+- **Notes for the next agent:** Re-run `pnpm api:generate` after any endpoint or DTO change, then commit the JSON and schema together. Tests were not run (M3 test gate runs them). Client is not imported by apps/kids yet (M3-07).
