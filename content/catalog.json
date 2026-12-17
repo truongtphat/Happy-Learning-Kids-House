@@ -27,6 +27,30 @@
                 "en": "Letters F to J",
                 "vi": "Chữ F đến J"
               }
+            },
+            {
+              "lessonId": "lang-letters-03",
+              "version": 1,
+              "title": {
+                "en": "Letters K to O",
+                "vi": "Chữ K đến O"
+              }
+            },
+            {
+              "lessonId": "lang-letters-04",
+              "version": 1,
+              "title": {
+                "en": "Letters P to T",
+                "vi": "Chữ P đến T"
+              }
+            },
+            {
+              "lessonId": "lang-letters-05",
+              "version": 1,
+              "title": {
+                "en": "Letters U to Z",
+                "vi": "Chữ U đến Z"
+              }
             }
           ]
         },
@@ -43,6 +67,71 @@
               "title": {
                 "en": "Animals",
                 "vi": "Con vật"
+              }
+            },
+            {
+              "lessonId": "lang-words-02",
+              "version": 1,
+              "title": {
+                "en": "Colours",
+                "vi": "Màu sắc"
+              }
+            },
+            {
+              "lessonId": "lang-words-03",
+              "version": 1,
+              "title": {
+                "en": "My family",
+                "vi": "Gia đình con"
+              }
+            },
+            {
+              "lessonId": "lang-words-04",
+              "version": 1,
+              "title": {
+                "en": "Food and drink",
+                "vi": "Đồ ăn và thức uống"
+              }
+            },
+            {
+              "lessonId": "lang-words-05",
+              "version": 1,
+              "title": {
+                "en": "My body",
+                "vi": "Cơ thể con"
+              }
+            },
+            {
+              "lessonId": "lang-words-06",
+              "version": 1,
+              "title": {
+                "en": "Number words",
+                "vi": "Các số bằng chữ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lang-l3",
+          "title": {
+            "en": "Sounds",
+            "vi": "Âm đầu"
+          },
+          "lessons": [
+            {
+              "lessonId": "lang-sounds-01",
+              "version": 1,
+              "title": {
+                "en": "Sounds a, b, c, d",
+                "vi": "Âm a, b, c, d"
+              }
+            },
+            {
+              "lessonId": "lang-sounds-02",
+              "version": 1,
+              "title": {
+                "en": "Sounds e, f, g, h",
+                "vi": "Âm e, f, g, h"
               }
             }
           ]
@@ -75,6 +164,54 @@
                 "en": "Count to 10",
                 "vi": "Đếm đến 10"
               }
+            },
+            {
+              "lessonId": "math-count-03",
+              "version": 1,
+              "title": {
+                "en": "Count to 2",
+                "vi": "Đếm đến 2"
+              }
+            },
+            {
+              "lessonId": "math-count-04",
+              "version": 1,
+              "title": {
+                "en": "Match numbers",
+                "vi": "Nối số với nhóm"
+              }
+            },
+            {
+              "lessonId": "math-count-05",
+              "version": 1,
+              "title": {
+                "en": "Number order",
+                "vi": "Thứ tự các số"
+              }
+            },
+            {
+              "lessonId": "math-count-06",
+              "version": 1,
+              "title": {
+                "en": "Count to 10 again",
+                "vi": "Đếm đến 10 nữa"
+              }
+            },
+            {
+              "lessonId": "math-compare-01",
+              "version": 1,
+              "title": {
+                "en": "More or fewer",
+                "vi": "Nhiều hơn hay ít hơn"
+              }
+            },
+            {
+              "lessonId": "math-compare-02",
+              "version": 1,
+              "title": {
+                "en": "Bigger and smaller",
+                "vi": "Lớn hơn và bé hơn"
+              }
             }
           ]
         },
@@ -91,6 +228,47 @@
               "title": {
                 "en": "Add within 5",
                 "vi": "Cộng trong phạm vi 5"
+              }
+            },
+            {
+              "lessonId": "math-add-02",
+              "version": 1,
+              "title": {
+                "en": "Add within 10",
+                "vi": "Cộng trong phạm vi 10"
+              }
+            },
+            {
+              "lessonId": "math-add-03",
+              "version": 1,
+              "title": {
+                "en": "Make ten",
+                "vi": "Ghép thành mười"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l3",
+          "title": {
+            "en": "Taking away",
+            "vi": "Phép bớt"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-sub-01",
+              "version": 1,
+              "title": {
+                "en": "Take away within 5",
+                "vi": "Bớt trong phạm vi 5"
+              }
+            },
+            {
+              "lessonId": "math-sub-02",
+              "version": 1,
+              "title": {
+                "en": "Take away within 10",
+                "vi": "Bớt trong phạm vi 10"
               }
             }
           ]

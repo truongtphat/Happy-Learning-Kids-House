@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-compare-01",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Find which group has more",
+    "vi": "Tìm nhóm nào nhiều hơn"
+  },
+  "estimatedMinutes": 3,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-COMPARE-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which group has more?",
+        "vi": "Nhóm nào có nhiều hơn?"
+      },
+      "hint": {
+        "en": "Count each group.",
+        "vi": "Con đếm từng nhóm nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2 apples",
+          "symbol": "🍎🍎"
+        },
+        {
+          "id": "c2",
+          "label": "4 apples",
+          "symbol": "🍎🍎🍎🍎",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which group has fewer?",
+        "vi": "Nhóm nào có ít hơn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "5 stars",
+          "symbol": "⭐⭐⭐⭐⭐"
+        },
+        {
+          "id": "c2",
+          "label": "3 stars",
+          "symbol": "⭐⭐⭐",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which group has the same?",
+        "vi": "Nhóm nào có số lượng bằng nhau?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2 and 2",
+          "symbol": "🐟🐟 🐟🐟",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "1 and 3",
+          "symbol": "🐟 🐟🐟🐟"
+        },
+        {
+          "id": "c3",
+          "label": "4 and 1",
+          "symbol": "🐟🐟🐟🐟 🐟"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 1,
+    "xp": 10
+  }
+}

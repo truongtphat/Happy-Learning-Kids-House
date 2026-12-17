@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-sub-01",
+  "island": "math",
+  "level": 3,
+  "objective": {
+    "en": "Take away within 5",
+    "vi": "Bớt trong phạm vi 5"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-SUB-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "count-objects",
+      "prompt": {
+        "en": "5 birds, 2 fly away. How many are left?",
+        "vi": "Có 5 con chim, 2 con bay đi. Còn lại mấy con?"
+      },
+      "hint": {
+        "en": "Cover 2 birds and count the rest.",
+        "vi": "Con che 2 con chim rồi đếm số còn lại."
+      },
+      "object": {
+        "label": {
+          "en": "bird",
+          "vi": "con chim"
+        },
+        "symbol": "🐦"
+      },
+      "count": 3,
+      "choices": [2, 3, 4],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 4 - 1?",
+        "vi": "4 - 1 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2"
+        },
+        {
+          "id": "c2",
+          "label": "3",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 5 - 3?",
+        "vi": "5 - 3 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "1"
+        },
+        {
+          "id": "c2",
+          "label": "2",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "3"
+        },
+        {
+          "id": "c4",
+          "label": "4"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 3 - 3?",
+        "vi": "3 - 3 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "0",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "1"
+        },
+        {
+          "id": "c3",
+          "label": "2"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

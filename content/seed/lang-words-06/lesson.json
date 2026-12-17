@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-06",
+  "island": "language",
+  "level": 2,
+  "objective": {
+    "en": "Know number words one to ten",
+    "vi": "Biết các từ chỉ số từ một đến mười"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-NUMBERS-1-20"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-RECOGNISE-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the number you hear",
+        "vi": "Chạm vào số con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "three",
+        "vi": "three"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2"
+        },
+        {
+          "id": "c2",
+          "label": "3",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the word to the number",
+        "vi": "Nối từ với số"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "one"
+          },
+          "target": {
+            "label": "1"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "four"
+          },
+          "target": {
+            "label": "4"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "seven"
+          },
+          "target": {
+            "label": "7"
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "ten"
+          },
+          "target": {
+            "label": "10"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the number words in order",
+        "vi": "Sắp xếp các số theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "one"
+        },
+        {
+          "id": "s2",
+          "label": "two"
+        },
+        {
+          "id": "s3",
+          "label": "three"
+        },
+        {
+          "id": "s4",
+          "label": "four"
+        },
+        {
+          "id": "s5",
+          "label": "five"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which word is 7?",
+        "vi": "Số 7 đọc là gì?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "six"
+        },
+        {
+          "id": "c2",
+          "label": "seven",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "eight"
+        },
+        {
+          "id": "c4",
+          "label": "nine"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many stars?",
+        "vi": "Có mấy ngôi sao?"
+      },
+      "object": {
+        "label": {
+          "en": "star",
+          "vi": "ngôi sao"
+        },
+        "symbol": "⭐"
+      },
+      "count": 4,
+      "choices": [3, 4, 5],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

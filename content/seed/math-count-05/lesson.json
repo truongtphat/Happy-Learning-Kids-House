@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-count-05",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Put numbers in order",
+    "vi": "Sắp xếp các số theo thứ tự"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-ORDER-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order: 1 to 3",
+        "vi": "Sắp xếp các số từ 1 đến 3"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "1"
+        },
+        {
+          "id": "s2",
+          "label": "2"
+        },
+        {
+          "id": "s3",
+          "label": "3"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order: 1 to 5",
+        "vi": "Sắp xếp các số từ 1 đến 5"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "1"
+        },
+        {
+          "id": "s2",
+          "label": "2"
+        },
+        {
+          "id": "s3",
+          "label": "3"
+        },
+        {
+          "id": "s4",
+          "label": "4"
+        },
+        {
+          "id": "s5",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order: 6 to 9",
+        "vi": "Sắp xếp các số từ 6 đến 9"
+      },
+      "hint": {
+        "en": "Start with 6.",
+        "vi": "Con bắt đầu từ số 6 nhé."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "6"
+        },
+        {
+          "id": "s2",
+          "label": "7"
+        },
+        {
+          "id": "s3",
+          "label": "8"
+        },
+        {
+          "id": "s4",
+          "label": "9"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What comes after 7?",
+        "vi": "Số nào đứng sau số 7?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "6"
+        },
+        {
+          "id": "c2",
+          "label": "8",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "9"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What comes before 5?",
+        "vi": "Số nào đứng trước số 5?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "4",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "6"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

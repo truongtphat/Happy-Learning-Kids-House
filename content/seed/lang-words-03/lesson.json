@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-03",
+  "island": "language",
+  "level": 2,
+  "objective": {
+    "en": "Know some family words",
+    "vi": "Biết một số từ về gia đình"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-FAMILY-FRIENDS"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the mum?",
+        "vi": "Đâu là mẹ (mum)?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "mum",
+          "symbol": "👩",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "dad",
+          "symbol": "👨",
+          "hideLabel": true
+        },
+        {
+          "id": "c3",
+          "label": "baby",
+          "symbol": "👶",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the picture you hear",
+        "vi": "Chạm vào hình con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "dad",
+        "vi": "dad"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "baby",
+          "symbol": "👶",
+          "hideLabel": true
+        },
+        {
+          "id": "c2",
+          "label": "dad",
+          "symbol": "👨",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "grandma",
+          "symbol": "👵",
+          "hideLabel": true
+        },
+        {
+          "id": "c4",
+          "label": "mum",
+          "symbol": "👩",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the word to the picture",
+        "vi": "Nối từ với hình"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "mum"
+          },
+          "target": {
+            "label": "mum",
+            "symbol": "👩",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "dad"
+          },
+          "target": {
+            "label": "dad",
+            "symbol": "👨",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "baby"
+          },
+          "target": {
+            "label": "baby",
+            "symbol": "👶",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is this in Vietnamese: grandma?",
+        "vi": "Từ grandma nghĩa là gì?"
+      },
+      "hint": {
+        "en": "Look at the picture.",
+        "vi": "Con nhìn hình nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "bà",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "mẹ"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the family from the smallest to the oldest",
+        "vi": "Xếp các thành viên từ bé đến lớn tuổi"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "baby",
+          "symbol": "👶"
+        },
+        {
+          "id": "s2",
+          "label": "mum",
+          "symbol": "👩"
+        },
+        {
+          "id": "s3",
+          "label": "grandma",
+          "symbol": "👵"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

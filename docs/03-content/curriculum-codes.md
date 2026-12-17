@@ -51,6 +51,7 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | `GDPT-M1-NUM-COMPARE-10` | Compare numbers up to 10: more, fewer, equal (>, <, =) | So sánh các số trong phạm vi 10 | Comparing | unverified |
 | `GDPT-M1-NUM-ORDER-10` | Put numbers up to 10 in order | Sắp xếp thứ tự các số trong phạm vi 10 | Comparing (optional) | unverified |
 | `GDPT-M1-ADD-10` | Addition within 10 | Phép cộng trong phạm vi 10 | Simple addition | unverified |
+| `GDPT-M1-SUB-10` | Subtraction within 10 (take away) | Phép trừ trong phạm vi 10 | Taking away | unverified |
 
 ## Coverage of Level 1 topics
 
@@ -63,9 +64,18 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | Math: comparing (more/less) | `GDPT-M1-NUM-COMPARE-10` |
 | Math: number recognition | `GDPT-M1-NUM-RECOGNISE-10` |
 | Math: simple addition within 10 | `GDPT-M1-ADD-10` |
+| Math: taking away within 10 (extra) | `GDPT-M1-SUB-10` |
 
 ## Rules
 
 - Descriptions are short and original; they point at the official topic and do not copy it.
 - A lesson lists every code that applies, and at least one per framework where the framework covers it.
 - New codes follow the patterns above and are added here first, then to the catalog seed.
+
+## Sources
+
+Used to choose topics and codes (searched 2026-12-17). Only the first was read in full; none were copied.
+
+- Cambridge English, [Pre A1 Starters, A1 Movers and A2 Flyers wordlists (2025)](https://www.cambridgeenglish.org/Images/506166-starters-movers-flyers-word-list-2025.pdf): official Starters A–Z list, thematic topics, letters and numbers 1–20. Linked from the [Starters preparation page](https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/preparation/).
+- Ministry of Education and Training, Circular 32/2018/TT-BGDĐT (GDPT 2018 Math), seen through the [Hoatieu mirror](https://hoatieu.vn/bieu-mau/chuong-trinh-giao-duc-pho-thong-mon-toan-1266): strand names only, the grade 1 text is paywalled.
+- Topic order for grade 1 math (numbers to 10, then adding and taking away within 10), as in teaching plans: [Hoatieu, Kết nối tri thức plan](https://hoatieu.vn/mau-phan-phoi-chuong-trinh-toan-lop-1-bo-sach-ket-noi-tri-thuc-voi-cuoc-song-202963), [Vietjack, Cánh diều lesson plans](https://vietjack.com/giao-an/giao-an-toan-lop-1-canh-dieu.jsp), [Vietjack, Chân trời sáng tạo lesson plans](https://vietjack.com/giao-an/giao-an-toan-lop-1-chan-troi.jsp). These are third-party sites, not ministry documents; no official 2026–2027 change to the content was found.
