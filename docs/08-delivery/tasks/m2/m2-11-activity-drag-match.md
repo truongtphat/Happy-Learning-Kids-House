@@ -102,8 +102,10 @@ Base: `SAMPLE_ACTIVITIES['drag-match']` (pairs `p1` item "cat" → target 🐱 "
 Drag animations beyond following the pointer, sounds, registering the template (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Built the `drag-match` activity: pure placement rules, the board view (drag, tap and keyboard), the template registration and the index export. Tests written, not run.
+- **Files changed:** `apps/kids/src/features/activities/drag-match/` (drag-match-answer.ts, drag-match-answer.test.ts, DragMatchView.tsx, DragMatchView.test.tsx, drag-match-template.ts, index.ts).
+- **Static checks + results:** `pnpm --filter kids typecheck` pass (exit 0); `pnpm lint` pass (exit 0, one pre-existing warning in `shared/ItemPicture.tsx`, not in `owns`); `pnpm format:check` pass (exit 0, after prettier on the new files).
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - `heldId` is cleared only when a real drag (moved more than 8 px) ends. Clearing it on every pointer-up would break the tap toggle, because the click that follows a tap sees the cleared state and re-selects the item.
+  - `suppressClick` is also reset on pointer-down, so a drag that ends off the item cannot swallow the next tap.
+- **Notes for the next agent:** `tap-choice` (M2-10) was not in this branch, so the view follows the `ChoiceGrid`/`ItemPicture` shared helpers instead. Template is not registered in the player (M2-24).
