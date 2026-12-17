@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-08 Kids app: background sync of the event queue"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 04-architecture/overview.md

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-07 Kids app: parent area, profile picker and parent gate"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 05-policies/child-safety-and-privacy.md
