@@ -112,8 +112,8 @@ Kids tests import `'../../../shared/i18n/i18n'` first. Use the choices of `SAMPL
 The activity templates themselves (M2-09…M2-13), audio buttons.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added `labelHidden` to `ChoiceTile` (sr-only label, still the accessible name). Added `ItemPicture` + `itemName` and `ChoiceGrid` under `apps/kids/src/features/activities/shared/`, with their tests. Tests were written but not run.
+- **Files changed:** `packages/ui/src/components/ChoiceTile/ChoiceTile.tsx`, `ChoiceTile.test.tsx`; new `apps/kids/src/features/activities/shared/ItemPicture.tsx`, `ItemPicture.test.tsx`, `ChoiceGrid.tsx`, `ChoiceGrid.test.tsx`.
+- **Static checks + results:** `pnpm --filter @dreamylearn/ui typecheck` pass; `pnpm --filter kids typecheck` pass; `pnpm lint` pass (exit 0, 1 warning); `pnpm format:check` pass; hex-colour grep no output.
+- **Deviations from the card:** `apps/kids/src/features/activities/shared/` did not exist, so it was created. `itemName` lives in `ItemPicture.tsx` as the card says; this triggers the `react-refresh/only-export-components` warning (not an error).
+- **Notes for the next agent:** Tests (ChoiceTile, ItemPicture, ChoiceGrid) are unrun and belong to the M2-TC gate. The warning could be cleared by moving `itemName` into its own module, if the orchestrator wants that.
