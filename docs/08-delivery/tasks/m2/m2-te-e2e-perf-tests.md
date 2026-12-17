@@ -38,18 +38,18 @@ Repo root, branch `milestone/m2`, every card in `depends_on` merged. Microsoft E
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
-| 4 |  |  |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
-| 8 |  |  |
-| 9 |  |  |
-| 10 |  |  |
-| 11 |  |  |
+| 1 | PASS | `pnpm install --frozen-lockfile` exit 0 (12.5 s) |
+| 2 | PASS | 15 passed, 6 skipped (12 journey tests: 4 × phone, tablet, desktop; 3 perf on desktop; 6 perf skips expected). Timing: first visit 2285 ms, repeat visit 107 ms (desktop run; the perf spec was re-run once alone with the JSON reporter to read the annotations, which the list reporter does not print) |
+| 3 | PASS | exit 0, 0 errors, 1 warning: `react-refresh/only-export-components` in `apps/kids/src/features/activities/shared/ItemPicture.tsx` line 6 |
+| 4 | PASS | Prettier: all files formatted |
+| 5 | PASS | `tsc --noEmit` clean for kids, admin, content |
+| 6 | PASS | kids: 31 files, 152 tests passed |
+| 7 | PASS | exit 0, kids build emitted `dist/sw.js` |
+| 8 | PASS | 121.58 kB gzipped (limit 150 kB) |
+| 9 | PASS | `OK: 6 lessons valid, catalog valid` |
+| 10 | PASS | 1 test project, 1 passed, 0 failed |
+| 11 | PASS | no output |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:** none.
 
 Test runners **never change code or config**: only run, observe, report.
