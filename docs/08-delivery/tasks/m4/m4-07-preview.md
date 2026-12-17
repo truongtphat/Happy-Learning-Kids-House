@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-07 Lesson preview in the real player"
-status: in-progress
+status: review
 updated: 2026-12-17
 related:
   - 03-content/content-workflow.md
