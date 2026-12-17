@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-TB Feature B tests: profiles, sync and hardening"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md

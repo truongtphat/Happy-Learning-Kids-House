@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-06 OpenAPI to api-client generation"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 04-architecture/tech-stack.md
