@@ -132,6 +132,20 @@
       "invalid_voice": "Giọng đọc này chưa có.",
       "child_limit": "Bạn có thể thêm tối đa 6 bé.",
       "invalid_pin": "Vui lòng chọn đúng 3 hình."
+    },
+    "avatars": {
+      "fox": "Cáo",
+      "bear": "Gấu",
+      "rabbit": "Thỏ",
+      "owl": "Cú",
+      "cat": "Mèo",
+      "dog": "Chó",
+      "turtle": "Rùa",
+      "panda": "Gấu trúc"
+    },
+    "languageNames": {
+      "en": "English",
+      "vi": "Tiếng Việt"
     }
   },
   "picker": {

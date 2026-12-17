@@ -1,0 +1,100 @@
+import { useSyncExternalStore } from 'react';
+
+import { getApiClient } from '../../shared/api/api-client';
+import { describeApiError, type ErrorNamespace } from '../../shared/api/error-codes';
+import { readProblemCodes } from '../../shared/api/problem';
+import { setAccessToken } from './session-token';
+
+export type SessionState = { status: 'unknown' } | { status: 'signedOut' } | { status: 'signedIn' };
+
+export type SessionResult = { ok: true } | { ok: false; errorKey: string };
+
+type Listener = () => void;
+
+let state: SessionState = { status: 'unknown' };
+const listeners = new Set<Listener>();
+
+function setState(next: SessionState) {
+  state = next;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: Listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function useSession(): SessionState {
+  return useSyncExternalStore(subscribe, getSessionState);
+}
+
+export function getSessionState(): SessionState {
+  return state;
+}
+
+function failure(status: number, error: unknown, namespace: ErrorNamespace): SessionResult {
+  return { ok: false, errorKey: describeApiError(status, readProblemCodes(error), namespace) };
+}
+
+export async function login(email: string, password: string): Promise<SessionResult> {
+  const { data, error, response } = await getApiClient().POST('/auth/login', {
+    body: { email, password },
+  });
+  if (!data) return failure(response?.status ?? 0, error, 'account');
+  return signIn(data.accessToken);
+}
+
+export async function register(
+  email: string,
+  password: string,
+  uiLocale: string,
+  consent: boolean,
+): Promise<SessionResult> {
+  const { data, error, response } = await getApiClient().POST('/auth/register', {
+    body: { email, password, uiLocale, consent },
+  });
+  if (!data) return failure(response?.status ?? 0, error, 'account');
+  return signIn(data.accessToken);
+}
+
+function signIn(accessToken: string): SessionResult {
+  setAccessToken(accessToken);
+  setState({ status: 'signedIn' });
+  return { ok: true };
+}
+
+export async function logout(): Promise<void> {
+  try {
+    await getApiClient().POST('/auth/logout');
+  } finally {
+    setAccessToken(undefined);
+    setState({ status: 'signedOut' });
+  }
+}
+
+// Called when /parent opens and once after a 401: refreshes the in-memory token from the HttpOnly cookie.
+export async function restore(): Promise<void> {
+  const { data, response } = await getApiClient().POST('/auth/refresh');
+  if (!data || response.status === 401) {
+    setAccessToken(undefined);
+    setState({ status: 'signedOut' });
+    return;
+  }
+  signIn(data.accessToken);
+}
+
+// Runs a signed-in call; on 401 restores the session once and retries once.
+export async function withSession<T extends { response: Response }>(
+  call: () => Promise<T>,
+): Promise<T> {
+  const first = await call();
+  if (first.response.status !== 401) return first;
+  await restore();
+  if (state.status !== 'signedIn') return first;
+  return call();
+}
+
+export function resetSessionForTests(): void {
+  setAccessToken(undefined);
+  setState({ status: 'unknown' });
+}

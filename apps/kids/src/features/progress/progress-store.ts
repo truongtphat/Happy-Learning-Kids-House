@@ -1,8 +1,8 @@
+import { getActiveChildId } from './active-child';
 import { mergeCompletion } from './merge';
 import {
   type LessonCompletion,
   type LessonProgress,
-  LOCAL_CHILD_ID,
   type NewProgressEvent,
   type ProgressEvent,
 } from './progress-types';
@@ -18,7 +18,7 @@ export async function recordEvent(event: NewProgressEvent): Promise<ProgressEven
   const stored: ProgressEvent = {
     ...event,
     id: crypto.randomUUID(),
-    childId: LOCAL_CHILD_ID,
+    childId: await getActiveChildId(),
     occurredAt: new Date().toISOString(),
   };
   await db.progressEvents.add(stored);
@@ -27,20 +27,21 @@ export async function recordEvent(event: NewProgressEvent): Promise<ProgressEven
 
 export async function recordCompletion(completion: LessonCompletion): Promise<LessonProgress> {
   const db = await database();
+  const childId = await getActiveChildId();
   return db.transaction('rw', db.progressEvents, db.lessonProgress, async () => {
     const completedAt = new Date().toISOString();
     await db.progressEvents.add({
       id: crypto.randomUUID(),
-      childId: LOCAL_CHILD_ID,
+      childId,
       lessonId: completion.lessonId,
       lessonVersion: completion.lessonVersion,
       type: 'completed',
       payload: { stars: completion.stars },
       occurredAt: completedAt,
     });
-    const existing = await db.lessonProgress.get([LOCAL_CHILD_ID, completion.lessonId]);
+    const existing = await db.lessonProgress.get([childId, completion.lessonId]);
     const merged = mergeCompletion(existing, {
-      childId: LOCAL_CHILD_ID,
+      childId,
       lessonId: completion.lessonId,
       stars: completion.stars,
       completedAt,
@@ -52,7 +53,8 @@ export async function recordCompletion(completion: LessonCompletion): Promise<Le
 
 export async function getAllLessonProgress(): Promise<LessonProgress[]> {
   const db = await database();
-  return db.lessonProgress.where('childId').equals(LOCAL_CHILD_ID).toArray();
+  const childId = await getActiveChildId();
+  return db.lessonProgress.where('childId').equals(childId).toArray();
 }
 
 export async function getPendingEvents(limit = 100): Promise<ProgressEvent[]> {

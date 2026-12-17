@@ -132,6 +132,20 @@
       "invalid_voice": "That voice is not available.",
       "child_limit": "You can add up to 6 children.",
       "invalid_pin": "Please pick exactly 3 pictures."
+    },
+    "avatars": {
+      "fox": "Fox",
+      "bear": "Bear",
+      "rabbit": "Rabbit",
+      "owl": "Owl",
+      "cat": "Cat",
+      "dog": "Dog",
+      "turtle": "Turtle",
+      "panda": "Panda"
+    },
+    "languageNames": {
+      "en": "English",
+      "vi": "Tiếng Việt"
     }
   },
   "picker": {
