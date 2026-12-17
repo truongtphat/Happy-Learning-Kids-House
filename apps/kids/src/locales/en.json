@@ -28,31 +28,19 @@
     "logic": "Logic",
     "stories": "Stories"
   },
-  "levels": {
-    "letters": "Letters",
-    "sounds": "Sounds",
-    "words": "Words",
-    "counting": "Counting",
-    "adding": "Adding"
-  },
   "island": {
     "notFound": "Let's go back and pick an island.",
     "play": "Play",
-    "levelLabel_one": "Level {{number}}: {{title}}, {{count}} star",
-    "levelLabel_other": "Level {{number}}: {{title}}, {{count}} stars",
     "youAreHere": "You are here",
     "lessonLabel_one": "{{title}}, {{count}} of 3 stars",
     "lessonLabel_other": "{{title}}, {{count}} of 3 stars"
   },
   "lesson": {
     "nunuLabel": "Nunu",
-    "prompt": "Which one is the letter A?",
     "check": "Check",
     "next": "Next",
     "correct": "Correct",
     "tryAgain": "Try again",
-    "correctMessage": "Great job!",
-    "retryMessage": "Almost! Let's try again.",
     "listen": "Listen",
     "hint": "Hint",
     "progress": "{{current}} of {{total}}",

@@ -28,31 +28,19 @@
     "logic": "Tư duy",
     "stories": "Truyện"
   },
-  "levels": {
-    "letters": "Chữ cái",
-    "sounds": "Âm",
-    "words": "Từ",
-    "counting": "Đếm",
-    "adding": "Phép cộng"
-  },
   "island": {
     "notFound": "Mình quay lại chọn đảo nhé.",
     "play": "Chơi",
-    "levelLabel_one": "Cấp {{number}}: {{title}}, {{count}} ngôi sao",
-    "levelLabel_other": "Cấp {{number}}: {{title}}, {{count}} ngôi sao",
     "youAreHere": "Con đang ở đây",
     "lessonLabel_one": "{{title}}, {{count}} trên 3 ngôi sao",
     "lessonLabel_other": "{{title}}, {{count}} trên 3 ngôi sao"
   },
   "lesson": {
     "nunuLabel": "Nunu",
-    "prompt": "Đâu là chữ A?",
     "check": "Kiểm tra",
     "next": "Tiếp theo",
     "correct": "Đúng rồi",
     "tryAgain": "Thử lại",
-    "correctMessage": "Giỏi lắm!",
-    "retryMessage": "Gần đúng rồi! Mình thử lại nhé.",
     "listen": "Nghe",
     "hint": "Gợi ý",
     "progress": "{{current}} trên {{total}}",

@@ -2,7 +2,7 @@
 category: engineering
 title: "Project skills (AI agent workflows)"
 status: living
-updated: 2026-12-16
+updated: 2026-12-17
 related:
   - 07-engineering/coding-standards.md
   - 07-engineering/testing-and-refactoring.md
@@ -31,6 +31,10 @@ related:
 | `orchestrate` | Main agent: write Haiku-ready cards, run parallel Haiku builders and test gates, diagnose failures, merge, update status | `scripts/tasks.py` (status/ready/set), `scripts/cleanup.py` (milestone cleanup, dry run by default) | 2026-12-15 |
 | `security-review` | Secret/dependency scans and policy review at every milestone end | `scripts/security_scan.py`: gitleaks (or fallback pattern scan of files + full history), tracked secret files, pnpm audit, dotnet vulnerable packages | 2026-12-15 |
 | `ux-review` | Build or review child UI: responsive phone/iPad/desktop, calm palette, targets, text, navigation, accessibility | `scripts/screens.mjs`: screenshots at 4 widths × EN/VI, prints overflow, clipped text, small targets and text; `pnpm --filter @dreamylearn/ui contrast` | 2026-12-16 |
+| `i18n-check` | Find missing/unused EN/VI UI keys | `scripts/i18n_check.py`: prints only problems | 2026-12-17 |
+| `new-activity-template` | Add a lesson activity type end to end (schema, view, template, registry, tests) and the mistakes seen in M2 | – | 2026-12-17 |
+| `author-lesson` | Write and validate a lesson pack and its catalog entry (EN+VI, feedback, size budget) | uses `content` `validate` / `build-packs` | 2026-12-17 |
+| `perf-budget` | Check and fix the initial-JS, pack and 3G timing budgets | uses `pnpm --filter kids size`, `e2e/perf.spec.ts` | 2026-12-17 |
 | `run-task` | Haiku builder: execute one build card, write its tests (not run), pass static checks, report, commit | – | 2026-12-15 |
 | `run-tests` | Haiku test runner: run a feature's test gate in order, report results in a fixed table, change no code | – | 2026-12-15 |
 
@@ -38,15 +42,22 @@ related:
 
 | Candidate skill | Trigger | Ready at | Likely scripts |
 |---|---|---|---|
-| `author-lesson` | Write a lesson pack: EN+VI text, curriculum tags, activity template, audio slots | M2 (schema + seed packs) | Validate pack against `lesson-schema`, size budget check |
-| `new-activity-template` | Add a lesson activity type: schema, player component, tests, CMS editor | M2 | Scaffold generator |
 | `api-feature` | Add a .NET vertical slice: endpoint, records, service, tests, regenerate TS client | M3 | Scaffold + `api-client` regen |
 | `ui-component` | Add a reusable component to `packages/ui` with tokens, i18n and tests | M2 | – |
-| `i18n-check` | Find missing or unused EN/VI keys | M2 | Key diff script |
-| `perf-budget` | Check the bundle size and pack size budgets, and suggest fixes | M2 | Budget report script |
 | `release` | Deploy Pages/R2/API through Tunnel, plus a smoke test | M3 | Deploy + smoke scripts |
 
 ## Review notes
+
+### 2026-12-17 (M2 milestone review)
+Evidence: 23 build cards, 5 gates (one with 2 fix rounds), UX and security reviews.
+
+| Skill | Verdict |
+|---|---|
+| `i18n-check`, `new-activity-template`, `author-lesson`, `perf-budget` | Created. Evidence: five activity cards repeated one shape and hit the same lint/test mistakes; unused locale keys went unnoticed until review (the script found 9); the size budget broke once (150.67 KB) and was fixed by lazy routes; seed packs needed a repeatable validate/build flow. |
+| `ui-component` | Not created: only M1 built components; stays in the backlog until a second batch of `packages/ui` work. |
+| `ux-review` | Keep. `screens.mjs` now skips `sr-only` elements (false "clipped" positives) and needs `@playwright/test` (pnpm doesn't expose `playwright-core`): copy it into `apps/kids` temporarily and swap the import. |
+| `orchestrate` | Keep. New lessons: `cleanup.py --apply` is slow on Windows (run in background); a gate with failing rows is rerun after the fix; check which card owns a shared file (e.g. `routes.tsx`) before fixing across cards. |
+| `run-task`, `run-tests`, `project-docs`, `project-rules`, `security-review`, `safe-refactor`, `skill-upkeep`, `brand-art` | Keep unchanged. |
 
 ### 2026-12-16 (M1 milestone review)
 Evidence: 4 build-card reports, gates M1-TA/M1-TB, 3 user art cards and the M1-07 visual review.
