@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-TC Feature C tests: admin shell and screens"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md

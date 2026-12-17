@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M4-14 Admin voices and media library screens"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/tasks/m4/m4-04-media-upload.md
