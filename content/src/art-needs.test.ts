@@ -110,6 +110,7 @@ describe('collectArtNeeds', () => {
             { id: 'c2', label: 'B', symbol: '🅱️' },
             { id: 'c3', label: '2 apples', symbol: '🍎' },
             { id: 'c4', label: 'Star' },
+            { id: 'c5', label: 'three dots', symbol: '●●●' },
           ],
           feedback: FEEDBACK,
         },

@@ -10,6 +10,9 @@ export type ArtNeed = {
   symbol: string;
 };
 
+// Dot groups ("two dots") are drawn by the app, not art.
+const DOT_GROUP = /(^|-)dots?$/;
+
 /** Lists emoji-only picture items: they still need an image file named after their English label. */
 export function collectArtNeeds(lesson: LessonPack): ArtNeed[] {
   return lesson.activities.flatMap((activity) =>
@@ -38,7 +41,9 @@ function toArtNeed(lessonId: string, activityId: string, item: Item): ArtNeed | 
   if (!item.symbol || item.image) return undefined;
   const label = englishLabel(item.label);
   const slug = artSlug(label);
-  if (!slug || /\d/.test(label) || label.trim().length === 1) return undefined;
+  if (!slug || /\d/.test(label) || label.trim().length === 1 || DOT_GROUP.test(slug)) {
+    return undefined;
+  }
   return { lessonId, activityId, slug, label, symbol: item.symbol };
 }
 

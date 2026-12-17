@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-09 Art checklist and art-slug helper for lessons"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
