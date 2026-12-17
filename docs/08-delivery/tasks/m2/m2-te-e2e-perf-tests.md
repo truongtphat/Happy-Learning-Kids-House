@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-TE Feature E tests: E2E journeys, performance, full check"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
