@@ -61,7 +61,7 @@ public sealed class SyncEventValidatorTests
 
     private static string? Validate(SyncEvent syncEvent) => SyncEventValidator.Validate(syncEvent, _now);
 
-    private static JsonElement Json(string raw) => JsonDocument.Parse(raw).RootElement.Clone();
+    private static JsonElement Json(string raw) => JsonElement.Parse(raw);
 
     private static SyncEvent CompletedEvent(JsonElement? payload, DateTimeOffset occurredAt) =>
         Event("completed", payload, occurredAt);

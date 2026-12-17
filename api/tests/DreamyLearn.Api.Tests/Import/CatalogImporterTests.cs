@@ -48,7 +48,7 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
 
     private static CatalogFile BuildCatalog(params string[] lessonIds)
     {
-        var title = JsonDocument.Parse("""{"en":"T","vi":"T"}""").RootElement.Clone();
+        var title = JsonElement.Parse("""{"en":"T","vi":"T"}""");
         var lessons = lessonIds.Select(id => new CatalogFileLesson(id, 1, title)).ToList();
         return new CatalogFile([new CatalogFileIsland(IslandId, "live", [new CatalogFileLevel("l1", title, lessons)])]);
     }
