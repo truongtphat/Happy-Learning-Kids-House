@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-TC Feature C tests: lesson player, templates, rewards, break reminder"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
