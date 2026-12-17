@@ -26,6 +26,7 @@ Repo root, branch `milestone/m5`, every card in `depends_on` merged. Docker is *
 |---|---|---|
 | 1 | `pnpm install --frozen-lockfile` | exit 0 |
 | 2 | `pnpm --filter @dreamylearn/content apply-art` | exit 0; `git status --porcelain` lists only `content/seed/**` files |
+| 2b | `pnpm exec prettier --write content/seed` | exit 0 (apply-art writes plain JSON; this restores the repo's format) |
 | 3 | `pnpm --filter @dreamylearn/content validate` | `OK: 26 lessons valid, catalog valid` |
 | 4 | `pnpm --filter @dreamylearn/content test` | all pass |
 | 5 | `pnpm --filter @dreamylearn/content build-packs` | `OK: built 26 lesson packs` |
