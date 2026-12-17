@@ -136,12 +136,12 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | M4-09 | Pack builder + publish (version bump, immutable paths) | 5 | M4-07, M4-08 | H | [card](tasks/m4/m4-09-pack-builder.md) |
 | M4-TE | Feature F tests: AI draft, preview, pack publish | 10 | M4-06, M4-07, M4-09 | H | [card](tasks/m4/m4-te-publish-flow-tests.md) |
 | M4-11 | **Security review (major):** staff roles, upload validation/re-encoding, R2 permissions, LLM output handling, no child data to AI | 6 | M4-01…M4-09 | M | [card](tasks/m4/m4-11-security-review.md) |
-| M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M |
+| M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M | [card](tasks/m4/m4-10-milestone-review.md) |
 
 ## M5: Content
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M5-01 | Curriculum tag codes from the official GDPT 2018 + Cambridge Starters documents | 1 | – | H |
+| M5-01 | Curriculum tag codes from the official GDPT 2018 + Cambridge Starters documents | 1 | – | H | [card](tasks/m5/m5-01-curriculum-codes.md) |
 | M5-02 | Lesson outlines: Language L1 (10) and Math L1 (10) | 2 | M5-01 | M |
 | M5-03 | Author lessons in batches of 3–4 (parallel, `author-lesson` skill) | 3 | M5-02, M4-09 | H |
 | M5-04 | Lesson art (`brand-art` skill) | 3 | M5-02 | U |

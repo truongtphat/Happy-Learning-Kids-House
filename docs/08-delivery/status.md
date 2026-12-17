@@ -28,7 +28,8 @@ related:
 | M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
-| M4–M7 | 📝 planned |
+| M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
+| M5–M7 | 📝 planned (M5-01 carded) |
 
 ## Next steps (in order)
 1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
