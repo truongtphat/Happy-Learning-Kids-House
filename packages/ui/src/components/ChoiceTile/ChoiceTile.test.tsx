@@ -32,4 +32,10 @@ describe('ChoiceTile', () => {
     render(<ChoiceTile label="6" state="retry" />);
     expect(screen.getByRole('button', { name: '6' })).toHaveTextContent('↻');
   });
+
+  it('a hidden label is still the accessible name', () => {
+    render(<ChoiceTile label="Cat" labelHidden icon="🐱" />);
+    expect(screen.getByRole('button', { name: 'Cat' })).toBeInTheDocument();
+    expect(screen.getByText('Cat')).toHaveClass('sr-only');
+  });
 });
