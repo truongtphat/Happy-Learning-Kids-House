@@ -11,7 +11,7 @@ public sealed class ModelTests
     [
         "parent_account", "child_profile", "staff_user", "island", "level", "lesson", "lesson_version",
         "media_asset", "voice", "curriculum_tag", "lesson_curriculum", "progress_event", "lesson_progress",
-        "reward", "child_reward",
+        "reward", "child_reward", "refresh_token",
     ];
 
     private static readonly DreamyLearnDbContext _context = new(

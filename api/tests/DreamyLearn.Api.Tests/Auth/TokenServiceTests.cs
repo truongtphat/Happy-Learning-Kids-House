@@ -37,7 +37,7 @@ public sealed class TokenServiceTests
         Assert.NotNull(validated);
 
         var otherKeyParameters = SignatureOnlyParameters(_otherSigningKey);
-        Assert.Throws<SecurityTokenInvalidSignatureException>(() => handler.ValidateToken(token, otherKeyParameters, out _));
+        Assert.ThrowsAny<SecurityTokenSignatureKeyNotFoundException>(() => handler.ValidateToken(token, otherKeyParameters, out _));
     }
 
     [Fact]

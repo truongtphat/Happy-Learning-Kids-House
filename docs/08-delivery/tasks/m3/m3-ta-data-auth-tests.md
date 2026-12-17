@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-TA Feature A tests: data model, catalog and auth"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md

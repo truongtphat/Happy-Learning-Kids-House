@@ -27,7 +27,7 @@ related:
 | M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
 | M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
-| M3 API, accounts, sync, deploy | 🚧 waves 1–2 carded |
+| M3 API, accounts, sync, deploy | 🚧 wave 1–2 built, gate M3-TA green (26 tests) |
 | M4–M7 | 📝 planned |
 
 ## Next steps (in order)
@@ -40,6 +40,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M3-01, M3-02, M3-04 built on Haiku; gate M3-TA passed after two test-expectation fixes (`refresh_token` table; wrong-key JWT throws `SignatureKeyNotFound`). Open for the M3 security review: JwtBearer pinned 10.0.3 (10.0.16 trips NU1903 GHSA-jhxf-6qff-p2jg); register race returns 500 not 409; login skips the hash for unknown emails (M3-14). Next: write wave 3 cards (M3-03, M3-05 sync algorithm, M3-06…M3-09, M3-14, M3-11). User: M3-10 accounts still open.
 - 2026-12-17: M2 executed on Haiku in 5 waves; all gates pass (kids 152 tests, 121.58 kB initial JS of 150, e2e 15 pass, dotnet 1 pass, security scan 4/4). Fixed on the way: initial JS hit 150.67 kB after the map screen, so map and island routes are lazy; watermark cover widened to 12%; kids CSP/headers added (`public/_headers`); `screens.mjs` skips sr-only elements and needs `@playwright/test` (pnpm doesn't expose `playwright-core`): copy it into `apps/kids` temporarily and swap the import. Merged agent worktrees were removed with `cleanup.py --apply` (slow on Windows: run it in the background).
 - 2026-12-17: M1 closed (M1-07). Visual review fixed the 375 px island title and the VI heading font (Baloo 2 replaces Fredoka). M2 cards written with all EN/VI strings added up front (cards don't own locale files). New: `ux-review/scripts/screens.mjs` for 4-width EN/VI screenshots (needs `playwright-core` in a scratchpad until M2-16 adds Playwright).
 - 2026-12-16: M1-03 world map + 5 islands v1 approved. They came out 2D watercolor; the user chose to keep them: backgrounds 2D, characters 3D (decision log; brand-art skill updated). All M1 art done; M1-07 is next.
