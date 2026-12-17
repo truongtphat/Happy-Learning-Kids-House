@@ -31,7 +31,7 @@ public sealed class PublishFlowTests(PostgresApiFactory factory)
         await CreateDraftAsync(authorClient, lessonId, "{}");
         await SubmitAsync(authorClient, lessonId);
 
-        using var published = await reviewerClient.PostAsJsonAsync(VersionPath(lessonId, "transition"), new { to = "published", note = "Good." }, TestContext.Current.CancellationToken);
+        using var published = await reviewerClient.PostAsJsonAsync(VersionPath(lessonId, "1/transition"), new { to = "published", note = "Good." }, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, published.StatusCode);
         var version = await VersionRowAsync(factory, lessonId);
@@ -55,7 +55,7 @@ public sealed class PublishFlowTests(PostgresApiFactory factory)
         await CreateDraftAsync(authorClient, lessonId, PackTestData.ContentWithImage("unknown-picture.webp"));
         await SubmitAsync(authorClient, lessonId);
 
-        using var published = await reviewerClient.PostAsJsonAsync(VersionPath(lessonId, "transition"), new { to = "published", note = "Check." }, TestContext.Current.CancellationToken);
+        using var published = await reviewerClient.PostAsJsonAsync(VersionPath(lessonId, "1/transition"), new { to = "published", note = "Check." }, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.Conflict, published.StatusCode);
         Assert.Contains("missing_media", await ApiTestClient.ErrorCodesAsync(published));
@@ -75,7 +75,7 @@ public sealed class PublishFlowTests(PostgresApiFactory factory)
         using var adminClient = await StaffTestAccounts.SignInAsync(rooted, admin);
         await CreateDraftAsync(adminClient, lessonId, "{}");
         await SubmitAsync(adminClient, lessonId);
-        using var firstPublish = await adminClient.PostAsJsonAsync(VersionPath(lessonId, "transition"), new { to = "published", note = (string?)null }, TestContext.Current.CancellationToken);
+        using var firstPublish = await adminClient.PostAsJsonAsync(VersionPath(lessonId, "1/transition"), new { to = "published", note = (string?)null }, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, firstPublish.StatusCode);
         using var secondDraft = await adminClient.PostAsync($"/staff/lessons/{lessonId}/versions", null, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.Created, secondDraft.StatusCode);

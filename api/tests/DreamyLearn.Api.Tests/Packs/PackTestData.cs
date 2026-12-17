@@ -9,7 +9,7 @@ namespace DreamyLearn.Api.Tests.Packs;
 
 public static class PackTestData
 {
-    public const string LetterImageName = "letter-a.webp";
+    public const string LetterImageName = "0190f2a0-0000-7000-8000-000000000001.webp";
 
     public static string ContentWithImage(string imageName) =>
         $$"""{"activities":[{"id":"a1","type":"tap-choice","prompt":{"en":"Tap A","vi":"Cham A"},"choices":[{"id":"c1","image":"{{imageName}}","label":"A","correct":true}]}]}""";

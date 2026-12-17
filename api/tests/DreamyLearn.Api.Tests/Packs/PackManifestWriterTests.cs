@@ -5,10 +5,11 @@ namespace DreamyLearn.Api.Tests.Packs;
 
 public sealed class PackManifestWriterTests
 {
-    private static readonly string[] _expectedPaths = ["lesson.json", "letter-a.webp", "a1-prompt-en-emma.opus"];
+    private static readonly string[] _expectedPaths = ["lesson.json", "a1-prompt-en-emma.opus", "letter-a.webp"];
 
     private static readonly PackManifestFile[] _files =
     [
+        new("lesson.json", 300, PackFileKind.Lesson, null, null),
         new("letter-a.webp", 1200, PackFileKind.Image, null, null),
         new("a1-prompt-en-emma.opus", 800, PackFileKind.Audio, "en", "voice-1"),
     ];
@@ -26,10 +27,10 @@ public sealed class PackManifestWriterTests
         var files = root.GetProperty("files").EnumerateArray().ToList();
         Assert.Equal(_expectedPaths, files.Select(file => file.GetProperty("path").GetString()).ToArray());
         Assert.Equal("lesson", files[0].GetProperty("kind").GetString());
-        Assert.Equal("audio", files[2].GetProperty("kind").GetString());
-        Assert.Equal("en", files[2].GetProperty("lang").GetString());
-        Assert.Equal("voice-1", files[2].GetProperty("voiceId").GetString());
-        Assert.False(files[1].TryGetProperty("lang", out _));
+        Assert.Equal("audio", files[1].GetProperty("kind").GetString());
+        Assert.Equal("en", files[1].GetProperty("lang").GetString());
+        Assert.Equal("voice-1", files[1].GetProperty("voiceId").GetString());
+        Assert.False(files[2].TryGetProperty("lang", out _));
     }
 
     [Fact]
