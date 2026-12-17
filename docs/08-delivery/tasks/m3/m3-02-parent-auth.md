@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-02 Parent auth: register, login, refresh, logout"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 05-policies/security.md

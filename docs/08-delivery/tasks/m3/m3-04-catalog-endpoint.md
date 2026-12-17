@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-04 Catalog endpoint"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 03-content/lesson-pack-format.md
