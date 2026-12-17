@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-17 Performance budget on the 3G profile"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
