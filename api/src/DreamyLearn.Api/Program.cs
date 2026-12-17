@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Health;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -39,6 +40,7 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
+builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -75,6 +77,7 @@ if (app.Environment.IsDevelopment())
 app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
+app.MapChildEndpoints();
 
 app.Run();
 

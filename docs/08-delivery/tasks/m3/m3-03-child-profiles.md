@@ -76,8 +76,10 @@ A signed-in parent manages their children's profiles (nickname, avatar, birth ye
 PIN attempt rate limiting and lockout (M3-14), progress deletion beyond the cascade, export (M6), any client code (M3-07), avatar images, a schema change.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Child profile CRUD (`/children`), picture-PIN set/clear/verify, parent-scoped queries via `GetParentId()`, pure validators and unit tests added. Branch merged with milestone/m3 before starting.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Auth/ClaimsPrincipalExtensions.cs`, `api/src/DreamyLearn.Api/Features/Children/{ChildRequests,PicturePin,ChildEndpoints}.cs`, `api/src/DreamyLearn.Api/Program.cs`, `api/tests/DreamyLearn.Api.Tests/Children/{ChildRequestValidatorTests,PicturePinTests,ClaimsPrincipalExtensionsTests}.cs`.
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 Warning(s) 0 Error(s); `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0; `pnpm lint` exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not in owns); `pnpm format:check` pass; `check_docs.py` OK (97 docs).
+- **Deviations from the card:** Added `using DreamyLearn.Api.Features.Children;` to Program.cs (needed for the call). `ChildRequestValidator.Validate` has one overload per request record (Create and Update) because the card's single signature cannot take both types. Invalid PIN pictures on set return 400 `invalid_pin`. Voice check requires both ids to exist and be `Active`.
+- **Notes for the next agent:** Tests not run (per card). Rate limiting belongs to M3-14. Client code (M3-07) must call `HasPin`, not a hash.
+
+
