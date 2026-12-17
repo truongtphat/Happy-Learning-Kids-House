@@ -10,7 +10,9 @@
     "dashboard": "Bảng điều khiển",
     "signOut": "Đăng xuất",
     "switchLanguage": "English",
-    "loading": "Đang tải…"
+    "loading": "Đang tải…",
+    "voices": "Giọng đọc",
+    "media": "Thư viện đa phương tiện"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -24,7 +26,13 @@
     "invalid_request": "Hãy kiểm tra email và mật khẩu, rồi thử lại.",
     "rate_limited": "Thử quá nhiều lần. Hãy đợi một lát rồi thử lại.",
     "offline": "Không có kết nối. Hãy kiểm tra mạng rồi thử lại.",
-    "generic": "Đã có lỗi xảy ra. Hãy thử lại."
+    "generic": "Đã có lỗi xảy ra. Hãy thử lại.",
+    "unsupported_media": "Loại tệp này chưa được hỗ trợ. Dùng PNG, JPEG hoặc WebP cho ảnh; OGG, MP3 hoặc MP4 cho âm thanh.",
+    "file_too_large": "Tệp lớn hơn giới hạn ({{limit}}).",
+    "missing_file": "Hãy chọn tệp để tải lên.",
+    "invalid_kind": "Hãy chọn loại tệp hợp lệ.",
+    "invalid_locale": "Hãy chọn ngôn ngữ hợp lệ.",
+    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại."
   },
   "roles": {
     "admin": "Quản trị viên",
@@ -73,6 +81,81 @@
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
       "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
+    }
+  },
+  "voices": {
+    "title": "Giọng đọc",
+    "loading": "Đang tải giọng đọc…",
+    "empty": "Chưa có giọng đọc nào.",
+    "readOnlyNote": "Bạn chỉ xem được giọng đọc. Chỉ quản trị viên mới được thay đổi.",
+    "newVoice": "Giọng đọc mới",
+    "edit": "Sửa",
+    "editNamed": "Sửa {{name}}",
+    "deactivate": "Tạm tắt",
+    "deactivateNamed": "Tạm tắt {{name}}",
+    "active": "Đang bật",
+    "inactive": "Đã tắt",
+    "save": "Lưu giọng đọc",
+    "saving": "Đang lưu…",
+    "cancel": "Hủy",
+    "providerVoiceHelp": "Giọng người thật không có mã giọng của nhà cung cấp.",
+    "providerVoiceRequiredHelp": "Bắt buộc với giọng đọc tổng hợp (TTS).",
+    "form": {
+      "newTitle": "Giọng đọc mới",
+      "editTitle": "Sửa giọng đọc"
+    },
+    "fields": {
+      "name": "Tên",
+      "locale": "Ngôn ngữ",
+      "kind": "Loại",
+      "providerVoice": "Mã giọng của nhà cung cấp",
+      "accent": "Giọng vùng miền"
+    },
+    "kinds": {
+      "human": "Giọng người",
+      "tts": "Đọc tổng hợp (TTS)"
+    },
+    "issues": {
+      "nameLength": "Tên dài từ 1 đến 60 ký tự.",
+      "providerVoiceRequired": "Giọng đọc tổng hợp cần có mã giọng của nhà cung cấp.",
+      "providerVoiceForbidden": "Giọng người không được có mã giọng của nhà cung cấp. Hãy xóa mã trước.",
+      "accentLength": "Giọng vùng miền tối đa 40 ký tự."
+    },
+    "columns": {
+      "name": "Tên",
+      "locale": "Ngôn ngữ",
+      "kind": "Loại",
+      "accent": "Giọng vùng miền",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    }
+  },
+  "media": {
+    "title": "Thư viện đa phương tiện",
+    "loading": "Đang tải tệp…",
+    "empty": "Chưa có tệp nào.",
+    "filters": {
+      "kind": "Loại",
+      "locale": "Ngôn ngữ",
+      "all": "Tất cả"
+    },
+    "kinds": {
+      "image": "Ảnh",
+      "audio": "Âm thanh"
+    },
+    "columns": {
+      "kind": "Loại",
+      "size": "Dung lượng",
+      "key": "Khóa lưu trữ"
+    },
+    "upload": {
+      "title": "Tải tệp lên",
+      "kind": "Loại",
+      "locale": "Ngôn ngữ",
+      "file": "Tệp",
+      "limit": "Dung lượng tối đa: {{limit}}.",
+      "submit": "Tải lên",
+      "submitting": "Đang tải lên…"
     }
   }
 }

@@ -4,7 +4,9 @@ import { DashboardScreen } from '../features/dashboard/DashboardScreen';
 import { LessonDetailScreen } from '../features/lessons/LessonDetailScreen';
 import { LessonListScreen } from '../features/lessons/LessonListScreen';
 import { VersionScreen } from '../features/lessons/VersionScreen';
+import { MediaLibraryScreen } from '../features/media/MediaLibraryScreen';
 import { SignInScreen } from '../features/session/SignInScreen';
+import { VoiceListScreen } from '../features/voices/VoiceListScreen';
 import { AppLayout } from './AppLayout';
 import { RequireStaff } from './RequireStaff';
 
@@ -23,6 +25,8 @@ export const appRoutes: RouteObject[] = [
       { path: 'lessons', element: <LessonListScreen /> },
       { path: 'lessons/:lessonId', element: <LessonDetailScreen /> },
       { path: 'lessons/:lessonId/versions/:version', element: <VersionScreen /> },
+      { path: 'voices', element: <VoiceListScreen /> },
+      { path: 'media', element: <MediaLibraryScreen /> },
     ],
   },
 ];

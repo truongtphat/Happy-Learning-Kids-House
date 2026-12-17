@@ -58,8 +58,17 @@ Admins manage voices (`/voices`); authors upload and browse media (`/media`). It
 Audio playback or image previews, deleting media, editing `sampleUrl`, TTS generation (M4-08), R2.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Voices screen (`/voices`: admin create/edit/deactivate, other roles read-only) and media library (`/media`: kind/locale filters, admin/author upload with client-side size and type checks before the call). Upload and voice error codes map to EN/VI strings through `shared/api/error-codes.ts`. Nav links added. Tests written, not run (the gate runs them).
+- **Files changed:** `apps/admin/src/features/voices/` (voices-api.ts, voice-form-rules.ts, VoiceListScreen.tsx, VoiceForm.tsx + 2 tests), `apps/admin/src/features/media/` (media-api.ts, upload-rules.ts, MediaLibraryScreen.tsx, UploadForm.tsx + 3 tests), `apps/admin/src/shared/api/error-codes.ts` (+ test), `apps/admin/src/app/routes.tsx`, `apps/admin/src/app/AppLayout.tsx`, `apps/admin/src/locales/en.json`, `apps/admin/src/locales/vi.json`.
+- **Static checks + results:** `pnpm --filter admin typecheck` pass; `pnpm lint` 0 errors (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` pass; `check_docs.py` 111 docs valid.
 - **Deviations from the card:**
+  - `MediaAssetResponse` has no locale field, so the list shows kind, size and key only. The locale filter still goes to the server.
+  - The upload form has no voice selector (the card did not ask for one). The server accepts an optional `voiceId`.
+  - Voice-specific server codes (`invalid_voice`, `voice_exists`, `not_found`) are not in the card's list, so they show the generic message.
+  - The loading logic is a `useEffect` in each screen, not a shared hook. The lessons `useLoadable` is private to `lesson-hooks.ts`, which is outside `owns`.
+  - The VI strings are drafts. JSON cannot carry `// TODO(review-vi)`, so they need native review.
 - **Notes for the next agent:**
+  - Locale selects show the raw codes `en` and `vi`.
+  - Voice list and voice form map errors through the generic `describeApiError`.
+  - The upload POST passes a `FormData` body through `as never`, because the generated client has no request body for `/staff/media`. Regenerate the client if that changes.
+  - Pre-existing lint warning in kids `ItemPicture.tsx` still open (M2 follow-up).
