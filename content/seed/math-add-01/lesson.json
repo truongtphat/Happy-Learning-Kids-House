@@ -88,6 +88,10 @@
         "en": "What is 1 + 3?",
         "vi": "1 + 3 bằng mấy?"
       },
+      "hint": {
+        "en": "Start with the bigger number and count on.",
+        "vi": "Bắt đầu từ số lớn hơn rồi đếm tiếp."
+      },
       "choices": [
         {
           "id": "c1",
