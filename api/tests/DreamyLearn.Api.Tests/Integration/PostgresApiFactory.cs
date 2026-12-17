@@ -1,0 +1,44 @@
+using System.Security.Cryptography;
+using DreamyLearn.Api.Data;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Testcontainers.PostgreSql;
+
+namespace DreamyLearn.Api.Tests.Integration;
+
+[CollectionDefinition("postgres")]
+public sealed class PostgresFixtureGroup : ICollectionFixture<PostgresApiFactory>;
+
+public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private const string PostgresImage = "postgres:17-alpine";
+    private const int SigningKeyBytes = 48;
+    private const string TestAuthPermitsPerMinute = "1000";
+
+    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder(PostgresImage).Build();
+    private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(SigningKeyBytes));
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseSetting("ConnectionStrings:Default", _container.GetConnectionString());
+        builder.UseSetting("Jwt:SigningKey", _signingKey);
+        builder.UseSetting("RateLimiting:AuthPermitPerMinute", TestAuthPermitsPerMinute);
+    }
+
+    public async ValueTask InitializeAsync()
+    {
+        await _container.StartAsync();
+
+        using var scope = Services.CreateScope();
+        await scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>().Database.MigrateAsync();
+        await ApiTestClient.SeedCatalogAsync(Services);
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        await base.DisposeAsync();
+        await _container.DisposeAsync();
+    }
+}

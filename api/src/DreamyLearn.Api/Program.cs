@@ -1,22 +1,128 @@
+using System.Security.Cryptography;
+using System.Text;
+using DreamyLearn.Api.Data;
+using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Features.Children;
+using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
+using DreamyLearn.Api.Features.Import;
+using DreamyLearn.Api.Features.Sync;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+
+const int MaxRequestBodyBytes = 256 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = MaxRequestBodyBytes;
+    options.AddServerHeader = false;
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
+// Only the Cloudflare Tunnel container can reach the API port (the deploy keeps it unpublished), so its forwarded client IP is trusted.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 1;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+builder.Services.AddApiRateLimiting();
+
+var corsOrigins = CorsSettings.ResolveOrigins(
+    builder.Configuration.GetSection(CorsOptions.SectionName).Get<CorsOptions>()?.AllowedOrigins,
+    builder.Environment.IsDevelopment());
+if (corsOrigins.Count > 0)
+{
+    builder.Services.AddKidsCors(corsOrigins);
+}
+
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? (builder.Environment.IsDevelopment()
+        ? "Host=localhost;Database=dreamylearn"
+        : throw new InvalidOperationException("ConnectionStrings:Default is not configured."));
+builder.Services.AddDbContext<DreamyLearnDbContext>(options =>
+    options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
+
+var authOptions = builder.Configuration.GetSection(AuthOptions.SectionName).Get<AuthOptions>() ?? new AuthOptions();
+if (string.IsNullOrEmpty(authOptions.SigningKey))
+{
+    if (!builder.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Jwt:SigningKey is not configured.");
+    }
+
+    // Development only: tokens stop validating when the process restarts.
+    authOptions.SigningKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+}
+
+builder.Services.AddSingleton(Options.Create(authOptions));
+builder.Services.AddSingleton<TokenService>();
+builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
+builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = authOptions.Issuer,
+            ValidateAudience = true,
+            ValidAudience = authOptions.Audience,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromSeconds(30),
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
+        };
+    });
+
+// Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
+builder.Services.AddAuthorization(options =>
+    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
 var app = builder.Build();
 
+if (args is [CatalogImporter.Command, var contentDirectory])
+{
+    return await ImportCommand.RunAsync(app.Services, contentDirectory);
+}
+
+app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
+app.UseSecurityHeaders(app.Environment.IsDevelopment());
+if (corsOrigins.Count > 0)
+{
+    app.UseCors(CorsSettings.PolicyName);
+}
+
+app.UseAuthentication();
+app.UseRateLimiter();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 }
 
 app.MapHealthEndpoints();
+app.MapCatalogEndpoints();
+app.MapAuthEndpoints();
+app.MapChildEndpoints();
+app.MapSyncEndpoints();
 
 app.Run();
+return 0;
 
 public partial class Program;

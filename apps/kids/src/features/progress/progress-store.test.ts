@@ -63,6 +63,34 @@ describe('progress store', () => {
     expect(pending[0]?.id).toBe(first.id);
   });
 
+  it('limits pending events to one child before applying the limit', async () => {
+    const { progressDatabase } = await import('./db');
+    await progressDatabase.progressEvents.bulkAdd([
+      {
+        id: 'other-1',
+        childId: 'other',
+        lessonId: 'l1',
+        lessonVersion: 1,
+        type: 'started',
+        payload: {},
+        occurredAt: '2026-01-01T00:00:00.000Z',
+      },
+      {
+        id: 'mine-1',
+        childId: 'mine',
+        lessonId: 'l1',
+        lessonVersion: 1,
+        type: 'started',
+        payload: {},
+        occurredAt: '2026-01-02T00:00:00.000Z',
+      },
+    ]);
+
+    const pending = await getPendingEvents(1, 'mine');
+
+    expect(pending.map((event) => event.id)).toEqual(['mine-1']);
+  });
+
   it('completion stores best stars and an event', async () => {
     await recordCompletion({ lessonId: 'l1', lessonVersion: 1, stars: 2 });
     await recordCompletion({ lessonId: 'l1', lessonVersion: 1, stars: 1 });

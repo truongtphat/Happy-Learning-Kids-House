@@ -3,7 +3,8 @@
     "title": "Hello, Explorer!",
     "subtitle": "Ready to learn and play?",
     "switchLanguage": "Tiếng Việt",
-    "start": "Start"
+    "start": "Start",
+    "parentArea": "Grown-ups"
   },
   "common": {
     "backToMap": "Back to the map",
@@ -71,5 +72,103 @@
     "resting": "Resting…",
     "continue": "Keep playing",
     "nunuLabel": "Nunu is resting"
+  },
+  "gate": {
+    "title": "Grown-ups only",
+    "question": "What is {{a}} × {{b}}?",
+    "answerLabel": "Your answer",
+    "submit": "Continue",
+    "wrong": "That is not it. Try again.",
+    "cancel": "Back to Nunu"
+  },
+  "account": {
+    "title": "Parent area",
+    "loginTab": "Log in",
+    "registerTab": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "consent": "I am the parent or guardian. I agree that DreamyLearn stores my child's nickname, avatar and learning progress.",
+    "login": "Log in",
+    "register": "Create account",
+    "logout": "Log out",
+    "loading": "One moment…",
+    "errors": {
+      "invalid_email": "Please check your email address.",
+      "weak_password": "Use 10 to 128 characters for the password.",
+      "consent_required": "Please tick the box to continue.",
+      "email_taken": "This email already has an account. Try logging in.",
+      "invalid_credentials": "The email or password is not right.",
+      "missing_credentials": "Please fill in your email and password.",
+      "tooMany": "Too many tries. Please wait a minute.",
+      "network": "We can't reach the server. Check your internet and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "children": {
+    "title": "Your children",
+    "empty": "No profiles yet. Add your first child.",
+    "add": "Add a child",
+    "edit": "Edit",
+    "nickname": "Nickname",
+    "avatar": "Avatar",
+    "birthYear": "Birth year",
+    "language": "Language",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "Delete {{nickname}} and all their progress?",
+    "deleteYes": "Yes, delete",
+    "limit": "You can add up to 6 children.",
+    "playAs": "Play as {{nickname}}",
+    "active": "Playing now",
+    "setPin": "Set secret pictures",
+    "removePin": "Remove secret pictures",
+    "errors": {
+      "invalid_nickname": "Use 1 to 40 characters for the nickname.",
+      "invalid_avatar": "Please pick an avatar.",
+      "invalid_birth_year": "Please check the birth year.",
+      "invalid_locale": "Please pick a language.",
+      "invalid_voice": "That voice is not available.",
+      "child_limit": "You can add up to 6 children.",
+      "invalid_pin": "Please pick exactly 3 pictures."
+    },
+    "avatars": {
+      "fox": "Fox",
+      "bear": "Bear",
+      "rabbit": "Rabbit",
+      "owl": "Owl",
+      "cat": "Cat",
+      "dog": "Dog",
+      "turtle": "Turtle",
+      "panda": "Panda"
+    },
+    "languageNames": {
+      "en": "English",
+      "vi": "Tiếng Việt"
+    }
+  },
+  "picker": {
+    "title": "Who is playing?",
+    "localChild": "Play without a profile"
+  },
+  "pin": {
+    "setTitle": "Choose 3 secret pictures",
+    "enterTitle": "Show us your 3 secret pictures",
+    "reset": "Start over",
+    "confirm": "Done",
+    "wrong": "Not quite. Let's try again!",
+    "offline": "We need the internet to check your pictures.",
+    "selected": "{{count}} of 3 chosen",
+    "pictures": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "star": "Star",
+      "cloud": "Cloud",
+      "tree": "Tree",
+      "fish": "Fish",
+      "bird": "Bird",
+      "flower": "Flower"
+    }
   }
 }

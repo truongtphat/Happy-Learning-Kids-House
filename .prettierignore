@@ -7,3 +7,4 @@ api
 docs
 .claude
 *.md
+packages/api-client/src/schema.d.ts

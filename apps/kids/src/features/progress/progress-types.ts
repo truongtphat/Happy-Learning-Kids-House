@@ -25,3 +25,5 @@ export type LessonProgress = {
 };
 
 export type LessonCompletion = { lessonId: string; lessonVersion: number; stars: number };
+
+export type SettingEntry = { key: string; value: string };

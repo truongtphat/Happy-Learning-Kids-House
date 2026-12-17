@@ -15,10 +15,10 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M2 Kids player (offline, no backend)**: all build cards, gates TA–TE, UX review (M2-21) and security review (M2-19) are done. Only the milestone review (M2-18) remains: push, CI, follow-ups, M3 cards, merge to `main` (needs the user's go-ahead for push/merge).
-- **Process:** all sub-agents run on Haiku; tests run once per feature at gates M2-TA…M2-TE
+- **Phase:** **M3 API, accounts, sync, first deploy.** M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
+- **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m2` (from `main`)
+- **Branch:** `milestone/m3` (from `main`)
 
 ## Milestones
 | Milestone | State |
@@ -26,18 +26,27 @@ related:
 | Planning (docs, decisions, skills, task cards) | ✅ done |
 | M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
 | M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
-| M2 Kids player | 🚧 built and tested; closing (M2-18) |
-| M3–M7 | 📝 planned |
+| M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
+| M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
+| M4–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. M2-18 (main): push `milestone/m2`, confirm CI is green (incl. the new `e2e` job), turn the follow-ups below into cards/backlog, create the M2 skills the work justified, write Haiku-ready M3 cards (`tasks/m3/`), merge to `main`.
-2. Follow-ups from M2: native review of the Vietnamese seed text; remove unused `levels.*` and `lesson.prompt` locale keys; Nunu pose cutouts (user art) to replace the placeholders; by-hand touch/keyboard drag-match pass; check `_headers` (CSP) on the deployed Pages site; lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
+1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
+2. After M3-01: M3-02 and M3-04 (both edit `Program.cs`: merge one line each), then gate M3-TA; then write the wave 3+ cards (M3-03, M3-05 with the full sync algorithm, M3-06…M3-09, M3-14, M3-11).
+3. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
 - Approval of this plan.
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M3-12 prep done: local gate green (lint, format, typecheck, kids 179, content 6, admin 3, API 78, kids JS 123.96 kB), cleanup applied, skill `api-feature` created (`release` waits for M3-11), M4 wave 1 carded (M4-01 staff auth; separate `account` claim so staff and parent tokens never mix). M3-12 stays open until M3-11 (deploy, needs M3-10) and the merge to `main`.
+- 2026-12-17: Local run checked by the user. Found that nothing loaded lessons into the API database (catalog empty, sync rejected every event as `unknown_lesson`): added `import-catalog` (`Features/Import`, idempotent, rejects duplicate lesson ids, 2 integration tests; see `infra/README.md`). M3-11 must run it after migrations.
+- 2026-12-17: M3-13 security review done (no critical/high; scanners 4/4 clean). Two medium items go to M3-11: keep the API port unpublished (forwarded headers are trusted) and pass `Jwt__SigningKey` + `Cors__AllowedOrigins` in compose; also set `AllowedHosts`. Report: `tasks/m3/m3-13-security-review.md`.
+- 2026-12-17: Wave 4 built and gate M3-TC green (unit 58 + integration 18, kids 179, api-client 4, e2e 15 with 6 skipped, kids initial JS 123.96 kB). The gate found `min(uuid)` unsupported in PostgreSQL in the sync lesson lookup (fixed: lowest id picked in memory) and needed `playwright install chromium`. Follow-ups: PIN-set failure shows no message; the global rate limiter (300/min) is shared by all test traffic; M3-11 must add the production API origin to the kids `connect-src` (`public/_headers`) and keep the API port unpublished. Remaining M3: M3-10 (user), M3-11 deploy card + build, M3-13 security review, M3-12 milestone review.
+- 2026-12-17: M3-06 merged (4 client tests pass). Regenerate the client with `pnpm api:generate` after any API change (spec generation is a script, not a build step; ApiDescription.Server pinned 10.0.5 because 10.0.16 conflicts with Microsoft.OpenApi 2.7.5). Wave 4 carded: M3-07 → M3-08 (sequence), M3-09 (parallel), gate M3-TC (needs Docker). EN/VI keys for the parent area were added to the locale files up front (VI is machine-translated: native review pending). M3-11 is carded after the user's M3-10.
+- 2026-12-17: M3-03 and M3-05 merged. Open for M3-13/M3-09: lesson slug is unique only per level, but sync and the catalog identify lessons by slug (sync picks `Min(Id)`): make slugs globally unique (migration + authoring rule) before content grows; `lesson_progress.updated_at` got EF default `-infinity` in the migration (safe for existing rows).
+- 2026-12-17: M3-01, M3-02, M3-04 built on Haiku; gate M3-TA passed after two test-expectation fixes (`refresh_token` table; wrong-key JWT throws `SignatureKeyNotFound`). Open for the M3 security review: JwtBearer pinned 10.0.3 (10.0.16 trips NU1903 GHSA-jhxf-6qff-p2jg); register race returns 500 not 409; login skips the hash for unknown emails (M3-14). Wave 3 cards written: M3-03 → M3-05 → M3-14 in sequence (all edit `Program.cs`), gate M3-TB, then M3-06. M3-07, M3-08, M3-09, M3-11 are carded after M3-TB. User: M3-10 accounts still open.
 - 2026-12-17: M2 executed on Haiku in 5 waves; all gates pass (kids 152 tests, 121.58 kB initial JS of 150, e2e 15 pass, dotnet 1 pass, security scan 4/4). Fixed on the way: initial JS hit 150.67 kB after the map screen, so map and island routes are lazy; watermark cover widened to 12%; kids CSP/headers added (`public/_headers`); `screens.mjs` skips sr-only elements and needs `@playwright/test` (pnpm doesn't expose `playwright-core`): copy it into `apps/kids` temporarily and swap the import. Merged agent worktrees were removed with `cleanup.py --apply` (slow on Windows: run it in the background).
 - 2026-12-17: M1 closed (M1-07). Visual review fixed the 375 px island title and the VI heading font (Baloo 2 replaces Fredoka). M2 cards written with all EN/VI strings added up front (cards don't own locale files). New: `ux-review/scripts/screens.mjs` for 4-width EN/VI screenshots (needs `playwright-core` in a scratchpad until M2-16 adds Playwright).
 - 2026-12-16: M1-03 world map + 5 islands v1 approved. They came out 2D watercolor; the user chose to keep them: backgrounds 2D, characters 3D (decision log; brand-art skill updated). All M1 art done; M1-07 is next.

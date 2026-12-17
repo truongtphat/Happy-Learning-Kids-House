@@ -35,6 +35,7 @@ related:
 | `new-activity-template` | Add a lesson activity type end to end (schema, view, template, registry, tests) and the mistakes seen in M2 | – | 2026-12-17 |
 | `author-lesson` | Write and validate a lesson pack and its catalog entry (EN+VI, feedback, size budget) | uses `content` `validate` / `build-packs` | 2026-12-17 |
 | `perf-budget` | Check and fix the initial-JS, pack and 3G timing budgets | uses `pnpm --filter kids size`, `e2e/perf.spec.ts` | 2026-12-17 |
+| `api-feature` | Add a .NET API slice (endpoints, validation, per-parent authorization, rate limits, tests) and regenerate the TS client | uses `pnpm api:generate`, `dotnet test` | 2026-12-17 |
 | `run-task` | Haiku builder: execute one build card, write its tests (not run), pass static checks, report, commit | – | 2026-12-15 |
 | `run-tests` | Haiku test runner: run a feature's test gate in order, report results in a fixed table, change no code | – | 2026-12-15 |
 
@@ -42,7 +43,6 @@ related:
 
 | Candidate skill | Trigger | Ready at | Likely scripts |
 |---|---|---|---|
-| `api-feature` | Add a .NET vertical slice: endpoint, records, service, tests, regenerate TS client | M3 | Scaffold + `api-client` regen |
 | `ui-component` | Add a reusable component to `packages/ui` with tokens, i18n and tests | M2 | – |
 | `release` | Deploy Pages/R2/API through Tunnel, plus a smoke test | M3 | Deploy + smoke scripts |
 

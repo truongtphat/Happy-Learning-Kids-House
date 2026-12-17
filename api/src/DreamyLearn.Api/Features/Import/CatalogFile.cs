@@ -1,0 +1,22 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace DreamyLearn.Api.Features.Import;
+
+public sealed record CatalogFile(
+    [property: JsonPropertyName("islands")] IReadOnlyList<CatalogFileIsland> Islands);
+
+public sealed record CatalogFileIsland(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("levels")] IReadOnlyList<CatalogFileLevel>? Levels);
+
+public sealed record CatalogFileLevel(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("title")] JsonElement Title,
+    [property: JsonPropertyName("lessons")] IReadOnlyList<CatalogFileLesson> Lessons);
+
+public sealed record CatalogFileLesson(
+    [property: JsonPropertyName("lessonId")] string LessonId,
+    [property: JsonPropertyName("version")] int Version,
+    [property: JsonPropertyName("title")] JsonElement Title);

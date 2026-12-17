@@ -3,7 +3,8 @@
     "title": "Xin chào, nhà thám hiểm!",
     "subtitle": "Sẵn sàng học và chơi chưa?",
     "switchLanguage": "English",
-    "start": "Bắt đầu"
+    "start": "Bắt đầu",
+    "parentArea": "Dành cho người lớn"
   },
   "common": {
     "backToMap": "Về bản đồ",
@@ -71,5 +72,103 @@
     "resting": "Đang nghỉ…",
     "continue": "Chơi tiếp",
     "nunuLabel": "Nunu đang nghỉ"
+  },
+  "gate": {
+    "title": "Chỉ dành cho người lớn",
+    "question": "{{a}} × {{b}} bằng bao nhiêu?",
+    "answerLabel": "Câu trả lời của bạn",
+    "submit": "Tiếp tục",
+    "wrong": "Chưa đúng rồi. Thử lại nhé.",
+    "cancel": "Quay lại với Nunu"
+  },
+  "account": {
+    "title": "Khu vực phụ huynh",
+    "loginTab": "Đăng nhập",
+    "registerTab": "Tạo tài khoản",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 10 ký tự",
+    "consent": "Tôi là phụ huynh hoặc người giám hộ. Tôi đồng ý để DreamyLearn lưu biệt danh, ảnh đại diện và tiến độ học của con tôi.",
+    "login": "Đăng nhập",
+    "register": "Tạo tài khoản",
+    "logout": "Đăng xuất",
+    "loading": "Chờ một chút…",
+    "errors": {
+      "invalid_email": "Vui lòng kiểm tra lại địa chỉ email.",
+      "weak_password": "Mật khẩu cần từ 10 đến 128 ký tự.",
+      "consent_required": "Vui lòng đánh dấu ô đồng ý để tiếp tục.",
+      "email_taken": "Email này đã có tài khoản. Hãy thử đăng nhập.",
+      "invalid_credentials": "Email hoặc mật khẩu chưa đúng.",
+      "missing_credentials": "Vui lòng nhập email và mật khẩu.",
+      "tooMany": "Thử quá nhiều lần. Vui lòng chờ một phút.",
+      "network": "Không kết nối được với máy chủ. Hãy kiểm tra mạng và thử lại.",
+      "generic": "Đã có lỗi xảy ra. Vui lòng thử lại."
+    }
+  },
+  "children": {
+    "title": "Các con của bạn",
+    "empty": "Chưa có hồ sơ nào. Hãy thêm con đầu tiên.",
+    "add": "Thêm một bé",
+    "edit": "Sửa",
+    "nickname": "Biệt danh",
+    "avatar": "Ảnh đại diện",
+    "birthYear": "Năm sinh",
+    "language": "Ngôn ngữ",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa {{nickname}} và toàn bộ tiến độ học?",
+    "deleteYes": "Vâng, xóa",
+    "limit": "Bạn có thể thêm tối đa 6 bé.",
+    "playAs": "Chơi với tên {{nickname}}",
+    "active": "Đang chơi",
+    "setPin": "Đặt hình bí mật",
+    "removePin": "Bỏ hình bí mật",
+    "errors": {
+      "invalid_nickname": "Biệt danh cần từ 1 đến 40 ký tự.",
+      "invalid_avatar": "Vui lòng chọn một ảnh đại diện.",
+      "invalid_birth_year": "Vui lòng kiểm tra lại năm sinh.",
+      "invalid_locale": "Vui lòng chọn ngôn ngữ.",
+      "invalid_voice": "Giọng đọc này chưa có.",
+      "child_limit": "Bạn có thể thêm tối đa 6 bé.",
+      "invalid_pin": "Vui lòng chọn đúng 3 hình."
+    },
+    "avatars": {
+      "fox": "Cáo",
+      "bear": "Gấu",
+      "rabbit": "Thỏ",
+      "owl": "Cú",
+      "cat": "Mèo",
+      "dog": "Chó",
+      "turtle": "Rùa",
+      "panda": "Gấu trúc"
+    },
+    "languageNames": {
+      "en": "English",
+      "vi": "Tiếng Việt"
+    }
+  },
+  "picker": {
+    "title": "Ai đang chơi nào?",
+    "localChild": "Chơi không cần hồ sơ"
+  },
+  "pin": {
+    "setTitle": "Chọn 3 hình bí mật",
+    "enterTitle": "Cho Nunu xem 3 hình bí mật nhé",
+    "reset": "Chọn lại",
+    "confirm": "Xong",
+    "wrong": "Chưa đúng lắm. Mình thử lại nhé!",
+    "offline": "Cần có mạng để kiểm tra các hình.",
+    "selected": "Đã chọn {{count}}/3",
+    "pictures": {
+      "sun": "Mặt trời",
+      "moon": "Mặt trăng",
+      "star": "Ngôi sao",
+      "cloud": "Đám mây",
+      "tree": "Cái cây",
+      "fish": "Con cá",
+      "bird": "Con chim",
+      "flower": "Bông hoa"
+    }
   }
 }

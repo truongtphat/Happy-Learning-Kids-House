@@ -24,6 +24,7 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
     "build": "pnpm -r --if-present build",
+    "api:generate": "node -e \"require('node:child_process').execFileSync('dotnet',['build','api/src/DreamyLearn.Api','--no-incremental','-p:OpenApiGenerateDocumentsOnBuild=true'],{stdio:'inherit',env:{...process.env,ASPNETCORE_ENVIRONMENT:'Development'}})\" && pnpm --filter @dreamylearn/api-client generate",
     "prepare": "lefthook install"
   },
   "devDependencies": {

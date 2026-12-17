@@ -12,6 +12,20 @@ export const appRoutes: RouteObject[] = [
     },
   },
   {
+    path: '/parent',
+    lazy: async () => {
+      const { ParentArea } = await import('../features/parent/ParentArea');
+      return { Component: ParentArea };
+    },
+  },
+  {
+    path: '/who',
+    lazy: async () => {
+      const { ProfilePicker } = await import('../features/parent/ProfilePicker');
+      return { Component: ProfilePicker };
+    },
+  },
+  {
     path: '/island/:islandId',
     lazy: async () => {
       const { IslandScreen } = await import('../features/island/IslandScreen');

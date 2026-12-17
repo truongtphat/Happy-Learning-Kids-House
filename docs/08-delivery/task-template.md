@@ -2,7 +2,7 @@
 category: delivery
 title: "Task card templates (build + test gate)"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
 ---
@@ -42,7 +42,7 @@ One or two sentences.
 | `path/file.ts` | what it does |
 
 ## Steps
-1. Exact step, with full content or a code outline for anything non-trivial.
+1. Exact step, with full content or a code outline for anything non-trivial. For scaffolding, dependencies, migrations and generated code, give the exact CLI command (pinned version, non-interactive flags) and what to delete or rename afterwards ([rule](07-engineering/coding-standards.md#8-use-the-framework-cli-for-mechanical-work)); do not ask for hand-written boilerplate.
 
 ## Tests to write (don't run; the feature's test gate runs them)
 | Test file | Test name | Asserts |

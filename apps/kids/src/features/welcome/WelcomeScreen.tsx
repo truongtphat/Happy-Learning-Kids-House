@@ -15,6 +15,9 @@ export function WelcomeScreen() {
       <Button size="lg" icon="▶" onClick={() => navigate('/map')}>
         {t('welcome.start')}
       </Button>
+      <Button variant="secondary" onClick={() => navigate('/parent')}>
+        {t('welcome.parentArea')}
+      </Button>
       <Button
         variant="secondary"
         onClick={() => changeLanguage(i18n.language === 'en' ? 'vi' : 'en')}

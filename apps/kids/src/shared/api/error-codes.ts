@@ -1,0 +1,41 @@
+export type ErrorNamespace = 'account' | 'children';
+
+const ACCOUNT_CODES = [
+  'invalid_email',
+  'weak_password',
+  'consent_required',
+  'email_taken',
+  'invalid_credentials',
+  'missing_credentials',
+];
+
+const CHILD_CODES = [
+  'invalid_nickname',
+  'invalid_avatar',
+  'invalid_birth_year',
+  'invalid_locale',
+  'invalid_voice',
+  'child_limit',
+  'invalid_pin',
+];
+
+const NETWORK_STATUS = 0;
+const TOO_MANY_REQUESTS = 429;
+
+// Maps a failed call to an i18n key; raw server text is never shown.
+export function describeApiError(
+  status: number,
+  errors: readonly string[] | undefined,
+  namespace: ErrorNamespace,
+): string {
+  if (status === NETWORK_STATUS) return 'account.errors.network';
+  if (status === TOO_MANY_REQUESTS) return 'account.errors.tooMany';
+
+  const code = errors?.[0];
+  if (code === undefined) return 'account.errors.generic';
+  if (namespace === 'children' && CHILD_CODES.includes(code)) return `children.errors.${code}`;
+  if (namespace === 'account' && ACCOUNT_CODES.includes(code)) return `account.errors.${code}`;
+  if (CHILD_CODES.includes(code)) return `children.errors.${code}`;
+  if (ACCOUNT_CODES.includes(code)) return `account.errors.${code}`;
+  return 'account.errors.generic';
+}
