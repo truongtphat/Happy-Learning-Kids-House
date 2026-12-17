@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-10 Activity: tap-choice"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
