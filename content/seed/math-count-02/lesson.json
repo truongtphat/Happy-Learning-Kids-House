@@ -18,11 +18,44 @@
   ],
   "activities": [
     {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is bigger?",
+        "vi": "Số nào lớn hơn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "6"
+        },
+        {
+          "id": "c2",
+          "label": "9",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
       "id": "a1",
       "type": "count-objects",
       "prompt": {
         "en": "How many flowers?",
         "vi": "Có mấy bông hoa?"
+      },
+      "hint": {
+        "en": "Touch each flower as you count.",
+        "vi": "Chạm vào từng bông hoa khi đếm nhé."
       },
       "object": {
         "label": {
@@ -51,6 +84,10 @@
         "en": "How many ladybugs?",
         "vi": "Có mấy con bọ rùa?"
       },
+      "hint": {
+        "en": "Touch each ladybug as you count.",
+        "vi": "Chạm vào từng con bọ rùa khi đếm nhé."
+      },
       "object": {
         "label": {
           "en": "ladybug",
@@ -60,35 +97,6 @@
       },
       "count": 10,
       "choices": [8, 9, 10],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which number is bigger?",
-        "vi": "Số nào lớn hơn?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "6"
-        },
-        {
-          "id": "c2",
-          "label": "9",
-          "correct": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
