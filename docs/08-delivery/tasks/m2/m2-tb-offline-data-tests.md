@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-TB Feature B tests: offline data layer and art"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
