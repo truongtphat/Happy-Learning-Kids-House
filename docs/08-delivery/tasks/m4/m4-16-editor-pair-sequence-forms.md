@@ -48,8 +48,8 @@ The last two activity forms, registered in `activityForms`. Schemas: `drag-match
 Image picker, drag-and-drop ordering.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the drag-match and sequence editor forms, registered in `activityForms`, with pure pair/item ops and EN+VI `editor.pairs.*` / `editor.sequence.*` keys. Tests written, not run.
+- **Files changed:** `forms/pairs/` (pair-ops.ts, sequence-ops.ts, ItemFields.tsx, DragMatchForm.tsx, SequenceForm.tsx, and their tests), `activity-forms.ts`, `locales/en.json`, `locales/vi.json`.
+- **Static checks + results:** `pnpm --filter admin typecheck` pass; `pnpm lint` pass (0 errors; 1 pre-existing warning in `apps/kids` ItemPicture.tsx, outside owns); `pnpm format:check` pass after prettier on the owned `forms/pairs/` folder; `check_docs.py` pass (116 docs valid).
+- **Deviations from the card:** `ItemFields` lives in `forms/pairs/` instead of `forms/shared/`, because `forms/shared/` is outside `owns`. It imports `ItemLabelField` from `forms/choice/`. M4-15 files were not changed.
+- **Notes for the next agent:** Pair ids are `p1`…, sequence ids `s1`…; ids are kept unique by skipping taken ones. The VI strings are first-draft translations and should get a review pass. Per the `activity-forms.ts` change, the comment now says every type has a form.
