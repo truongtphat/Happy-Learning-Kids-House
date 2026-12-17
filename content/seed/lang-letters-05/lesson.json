@@ -160,8 +160,8 @@
       "choices": [
         {
           "id": "c1",
-          "label": "van",
-          "symbol": "🚐"
+          "label": "window",
+          "symbol": "🪟"
         },
         {
           "id": "c2",
@@ -171,8 +171,8 @@
         },
         {
           "id": "c3",
-          "label": "whale",
-          "symbol": "🐋"
+          "label": "watermelon",
+          "symbol": "🍉"
         }
       ],
       "feedback": {

@@ -15,7 +15,7 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M3 API, accounts, sync, first deploy.** M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
+- **Phase:** **M5 content planned (cards in `tasks/m5/`); M3 deploy waits for M3-10.** Earlier: M3 API, accounts, sync, first deploy. M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
 - **Branch:** `milestone/m4` (from `main`; M3 is merged except M3-11 deploy and M3-12 review, waiting on M3-10)
@@ -29,7 +29,8 @@ related:
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
-| M5–M7 | 📝 planned (M5-01 carded) |
+| M5 Content | 📋 planned: 17 cards in `tasks/m5/` (M5-01, M5-02 done) |
+| M6–M7 | 📝 planned |
 
 ## Next steps (in order)
 1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
@@ -41,6 +42,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M5 planned in full ([outline](../03-content/mvp-lesson-outline.md), 17 cards). Order: wave 2 M5-08 image picker and M5-09 art checklist; wave 3 polish batches M5-10…M5-13 and M5-14 apply-art; wave 4 gates M5-TA, M5-TB and M5-15 play-every-lesson e2e; wave 5 your art (M5-04) and review (M5-05); wave 6 pack build and smoke gate; then security review and milestone review. Create branch `milestone/m5` from `main` before starting. English picture words were checked against the 2025 Starters list and eight off-list words replaced.
 - 2026-12-17: Rich seed content for tests (branch `feat/m5-rich-seed-content`): 26 lessons (was 6) across Language (letters A–Z, 6 first-word topics, 2 sound lessons) and Math (counting, comparing, adding, taking away), generated once and then hand-editable under `content/seed/`. They deliberately cover every case: all 5 activity templates, 2/3/4 choices, 2–4 drag pairs, 3–5 sequence items, counts 1–10, 3–6 activities per lesson, 1–3 stars, with/without hints, both frameworks; `content/src/seed-coverage.test.ts` guards that. Old curriculum codes were replaced by the new project codes. All VI text is machine-written (`TODO(review-vi)`): native review pending; content is test data and may be rewritten or removed. Topic order was checked against 2026 teaching plans (numbers to 10, then add/subtract within 10); no official change was found. New codes `GDPT-M1-SUB-10` (take away) is not yet in `curriculum-codes.md`.
 - 2026-12-17: M5-01 done (curriculum codes). User decisions: GDPT grade 1 math codes stay `unverified`, the user checks them later (content is easy to update or remove). M3-10 (accounts) is parked until the user wants to set up CI/CD and deploy; do not chase it. Next: rich seed content for tests, then merge of `milestone/m4` to `main`.
 - 2026-12-17: M4 editor and TTS built and merged (M4-03 editor core, M4-15 and M4-16 template forms, M4-08 TTS service); gate M4-TD checks run by the orchestrator: admin 121 tests, API 220, kids and packages green, build, lint, format, security scan 4/4. Fixed after merge: TTS generator tests had no voices seeded; one validation-path expectation; a duplicate accessible name on the label-mode radio group. TTS only runs against fakes (503 `tts_not_configured`): the real provider and ffmpeg need the user's provider key (a later card). Still to card: M4-06 AI draft, M4-07 review and preview, M4-09 pack build and publish, then M4-11 security review and M4-10 milestone review. Image picker for activity forms is not built (image paths are typed by hand).

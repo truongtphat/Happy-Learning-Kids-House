@@ -20,6 +20,7 @@ related:
 ## How tagging works
 - Each lesson carries a `curriculum` list (see [lesson pack format](lesson-pack-format.md)), stored in `curriculum_tag` / `lesson_curriculum` (see [data model](../04-architecture/data-model.md)).
 - Parents can later see progress per skill, e.g. "Grade 1 Math: counting to 10 ✓".
+- The launch lessons and what each teaches: [MVP lesson outline](mvp-lesson-outline.md).
 - Tag codes (`code`) are listed in [curriculum codes](curriculum-codes.md). Cambridge codes are verified; the GDPT math codes are `unverified` until checked against Circular 32/2018.
 
 ## MVP content (M5)

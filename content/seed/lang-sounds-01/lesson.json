@@ -25,8 +25,8 @@
       },
       "targetAudio": {},
       "targetCaption": {
-        "en": "ant",
-        "vi": "ant"
+        "en": "apple",
+        "vi": "apple"
       },
       "choices": [
         {
@@ -37,8 +37,8 @@
         },
         {
           "id": "c2",
-          "label": "ant",
-          "symbol": "🐜",
+          "label": "apple",
+          "symbol": "🍎",
           "hideLabel": true,
           "correct": true
         }
@@ -64,8 +64,8 @@
       "choices": [
         {
           "id": "c1",
-          "label": "ant",
-          "symbol": "🐜",
+          "label": "apple",
+          "symbol": "🍎",
           "hideLabel": true
         },
         {
@@ -107,8 +107,8 @@
             "label": "A"
           },
           "target": {
-            "label": "ant",
-            "symbol": "🐜",
+            "label": "apple",
+            "symbol": "🍎",
             "hideLabel": true
           }
         },
