@@ -3,6 +3,7 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
+using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -229,6 +230,7 @@ public static class LessonEndpoints
         Guid lessonId,
         int version,
         LessonTransitionRequest request,
+        LessonPublicationService publication,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
@@ -274,9 +276,25 @@ public static class LessonEndpoints
             stored.ReviewerId = staffId;
             stored.PublishedAt = DateTimeOffset.UtcNow;
             lesson.CurrentPublishedVersion = stored.Version;
-        }
 
-        await db.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await publication.PublishAsync(lesson, stored, cancellationToken);
+            }
+            catch (PackBuildException exception)
+            {
+                return PackBuildProblem(exception);
+            }
+        }
+        else if (target == LessonVersionStatus.Archived)
+        {
+            var lesson = await db.Lessons.FirstAsync(candidate => candidate.Id == lessonId, cancellationToken);
+            await publication.ArchiveAsync(lesson, stored, cancellationToken);
+        }
+        else
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
 
         return TypedResults.Ok(LessonResponseMapper.ToSummary(stored));
     }
@@ -295,6 +313,20 @@ public static class LessonEndpoints
 
     private static ProblemHttpResult VersionNotFound() =>
         Problem(StatusCodes.Status404NotFound, "Lesson version not found.", [NotFoundCode]);
+
+    private static ProblemHttpResult PackBuildProblem(PackBuildException exception)
+    {
+        var extensions = new Dictionary<string, object?> { ["errors"] = new[] { exception.Code } };
+        if (exception.MissingMedia.Count > 0)
+        {
+            extensions["missingMedia"] = exception.MissingMedia.ToArray();
+        }
+
+        return TypedResults.Problem(
+            title: "The lesson pack could not be built.",
+            statusCode: exception.StatusCode,
+            extensions: extensions);
+    }
 
     private static ProblemHttpResult InvalidRequest(IReadOnlyList<string> errors) =>
         Problem(StatusCodes.Status400BadRequest, "Invalid request.", errors);

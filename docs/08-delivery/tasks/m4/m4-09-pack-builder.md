@@ -63,3 +63,23 @@ When a version is published, build its immutable pack (`lesson.json`, `manifest.
 R2 storage implementation (local storage only; R2 arrives with deploy), image re-encoding, CDN cache purge, admin publish progress UI.
 
 ## Report (filled in by the sub-agent)
+- **Summary:** Built the pack builder and publish path. Publishing a version in review now builds `packs/{slug}/v{n}/` (lesson.json, manifest.json, referenced images and audio), records `PackUrl`/`PackHash`, and rebuilds `packs/catalog.json`, all in one transaction. Archiving the current version rolls `CurrentPublishedVersion` back to the previous published one and rebuilds the catalog. `GET /staff/lessons/{lessonId}/versions/{version}/pack-check` is a dry run. Pure pieces: `PackPlanner`, `PackManifestWriter`, `PackFileNames`.
+- **Files:** `api/src/DreamyLearn.Api/Features/Packs/` (PackBuilder, PackPlanner, PackManifestWriter, PackFileNames, PackErrors, PackEndpoints, CatalogPublisher, LessonPublicationService, PackSourceReader), `Features/Lessons/LessonEndpoints.cs` (publish and archive transitions), `Program.cs` (services, `MapPackEndpoints`), `api/tests/DreamyLearn.Api.Tests/Packs/` (PackManifestWriterTests, PackBuilderTests, PublishFlowTests, PackCheckEndpointTests, plus helpers PackTestFakes, PackTestData, TempMediaRoot), `api/openapi/DreamyLearn.Api.json`, `packages/api-client/src/schema.d.ts` (regenerated via `pnpm api:generate`).
+- **Static checks:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 errors, 0 warnings.
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0.
+  - `pnpm lint`: 0 errors; 1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx` (not in `owns`, left alone).
+  - `pnpm format:check`: pass.
+  - `python .claude/skills/project-docs/scripts/check_docs.py`: OK, 119 docs valid.
+  - Tests were not run, per the card.
+- **Deviations:**
+  - `IMediaStorage` has no read method, and the builder must copy stored files. I added a Packs-local `IPackSourceReader` with `LocalPackSourceReader` (registered in `Program.cs`) instead of editing `Features/Media` (outside `owns`). The right fix is an `OpenReadAsync` on `IMediaStorage`, which R2 will also need.
+  - Images and human audio are matched by `R2Key` ending with the file name, as the card says. But M4-04 stores only `media/{kind}/{guid}.{ext}` and drops the original name, so a named reference such as `letter-a.webp` never matches and reports `missing_media`. This needs a decision: keep the original name in the upload, or match on a different key.
+  - The name pattern uses `\z` instead of `$`, so a trailing newline is rejected.
+  - Pack-check `totalBytes` is the sum of all files. The 800 KB limit is applied to the largest single language and voice variant (lesson + images + that audio), and that drives `ok`.
+  - The media query loads all image and audio rows in memory. Fine at MVP scale; needs a filter later.
+  - Tests use `WithWebHostBuilder` to point `Media:LocalRoot` at a temp dir. The existing `LessonFlowTests` publish still writes under `./media-data`.
+- **Notes:**
+  - Pack files are written before the DB commit. If the commit fails, orphan files remain; the next publish overwrites them, since the storage `SaveAsync` overwrites and the `PackUrl` guard only covers recorded packs.
+  - TTS audio is taken from `TtsPlanner` keys that exist in storage (current text only). A missing file leaves the text fallback.
+  - The `archived` transition now runs through `LessonPublicationService.ArchiveAsync`, which settles the open M4-02 note on `CurrentPublishedVersion`.
