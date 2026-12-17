@@ -1,34 +1,112 @@
 import '../../shared/i18n/i18n';
 
-import { render, screen, within } from '@testing-library/react';
+import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { appRoutes } from '../../app/routes';
+import i18n from '../../shared/i18n/i18n';
+import { IslandScreen } from './IslandScreen';
+import { prefetchLessons } from './prefetch-next';
 
-function renderAt(path: string) {
-  return render(
-    <RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: [path] })} />,
+vi.mock('../progress', () => ({
+  useLessonProgress: () => ({
+    ready: true,
+    progress: {
+      'lang-letters-01': {
+        childId: 'local-child',
+        lessonId: 'lang-letters-01',
+        bestStars: 2,
+        completedAt: '2026-12-01T00:00:00Z',
+        attempts: 1,
+      },
+    },
+  }),
+}));
+
+vi.mock('./prefetch-next', async (original) => ({
+  ...(await original<typeof import('./prefetch-next')>()),
+  prefetchLessons: vi.fn(async () => undefined),
+}));
+
+function renderIsland(path: string) {
+  const router = createMemoryRouter(
+    [
+      { path: '/island/:islandId', element: <IslandScreen /> },
+      { path: '/lesson/:lessonId', element: <p>lesson page</p> },
+      { path: '/map', element: <p>map page</p> },
+    ],
+    { initialEntries: [path] },
   );
+  return render(<RouterProvider router={router} />);
+}
+
+function respondWith(body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
 }
 
 describe('IslandScreen', () => {
-  it('lists the island levels', () => {
-    renderAt('/island/language');
-    const levels = screen.getByRole('list');
-    expect(within(levels).getAllByRole('listitem')).toHaveLength(3);
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => respondWith(buildCatalog())),
+    );
   });
 
-  it('plays the first unfinished level', async () => {
-    renderAt('/island/language');
-    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
-    expect(await screen.findByText('Which one is the letter A?')).toBeVisible();
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+    await i18n.changeLanguage('en');
+  });
+
+  it('shows levels and lessons', async () => {
+    renderIsland('/island/language');
+    expect(await screen.findByRole('heading', { name: 'Language' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Letters' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Letters A to E, 2 of 3 stars' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Letters F to J, 0 of 3 stars' }),
+    ).toBeInTheDocument();
+  });
+
+  it('you are here is the next lesson', async () => {
+    renderIsland('/island/language');
+    const nextButton = await screen.findByRole('button', { name: 'Letters F to J, 0 of 3 stars' });
+    expect(nextButton.closest('li')).toContainElement(screen.getByText('You are here'));
+    const firstButton = screen.getByRole('button', { name: 'Letters A to E, 2 of 3 stars' });
+    expect(firstButton.closest('li')).not.toContainElement(screen.getByText('You are here'));
+  });
+
+  it('play opens the next lesson', async () => {
+    renderIsland('/island/language');
+    await userEvent.click(await screen.findByRole('button', { name: 'Play' }));
+    expect(await screen.findByText('lesson page')).toBeVisible();
+  });
+
+  it('prefetches from the next lesson', async () => {
+    renderIsland('/island/language');
+    await screen.findByRole('heading', { name: 'Language' });
+    expect(prefetchLessons).toHaveBeenCalledWith(
+      [expect.objectContaining({ lessonId: 'lang-letters-02' })],
+      'language',
+      'en',
+    );
+  });
+
+  it('coming soon islands send you back', async () => {
+    renderIsland('/island/science');
+    expect(await screen.findByText("Let's go back and pick an island.")).toBeInTheDocument();
   });
 
   it('unknown islands are not a dead end', async () => {
-    renderAt('/island/nope');
-    await userEvent.click(screen.getByRole('button', { name: 'Back to the map' }));
-    expect(await screen.findByRole('heading', { name: 'Your world' })).toBeInTheDocument();
+    renderIsland('/island/nope');
+    await userEvent.click(await screen.findByRole('button', { name: 'Back to the map' }));
+    expect(await screen.findByText('map page')).toBeInTheDocument();
   });
 });
