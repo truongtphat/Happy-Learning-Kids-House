@@ -57,3 +57,25 @@ An author sends an objective, island, level and activity types; the API asks an 
 Real provider client and key, the admin "Draft with AI" button, saving the draft, AI images.
 
 ## Report (filled in by the sub-agent)
+**Summary:** `POST /staff/lessons/draft` built as a provider-agnostic slice. `ILessonDrafter` defaults to `UnconfiguredLessonDrafter` (503 `drafting_not_configured`). Pure `DraftPromptBuilder` and `DraftResponseParser` added, plus request validation, a 10-per-hour per-staff rate limit, and the OpenAPI/client regeneration. Tests written per the card table, not run.
+
+**Files:** `api/src/DreamyLearn.Api/Features/Drafting/*` (ILessonDrafter, UnconfiguredLessonDrafter, DraftingNotConfiguredException, DraftPromptBuilder, DraftResponseParser, DraftingRequests, DraftingEndpoints, DraftingRateLimit), `api/src/DreamyLearn.Api/Program.cs` (drafter + rate limit registration, `MapDraftingEndpoints`), `api/tests/DreamyLearn.Api.Tests/Drafting/*` (DraftPromptBuilderTests, DraftResponseParserTests, DraftingEndpointTests, DraftingTestData, DraftingTestFakes), `api/openapi/DreamyLearn.Api.json`, `packages/api-client/src/schema.d.ts`.
+
+**Static checks:**
+- `dotnet build api/DreamyLearn.slnx`: 0 warnings, 0 errors (also `--no-incremental`)
+- `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0
+- `pnpm lint`: exit 0, 1 warning (pre-existing in kids `activities/shared/ItemPicture.tsx`, not touched)
+- `pnpm format:check`: exit 0
+- `check_docs.py`: OK (119 docs)
+
+**Deviations:**
+- Rate-limit policy lives in `Features/Drafting/DraftingRateLimit.cs` (registered in `Program.cs`), not `Features/Hardening/RateLimiting.cs`, which is outside `owns`. Partition key: staff id from the token, client IP when not signed in.
+- Oversized model text (>256 KB) returns 502 `bad_draft`; `unsafe_content` (400) is only for URL or `<` markers.
+- Shape errors (island, level, topic, activity count, objective) return 400 `invalid_request`; unknown activity names return 400 `invalid_activity_type`.
+- Integration test for the fake drafter uses `WithWebHostBuilder(...ConfigureTestServices)` so `PostgresApiFactory` stays untouched (outside `owns`).
+- Worktree needed `pnpm install --frozen-lockfile` before `pnpm api:generate` (environmental; lockfile unchanged).
+
+**Notes:**
+- `island` is validated only as non-empty text ≤ 40 chars, not against the five island ids; tighten in M4-07 or the editor if wanted.
+- Objective `en`/`vi` are capped at 200 chars each (card gave no limit).
+- Prompt lists the schema fields inline; if `docs/03-content/lesson-pack-format.md` changes, update `DraftPromptBuilder`.

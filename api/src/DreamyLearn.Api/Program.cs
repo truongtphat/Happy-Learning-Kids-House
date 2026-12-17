@@ -5,6 +5,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
+using DreamyLearn.Api.Features.Drafting;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
@@ -44,6 +45,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 });
 builder.Services.AddApiRateLimiting();
 builder.Services.AddStaffLoginRateLimit();
+builder.Services.AddDraftingRateLimit();
 
 var corsOrigins = CorsSettings.ResolveOrigins(
     builder.Configuration.GetSection(CorsOptions.SectionName).Get<CorsOptions>()?.AllowedOrigins,
@@ -77,6 +79,7 @@ builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
 builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
 builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();
+builder.Services.AddSingleton<ILessonDrafter, UnconfiguredLessonDrafter>();
 builder.Services.AddScoped<TtsGenerator>();
 builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
 builder.Services.AddScoped<PackBuilder>();
@@ -146,6 +149,7 @@ app.MapSyncEndpoints();
 app.MapMediaEndpoints();
 app.MapTtsEndpoints();
 app.MapPackEndpoints();
+app.MapDraftingEndpoints();
 
 app.Run();
 return 0;
