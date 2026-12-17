@@ -98,8 +98,8 @@ Import `'../../../shared/i18n/i18n'` first (as `LessonScreen.test.tsx` does); re
 Sticker/reward collection and the rewards page (M6), sounds, XP display, using the view in the player (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Built the lesson completion view (Nunu placeholder, "You did it!", animated star row with sr-only text, one primary "Back to the island" action) and the `star-pop` keyframes. Tests written, not run.
+- **Files changed:** `apps/kids/src/index.css` (appended keyframes and `animate-star-pop` utility); `apps/kids/src/features/lesson-player/completion/` (`StarRow.tsx`, `CompletionView.tsx`, `index.ts`, `StarRow.test.tsx`, `CompletionView.test.tsx`); this card's Report.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm --filter kids build` exit 0; `pnpm lint` exit 0 (after `eslint --fix` import sort in `CompletionView.tsx`); `pnpm format:check` exit 0 (after prettier on owned files); `grep -rEn "#[0-9a-fA-F]{3,6}" apps/kids/src/features` no output.
+- **Deviations from the card:** Worktree branch was reset onto `milestone/m2` before starting (the base branch) since it was created from `main`. Removed the card's side-effect i18n import from `CompletionView.test.tsx` and used the default `i18n` import instead (same module, avoids a duplicate import). Prettier and eslint fixers were applied only to owned paths.
+- **Notes for the next agent:** `completion.stars` is stored as `stars_one`/`stars_other` in the locales, which i18next resolves from `count`, so no locale edit was needed. The `status` front-matter was left as `in-progress` for the orchestrator.
