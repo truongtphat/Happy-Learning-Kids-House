@@ -9,7 +9,7 @@ public sealed class ClaimsPrincipalExtensionsTests
     public void ReadsTheParentIdFromSub()
     {
         var parentId = Guid.NewGuid();
-        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim("sub", parentId.ToString())]));
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim("sub", parentId.ToString()), new Claim("account", "parent")]));
 
         Assert.Equal(parentId, principal.GetParentId());
     }

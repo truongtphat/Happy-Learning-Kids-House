@@ -8,9 +8,9 @@ using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
+using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +38,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
 });
 builder.Services.AddApiRateLimiting();
+builder.Services.AddStaffLoginRateLimit();
 
 var corsOrigins = CorsSettings.ResolveOrigins(
     builder.Configuration.GetSection(CorsOptions.SectionName).Get<CorsOptions>()?.AllowedOrigins,
@@ -70,6 +71,7 @@ builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
+builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -88,14 +90,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
-builder.Services.AddAuthorization(options =>
-    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+builder.Services.AddAuthorization(StaffPolicies.Configure);
 
 var app = builder.Build();
 
 if (args is [CatalogImporter.Command, var contentDirectory])
 {
     return await ImportCommand.RunAsync(app.Services, contentDirectory);
+}
+
+if (args is [CreateStaffCommand.Name, var staffEmail, var staffRole])
+{
+    return await CreateStaffCommand.RunAsync(app.Services, staffEmail, staffRole);
 }
 
 app.UseForwardedHeaders();
@@ -119,6 +125,7 @@ if (app.Environment.IsDevelopment())
 app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
+app.MapStaffAuthEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
 
