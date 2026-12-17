@@ -1,0 +1,232 @@
+{
+  "images": [
+    {
+      "name": "island-language-v1",
+      "width": 1728,
+      "height": 2304,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "island-language-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "island-language-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "island-language-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "island-language-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "island-language-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "island-language-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoQABUAPu1iqk4ppaQiMAgBMB2JQBadBDvluqfugAD+6ms8euMd7YeEBIgc4qTePbXR7UJB5BPUDQdbZP16U9wA"
+    },
+    {
+      "name": "island-logic-v1",
+      "width": 1728,
+      "height": 2304,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "island-logic-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "island-logic-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "island-logic-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "island-logic-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "island-logic-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "island-logic-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JZQAAW9b3fZiGAAD+6oHlRyvz6n+cp/vV/UjTGnoCUPmjcjzse4NRq4tAAA=="
+    },
+    {
+      "name": "island-math-v1",
+      "width": 1728,
+      "height": 2304,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "island-math-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "island-math-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "island-math-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "island-math-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "island-math-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "island-math-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JQBdgBDv265+t1AAA/uqBi60r4RIPoWDJGVWDg55EyYWjzV/PTNt4lpAAAA=="
+    },
+    {
+      "name": "island-science-v1",
+      "width": 1728,
+      "height": 2304,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "island-science-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "island-science-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "island-science-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "island-science-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "island-science-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "island-science-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwC7MoADTqPhvLbIwAD+6oFw9bOaB4BypCa7JUrE+qzGBBd47srzcJ16VgAA"
+    },
+    {
+      "name": "island-stories-v1",
+      "width": 1728,
+      "height": 2304,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "island-stories-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "island-stories-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "island-stories-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "island-stories-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "island-stories-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "island-stories-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoQABUAPu1iqU2ppaQiMAgBMB2JYwAAW+kGua65Az+lMAD+6mqGuXgOsxCVfvB0Yu8FKvwBC17TwfmzdzbiAAAA"
+    },
+    {
+      "name": "world-map-v1",
+      "width": 2688,
+      "height": 1512,
+      "sources": [
+        {
+          "format": "avif",
+          "width": 480,
+          "file": "world-map-v1-480.avif"
+        },
+        {
+          "format": "webp",
+          "width": 480,
+          "file": "world-map-v1-480.webp"
+        },
+        {
+          "format": "avif",
+          "width": 960,
+          "file": "world-map-v1-960.avif"
+        },
+        {
+          "format": "webp",
+          "width": 960,
+          "file": "world-map-v1-960.webp"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "file": "world-map-v1-1600.avif"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "file": "world-map-v1-1600.webp"
+        }
+      ],
+      "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAkAA4BaJQBOgCHwzzwywAD+8BRrcLBKy3t/f7w7CDQA"
+    }
+  ]
+}
