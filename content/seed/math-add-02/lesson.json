@@ -82,43 +82,6 @@
       }
     },
     {
-      "id": "a3",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "What is 6 + 4?",
-        "vi": "6 + 4 bằng mấy?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "5"
-        },
-        {
-          "id": "c2",
-          "label": "8"
-        },
-        {
-          "id": "c3",
-          "label": "9"
-        },
-        {
-          "id": "c4",
-          "label": "10",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a4",
       "type": "tap-choice",
       "prompt": {
@@ -148,6 +111,47 @@
         "retry": {
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 6 + 4?",
+        "vi": "6 + 4 bằng mấy?"
+      },
+      "hint": {
+        "en": "Start with the bigger number and count on.",
+        "vi": "Bắt đầu từ số lớn hơn rồi đếm tiếp."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "5"
+        },
+        {
+          "id": "c2",
+          "label": "8"
+        },
+        {
+          "id": "c3",
+          "label": "9"
+        },
+        {
+          "id": "c4",
+          "label": "10",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
         }
       }
     },

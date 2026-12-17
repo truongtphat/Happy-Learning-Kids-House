@@ -18,11 +18,48 @@
   ],
   "activities": [
     {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the same as 5 + 2?",
+        "vi": "Phép nào có kết quả bằng 5 + 2?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "9 - 2",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "9 - 3"
+        },
+        {
+          "id": "c3",
+          "label": "9 - 4"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
       "id": "a1",
       "type": "tap-choice",
       "prompt": {
         "en": "What is 10 - 4?",
         "vi": "10 - 4 bằng mấy?"
+      },
+      "hint": {
+        "en": "Count back from 10, four steps.",
+        "vi": "Đếm lùi từ 10, bốn bước."
       },
       "choices": [
         {
@@ -97,6 +134,10 @@
       "prompt": {
         "en": "What is 9 - 9?",
         "vi": "9 - 9 bằng mấy?"
+      },
+      "hint": {
+        "en": "Take away everything, then count what is left.",
+        "vi": "Bớt hết mọi thứ, rồi đếm xem còn lại mấy."
       },
       "choices": [
         {
@@ -181,39 +222,6 @@
         "retry": {
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a5",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which one is the same as 5 + 2?",
-        "vi": "Phép nào có kết quả bằng 5 + 2?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "9 - 2",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "9 - 3"
-        },
-        {
-          "id": "c3",
-          "label": "9 - 4"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
     }

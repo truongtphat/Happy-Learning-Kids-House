@@ -18,6 +18,39 @@
   ],
   "activities": [
     {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "4 + __ = 10",
+        "vi": "4 + __ = 10"
+      },
+      "hint": {
+        "en": "Count up from 4, one step at a time, until you reach 10.",
+        "vi": "Đếm tiếp từ 4, mỗi lần một số, cho đến khi tới 10."
+      },
+      "choices": [
+        {
+          "id": "c2",
+          "label": "6",
+          "correct": true
+        },
+        {
+          "id": "c1",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
       "id": "a1",
       "type": "tap-choice",
       "prompt": {
@@ -41,35 +74,6 @@
         {
           "id": "c3",
           "label": "4"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "4 + __ = 10",
-        "vi": "4 + __ = 10"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "5"
-        },
-        {
-          "id": "c2",
-          "label": "6",
-          "correct": true
         }
       ],
       "feedback": {
