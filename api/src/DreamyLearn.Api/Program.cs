@@ -101,8 +101,8 @@ if (corsOrigins.Count > 0)
     app.UseCors(CorsSettings.PolicyName);
 }
 
-app.UseRateLimiter();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())

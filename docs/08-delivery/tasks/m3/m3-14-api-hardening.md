@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-14 API security hardening"
-status: in-progress
+status: done
 updated: 2026-12-17
 related:
   - 05-policies/security.md
@@ -43,7 +43,7 @@ Apply the HTTP rules of [security §2](../../../05-policies/security.md): securi
    - global limiter: **300 requests per minute per client IP** for everything else.
    - Partition keys use `HttpContext.Connection.RemoteIpAddress` (never a raw header; see step 4).
 4. **Client IP behind the tunnel.** Add `UseForwardedHeaders` as the **first** middleware with `ForwardedHeaders = XForwardedFor | XForwardedProto`, `ForwardLimit = 1`, and clear `KnownIPNetworks`/`KnownProxies` (only the Cloudflare Tunnel container can reach the API port; the card for the deploy, M3-11, must keep the port unpublished). Add a one-line comment saying exactly that.
-5. **Middleware order in `Program.cs`:** `UseForwardedHeaders` → `UseExceptionHandler` → `UseSecurityHeaders` → `UseCors("kids-app")` (only if configured) → `UseRateLimiter` → `UseAuthentication` → `UseAuthorization`.
+5. **Middleware order in `Program.cs`:** `UseForwardedHeaders` → `UseExceptionHandler` → `UseSecurityHeaders` → `UseCors("kids-app")` (only if configured) → `UseAuthentication` → `UseRateLimiter` (after authentication so the PIN limiter sees the parent id) → `UseAuthorization`.
 6. **Register race.** In `Register`, wrap `SaveChangesAsync` in `try/catch (DbUpdateException exception) when (UniqueViolation.IsUniqueViolation(exception))` and return the same 409 `email_taken` response as the early check. `IsUniqueViolation` is true when `exception.InnerException` is `PostgresException` with `SqlState == "23505"` (`using Npgsql;`).
 7. **Login timing.** When the email is unknown, still run `passwordHasher.VerifyHashedPassword` once against a static dummy hash (hash a random string once at startup: `private static readonly string DummyHash`; build it lazily with a throw-away `ParentAccount`) before returning `InvalidCredentials()`, so unknown and known emails take about the same time. Also return the same 401 body for both (already true).
 8. Never log request bodies, cookies, `Authorization` values or PIN pictures (check that no logging was added).
