@@ -36,6 +36,11 @@
     "lessonLabel_one": "{{title}}, {{count}} of 3 stars",
     "lessonLabel_other": "{{title}}, {{count}} of 3 stars"
   },
+  "preview": {
+    "waiting": "Waiting for the lesson from the editor…",
+    "banner": "Preview, nothing is saved",
+    "invalidTitle": "This lesson can't be previewed yet. Fix these problems and try again:"
+  },
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Check",

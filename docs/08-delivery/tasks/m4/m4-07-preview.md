@@ -77,3 +77,9 @@ Changing review statuses or notes, device-frame emulation, offline preview.
 - Tests were written but not run, per the card.
 - The `preview-ready` ack is sent with the admin origin as target origin, and the admin only sends content after it receives that ack.
 - The admin `open-preview` listener is not removed if the preview window closes before it is ready; this is minor.
+
+**Update (orchestrator decision applied):** Built the rest. `LessonRun` takes `persistProgress` (default true). When false it skips `recordEvent` and `recordCompletion`, with a test for both values (`lesson-player/LessonRun.test.tsx`). `PreviewScreen.tsx` (waiting, invalid-with-errors and ready states, banner, `persistProgress={false}`) and its test are in `features/preview/`. The lazy `/preview` route is in `app/routes.tsx`. EN and VI kids strings are under `preview`. `VITE_ADMIN_ORIGIN` and `VITE_KIDS_ORIGIN` placeholders are in the two `.env.example` files.
+
+**Static checks (rerun):** lint 0 errors (pre-existing ItemPicture warning only), format:check pass, typecheck pass, `pnpm --filter kids build` pass, `pnpm --filter kids size` 124.19 kB gzipped (limit 150 kB).
+
+**Notes:** `PreviewScreen` uses `version: 1` for the `LessonRef`, because the pack has no version, so media URLs resolve under v1. `onExit` calls `window.close()`. Tests written but not run, per the card.
