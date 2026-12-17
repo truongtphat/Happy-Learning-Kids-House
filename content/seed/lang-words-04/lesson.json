@@ -17,39 +17,6 @@
   ],
   "activities": [
     {
-      "id": "a4",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "What is this in Vietnamese: bread?",
-        "vi": "Từ bread nghĩa là gì?"
-      },
-      "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "bánh mì",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "quả táo"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a1",
       "type": "tap-choice",
       "prompt": {
@@ -90,6 +57,56 @@
       "hint": {
         "en": "Look for the round fruit.",
         "vi": "Con tìm loại quả tròn nhé."
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the picture you hear",
+        "vi": "Chạm vào hình con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "banana",
+        "vi": "banana"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "milk",
+          "symbol": "🥛",
+          "hideLabel": true
+        },
+        {
+          "id": "c2",
+          "label": "banana",
+          "symbol": "🍌",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "bread",
+          "symbol": "🍞",
+          "hideLabel": true
+        },
+        {
+          "id": "c4",
+          "label": "apple",
+          "symbol": "🍎",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
       }
     },
     {
@@ -146,42 +163,25 @@
       }
     },
     {
-      "id": "a2",
-      "type": "listen-and-pick",
+      "id": "a4",
+      "type": "tap-choice",
       "prompt": {
-        "en": "Tap the picture you hear",
-        "vi": "Chạm vào hình con nghe thấy"
+        "en": "What is this in Vietnamese: bread?",
+        "vi": "Từ bread nghĩa là gì?"
       },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "banana",
-        "vi": "banana"
+      "hint": {
+        "en": "Look at the picture.",
+        "vi": "Con nhìn hình nhé."
       },
       "choices": [
         {
           "id": "c1",
-          "label": "milk",
-          "symbol": "🥛",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "banana",
-          "symbol": "🍌",
-          "hideLabel": true,
+          "label": "bánh mì",
           "correct": true
         },
         {
-          "id": "c3",
-          "label": "bread",
-          "symbol": "🍞",
-          "hideLabel": true
-        },
-        {
-          "id": "c4",
-          "label": "apple",
-          "symbol": "🍎",
-          "hideLabel": true
+          "id": "c2",
+          "label": "quả táo"
         }
       ],
       "feedback": {

@@ -17,39 +17,6 @@
   ],
   "activities": [
     {
-      "id": "a4",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "What is this in Vietnamese: yellow?",
-        "vi": "Từ yellow nghĩa là gì?"
-      },
-      "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "màu vàng",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "màu đỏ"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a1",
       "type": "tap-choice",
       "prompt": {
@@ -74,6 +41,56 @@
           "id": "c3",
           "label": "green",
           "symbol": "🟢",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the picture you hear",
+        "vi": "Chạm vào hình con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "blue",
+        "vi": "blue"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "green",
+          "symbol": "🟢",
+          "hideLabel": true
+        },
+        {
+          "id": "c2",
+          "label": "blue",
+          "symbol": "🔵",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "yellow",
+          "symbol": "🟡",
+          "hideLabel": true
+        },
+        {
+          "id": "c4",
+          "label": "red",
+          "symbol": "🔴",
           "hideLabel": true
         }
       ],
@@ -142,42 +159,25 @@
       }
     },
     {
-      "id": "a2",
-      "type": "listen-and-pick",
+      "id": "a4",
+      "type": "tap-choice",
       "prompt": {
-        "en": "Tap the picture you hear",
-        "vi": "Chạm vào hình con nghe thấy"
+        "en": "What is this in Vietnamese: yellow?",
+        "vi": "Từ yellow nghĩa là gì?"
       },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "blue",
-        "vi": "blue"
+      "hint": {
+        "en": "Look at the picture.",
+        "vi": "Con nhìn hình nhé."
       },
       "choices": [
         {
           "id": "c1",
-          "label": "green",
-          "symbol": "🟢",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "blue",
-          "symbol": "🔵",
-          "hideLabel": true,
+          "label": "màu vàng",
           "correct": true
         },
         {
-          "id": "c3",
-          "label": "yellow",
-          "symbol": "🟡",
-          "hideLabel": true
-        },
-        {
-          "id": "c4",
-          "label": "red",
-          "symbol": "🔴",
-          "hideLabel": true
+          "id": "c2",
+          "label": "màu đỏ"
         }
       ],
       "feedback": {
