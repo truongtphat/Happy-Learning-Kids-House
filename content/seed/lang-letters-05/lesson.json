@@ -51,92 +51,25 @@
       }
     },
     {
-      "id": "a2",
-      "type": "drag-match",
+      "id": "a6",
+      "type": "tap-choice",
       "prompt": {
-        "en": "Match big and small letters",
-        "vi": "Nối chữ hoa với chữ thường"
-      },
-      "pairs": [
-        {
-          "id": "p1",
-          "item": {
-            "label": "U"
-          },
-          "target": {
-            "label": "u"
-          }
-        },
-        {
-          "id": "p2",
-          "item": {
-            "label": "V"
-          },
-          "target": {
-            "label": "v"
-          }
-        },
-        {
-          "id": "p3",
-          "item": {
-            "label": "W"
-          },
-          "target": {
-            "label": "w"
-          }
-        },
-        {
-          "id": "p4",
-          "item": {
-            "label": "Y"
-          },
-          "target": {
-            "label": "y"
-          }
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "sequence",
-      "prompt": {
-        "en": "Put the letters in order",
-        "vi": "Sắp xếp các chữ cái theo thứ tự"
+        "en": "Which letter comes before Z?",
+        "vi": "Chữ nào đứng trước chữ Z?"
       },
       "hint": {
-        "en": "It goes U, V, W...",
-        "vi": "Thứ tự là U, V, W..."
+        "en": "Count back from Z.",
+        "vi": "Con đếm lùi từ chữ Z nhé."
       },
-      "items": [
+      "choices": [
         {
-          "id": "s1",
-          "label": "U"
+          "id": "c1",
+          "label": "Y",
+          "correct": true
         },
         {
-          "id": "s2",
-          "label": "V"
-        },
-        {
-          "id": "s3",
+          "id": "c2",
           "label": "W"
-        },
-        {
-          "id": "s4",
-          "label": "X"
-        },
-        {
-          "id": "s5",
-          "label": "Y"
         }
       ],
       "feedback": {
@@ -220,25 +153,92 @@
       }
     },
     {
-      "id": "a6",
-      "type": "tap-choice",
+      "id": "a2",
+      "type": "drag-match",
       "prompt": {
-        "en": "Which letter comes before Z?",
-        "vi": "Chữ nào đứng trước chữ Z?"
+        "en": "Match big and small letters",
+        "vi": "Nối chữ hoa với chữ thường"
       },
-      "hint": {
-        "en": "Count back from Z.",
-        "vi": "Con đếm lùi từ chữ Z nhé."
-      },
-      "choices": [
+      "pairs": [
         {
-          "id": "c1",
-          "label": "Y",
-          "correct": true
+          "id": "p1",
+          "item": {
+            "label": "U"
+          },
+          "target": {
+            "label": "u"
+          }
         },
         {
-          "id": "c2",
+          "id": "p2",
+          "item": {
+            "label": "V"
+          },
+          "target": {
+            "label": "v"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "W"
+          },
+          "target": {
+            "label": "w"
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "Y"
+          },
+          "target": {
+            "label": "y"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Sắp xếp các chữ cái theo thứ tự"
+      },
+      "hint": {
+        "en": "Go one letter at a time from U. What comes next?",
+        "vi": "Bắt đầu từ U, rồi đọc từng chữ một theo thứ tự."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "U"
+        },
+        {
+          "id": "s2",
+          "label": "V"
+        },
+        {
+          "id": "s3",
           "label": "W"
+        },
+        {
+          "id": "s4",
+          "label": "X"
+        },
+        {
+          "id": "s5",
+          "label": "Y"
         }
       ],
       "feedback": {

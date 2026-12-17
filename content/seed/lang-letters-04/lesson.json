@@ -17,6 +17,39 @@
   ],
   "activities": [
     {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which letter comes after Q?",
+        "vi": "Chữ nào đứng sau chữ Q?"
+      },
+      "hint": {
+        "en": "Say the alphabet up to Q, then one more letter.",
+        "vi": "Con đọc bảng chữ cái đến Q, rồi đọc thêm một chữ nữa."
+      },
+      "choices": [
+        {
+          "id": "c2",
+          "label": "R",
+          "correct": true
+        },
+        {
+          "id": "c1",
+          "label": "P"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
       "id": "a1",
       "type": "listen-and-pick",
       "prompt": {
@@ -182,35 +215,6 @@
         {
           "id": "s5",
           "label": "T"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a5",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which letter comes after Q?",
-        "vi": "Chữ nào đứng sau chữ Q?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "P"
-        },
-        {
-          "id": "c2",
-          "label": "R",
-          "correct": true
         }
       ],
       "feedback": {

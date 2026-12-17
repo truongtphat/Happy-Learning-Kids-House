@@ -28,6 +28,10 @@
         "en": "apple",
         "vi": "apple"
       },
+      "hint": {
+        "en": "Say each picture word slowly. Which one starts the same?",
+        "vi": "Con đọc chậm từng từ. Từ nào bắt đầu giống nhau?"
+      },
       "choices": [
         {
           "id": "c1",
@@ -63,17 +67,17 @@
       },
       "choices": [
         {
-          "id": "c1",
-          "label": "apple",
-          "symbol": "🍎",
-          "hideLabel": true
-        },
-        {
           "id": "c2",
           "label": "cat",
           "symbol": "🐱",
           "hideLabel": true,
           "correct": true
+        },
+        {
+          "id": "c1",
+          "label": "apple",
+          "symbol": "🍎",
+          "hideLabel": true
         },
         {
           "id": "c3",
