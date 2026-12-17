@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-27 build-packs: seed content to player packs"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
