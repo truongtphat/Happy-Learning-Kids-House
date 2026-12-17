@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-07 Island screen: level path, you are here, prefetch"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
