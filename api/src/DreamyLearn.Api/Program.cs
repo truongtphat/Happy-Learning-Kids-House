@@ -10,6 +10,7 @@ using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
 using DreamyLearn.Api.Features.Tts;
@@ -77,6 +78,10 @@ builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.
 builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
 builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();
 builder.Services.AddScoped<TtsGenerator>();
+builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
+builder.Services.AddScoped<PackBuilder>();
+builder.Services.AddScoped<CatalogPublisher>();
+builder.Services.AddScoped<LessonPublicationService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
@@ -140,6 +145,7 @@ app.MapChildEndpoints();
 app.MapSyncEndpoints();
 app.MapMediaEndpoints();
 app.MapTtsEndpoints();
+app.MapPackEndpoints();
 
 app.Run();
 return 0;
