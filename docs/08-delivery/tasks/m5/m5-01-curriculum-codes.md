@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-01 Curriculum tag codes (GDPT 2018 and Cambridge Starters)"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 03-content/curriculum.md
@@ -31,3 +31,4 @@ Replace the `TBD` codes with real ones, so every M5 lesson carries correct `curr
 Docs check passes and every Level 1 topic in `curriculum.md` maps to at least one code.
 
 ## Report
+Done. Cambridge codes verified against the 2025 wordlist. GDPT grade 1 math codes are `unverified`: the circular text was unreachable, so the user must check them against Circular 32/2018/TT-BGDĐT.
