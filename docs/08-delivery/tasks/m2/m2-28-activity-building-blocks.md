@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-28 Activity building blocks: item picture and choice grid"
-status: in-progress
+status: review
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
