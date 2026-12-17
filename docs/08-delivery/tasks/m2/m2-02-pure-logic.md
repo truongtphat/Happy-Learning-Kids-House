@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-02 Pure logic: scoring, voice resolver, text helpers"
-status: in-progress
+status: review
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
