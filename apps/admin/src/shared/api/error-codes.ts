@@ -5,6 +5,12 @@ const CODE_KEYS: Record<string, string> = {
   invalid_credentials: 'errors.invalid_credentials',
   invalid_email: 'errors.invalid_request',
   missing_credentials: 'errors.invalid_request',
+  unsupported_media: 'errors.unsupported_media',
+  file_too_large: 'errors.file_too_large',
+  missing_file: 'errors.missing_file',
+  invalid_kind: 'errors.invalid_kind',
+  invalid_locale: 'errors.invalid_locale',
+  voice_not_found: 'errors.voice_not_found',
 };
 
 // Maps a failed call to an i18n key; raw server text is never shown.

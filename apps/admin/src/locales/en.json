@@ -10,7 +10,9 @@
     "dashboard": "Dashboard",
     "signOut": "Sign out",
     "switchLanguage": "Tiếng Việt",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "voices": "Voices",
+    "media": "Media library"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -24,7 +26,13 @@
     "invalid_request": "Check the email and password, then try again.",
     "rate_limited": "Too many attempts. Wait a moment and try again.",
     "offline": "No connection. Check your network and try again.",
-    "generic": "Something went wrong. Try again."
+    "generic": "Something went wrong. Try again.",
+    "unsupported_media": "This file type is not supported. Use PNG, JPEG or WebP for images, and OGG, MP3 or MP4 for audio.",
+    "file_too_large": "This file is larger than the limit ({{limit}}).",
+    "missing_file": "Choose a file to upload.",
+    "invalid_kind": "Choose a valid kind.",
+    "invalid_locale": "Choose a valid language.",
+    "voice_not_found": "The selected voice no longer exists."
   },
   "roles": {
     "admin": "Admin",
@@ -73,6 +81,81 @@
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
       "versionConflict": "Someone else created a version at the same time. Reload and try again."
+    }
+  },
+  "voices": {
+    "title": "Voices",
+    "loading": "Loading voices…",
+    "empty": "No voices yet.",
+    "readOnlyNote": "You can view voices. Only admins can change them.",
+    "newVoice": "New voice",
+    "edit": "Edit",
+    "editNamed": "Edit {{name}}",
+    "deactivate": "Deactivate",
+    "deactivateNamed": "Deactivate {{name}}",
+    "active": "Active",
+    "inactive": "Inactive",
+    "save": "Save voice",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "providerVoiceHelp": "Human voices have no provider voice id.",
+    "providerVoiceRequiredHelp": "Required for text-to-speech voices.",
+    "form": {
+      "newTitle": "New voice",
+      "editTitle": "Edit voice"
+    },
+    "fields": {
+      "name": "Name",
+      "locale": "Language",
+      "kind": "Kind",
+      "providerVoice": "Provider voice id",
+      "accent": "Accent"
+    },
+    "kinds": {
+      "human": "Human",
+      "tts": "Text to speech"
+    },
+    "issues": {
+      "nameLength": "Use 1 to 60 characters for the name.",
+      "providerVoiceRequired": "A text-to-speech voice needs a provider voice id.",
+      "providerVoiceForbidden": "A human voice must not have a provider voice id. Clear it first.",
+      "accentLength": "Use 40 characters or fewer for the accent."
+    },
+    "columns": {
+      "name": "Name",
+      "locale": "Language",
+      "kind": "Kind",
+      "accent": "Accent",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "media": {
+    "title": "Media library",
+    "loading": "Loading media…",
+    "empty": "No media yet.",
+    "filters": {
+      "kind": "Kind",
+      "locale": "Language",
+      "all": "All"
+    },
+    "kinds": {
+      "image": "Image",
+      "audio": "Audio"
+    },
+    "columns": {
+      "kind": "Kind",
+      "size": "Size",
+      "key": "Storage key"
+    },
+    "upload": {
+      "title": "Upload media",
+      "kind": "Kind",
+      "locale": "Language",
+      "file": "File",
+      "limit": "Maximum size: {{limit}}.",
+      "submit": "Upload",
+      "submitting": "Uploading…"
     }
   }
 }

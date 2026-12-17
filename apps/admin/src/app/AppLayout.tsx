@@ -8,6 +8,8 @@ import { changeLanguage } from '../shared/i18n/i18n';
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.dashboard', roles: ['admin', 'author', 'reviewer'], end: true },
   { to: '/lessons', labelKey: 'nav.lessons', roles: ['admin', 'author', 'reviewer'], end: false },
+  { to: '/voices', labelKey: 'nav.voices', roles: ['admin', 'author', 'reviewer'], end: false },
+  { to: '/media', labelKey: 'nav.media', roles: ['admin', 'author', 'reviewer'], end: false },
 ];
 
 export function AppLayout() {
