@@ -63,8 +63,20 @@ None. Gate M5-TB runs the content tests; the e2e solver reads these files.
 - New lessons, new activity types, images, audio, catalog changes.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Applied content rules 1–8 to the seven lessons. Ids, correct flags, prompts' meaning, `count`, rewards and `sequence` item order are unchanged; only hints, choice order and activity order moved.
+- **Files changed:** the seven `content/seed/<id>/lesson.json` files in `owns`, plus this card's Report section.
+- **Static checks + results:** `pnpm --filter @dreamylearn/content validate` → `OK: 26 lessons valid, catalog valid` · `pnpm lint` → exit 0 · `pnpm format:check` → exit 0.
+
+Changes (lesson · activity · rule · before → after):
+- lang-letters-01 · order · 4 · a1,a2,a3,a4,a5 → a2,a3,a5,a1,a4 (smaller activities first)
+- lang-letters-02 · a1 · 3 · no hint → hint added (F: tall line, two short arms) · a3 · 3 · no hint → hint added (H: ladder with a bar) · order · 4 · a4 (5 items) moved after a5 (3 pairs)
+- lang-letters-03 · a5 · 5 · choices K,M (M correct, pos 2) → M,K (pos 1; was same position as a1 and a2) · a5 · 3 · hint added · order · 4 · a5 moved to the front (2 choices)
+- lang-letters-04 · a5 · 5 · P,R (R correct, pos 2) → R,P (pos 1) · a5 · 3 · hint added · order · 4 · a5 moved to the front (2 choices)
+- lang-letters-05 · a3 · 3 · hint "It goes U, V, W..." gave away the sequence → "Go one letter at a time from U. What comes next?" · order · 4 · a1,a2,a3,a4,a5,a6 → a1,a6,a4,a5,a2,a3
+- lang-sounds-01 · a2 · 5 · correct at pos 2, same as a1 → choices reordered to cat,apple,ball (cat pos 1) · a1 · 3 · no hint → hint added
+- lang-sounds-02 · a2 · 5 · correct at pos 2, same as a1 → goat,egg,fish (goat pos 1) · a1 · 3 · no hint → hint added
+
+Vietnamese strings to review (I'm not certain of these): the hints "Chữ H trông như cái thang có thanh ngang ở giữa.", "Con đọc bảng chữ cái đến L, rồi đọc thêm một chữ nữa." and the same line for Q, "Bắt đầu từ U, rồi đọc từng chữ một theo thứ tự.", "Con đọc chậm từng từ. Từ nào bắt đầu giống nhau?", "Chữ F có một nét dọc cao và hai nét ngang ngắn.". Also "Chạm vào chữ con nghe thấy" ("con" as "the child") was kept from the author; it reads naturally to me.
+
+- **Deviations from the card:** Rule 4 has no fixed metric, so I used the number of choices, items or pairs in each activity and sorted stable (ties keep the author's order). That moved activities in four lessons. No activity id changed. Also ran `pnpm install --frozen-lockfile` in the worktree, which had no node_modules; nothing it produced is committed.
+- **Notes for the next agent:** `window` in lang-letters-05 a4 is a distractor, not a picture word for a letter, so I left it. Activity order changed, so if the e2e solver or the progress tests depend on order (not just ids), re-run M5-TB. I did not run the tests.
