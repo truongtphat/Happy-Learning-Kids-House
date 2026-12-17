@@ -154,7 +154,7 @@ public static class AuthEndpoints
         }
 
         var hash = tokenService.HashRefreshToken(presentedToken);
-        var stored = await db.RefreshTokens.FirstOrDefaultAsync(token => token.TokenHash == hash, cancellationToken);
+        var stored = await db.RefreshTokens.FirstOrDefaultAsync(token => token.TokenHash == hash && token.AccountKind == AccountKind.Parent, cancellationToken);
         if (stored is null)
         {
             return InvalidCredentials();
