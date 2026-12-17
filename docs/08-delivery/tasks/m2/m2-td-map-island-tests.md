@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-TD Feature D tests: world map and island screens"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
