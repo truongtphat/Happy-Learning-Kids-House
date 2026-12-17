@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M3-09 API integration tests with Testcontainers"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 07-engineering/testing-and-refactoring.md
