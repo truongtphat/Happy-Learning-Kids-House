@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-16
+updated: 2026-12-17
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -73,3 +73,4 @@ The review covers:
 | M0 | 2026-12-15 | Pass: secrets, hooks, CI scanning, dependency audits, container/compose exposure checked ([M0-12](../08-delivery/tasks/m0/m0-12-security-review.md)) | 3 low → M2-19, M3-13, M3-14 |
 | M1 | 2026-12-16 | Pass: 4/4 scanners clean; image pipeline is tooling only and strips metadata; committed art has no EXIF/XMP/IPTC; kids screens have no external links or network calls ([M1-08](../08-delivery/tasks/m1/m1-08-security-review.md)) | – |
 | M2 | 2026-12-17 | Pass: 4/4 scanners clean (incl. `pnpm audit` high+ with dexie, fake-indexeddb, @playwright/test); no HTML injection sinks or external URLs in `apps/kids/src`; pack paths are flat names + `encodeURIComponent`; every fetched JSON is schema-validated; progress holds only data-model fields (empty payloads, no PII); service worker caches same-origin only. Kids CSP and security headers added (`apps/kids/public/_headers`, verified against the built app with no violations) ([M2-19](../08-delivery/tasks/m2/m2-19-security-review.md)) | Low: headers not yet tested on a deployed Cloudflare Pages site; API headers/CORS → M3-13 |
+| M3 | 2026-12-17 | Pass: 4/4 scanners clean; auth/session, per-parent access control, validation, headers, CORS and rate limits reviewed; no critical or high findings ([M3-13](../08-delivery/tasks/m3/m3-13-security-review.md)) | Medium: forwarded-header trust needs the API port unpublished, compose needs JWT key and CORS env (both M3-11); low: `AllowedHosts`, refresh race, PIN entropy, slug uniqueness, infra checks after deploy |

@@ -56,7 +56,7 @@ public static class RateLimiting
     private static string ClientIpKey(HttpContext context) =>
         context.Connection.RemoteIpAddress?.ToString() ?? UnknownClientKey;
 
-    // The limiter runs before UseAuthentication, so the parent id is only known when a principal is already set.
+    // The limiter runs after UseAuthentication, so the parent id is known for signed-in callers; anonymous calls share the Guid.Empty parent.
     private static string PinKey(HttpContext context)
     {
         var parentId = context.User.Identity?.IsAuthenticated == true ? context.User.GetParentId() : Guid.Empty;

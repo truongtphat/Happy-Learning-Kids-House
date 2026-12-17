@@ -7,6 +7,7 @@ using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
+using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -92,6 +93,11 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+if (args is [CatalogImporter.Command, var contentDirectory])
+{
+    return await ImportCommand.RunAsync(app.Services, contentDirectory);
+}
+
 app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
@@ -117,5 +123,6 @@ app.MapChildEndpoints();
 app.MapSyncEndpoints();
 
 app.Run();
+return 0;
 
 public partial class Program;
