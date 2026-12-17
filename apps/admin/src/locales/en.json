@@ -47,6 +47,7 @@
     "notPublished": "Not published",
     "backToList": "Back to lessons",
     "backToVersions": "Back to versions",
+    "previewButton": "Preview in the player",
     "publishedVersion": "Published version",
     "newDraft": "New draft",
     "versionLabel": "Version {{version}}",

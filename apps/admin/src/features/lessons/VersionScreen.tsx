@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router';
 import type { LessonDraft } from '../editor/draft-ops';
 import { LessonEditor } from '../editor/LessonEditor';
 import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
+import { openPreview } from '../preview/open-preview';
 import { useSession } from '../session/session';
 import {
   availableActions,
@@ -148,6 +149,16 @@ function VersionBody({
         {t('lessons.versionLabel', { version: versionNumber })}
       </h1>
       <StatusBadge status={status} />
+
+      <div>
+        <Button
+          variant="secondary"
+          disabled={!import.meta.env.VITE_KIDS_ORIGIN}
+          onClick={() => openPreview(import.meta.env.VITE_KIDS_ORIGIN ?? '', version.content)}
+        >
+          {t('lessons.previewButton')}
+        </Button>
+      </div>
 
       {status === 'draft' ? (
         <LessonEditor
