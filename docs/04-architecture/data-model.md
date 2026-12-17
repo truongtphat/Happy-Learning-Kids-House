@@ -32,15 +32,16 @@ lesson_curriculum (lesson_id, curriculum_tag_id)
 -- Progress & rewards
 progress_event    (id uuid [client-generated → idempotent], child_id, lesson_id, lesson_version,
                    activity_id?, type: started|answered|completed, payload jsonb, occurred_at, received_at)
-lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts)   -- derived / upserted
+lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts, updated_at)   -- derived / upserted
 reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
 ```
 
 ## Sync contract
-- `POST /sync` sends a batch of `progress_event`s plus a `since` cursor and returns server-side `lesson_progress` and `child_reward` changes since that cursor.
-- Events are idempotent by UUID, so sending the same batch twice is safe.
-- Merge rules: `best_stars = max(...)`; a completion is never undone.
+- `POST /sync` stores a batch of `progress_event`s for one child, merges them into `lesson_progress`, and returns that child's `lesson_progress` and `child_reward` rows changed since a `since` cursor.
+- Each event is stored once by its UUID. A retried event is skipped silently; an id that belongs to another child is rejected.
+- Merge rules: `best_stars` is the max and never decreases; `completed_at` is the earliest completion and is never undone; `attempts` counts new completions.
+- Rows are returned when `updated_at >= since` (inclusive), so clients merge idempotently.
 
 ## Child data
 Only the fields above are stored about a child: no email, photo or real name. See [child safety & privacy](../05-policies/child-safety-and-privacy.md).

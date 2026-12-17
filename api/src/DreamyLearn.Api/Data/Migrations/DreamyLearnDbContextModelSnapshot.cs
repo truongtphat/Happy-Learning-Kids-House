@@ -272,11 +272,18 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("completed_at");
 
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
                     b.HasKey("ChildId", "LessonId")
                         .HasName("pk_lesson_progress");
 
                     b.HasIndex("LessonId")
                         .HasDatabaseName("ix_lesson_progress_lesson_id");
+
+                    b.HasIndex("ChildId", "UpdatedAt")
+                        .HasDatabaseName("ix_lesson_progress_child_id_updated_at");
 
                     b.ToTable("lesson_progress", (string)null);
                 });

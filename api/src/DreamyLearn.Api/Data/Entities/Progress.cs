@@ -20,6 +20,7 @@ public sealed class LessonProgress
     public required int BestStars { get; set; }
     public DateTimeOffset? CompletedAt { get; set; }
     public required int Attempts { get; set; }
+    public required DateTimeOffset UpdatedAt { get; set; }
 }
 
 public sealed class Reward

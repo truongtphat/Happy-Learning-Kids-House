@@ -6,6 +6,7 @@ using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Health;
+using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -13,8 +14,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
+const int MaxRequestBodyBytes = 256 * 1024;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = MaxRequestBodyBytes);
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
@@ -78,6 +82,7 @@ app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapChildEndpoints();
+app.MapSyncEndpoints();
 
 app.Run();
 

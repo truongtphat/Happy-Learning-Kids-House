@@ -93,8 +93,21 @@ Serialization is camelCase JSON (default). Serialized times are ISO-8601 UTC.
 Awarding rewards, the client side (M3-08), endpoint tests against PostgreSQL (M3-09), rate limiting (M3-14), parent dashboard aggregates (M6), pack-version enforcement.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** `POST /sync` built per the Contract: shape limits, per-event validation (`SyncEventValidator`), idempotent storage, pure merge (`ProgressMerge`), inclusive `updated_at` cursor, one retry on `23505` then 409 `sync_conflict`. `lesson_progress.updated_at` added with migration and index. 256 KB body limit set in `Program.cs`.
+- **Files changed:** `Features/Sync/{SyncContracts,SyncEventValidator,ProgressMerge,SyncEndpoints}.cs`; `Data/Entities/Progress.cs`; `Data/DreamyLearnDbContext.cs`; `Data/Migrations/*AddLessonProgressUpdatedAt*` (generated); `Program.cs`; `tests/.../Sync/SyncEventValidatorTests.cs`, `ProgressMergeTests.cs`; `docs/04-architecture/data-model.md`.
 - **Static checks + results:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s)
+  - `dotnet ef migrations script --idempotent`: exit 0, output contains `updated_at` (2 matches)
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0
+  - `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, the known M2 follow-up)
+  - `pnpm format:check`: exit 0
+  - `check_docs.py`: OK (97 docs valid)
 - **Deviations from the card:**
+  - `ProgressMerge.Apply` takes and returns a `ProgressState(BestStars, CompletedAt, Attempts)` record instead of the `LessonProgress` entity. The entity needs `ChildId`/`LessonId`, which the pure function would otherwise lack; the endpoint maps entity to state and back.
+  - Cursor parsing uses `DateTimeOffset.TryParse` with InvariantCulture and AssumeUniversal, not a strict ISO-8601 parser.
+  - Lesson slug lookup uses `GroupBy(slug).Min(Id)`, because `lesson.slug` is unique only per level, not globally.
 - **Notes for the next agent:**
+  - Not run (per card): unit tests. They compile in the solution build.
+  - The migration adds `updated_at` as NOT NULL with no default. It fails on a DB that already has `lesson_progress` rows. Fine before first deploy; add a default or backfill if rows exist.
+  - Endpoint tests against PostgreSQL belong to M3-09. Rate limiting is M3-14.
+  - The retry path only covers `23505` on the SaveChanges of steps 5-7. The rejected list is rebuilt from validation rejections on retry.

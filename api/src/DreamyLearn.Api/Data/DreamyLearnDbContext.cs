@@ -200,6 +200,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         {
             entity.ToTable("lesson_progress");
             entity.HasKey(progress => new { progress.ChildId, progress.LessonId });
+            entity.HasIndex(progress => new { progress.ChildId, progress.UpdatedAt });
             entity.HasOne<ChildProfile>()
                 .WithMany()
                 .HasForeignKey(progress => progress.ChildId)
