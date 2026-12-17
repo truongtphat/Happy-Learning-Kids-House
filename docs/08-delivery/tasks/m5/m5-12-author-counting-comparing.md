@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-12 Polish Math lessons: counting and comparing"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md

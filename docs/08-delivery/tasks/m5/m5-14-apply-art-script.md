@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-14 Apply finished art to lessons"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
