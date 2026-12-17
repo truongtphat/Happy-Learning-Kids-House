@@ -1,19 +1,59 @@
+import {
+  type Catalog,
+  findIsland,
+  firstUnfinishedLesson,
+  islandLessons,
+  type LessonRef,
+} from '@dreamylearn/lesson-schema';
 import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
-import { findIsland, type FixtureLevel } from '../../shared/fixtures/islands';
-import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
+import { ISLAND_ART } from '../../shared/ui/art';
+import { ArtImage } from '../../shared/ui/ArtImage';
+import { useCatalog } from '../packs';
+import { useLessonProgress } from '../progress';
+import { LessonPath } from './LessonPath';
+import { lessonsToPrefetch, prefetchLessons } from './prefetch-next';
 
 export function IslandScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { islandId } = useParams();
-  const island = findIsland(islandId);
+  const catalog = useCatalog();
+  const { progress } = useLessonProgress();
+  const uiLanguage = i18n.language === 'vi' ? 'vi' : 'en';
 
-  if (!island || !island.playable) {
+  const catalogValue: Catalog | undefined = catalog.status === 'ready' ? catalog.value : undefined;
+  const island = catalogValue ? findIsland(catalogValue, islandId ?? '') : undefined;
+  const liveIsland = island?.status === 'live' ? island : undefined;
+  const next: LessonRef | undefined = liveIsland
+    ? (firstUnfinishedLesson(liveIsland, (lessonId) => Boolean(progress[lessonId]?.completedAt)) ??
+      islandLessons(liveIsland)[0])
+    : undefined;
+
+  useEffect(() => {
+    if (!catalogValue || !liveIsland || !next) return;
+    void prefetchLessons(lessonsToPrefetch(catalogValue, next), liveIsland.id, uiLanguage);
+  }, [catalogValue, liveIsland, next, uiLanguage]);
+
+  const backTopBar = (
+    <TopBar
+      backLabel={t('nav.back')}
+      onBack={() => navigate(-1)}
+      homeLabel={t('nav.home')}
+      onHome={() => navigate('/map')}
+    />
+  );
+
+  if (catalog.status === 'loading') {
+    return <ScreenFrame topBar={backTopBar}>{null}</ScreenFrame>;
+  }
+
+  if (!liveIsland) {
     return (
-      <ScreenFrame topBar={<TopBar homeLabel={t('nav.home')} onHome={() => navigate('/map')} />}>
+      <ScreenFrame topBar={backTopBar}>
         <p className="text-xl md:text-2xl">{t('island.notFound')}</p>
         <div className="flex justify-center">
           <Button size="lg" icon="←" onClick={() => navigate('/map')}>
@@ -24,14 +64,11 @@ export function IslandScreen() {
     );
   }
 
-  const nextLevel: FixtureLevel | undefined =
-    island.levels.find((level) => level.stars === 0) ?? island.levels[0];
-
   return (
     <ScreenFrame
       topBar={
         <TopBar
-          title={t(island.nameKey)}
+          title={t(`islands.${liveIsland.id}`)}
           backLabel={t('nav.back')}
           onBack={() => navigate(-1)}
           homeLabel={t('nav.home')}
@@ -39,37 +76,27 @@ export function IslandScreen() {
         />
       }
       actionBar={
-        nextLevel ? (
-          <Button size="lg" icon="▶" onClick={() => navigate(`/lesson/${nextLevel.lessonId}`)}>
+        next ? (
+          <Button size="lg" icon="▶" onClick={() => navigate(`/lesson/${next.lessonId}`)}>
             {t('island.play')}
           </Button>
         ) : null
       }
     >
-      <ArtPlaceholder label={t(island.nameKey)} className="h-32 md:h-48" />
-      <ol className="flex flex-col gap-3">
-        {island.levels.map((level, index) => {
-          const number = index + 1;
-          const title = t(level.titleKey);
-          return (
-            <li key={level.id}>
-              <Button
-                variant="secondary"
-                className="w-full justify-start"
-                aria-label={t('island.levelLabel', { number, title, count: level.stars })}
-                onClick={() => navigate(`/lesson/${level.lessonId}`)}
-              >
-                <span>{number}.</span>
-                <span className="flex-1 text-left">{title}</span>
-                <span className="flex items-center gap-1 text-reward">
-                  <span aria-hidden="true">★</span>
-                  <span className="text-ink">{level.stars}</span>
-                </span>
-              </Button>
-            </li>
-          );
-        })}
-      </ol>
+      <ArtImage
+        art={ISLAND_ART[liveIsland.id]}
+        alt=""
+        sizes="(min-width: 768px) 288px, 60vw"
+        priority
+        className="mx-auto h-56 w-auto md:h-72"
+      />
+      <LessonPath
+        island={liveIsland}
+        progress={progress}
+        nextLessonId={next?.lessonId}
+        language={uiLanguage}
+        onOpen={(lessonId) => navigate(`/lesson/${lessonId}`)}
+      />
     </ScreenFrame>
   );
 }

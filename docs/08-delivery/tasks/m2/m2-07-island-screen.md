@@ -107,8 +107,12 @@ export async function prefetchLessons(refs: LessonRef[], island: string, uiLangu
 Real Nunu art, level unlocking (all lessons stay open: no locks for children), sync.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Island screen rewritten: level path with per-lesson stars from local progress, "You are here" on the next lesson, one Play button, and background prefetch of the next 2 packs (`prefetch-next.ts`). M1 fixtures deleted.
+- **Files changed:** `features/island/IslandScreen.tsx` (rewritten), `features/island/LessonPath.tsx` (new), `features/island/prefetch-next.ts` (new), `features/island/prefetch-next.test.ts` (new), `features/island/IslandScreen.test.tsx` (rewritten), `shared/fixtures/islands.ts` (deleted).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm --filter kids build` exit 0; `pnpm --filter kids size` 121.58 kB gzipped (limit 150 kB); `pnpm lint` exit 0 (1 pre-existing warning in `features/activities/shared/ItemPicture.tsx`, outside owns); `pnpm format:check` exit 0; `git grep -n "fixtures/islands" apps/kids/src` no output. Tests not run (per run-task rules).
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - Loading frame passes `{null}` as children, because `ScreenFrame` requires `children`.
+  - Island title uses `t(islands.<id>)` (same key as the world map) instead of the old `nameKey`.
+  - The prefetch effect does not wait for progress to load (card condition followed); on the first render `next` may be the first lesson until progress arrives.
+  - `StarRow` renders a `<p>` inside the lesson `<Button>` as the card specifies; this is invalid phrasing content and may warn in dev.
+- **Notes for the next agent:** No new i18n keys were needed (all used keys exist in en.json; vi.json was not touched). The `not found` view also covers catalog errors and coming-soon islands, as the card asks.
