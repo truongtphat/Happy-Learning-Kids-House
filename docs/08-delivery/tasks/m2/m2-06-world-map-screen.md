@@ -73,8 +73,16 @@ Import `'../../shared/i18n/i18n'` first. `vi.mock('../progress', () => ({ useLes
 Tappable hotspots on the map art (cards are the accessible way in), Nunu "you are here" on the map (M2-07 does it on the island), child profiles.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Rewrote the world map on the real catalog (`useCatalog`), local progress stars (`useLessonProgress`, pure `islandStars`), real world-map and island art via `ArtImage`, coming-soon cards, and a retry state when the catalog fails. Tests rewritten per the card (not run).
+- **Files changed:** `apps/kids/src/features/world-map/WorldMapScreen.tsx` (rewritten), `apps/kids/src/features/world-map/island-stars.ts` (new), `apps/kids/src/features/world-map/WorldMapScreen.test.tsx` (rewritten).
 - **Static checks + results:**
-- **Deviations from the card:**
+  - `pnpm --filter kids typecheck`: pass (exit 0)
+  - `pnpm --filter kids build`: pass; `db-*.js` is a separate chunk and Dexie is not in the entry chunk
+  - `pnpm --filter kids size`: **FAIL**, 150.52 kB gzipped against a 150 kB limit (baseline before this task: 121.61 kB)
+  - `pnpm lint`: exit 1 only from the pre-existing `react-refresh/only-export-components` warning in `features/activities/shared/ItemPicture.tsx`, which is outside `owns`; no errors in owned files (after `eslint --fix` on owned files)
+  - `pnpm format:check`: pass (exit 0)
+- **Deviations from the card:** none in the code. The worktree was reset to `milestone/m2` as instructed.
 - **Notes for the next agent:**
+  - The size overage is caused by zod being in the entry chunk (327 zod markers in `index-*.js`). `WorldMapScreen` statically imports `useCatalog` (packs, which validates via `@dreamylearn/lesson-schema`) and `islandLessons` from the lesson-schema index, which pulls zod in. Dexie is not the cause.
+  - Options for the orchestrator to decide: (a) lazy-load the map route in `app/routes.tsx` (outside `owns`) with a Suspense fallback; (b) split the lesson-schema runtime so catalog helpers do not pull zod (touches `packages/lesson-schema`); (c) raise the budget, which needs a decision-log entry.
+  - `islandStars` could be inlined and `islandLessons` replaced with a local flatMap if (b) is chosen.
