@@ -8,7 +8,9 @@
   },
   "pnpm": {
     "overrides": {
-      "@babel/core": "7.29.19"
+      "@babel/core": "7.29.19",
+      "workbox-build>glob": "^14.0.6",
+      "workbox-build>glob@*>minimatch": "^11.0.8"
     },
     "auditConfig": {
       "ignoreGhsas": [
