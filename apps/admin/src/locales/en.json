@@ -83,6 +83,64 @@
       "versionConflict": "Someone else created a version at the same time. Reload and try again."
     }
   },
+  "editor": {
+    "viMissing": "Vietnamese missing",
+    "unsupportedActivity": "This activity type has no form yet. Edit it in the advanced JSON view.",
+    "unsavedWarning": "You have unsaved changes. Leave this page anyway?",
+    "submitBlocked": "Fix the problems listed under Checks first.",
+    "submitUnsaved": "Save the draft before submitting.",
+    "views": {
+      "form": "Form view",
+      "json": "Advanced JSON"
+    },
+    "metadata": {
+      "title": "Lesson details"
+    },
+    "fields": {
+      "objective": "Objective",
+      "minutes": "Estimated minutes",
+      "stars": "Stars",
+      "xp": "XP reward",
+      "curriculum": "Curriculum",
+      "framework": "Framework",
+      "code": "Code",
+      "addTag": "Add curriculum tag",
+      "removeTag": "Remove tag",
+      "prompt": "Prompt",
+      "hint": "Hint",
+      "correct": "Feedback when correct",
+      "retry": "Feedback to try again",
+      "enLabel": "{{label}} (English)",
+      "viLabel": "{{label}} (Vietnamese)"
+    },
+    "frameworks": {
+      "cambridge-yle": "Cambridge YLE",
+      "vn-gdpt-2018": "Vietnam GDPT 2018"
+    },
+    "activities": {
+      "title": "Activities",
+      "empty": "No activities yet. Add the first one below.",
+      "item": "Activity {{number}}",
+      "addType": "Activity type",
+      "add": "Add activity",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove",
+      "confirmRemove": "Remove this activity?"
+    },
+    "activityTypes": {
+      "listen-and-pick": "Listen and pick",
+      "tap-choice": "Tap the answer",
+      "drag-match": "Match the pairs",
+      "count-objects": "Count the objects",
+      "sequence": "Put in order"
+    },
+    "validation": {
+      "title": "Checks",
+      "ok": "No problems found.",
+      "goTo": "Go to activity {{number}}"
+    }
+  },
   "voices": {
     "title": "Voices",
     "loading": "Loading voices…",

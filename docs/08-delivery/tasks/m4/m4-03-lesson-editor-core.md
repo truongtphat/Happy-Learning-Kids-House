@@ -69,8 +69,16 @@ Replace the raw JSON textarea in `VersionScreen` with a structured editor for a 
 Per-template forms (M4-15, M4-16), AI draft (M4-06), preview (M4-07), image/audio pickers (they come with the forms), autosave, drag-and-drop ordering.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Draft versions now open in a structured editor (metadata, activity list with add/remove/move, shared activity fields, live validation panel, Save draft, Submit for review gated on errors and unsaved changes). The raw JSON view is kept behind "Advanced JSON". Non-drafts keep the read-only JSON view. Tests written, not run (the gate runs them).
+- **Files changed:** `apps/admin/package.json`, `pnpm-lock.yaml` (`@dreamylearn/lesson-schema` workspace dependency); `apps/admin/src/features/editor/` (new: `draft-ops`, `activity-defaults`, `activity-anchor`, `use-validation`, `use-unsaved-changes-guard`, `LessonEditor`, `MetadataForm`, `ActivityList`, `ActivityCard`, `CommonActivityFields`, `LocalizedTextField`, `activity-forms`, `UnsupportedActivityForm`, `ValidationPanel`, and their tests); `apps/admin/src/features/lessons/VersionScreen.tsx`; `apps/admin/src/locales/en.json`, `vi.json` (`editor.*`).
+- **Static checks + results:** `pnpm --filter admin typecheck` pass; `pnpm lint` pass (one pre-existing warning in `apps/kids`, not touched); `pnpm format:check` pass; `check_docs.py` pass (116 docs).
 - **Deviations from the card:**
+  - `apps/admin/src/features/lessons/VersionScreen.test.tsx` changed (not in `owns`): it now uses a data router (`createMemoryRouter`) because the unsaved-changes blocker needs one; the invalid-JSON test opens "Advanced JSON" first and checks Save is disabled; the submit test uses a valid pack fixture, since the editor blocks submit on errors.
+  - Unsaved-changes guard is a separate hook file `editor/use-unsaved-changes-guard.ts` (router blocker plus `beforeunload`).
+  - `hasUnsavedChanges` is an extra `LessonEditor` prop; Submit is also disabled while there are unsaved changes, so the server never receives a stale draft.
+  - The Vietnamese strings in `vi.json` are unreviewed. JSON cannot carry the `// TODO(review-vi)` marker, so the review is tracked here instead.
 - **Notes for the next agent:**
+  - M4-15 and M4-16 register forms in `editor/activity-forms.ts` (`ActivityFormProps` receives `activity`, `readOnly`, `onChange(patch)`).
+  - Validation paths come from `validateLessonPack` strings, parsed by `parseIssue` in `use-validation.ts`.
+  - Activity skeletons use `{ en: '…' }` placeholders; `targetAudio` starts empty.
+  - `pnpm install` was needed in this worktree before typecheck would resolve `zod` and `react`.
