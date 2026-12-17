@@ -23,7 +23,7 @@ All project knowledge lives in this folder, organized by category. **Start with 
 | `04-architecture/` | How it is built: architecture, stack, data, hosting | [Overview & performance](04-architecture/overview.md) · [Tech stack & repo layout](04-architecture/tech-stack.md) · [Data model](04-architecture/data-model.md) · [Hosting](04-architecture/hosting.md) |
 | `05-policies/` | Rules we must follow: child safety, privacy, legal | [Child safety & privacy](05-policies/child-safety-and-privacy.md) · [Security](05-policies/security.md) |
 | `06-decisions/` | Decision log: what was decided, when and why | [Decision log](06-decisions/decision-log.md) |
-| `07-engineering/` | How we write code: standards, naming, comments, testing, refactoring | [Coding standards](07-engineering/coding-standards.md) · [Testing & safe refactoring](07-engineering/testing-and-refactoring.md) · [Project skills](07-engineering/skills.md) |
+| `07-engineering/` | How we write code: standards, naming, comments, testing, refactoring | [Coding standards](07-engineering/coding-standards.md) · [Testing & safe refactoring](07-engineering/testing-and-refactoring.md) · [Project skills](07-engineering/skills.md) · [README maintenance](07-engineering/readme-maintenance.md) |
 | `08-delivery/` | How work gets done: execution process, live status, task breakdown, task cards (`tasks/mN/`, indexed in the roadmap) | [**Status (start here when executing)**](08-delivery/status.md) · [Execution model](08-delivery/execution-model.md) · [Roadmap tasks](08-delivery/roadmap-tasks.md) · [Task templates](08-delivery/task-template.md) |
 
 ## Rules for writing docs

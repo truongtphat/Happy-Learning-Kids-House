@@ -4,6 +4,10 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ## Highlights
 
+![World map with the five islands](docs/readme-media/world-map.webp)
+
+![Nunu the capybara, the guide](docs/readme-media/nunu.webp)
+
 - **World map → island → lesson.** Language and Math islands in the free MVP; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order.
 - **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
