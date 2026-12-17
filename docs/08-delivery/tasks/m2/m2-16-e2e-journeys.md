@@ -123,8 +123,13 @@ The spec above (don't run it; gate M2-TE runs it).
 Performance timing (M2-17), visual review (M2-21), Firefox/WebKit projects (later, when real iOS testing starts).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added Playwright E2E setup for apps/kids: config with phone, tablet and desktop projects, a solve helper, four journey tests (lesson completion with reload, offline play after prefetch, Vietnamese switch, horizontal-overflow check), the `e2e` script, tsconfig/vitest scoping, and an `e2e` CI job. Tests were not run (gate M2-TE).
+- **Files changed:** apps/kids/playwright.config.ts, apps/kids/e2e/solve.ts, apps/kids/e2e/journey.spec.ts, apps/kids/package.json (+ @playwright/test), apps/kids/tsconfig.json, apps/kids/vite.config.ts, .github/workflows/ci.yml, pnpm-lock.yaml.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter kids typecheck`: exit 0
+  - `pnpm --filter kids test`: 31 files, 152 tests pass; no e2e files picked up
+  - `pnpm --filter kids exec playwright test --list`: 12 tests (4 x 3 projects)
+  - `pnpm lint`: exit 0 (1 pre-existing warning in apps/kids/src/features/activities/shared/ItemPicture.tsx, outside owns, not touched)
+  - `pnpm format:check`: exit 0
+- **Deviations from the card:** Ran prettier and eslint --fix on the new files so they pass format and lint; the code matches the card otherwise.
+- **Notes for the next agent:** The solve helper and journey tests rely on UI labels (Start, Play, Check, Next, Back to the island, etc.) and the cache name dl-packs-v1 from the card. Verify these against the real UI during M2-TE. The ItemPicture.tsx react-refresh warning could be cleaned up in a separate change.

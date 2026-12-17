@@ -39,5 +39,10 @@ export default defineConfig({
       output: { entryFileNames: 'assets/entry-[hash].js' },
     },
   },
-  test: { environment: 'jsdom', globals: true, setupFiles: ['./vitest.setup.ts'] },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./vitest.setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
 });
