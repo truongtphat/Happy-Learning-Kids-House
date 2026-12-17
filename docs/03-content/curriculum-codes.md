@@ -71,3 +71,11 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 - Descriptions are short and original; they point at the official topic and do not copy it.
 - A lesson lists every code that applies, and at least one per framework where the framework covers it.
 - New codes follow the patterns above and are added here first, then to the catalog seed.
+
+## Sources
+
+Used to choose topics and codes (searched 2026-12-17). Only the first was read in full; none were copied.
+
+- Cambridge English, [Pre A1 Starters, A1 Movers and A2 Flyers wordlists (2025)](https://www.cambridgeenglish.org/Images/506166-starters-movers-flyers-word-list-2025.pdf): official Starters A–Z list, thematic topics, letters and numbers 1–20. Linked from the [Starters preparation page](https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/starters/preparation/).
+- Ministry of Education and Training, Circular 32/2018/TT-BGDĐT (GDPT 2018 Math), seen through the [Hoatieu mirror](https://hoatieu.vn/bieu-mau/chuong-trinh-giao-duc-pho-thong-mon-toan-1266): strand names only, the grade 1 text is paywalled.
+- Topic order for grade 1 math (numbers to 10, then adding and taking away within 10), as in teaching plans: [Hoatieu, Kết nối tri thức plan](https://hoatieu.vn/mau-phan-phoi-chuong-trinh-toan-lop-1-bo-sach-ket-noi-tri-thuc-voi-cuoc-song-202963), [Vietjack, Cánh diều lesson plans](https://vietjack.com/giao-an/giao-an-toan-lop-1-canh-dieu.jsp), [Vietjack, Chân trời sáng tạo lesson plans](https://vietjack.com/giao-an/giao-an-toan-lop-1-chan-troi.jsp). These are third-party sites, not ministry documents; no official 2026–2027 change to the content was found.
