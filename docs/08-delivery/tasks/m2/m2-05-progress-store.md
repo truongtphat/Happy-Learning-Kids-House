@@ -143,8 +143,8 @@ export function useLessonProgress(): { progress: Record<string, LessonProgress>;
 Syncing to the API (M3), child profiles (M3), using the store in screens (M2-06, M2-07, M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the local progress store under `apps/kids/src/features/progress/`: types, pure `mergeCompletion`, Dexie DB loaded only via dynamic import, store API (record event/completion, lesson progress, pending events, mark synced), `useLessonProgress` hook and the feature's public `index.ts`. Added `dexie` and `fake-indexeddb` to the kids app. Initial JS chunk is 120.88 kB gzipped (limit 150 kB); Dexie is not in the entry chunk.
+- **Files changed:** `apps/kids/src/features/progress/{progress-types.ts,merge.ts,merge.test.ts,db.ts,progress-store.ts,progress-store.test.ts,use-lesson-progress.ts,index.ts}`, `apps/kids/package.json`, `apps/kids/.size-limit.json`, `pnpm-lock.yaml`.
+- **Static checks + results:** `pnpm --filter kids typecheck` pass; `pnpm --filter kids build` pass; `pnpm --filter kids size` pass (120.88 kB / 150 kB); `pnpm lint` pass; `pnpm format:check` pass. Tests were written but not run, per the card.
+- **Deviations from the card:** `progress-store.test.ts` uses `pending[0]?.id` instead of `pending[0].id` to satisfy `strict` TypeScript (no assertion change). `eslint --fix` sorted imports and exports in the new feature files only.
+- **Notes for the next agent:** `recordCompletion` generates its `completed` event id and timestamp inside the transaction, so the stored event and the merged row share one `completedAt`. The `ProgressDatabase` class is exported from `db.ts` for tests only; the feature `index.ts` does not re-export it.
