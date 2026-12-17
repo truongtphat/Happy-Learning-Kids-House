@@ -23,30 +23,30 @@ Repo root, branch `milestone/m2`, every card in `depends_on` merged.
 ## Test commands (run in order; continue after a failure)
 | # | Command | Pass when |
 |---|---|---|
-| 1 | `pnpm install --frozen-lockfile` | exit 0 |
-| 2 | `pnpm --filter @dreamylearn/lesson-schema test` | all pass, **≥ 39 tests** |
-| 3 | `pnpm --filter @dreamylearn/lesson-schema typecheck` | exit 0 |
-| 4 | `pnpm --filter @dreamylearn/lesson-schema build` | prints `OK: wrote dist/lesson-pack.schema.json` |
-| 5 | `pnpm --filter kids exec vitest run src/features/lesson-player/scoring.test.ts src/features/audio/voice-resolver.test.ts src/shared/i18n/localize.test.ts` | all pass, **≥ 16 tests** |
-| 6 | `pnpm --filter @dreamylearn/content validate` | prints `OK: 6 lessons valid, catalog valid` |
-| 7 | `pnpm --filter @dreamylearn/content test` | all pass, **≥ 6 tests** |
-| 8 | `pnpm --filter @dreamylearn/content typecheck` | exit 0 |
-| 9 | `pnpm --filter @dreamylearn/content build-packs` | prints `OK: built 6 lesson packs (13 files)`; `apps/kids/public/packs/catalog.json` exists |
-| 10 | `git status --porcelain` | no output (generated packs are ignored) |
+| 1 | PASS | pnpm install --frozen-lockfile completed ("Done in 37.7s") |
+| 2 | PASS | 39 passed (39), 4 files |
+| 3 | PASS | tsc --noEmit exit 0 |
+| 4 | PASS | OK: wrote dist/lesson-pack.schema.json |
+| 5 | PASS | 16 passed (16), 3 files |
+| 6 | PASS | OK: 6 lessons valid, catalog valid |
+| 7 | PASS | 6 passed (6), 1 file |
+| 8 | PASS | tsc --noEmit exit 0 |
+| 9 | PASS | OK: built 6 lesson packs (13 files); apps/kids/public/packs/catalog.json exists |
+| 10 | PASS | no output |
 
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
-| 4 |  |  |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
-| 8 |  |  |
-| 9 |  |  |
-| 10 |  |  |
+| 1 | PASS | pnpm install --frozen-lockfile completed ("Done in 37.7s") |
+| 2 | PASS | 39 passed (39), 4 files |
+| 3 | PASS | tsc --noEmit exit 0 |
+| 4 | PASS | OK: wrote dist/lesson-pack.schema.json |
+| 5 | PASS | 16 passed (16), 3 files |
+| 6 | PASS | OK: 6 lessons valid, catalog valid |
+| 7 | PASS | 6 passed (6), 1 file |
+| 8 | PASS | tsc --noEmit exit 0 |
+| 9 | PASS | OK: built 6 lesson packs (13 files); apps/kids/public/packs/catalog.json exists |
+| 10 | PASS | no output |
 
 **Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
 
