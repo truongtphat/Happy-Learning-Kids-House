@@ -1,0 +1,62 @@
+using System.Threading.RateLimiting;
+using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Auth;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
+
+namespace DreamyLearn.Api.Features.StaffAuth;
+
+public static class StaffPolicies
+{
+    public const string ParentOnly = "ParentOnly";
+    public const string StaffOnly = "StaffOnly";
+    public const string StaffAdmin = "StaffAdmin";
+    public const string StaffAuthor = "StaffAuthor";
+    public const string StaffReviewer = "StaffReviewer";
+    public const string StaffLoginRateLimit = "staff-login";
+
+    private const int StaffLoginPermitsPerMinute = 5;
+
+    public static bool Allows(StaffRole role, string policy) => policy switch
+    {
+        StaffOnly => true,
+        StaffAdmin => role == StaffRole.Admin,
+        StaffAuthor => role is StaffRole.Admin or StaffRole.Author,
+        StaffReviewer => role is StaffRole.Admin or StaffRole.Reviewer,
+        _ => false,
+    };
+
+    // The default and fallback policies are "a parent", so a staff token cannot reach any endpoint that only says RequireAuthorization().
+    public static void Configure(AuthorizationOptions options)
+    {
+        var parentOnly = new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .RequireClaim(AccountClaims.Account, AccountClaims.ValueOf(AccountKind.Parent))
+            .Build();
+
+        options.DefaultPolicy = parentOnly;
+        options.FallbackPolicy = parentOnly;
+        options.AddPolicy(ParentOnly, parentOnly);
+        options.AddPolicy(StaffOnly, StaffPolicy(StaffOnly));
+        options.AddPolicy(StaffAdmin, StaffPolicy(StaffAdmin));
+        options.AddPolicy(StaffAuthor, StaffPolicy(StaffAuthor));
+        options.AddPolicy(StaffReviewer, StaffPolicy(StaffReviewer));
+    }
+
+    public static IServiceCollection AddStaffLoginRateLimit(this IServiceCollection services) =>
+        services.Configure<RateLimiterOptions>(options => options.AddPolicy<string>(StaffLoginRateLimit, context =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = StaffLoginPermitsPerMinute,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0,
+                })));
+
+    private static AuthorizationPolicy StaffPolicy(string policy) => new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .RequireClaim(AccountClaims.Account, AccountClaims.ValueOf(AccountKind.Staff))
+        .RequireAssertion(context => context.User.FindStaffRole() is { } role && Allows(role, policy))
+        .Build();
+}

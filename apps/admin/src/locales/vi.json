@@ -3,5 +3,274 @@
     "title": "DreamyLearn Studio",
     "empty": "Chưa có bài học. Công cụ soạn bài sẽ có ở giai đoạn sau.",
     "switchLanguage": "English"
+  },
+  "nav": {
+    "title": "DreamyLearn Studio",
+    "lessons": "Bài học",
+    "dashboard": "Bảng điều khiển",
+    "signOut": "Đăng xuất",
+    "switchLanguage": "English",
+    "loading": "Đang tải…",
+    "voices": "Giọng đọc",
+    "media": "Thư viện đa phương tiện"
+  },
+  "signIn": {
+    "title": "Đăng nhập nhân viên",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "submitting": "Đang đăng nhập…"
+  },
+  "errors": {
+    "invalid_credentials": "Email hoặc mật khẩu chưa đúng.",
+    "invalid_request": "Hãy kiểm tra email và mật khẩu, rồi thử lại.",
+    "rate_limited": "Thử quá nhiều lần. Hãy đợi một lát rồi thử lại.",
+    "offline": "Không có kết nối. Hãy kiểm tra mạng rồi thử lại.",
+    "generic": "Đã có lỗi xảy ra. Hãy thử lại.",
+    "unsupported_media": "Loại tệp này chưa được hỗ trợ. Dùng PNG, JPEG hoặc WebP cho ảnh; OGG, MP3 hoặc MP4 cho âm thanh.",
+    "file_too_large": "Tệp lớn hơn giới hạn ({{limit}}).",
+    "missing_file": "Hãy chọn tệp để tải lên.",
+    "invalid_kind": "Hãy chọn loại tệp hợp lệ.",
+    "invalid_locale": "Hãy chọn ngôn ngữ hợp lệ.",
+    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại."
+  },
+  "roles": {
+    "admin": "Quản trị viên",
+    "author": "Tác giả",
+    "reviewer": "Người duyệt"
+  },
+  "lessons": {
+    "title": "Bài học",
+    "loading": "Đang tải bài học…",
+    "empty": "Chưa có bài học.",
+    "noVersions": "Chưa có phiên bản",
+    "notPublished": "Chưa xuất bản",
+    "backToList": "Quay lại danh sách bài học",
+    "backToVersions": "Quay lại các phiên bản",
+    "previewButton": "Xem thử trong trình chơi",
+    "publishedVersion": "Phiên bản đã xuất bản",
+    "newDraft": "Tạo bản nháp mới",
+    "versionLabel": "Phiên bản {{version}}",
+    "contentLabel": "Nội dung bài học (JSON)",
+    "saveDraft": "Lưu bản nháp",
+    "noteLabel": "Ghi chú cho tác giả (bắt buộc khi yêu cầu sửa)",
+    "invalidJson": "Nội dung không phải JSON hợp lệ. Hãy sửa rồi lưu lại.",
+    "columns": {
+      "title": "Tiêu đề",
+      "level": "Cấp độ",
+      "published": "Đã xuất bản",
+      "latest": "Mới nhất"
+    },
+    "status": {
+      "draft": "Bản nháp",
+      "in_review": "Đang duyệt",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    },
+    "actions": {
+      "submitForReview": "Gửi duyệt",
+      "requestChanges": "Yêu cầu sửa",
+      "publish": "Duyệt và xuất bản",
+      "archive": "Lưu trữ"
+    },
+    "errors": {
+      "invalidTransition": "Lúc này chưa thể đổi trạng thái như vậy.",
+      "reviewerIsAuthor": "Người duyệt không thể xuất bản phiên bản do chính mình viết.",
+      "notDraft": "Chỉ có thể sửa bản nháp.",
+      "noteRequired": "Hãy thêm ghi chú cho tác giả.",
+      "invalidContent": "Nội dung phải là một đối tượng JSON.",
+      "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
+      "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
+      "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
+    }
+  },
+  "editor": {
+    "viMissing": "Thiếu tiếng Việt",
+    "unsupportedActivity": "Loại hoạt động này chưa có biểu mẫu. Hãy sửa trong chế độ JSON nâng cao.",
+    "unsavedWarning": "Bạn có thay đổi chưa lưu. Vẫn rời trang này?",
+    "submitBlocked": "Hãy sửa các lỗi trong mục Kiểm tra trước.",
+    "submitUnsaved": "Hãy lưu bản nháp trước khi gửi.",
+    "views": {
+      "form": "Chế độ biểu mẫu",
+      "json": "JSON nâng cao"
+    },
+    "metadata": {
+      "title": "Thông tin bài học"
+    },
+    "fields": {
+      "objective": "Mục tiêu",
+      "minutes": "Thời gian ước tính (phút)",
+      "stars": "Số sao",
+      "xp": "Điểm kinh nghiệm",
+      "curriculum": "Chương trình học",
+      "framework": "Khung chương trình",
+      "code": "Mã",
+      "addTag": "Thêm mã chương trình",
+      "removeTag": "Xóa mã",
+      "prompt": "Câu hỏi",
+      "hint": "Gợi ý",
+      "correct": "Phản hồi khi đúng",
+      "retry": "Phản hồi khi cần thử lại",
+      "enLabel": "{{label}} (tiếng Anh)",
+      "viLabel": "{{label}} (tiếng Việt)"
+    },
+    "frameworks": {
+      "cambridge-yle": "Cambridge YLE",
+      "vn-gdpt-2018": "GDPT Việt Nam 2018"
+    },
+    "activities": {
+      "title": "Hoạt động",
+      "empty": "Chưa có hoạt động nào. Thêm hoạt động đầu tiên bên dưới.",
+      "item": "Hoạt động {{number}}",
+      "addType": "Loại hoạt động",
+      "add": "Thêm hoạt động",
+      "moveUp": "Lên",
+      "moveDown": "Xuống",
+      "remove": "Xóa",
+      "confirmRemove": "Xóa hoạt động này?"
+    },
+    "activityTypes": {
+      "listen-and-pick": "Nghe và chọn",
+      "tap-choice": "Chạm để chọn đáp án",
+      "drag-match": "Nối cặp",
+      "count-objects": "Đếm vật",
+      "sequence": "Sắp xếp theo thứ tự"
+    },
+    "choice": {
+      "heading": "Lựa chọn",
+      "choiceNumber": "Lựa chọn {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "labelField": "Nội dung lựa chọn {{number}}",
+      "sameInBoth": "Giống nhau ở cả hai ngôn ngữ",
+      "translated": "Dịch riêng",
+      "symbol": "Biểu tượng (không bắt buộc)",
+      "symbolHelp": "Tối đa 8 ký tự, ví dụ một emoji.",
+      "hideLabel": "Ẩn chữ trên nút",
+      "image": "Đường dẫn hình ảnh (không bắt buộc)",
+      "imageHelp": "Hiện tại nhập đường dẫn tệp. Bộ chọn media sẽ có sau.",
+      "correct": "Đáp án đúng",
+      "add": "Thêm lựa chọn",
+      "remove": "Xóa lựa chọn {{number}}",
+      "limitHelp": "Dùng từ 2 đến 4 lựa chọn.",
+      "targetCaption": "Chú thích đáp án",
+      "audioLater": "Âm thanh sẽ được tạo hoặc tải lên sau.",
+      "audioFiles": "Tệp âm thanh hiện có",
+      "noAudioFiles": "Chưa có tệp âm thanh nào."
+    },
+    "count": {
+      "objectLabel": "Tên vật thể",
+      "count": "Số lượng vật thể",
+      "countHelp": "Từ 1 đến 10.",
+      "choices": "Các số lựa chọn",
+      "choiceNumber": "Số lựa chọn {{number}}",
+      "removeChoice": "Xóa số lựa chọn {{number}}",
+      "add": "Thêm số lựa chọn",
+      "choicesHelp": "Dùng từ 2 đến 4 số, từ 0 đến 20.",
+      "missingCount": "Các lựa chọn phải có {{count}}."
+    },
+    "validation": {
+      "title": "Kiểm tra",
+      "ok": "Không có lỗi nào.",
+      "goTo": "Đến hoạt động {{number}}"
+    },
+    "pairs": {
+      "heading": "Các cặp",
+      "pairNumber": "Cặp {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "itemLabel": "Nội dung cặp {{number}}",
+      "targetLabel": "Đích của cặp {{number}}",
+      "symbol": "Biểu tượng (không bắt buộc)",
+      "hideLabel": "Ẩn chữ trên nút",
+      "add": "Thêm cặp",
+      "remove": "Xóa cặp {{number}}",
+      "limitHelp": "Dùng từ 2 đến 4 cặp."
+    },
+    "sequence": {
+      "heading": "Thứ tự đúng",
+      "help": "Người chơi sẽ thấy các mục bị xáo trộn. Hãy sắp xếp đúng thứ tự từ đầu đến cuối tại đây.",
+      "position": "Vị trí {{number}}",
+      "idLabel": "Mã: {{id}}",
+      "itemLabel": "Nội dung mục {{number}}",
+      "moveUp": "Đưa mục {{number}} lên",
+      "moveDown": "Đưa mục {{number}} xuống",
+      "remove": "Xóa mục {{number}}",
+      "add": "Thêm mục",
+      "limitHelp": "Dùng từ 3 đến 5 mục."
+    }
+  },
+  "voices": {
+    "title": "Giọng đọc",
+    "loading": "Đang tải giọng đọc…",
+    "empty": "Chưa có giọng đọc nào.",
+    "readOnlyNote": "Bạn chỉ xem được giọng đọc. Chỉ quản trị viên mới được thay đổi.",
+    "newVoice": "Giọng đọc mới",
+    "edit": "Sửa",
+    "editNamed": "Sửa {{name}}",
+    "deactivate": "Tạm tắt",
+    "deactivateNamed": "Tạm tắt {{name}}",
+    "active": "Đang bật",
+    "inactive": "Đã tắt",
+    "save": "Lưu giọng đọc",
+    "saving": "Đang lưu…",
+    "cancel": "Hủy",
+    "providerVoiceHelp": "Giọng người thật không có mã giọng của nhà cung cấp.",
+    "providerVoiceRequiredHelp": "Bắt buộc với giọng đọc tổng hợp (TTS).",
+    "form": {
+      "newTitle": "Giọng đọc mới",
+      "editTitle": "Sửa giọng đọc"
+    },
+    "fields": {
+      "name": "Tên",
+      "locale": "Ngôn ngữ",
+      "kind": "Loại",
+      "providerVoice": "Mã giọng của nhà cung cấp",
+      "accent": "Giọng vùng miền"
+    },
+    "kinds": {
+      "human": "Giọng người",
+      "tts": "Đọc tổng hợp (TTS)"
+    },
+    "issues": {
+      "nameLength": "Tên dài từ 1 đến 60 ký tự.",
+      "providerVoiceRequired": "Giọng đọc tổng hợp cần có mã giọng của nhà cung cấp.",
+      "providerVoiceForbidden": "Giọng người không được có mã giọng của nhà cung cấp. Hãy xóa mã trước.",
+      "accentLength": "Giọng vùng miền tối đa 40 ký tự."
+    },
+    "columns": {
+      "name": "Tên",
+      "locale": "Ngôn ngữ",
+      "kind": "Loại",
+      "accent": "Giọng vùng miền",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    }
+  },
+  "media": {
+    "title": "Thư viện đa phương tiện",
+    "loading": "Đang tải tệp…",
+    "empty": "Chưa có tệp nào.",
+    "filters": {
+      "kind": "Loại",
+      "locale": "Ngôn ngữ",
+      "all": "Tất cả"
+    },
+    "kinds": {
+      "image": "Ảnh",
+      "audio": "Âm thanh"
+    },
+    "columns": {
+      "kind": "Loại",
+      "size": "Dung lượng",
+      "key": "Khóa lưu trữ"
+    },
+    "upload": {
+      "title": "Tải tệp lên",
+      "kind": "Loại",
+      "locale": "Ngôn ngữ",
+      "file": "Tệp",
+      "limit": "Dung lượng tối đa: {{limit}}.",
+      "submit": "Tải lên",
+      "submitting": "Đang tải lên…"
+    }
   }
 }

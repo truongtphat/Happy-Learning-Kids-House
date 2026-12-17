@@ -18,7 +18,7 @@ related:
 - **Phase:** **M3 API, accounts, sync, first deploy.** M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m3` (from `main`)
+- **Branch:** `milestone/m4` (from `main`; M3 is merged except M3-11 deploy and M3-12 review, waiting on M3-10)
 
 ## Milestones
 | Milestone | State |
@@ -28,7 +28,8 @@ related:
 | M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
-| M4–M7 | 📝 planned |
+| M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
+| M5–M7 | 📝 planned (M5-01 carded) |
 
 ## Next steps (in order)
 1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
@@ -40,6 +41,11 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-17: M5-01 done (curriculum codes). User decisions: GDPT grade 1 math codes stay `unverified`, the user checks them later (content is easy to update or remove). M3-10 (accounts) is parked until the user wants to set up CI/CD and deploy; do not chase it. Next: rich seed content for tests, then merge of `milestone/m4` to `main`.
+- 2026-12-17: M4 editor and TTS built and merged (M4-03 editor core, M4-15 and M4-16 template forms, M4-08 TTS service); gate M4-TD checks run by the orchestrator: admin 121 tests, API 220, kids and packages green, build, lint, format, security scan 4/4. Fixed after merge: TTS generator tests had no voices seeded; one validation-path expectation; a duplicate accessible name on the label-mode radio group. TTS only runs against fakes (503 `tts_not_configured`): the real provider and ffmpeg need the user's provider key (a later card). Still to card: M4-06 AI draft, M4-07 review and preview, M4-09 pack build and publish, then M4-11 security review and M4-10 milestone review. Image picker for activity forms is not built (image paths are typed by hand).
+- 2026-12-17: M4 admin screens built and merged (M4-12 shell + sign-in, M4-13 lessons, M4-14 voices and media); gate M4-TC checks run by the orchestrator: admin 60 tests, kids 179, build, lint, format, security scan 4/4 green. Fixed after merge: Lessons nav link, one unmocked call in a VersionScreen test. Open: the media list response has no `locale` (add it to the API, then the Locale column); voice error codes `invalid_voice`/`voice_exists`/`not_found` show the generic message; all admin VI strings are unreviewed machine text; the dashboard has its own language switch next to the header one. Next to card: M4-03 editor, M4-08 TTS, M4-06 AI draft, M4-07 review/preview, M4-09 pack build, then M4-11 security review. Not tried by hand yet: sign-in against a real API and the browser UI.
+- 2026-12-17: M4 wave 2 built and merged (M4-02 lessons, M4-04 media, M4-05 voices); gate M4-TB checks run by the orchestrator: API 210 tests, format, lint, api-client 4, security scan 4/4 all green. Open: `media_asset` has no `created_at` (list order relies on UUIDv7 ids; add a migration), archiving a version does not clear `CurrentPublishedVersion` (decide in M4-09), media integration tests leave files in `media-data` under the test bin, staff error-code strings belong to the admin app (M4-03 onward). Next: card the admin shell (staff login, routes, client) and M4-03 editor, M4-08 TTS.
+- 2026-12-17: M4-01 merged (104 API tests green). The gate-less run found that parent `/auth/refresh` accepted staff refresh tokens: fixed (parent lookups filter `AccountKind.Parent`). M4 wave 2 carded: M4-02 lessons, M4-04 media (local-disk `IMediaStorage`, R2 later), M4-05 voices, gate M4-TB. They all edit `Program.cs` and the generated client: merge one at a time and rerun `pnpm api:generate` after the last. For M4-11: refresh rows lost the parent FK; staff refresh logic duplicates the parent one.
 - 2026-12-17: M3-12 prep done: local gate green (lint, format, typecheck, kids 179, content 6, admin 3, API 78, kids JS 123.96 kB), cleanup applied, skill `api-feature` created (`release` waits for M3-11), M4 wave 1 carded (M4-01 staff auth; separate `account` claim so staff and parent tokens never mix). M3-12 stays open until M3-11 (deploy, needs M3-10) and the merge to `main`.
 - 2026-12-17: Local run checked by the user. Found that nothing loaded lessons into the API database (catalog empty, sync rejected every event as `unknown_lesson`): added `import-catalog` (`Features/Import`, idempotent, rejects duplicate lesson ids, 2 integration tests; see `infra/README.md`). M3-11 must run it after migrations.
 - 2026-12-17: M3-13 security review done (no critical/high; scanners 4/4 clean). Two medium items go to M3-11: keep the API port unpublished (forwarded headers are trusted) and pass `Jwt__SigningKey` + `Cors__AllowedOrigins` in compose; also set `AllowedHosts`. Report: `tasks/m3/m3-13-security-review.md`.

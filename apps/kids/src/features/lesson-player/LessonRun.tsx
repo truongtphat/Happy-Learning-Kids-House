@@ -16,9 +16,10 @@ import type { LoadedLesson } from './load-lesson';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
 
-export type LessonRunProps = LoadedLesson & { onExit: () => void };
+// persistProgress=false (lesson preview) plays the lesson without writing any progress.
+export type LessonRunProps = LoadedLesson & { onExit: () => void; persistProgress?: boolean };
 
-export function LessonRun({ lessonRef, pack, onExit }: LessonRunProps) {
+export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: LessonRunProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const uiLanguage: Language = i18n.language === 'vi' ? 'vi' : 'en';
@@ -44,13 +45,14 @@ export function LessonRun({ lessonRef, pack, onExit }: LessonRunProps) {
   const completionSaved = useRef(false);
 
   useEffect(() => {
+    if (!persistProgress) return;
     recordEvent({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
       type: 'started',
       payload: {},
     }).catch(() => undefined);
-  }, [pack.lessonId, lessonRef.version]);
+  }, [pack.lessonId, lessonRef.version, persistProgress]);
 
   useEffect(() => {
     if (activity && !template) dispatch({ type: 'skip' });
@@ -61,14 +63,14 @@ export function LessonRun({ lessonRef, pack, onExit }: LessonRunProps) {
   }, [activity, playAudio, uiLanguage]);
 
   useEffect(() => {
-    if (!state.finished || completionSaved.current) return;
+    if (!persistProgress || !state.finished || completionSaved.current) return;
     completionSaved.current = true;
     recordCompletion({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
       stars: score.stars,
     }).catch(() => undefined);
-  }, [state.finished, pack.lessonId, lessonRef.version, score.stars]);
+  }, [persistProgress, state.finished, pack.lessonId, lessonRef.version, score.stars]);
 
   if (state.finished) {
     return (
@@ -87,6 +89,7 @@ export function LessonRun({ lessonRef, pack, onExit }: LessonRunProps) {
     if (!activity || !template) return;
     const correct = template.isCorrect(activity, state.answer);
     dispatch({ type: 'check', correct });
+    if (!persistProgress) return;
     recordEvent({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,

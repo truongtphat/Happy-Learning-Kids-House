@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using DreamyLearn.Api.Data.Entities;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -30,12 +31,26 @@ public sealed class TokenService
         _signingCredentials = new SigningCredentials(new SymmetricSecurityKey(keyBytes), SecurityAlgorithms.HmacSha256);
     }
 
-    public string CreateAccessToken(Guid parentId, DateTimeOffset now)
+    public string CreateAccessToken(
+        Guid subjectId,
+        DateTimeOffset now,
+        AccountKind accountKind = AccountKind.Parent,
+        StaffRole? role = null)
     {
+        var claims = new List<Claim>
+        {
+            new(JwtRegisteredClaimNames.Sub, subjectId.ToString()),
+            new(AccountClaims.Account, AccountClaims.ValueOf(accountKind)),
+        };
+        if (role is { } staffRole)
+        {
+            claims.Add(new Claim(AccountClaims.Role, AccountClaims.ValueOf(staffRole)));
+        }
+
         var token = new JwtSecurityToken(
             issuer: _options.Issuer,
             audience: _options.Audience,
-            claims: [new Claim(JwtRegisteredClaimNames.Sub, parentId.ToString())],
+            claims: claims,
             notBefore: now.UtcDateTime,
             expires: now.AddMinutes(_options.AccessTokenMinutes).UtcDateTime,
             signingCredentials: _signingCredentials);

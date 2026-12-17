@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Starts API (5080), kids (5173) and admin (5174) against a throwaway database in the dev Postgres container.
+# Usage: start.sh <scratchpad dir>   Needs: docker container dreamylearn-dev-db, dotnet, pnpm, openssl.
+set -euo pipefail
+S="$1"; mkdir -p "$S"
+REPO="$(cd "$(dirname "$0")/../../../.." && pwd)"
+DB=dreamylearn_review
+PGU=$(docker exec dreamylearn-dev-db printenv POSTGRES_USER)
+PGP=$(docker exec dreamylearn-dev-db printenv POSTGRES_PASSWORD)
+docker exec dreamylearn-dev-db psql -U "$PGU" -d postgres -c "create database $DB" >/dev/null 2>&1 || true
+cat > "$S/env.sh" <<ENV
+export ASPNETCORE_ENVIRONMENT=Development
+export ConnectionStrings__Default="Host=127.0.0.1;Port=15433;Database=$DB;Username=$PGU;Password=$PGP"
+export Jwt__SigningKey="$(openssl rand -hex 32)"
+export Cors__AllowedOrigins__0=http://localhost:5173
+export Cors__AllowedOrigins__1=http://localhost:5174
+export Media__LocalRoot="$S/media"
+export ASPNETCORE_URLS=http://localhost:5080
+export STAFF_PASSWORD="Review-$(openssl rand -hex 6)-pw"
+ENV
+. "$S/env.sh"
+cd "$REPO"
+dotnet ef database update --project api/src/DreamyLearn.Api --connection "$ConnectionStrings__Default" >/dev/null
+dotnet run --project api/src/DreamyLearn.Api -- import-catalog "$REPO/content" >/dev/null
+dotnet run --project api/src/DreamyLearn.Api -- create-staff reviewer@example.com admin >/dev/null || true
+(dotnet run --project api/src/DreamyLearn.Api --no-launch-profile > "$S/api.log" 2>&1 &)
+pnpm --filter @dreamylearn/content build-packs >/dev/null
+(cd apps/kids && VITE_ADMIN_ORIGIN=http://localhost:5174 pnpm exec vite --port 5173 --strictPort > "$S/kids.log" 2>&1 &)
+(cd apps/admin && VITE_API_URL=http://localhost:5080 VITE_KIDS_ORIGIN=http://localhost:5173 pnpm exec vite --port 5174 --strictPort > "$S/admin.log" 2>&1 &)
+sleep 20
+curl -s localhost:5080/health; echo
+echo "kids http://localhost:5173  admin http://localhost:5174  staff reviewer@example.com / $STAFF_PASSWORD"

@@ -10,6 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@dreamylearn/api-client": "workspace:*",
+    "@dreamylearn/lesson-schema": "workspace:*",
     "@dreamylearn/ui": "workspace:*",
     "@fontsource/nunito": "^5.3.1",
     "i18next": "^27.2.13",

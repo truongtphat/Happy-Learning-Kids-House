@@ -5,12 +5,18 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
+using DreamyLearn.Api.Features.Drafting;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
+using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Packs;
+using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
+using DreamyLearn.Api.Features.Tts;
+using DreamyLearn.Api.Features.Voices;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +44,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
 });
 builder.Services.AddApiRateLimiting();
+builder.Services.AddStaffLoginRateLimit();
+builder.Services.AddDraftingRateLimit();
 
 var corsOrigins = CorsSettings.ResolveOrigins(
     builder.Configuration.GetSection(CorsOptions.SectionName).Get<CorsOptions>()?.AllowedOrigins,
@@ -68,8 +76,18 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
+builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
+builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();
+builder.Services.AddSingleton<ILessonDrafter, UnconfiguredLessonDrafter>();
+builder.Services.AddScoped<TtsGenerator>();
+builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
+builder.Services.AddScoped<PackBuilder>();
+builder.Services.AddScoped<CatalogPublisher>();
+builder.Services.AddScoped<LessonPublicationService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
+builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -88,14 +106,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
-builder.Services.AddAuthorization(options =>
-    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+builder.Services.AddAuthorization(StaffPolicies.Configure);
 
 var app = builder.Build();
 
 if (args is [CatalogImporter.Command, var contentDirectory])
 {
     return await ImportCommand.RunAsync(app.Services, contentDirectory);
+}
+
+if (args is [CreateStaffCommand.Name, var staffEmail, var staffRole])
+{
+    return await CreateStaffCommand.RunAsync(app.Services, staffEmail, staffRole);
 }
 
 app.UseForwardedHeaders();
@@ -119,8 +141,15 @@ if (app.Environment.IsDevelopment())
 app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
+app.MapStaffAuthEndpoints();
+app.MapLessonEndpoints();
+app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
+app.MapMediaEndpoints();
+app.MapTtsEndpoints();
+app.MapPackEndpoints();
+app.MapDraftingEndpoints();
 
 app.Run();
 return 0;

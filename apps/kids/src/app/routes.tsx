@@ -39,5 +39,12 @@ export const appRoutes: RouteObject[] = [
       return { Component: LessonPlayerScreen };
     },
   },
+  {
+    path: '/preview',
+    lazy: async () => {
+      const { PreviewScreen } = await import('../features/preview/PreviewScreen');
+      return { Component: PreviewScreen };
+    },
+  },
   { path: '*', element: <Navigate to="/" replace /> },
 ];

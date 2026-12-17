@@ -2,7 +2,7 @@
 category: content
 title: "Curriculum alignment"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 03-content/lesson-pack-format.md
   - 04-architecture/data-model.md
@@ -20,7 +20,7 @@ related:
 ## How tagging works
 - Each lesson carries a `curriculum` list (see [lesson pack format](lesson-pack-format.md)), stored in `curriculum_tag` / `lesson_curriculum` (see [data model](../04-architecture/data-model.md)).
 - Parents can later see progress per skill, e.g. "Grade 1 Math: counting to 10 ✓".
-- Tag codes (`code`) still need to be filled from the official documents: **TBD** before M5 content work.
+- Tag codes (`code`) are listed in [curriculum codes](curriculum-codes.md). Cambridge codes are verified; the GDPT math codes are `unverified` until checked against Circular 32/2018.
 
 ## MVP content (M5)
 - **Language Island, Level 1** (~10 lessons): letters A–Z, letter sounds, first words (Starters vocabulary: animals, colours, family, numbers).

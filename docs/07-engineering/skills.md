@@ -36,6 +36,7 @@ related:
 | `author-lesson` | Write and validate a lesson pack and its catalog entry (EN+VI, feedback, size budget) | uses `content` `validate` / `build-packs` | 2026-12-17 |
 | `perf-budget` | Check and fix the initial-JS, pack and 3G timing budgets | uses `pnpm --filter kids size`, `e2e/perf.spec.ts` | 2026-12-17 |
 | `api-feature` | Add a .NET API slice (endpoints, validation, per-parent authorization, rate limits, tests) and regenerate the TS client | uses `pnpm api:generate`, `dotnet test` | 2026-12-17 |
+| `run-local` | Start API, kids and admin locally with a seeded throwaway database for hand review | `scripts/start.sh`, `scripts/stop.sh` | 2026-12-17 |
 | `run-task` | Haiku builder: execute one build card, write its tests (not run), pass static checks, report, commit | – | 2026-12-15 |
 | `run-tests` | Haiku test runner: run a feature's test gate in order, report results in a fixed table, change no code | – | 2026-12-15 |
 

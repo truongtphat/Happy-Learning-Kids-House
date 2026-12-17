@@ -1,0 +1,124 @@
+import '../../shared/i18n/i18n';
+
+import { buildLessonPack } from '@dreamylearn/lesson-schema/testing';
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useSession } from '../session/session';
+import { getCurrentStaffId, getVersion, saveContent, transitionVersion } from './lessons-api';
+import { VersionScreen } from './VersionScreen';
+
+vi.mock('../session/session', () => ({ useSession: vi.fn() }));
+vi.mock('./lessons-api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./lessons-api')>()),
+  getVersion: vi.fn(),
+  getCurrentStaffId: vi.fn(),
+  saveContent: vi.fn(),
+  transitionVersion: vi.fn(),
+}));
+
+const STAFF_ID = 'staff-1';
+
+function version(status: string, authorId: string, content: unknown = { title: 'Counting' }) {
+  return {
+    version: 2,
+    status,
+    authorId,
+    reviewerId: null,
+    reviewNote: null,
+    publishedAt: null,
+    content,
+  };
+}
+
+function renderScreen() {
+  const router = createMemoryRouter(
+    [{ path: '/lessons/:lessonId/versions/:version', element: <VersionScreen /> }],
+    { initialEntries: ['/lessons/lesson-1/versions/2'] },
+  );
+  return render(<RouterProvider router={router} />);
+}
+
+function givenSession(
+  role: string,
+  status: string,
+  authorId: string,
+  content: unknown = { title: 'Counting' },
+) {
+  vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role });
+  vi.mocked(getCurrentStaffId).mockResolvedValue({ ok: true, data: STAFF_ID });
+  vi.mocked(getVersion).mockResolvedValue({
+    ok: true,
+    data: version(status, authorId, content) as never,
+  });
+}
+
+describe('VersionScreen', () => {
+  beforeEach(() => {
+    vi.mocked(getVersion).mockReset();
+    vi.mocked(getCurrentStaffId).mockReset();
+    vi.mocked(saveContent).mockReset();
+    vi.mocked(transitionVersion).mockReset();
+  });
+
+  it("shows only the buttons a reviewer may use on someone else's review", async () => {
+    givenSession('reviewer', 'in_review', 'other-author');
+    renderScreen();
+
+    expect(await screen.findByRole('button', { name: 'Approve and publish' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Request changes' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Submit for review' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Archive' })).not.toBeInTheDocument();
+  });
+
+  it('hides publishing from a reviewer who wrote the version', async () => {
+    givenSession('reviewer', 'in_review', STAFF_ID);
+    renderScreen();
+
+    await screen.findByRole('button', { name: 'Request changes' });
+    expect(screen.queryByRole('button', { name: 'Approve and publish' })).not.toBeInTheDocument();
+  });
+
+  it('requires a note before requesting changes', async () => {
+    givenSession('reviewer', 'in_review', 'other-author');
+    vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
+    renderScreen();
+
+    const requestChanges = await screen.findByRole('button', { name: 'Request changes' });
+    expect(requestChanges).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText(/Note for the author/), 'Add a hint');
+    expect(requestChanges).toBeEnabled();
+    await userEvent.click(requestChanges);
+
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'draft', 'Add a hint');
+  });
+
+  it('blocks saving content that is not valid JSON', async () => {
+    givenSession('author', 'draft', STAFF_ID);
+    renderScreen();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Advanced JSON' }));
+    fireEvent.change(screen.getByLabelText('Lesson content (JSON)'), {
+      target: { value: '{ not json' },
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'The content is not valid JSON. Fix it and save again.',
+    );
+    expect(screen.getByRole('button', { name: 'Save draft' })).toBeDisabled();
+    expect(saveContent).not.toHaveBeenCalled();
+  });
+
+  it('lets the author of a draft submit it for review', async () => {
+    givenSession('author', 'draft', STAFF_ID, buildLessonPack());
+    vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
+    renderScreen();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Submit for review' }));
+
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'in_review', undefined);
+  });
+});

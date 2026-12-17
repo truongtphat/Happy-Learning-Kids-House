@@ -48,10 +48,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.ToTable("refresh_token");
             entity.HasKey(token => token.Id);
             entity.HasIndex(token => token.TokenHash).IsUnique();
-            entity.HasOne<ParentAccount>()
-                .WithMany()
-                .HasForeignKey(token => token.ParentId)
-                .OnDelete(DeleteBehavior.Cascade);
+            entity.Property(token => token.AccountKind).HasConversion<string>().HasDefaultValue(AccountKind.Parent);
         });
 
         modelBuilder.Entity<ChildProfile>(entity =>

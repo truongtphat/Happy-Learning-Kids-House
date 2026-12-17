@@ -36,6 +36,11 @@
     "lessonLabel_one": "{{title}}, {{count}} trên 3 ngôi sao",
     "lessonLabel_other": "{{title}}, {{count}} trên 3 ngôi sao"
   },
+  "preview": {
+    "waiting": "Đang chờ bài học từ trình soạn…",
+    "banner": "Xem thử, không lưu gì cả",
+    "invalidTitle": "Chưa xem thử được bài học này. Sửa các lỗi sau rồi thử lại:"
+  },
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Kiểm tra",

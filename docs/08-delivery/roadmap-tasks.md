@@ -118,21 +118,30 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
 | M4-01 | Staff auth + roles (admin/author/reviewer) | 1 | M3-02 | H | [card](tasks/m4/m4-01-staff-auth.md) |
-| M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H |
-| M4-03 | Lesson editor: per-template forms, EN/VI fields, live schema validation | 3 | M4-02 | H |
-| M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H |
-| M4-05 | Voice catalog management | 2 | M4-01 | H |
-| M4-06 | AI draft: LLM → schema-validated lesson JSON (card includes prompt + validation flow, written by the main agent) | 4 | M4-03 | H |
-| M4-07 | Review flow + preview in the real player | 4 | M4-03 | H |
-| M4-08 | TTS job: generate missing audio → Opus → R2 | 3 | M4-05 | H |
-| M4-09 | Pack builder + publish (version bump, immutable paths) | 5 | M4-07, M4-08 | H |
-| M4-11 | **Security review (major):** staff roles, upload validation/re-encoding, R2 permissions, LLM output handling, no child data to AI | 6 | M4-01…M4-09 | M |
-| M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M |
+| M4-02 | Lesson list + versions + statuses | 2 | M4-01 | H | [card](tasks/m4/m4-02-lesson-versions.md) |
+| M4-TB | Feature B tests: lessons, voices and media API | 3 | M4-02, M4-04, M4-05 | H | [card](tasks/m4/m4-tb-lessons-voices-media-tests.md) |
+| M4-12 | Admin shell: staff sign-in, session, layout | 3 | M4-01 | H | [card](tasks/m4/m4-12-admin-shell.md) |
+| M4-13 | Admin lesson list and version workflow | 4 | M4-12, M4-02 | H | [card](tasks/m4/m4-13-admin-lessons.md) |
+| M4-14 | Admin voices and media library screens | 5 | M4-13, M4-04, M4-05 | H | [card](tasks/m4/m4-14-admin-voices-media.md) |
+| M4-TC | Feature C tests: admin shell and screens | 6 | M4-12, M4-13, M4-14 | H | [card](tasks/m4/m4-tc-admin-screens-tests.md) |
+| M4-03 | Lesson editor: per-template forms, EN/VI fields, live schema validation | 3 | M4-02 | H | [card](tasks/m4/m4-03-lesson-editor-core.md) |
+| M4-15 | Editor forms: tap-choice, listen-and-pick, count-objects | 7 | M4-03 | H | [card](tasks/m4/m4-15-editor-choice-forms.md) |
+| M4-16 | Editor forms: drag-match and sequence | 8 | M4-15 | H | [card](tasks/m4/m4-16-editor-pair-sequence-forms.md) |
+| M4-TD | Feature D tests: lesson editor | 9 | M4-03, M4-15, M4-16 | H | [card](tasks/m4/m4-td-editor-tests.md) |
+| M4-04 | Media upload to R2 (images, human audio) | 2 | M4-01 | H | [card](tasks/m4/m4-04-media-upload.md) |
+| M4-05 | Voice catalog management | 2 | M4-01 | H | [card](tasks/m4/m4-05-voice-catalog.md) |
+| M4-06 | AI draft: LLM → schema-validated lesson JSON (card includes prompt + validation flow, written by the main agent) | 4 | M4-03 | H | [card](tasks/m4/m4-06-ai-draft.md) |
+| M4-07 | Review flow + preview in the real player | 4 | M4-03 | H | [card](tasks/m4/m4-07-preview.md) |
+| M4-08 | TTS job: generate missing audio → Opus → R2 | 3 | M4-05 | H | [card](tasks/m4/m4-08-tts-generation.md) |
+| M4-09 | Pack builder + publish (version bump, immutable paths) | 5 | M4-07, M4-08 | H | [card](tasks/m4/m4-09-pack-builder.md) |
+| M4-TE | Feature F tests: AI draft, preview, pack publish | 10 | M4-06, M4-07, M4-09 | H | [card](tasks/m4/m4-te-publish-flow-tests.md) |
+| M4-11 | **Security review (major):** staff roles, upload validation/re-encoding, R2 permissions, LLM output handling, no child data to AI | 6 | M4-01…M4-09 | M | [card](tasks/m4/m4-11-security-review.md) |
+| M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M | [card](tasks/m4/m4-10-milestone-review.md) |
 
 ## M5: Content
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M5-01 | Curriculum tag codes from the official GDPT 2018 + Cambridge Starters documents | 1 | – | H |
+| M5-01 | Curriculum tag codes from the official GDPT 2018 + Cambridge Starters documents | 1 | – | H | [card](tasks/m5/m5-01-curriculum-codes.md) |
 | M5-02 | Lesson outlines: Language L1 (10) and Math L1 (10) | 2 | M5-01 | M |
 | M5-03 | Author lessons in batches of 3–4 (parallel, `author-lesson` skill) | 3 | M5-02, M4-09 | H |
 | M5-04 | Lesson art (`brand-art` skill) | 3 | M5-02 | U |
