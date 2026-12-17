@@ -55,8 +55,8 @@ Import `'../../../shared/i18n/i18n'` first. Base: `SAMPLE_ACTIVITIES['count-obje
 Typing a number (tiles only in the MVP), registering the template (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the `count-objects` template: `CountObjectsView` (objects row + `ChoiceGrid` number tiles), `countObjectsTemplate` registered via `registerTemplate`, the test file with the six listed tests (not run), and the folder `index.ts` export.
+- **Files changed:** `apps/kids/src/features/activities/count-objects/{CountObjectsView.tsx,count-objects-template.ts,count-objects.test.tsx,index.ts}`; this card.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0 · `pnpm lint` exit 0 (one pre-existing warning in `shared/ItemPicture.tsx`, not in scope) · `pnpm format:check` exit 0.
+- **Deviations from the card:** (1) The card's "rest as in TapChoiceView" could not be followed: `tap-choice` / M2-10 is not on `milestone/m2`, so `ChoiceGrid` is called directly with `result`, `language`, `assetUrl` and `stateLabels` (`t('lesson.correct')`, `t('lesson.tryAgain')`, existing keys). (2) For an object with no image or symbol, the name is rendered visibly only (no sr-only duplicate), so the "2 visible cube texts" test counts exactly the visible names. (3) The test file imports `SAMPLE_ACTIVITIES` from `@dreamylearn/lesson-schema/testing` (same as ChoiceGrid.test.tsx) and builds the view props inline rather than through an M2-10 helper.
+- **Notes for the next agent:** `ChoiceGrid` needs `language` for tile labels, which here is `contentLanguage` (numbers are not translated). The worktree needed `pnpm install --frozen-lockfile` before checks could run. Tests were not run, per the card; gate M2-TC runs them.
