@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-08 Lesson player core: template contract and session state"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
