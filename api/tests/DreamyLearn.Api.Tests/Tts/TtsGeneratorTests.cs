@@ -17,6 +17,8 @@ public sealed class TtsGeneratorTests(PostgresApiFactory factory) : IDisposable
     [Fact]
     public async Task GeneratesAssetsAndSkipsExistingOnSecondRun()
     {
+        await TtsTestData.SeedVoiceAsync(factory, "en");
+        await TtsTestData.SeedVoiceAsync(factory, "vi");
         var version = await TtsTestData.SeedVersionAsync(factory, TtsTestData.PromptContent);
         using var scope = factory.Services.CreateScope();
         var speech = new FakeTextToSpeech();
@@ -39,6 +41,8 @@ public sealed class TtsGeneratorTests(PostgresApiFactory factory) : IDisposable
     [Fact]
     public async Task ReportsFailingJobWhileOthersSucceed()
     {
+        await TtsTestData.SeedVoiceAsync(factory, "en");
+        await TtsTestData.SeedVoiceAsync(factory, "vi");
         var version = await TtsTestData.SeedVersionAsync(factory, TtsTestData.FailingContent);
         using var scope = factory.Services.CreateScope();
         var generator = CreateGenerator(scope, new FakeTextToSpeech());
