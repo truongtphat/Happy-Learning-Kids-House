@@ -1,6 +1,9 @@
 import type { RouteObject } from 'react-router';
 
 import { DashboardScreen } from '../features/dashboard/DashboardScreen';
+import { LessonDetailScreen } from '../features/lessons/LessonDetailScreen';
+import { LessonListScreen } from '../features/lessons/LessonListScreen';
+import { VersionScreen } from '../features/lessons/VersionScreen';
 import { SignInScreen } from '../features/session/SignInScreen';
 import { AppLayout } from './AppLayout';
 import { RequireStaff } from './RequireStaff';
@@ -15,6 +18,11 @@ export const appRoutes: RouteObject[] = [
         <AppLayout />
       </RequireStaff>
     ),
-    children: [{ index: true, element: <DashboardScreen /> }],
+    children: [
+      { index: true, element: <DashboardScreen /> },
+      { path: 'lessons', element: <LessonListScreen /> },
+      { path: 'lessons/:lessonId', element: <LessonDetailScreen /> },
+      { path: 'lessons/:lessonId/versions/:version', element: <VersionScreen /> },
+    ],
   },
 ];

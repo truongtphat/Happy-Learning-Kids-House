@@ -61,8 +61,15 @@ Staff see all lessons, open one to see its versions, create a draft, and move a 
 The structured editor (M4-03), preview (M4-07), AI draft (M4-06), pack publishing (M4-09), lesson creation.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** Staff lesson list, lesson detail (versions, "New draft"), and version screen (read-only JSON or draft textarea, role-based transition buttons, note for request-changes). Pure `availableActions` mirrors `LessonTransitions`. Tests written, not run (gate).
+- **Files changed:** `apps/admin/src/features/lessons/` (lesson-actions(.test).ts, lesson-hooks.ts, lesson-title.ts, lessons-api.ts, StatusBadge.tsx, LessonListScreen(.test).tsx, LessonDetailScreen(.test).tsx, VersionScreen(.test).tsx); `apps/admin/src/app/routes.tsx` (three routes under `RequireStaff`); `apps/admin/src/locales/en.json`, `vi.json` (`lessons.*`).
+- **Static checks + results:** `pnpm --filter admin typecheck` OK · `pnpm lint` 0 errors (1 pre-existing react-refresh warning in `apps/kids` ItemPicture.tsx) · `pnpm format:check` OK · `check_docs.py` OK (111 docs).
 - **Deviations from the card:**
+  - No "Lessons" entry in `apps/admin/src/app/AppLayout.tsx` `NAV_ITEMS` (file is outside `owns`). The screens are reachable only by URL `/lessons` until that entry is added.
+  - The caller's staff id (needed for `isAuthor`) is not in the session, which stores only the role. `lessons-api.ts` calls `GET /staff/me` once per version screen. The session file is unchanged.
+  - Lesson error codes (`invalid_transition`, `reviewer_is_author`, `not_draft`, `note_required`, ...) are mapped in `lessons-api.ts`. The shared `describeApiError` only knows auth codes, and `shared/` is outside `owns`.
+  - The version screen shows the textarea only for drafts the caller may edit; other versions get the read-only `<pre>` only.
 - **Notes for the next agent:**
+  - The list shows `levelId` raw: the list response has no level name.
+  - Request-changes and the other transitions send `note` as `null` unless the note is given; approve/publish/archive never send a note.
+  - Once the editor (M4-03) lands, replace the raw JSON textarea in `VersionScreen.tsx`.

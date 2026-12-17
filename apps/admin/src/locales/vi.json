@@ -29,5 +29,49 @@
     "admin": "Quản trị viên",
     "author": "Tác giả",
     "reviewer": "Người duyệt"
+  },
+  "lessons": {
+    "title": "Bài học",
+    "loading": "Đang tải bài học…",
+    "empty": "Chưa có bài học.",
+    "noVersions": "Chưa có phiên bản",
+    "notPublished": "Chưa xuất bản",
+    "backToList": "Quay lại danh sách bài học",
+    "backToVersions": "Quay lại các phiên bản",
+    "publishedVersion": "Phiên bản đã xuất bản",
+    "newDraft": "Tạo bản nháp mới",
+    "versionLabel": "Phiên bản {{version}}",
+    "contentLabel": "Nội dung bài học (JSON)",
+    "saveDraft": "Lưu bản nháp",
+    "noteLabel": "Ghi chú cho tác giả (bắt buộc khi yêu cầu sửa)",
+    "invalidJson": "Nội dung không phải JSON hợp lệ. Hãy sửa rồi lưu lại.",
+    "columns": {
+      "title": "Tiêu đề",
+      "level": "Cấp độ",
+      "published": "Đã xuất bản",
+      "latest": "Mới nhất"
+    },
+    "status": {
+      "draft": "Bản nháp",
+      "in_review": "Đang duyệt",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    },
+    "actions": {
+      "submitForReview": "Gửi duyệt",
+      "requestChanges": "Yêu cầu sửa",
+      "publish": "Duyệt và xuất bản",
+      "archive": "Lưu trữ"
+    },
+    "errors": {
+      "invalidTransition": "Lúc này chưa thể đổi trạng thái như vậy.",
+      "reviewerIsAuthor": "Người duyệt không thể xuất bản phiên bản do chính mình viết.",
+      "notDraft": "Chỉ có thể sửa bản nháp.",
+      "noteRequired": "Hãy thêm ghi chú cho tác giả.",
+      "invalidContent": "Nội dung phải là một đối tượng JSON.",
+      "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
+      "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
+      "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
+    }
   }
 }
