@@ -68,19 +68,19 @@
       "choices": [
         {
           "id": "c1",
-          "label": "pig",
-          "symbol": "🐷"
+          "label": "plane",
+          "symbol": "✈️"
         },
         {
           "id": "c2",
-          "label": "rabbit",
-          "symbol": "🐰",
+          "label": "robot",
+          "symbol": "🤖",
           "correct": true
         },
         {
           "id": "c3",
-          "label": "queen",
-          "symbol": "👑"
+          "label": "question",
+          "symbol": "❓"
         },
         {
           "id": "c4",

@@ -139,15 +139,29 @@ Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · lat
 | M4-10 | Milestone review + plan M5 cards | 7 | all M4 incl. M4-11 | M | [card](tasks/m4/m4-10-milestone-review.md) |
 
 ## M5: Content
+Scope: [lesson outline](../03-content/mvp-lesson-outline.md). The 26 seed lessons are polished, pictured and reviewed; 20 are the launch set.
+
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
 | M5-01 | Curriculum tag codes from the official GDPT 2018 + Cambridge Starters documents | 1 | – | H | [card](tasks/m5/m5-01-curriculum-codes.md) |
-| M5-02 | Lesson outlines: Language L1 (10) and Math L1 (10) | 2 | M5-01 | M |
-| M5-03 | Author lessons in batches of 3–4 (parallel, `author-lesson` skill) | 3 | M5-02, M4-09 | H |
-| M5-04 | Lesson art (`brand-art` skill) | 3 | M5-02 | U |
-| M5-05 | Human review of VI text + child-facing EN | 4 | M5-03 | U |
-| M5-06 | Publish all, smoke-test every lesson | 5 | M5-05 | H |
-| M5-07 | Security review (content: no external links/PII in lessons, media metadata) | 6 | M5-06 | M |
+| M5-02 | Lesson outline for Language and Math (launch set, content rules, art plan) | 2 | M5-01 | M | [card](tasks/m5/m5-02-lesson-outline.md) |
+| M5-08 | Admin image picker for activity forms | 2 | – | H | [card](tasks/m5/m5-08-image-picker.md) |
+| M5-09 | Art checklist script and art-slug helper | 2 | – | H | [card](tasks/m5/m5-09-art-needs-script.md) |
+| M5-10 | Polish Language lessons: letters and sounds | 3 | M5-02 | H | [card](tasks/m5/m5-10-author-letters-sounds.md) |
+| M5-11 | Polish Language lessons: first words | 3 | M5-02 | H | [card](tasks/m5/m5-11-author-first-words.md) |
+| M5-12 | Polish Math lessons: counting and comparing | 3 | M5-02 | H | [card](tasks/m5/m5-12-author-counting-comparing.md) |
+| M5-13 | Polish Math lessons: adding and taking away | 3 | M5-02 | H | [card](tasks/m5/m5-13-author-adding-taking-away.md) |
+| M5-14 | Apply finished art to lessons (script) | 3 | M5-09 | H | [card](tasks/m5/m5-14-apply-art-script.md) |
+| M5-TA | Gate B: image picker and art tooling | 4 | M5-08, M5-09, M5-14 | H | [card](tasks/m5/m5-ta-tooling-tests.md) |
+| M5-TB | Gate C: polished lessons | 4 | M5-10…M5-13 | H | [card](tasks/m5/m5-tb-content-tests.md) |
+| M5-15 | E2E: play every lesson to the end | 4 | M5-TB | H | [card](tasks/m5/m5-15-play-every-lesson-e2e.md) |
+| M5-04 | Lesson art (you, `brand-art` skill) | 5 | M5-09, M5-TB | U | [card](tasks/m5/m5-04-lesson-art.md) |
+| M5-05 | Human review of VI text + child-facing EN, verify GDPT codes | 5 | M5-TB | U | [card](tasks/m5/m5-05-human-review.md) |
+| M5-06 | Build packs and smoke-test every lesson (gate) | 6 | M5-04, M5-05, M5-14, M5-15 | H | [card](tasks/m5/m5-06-publish-and-smoke.md) |
+| M5-07 | Security review (content: no links/PII, art metadata) | 7 | M5-06 | M | [card](tasks/m5/m5-07-security-review.md) |
+| M5-16 | Milestone review, merge, plan M6 | 8 | M5-07 | M | [card](tasks/m5/m5-16-milestone-review.md) |
+
+Going live (import into the API, R2) waits for the deploy (M3-10, M3-11).
 
 ## M6: Parent area + polish
 | ID | Task | W | Depends on | Model |

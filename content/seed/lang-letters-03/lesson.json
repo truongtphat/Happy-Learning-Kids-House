@@ -73,14 +73,14 @@
         },
         {
           "id": "c2",
-          "label": "moon",
-          "symbol": "🌙",
+          "label": "monkey",
+          "symbol": "🐒",
           "correct": true
         },
         {
           "id": "c3",
-          "label": "lion",
-          "symbol": "🦁"
+          "label": "lamp",
+          "symbol": "💡"
         },
         {
           "id": "c4",

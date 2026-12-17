@@ -2,5 +2,27 @@
 
 DreamyLearn (working name): a bilingual, offline-first learning app for children aged 6–8, guided by Nunu the capybara.
 
+## Highlights
+
+- **World map → island → lesson.** Language and Math islands in the free MVP; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order.
+- **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
+- **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
+- **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
+- **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
+- **Parent area.** Optional accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard and settings are planned.
+- **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
+
+## AI factor
+
+AI speeds up the work, and a person stays in charge of what children see.
+
+- **AI-assisted lesson drafting.** The CMS asks an LLM for a draft lesson from a topic, island, level and activity types. The output is validated against the lesson schema, filtered (no links or markup) and never saved automatically; a human edits, reviews and publishes it.
+- **AI text-to-speech voices.** Missing audio is generated per voice and accent and converted to small Opus files; the kids app falls back from the preferred voice to another voice to plain text, so a missing file never breaks a lesson. Human-recorded voices can be added alongside.
+- **AI-generated art with manual cleanup.** Nunu the mascot, islands and icons start from AI image prompts and are reviewed and versioned by hand.
+- **Built with AI agents.** One developer works with Claude, Gemini and Codex under shared rules ([AGENTS.md](AGENTS.md)) and reusable skills.
+- **Child safety.** No child data is ever sent to an AI provider; AI only sees lesson text the staff entered.
+
+## Documentation
+
 - 📚 Documentation: [docs/README.md](docs/README.md)
 - 🤖 Rules for AI agents: [AGENTS.md](AGENTS.md)
