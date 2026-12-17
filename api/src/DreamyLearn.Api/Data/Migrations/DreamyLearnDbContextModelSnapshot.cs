@@ -524,6 +524,13 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<string>("AccountKind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Parent")
+                        .HasColumnName("account_kind");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
@@ -555,9 +562,6 @@ namespace DreamyLearn.Api.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_refresh_token");
-
-                    b.HasIndex("ParentId")
-                        .HasDatabaseName("ix_refresh_token_parent_id");
 
                     b.HasIndex("TokenHash")
                         .IsUnique()
@@ -815,16 +819,6 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_progress_event_lesson_lesson_id");
-                });
-
-            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RefreshToken", b =>
-                {
-                    b.HasOne("DreamyLearn.Api.Data.Entities.ParentAccount", null)
-                        .WithMany()
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_refresh_token_parent_account_parent_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
