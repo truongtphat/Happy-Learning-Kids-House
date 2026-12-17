@@ -28,7 +28,11 @@ export function ItemLabelField({ label, value, onChange, readOnly }: ItemLabelFi
 
   return (
     <div className="flex flex-col gap-2">
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-4 text-base">
+      <div
+        role="radiogroup"
+        aria-label={`${label}: ${t('editor.choice.sameInBoth')} / ${t('editor.choice.translated')}`}
+        className="flex flex-wrap gap-4 text-base"
+      >
         <label className="flex items-center gap-2">
           <input
             type="radio"
