@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-count-03",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Count one and two",
+    "vi": "Đếm số 1 và số 2"
+  },
+  "estimatedMinutes": 2,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-COUNT-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many apples?",
+        "vi": "Có mấy quả táo?"
+      },
+      "hint": {
+        "en": "Touch each one as you count.",
+        "vi": "Chạm vào từng cái khi đếm nhé."
+      },
+      "object": {
+        "label": {
+          "en": "apple",
+          "vi": "quả táo"
+        },
+        "symbol": "🍎"
+      },
+      "count": 1,
+      "choices": [1, 2],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many stars?",
+        "vi": "Có mấy ngôi sao?"
+      },
+      "object": {
+        "label": {
+          "en": "star",
+          "vi": "ngôi sao"
+        },
+        "symbol": "⭐"
+      },
+      "count": 2,
+      "choices": [1, 2, 3],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many fishs?",
+        "vi": "Có mấy con cá?"
+      },
+      "object": {
+        "label": {
+          "en": "fish",
+          "vi": "con cá"
+        },
+        "symbol": "🐟"
+      },
+      "count": 1,
+      "choices": [1, 2],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 10
+  }
+}

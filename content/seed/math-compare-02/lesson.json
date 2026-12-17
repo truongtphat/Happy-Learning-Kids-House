@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-compare-02",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Compare two numbers",
+    "vi": "So sánh hai số"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-COMPARE-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is bigger: 3 or 7?",
+        "vi": "Số nào lớn hơn: 3 hay 7?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "3"
+        },
+        {
+          "id": "c2",
+          "label": "7",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is smaller: 9 or 4?",
+        "vi": "Số nào bé hơn: 9 hay 4?"
+      },
+      "hint": {
+        "en": "The smaller number comes first when counting.",
+        "vi": "Số bé hơn đứng trước khi đếm."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "9"
+        },
+        {
+          "id": "c2",
+          "label": "4",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 5 __ 8",
+        "vi": "Dấu nào đúng: 5 __ 8"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">"
+        },
+        {
+          "id": "c2",
+          "label": "<",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "="
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 6 __ 6",
+        "vi": "Dấu nào đúng: 6 __ 6"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">"
+        },
+        {
+          "id": "c2",
+          "label": "<"
+        },
+        {
+          "id": "c3",
+          "label": "=",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 9 __ 2",
+        "vi": "Dấu nào đúng: 9 __ 2"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "<"
+        },
+        {
+          "id": "c3",
+          "label": "="
+        },
+        {
+          "id": "c4",
+          "label": "+"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-sub-02",
+  "island": "math",
+  "level": 3,
+  "objective": {
+    "en": "Take away within 10",
+    "vi": "Bớt trong phạm vi 10"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-SUB-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 10 - 4?",
+        "vi": "10 - 4 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "5"
+        },
+        {
+          "id": "c2",
+          "label": "6",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "7"
+        },
+        {
+          "id": "c4",
+          "label": "14"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 8 - 5?",
+        "vi": "8 - 5 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2"
+        },
+        {
+          "id": "c2",
+          "label": "3",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "4"
+        },
+        {
+          "id": "c4",
+          "label": "13"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 9 - 9?",
+        "vi": "9 - 9 bằng mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "0",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "1"
+        },
+        {
+          "id": "c3",
+          "label": "2"
+        },
+        {
+          "id": "c4",
+          "label": "18"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each take-away to its answer",
+        "vi": "Nối phép bớt với kết quả"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "6 - 2"
+          },
+          "target": {
+            "label": "4"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "7 - 3"
+          },
+          "target": {
+            "label": "4"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "9 - 5"
+          },
+          "target": {
+            "label": "4"
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "10 - 6"
+          },
+          "target": {
+            "label": "4"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the same as 5 + 2?",
+        "vi": "Phép nào có kết quả bằng 5 + 2?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "9 - 2",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "9 - 3"
+        },
+        {
+          "id": "c3",
+          "label": "9 - 4"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 2,
+    "xp": 30
+  }
+}

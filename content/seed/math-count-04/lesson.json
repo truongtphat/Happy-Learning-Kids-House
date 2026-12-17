@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-count-04",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Match numbers to groups",
+    "vi": "Nối số với nhóm đồ vật"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-RECOGNISE-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to its dots",
+        "vi": "Nối mỗi số với số chấm"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "2"
+          },
+          "target": {
+            "label": "2 dots",
+            "symbol": "••",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "3"
+          },
+          "target": {
+            "label": "3 dots",
+            "symbol": "•••",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "5"
+          },
+          "target": {
+            "label": "5 dots",
+            "symbol": "•••••",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to the animals",
+        "vi": "Nối mỗi số với nhóm con vật"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "1"
+          },
+          "target": {
+            "label": "1 duck",
+            "symbol": "🦆",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "2"
+          },
+          "target": {
+            "label": "2 ducks",
+            "symbol": "🦆🦆",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "3"
+          },
+          "target": {
+            "label": "3 ducks",
+            "symbol": "🦆🦆🦆",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "4"
+          },
+          "target": {
+            "label": "4 ducks",
+            "symbol": "🦆🦆🦆🦆",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is 6?",
+        "vi": "Đâu là số 6?"
+      },
+      "hint": {
+        "en": "6 comes after 5.",
+        "vi": "Số 6 đứng sau số 5."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "9"
+        },
+        {
+          "id": "c2",
+          "label": "6",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "8"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

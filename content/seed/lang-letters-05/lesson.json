@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-letters-05",
+  "island": "language",
+  "level": 1,
+  "objective": {
+    "en": "Know the letters U to Z",
+    "vi": "Nhận biết các chữ U đến Z"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-ALPHABET"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the letter you hear",
+        "vi": "Chạm vào chữ con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "Z",
+        "vi": "Z"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "U"
+        },
+        {
+          "id": "c2",
+          "label": "Z",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match big and small letters",
+        "vi": "Nối chữ hoa với chữ thường"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "U"
+          },
+          "target": {
+            "label": "u"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "V"
+          },
+          "target": {
+            "label": "v"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "W"
+          },
+          "target": {
+            "label": "w"
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "Y"
+          },
+          "target": {
+            "label": "y"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Sắp xếp các chữ cái theo thứ tự"
+      },
+      "hint": {
+        "en": "It goes U, V, W...",
+        "vi": "Thứ tự là U, V, W..."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "U"
+        },
+        {
+          "id": "s2",
+          "label": "V"
+        },
+        {
+          "id": "s3",
+          "label": "W"
+        },
+        {
+          "id": "s4",
+          "label": "X"
+        },
+        {
+          "id": "s5",
+          "label": "Y"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which word starts with Z?",
+        "vi": "Từ nào bắt đầu bằng chữ Z?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "van",
+          "symbol": "🚐"
+        },
+        {
+          "id": "c2",
+          "label": "zebra",
+          "symbol": "🦓",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "whale",
+          "symbol": "🐋"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which letter is the last one?",
+        "vi": "Chữ cái nào đứng cuối cùng?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "X"
+        },
+        {
+          "id": "c2",
+          "label": "Y"
+        },
+        {
+          "id": "c3",
+          "label": "Z",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a6",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which letter comes before Z?",
+        "vi": "Chữ nào đứng trước chữ Z?"
+      },
+      "hint": {
+        "en": "Count back from Z.",
+        "vi": "Con đếm lùi từ chữ Z nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Y",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "W"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 2,
+    "xp": 30
+  }
+}

@@ -51,6 +51,7 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | `GDPT-M1-NUM-COMPARE-10` | Compare numbers up to 10: more, fewer, equal (>, <, =) | So sánh các số trong phạm vi 10 | Comparing | unverified |
 | `GDPT-M1-NUM-ORDER-10` | Put numbers up to 10 in order | Sắp xếp thứ tự các số trong phạm vi 10 | Comparing (optional) | unverified |
 | `GDPT-M1-ADD-10` | Addition within 10 | Phép cộng trong phạm vi 10 | Simple addition | unverified |
+| `GDPT-M1-SUB-10` | Subtraction within 10 (take away) | Phép trừ trong phạm vi 10 | Taking away | unverified |
 
 ## Coverage of Level 1 topics
 
@@ -63,6 +64,7 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | Math: comparing (more/less) | `GDPT-M1-NUM-COMPARE-10` |
 | Math: number recognition | `GDPT-M1-NUM-RECOGNISE-10` |
 | Math: simple addition within 10 | `GDPT-M1-ADD-10` |
+| Math: taking away within 10 (extra) | `GDPT-M1-SUB-10` |
 
 ## Rules
 
