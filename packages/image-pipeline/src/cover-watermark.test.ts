@@ -5,7 +5,7 @@ import { coverWatermark, watermarkBox } from './cover-watermark';
 
 describe('cover-watermark', () => {
   it('box is the bottom-right square', () => {
-    expect(watermarkBox(2000, 1000)).toEqual({ left: 1910, top: 910, width: 90, height: 90 });
+    expect(watermarkBox(2000, 1000)).toEqual({ left: 1880, top: 880, width: 120, height: 120 });
   });
 
   it('covers a corner mark with the background', async () => {

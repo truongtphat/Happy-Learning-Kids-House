@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-23 World map and island art in the app"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -33,7 +33,7 @@ Turn the approved M1-03 masters (`docs/02-brand/assets/world-map-v1.png`, `islan
 | `apps/kids/vite.config.ts` | Offline caching for `/art/` |
 
 ## Steps
-1. **`cover-watermark.ts`**: the sparkle sits inside the bottom-right square whose side is 9% of the shorter image side. Copy the same-size patch just **left** of that square, mirror it horizontally (so its edge matches the pixels next to it) and paste it over the square.
+1. **`cover-watermark.ts`**: the sparkle sits inside the bottom-right square whose side is 12% of the shorter image side. Copy the same-size patch just **left** of that square, mirror it horizontally (so its edge matches the pixels next to it) and paste it over the square.
 ```ts
 import sharp from 'sharp';
 

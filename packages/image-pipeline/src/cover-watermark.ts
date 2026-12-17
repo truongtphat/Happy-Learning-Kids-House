@@ -2,7 +2,7 @@ import sharp from 'sharp';
 
 export type Box = { left: number; top: number; width: number; height: number };
 
-const WATERMARK_SHARE = 0.09;
+const WATERMARK_SHARE = 0.12;
 
 export function watermarkBox(width: number, height: number): Box {
   const size = Math.round(Math.min(width, height) * WATERMARK_SHARE);
