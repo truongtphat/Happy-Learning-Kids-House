@@ -137,8 +137,8 @@ and pass a `createAudio` and an `assetUrl` that are created once per test (outsi
 Voice settings UI and "prefer a human voice" (M3), AAC fallback selection (M4), using the hook in the player (M2-24).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added `voice-catalog.ts` (MVP voices, default per language), `use-audio.ts` (`useAudio` hook returning `play`, `stop`, `playing`; falls back to text on missing audio, load error or blocked autoplay) with tests, and the feature `index.ts` public API.
+- **Files changed:** `apps/kids/src/features/audio/voice-catalog.ts`, `use-audio.ts`, `use-audio.test.ts`, `index.ts`; this card's Report section.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (after `eslint --fix` sorted the `index.ts` exports); `pnpm format:check` exit 0. Tests not run (gate M2-TB).
+- **Deviations from the card:** none.
+- **Notes for the next agent:** The `useEffect` cleanup keeps the card's form (`useEffect(() => () => audioRef.current?.pause(), [])`). Lint accepts it. Capturing the ref value at mount would be wrong because the element is created lazily in `play`.
