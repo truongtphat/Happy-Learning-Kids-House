@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-15 E2E: play every lesson to the end"
-status: todo
+status: in-progress
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
