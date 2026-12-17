@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-04 Palette contrast check"
-status: todo
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 related:
   - 08-delivery/roadmap-tasks.md
   - 02-brand/color-and-eye-comfort.md
@@ -150,8 +150,16 @@ Put `// @vitest-environment node` as the first line of both test files. Read `th
 Changing any color in `theme.css` (if a pair fails, stop and report it).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the WCAG contrast math, the promised pair list, a `contrast` report command and the tests from the card. The report passes all 17 pairs against the current `theme.css`, so no color was changed. Tests were written but not run (gate M1-TA runs them).
+- **Files changed:** `packages/ui/src/contrast/contrast.ts`, `packages/ui/src/contrast/contrast-pairs.ts`, `packages/ui/src/contrast/contrast.test.ts`, `packages/ui/src/contrast/theme-contrast.test.ts`, `packages/ui/scripts/contrast-report.ts`, `packages/ui/package.json` (tsx, @types/node, `contrast` script), `packages/ui/tsconfig.json`, `pnpm-lock.yaml`, `.claude/skills/ux-review/SKILL.md`.
 - **Static checks + results:**
+  - `pnpm install`: exit 0
+  - `pnpm --filter @dreamylearn/ui typecheck`: exit 0 (after the deviation below)
+  - `pnpm --filter @dreamylearn/ui contrast`: `All 17 pairs pass`, exit 0
+  - `pnpm lint`: exit 0 (after `eslint --fix` on the three new files, import order only)
+  - `pnpm format:check`: exit 0 (after `prettier --write` on the new files only)
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - `contrast.ts`: `readThemeColors` and `contrastRatio` were rewritten to satisfy `noUncheckedIndexedAccess` (`Math.max`/`Math.min` instead of sort-and-destructure; default `''` on regex groups). Same results.
+  - `theme-contrast.test.ts`: the `ink on paper` lookup uses `.find(...)` with `inkOnPaper?.ratio`, for the same reason.
+  - Lint and format fixes were applied to the new files only (`eslint --fix`, `prettier --write`); no file outside `owns` changed.
+- **Notes for the next agent:** The `contrast` script prints its table for the ux-review skill. Nothing from `src/contrast` is exported from `src/index.ts`, as the card requires.

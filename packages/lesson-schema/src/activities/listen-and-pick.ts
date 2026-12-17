@@ -2,19 +2,15 @@ import { z } from 'zod';
 
 import { audioSlotSchema } from '../audio';
 import { localizedTextSchema } from '../localized-text';
+import { activityBaseShape } from './base';
 import { choiceSchema } from './choice';
 
 export const listenAndPickSchema = z.object({
-  id: z.string().min(1),
+  ...activityBaseShape,
   type: z.literal('listen-and-pick'),
-  prompt: localizedTextSchema,
-  promptAudio: audioSlotSchema.optional(),
   targetAudio: audioSlotSchema,
+  targetCaption: localizedTextSchema,
   choices: z.array(choiceSchema).min(2).max(4),
-  feedback: z.object({
-    correct: localizedTextSchema,
-    retry: localizedTextSchema,
-  }),
 });
 
 export type ListenAndPickActivity = z.infer<typeof listenAndPickSchema>;

@@ -2,7 +2,7 @@
 category: architecture
 title: "Tech stack & repo layout"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 04-architecture/overview.md
   - 04-architecture/hosting.md
@@ -24,7 +24,7 @@ related:
 | Styling | Tailwind CSS + design tokens | Palette and typography from the session summary |
 | Motion | CSS first; `motion` lazy-loaded only for celebrations | Keeps the bundle small |
 | i18n | i18next (`en` default, `vi`) | No hard-coded UI strings |
-| Fonts | Fredoka + Nunito, self-hosted, Latin + Vietnamese subsets | No Google Fonts calls; Vietnamese diacritics render correctly |
+| Fonts | Baloo 2 + Nunito, self-hosted, Latin + Vietnamese subsets | No Google Fonts calls; Vietnamese diacritics render correctly |
 
 - The admin CMS is a separate SPA: desktop-first, **not** offline-cached and never bundled into the kids app.
 - **Why not Next.js:** the kids app sits behind a login and must work offline, which suits a client-side PWA. SEO matters only for a public landing page, which can be a simple static page.

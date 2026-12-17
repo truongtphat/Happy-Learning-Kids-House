@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M1-08 Security review"
-status: todo
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 related:
   - 05-policies/security.md
   - 08-delivery/roadmap-tasks.md
@@ -31,10 +31,10 @@ Confirm M1 added no secrets, no vulnerable dependencies, and no leaky image meta
 3. Add a review row to the log in `docs/05-policies/security.md`.
 
 ## Acceptance criteria
-- [ ] `security_scan.py` prints `OK`
-- [ ] No critical/high findings open
-- [ ] Review row added
+- [x] `security_scan.py` prints `OK`
+- [x] No critical/high findings open
+- [x] Review row added
 
 ## Report (filled in by the reviewer)
-- **Summary:**
-- **Findings (severity → status):**
+- **Summary:** M1 is secure. `security_scan.py`: OK, 4/4 scanners clean (tracked secret files, gitleaks over files and full history, pnpm audit high+, dotnet vulnerable packages), so the new `sharp` and `tsx` dependencies pass. `@dreamylearn/image-pipeline` is imported by no app. Pipeline output carries no EXIF (M1-TA #6 and the `strips metadata` test). `nunu-character-sheet-v1.png` and both PWA icons have no EXIF, XMP, IPTC or comments. Kids app and UI package source contain no URLs, `fetch`, XHR or `dangerouslySetInnerHTML`.
+- **Findings (severity → status):** none.

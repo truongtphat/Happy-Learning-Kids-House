@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-letters-02",
+  "island": "language",
+  "level": 1,
+  "objective": {
+    "en": "Recognize letters F to J",
+    "vi": "Nhận biết chữ F đến J"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "alphabet"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the letter F?",
+        "vi": "Đâu là chữ F?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "E"
+        },
+        {
+          "id": "c2",
+          "label": "F",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "P"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the letter you hear",
+        "vi": "Chạm vào chữ con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "G",
+        "vi": "G"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "G",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "C"
+        },
+        {
+          "id": "c3",
+          "label": "J"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the letter H?",
+        "vi": "Đâu là chữ H?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "H",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "N"
+        },
+        {
+          "id": "c3",
+          "label": "K"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Xếp các chữ theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "i1",
+          "label": "F"
+        },
+        {
+          "id": "i2",
+          "label": "G"
+        },
+        {
+          "id": "i3",
+          "label": "H"
+        },
+        {
+          "id": "i4",
+          "label": "I"
+        },
+        {
+          "id": "i5",
+          "label": "J"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the big and small letters",
+        "vi": "Nối chữ hoa với chữ thường"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "F"
+          },
+          "target": {
+            "label": "f"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "H"
+          },
+          "target": {
+            "label": "h"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "J"
+          },
+          "target": {
+            "label": "j"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

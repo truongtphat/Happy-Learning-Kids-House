@@ -2,6 +2,74 @@
   "welcome": {
     "title": "Hello, Explorer!",
     "subtitle": "Ready to learn and play?",
-    "switchLanguage": "Tiếng Việt"
+    "switchLanguage": "Tiếng Việt",
+    "start": "Start"
+  },
+  "common": {
+    "backToMap": "Back to the map",
+    "retry": "Try again"
+  },
+  "nav": {
+    "home": "Home",
+    "back": "Back"
+  },
+  "map": {
+    "title": "Your world",
+    "artLabel": "Map of the islands",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "comingSoon": "Coming soon!",
+    "loadError": "We couldn't open the map. Let's try again."
+  },
+  "islands": {
+    "language": "Language",
+    "math": "Math",
+    "science": "Science",
+    "logic": "Logic",
+    "stories": "Stories"
+  },
+  "island": {
+    "notFound": "Let's go back and pick an island.",
+    "play": "Play",
+    "youAreHere": "You are here",
+    "lessonLabel_one": "{{title}}, {{count}} of 3 stars",
+    "lessonLabel_other": "{{title}}, {{count}} of 3 stars"
+  },
+  "lesson": {
+    "nunuLabel": "Nunu",
+    "check": "Check",
+    "next": "Next",
+    "correct": "Correct",
+    "tryAgain": "Try again",
+    "listen": "Listen",
+    "hint": "Hint",
+    "progress": "{{current}} of {{total}}",
+    "loading": "Getting your lesson ready…",
+    "loadError": "We couldn't open this lesson. Let's go back to the map.",
+    "nunuHappy": "Nunu is happy",
+    "nunuThinking": "Nunu is thinking"
+  },
+  "activities": {
+    "caption": "You hear: {{text}}",
+    "dragHelp": "Drag or tap a picture, then tap where it goes.",
+    "placedOn": "{{item}}, on {{target}}",
+    "sequenceHelp": "Tap the pictures in order.",
+    "slot": "Place {{number}}",
+    "emptySlot": "Empty",
+    "takeBack": "Take back {{item}}"
+  },
+  "completion": {
+    "title": "You did it!",
+    "stars_one": "{{count}} of {{max}} stars",
+    "stars_other": "{{count}} of {{max}} stars",
+    "continue": "Back to the island",
+    "nunuLabel": "Nunu is clapping"
+  },
+  "break": {
+    "title": "Let's rest our eyes!",
+    "message": "Look at something far away while Nunu rests.",
+    "resting": "Resting…",
+    "continue": "Keep playing",
+    "nunuLabel": "Nunu is resting"
   }
 }

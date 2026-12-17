@@ -25,3 +25,6 @@ TestResults/
 playwright-report/
 test-results/
 .claude/worktrees/
+
+# generated
+apps/kids/public/packs/

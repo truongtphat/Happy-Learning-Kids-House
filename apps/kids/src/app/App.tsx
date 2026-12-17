@@ -1,9 +1,15 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
-import { WelcomeScreen } from '../features/welcome/WelcomeScreen';
+import { BreakReminder } from '../features/eye-health';
+import { appRoutes } from './routes';
 
-const router = createBrowserRouter([{ path: '/', element: <WelcomeScreen /> }]);
+const router = createBrowserRouter(appRoutes);
 
 export function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <BreakReminder />
+    </>
+  );
 }

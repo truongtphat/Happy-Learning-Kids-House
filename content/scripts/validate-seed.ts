@@ -1,20 +1,96 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { validateLessonPack } from '@dreamylearn/lesson-schema';
+import { validateCatalog, validateLessonPack } from '@dreamylearn/lesson-schema';
 
-const SEED_DIR = join(import.meta.dirname, '..', 'seed');
-const lessonFolders = readdirSync(SEED_DIR, { withFileTypes: true }).filter((entry) =>
-  entry.isDirectory(),
-);
-let failures = 0;
-for (const folder of lessonFolders) {
-  const file = join(SEED_DIR, folder.name, 'lesson.json');
-  const result = validateLessonPack(JSON.parse(readFileSync(file, 'utf8')));
-  if (!result.ok) {
-    failures += 1;
-    console.error(`✗ ${folder.name}\n  ${result.errors.join('\n  ')}`);
+const CONTENT_DIR = join(import.meta.dirname, '..');
+const SEED_DIR = join(CONTENT_DIR, 'seed');
+const CATALOG_FILE = join(CONTENT_DIR, 'catalog.json');
+const MAX_LESSON_BYTES = 800 * 1024;
+const MAX_ESTIMATED_MINUTES = 5;
+const MIN_ACTIVITIES = 3;
+const MAX_ACTIVITIES = 6;
+
+function loadJson(file: string, problems: string[]): unknown {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (error) {
+    problems.push(`✗ ${file}: ${(error as Error).message}`);
+    return undefined;
   }
 }
-if (failures > 0) process.exit(1);
-console.log(`OK: ${lessonFolders.length} lessons valid`);
+
+function checkLesson(lessonId: string, catalogIsland: string, problems: string[]): void {
+  const file = join(SEED_DIR, lessonId, 'lesson.json');
+  if (!existsSync(file)) {
+    problems.push(`✗ ${lessonId}: missing seed/${lessonId}/lesson.json`);
+    return;
+  }
+  if (statSync(file).size > MAX_LESSON_BYTES) {
+    problems.push(`✗ ${lessonId}: lesson.json is over 800 KB`);
+  }
+  const json = loadJson(file, problems);
+  if (json === undefined) return;
+
+  const result = validateLessonPack(json);
+  if (!result.ok) {
+    problems.push(...result.errors.map((error) => `✗ ${lessonId}: ${error}`));
+    return;
+  }
+  const pack = result.value;
+  if (pack.lessonId !== lessonId) {
+    problems.push(`✗ ${lessonId}: lessonId is "${pack.lessonId}"`);
+  }
+  if (pack.island !== catalogIsland) {
+    problems.push(`✗ ${lessonId}: island is "${pack.island}", catalog says "${catalogIsland}"`);
+  }
+  if (pack.estimatedMinutes > MAX_ESTIMATED_MINUTES) {
+    problems.push(
+      `✗ ${lessonId}: estimatedMinutes ${pack.estimatedMinutes} is over ${MAX_ESTIMATED_MINUTES}`,
+    );
+  }
+  const activityCount = pack.activities.length;
+  if (activityCount < MIN_ACTIVITIES || activityCount > MAX_ACTIVITIES) {
+    problems.push(
+      `✗ ${lessonId}: has ${activityCount} activities, needs ${MIN_ACTIVITIES} to ${MAX_ACTIVITIES}`,
+    );
+  }
+}
+
+const problems: string[] = [];
+const catalogJson = loadJson(CATALOG_FILE, problems);
+const catalogResult = catalogJson === undefined ? undefined : validateCatalog(catalogJson);
+
+if (catalogResult && !catalogResult.ok) {
+  problems.push(...catalogResult.errors.map((error) => `✗ catalog.json: ${error}`));
+}
+
+if (catalogResult?.ok) {
+  const catalogLessons = catalogResult.value.islands.flatMap((island) =>
+    island.levels.flatMap((level) =>
+      level.lessons.map((lesson) => ({ lessonId: lesson.lessonId, island: island.id })),
+    ),
+  );
+  for (const lesson of catalogLessons) {
+    checkLesson(lesson.lessonId, lesson.island, problems);
+  }
+
+  const catalogIds = new Set(catalogLessons.map((lesson) => lesson.lessonId));
+  const seedFolders = readdirSync(SEED_DIR, { withFileTypes: true }).filter((entry) =>
+    entry.isDirectory(),
+  );
+  for (const folder of seedFolders) {
+    if (!catalogIds.has(folder.name)) {
+      problems.push(`✗ seed/${folder.name}: not listed in catalog.json`);
+    }
+  }
+
+  if (problems.length === 0) {
+    console.log(`OK: ${catalogLessons.length} lessons valid, catalog valid`);
+  }
+}
+
+if (problems.length > 0) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}

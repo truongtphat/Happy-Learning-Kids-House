@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -75,4 +75,53 @@ Colors: art must follow the calm palette in [color & eye comfort](color-and-eye-
 3. **The bird changes.** In the thumbs-up pose it has a green belly; elsewhere it is blue and white. Keep it identical everywhere. Prompt addition: *"the same small soft blue-gray bird with a white belly in every pose"*.
 4. **The backpack changes in the sleeping pose** (different straps, extra grey/green pouch). Prompt addition: *"identical dusty-blue backpack in every pose"*.
 
-**Next step:** generate v2 with the starter prompt plus the additions above, then save it as `assets/nunu-character-sheet-v2.png` and add a new section here.
+**Next step:** done, see v2.
+
+### v2: `assets/nunu-character-sheet-v2.png` (2026-12-16, AI-generated; approved)
+![Nunu character sheet v2](assets/nunu-character-sheet-v2.png)
+
+**Prompt:** the starter prompt plus all v1 fixes, a 3×3 grid layout, "at most 4 main hues" and "no text, no letters, no symbols, no question marks, no zzz, no sparkles". Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, bright yellow, sky blue, text, letters, symbols, pure white background, green bird, extra pouches*. Tool: not recorded.
+
+**Good:** all four v1 fixes landed. The side view shows a clear capybara: boxy head and a long, flat, blunt snout. The back view has no tail. The bird (blue-gray, white belly), the mustard scarf and the dusty-blue backpack with brown buckles are identical in all 9 poses, including sleeping. The colors are muted (4 main hues) on a warm off-white background, and there is no text and there are no symbols.
+
+**Fix in v3 (optional):**
+1. In the front views the ears are still a bit large and round, and the head is rounder than in the side view. Prompt addition: *"tiny ears set high, boxy head in the front view too"*.
+2. The image tool's sparkle watermark sits in the bottom-right corner. Crop it out when cutting poses from the sheet.
+
+## Logo and app icon versions
+
+### v1: `assets/logo-v1.png` and `assets/app-icon-v1.png` (2026-12-16, AI-generated; approved)
+![Logo v1](assets/logo-v1.png)
+![App icon v1](assets/app-icon-v1.png)
+
+**Prompts:** made with the v2 character sheet as the reference image. **Logo:** Nunu sitting behind an open book, on warm off-white, with no text (the wordmark is set separately in the heading font (Baloo 2), so the working name "DreamyLearn" stays easy to change; see [naming](naming-and-trademark.md)). **App icon:** a head-and-shoulders portrait on flat soft dusty blue (`#DCEAF2`) with a ≥ 10% margin and no text. Negative prompt: *bear, round bear ears, short snout, tail, neon, saturated colors, text, letters, watermark*. Tool: not recorded.
+
+**Good:** the same Nunu as sheet v2 (bird, scarf, backpack). Calm colors. The icon reads clearly at 48 px, and the face and the bird stay inside the round maskable crop (80% safe circle).
+
+**App files:** `apps/kids/public/icon-192.png` and `icon-512.png` are made from `app-icon-v1.png` with the image tool's corner watermark filled with the background color (the masters are kept as delivered) and saved as palette PNGs (130 KB for 512 px). `icon-512.png` is also the `maskable` icon in the PWA manifest.
+
+**Fix in v2 (optional):** in both images the ears are still a bit large and round (same note as sheet v3). A transparent-background logo would make placing the wordmark easier.
+
+## World map and island versions
+
+**Style rule:** maps, islands and scene backgrounds use a soft **2D hand-drawn watercolor storybook** style; Nunu and other characters stay **3D cartoon** and stand in front of them. The flat, quiet backgrounds keep the focus on Nunu and the lesson ([decision log](../06-decisions/decision-log.md)).
+
+### v1: `assets/world-map-v1.png` and `assets/island-<subject>-v1.png` (2026-12-16, AI-generated; approved)
+![World map v1](assets/world-map-v1.png)
+
+| Island | File | Landmark |
+|---|---|---|
+| Language | [island-language-v1.png](assets/island-language-v1.png) | Open book on a hill, reading tree with lanterns, bench |
+| Math | [island-math-v1.png](assets/island-math-v1.png) | Tower of wooden building blocks with a small crane |
+| Science | [island-science-v1.png](assets/island-science-v1.png) | Domed glass greenhouse, telescope on a deck |
+| Logic | [island-logic-v1.png](assets/island-logic-v1.png) | Lavender puzzle-piece hill, hedge maze |
+| Stories | [island-stories-v1.png](assets/island-stories-v1.png) | Cosy cottage under a willow holding a crescent moon |
+
+**Prompts:** world map first (five islands joined by a dotted sandy path, landmark tints from [color & eye comfort](color-and-eye-comfort.md), empty sea and sky for UI, no characters), then each island alone with the map as the reference image. Style lock and negative prompt from the [brand-art skill](../../.claude/skills/brand-art/SKILL.md) (no text, no symbols, muted colors). Tool: not recorded. Sizes: map 2688×1512, islands 1728×2304 (portrait).
+
+**Good:** calm, muted colors on a pale sea; each island reads in its marker tint; the five landmarks are easy to tell apart at phone size; no text (the book pages only show scribble lines); lots of empty space for titles and buttons; the map and the single islands match.
+
+**Fix in v2 (optional):**
+1. The image tool's sparkle watermark sits in the bottom-right corner of every image. Fill it with the sea color in the derived app files (M1-05 pipeline).
+2. The sea is slightly cyan compared with the `primary-soft` tint; fine behind UI, but a warmer, grayer sea would sit closer to the palette.
+3. The Logic maze hedges are a fairly strong green next to the lavender; prompt addition: *"sage-green hedges, muted"*.

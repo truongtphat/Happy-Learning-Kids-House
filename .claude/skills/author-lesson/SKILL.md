@@ -1,0 +1,14 @@
+---
+name: author-lesson
+description: Write or edit a DreamyLearn lesson pack (EN and VI text, activities, curriculum tags, catalog entry) and validate it. Use whenever lesson content under content/seed/ or content/catalog.json is added or changed.
+---
+
+# Author a lesson
+
+Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson content is data validated by `packages/lesson-schema`.
+
+1. Copy the closest folder in `content/seed/<lesson-id>/lesson.json`; `lessonId` equals the folder name. Short lessons: ≤ 5 minutes, 3–6 activities.
+2. Every user-visible string is `{ "en": …, "vi": … }`; every activity has `feedback.correct` and `feedback.retry`, kind and never shaming. Mark unsure Vietnamese `TODO(review-vi)` in the card report and ask for a native review before release.
+3. Picture items use `symbol` (or `image`) with `hideLabel: true` only when the name is still a text label for screen readers. Audio is optional: a missing file must never break a lesson (preferred voice → other voice → text).
+4. Add the lesson to `content/catalog.json` (island, level, order, version).
+5. Validate: `pnpm --filter @dreamylearn/content validate`, then `pnpm --filter @dreamylearn/content build-packs` (writes the git-ignored `apps/kids/public/packs/`). The validator also enforces the pack size budget and rejects orphan seed folders.

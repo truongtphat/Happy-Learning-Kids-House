@@ -22,5 +22,7 @@ Use `docs/08-delivery/task-template.md`. Group the milestone's build cards into 
 
 ## Cost rules
 Sub-agents get only the card path. Review diffs, not whole files. Don't rerun static checks a report already shows as passing unless something looks off.
+Full local check: `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build`, then `dotnet test api/DreamyLearn.slnx` (dotnet needs the solution path).
 Never pipe a gating command (security scan, docs check, tests) into `tail`/`head` inside an `&&` chain: the pipe hides its exit code. Run it on its own, or use `set -o pipefail`.
+`cleanup.py --apply` is slow on Windows (deletes each worktree's `node_modules`): run it in the background. After a failing gate is fixed, rerun the gate and merge its new report (`-X theirs` on the card file) before `done`. Before fixing across cards, check which card `owns` the shared file (e.g. `routes.tsx`) and wait for it to merge.
 Repo-wide find/replace must exclude `.claude/worktrees/` (agent copies). In Git Bash, set `MSYS_NO_PATHCONV=1` before git commands with `<ref>:<path>` arguments.

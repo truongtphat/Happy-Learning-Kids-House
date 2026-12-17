@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "islands": [
+    {
+      "id": "language",
+      "status": "live",
+      "levels": [
+        {
+          "id": "lang-l1",
+          "title": {
+            "en": "Letters",
+            "vi": "Chữ cái"
+          },
+          "lessons": [
+            {
+              "lessonId": "lang-letters-01",
+              "version": 1,
+              "title": {
+                "en": "Letters A to E",
+                "vi": "Chữ A đến E"
+              }
+            },
+            {
+              "lessonId": "lang-letters-02",
+              "version": 1,
+              "title": {
+                "en": "Letters F to J",
+                "vi": "Chữ F đến J"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lang-l2",
+          "title": {
+            "en": "First words",
+            "vi": "Từ đầu tiên"
+          },
+          "lessons": [
+            {
+              "lessonId": "lang-words-01",
+              "version": 1,
+              "title": {
+                "en": "Animals",
+                "vi": "Con vật"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "status": "live",
+      "levels": [
+        {
+          "id": "math-l1",
+          "title": {
+            "en": "Counting",
+            "vi": "Đếm"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-count-01",
+              "version": 1,
+              "title": {
+                "en": "Count to 5",
+                "vi": "Đếm đến 5"
+              }
+            },
+            {
+              "lessonId": "math-count-02",
+              "version": 1,
+              "title": {
+                "en": "Count to 10",
+                "vi": "Đếm đến 10"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l2",
+          "title": {
+            "en": "Adding",
+            "vi": "Phép cộng"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-add-01",
+              "version": 1,
+              "title": {
+                "en": "Add within 5",
+                "vi": "Cộng trong phạm vi 5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "status": "coming_soon",
+      "levels": []
+    },
+    {
+      "id": "logic",
+      "status": "coming_soon",
+      "levels": []
+    },
+    {
+      "id": "stories",
+      "status": "coming_soon",
+      "levels": []
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 category: brand
 title: "UX/UI guidelines (mobile, iPad, desktop)"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 02-brand/color-and-eye-comfort.md
   - 05-policies/child-safety-and-privacy.md
@@ -53,7 +53,7 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 ## 4. Text & typography
 | Item | Rule |
 |---|---|
-| Fonts | Headings **Fredoka**, body **Nunito** (both with Vietnamese glyphs) |
+| Fonts | Headings **Baloo 2**, body **Nunito** (both with Vietnamese glyphs; Fredoka was dropped because it has none) |
 | Size (child UI) | Body ≥ **20 px** on phone, **22–24 px** on tablet/desktop; lesson prompts ≥ 28 px; headings 32–48 px |
 | Line height | 1.5 (1.6 for Vietnamese, because of diacritics stacked above/below letters) |
 | Length | Short sentences, ≤ ~8 words for children; ≤ 60 characters per line |

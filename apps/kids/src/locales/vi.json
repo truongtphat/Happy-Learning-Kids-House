@@ -2,6 +2,74 @@
   "welcome": {
     "title": "Xin chào, nhà thám hiểm!",
     "subtitle": "Sẵn sàng học và chơi chưa?",
-    "switchLanguage": "English"
+    "switchLanguage": "English",
+    "start": "Bắt đầu"
+  },
+  "common": {
+    "backToMap": "Về bản đồ",
+    "retry": "Thử lại"
+  },
+  "nav": {
+    "home": "Trang chính",
+    "back": "Quay lại"
+  },
+  "map": {
+    "title": "Thế giới của em",
+    "artLabel": "Bản đồ các hòn đảo",
+    "stars_one": "{{count}} ngôi sao",
+    "stars_other": "{{count}} ngôi sao",
+    "comingSoon": "Sắp ra mắt!",
+    "loadError": "Chưa mở được bản đồ. Mình thử lại nhé."
+  },
+  "islands": {
+    "language": "Ngôn ngữ",
+    "math": "Toán",
+    "science": "Khoa học",
+    "logic": "Tư duy",
+    "stories": "Truyện"
+  },
+  "island": {
+    "notFound": "Mình quay lại chọn đảo nhé.",
+    "play": "Chơi",
+    "youAreHere": "Con đang ở đây",
+    "lessonLabel_one": "{{title}}, {{count}} trên 3 ngôi sao",
+    "lessonLabel_other": "{{title}}, {{count}} trên 3 ngôi sao"
+  },
+  "lesson": {
+    "nunuLabel": "Nunu",
+    "check": "Kiểm tra",
+    "next": "Tiếp theo",
+    "correct": "Đúng rồi",
+    "tryAgain": "Thử lại",
+    "listen": "Nghe",
+    "hint": "Gợi ý",
+    "progress": "{{current}} trên {{total}}",
+    "loading": "Đang chuẩn bị bài học…",
+    "loadError": "Chưa mở được bài học. Mình về bản đồ nhé.",
+    "nunuHappy": "Nunu đang vui",
+    "nunuThinking": "Nunu đang suy nghĩ"
+  },
+  "activities": {
+    "caption": "Con nghe: {{text}}",
+    "dragHelp": "Kéo hoặc chạm vào một hình, rồi chạm vào chỗ đúng.",
+    "placedOn": "{{item}}, ở {{target}}",
+    "sequenceHelp": "Chạm vào các hình theo thứ tự.",
+    "slot": "Vị trí {{number}}",
+    "emptySlot": "Trống",
+    "takeBack": "Lấy lại {{item}}"
+  },
+  "completion": {
+    "title": "Con làm được rồi!",
+    "stars_one": "{{count}} trên {{max}} ngôi sao",
+    "stars_other": "{{count}} trên {{max}} ngôi sao",
+    "continue": "Về đảo",
+    "nunuLabel": "Nunu đang vỗ tay"
+  },
+  "break": {
+    "title": "Mình cùng nghỉ mắt nhé!",
+    "message": "Con nhìn ra xa một chút trong lúc Nunu nghỉ nhé.",
+    "resting": "Đang nghỉ…",
+    "continue": "Chơi tiếp",
+    "nunuLabel": "Nunu đang nghỉ"
   }
 }

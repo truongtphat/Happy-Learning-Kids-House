@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -14,6 +14,13 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-17 | M2 kids app loads static packs with small fetch hooks, **no TanStack Query yet** | The kids app is at 120 of its 150 KB budget; packs are static, cache-first files. TanStack Query arrives with the API (M3), lazy-loaded | [M2 cards](../08-delivery/roadmap-tasks.md#m2-kids-player-offline-no-backend) |
+| 2026-12-17 | Lesson packs are built from `content/seed` + `content/catalog.json` into git-ignored `apps/kids/public/packs/` (`build-packs`) until the CMS publishes to R2 | Keeps one source of truth for seed content and lets the player use the real pack URLs and manifests offline | [Pack format](../03-content/lesson-pack-format.md) |
+| 2026-12-17 | Schema v1 additions: `drag-match`, `count-objects`, `sequence`; optional `hint` on every activity; every item has a `label` (accessible name, `hideLabel` to show only the picture) and may use an emoji `symbol`; `listen-and-pick` requires `targetCaption`; pack manifest + catalog schemas | Completes the 5 MVP templates; nothing depends on sound alone (captions are the text fallback); seed packs need no art files | [Pack format](../03-content/lesson-pack-format.md) |
+| 2026-12-17 | Stars: ≥ 80% of activities right on the first try → 3, ≥ 50% → 2, otherwise 1 (finishing always earns a star), capped at the pack's `rewards.stars` | Kind scoring with no loss for retries; simple to explain to parents | [M2-02](../08-delivery/tasks/m2/m2-02-pure-logic.md) |
+| 2026-12-17 | 3G test profile for the first-screen budget: 750 kbit/s down, 250 kbit/s up, 300 ms RTT | "Slow 3G" had no fixed definition, so the budget could not be tested | [Overview](../04-architecture/overview.md) |
+| 2026-12-17 | Heading font **Baloo 2** replaces Fredoka | Fredoka has no Vietnamese subset, so VI headings fell back to another font for ữ, ế, ể (found in the M1-07 visual review). Baloo 2 is rounded, OFL and has Vietnamese | [UX/UI guidelines](../02-brand/ux-ui-guidelines.md) |
+| 2026-12-16 | Art style split: maps, islands and backgrounds in soft 2D watercolor storybook style; Nunu and characters stay 3D cartoon | The approved M1-03 art came out 2D; flat, quiet backgrounds keep Nunu and the lesson in focus. Amends the earlier "cute 3D cartoon style" for backgrounds only | [Mascot doc](../02-brand/mascot-nunu.md#world-map-and-island-versions) |
 | 2026-12-15 | M1 prototype screens use placeholder art and no longer wait for the user's art (M1-03); shared layout components split out as M1-09 | Code work isn't blocked by art; M2 swaps placeholders for real art through the image pipeline | [Roadmap M1](../08-delivery/roadmap-tasks.md) |
 | 2026-12-15 | Bundle budget uses `@size-limit/file` (gzip size only) instead of `@size-limit/preset-app`; `.npmrc` hoists `@size-limit/*` | preset-app pulls a headless Chrome toolchain with 7 high-severity advisories, for a load-time metric we don't use | [M0-06](../08-delivery/tasks/m0/m0-06-kids-app-shell.md) |
 | 2026-12-15 | `pnpm audit` ignores GHSA-x6wp-rfwh-hcx7 and GHSA-5854-jvxx-2cg9 (`package.json` → `pnpm.auditConfig`); workspace package renamed to `@dreamylearn/content` | False positive: pnpm audit treats our `content/` workspace folder as the unrelated npm package `content`, which is not installed. Remove the ignore if that package is ever added | [Security](../05-policies/security.md) |

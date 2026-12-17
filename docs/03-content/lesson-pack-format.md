@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-15
+updated: 2026-12-17
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -65,3 +65,21 @@ A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `p
 5. **sequence**: put 3–5 items in order (letters, numbers, story steps)
 
 New content means new data, not new code. Add a template only when a lesson truly needs one.
+
+## Template fields (schema v1)
+Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
+
+An **item** (a choice, a drag item or target, a sequence item, the counted object) has a `label` (plain text for target content such as "B", or `{en, vi}`), plus an optional `image` (a file in the pack) or `symbol` (one emoji, for seed content without art). The label is the accessible name; `hideLabel: true` shows only the picture.
+
+| Type | Extra fields | Answer is right when |
+|---|---|---|
+| `listen-and-pick` | `targetAudio`, `targetCaption` (shown when there is no audio), `choices` (2–4) | the one `correct` choice is picked |
+| `tap-choice` | `choices` (2–4) | the one `correct` choice is picked |
+| `drag-match` | `pairs` (2–4 of `{ id, item, target }`) | every item is on its own target |
+| `count-objects` | `object` (item), `count` (1–10), `choices` (2–4 numbers, including `count`) | `count` is picked |
+| `sequence` | `items` (3–5, in the right order; the player shuffles them) | the items are placed in the listed order |
+
+## Pack manifest and catalog
+- `packs/{lessonId}/v{n}/manifest.json`: `{ schemaVersion, lessonId, version, files: [{ path, bytes, kind: lesson|image|audio, lang?, voiceId? }] }`. Paths are flat file names (no folders, no `..`); audio files name their `lang` and `voiceId`, so the player downloads only its variants.
+- `packs/catalog.json`: islands in map order, each `{ id, status: live|coming_soon, levels: [{ id, title, lessons: [{ lessonId, version, title }] }] }`. Lessons are immutable, so a new version means a new folder and a catalog bump.
+- Until the CMS publishes to R2, `pnpm --filter @dreamylearn/content build-packs` builds both from `content/seed/` and `content/catalog.json` into `apps/kids/public/packs/` (git-ignored).

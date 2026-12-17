@@ -1,2 +1,10 @@
 export type { ButtonProps } from './components/Button/Button';
 export { Button } from './components/Button/Button';
+export type { ChoiceTileProps, ChoiceTileState } from './components/ChoiceTile/ChoiceTile';
+export { ChoiceTile } from './components/ChoiceTile/ChoiceTile';
+export type { IslandCardProps, IslandId } from './components/IslandCard/IslandCard';
+export { IslandCard } from './components/IslandCard/IslandCard';
+export type { ScreenFrameProps } from './components/ScreenFrame/ScreenFrame';
+export { ScreenFrame } from './components/ScreenFrame/ScreenFrame';
+export type { TopBarProps } from './components/TopBar/TopBar';
+export { TopBar } from './components/TopBar/TopBar';

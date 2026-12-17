@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-01",
+  "island": "language",
+  "level": 2,
+  "objective": {
+    "en": "Know some animal words",
+    "vi": "Biết một số từ chỉ con vật"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "animals"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the cat?",
+        "vi": "Đâu là con mèo (cat)?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "cat",
+          "symbol": "🐱",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "dog",
+          "symbol": "🐶",
+          "hideLabel": true
+        },
+        {
+          "id": "c3",
+          "label": "fish",
+          "symbol": "🐟",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the animal you hear",
+        "vi": "Chạm vào con vật con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "dog",
+        "vi": "dog"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "dog",
+          "symbol": "🐶",
+          "hideLabel": true,
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "cat",
+          "symbol": "🐱",
+          "hideLabel": true
+        },
+        {
+          "id": "c3",
+          "label": "bird",
+          "symbol": "🐦",
+          "hideLabel": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the word to the picture",
+        "vi": "Nối từ với hình"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "cat"
+          },
+          "target": {
+            "label": "cat",
+            "symbol": "🐱",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "dog"
+          },
+          "target": {
+            "label": "dog",
+            "symbol": "🐶",
+            "hideLabel": true
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "fish"
+          },
+          "target": {
+            "label": "fish",
+            "symbol": "🐟",
+            "hideLabel": true
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which animal can fly?",
+        "vi": "Con vật nào biết bay?"
+      },
+      "hint": {
+        "en": "Look for wings.",
+        "vi": "Tìm con vật có cánh nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "bird",
+          "symbol": "🐦",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "fish",
+          "symbol": "🐟"
+        },
+        {
+          "id": "c3",
+          "label": "dog",
+          "symbol": "🐶"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

@@ -1,4 +1,4 @@
-import '@fontsource/fredoka/600.css';
+import '@fontsource/baloo-2/600.css';
 import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/700.css';
 import './index.css';
