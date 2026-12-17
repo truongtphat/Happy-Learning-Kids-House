@@ -15,10 +15,10 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M2 Kids player (offline, no backend)**: all build cards, gates TA–TE, UX review (M2-21) and security review (M2-19) are done. Only the milestone review (M2-18) remains: push, CI, follow-ups, M3 cards, merge to `main` (needs the user's go-ahead for push/merge).
-- **Process:** all sub-agents run on Haiku; tests run once per feature at gates M2-TA…M2-TE
+- **Phase:** **M3 API, accounts, sync, first deploy.** M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
+- **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m2` (from `main`)
+- **Branch:** `milestone/m3` (from `main`)
 
 ## Milestones
 | Milestone | State |
@@ -26,12 +26,14 @@ related:
 | Planning (docs, decisions, skills, task cards) | ✅ done |
 | M0 Foundations | ✅ done 2026-12-15 (16 cards: 10 build, 4 gates, 2 reviews) |
 | M1 Visual identity | ✅ done 2026-12-17 (11 cards: 3 art (user), 4 build, 2 gates, 2 reviews) |
-| M2 Kids player | 🚧 built and tested; closing (M2-18) |
-| M3–M7 | 📝 planned |
+| M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
+| M3 API, accounts, sync, deploy | 🚧 waves 1–2 carded |
+| M4–M7 | 📝 planned |
 
 ## Next steps (in order)
-1. M2-18 (main): push `milestone/m2`, confirm CI is green (incl. the new `e2e` job), turn the follow-ups below into cards/backlog, create the M2 skills the work justified, write Haiku-ready M3 cards (`tasks/m3/`), merge to `main`.
-2. Follow-ups from M2: native review of the Vietnamese seed text; remove unused `levels.*` and `lesson.prompt` locale keys; Nunu pose cutouts (user art) to replace the placeholders; by-hand touch/keyboard drag-match pass; check `_headers` (CSP) on the deployed Pages site; lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
+1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
+2. After M3-01: M3-02 and M3-04 (both edit `Program.cs`: merge one line each), then gate M3-TA; then write the wave 3+ cards (M3-03, M3-05 with the full sync algorithm, M3-06…M3-09, M3-14, M3-11).
+3. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
 - Approval of this plan.

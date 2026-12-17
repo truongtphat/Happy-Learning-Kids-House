@@ -92,22 +92,25 @@ Milestone goals: [MVP scope & roadmap](../01-product/mvp-scope-and-roadmap.md). 
 Features: **FA** content model and packs · **FB** offline data layer and art · **FC** lesson player · **FD** map and island · **FE** E2E and performance. IDs M2-22…M2-28 were added when the cards were written (2026-12-17); M2-26 is unused.
 
 ## M3: API, accounts, sync, first deploy
-| ID | Task | W | Depends on | Model |
-|---|---|---|---|---|
-| M3-01 | EF Core model + first migration (data-model doc) | 1 | M0-02 | H |
-| M3-02 | Parent auth: register, login, refresh, logout | 2 | M3-01 | H |
-| M3-03 | Child profiles + picture-PIN | 3 | M3-02 | H |
-| M3-04 | Catalog endpoint (islands, levels, published lessons) | 2 | M3-01 | H |
-| M3-05 | `/sync`: idempotent events, merge rules, cursor (card includes the full algorithm + edge cases, written by the main agent) | 3 | M3-02 | H |
-| M3-06 | OpenAPI → `packages/api-client` generation | 3 | M3-02, M3-04 | H |
-| M3-07 | Kids app: parent login, profile picker, parent gate | 4 | M3-03, M3-06 | H |
-| M3-08 | Kids app: background sync of the event queue | 4 | M3-05, M3-06 | H |
-| M3-09 | Integration tests with Testcontainers Postgres, **including authorization tests** (a parent can't read another family's data) | 4 | M3-05 | H |
-| M3-14 | Security hardening: security headers + CSP, CORS, rate limiting, refresh-token rotation | 4 | M3-02 | H |
-| M3-10 | Accounts: Cloudflare, server (Oracle/Hetzner), R2 bucket | 1 | – | U |
-| M3-11 | Deploy: Docker on VPS, Cloudflare Tunnel, Pages, R2, backups | 5 | M3-10, M3-09 | H |
-| M3-13 | **Security review (major):** auth/session, access control per parent, rate limits, headers/CSP/CORS, Tunnel-only VPS, SSH keys, backups encrypted, secrets only in server `.env` + GitHub secrets | 6 | M3-01…M3-11 | M |
-| M3-12 | Milestone review; create skills `api-feature`, `release`; plan M4 cards | 6 | all M3 | M |
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M3-01 | EF Core model + first migration (data-model doc) | 1 | M0-02 | H | [card](tasks/m3/m3-01-ef-model.md) |
+| M3-02 | Parent auth: register, login, refresh, logout | 2 | M3-01 | H | [card](tasks/m3/m3-02-parent-auth.md) |
+| M3-03 | Child profiles + picture-PIN | 3 | M3-02 | H | |
+| M3-04 | Catalog endpoint (islands, levels, published lessons) | 2 | M3-01 | H | [card](tasks/m3/m3-04-catalog-endpoint.md) |
+| M3-05 | `/sync`: idempotent events, merge rules, cursor (card includes the full algorithm + edge cases, written by the main agent) | 3 | M3-02 | H | |
+| M3-06 | OpenAPI → `packages/api-client` generation | 3 | M3-02, M3-04 | H | |
+| M3-07 | Kids app: parent login, profile picker, parent gate | 4 | M3-03, M3-06 | H | |
+| M3-08 | Kids app: background sync of the event queue | 4 | M3-05, M3-06 | H | |
+| M3-09 | Integration tests with Testcontainers Postgres, **including authorization tests** (a parent can't read another family's data) | 4 | M3-05 | H | |
+| M3-14 | Security hardening: security headers + CSP, CORS, rate limiting, refresh-token rotation | 4 | M3-02 | H | |
+| M3-TA | Feature A tests: data model, catalog and auth | 3 | M3-01, M3-02, M3-04 | H | [card](tasks/m3/m3-ta-data-auth-tests.md) |
+| M3-10 | Accounts: Cloudflare, server (Oracle/Hetzner), R2 bucket | 1 | – | U | [card](tasks/m3/m3-10-accounts.md) |
+| M3-11 | Deploy: Docker on VPS, Cloudflare Tunnel, Pages, R2, backups | 5 | M3-10, M3-09 | H | |
+| M3-13 | **Security review (major):** auth/session, access control per parent, rate limits, headers/CSP/CORS, Tunnel-only VPS, SSH keys, backups encrypted, secrets only in server `.env` + GitHub secrets | 6 | M3-01…M3-11 | M | |
+| M3-12 | Milestone review; create skills `api-feature`, `release`; plan M4 cards | 6 | all M3 | M | |
+
+Features: **FA** data, catalog and auth (M3-01, M3-02, M3-04, gate M3-TA) · later features (profiles and sync, client generation, kids-app wiring, hardening, deploy) are carded at the start of their wave, because their exact files depend on the code the first two waves create. Cards written 2026-12-17: M3-01, M3-02, M3-04, M3-10, M3-TA.
 
 ## M4: CMS
 | ID | Task | W | Depends on | Model |

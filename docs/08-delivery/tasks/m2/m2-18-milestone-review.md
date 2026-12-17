@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-18 Milestone review"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/execution-model.md
@@ -30,9 +30,9 @@ Close M2 and make M3 ready to execute.
 7. Merge `milestone/m2` → `main` and summarize for the user.
 
 ## Acceptance criteria
-- [ ] All checks green locally and in CI
-- [ ] `status.md` points to M3, with its ready tasks listed
+- [x] All checks green locally and in CI
+- [x] `status.md` points to M3, with its ready tasks listed
 
 ## Report (filled in by the orchestrator)
-- **Summary:**
-- **Follow-ups:**
+- **Summary:** Full local check green (lint, format, typecheck, tests, build, size 121.58 kB, dotnet test). Pushed `milestone/m2`; CI green on all five jobs including the new `e2e` job. Created skills `i18n-check` (with script), `new-activity-template`, `author-lesson`, `perf-budget`; `ui-component` stays in the backlog (only M1 built components). Removed 9 unused locale keys found by the new i18n script. Merged agent worktrees cleaned (30). Merged `milestone/m2` (with M1) into `main` and pushed. M3 waves 1–2 are carded; later waves are carded when their dependencies exist (decision log).
+- **Follow-ups:** Vietnamese seed text needs a native review; Nunu pose cutouts (user art); a by-hand touch/keyboard drag-match pass; check the kids CSP on the deployed site; GitHub reported Dependabot alerts on the default branch at push time (review them at M3-13); `ItemPicture.tsx` lint warning.
