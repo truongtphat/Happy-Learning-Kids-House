@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-11 Activity: drag-match (touch, mouse and keyboard)"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
