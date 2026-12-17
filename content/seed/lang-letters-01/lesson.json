@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-letters-01",
+  "island": "language",
+  "level": 1,
+  "objective": {
+    "en": "Recognize letters A to E",
+    "vi": "Nhận biết chữ A đến E"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "alphabet"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the letter A?",
+        "vi": "Đâu là chữ A?"
+      },
+      "hint": {
+        "en": "A looks like a little tent.",
+        "vi": "Chữ A trông như một cái lều nhỏ."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "A",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "B"
+        },
+        {
+          "id": "c3",
+          "label": "C"
+        },
+        {
+          "id": "c4",
+          "label": "D"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "listen-and-pick",
+      "prompt": {
+        "en": "Tap the letter you hear",
+        "vi": "Chạm vào chữ con nghe thấy"
+      },
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "B",
+        "vi": "B"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "B",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "D"
+        },
+        {
+          "id": "c3",
+          "label": "E"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the letter C?",
+        "vi": "Đâu là chữ C?"
+      },
+      "hint": {
+        "en": "C is like a circle with a gap.",
+        "vi": "Chữ C giống hình tròn bị hở."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "O"
+        },
+        {
+          "id": "c2",
+          "label": "C",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "G"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Xếp các chữ theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "i1",
+          "label": "A"
+        },
+        {
+          "id": "i2",
+          "label": "B"
+        },
+        {
+          "id": "i3",
+          "label": "C"
+        },
+        {
+          "id": "i4",
+          "label": "D"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the big and small letters",
+        "vi": "Nối chữ hoa với chữ thường"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "A"
+          },
+          "target": {
+            "label": "a"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "B"
+          },
+          "target": {
+            "label": "b"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "E"
+          },
+          "target": {
+            "label": "e"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

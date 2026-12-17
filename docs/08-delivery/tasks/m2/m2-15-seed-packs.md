@@ -114,8 +114,16 @@ None as files: the validator is the test, and the gate runs it. The orchestrator
 Building `apps/kids/public/packs` (M2-27), audio and art, the full M5 curriculum. Vietnamese text was written by the orchestrator and needs a native reviewer before release (note it in the report; tracked in the M2 review).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added the six seed lessons (3 Language, 3 Math), `content/catalog.json` placing them on the map, and the validator that checks lessons, catalog, short-lesson rule, size budget and folder/catalog agreement.
+- **Files changed:** `content/catalog.json` (new); `content/seed/{lang-letters-01,lang-letters-02,lang-words-01,math-count-01,math-count-02,math-add-01}/lesson.json` (new); `content/scripts/validate-seed.ts` (rewritten); `content/seed/.gitkeep` (deleted); this card.
 - **Static checks + results:**
+  - `pnpm --filter @dreamylearn/content validate` → `OK: 6 lessons valid, catalog valid` (exit 0)
+  - `pnpm --filter @dreamylearn/content typecheck` → exit 0
+  - `pnpm lint` → exit 0 (1 existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, outside `owns`, not touched)
+  - `pnpm format:check` → exit 0 (after `pnpm exec prettier --write content`)
 - **Deviations from the card:**
+  - `math-count-01` a5: the card gives `hideLabel: true` only for the "one dot" target. I set `hideLabel: true` on all three dot targets, since they are pictures.
 - **Notes for the next agent:**
+  - Vietnamese text was copied from the card as given; it still needs a native reviewer (M2 review).
+  - The validator was not run against a broken copy here; that is left to gate M2-TA.
+  - Not committed or pushed beyond the worktree branch.
