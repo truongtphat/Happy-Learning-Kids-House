@@ -12,6 +12,7 @@ using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Sync;
+using DreamyLearn.Api.Features.Tts;
 using DreamyLearn.Api.Features.Voices;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -73,6 +74,9 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
+builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
+builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();
+builder.Services.AddScoped<TtsGenerator>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
@@ -135,6 +139,7 @@ app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
 app.MapMediaEndpoints();
+app.MapTtsEndpoints();
 
 app.Run();
 return 0;
