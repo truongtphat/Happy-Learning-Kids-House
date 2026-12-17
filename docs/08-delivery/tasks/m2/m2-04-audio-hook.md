@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-04 Audio player hook with text fallback"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
