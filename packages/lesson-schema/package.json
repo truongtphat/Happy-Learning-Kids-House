@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./testing": "./src/testing/build-lesson-pack.ts",
     "./lesson-pack.schema.json": "./dist/lesson-pack.schema.json"
   },
   "scripts": {

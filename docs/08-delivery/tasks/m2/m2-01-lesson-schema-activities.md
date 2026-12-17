@@ -154,8 +154,8 @@ In `src/lesson-pack.test.ts`. First fix the existing `rejects duplicate choice i
 Pack manifest, catalog and voice schemas (M2-22); the new seed lessons (M2-15); any player code.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the shared item, base and per-activity schemas; the lesson pack union now covers all five MVP activity types with per-type checks; exported the testing fixtures (`SAMPLE_ACTIVITIES`) via a `./testing` export; removed the old `lang-alpha-01` draft seed.
+- **Files changed:** packages/lesson-schema/src/{item.ts, activities/base.ts, activities/choice.ts, activities/listen-and-pick.ts, activities/tap-choice.ts, activities/drag-match.ts, activities/count-objects.ts, activities/sequence.ts, lesson-pack.ts, index.ts, lesson-pack.test.ts, testing/build-lesson-pack.ts}, packages/lesson-schema/package.json, content/seed/lang-alpha-01/lesson.json (deleted), content/seed/.gitkeep (added).
+- **Static checks + results:** `pnpm --filter @dreamylearn/lesson-schema typecheck` PASS; `... build` PASS (OK: wrote dist/lesson-pack.schema.json); `pnpm --filter @dreamylearn/content validate` PASS (OK: 0 lessons valid); `pnpm lint` PASS (after eslint --fix on owned files); `pnpm format:check` PASS (after prettier --write on owned files).
+- **Deviations from the card:** none in behavior. Tests were written but not run (per the card). eslint/prettier fixers were limited to owned paths.
+- **Notes for the next agent:** `pnpm install` was needed in this worktree. `dist/` is git-ignored. The `README`-style docs were not touched.

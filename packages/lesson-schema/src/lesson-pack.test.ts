@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildLessonPack } from './testing/build-lesson-pack';
+import { buildLessonPack, SAMPLE_ACTIVITIES } from './testing/build-lesson-pack';
 import { validateLessonPack } from './validate';
 
 describe('validateLessonPack', () => {
@@ -50,7 +50,7 @@ describe('validateLessonPack', () => {
   it('rejects duplicate choice ids', () => {
     const base = buildLessonPack();
     const activity = base.activities[0];
-    if (!activity) throw new Error('fixture changed');
+    if (activity?.type !== 'listen-and-pick') throw new Error('fixture changed');
     const [first, second] = activity.choices;
     if (!first || !second) throw new Error('fixture changed');
     const duplicated = { ...activity, choices: [first, { ...second, id: first.id }] };
@@ -72,5 +72,83 @@ describe('validateLessonPack', () => {
 
   it('accepts Vietnamese as optional', () => {
     expect(validateLessonPack(buildLessonPack({ objective: { en: 'Hi' } })).ok).toBe(true);
+  });
+
+  it('accepts every activity type', () => {
+    expect(
+      validateLessonPack(buildLessonPack({ activities: Object.values(SAMPLE_ACTIVITIES) })).ok,
+    ).toBe(true);
+  });
+
+  it('requires a caption on listen-and-pick', () => {
+    const activity = SAMPLE_ACTIVITIES['listen-and-pick'];
+    const result = validateLessonPack(
+      buildLessonPack({ activities: [{ ...activity, targetCaption: undefined } as never] }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('targetCaption'))).toBe(true);
+  });
+
+  it('accepts a hint', () => {
+    const activity = { ...SAMPLE_ACTIVITIES['tap-choice'], hint: { en: 'Look at the shape' } };
+    expect(validateLessonPack(buildLessonPack({ activities: [activity] })).ok).toBe(true);
+  });
+
+  it('accepts plain and translated item labels', () => {
+    const activity = SAMPLE_ACTIVITIES['tap-choice'];
+    const choices = [
+      { id: 'c1', label: { en: 'cat', vi: 'con mèo' } },
+      { id: 'c2', label: 'B', correct: true },
+    ];
+    expect(validateLessonPack(buildLessonPack({ activities: [{ ...activity, choices }] })).ok).toBe(
+      true,
+    );
+  });
+
+  it('rejects duplicate drag pair ids', () => {
+    const activity = SAMPLE_ACTIVITIES['drag-match'];
+    const [first, second] = activity.pairs;
+    if (!first || !second) throw new Error('fixture changed');
+    const pairs = [first, { ...second, id: first.id }];
+    const result = validateLessonPack(buildLessonPack({ activities: [{ ...activity, pairs }] }));
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('duplicate pair id'))).toBe(true);
+  });
+
+  it('rejects count choices without the count', () => {
+    const activity = { ...SAMPLE_ACTIVITIES['count-objects'], choices: [1, 2] };
+    const result = validateLessonPack(buildLessonPack({ activities: [activity] }));
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('choices must include the count'))).toBe(
+      true,
+    );
+  });
+
+  it('rejects duplicate number choices', () => {
+    const activity = { ...SAMPLE_ACTIVITIES['count-objects'], choices: [3, 3, 4] };
+    const result = validateLessonPack(buildLessonPack({ activities: [activity] }));
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('duplicate number choice'))).toBe(true);
+  });
+
+  it('rejects a sequence of two items', () => {
+    const { sequence } = SAMPLE_ACTIVITIES;
+    const activity = { ...sequence, items: sequence.items.slice(0, 2) };
+    expect(validateLessonPack(buildLessonPack({ activities: [activity] })).ok).toBe(false);
+  });
+
+  it('rejects duplicate sequence item ids', () => {
+    const activity = SAMPLE_ACTIVITIES.sequence;
+    const [first, second, third] = activity.items;
+    if (!first || !second || !third) throw new Error('fixture changed');
+    const items = [first, { ...second, id: first.id }, third];
+    const result = validateLessonPack(buildLessonPack({ activities: [{ ...activity, items }] }));
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.some((error) => error.includes('duplicate item id'))).toBe(true);
   });
 });
