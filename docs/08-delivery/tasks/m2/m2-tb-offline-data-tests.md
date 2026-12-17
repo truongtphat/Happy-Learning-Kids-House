@@ -34,14 +34,14 @@ Repo root, branch `milestone/m2`, every card in `depends_on` merged.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
-| 4 |  |  |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
+| 1 | PASS | Install done, exit 0 |
+| 2 | PASS | 7 files, 32 tests passed (>= 32) |
+| 3 | PASS | 3 files, 13 tests passed (>= 13) |
+| 4 | PASS | tsc --noEmit exit 0 |
+| 5 | PASS | Build exit 0; dist/sw.js contains dl-art-v1 |
+| 6 | PASS | 121.61 kB gzipped (limit 150 kB) |
+| 7 | PASS | No output |
 
-**Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
+**Failure details:** none (all rows PASS).
 
 Test runners **never change code or config**: only run, observe, report.
