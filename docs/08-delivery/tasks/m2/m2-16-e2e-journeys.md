@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M2-16 E2E: lesson journey, offline, progress, EN/VI on phone, iPad and desktop"
-status: review
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
