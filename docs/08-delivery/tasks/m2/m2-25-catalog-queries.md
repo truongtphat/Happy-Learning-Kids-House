@@ -133,8 +133,11 @@ Use `buildCatalog()` and `buildManifest()` from `./testing/build-catalog`.
 Fetching and caching (M2-03), voice preferences (the app passes `pickVoice`).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added pure catalog helpers (`findIsland`, `islandLessons`, `findLesson`, `nextLessons`, `firstUnfinishedLesson`, `liveIslandIds`) and pack file selection (`selectPackFiles`, `packBytes`), exported from the package index. Tests written per the card table; not run (gate M2-TA).
+- **Files changed:** `packages/lesson-schema/src/catalog-queries.ts`, `catalog-queries.test.ts`, `select-pack-files.ts`, `select-pack-files.test.ts`, `packages/lesson-schema/src/index.ts`, this card.
 - **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+  - `pnpm --filter @dreamylearn/lesson-schema typecheck`: exit 0
+  - `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched)
+  - `pnpm format:check`: exit 0
+- **Deviations from the card:** none.
+- **Notes for the next agent:** `index.ts` exports were sorted by `eslint --fix` (simple-import-sort/exports).

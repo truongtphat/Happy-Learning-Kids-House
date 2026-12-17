@@ -25,6 +25,15 @@ export {
   type Level,
   levelSchema,
 } from './catalog';
+export {
+  findIsland,
+  findLesson,
+  firstUnfinishedLesson,
+  islandLessons,
+  type LessonLocation,
+  liveIslandIds,
+  nextLessons,
+} from './catalog-queries';
 export { type CurriculumTag, curriculumTagSchema } from './curriculum';
 export { type Item, type ItemLabel, itemLabelSchema, itemSchema } from './item';
 export {
@@ -46,6 +55,7 @@ export {
   type PackManifest,
   packManifestSchema,
 } from './pack-manifest';
+export { packBytes, type PickVoice, selectPackFiles } from './select-pack-files';
 export {
   validateCatalog,
   type Validated,
