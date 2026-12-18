@@ -63,8 +63,11 @@ owns: [api/src/DreamyLearn.Api/Features/Sync/PlayDayRules.cs, api/src/DreamyLear
 Rewards (M6-10), the summary endpoint (M6-11), the kids app sending the value (M6-13), api-client regeneration (gate).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
+- **Summary:** `POST /sync` takes an optional `playDay { date, seconds }`. It is validated first (400 `invalid_play_day`, nothing stored), then upserted into the new `child_play_day` table with max-merge. Deleting a child cascades to its play days.
+- **Files changed:** `Data/Entities/Progress.cs` (`ChildPlayDay`), `Data/DreamyLearnDbContext.cs` (DbSet and mapping), `Data/Migrations/20261218044920_AddChildPlayDay*.cs` and the model snapshot (generated), `Features/Sync/PlayDayRules.cs` (new), `Features/Sync/SyncContracts.cs`, `Features/Sync/SyncEndpoints.cs`, tests `Sync/PlayDayRulesTests.cs` and `Integration/PlayDayTests.cs` (new, not run).
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx`: 0 warnings, 0 errors. `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0. `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched). `pnpm format:check`: exit 0.
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - The worktree had no `node_modules` or restored NuGet assets, so I ran `pnpm install --frozen-lockfile` (lockfile unchanged) and `dotnet restore` before `dotnet ef migrations add`.
+  - `PlayDayTests` posts its own JSON body because `ApiTestClient.SyncAsync` has no `playDay` parameter and that file is not in `owns`.
+  - `DateTimeOffset.ToString` in the test uses `CultureInfo.InvariantCulture` (CA1305 is an error in this build).
+- **Notes for the next agent:** `PlayDayRules.ParseDay` is public so later cards (summary, export) can read the same date format. The `/sync` play-day upsert runs in the same retry block as events. The OpenAPI and api-client regeneration is left to gate M6-TA.

@@ -56,6 +56,15 @@ public static class SyncEndpoints
             return Problem(StatusCodes.Status400BadRequest, "Too many events.", TooManyEvents);
         }
 
+        if (request.PlayDay is not null)
+        {
+            var playDayReason = PlayDayRules.Validate(request.PlayDay, DateTimeOffset.UtcNow);
+            if (playDayReason is not null)
+            {
+                return Problem(StatusCodes.Status400BadRequest, "Invalid play day.", playDayReason);
+            }
+        }
+
         var since = ParseCursor(request.Since);
         if (request.Since is not null && since is null)
         {
@@ -84,6 +93,7 @@ public static class SyncEndpoints
             try
             {
                 await StoreAndMergeAsync(db, request.ChildId, validEvents, now, rejected, cancellationToken);
+                await UpsertPlayDayAsync(db, request.ChildId, request.PlayDay, now, cancellationToken);
                 break;
             }
             catch (DbUpdateException exception) when (IsUniqueViolation(exception))
@@ -141,6 +151,42 @@ public static class SyncEndpoints
         }
 
         await MergeIntoLessonProgressAsync(db, childId, newEvents, lessonIdsBySlug, now, cancellationToken);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task UpsertPlayDayAsync(
+        DreamyLearnDbContext db,
+        Guid childId,
+        PlayDay? playDay,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        if (playDay is null)
+        {
+            return;
+        }
+
+        var day = PlayDayRules.ParseDay(playDay.Date)!.Value;
+        var row = await db.ChildPlayDays.FirstOrDefaultAsync(
+            entry => entry.ChildId == childId && entry.Day == day,
+            cancellationToken);
+
+        if (row is null)
+        {
+            db.ChildPlayDays.Add(new ChildPlayDay
+            {
+                ChildId = childId,
+                Day = day,
+                Seconds = playDay.Seconds,
+                UpdatedAt = now,
+            });
+        }
+        else
+        {
+            row.Seconds = PlayDayRules.Merge(row.Seconds, playDay.Seconds);
+            row.UpdatedAt = now;
+        }
+
         await db.SaveChangesAsync(cancellationToken);
     }
 
