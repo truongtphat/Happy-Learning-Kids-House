@@ -115,6 +115,47 @@
         }
       }
     },
+    "/children/{id}/summary": {
+      "get": {
+        "tags": [
+          "Summary"
+        ],
+        "operationId": "GetChildSummary",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/staff/lessons/{lessonId}/versions/{version}/pack-check": {
       "get": {
         "tags": [
@@ -1696,6 +1737,89 @@
         }
       }
     },
+    "/account/export": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "ExportAccount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountExport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account": {
+      "delete": {
+        "tags": [
+          "Account"
+        ],
+        "operationId": "DeleteAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/staff/media": {
       "post": {
         "tags": [
@@ -1991,6 +2115,29 @@
   },
   "components": {
     "schemas": {
+      "AccountExport": {
+        "required": [
+          "exportedAt",
+          "account",
+          "children"
+        ],
+        "type": "object",
+        "properties": {
+          "exportedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "account": {
+            "$ref": "#/components/schemas/ExportedAccount"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedChild"
+            }
+          }
+        }
+      },
       "AuthResponse": {
         "required": [
           "accessToken",
@@ -2232,6 +2379,20 @@
           }
         }
       },
+      "DeleteAccountRequest": {
+        "required": [
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "DraftingResponse": {
         "required": [
           "content",
@@ -2301,6 +2462,172 @@
           },
           "topic": {
             "type": "string"
+          }
+        }
+      },
+      "ExportedAccount": {
+        "required": [
+          "email",
+          "uiLocale",
+          "consentAt",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "uiLocale": {
+            "type": "string"
+          },
+          "consentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ExportedChild": {
+        "required": [
+          "id",
+          "nickname",
+          "avatarId",
+          "birthYear",
+          "uiLocale",
+          "autoVoice",
+          "hasPicturePin",
+          "createdAt",
+          "lessonProgress",
+          "playDays",
+          "rewards"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nickname": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string"
+          },
+          "birthYear": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "uiLocale": {
+            "type": "string"
+          },
+          "autoVoice": {
+            "type": "boolean"
+          },
+          "hasPicturePin": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lessonProgress": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedLessonProgress"
+            }
+          },
+          "playDays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedPlayDay"
+            }
+          },
+          "rewards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedReward"
+            }
+          }
+        }
+      },
+      "ExportedLessonProgress": {
+        "required": [
+          "lessonId",
+          "bestStars",
+          "completedAt",
+          "attempts"
+        ],
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "bestStars": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "attempts": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ExportedPlayDay": {
+        "required": [
+          "date",
+          "seconds"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ExportedReward": {
+        "required": [
+          "slug",
+          "earnedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "earnedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -2687,6 +3014,49 @@
           }
         }
       },
+      "PlayDay": {
+        "required": [
+          "date",
+          "seconds"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PlayDayDto": {
+        "required": [
+          "date",
+          "seconds"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -2722,6 +3092,31 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "RecentLessonDto": {
+        "required": [
+          "lessonId",
+          "stars",
+          "completedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "stars": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -2790,6 +3185,39 @@
           }
         }
       },
+      "SkillDto": {
+        "required": [
+          "framework",
+          "code",
+          "lessonsCompleted",
+          "lessonsTotal"
+        ],
+        "type": "object",
+        "properties": {
+          "framework": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "lessonsCompleted": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lessonsTotal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "StaffLoginRequest": {
         "required": [
           "email",
@@ -2824,6 +3252,72 @@
           },
           "role": {
             "type": "string"
+          }
+        }
+      },
+      "SummaryResponse": {
+        "required": [
+          "totals",
+          "playDays",
+          "skills",
+          "recent"
+        ],
+        "type": "object",
+        "properties": {
+          "totals": {
+            "$ref": "#/components/schemas/SummaryTotals"
+          },
+          "playDays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayDayDto"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillDto"
+            }
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentLessonDto"
+            }
+          }
+        }
+      },
+      "SummaryTotals": {
+        "required": [
+          "lessonsCompleted",
+          "stars",
+          "attempts"
+        ],
+        "type": "object",
+        "properties": {
+          "lessonsCompleted": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "stars": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "attempts": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -2905,6 +3399,16 @@
             "items": {
               "$ref": "#/components/schemas/SyncEvent"
             }
+          },
+          "playDay": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PlayDay"
+              }
+            ]
           }
         }
       },
@@ -3208,6 +3712,9 @@
       "name": "Sync"
     },
     {
+      "name": "Summary"
+    },
+    {
       "name": "Staff Packs"
     },
     {
@@ -3227,6 +3734,9 @@
     },
     {
       "name": "Children"
+    },
+    {
+      "name": "Account"
     },
     {
       "name": "Staff Media"

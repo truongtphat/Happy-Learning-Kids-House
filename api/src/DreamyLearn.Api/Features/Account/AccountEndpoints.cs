@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -89,7 +90,7 @@ public static class AccountEndpoints
     }
 
     private static async Task<IResult> DeleteAccount(
-        DeleteAccountRequest request,
+        [FromBody] DeleteAccountRequest request,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
         PasswordHasher<ParentAccount> passwordHasher,
