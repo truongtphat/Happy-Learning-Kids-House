@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-TA Feature B tests: image picker and art tooling"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -37,6 +37,7 @@ Repo root, branch `milestone/m5`, every card in `depends_on` merged.
 ## Report (fill in exactly this table, then the failure details)
 | # | Result (PASS/FAIL) | Notes |
 |---|---|---|
+| 1–9 | PASS | run by the orchestrator: typecheck ok, admin 132 tests, content 27 tests, art-needs lists 39 pictures in 19 lessons, apply-art applies 0 with no changes, lint 0 errors, format ok, security scan 4/4 |
 
 **Failure details:** for each FAIL, paste the first ~30 relevant lines of output (redact any secret-looking value).
 

@@ -18,21 +18,76 @@
   ],
   "activities": [
     {
+      "id": "a3",
+      "prompt": {
+        "en": "Which number is bigger?",
+        "vi": "Số nào lớn hơn?"
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "6",
+          "id": "c1"
+        },
+        {
+          "label": "9",
+          "id": "c2",
+          "correct": true
+        }
+      ]
+    },
+    {
       "id": "a1",
-      "type": "count-objects",
       "prompt": {
         "en": "How many flowers?",
         "vi": "Có mấy bông hoa?"
       },
+      "hint": {
+        "en": "Touch each flower as you count.",
+        "vi": "Chạm vào từng bông hoa khi đếm nhé."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "flower",
           "vi": "bông hoa"
         },
-        "symbol": "🌸"
+        "symbol": "🌸",
+        "image": "flower.webp"
       },
       "count": 7,
-      "choices": [6, 7, 8],
+      "choices": [6, 7, 8]
+    },
+    {
+      "id": "a2",
+      "prompt": {
+        "en": "How many ladybugs?",
+        "vi": "Có mấy con bọ rùa?"
+      },
+      "hint": {
+        "en": "Touch each ladybug as you count.",
+        "vi": "Chạm vào từng con bọ rùa khi đếm nhé."
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -42,93 +97,25 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "count-objects",
-      "prompt": {
-        "en": "How many ladybugs?",
-        "vi": "Có mấy con bọ rùa?"
       },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "ladybug",
           "vi": "con bọ rùa"
         },
-        "symbol": "🐞"
+        "symbol": "🐞",
+        "image": "ladybug.webp"
       },
       "count": 10,
-      "choices": [8, 9, 10],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which number is bigger?",
-        "vi": "Số nào lớn hơn?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "6"
-        },
-        {
-          "id": "c2",
-          "label": "9",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      "choices": [8, 9, 10]
     },
     {
       "id": "a4",
-      "type": "sequence",
       "prompt": {
         "en": "Put the numbers in order",
         "vi": "Xếp các số theo thứ tự"
       },
-      "items": [
-        {
-          "id": "i1",
-          "label": "6"
-        },
-        {
-          "id": "i2",
-          "label": "7"
-        },
-        {
-          "id": "i3",
-          "label": "8"
-        },
-        {
-          "id": "i4",
-          "label": "9"
-        },
-        {
-          "id": "i5",
-          "label": "10"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -138,7 +125,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "sequence",
+      "items": [
+        {
+          "label": "6",
+          "id": "i1"
+        },
+        {
+          "label": "7",
+          "id": "i2"
+        },
+        {
+          "label": "8",
+          "id": "i3"
+        },
+        {
+          "label": "9",
+          "id": "i4"
+        },
+        {
+          "label": "10",
+          "id": "i5"
+        }
+      ]
     }
   ],
   "rewards": {

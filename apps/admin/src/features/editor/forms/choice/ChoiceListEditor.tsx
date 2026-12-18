@@ -3,6 +3,7 @@ import { Button } from '@dreamylearn/ui';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ImagePathField } from '../ImagePathField';
 import { addChoice, MAX_CHOICES, MIN_CHOICES, removeChoice, setCorrect } from './choice-ops';
 import { ItemLabelField } from './ItemLabelField';
 
@@ -56,19 +57,12 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
               />
               <span className="text-sm text-ink-soft">{t('editor.choice.symbolHelp')}</span>
             </label>
-            <label className="flex flex-col gap-1 text-base">
-              {t('editor.choice.image')}
-              <input
-                type="text"
-                className="rounded-md border border-border p-2 text-base"
-                value={choice.image ?? ''}
-                disabled={readOnly}
-                onChange={(event) =>
-                  updateChoice(choice.id, { image: event.target.value || undefined })
-                }
-              />
-              <span className="text-sm text-ink-soft">{t('editor.choice.imageHelp')}</span>
-            </label>
+            <ImagePathField
+              label={t('editor.choice.image')}
+              value={choice.image}
+              readOnly={readOnly}
+              onChange={(image) => updateChoice(choice.id, { image })}
+            />
             <label className="flex items-center gap-2 text-base">
               <input
                 type="checkbox"

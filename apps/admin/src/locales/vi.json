@@ -85,6 +85,10 @@
     }
   },
   "editor": {
+    "image": {
+      "pick": "Chọn ảnh đã tải lên",
+      "none": "Không có ảnh"
+    },
     "viMissing": "Thiếu tiếng Việt",
     "unsupportedActivity": "Loại hoạt động này chưa có biểu mẫu. Hãy sửa trong chế độ JSON nâng cao.",
     "unsavedWarning": "Bạn có thay đổi chưa lưu. Vẫn rời trang này?",
@@ -147,7 +151,6 @@
       "symbolHelp": "Tối đa 8 ký tự, ví dụ một emoji.",
       "hideLabel": "Ẩn chữ trên nút",
       "image": "Đường dẫn hình ảnh (không bắt buộc)",
-      "imageHelp": "Hiện tại nhập đường dẫn tệp. Bộ chọn media sẽ có sau.",
       "correct": "Đáp án đúng",
       "add": "Thêm lựa chọn",
       "remove": "Xóa lựa chọn {{number}}",

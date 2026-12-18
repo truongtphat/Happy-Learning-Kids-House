@@ -86,6 +86,10 @@
         "en": "Which sign fits: 5 __ 8",
         "vi": "Dấu nào đúng: 5 __ 8"
       },
+      "hint": {
+        "en": "Picture the sign's point touching the smaller number.",
+        "vi": "Hãy tưởng tượng mũi nhọn của dấu chạm vào số bé hơn nhé."
+      },
       "choices": [
         {
           "id": "c1",
@@ -165,10 +169,6 @@
         {
           "id": "c3",
           "label": "="
-        },
-        {
-          "id": "c4",
-          "label": "+"
         }
       ],
       "feedback": {

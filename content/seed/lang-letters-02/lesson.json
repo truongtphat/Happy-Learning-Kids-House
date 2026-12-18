@@ -23,6 +23,10 @@
         "en": "Which one is the letter F?",
         "vi": "Đâu là chữ F?"
       },
+      "hint": {
+        "en": "F has one tall line with two short arms.",
+        "vi": "Chữ F có một nét dọc cao và hai nét ngang ngắn."
+      },
       "choices": [
         {
           "id": "c1",
@@ -94,6 +98,10 @@
         "en": "Which one is the letter H?",
         "vi": "Đâu là chữ H?"
       },
+      "hint": {
+        "en": "H looks like a ladder with a bar across.",
+        "vi": "Chữ H trông như cái thang có thanh ngang ở giữa."
+      },
       "choices": [
         {
           "id": "c1",
@@ -107,46 +115,6 @@
         {
           "id": "c3",
           "label": "K"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a4",
-      "type": "sequence",
-      "prompt": {
-        "en": "Put the letters in order",
-        "vi": "Xếp các chữ theo thứ tự"
-      },
-      "items": [
-        {
-          "id": "i1",
-          "label": "F"
-        },
-        {
-          "id": "i2",
-          "label": "G"
-        },
-        {
-          "id": "i3",
-          "label": "H"
-        },
-        {
-          "id": "i4",
-          "label": "I"
-        },
-        {
-          "id": "i5",
-          "label": "J"
         }
       ],
       "feedback": {
@@ -194,6 +162,46 @@
           "target": {
             "label": "j"
           }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Xếp các chữ theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "i1",
+          "label": "F"
+        },
+        {
+          "id": "i2",
+          "label": "G"
+        },
+        {
+          "id": "i3",
+          "label": "H"
+        },
+        {
+          "id": "i4",
+          "label": "I"
+        },
+        {
+          "id": "i5",
+          "label": "J"
         }
       ],
       "feedback": {

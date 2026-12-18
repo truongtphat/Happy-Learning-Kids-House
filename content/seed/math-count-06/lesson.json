@@ -19,7 +19,6 @@
   "activities": [
     {
       "id": "a1",
-      "type": "count-objects",
       "prompt": {
         "en": "How many apples?",
         "vi": "Có mấy quả táo?"
@@ -28,96 +27,94 @@
         "en": "Touch each one as you count.",
         "vi": "Chạm vào từng cái khi đếm nhé."
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "apple",
           "vi": "quả táo"
         },
-        "symbol": "🍎"
+        "symbol": "🍎",
+        "image": "apple.webp"
       },
       "count": 6,
-      "choices": [5, 6, 7],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      "choices": [5, 6, 7]
     },
     {
       "id": "a2",
-      "type": "count-objects",
       "prompt": {
         "en": "How many stars?",
         "vi": "Có mấy ngôi sao?"
       },
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "star",
           "vi": "ngôi sao"
         },
-        "symbol": "⭐"
+        "symbol": "⭐",
+        "image": "star.webp"
       },
       "count": 7,
-      "choices": [6, 7, 8],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
-        }
-      }
+      "choices": [6, 7, 8]
     },
     {
       "id": "a3",
-      "type": "count-objects",
       "prompt": {
-        "en": "How many fishs?",
+        "en": "How many fish?",
         "vi": "Có mấy con cá?"
       },
+      "hint": {
+        "en": "Count from 1 and say each number out loud.",
+        "vi": "Đếm từ 1 và nói to từng số nhé."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "fish",
           "vi": "con cá"
         },
-        "symbol": "🐟"
+        "symbol": "🐟",
+        "image": "fish.webp"
       },
       "count": 8,
-      "choices": [7, 8, 9],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      "choices": [7, 8, 9]
     },
     {
       "id": "a4",
-      "type": "count-objects",
       "prompt": {
         "en": "How many balloons?",
         "vi": "Có mấy quả bóng bay?"
       },
-      "object": {
-        "label": {
-          "en": "balloon",
-          "vi": "quả bóng bay"
-        },
-        "symbol": "🎈"
-      },
-      "count": 9,
-      "choices": [8, 9, 10],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -127,24 +124,25 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "count-objects",
+      "object": {
+        "label": {
+          "en": "balloon",
+          "vi": "quả bóng bay"
+        },
+        "symbol": "🎈",
+        "image": "balloon.webp"
+      },
+      "count": 9,
+      "choices": [8, 9, 10]
     },
     {
       "id": "a5",
-      "type": "count-objects",
       "prompt": {
         "en": "How many ladybirds?",
         "vi": "Có mấy con bọ rùa?"
       },
-      "object": {
-        "label": {
-          "en": "ladybird",
-          "vi": "con bọ rùa"
-        },
-        "symbol": "🐞"
-      },
-      "count": 10,
-      "choices": [8, 9, 10],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -154,7 +152,18 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "count-objects",
+      "object": {
+        "label": {
+          "en": "ladybird",
+          "vi": "con bọ rùa"
+        },
+        "symbol": "🐞",
+        "image": "ladybird.webp"
+      },
+      "count": 10,
+      "choices": [8, 9, 10]
     }
   ],
   "rewards": {

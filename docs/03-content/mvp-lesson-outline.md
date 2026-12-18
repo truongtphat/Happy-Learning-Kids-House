@@ -2,7 +2,7 @@
 category: content
 title: "MVP lesson outline"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-18
 related:
   - 03-content/curriculum.md
   - 03-content/curriculum-codes.md
@@ -11,6 +11,8 @@ related:
 ---
 
 # MVP lesson outline
+
+> **Shipped 2026-12-18 (M5):** all 26 lessons are polished, pictured (38 pictures; `question` in `lang-letters-04` still an emoji), reviewed in EN and VI, and build into packs. The six `GDPT-M1-*` codes remain unverified.
 
 What M5 ships: Language and Math lessons for the first stage of each island. The lessons already exist as seed data under `content/seed/` (generated once, then hand-edited); M5 brings them to launch quality, adds real pictures and gets a human review. Cards: [M5 tasks](../08-delivery/roadmap-tasks.md#m5-content).
 

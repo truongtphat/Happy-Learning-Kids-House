@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-07 Security review (M5: content)"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -30,3 +30,12 @@ Review the M5 diff with the [security-review skill](../../../../.claude/skills/s
 
 ## Report
 Result, findings table (severity, finding, action), and update the milestone row in `docs/05-policies/security.md`.
+
+## Result (2026-12-18)
+**Pass.** No critical, high or medium findings. Scanners 4/4 clean (tracked secret files, gitleaks, `pnpm audit` high+, dotnet vulnerable packages).
+
+| Severity | Finding | Action |
+|---|---|---|
+| Low | The content workflow asks for a log of prompts and tools for AI-generated images; none is recorded for the 38 lesson pictures | User adds a short note (tool, date, prompt style) to `docs/02-brand/` before launch |
+
+Checked: seed JSON and catalog contain no URL, `<`, email, phone or long number; lesson folders hold only `.json` and `.webp`; all 38 `content/art` files are 512×512 with no EXIF, XMP or ICC; the image picker (`ImagePathField`) only calls the existing `listMedia`; no change under `api/` or `packages/`.

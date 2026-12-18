@@ -18,8 +18,40 @@
   ],
   "activities": [
     {
-      "id": "a1",
+      "id": "a2",
+      "prompt": {
+        "en": "4 + __ = 10",
+        "vi": "4 + __ = 10"
+      },
+      "hint": {
+        "en": "Count up from 4, one step at a time, until you reach 10.",
+        "vi": "Đếm tiếp từ 4, mỗi lần một số, cho đến khi tới 10."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
       "type": "tap-choice",
+      "choices": [
+        {
+          "label": "6",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "5",
+          "id": "c1"
+        }
+      ]
+    },
+    {
+      "id": "a1",
       "prompt": {
         "en": "7 + __ = 10",
         "vi": "7 + __ = 10"
@@ -28,21 +60,6 @@
         "en": "Count up from 7 to 10.",
         "vi": "Con đếm tiếp từ 7 đến 10."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "2"
-        },
-        {
-          "id": "c2",
-          "label": "3",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "4"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -52,44 +69,41 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "4 + __ = 10",
-        "vi": "4 + __ = 10"
       },
+      "type": "tap-choice",
       "choices": [
         {
-          "id": "c1",
-          "label": "5"
+          "label": "2",
+          "id": "c1"
         },
         {
+          "label": "3",
           "id": "c2",
-          "label": "6",
           "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
         },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
+        {
+          "label": "4",
+          "id": "c3"
         }
-      }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match pairs that make 10",
         "vi": "Nối các cặp có tổng bằng 10"
       },
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -118,34 +132,14 @@
             "label": "4"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
-        }
-      }
+      ]
     },
     {
       "id": "a4",
-      "type": "count-objects",
       "prompt": {
         "en": "6 apples and 4 more. How many now?",
         "vi": "6 quả táo thêm 4 quả. Bây giờ có mấy quả?"
       },
-      "object": {
-        "label": {
-          "en": "apple",
-          "vi": "quả táo"
-        },
-        "symbol": "🍎"
-      },
-      "count": 10,
-      "choices": [9, 10],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -155,7 +149,18 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "count-objects",
+      "object": {
+        "label": {
+          "en": "apple",
+          "vi": "quả táo"
+        },
+        "symbol": "🍎",
+        "image": "apple.webp"
+      },
+      "count": 10,
+      "choices": [9, 10]
     }
   ],
   "rewards": {

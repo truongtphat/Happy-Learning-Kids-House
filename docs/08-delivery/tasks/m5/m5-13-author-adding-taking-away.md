@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-13 Polish Math lessons: adding and taking away"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -61,8 +61,22 @@ None. Gate M5-TB runs the content tests; the e2e solver reads these files.
 - New lessons, new activity types, images, audio, catalog changes.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Five lessons polished against rules 1-8. Hints added where lessons lacked them (rule 3), activity order fixed where a later activity had fewer choices or smaller numbers (rule 4), one tap-choice answer moved off position 2 (rule 5). All arithmetic rechecked: every sum/difference and correct choice or pair is right; no negative take-away answers; addition answers ≤ 10. No ids, correct choices, counts or sequence orders changed.
+- **Files changed:** content/seed/math-add-01/lesson.json, content/seed/math-add-02/lesson.json, content/seed/math-add-03/lesson.json, content/seed/math-sub-01/lesson.json, content/seed/math-sub-02/lesson.json
+- **Static checks + results:** validate → `OK: 26 lessons valid, catalog valid` · lint → exit 0 (1 pre-existing warning in apps/kids ItemPicture.tsx, not in owns) · format:check → pass.
+- **Deviations from the card:** none in scope. Dependencies installed with `pnpm install --frozen-lockfile` (no lockfile change).
+- **Changes (lesson, activity, rule, before → after):**
+  - math-add-01, a3, rule 3: no hint → hint "Start with the bigger number and count on."
+  - math-add-02, a3, rule 3: no hint → hint "Start with the bigger number and count on."
+  - math-add-02, a3/a4, rule 4: a3 (4 choices) came before a4 (3 choices) → order a4 then a3.
+  - math-add-03, a1/a2, rule 4: a1 (3 choices) before a2 (2 choices) → order a2 then a1.
+  - math-add-03, a2, rule 3: hint added "Count up from 4, one step at a time, until you reach 10."
+  - math-add-03, a2, rule 5: correct choice was c2 (position 2, same as a1) → c2 moved to position 1.
+  - math-sub-01, a2, rule 3: no hint → hint "Start with 4 and take 1 away."
+  - math-sub-01, a3/a4, rule 4: a3 (4 choices) before a4 (3 choices) → order a4 then a3.
+  - math-sub-02, a1, rule 3: no hint → hint "Count back from 10, four steps."
+  - math-sub-02, a3, rule 3: no hint → hint "Take away everything, then count what is left."
+  - math-sub-02, a5, rule 4: a5 (3 choices) was last → moved to first.
+  - Rules 1, 2, 6, 7, 8 checked: no change needed.
+- **Vietnamese strings not fully sure of:** math-sub-02 a3 hint "Bớt hết mọi thứ, rồi đếm xem còn lại mấy."; math-add-03 a2 hint "Đếm tiếp từ 4, mỗi lần một số, cho đến khi tới 10."; the add-01 a3 and add-02 a3 hint "Bắt đầu từ số lớn hơn rồi đếm tiếp." (natural enough, but worth a native check).
+- **Notes for the next agent:** math-sub-02 a4 (drag-match) has all four targets equal to "4"; valid, but a reviewer may want distinct targets. Activity array order changed in five places; ids are unchanged, so the e2e solver that matches by id is unaffected, but check any test that assumes array position.

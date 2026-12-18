@@ -17,47 +17,6 @@
   ],
   "activities": [
     {
-      "id": "a1",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which one is the letter A?",
-        "vi": "Đâu là chữ A?"
-      },
-      "hint": {
-        "en": "A looks like a little tent.",
-        "vi": "Chữ A trông như một cái lều nhỏ."
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "A",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "B"
-        },
-        {
-          "id": "c3",
-          "label": "C"
-        },
-        {
-          "id": "c4",
-          "label": "D"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a2",
       "type": "listen-and-pick",
       "prompt": {
@@ -133,42 +92,6 @@
       }
     },
     {
-      "id": "a4",
-      "type": "sequence",
-      "prompt": {
-        "en": "Put the letters in order",
-        "vi": "Xếp các chữ theo thứ tự"
-      },
-      "items": [
-        {
-          "id": "i1",
-          "label": "A"
-        },
-        {
-          "id": "i2",
-          "label": "B"
-        },
-        {
-          "id": "i3",
-          "label": "C"
-        },
-        {
-          "id": "i4",
-          "label": "D"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
       "id": "a5",
       "type": "drag-match",
       "prompt": {
@@ -202,6 +125,83 @@
           "target": {
             "label": "e"
           }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the letter A?",
+        "vi": "Đâu là chữ A?"
+      },
+      "hint": {
+        "en": "A looks like a little tent.",
+        "vi": "Chữ A trông như một cái lều nhỏ."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "A",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "B"
+        },
+        {
+          "id": "c3",
+          "label": "C"
+        },
+        {
+          "id": "c4",
+          "label": "D"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the letters in order",
+        "vi": "Xếp các chữ theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "i1",
+          "label": "A"
+        },
+        {
+          "id": "i2",
+          "label": "B"
+        },
+        {
+          "id": "i3",
+          "label": "C"
+        },
+        {
+          "id": "i4",
+          "label": "D"
         }
       ],
       "feedback": {

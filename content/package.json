@@ -5,6 +5,8 @@
   "scripts": {
     "validate": "tsx scripts/validate-seed.ts",
     "build-packs": "tsx scripts/build-packs.ts",
+    "art-needs": "tsx scripts/list-art-needs.ts",
+    "apply-art": "tsx scripts/apply-art.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

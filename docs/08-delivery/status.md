@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-17
+updated: 2026-12-18
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -18,7 +18,7 @@ related:
 - **Phase:** **M5 content planned (cards in `tasks/m5/`); M3 deploy waits for M3-10.** Earlier: M3 API, accounts, sync, first deploy. M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m4` (from `main`; M3 is merged except M3-11 deploy and M3-12 review, waiting on M3-10)
+- **Branch:** `milestone/m5` (M3-11 deploy and M3-12 review still wait on M3-10)
 
 ## Milestones
 | Milestone | State |
@@ -29,8 +29,8 @@ related:
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
-| M5 Content | 📋 planned: 17 cards in `tasks/m5/` (M5-01, M5-02 done) |
-| M6–M7 | 📝 planned |
+| M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
+| M6–M7 | 📝 planned (M6 rows in the roadmap; cards are written when their dependencies exist) |
 
 ## Next steps (in order)
 1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
@@ -42,6 +42,12 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-18: M5 closed (M5-16). README refreshed with a lesson-player picture. Lesson pictures now have transparent backgrounds (re-cut from the sheets, flood-fill from the edges; all ≤ 25 KB; e2e 53/53). Follow-ups: `apply-art` does not refresh an already-applied picture (copy new files into lesson folders by hand or fix the script); `question` picture missing; family/body pictures more realistic than the animals; lesson-art prompt log for the content workflow; six `GDPT-M1-*` codes unverified; the empty Nunu placeholder box above prompts until the pose cutouts exist; carried forward: publish to production (M3-10, M3-11), real TTS audio and R2 clients (provider keys), M4 backlog.
+- 2026-12-18: M5-07 security review passed (scanners 4/4, no critical/high/medium). One low: no prompt/tool log for the lesson art. Next: M5-16 milestone review.
+- 2026-12-18: M5-06 gate green (26 packs, largest 67 KB, kids JS 124.19 kB, all-lessons e2e 52/52, phone journey 4/4). Next: M5-07 security review, then M5-16 milestone review. Live publish waits for M3-11.
+- 2026-12-18: M5-05 text review approved by the user with no corrections (431 EN/VI strings). Curriculum codes still `unverified`. Ready: M5-06 pack build and smoke, then M5-07 security review and M5-16 milestone review.
+- 2026-12-18: M5-04 art delivered as six sheets, cropped to 38 `content/art/*.webp` (512 px, ≤ 21 KB) and applied: 55 images in 19 lessons; only `question` (lang-letters-04) is still an emoji. Full e2e green after fixing two stale expectations (the first Letters A to E activity is now "Tap the letter you hear", not "letter A"). The family and body pictures are more realistic than the cartoon animals: the user may want them redrawn. Next: M5-05 review, M5-06, M5-07, M5-16.
+- 2026-12-18: M5 waves 1–4 done: image picker, art checklist and apply-art script, four polish batches, gates M5-TA and M5-TB, and the e2e that plays every live lesson in EN and VI (it found the missing favicon). Remaining is blocked on you: M5-04 lesson art and M5-05 VI/EN review. After that: M5-06 pack build and smoke, M5-07 security review, M5-16 milestone review.
 - 2026-12-17: M5 planned in full ([outline](../03-content/mvp-lesson-outline.md), 17 cards). Order: wave 2 M5-08 image picker and M5-09 art checklist; wave 3 polish batches M5-10…M5-13 and M5-14 apply-art; wave 4 gates M5-TA, M5-TB and M5-15 play-every-lesson e2e; wave 5 your art (M5-04) and review (M5-05); wave 6 pack build and smoke gate; then security review and milestone review. Create branch `milestone/m5` from `main` before starting. English picture words were checked against the 2025 Starters list and eight off-list words replaced.
 - 2026-12-17: Rich seed content for tests (branch `feat/m5-rich-seed-content`): 26 lessons (was 6) across Language (letters A–Z, 6 first-word topics, 2 sound lessons) and Math (counting, comparing, adding, taking away), generated once and then hand-editable under `content/seed/`. They deliberately cover every case: all 5 activity templates, 2/3/4 choices, 2–4 drag pairs, 3–5 sequence items, counts 1–10, 3–6 activities per lesson, 1–3 stars, with/without hints, both frameworks; `content/src/seed-coverage.test.ts` guards that. Old curriculum codes were replaced by the new project codes. All VI text is machine-written (`TODO(review-vi)`): native review pending; content is test data and may be rewritten or removed. Topic order was checked against 2026 teaching plans (numbers to 10, then add/subtract within 10); no official change was found. New codes `GDPT-M1-SUB-10` (take away) is not yet in `curriculum-codes.md`.
 - 2026-12-17: M5-01 done (curriculum codes). User decisions: GDPT grade 1 math codes stay `unverified`, the user checks them later (content is easy to update or remove). M3-10 (accounts) is parked until the user wants to set up CI/CD and deploy; do not chase it. Next: rich seed content for tests, then merge of `milestone/m4` to `main`.

@@ -142,8 +142,8 @@
         "vi": "Đâu là số 6?"
       },
       "hint": {
-        "en": "6 comes after 5.",
-        "vi": "Số 6 đứng sau số 5."
+        "en": "Start at 5 and count one more.",
+        "vi": "Bắt đầu từ số 5 rồi đếm thêm một số nhé."
       },
       "choices": [
         {

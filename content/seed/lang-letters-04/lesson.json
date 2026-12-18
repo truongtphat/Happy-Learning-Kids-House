@@ -17,32 +17,15 @@
   ],
   "activities": [
     {
-      "id": "a1",
-      "type": "listen-and-pick",
+      "id": "a5",
       "prompt": {
-        "en": "Tap the letter you hear",
-        "vi": "Chạm vào chữ con nghe thấy"
+        "en": "Which letter comes after Q?",
+        "vi": "Chữ nào đứng sau chữ Q?"
       },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "Q",
-        "vi": "Q"
+      "hint": {
+        "en": "Say the alphabet up to Q, then one more letter.",
+        "vi": "Con đọc bảng chữ cái đến Q, rồi đọc thêm một chữ nữa."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "P"
-        },
-        {
-          "id": "c2",
-          "label": "Q",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "R"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -52,11 +35,60 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "R",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "P",
+          "id": "c1"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "prompt": {
+        "en": "Tap the letter you hear",
+        "vi": "Chạm vào chữ con nghe thấy"
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "Q",
+        "vi": "Q"
+      },
+      "choices": [
+        {
+          "label": "P",
+          "id": "c1"
+        },
+        {
+          "label": "Q",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "R",
+          "id": "c3"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which word starts with R?",
         "vi": "Từ nào bắt đầu bằng chữ R?"
@@ -65,29 +97,6 @@
         "en": "Say the word. Does it begin with R?",
         "vi": "Con đọc từ đó lên. Có bắt đầu bằng R không?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "plane",
-          "symbol": "✈️"
-        },
-        {
-          "id": "c2",
-          "label": "robot",
-          "symbol": "🤖",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "question",
-          "symbol": "❓"
-        },
-        {
-          "id": "c4",
-          "label": "sun",
-          "symbol": "☀️"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -97,15 +106,52 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "plane",
+          "symbol": "✈️",
+          "id": "c1",
+          "image": "plane.webp"
+        },
+        {
+          "label": "robot",
+          "symbol": "🤖",
+          "id": "c2",
+          "correct": true,
+          "image": "robot.webp"
+        },
+        {
+          "label": "question",
+          "symbol": "❓",
+          "id": "c3"
+        },
+        {
+          "label": "sun",
+          "symbol": "☀️",
+          "id": "c4",
+          "image": "sun.webp"
+        }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match big and small letters",
         "vi": "Nối chữ hoa với chữ thường"
       },
+      "feedback": {
+        "correct": {
+          "en": "Wonderful, you did it!",
+          "vi": "Tuyệt vời, con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Have another look.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -143,86 +189,47 @@
             "label": "s"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Wonderful, you did it!",
-          "vi": "Tuyệt vời, con làm được rồi!"
-        },
-        "retry": {
-          "en": "Almost! Have another look.",
-          "vi": "Gần đúng rồi! Con nhìn lại nhé."
-        }
-      }
+      ]
     },
     {
       "id": "a4",
-      "type": "sequence",
       "prompt": {
         "en": "Put the letters in order",
         "vi": "Sắp xếp các chữ cái theo thứ tự"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "sequence",
       "items": [
         {
-          "id": "s1",
-          "label": "P"
+          "label": "P",
+          "id": "s1"
         },
         {
-          "id": "s2",
-          "label": "Q"
+          "label": "Q",
+          "id": "s2"
         },
         {
-          "id": "s3",
-          "label": "R"
-        },
-        {
-          "id": "s4",
-          "label": "S"
-        },
-        {
-          "id": "s5",
-          "label": "T"
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
-    },
-    {
-      "id": "a5",
-      "type": "tap-choice",
-      "prompt": {
-        "en": "Which letter comes after Q?",
-        "vi": "Chữ nào đứng sau chữ Q?"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "P"
-        },
-        {
-          "id": "c2",
           "label": "R",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
+          "id": "s3"
         },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
+        {
+          "label": "S",
+          "id": "s4"
+        },
+        {
+          "label": "T",
+          "id": "s5"
         }
-      }
+      ]
     }
   ],
   "rewards": {

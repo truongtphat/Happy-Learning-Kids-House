@@ -61,7 +61,7 @@ test('the lesson player loads only when a lesson starts', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Language, 0 stars', exact: true }).click();
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Which one is the letter A?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tap the letter you hear' })).toBeVisible();
 
   expect(requestedScripts.some((url) => !scriptsBeforeLesson.has(url))).toBe(true);
 });

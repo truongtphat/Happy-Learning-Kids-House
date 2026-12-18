@@ -18,32 +18,14 @@
   "activities": [
     {
       "id": "a1",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which one is the cat?",
         "vi": "Đâu là con mèo (cat)?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "cat",
-          "symbol": "🐱",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "dog",
-          "symbol": "🐶",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "fish",
-          "symbol": "🐟",
-          "hideLabel": true
-        }
-      ],
+      "hint": {
+        "en": "Think of a pet that says meow.",
+        "vi": "Con nghĩ đến con vật kêu meo meo nhé."
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -53,15 +35,50 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "cat",
+          "hideLabel": true,
+          "symbol": "🐱",
+          "id": "c1",
+          "correct": true,
+          "image": "cat.webp"
+        },
+        {
+          "label": "dog",
+          "hideLabel": true,
+          "symbol": "🐶",
+          "id": "c2",
+          "image": "dog.webp"
+        },
+        {
+          "label": "fish",
+          "hideLabel": true,
+          "symbol": "🐟",
+          "id": "c3",
+          "image": "fish.webp"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the animal you hear",
         "vi": "Chạm vào con vật con nghe thấy"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
       "targetAudio": {},
       "targetCaption": {
         "en": "dog",
@@ -69,25 +86,35 @@
       },
       "choices": [
         {
-          "id": "c1",
-          "label": "dog",
-          "symbol": "🐶",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
           "label": "cat",
+          "hideLabel": true,
           "symbol": "🐱",
-          "hideLabel": true
+          "id": "c2",
+          "image": "cat.webp"
         },
         {
-          "id": "c3",
+          "label": "dog",
+          "hideLabel": true,
+          "symbol": "🐶",
+          "id": "c1",
+          "correct": true,
+          "image": "dog.webp"
+        },
+        {
           "label": "bird",
+          "hideLabel": true,
           "symbol": "🐦",
-          "hideLabel": true
+          "id": "c3",
+          "image": "bird.webp"
         }
-      ],
+      ]
+    },
+    {
+      "id": "a3",
+      "prompt": {
+        "en": "Match the word to the picture",
+        "vi": "Nối từ với hình"
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -97,15 +124,8 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "drag-match",
-      "prompt": {
-        "en": "Match the word to the picture",
-        "vi": "Nối từ với hình"
       },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -114,8 +134,9 @@
           },
           "target": {
             "label": "cat",
+            "hideLabel": true,
             "symbol": "🐱",
-            "hideLabel": true
+            "image": "cat.webp"
           }
         },
         {
@@ -125,8 +146,9 @@
           },
           "target": {
             "label": "dog",
+            "hideLabel": true,
             "symbol": "🐶",
-            "hideLabel": true
+            "image": "dog.webp"
           }
         },
         {
@@ -136,25 +158,15 @@
           },
           "target": {
             "label": "fish",
+            "hideLabel": true,
             "symbol": "🐟",
-            "hideLabel": true
+            "image": "fish.webp"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which animal can fly?",
         "vi": "Con vật nào biết bay?"
@@ -163,24 +175,6 @@
         "en": "Look for wings.",
         "vi": "Tìm con vật có cánh nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "bird",
-          "symbol": "🐦",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "fish",
-          "symbol": "🐟"
-        },
-        {
-          "id": "c3",
-          "label": "dog",
-          "symbol": "🐶"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -190,7 +184,29 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "fish",
+          "symbol": "🐟",
+          "id": "c2",
+          "image": "fish.webp"
+        },
+        {
+          "label": "dog",
+          "symbol": "🐶",
+          "id": "c3",
+          "image": "dog.webp"
+        },
+        {
+          "label": "bird",
+          "symbol": "🐦",
+          "id": "c1",
+          "correct": true,
+          "image": "bird.webp"
+        }
+      ]
     }
   ],
   "rewards": {

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-09 Art checklist and art-slug helper for lessons"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -52,8 +52,8 @@ Tell the user which pictures each lesson still needs. Every picture item that ha
 - Writing `image` into lessons (card M5-14), generating art.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added `artSlug`, `collectArtNeeds` and the `art-needs` script (table, `--json`) with tests written but not run.
+- **Files changed:** `content/src/art-slug.ts`, `content/src/art-slug.test.ts`, `content/src/art-needs.ts`, `content/src/art-needs.test.ts`, `content/scripts/list-art-needs.ts`, `content/package.json`, this card.
+- **Static checks + results:** `pnpm --filter @dreamylearn/content typecheck` exit 0; `pnpm --filter @dreamylearn/content art-needs` exit 0, ends with `42 pictures needed in 19 lessons`; `pnpm lint` exit 0 (one pre-existing warning in `apps/kids`, not touched); `pnpm format:check` exit 0.
+- **Deviations from the card:** none.
+- **Notes for the next agent:** Dot-group items (`one-dot`, `two-dots`, `three-dots`, label "one dot" etc.) are listed as art needs because the card's skip rules (digits, single letters, no symbol) do not cover them, though the card's goal text says dot groups are drawn by the app. Suggest deciding in M5-TA or a follow-up whether to skip them. Math signs and similar one-character labels are skipped by the single-letter rule.
