@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-11 Child summary endpoint for the dashboard"
-status: in-progress
+status: done
 updated: 2026-12-18
 related:
   - 01-product/m6-parent-area-spec.md
