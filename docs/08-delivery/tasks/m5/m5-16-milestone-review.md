@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-16 Milestone review (M5: content)"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -26,3 +26,6 @@ Close M5: run the `project-rules` and `skill-upkeep` checks, update `docs/08-del
 - All M5 gates and the security review are done.
 - `docs/03-content/mvp-lesson-outline.md` matches what shipped; unverified codes are verified or removed.
 - Carried forward: publish to production (after M3-10/M3-11), real TTS audio and R2 clients (provider keys), the backlog items from M4.
+
+## Report (2026-12-18)
+README refreshed (lesson-player picture, highlights, AI factor). Gates and security review done. Outline updated; GDPT codes left `unverified` by the user's decision. Follow-ups listed in status. Admin editor screenshot not added (needs the full API stack; not run). M6 cards are written when their dependencies exist.

@@ -29,8 +29,8 @@ related:
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
-| M5 Content | 🚧 automated cards done (waves 1–4, gates M5-TA, M5-TB, e2e M5-15); M5-04 art done (38 of 39 pictures; `question` keeps its emoji); M5-05 text review approved (no corrections); the six `GDPT-M1-*` codes stay `unverified` (your call, not blocking); M5-06 pack build and smoke gate green; M5-07 security review passed; next M5-16 |
-| M6–M7 | 📝 planned |
+| M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
+| M6–M7 | 📝 planned (M6 rows in the roadmap; cards are written when their dependencies exist) |
 
 ## Next steps (in order)
 1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
@@ -42,6 +42,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-18: M5 closed (M5-16). README refreshed with a lesson-player picture. Follow-ups: art pictures carry a faint cream square against white cards (make backgrounds transparent or match the card); `question` picture missing; family/body pictures more realistic than the animals; lesson-art prompt log for the content workflow; six `GDPT-M1-*` codes unverified; the empty Nunu placeholder box above prompts until the pose cutouts exist; carried forward: publish to production (M3-10, M3-11), real TTS audio and R2 clients (provider keys), M4 backlog.
 - 2026-12-18: M5-07 security review passed (scanners 4/4, no critical/high/medium). One low: no prompt/tool log for the lesson art. Next: M5-16 milestone review.
 - 2026-12-18: M5-06 gate green (26 packs, largest 67 KB, kids JS 124.19 kB, all-lessons e2e 52/52, phone journey 4/4). Next: M5-07 security review, then M5-16 milestone review. Live publish waits for M3-11.
 - 2026-12-18: M5-05 text review approved by the user with no corrections (431 EN/VI strings). Curriculum codes still `unverified`. Ready: M5-06 pack build and smoke, then M5-07 security review and M5-16 milestone review.
