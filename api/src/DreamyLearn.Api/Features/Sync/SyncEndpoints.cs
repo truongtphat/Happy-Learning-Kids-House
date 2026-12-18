@@ -3,6 +3,7 @@ using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Rewards;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -94,6 +95,7 @@ public static class SyncEndpoints
             {
                 await StoreAndMergeAsync(db, request.ChildId, validEvents, now, rejected, cancellationToken);
                 await UpsertPlayDayAsync(db, request.ChildId, request.PlayDay, now, cancellationToken);
+                await GrantRewardsAsync(db, request.ChildId, now, cancellationToken);
                 break;
             }
             catch (DbUpdateException exception) when (IsUniqueViolation(exception))
@@ -187,6 +189,16 @@ public static class SyncEndpoints
             row.UpdatedAt = now;
         }
 
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task GrantRewardsAsync(
+        DreamyLearnDbContext db,
+        Guid childId,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        await RewardGranter.GrantAsync(db, childId, now, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
     }
 
