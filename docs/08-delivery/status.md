@@ -29,7 +29,7 @@ related:
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
-| M5 Content | 🚧 automated cards done (waves 1–4, gates M5-TA, M5-TB, e2e M5-15); M5-04 art done (38 of 39 pictures; `question` keeps its emoji); M5-05 text review approved (no corrections); the six `GDPT-M1-*` codes stay `unverified` (your call, not blocking); next M5-06, M5-07, M5-16 |
+| M5 Content | 🚧 automated cards done (waves 1–4, gates M5-TA, M5-TB, e2e M5-15); M5-04 art done (38 of 39 pictures; `question` keeps its emoji); M5-05 text review approved (no corrections); the six `GDPT-M1-*` codes stay `unverified` (your call, not blocking); M5-06 pack build and smoke gate green; next M5-07, M5-16 |
 | M6–M7 | 📝 planned |
 
 ## Next steps (in order)
@@ -42,6 +42,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-18: M5-06 gate green (26 packs, largest 67 KB, kids JS 124.19 kB, all-lessons e2e 52/52, phone journey 4/4). Next: M5-07 security review, then M5-16 milestone review. Live publish waits for M3-11.
 - 2026-12-18: M5-05 text review approved by the user with no corrections (431 EN/VI strings). Curriculum codes still `unverified`. Ready: M5-06 pack build and smoke, then M5-07 security review and M5-16 milestone review.
 - 2026-12-18: M5-04 art delivered as six sheets, cropped to 38 `content/art/*.webp` (512 px, ≤ 21 KB) and applied: 55 images in 19 lessons; only `question` (lang-letters-04) is still an emoji. Full e2e green after fixing two stale expectations (the first Letters A to E activity is now "Tap the letter you hear", not "letter A"). The family and body pictures are more realistic than the cartoon animals: the user may want them redrawn. Next: M5-05 review, M5-06, M5-07, M5-16.
 - 2026-12-18: M5 waves 1–4 done: image picker, art checklist and apply-art script, four polish batches, gates M5-TA and M5-TB, and the e2e that plays every live lesson in EN and VI (it found the missing favicon). Remaining is blocked on you: M5-04 lesson art and M5-05 VI/EN review. After that: M5-06 pack build and smoke, M5-07 security review, M5-16 milestone review.
