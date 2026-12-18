@@ -98,7 +98,7 @@ public sealed class PublishFlowTests(PostgresApiFactory factory)
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         using var edited = await client.PutAsJsonAsync(
             VersionPath(lessonId, "1"),
-            new { content = JsonDocument.Parse(contentJson).RootElement },
+            new { content = JsonElement.Parse(contentJson) },
             TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, edited.StatusCode);
     }

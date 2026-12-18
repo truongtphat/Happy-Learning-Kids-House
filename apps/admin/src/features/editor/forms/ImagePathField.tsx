@@ -18,9 +18,13 @@ export function ImagePathField({ label, value, readOnly, onChange }: ImagePathFi
 
   useEffect(() => {
     let cancelled = false;
-    listMedia({ kind: 'image' }).then((result) => {
-      if (!cancelled && result.ok) setImages(result.data);
-    });
+    listMedia({ kind: 'image' })
+      .then((result) => {
+        if (!cancelled && result.ok) setImages(result.data);
+      })
+      .catch(() => {
+        // The picker is optional: without the list the typed path still works.
+      });
     return () => {
       cancelled = true;
     };
