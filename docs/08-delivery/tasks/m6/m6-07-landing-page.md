@@ -56,8 +56,14 @@ A tiny static site for parents in EN and VI: no JavaScript, no tracking, no exte
 Deploy, custom domain, analytics, the privacy text itself (M6-04), a contact form.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Built the static EN/VI parent landing page in `apps/landing` (no script, no form, no external URL, no tracking). `pnpm --filter landing build` writes `dist/` with `index.html`, `vi/index.html`, `styles.css`, `nunu.webp` and `_headers`. Tests written, not run (gate M6-TA).
+- **Files changed:** `apps/landing/package.json`, `apps/landing/src/index.html`, `apps/landing/src/vi/index.html`, `apps/landing/src/styles.css`, `apps/landing/src/nunu.webp` (copy of `docs/readme-media/nunu.webp`), `apps/landing/scripts/build.mjs`, `apps/landing/src/landing.test.ts`, `pnpm-lock.yaml`.
 - **Static checks + results:**
+  - `pnpm install`: exit 0 (lockfile updated by `pnpm add -D vitest@^5.1.2`; existing peer warning in `packages/api-client` is unrelated).
+  - `pnpm --filter landing build`: exit 0, outputs present.
+  - `pnpm lint`: exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched).
+  - `pnpm format:check`: exit 0.
 - **Deviations from the card:**
-- **Notes for the next agent:**
+  - The Vietnamese page links back with `../` and to the privacy notice with `../privacy/` (relative to `vi/`), so the links resolve correctly from both pages. The English page uses `privacy/` as written.
+  - The mascot image sits in the header of both pages (with alt text) so the `imagesHaveAltText` test has a subject.
+- **Notes for the next agent:** `dist/` is git-ignored. Deploy to its own Cloudflare Pages project is out of scope here. The privacy page at `privacy/` must come from M6-04.
