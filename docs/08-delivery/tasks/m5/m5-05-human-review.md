@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-05 Review Vietnamese and child-facing English (you or a native reviewer)"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md
@@ -29,3 +29,6 @@ A human checks every child-facing text before launch, as the [content workflow](
 
 ## Done when
 No open corrections, and the unverified codes are marked verified or removed.
+
+## Report
+- 2026-12-18: the user reviewed the full EN/VI sheet (431 strings) and approved it with no corrections. The six `GDPT-M1-*` codes stay `unverified` by the user's earlier decision (they check them later; content is easy to update or remove).
