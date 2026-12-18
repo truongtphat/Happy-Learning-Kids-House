@@ -58,8 +58,8 @@ owns: [api/src/DreamyLearn.Api/Features/Summary/, api/src/DreamyLearn.Api/Progra
 The dashboard screen (M6-01), api-client regeneration (gate), per-day lesson lists, comparisons between children.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** `GET /children/{id}/summary` added as a vertical slice (records, pure builder, endpoint). Ownership check copied from `SyncProgress`; 404 for another parent's child; RequireAuthorization gives 401 without a token.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Summary/{SummaryResponse,SummaryBuilder,SummaryEndpoints}.cs` (new), `api/src/DreamyLearn.Api/Program.cs` (using + `app.MapSummaryEndpoints();`), `api/tests/DreamyLearn.Api.Tests/Summary/SummaryBuilderTests.cs` (new), `api/tests/DreamyLearn.Api.Tests/Integration/SummaryTests.cs` (new). Tests written, not run.
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 Warning(s), 0 Error(s). `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0. `pnpm lint` exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched). `pnpm format:check` exit 0.
+- **Deviations from the card:** `SummaryBuilder.Totals(IEnumerable<LessonProgress>)` was added (the card lists only PlayDays/Skills builders); Totals is pure, so it fits the same rule. Program.cs also needed `using DreamyLearn.Api.Features.Summary;`.
+- **Notes for the next agent:** Program.cs now has the Summary using and the `MapSummaryEndpoints` line; M6-12 must keep both when merging. `SkillsCountPublishedLessonsOnly` adds a unique-framework tag to the shared test DB; it asserts only on its own framework.
