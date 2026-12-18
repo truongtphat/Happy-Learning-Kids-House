@@ -18,3 +18,15 @@ pre-commit:
     docs:
       glob: "*.md"
       run: python .claude/skills/project-docs/scripts/check_docs.py
+
+pre-push:
+  parallel: true
+  commands:
+    web-tests-changed:
+      run: pnpm --filter "...[origin/main]" test
+    web-tests-all:
+      glob: "{pnpm-lock.yaml,package.json,pnpm-workspace.yaml,tsconfig*.json}"
+      run: pnpm test
+    api-build:
+      glob: "{api/**,global.json}"
+      run: dotnet build api/DreamyLearn.slnx -c Release

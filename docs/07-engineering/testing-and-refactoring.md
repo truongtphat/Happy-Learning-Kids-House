@@ -2,7 +2,7 @@
 category: engineering
 title: "Testing & safe refactoring"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-18
 related:
   - 07-engineering/coding-standards.md
   - 04-architecture/overview.md
@@ -33,6 +33,7 @@ related:
 ## 1b. When tests run
 - **Per feature, not per task.** Build tasks write their tests and run only fast static checks (build, typecheck, lint). When all build tasks of a feature are done, a Haiku **test gate** runs the feature's full test plan (see [execution model](../08-delivery/execution-model.md)).
 - **CI** runs every test on every push and PR automatically.
+- **Before a push** the `pre-push` hook (`lefthook.yml`) runs the tests of the packages changed since `origin/main` and their dependents (everything when the lockfile or root config changed) and, when `api/` or `global.json` changed, `dotnet build`, so the failures CI would find show up locally first. Skip it only with a reason (`LEFTHOOK=0`).
 - **Refactors:** run the affected tests before you start and after you finish (the refactor is the feature).
 
 ## 2. How to write tests
