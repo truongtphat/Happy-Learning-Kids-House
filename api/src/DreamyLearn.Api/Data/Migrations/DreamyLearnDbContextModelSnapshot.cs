@@ -22,6 +22,30 @@ namespace DreamyLearn.Api.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>
+                {
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<int>("Seconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("seconds");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("ChildId", "Day")
+                        .HasName("pk_child_play_day");
+
+                    b.ToTable("child_play_day", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildProfile", b =>
                 {
                     b.Property<Guid>("Id")
@@ -678,6 +702,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasName("pk_voice");
 
                     b.ToTable("voice", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_child_play_day_child_profile_child_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildProfile", b =>

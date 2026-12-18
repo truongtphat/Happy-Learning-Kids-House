@@ -2,7 +2,13 @@ using System.Text.Json;
 
 namespace DreamyLearn.Api.Features.Sync;
 
-public sealed record SyncRequest(Guid ChildId, string? Since, IReadOnlyList<SyncEvent>? Events);
+public sealed record SyncRequest(
+    Guid ChildId,
+    string? Since,
+    IReadOnlyList<SyncEvent>? Events,
+    PlayDay? PlayDay = null);
+
+public sealed record PlayDay(string? Date, int Seconds);
 
 public sealed record SyncEvent(
     Guid Id,

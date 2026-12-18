@@ -21,6 +21,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<ChildReward> ChildRewards => Set<ChildReward>();
+    public DbSet<ChildPlayDay> ChildPlayDays => Set<ChildPlayDay>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -229,6 +230,16 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
                 .WithMany()
                 .HasForeignKey(earned => earned.RewardId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ChildPlayDay>(entity =>
+        {
+            entity.ToTable("child_play_day");
+            entity.HasKey(playDay => new { playDay.ChildId, playDay.Day });
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(playDay => playDay.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
