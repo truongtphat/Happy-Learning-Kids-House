@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-07 Static parent landing page"
-status: todo
+status: in-progress
 updated: 2026-12-18
 related:
   - 01-product/m6-parent-area-spec.md
