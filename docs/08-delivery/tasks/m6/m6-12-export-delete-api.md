@@ -57,8 +57,20 @@ A signed-in parent can download all the family's data and delete the account ([s
 The settings screen (M6-03), emailing the export, a grace period before deletion, `child_play_day` (M6-09 adds the table and tests its cascade).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
+- **Summary:** Added `GET /account/export` (ExportAccount, attachment JSON, `Cache-Control: no-store`) and `DELETE /account` (DeleteAccount, password check, rate-limited with the auth policy, refresh tokens and parent row removed in one transaction; children, progress, play days and rewards cascade in the database). The export is built by a pure `AccountExportBuilder` from plain rows. No migration was needed: every child-table FK to `child_profile` is already `Cascade`.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Account/AccountContracts.cs`, `.../Account/AccountExportBuilder.cs`, `.../Account/AccountEndpoints.cs`, `api/src/DreamyLearn.Api/Program.cs` (using line and `app.MapAccountEndpoints();`), `api/tests/DreamyLearn.Api.Tests/Account/AccountExportBuilderTests.cs`, `api/tests/DreamyLearn.Api.Tests/Integration/AccountTests.cs`.
 - **Static checks + results:**
+  - `dotnet build api/DreamyLearn.slnx`: 0 Warning(s), 0 Error(s)
+  - `dotnet format api/DreamyLearn.slnx --verify-no-changes`: exit 0
+  - `pnpm lint`: exit 0 (1 warning in a file this card does not touch)
+  - `pnpm format:check`: exit 0
 - **Deviations from the card:**
+  - `DeleteRemovesEverything` asserts that the old access token gets `200` with an empty list from `/children`, not `401`. Nothing checks that the parent still exists when a JWT is validated, so a stale token stays valid until it expires. Adding that check would change every authenticated endpoint, so it is left out of scope.
+  - Refresh tokens are deleted, not revoked. They have no FK to the parent, so they would not cascade, and the account row is gone anyway.
+  - `AuthEndpoints` has no reusable password-check helper. The delete endpoint calls `PasswordHasher.VerifyHashedPassword` directly, with the same hasher and the same `AuthPolicy` rate limit as `/auth/login`.
+  - `Program.cs` also needed `using DreamyLearn.Api.Features.Account;`.
 - **Notes for the next agent:**
+  - Tests were not run (per the card). M6-TA runs them.
+  - The export endpoint uses a `GetAsync` for `/account/export` and a `DeleteAsync` with a JSON body for `/account`. The test client sends the body with `SendAsync`.
+  - Consider a parent-exists check in JWT validation as a follow-up (see the first deviation).
+  - Worktree line endings: the repo index is LF and `.editorconfig` says `lf`. Files were kept LF.
