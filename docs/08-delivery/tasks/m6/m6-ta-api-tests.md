@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-TA Feature A tests: play days, rewards, summary, export and delete"
-status: in-progress
+status: done
 updated: 2026-12-18
 related:
   - 08-delivery/execution-model.md
