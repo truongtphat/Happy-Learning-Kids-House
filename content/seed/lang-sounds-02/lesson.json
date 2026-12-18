@@ -18,35 +18,14 @@
   "activities": [
     {
       "id": "a1",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Which word starts with this sound?",
         "vi": "Từ nào bắt đầu bằng âm này?"
-      },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "egg",
-        "vi": "egg"
       },
       "hint": {
         "en": "Say each picture word slowly. Which one starts the same?",
         "vi": "Con đọc chậm từng từ. Từ nào bắt đầu giống nhau?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "fish",
-          "symbol": "🐟",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "egg",
-          "symbol": "🥚",
-          "hideLabel": true,
-          "correct": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -56,36 +35,37 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "listen-and-pick",
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "egg",
+        "vi": "egg"
+      },
+      "choices": [
+        {
+          "label": "fish",
+          "hideLabel": true,
+          "symbol": "🐟",
+          "id": "c1",
+          "image": "fish.webp"
+        },
+        {
+          "label": "egg",
+          "hideLabel": true,
+          "symbol": "🥚",
+          "id": "c2",
+          "correct": true,
+          "image": "egg.webp"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which picture starts with G?",
         "vi": "Hình nào bắt đầu bằng G?"
       },
-      "choices": [
-        {
-          "id": "c2",
-          "label": "goat",
-          "symbol": "🐐",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c1",
-          "label": "egg",
-          "symbol": "🥚",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "fish",
-          "symbol": "🐟",
-          "hideLabel": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -95,15 +75,50 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "goat",
+          "hideLabel": true,
+          "symbol": "🐐",
+          "id": "c2",
+          "correct": true,
+          "image": "goat.webp"
+        },
+        {
+          "label": "egg",
+          "hideLabel": true,
+          "symbol": "🥚",
+          "id": "c1",
+          "image": "egg.webp"
+        },
+        {
+          "label": "fish",
+          "hideLabel": true,
+          "symbol": "🐟",
+          "id": "c3",
+          "image": "fish.webp"
+        }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match the letter to the picture",
         "vi": "Nối chữ với hình"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -112,8 +127,9 @@
           },
           "target": {
             "label": "egg",
+            "hideLabel": true,
             "symbol": "🥚",
-            "hideLabel": true
+            "image": "egg.webp"
           }
         },
         {
@@ -123,8 +139,9 @@
           },
           "target": {
             "label": "fish",
+            "hideLabel": true,
             "symbol": "🐟",
-            "hideLabel": true
+            "image": "fish.webp"
           }
         },
         {
@@ -134,8 +151,9 @@
           },
           "target": {
             "label": "goat",
+            "hideLabel": true,
             "symbol": "🐐",
-            "hideLabel": true
+            "image": "goat.webp"
           }
         },
         {
@@ -145,21 +163,12 @@
           },
           "target": {
             "label": "hat",
+            "hideLabel": true,
             "symbol": "🎩",
-            "hideLabel": true
+            "image": "hat.webp"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     }
   ],
   "rewards": {

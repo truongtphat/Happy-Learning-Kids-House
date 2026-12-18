@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M5-04 Lesson art (you, with the brand-art skill)"
-status: todo
+status: done
 updated: 2026-12-17
 related:
   - 08-delivery/roadmap-tasks.md

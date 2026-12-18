@@ -24,11 +24,25 @@
   "activities": [
     {
       "id": "a1",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the number you hear",
         "vi": "Chạm vào số con nghe thấy"
       },
+      "hint": {
+        "en": "Count on your fingers as you listen.",
+        "vi": "Vừa nghe vừa đếm trên ngón tay nhé."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
       "targetAudio": {},
       "targetCaption": {
         "en": "three",
@@ -36,19 +50,26 @@
       },
       "choices": [
         {
-          "id": "c1",
-          "label": "2"
+          "label": "2",
+          "id": "c1"
         },
         {
-          "id": "c2",
           "label": "3",
+          "id": "c2",
           "correct": true
         },
         {
-          "id": "c3",
-          "label": "5"
+          "label": "5",
+          "id": "c3"
         }
-      ],
+      ]
+    },
+    {
+      "id": "a5",
+      "prompt": {
+        "en": "How many stars?",
+        "vi": "Có mấy ngôi sao?"
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -59,27 +80,24 @@
           "vi": "Mình thử lại nhé!"
         }
       },
-      "hint": {
-        "en": "Count on your fingers as you listen.",
-        "vi": "Vừa nghe vừa đếm trên ngón tay nhé."
-      }
-    },
-    {
-      "id": "a5",
       "type": "count-objects",
-      "prompt": {
-        "en": "How many stars?",
-        "vi": "Có mấy ngôi sao?"
-      },
       "object": {
         "label": {
           "en": "star",
           "vi": "ngôi sao"
         },
-        "symbol": "⭐"
+        "symbol": "⭐",
+        "image": "star.webp"
       },
       "count": 4,
-      "choices": [3, 4, 5],
+      "choices": [3, 4, 5]
+    },
+    {
+      "id": "a2",
+      "prompt": {
+        "en": "Match the word to the number",
+        "vi": "Nối từ với số"
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -89,15 +107,8 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a2",
-      "type": "drag-match",
-      "prompt": {
-        "en": "Match the word to the number",
-        "vi": "Nối từ với số"
       },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -135,44 +146,18 @@
             "label": "10"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which word is 7?",
         "vi": "Số 7 đọc là gì?"
       },
-      "choices": [
-        {
-          "id": "c2",
-          "label": "seven",
-          "correct": true
-        },
-        {
-          "id": "c1",
-          "label": "six"
-        },
-        {
-          "id": "c3",
-          "label": "eight"
-        },
-        {
-          "id": "c4",
-          "label": "nine"
-        }
-      ],
+      "hint": {
+        "en": "Count up from one on your fingers.",
+        "vi": "Con đếm từ một trên ngón tay nhé."
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -183,40 +168,33 @@
           "vi": "Mình thử lại nhé!"
         }
       },
-      "hint": {
-        "en": "Count up from one on your fingers.",
-        "vi": "Con đếm từ một trên ngón tay nhé."
-      }
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "seven",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "six",
+          "id": "c1"
+        },
+        {
+          "label": "eight",
+          "id": "c3"
+        },
+        {
+          "label": "nine",
+          "id": "c4"
+        }
+      ]
     },
     {
       "id": "a3",
-      "type": "sequence",
       "prompt": {
         "en": "Put the number words in order",
         "vi": "Sắp xếp các số theo thứ tự"
       },
-      "items": [
-        {
-          "id": "s1",
-          "label": "one"
-        },
-        {
-          "id": "s2",
-          "label": "two"
-        },
-        {
-          "id": "s3",
-          "label": "three"
-        },
-        {
-          "id": "s4",
-          "label": "four"
-        },
-        {
-          "id": "s5",
-          "label": "five"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -226,7 +204,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "sequence",
+      "items": [
+        {
+          "label": "one",
+          "id": "s1"
+        },
+        {
+          "label": "two",
+          "id": "s2"
+        },
+        {
+          "label": "three",
+          "id": "s3"
+        },
+        {
+          "label": "four",
+          "id": "s4"
+        },
+        {
+          "label": "five",
+          "id": "s5"
+        }
+      ]
     }
   ],
   "rewards": {

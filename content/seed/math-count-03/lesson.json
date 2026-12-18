@@ -19,7 +19,6 @@
   "activities": [
     {
       "id": "a1",
-      "type": "count-objects",
       "prompt": {
         "en": "How many apples?",
         "vi": "Có mấy quả táo?"
@@ -28,15 +27,34 @@
         "en": "Touch each one as you count.",
         "vi": "Chạm vào từng cái khi đếm nhé."
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "apple",
           "vi": "quả táo"
         },
-        "symbol": "🍎"
+        "symbol": "🍎",
+        "image": "apple.webp"
       },
       "count": 1,
-      "choices": [1, 2],
+      "choices": [1, 2]
+    },
+    {
+      "id": "a3",
+      "prompt": {
+        "en": "How many fish?",
+        "vi": "Có mấy con cá?"
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -46,51 +64,25 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
-    },
-    {
-      "id": "a3",
-      "type": "count-objects",
-      "prompt": {
-        "en": "How many fish?",
-        "vi": "Có mấy con cá?"
       },
+      "type": "count-objects",
       "object": {
         "label": {
           "en": "fish",
           "vi": "con cá"
         },
-        "symbol": "🐟"
+        "symbol": "🐟",
+        "image": "fish.webp"
       },
       "count": 1,
-      "choices": [1, 2],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      "choices": [1, 2]
     },
     {
       "id": "a2",
-      "type": "count-objects",
       "prompt": {
         "en": "How many stars?",
         "vi": "Có mấy ngôi sao?"
       },
-      "object": {
-        "label": {
-          "en": "star",
-          "vi": "ngôi sao"
-        },
-        "symbol": "⭐"
-      },
-      "count": 2,
-      "choices": [1, 2, 3],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -100,7 +92,18 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "count-objects",
+      "object": {
+        "label": {
+          "en": "star",
+          "vi": "ngôi sao"
+        },
+        "symbol": "⭐",
+        "image": "star.webp"
+      },
+      "count": 2,
+      "choices": [1, 2, 3]
     }
   ],
   "rewards": {

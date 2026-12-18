@@ -18,32 +18,10 @@
   "activities": [
     {
       "id": "a1",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which one is the red?",
         "vi": "Đâu là màu đỏ (red)?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "red",
-          "symbol": "🔴",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "blue",
-          "symbol": "🔵",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "green",
-          "symbol": "🟢",
-          "hideLabel": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -53,15 +31,50 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "red",
+          "hideLabel": true,
+          "symbol": "🔴",
+          "id": "c1",
+          "correct": true,
+          "image": "red.webp"
+        },
+        {
+          "label": "blue",
+          "hideLabel": true,
+          "symbol": "🔵",
+          "id": "c2",
+          "image": "blue.webp"
+        },
+        {
+          "label": "green",
+          "hideLabel": true,
+          "symbol": "🟢",
+          "id": "c3",
+          "image": "green.webp"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the picture you hear",
         "vi": "Chạm vào hình con nghe thấy"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
       "targetAudio": {},
       "targetCaption": {
         "en": "blue",
@@ -69,84 +82,42 @@
       },
       "choices": [
         {
-          "id": "c1",
           "label": "green",
-          "symbol": "🟢",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "blue",
-          "symbol": "🔵",
           "hideLabel": true,
-          "correct": true
+          "symbol": "🟢",
+          "id": "c1",
+          "image": "green.webp"
         },
         {
-          "id": "c3",
+          "label": "blue",
+          "hideLabel": true,
+          "symbol": "🔵",
+          "id": "c2",
+          "correct": true,
+          "image": "blue.webp"
+        },
+        {
           "label": "yellow",
+          "hideLabel": true,
           "symbol": "🟡",
-          "hideLabel": true
+          "id": "c3",
+          "image": "yellow.webp"
         },
         {
-          "id": "c4",
           "label": "red",
+          "hideLabel": true,
           "symbol": "🔴",
-          "hideLabel": true
+          "id": "c4",
+          "image": "red.webp"
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match the word to the picture",
         "vi": "Nối từ với hình"
       },
-      "pairs": [
-        {
-          "id": "p1",
-          "item": {
-            "label": "red"
-          },
-          "target": {
-            "label": "red",
-            "symbol": "🔴",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p2",
-          "item": {
-            "label": "blue"
-          },
-          "target": {
-            "label": "blue",
-            "symbol": "🔵",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p3",
-          "item": {
-            "label": "green"
-          },
-          "target": {
-            "label": "green",
-            "symbol": "🟢",
-            "hideLabel": true
-          }
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -156,11 +127,49 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "drag-match",
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "red"
+          },
+          "target": {
+            "label": "red",
+            "hideLabel": true,
+            "symbol": "🔴",
+            "image": "red.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "blue"
+          },
+          "target": {
+            "label": "blue",
+            "hideLabel": true,
+            "symbol": "🔵",
+            "image": "blue.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "green"
+          },
+          "target": {
+            "label": "green",
+            "hideLabel": true,
+            "symbol": "🟢",
+            "image": "green.webp"
+          }
+        }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is this in Vietnamese: yellow?",
         "vi": "Từ yellow nghĩa là gì?"
@@ -169,17 +178,6 @@
         "en": "Look at the picture.",
         "vi": "Con nhìn hình nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "màu vàng",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "màu đỏ"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -189,11 +187,22 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "màu vàng",
+          "id": "c1",
+          "correct": true
+        },
+        {
+          "label": "màu đỏ",
+          "id": "c2"
+        }
+      ]
     },
     {
       "id": "a5",
-      "type": "tap-choice",
       "prompt": {
         "en": "What colour is the sun?",
         "vi": "Mặt trời có màu gì?"
@@ -202,29 +211,6 @@
         "en": "Think about a sunny day.",
         "vi": "Con nghĩ đến một ngày nắng nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "yellow",
-          "symbol": "🟡",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "blue",
-          "symbol": "🔵"
-        },
-        {
-          "id": "c3",
-          "label": "green",
-          "symbol": "🟢"
-        },
-        {
-          "id": "c4",
-          "label": "red",
-          "symbol": "🔴"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -234,7 +220,35 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "yellow",
+          "symbol": "🟡",
+          "id": "c1",
+          "correct": true,
+          "image": "yellow.webp"
+        },
+        {
+          "label": "blue",
+          "symbol": "🔵",
+          "id": "c2",
+          "image": "blue.webp"
+        },
+        {
+          "label": "green",
+          "symbol": "🟢",
+          "id": "c3",
+          "image": "green.webp"
+        },
+        {
+          "label": "red",
+          "symbol": "🔴",
+          "id": "c4",
+          "image": "red.webp"
+        }
+      ]
     }
   ],
   "rewards": {

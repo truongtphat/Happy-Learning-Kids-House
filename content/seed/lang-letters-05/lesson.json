@@ -18,27 +18,10 @@
   "activities": [
     {
       "id": "a1",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the letter you hear",
         "vi": "Chạm vào chữ con nghe thấy"
       },
-      "targetAudio": {},
-      "targetCaption": {
-        "en": "Z",
-        "vi": "Z"
-      },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "U"
-        },
-        {
-          "id": "c2",
-          "label": "Z",
-          "correct": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -48,11 +31,27 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "listen-and-pick",
+      "targetAudio": {},
+      "targetCaption": {
+        "en": "Z",
+        "vi": "Z"
+      },
+      "choices": [
+        {
+          "label": "U",
+          "id": "c1"
+        },
+        {
+          "label": "Z",
+          "id": "c2",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "a6",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which letter comes before Z?",
         "vi": "Chữ nào đứng trước chữ Z?"
@@ -61,17 +60,6 @@
         "en": "Count back from Z.",
         "vi": "Con đếm lùi từ chữ Z nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "Y",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "W"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -81,33 +69,26 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "Y",
+          "id": "c1",
+          "correct": true
+        },
+        {
+          "label": "W",
+          "id": "c2"
+        }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which word starts with Z?",
         "vi": "Từ nào bắt đầu bằng chữ Z?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "window",
-          "symbol": "🪟"
-        },
-        {
-          "id": "c2",
-          "label": "zebra",
-          "symbol": "🦓",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "watermelon",
-          "symbol": "🍉"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -117,30 +98,36 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "window",
+          "symbol": "🪟",
+          "id": "c1",
+          "image": "window.webp"
+        },
+        {
+          "label": "zebra",
+          "symbol": "🦓",
+          "id": "c2",
+          "correct": true,
+          "image": "zebra.webp"
+        },
+        {
+          "label": "watermelon",
+          "symbol": "🍉",
+          "id": "c3",
+          "image": "watermelon.webp"
+        }
+      ]
     },
     {
       "id": "a5",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which letter is the last one?",
         "vi": "Chữ cái nào đứng cuối cùng?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "X"
-        },
-        {
-          "id": "c2",
-          "label": "Y"
-        },
-        {
-          "id": "c3",
-          "label": "Z",
-          "correct": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -150,15 +137,41 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "X",
+          "id": "c1"
+        },
+        {
+          "label": "Y",
+          "id": "c2"
+        },
+        {
+          "label": "Z",
+          "id": "c3",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "drag-match",
       "prompt": {
         "en": "Match big and small letters",
         "vi": "Nối chữ hoa với chữ thường"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -196,21 +209,10 @@
             "label": "y"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a3",
-      "type": "sequence",
       "prompt": {
         "en": "Put the letters in order",
         "vi": "Sắp xếp các chữ cái theo thứ tự"
@@ -219,28 +221,6 @@
         "en": "Go one letter at a time from U. What comes next?",
         "vi": "Bắt đầu từ U, rồi đọc từng chữ một theo thứ tự."
       },
-      "items": [
-        {
-          "id": "s1",
-          "label": "U"
-        },
-        {
-          "id": "s2",
-          "label": "V"
-        },
-        {
-          "id": "s3",
-          "label": "W"
-        },
-        {
-          "id": "s4",
-          "label": "X"
-        },
-        {
-          "id": "s5",
-          "label": "Y"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -250,7 +230,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "sequence",
+      "items": [
+        {
+          "label": "U",
+          "id": "s1"
+        },
+        {
+          "label": "V",
+          "id": "s2"
+        },
+        {
+          "label": "W",
+          "id": "s3"
+        },
+        {
+          "label": "X",
+          "id": "s4"
+        },
+        {
+          "label": "Y",
+          "id": "s5"
+        }
+      ]
     }
   ],
   "rewards": {

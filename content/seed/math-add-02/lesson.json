@@ -19,20 +19,10 @@
   "activities": [
     {
       "id": "a1",
-      "type": "count-objects",
       "prompt": {
         "en": "4 balloons and 3 more. How many now?",
         "vi": "4 quả bóng bay thêm 3 quả. Bây giờ có mấy quả?"
       },
-      "object": {
-        "label": {
-          "en": "balloon",
-          "vi": "quả bóng bay"
-        },
-        "symbol": "🎈"
-      },
-      "count": 7,
-      "choices": [6, 7, 8],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -42,11 +32,21 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "count-objects",
+      "object": {
+        "label": {
+          "en": "balloon",
+          "vi": "quả bóng bay"
+        },
+        "symbol": "🎈",
+        "image": "balloon.webp"
+      },
+      "count": 7,
+      "choices": [6, 7, 8]
     },
     {
       "id": "a2",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is 5 + 3?",
         "vi": "5 + 3 bằng mấy?"
@@ -55,21 +55,6 @@
         "en": "Start at 5 and count on 3 more.",
         "vi": "Bắt đầu từ 5 rồi đếm thêm 3."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "7"
-        },
-        {
-          "id": "c2",
-          "label": "8",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "9"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -79,30 +64,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "7",
+          "id": "c1"
+        },
+        {
+          "label": "8",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "9",
+          "id": "c3"
+        }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is 2 + 7?",
         "vi": "2 + 7 bằng mấy?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "8"
-        },
-        {
-          "id": "c2",
-          "label": "9",
-          "correct": true
-        },
-        {
-          "id": "c3",
-          "label": "10"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -112,11 +97,26 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "8",
+          "id": "c1"
+        },
+        {
+          "label": "9",
+          "id": "c2",
+          "correct": true
+        },
+        {
+          "label": "10",
+          "id": "c3"
+        }
+      ]
     },
     {
       "id": "a3",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is 6 + 4?",
         "vi": "6 + 4 bằng mấy?"
@@ -125,25 +125,6 @@
         "en": "Start with the bigger number and count on.",
         "vi": "Bắt đầu từ số lớn hơn rồi đếm tiếp."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "5"
-        },
-        {
-          "id": "c2",
-          "label": "8"
-        },
-        {
-          "id": "c3",
-          "label": "9"
-        },
-        {
-          "id": "c4",
-          "label": "10",
-          "correct": true
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -153,15 +134,45 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "5",
+          "id": "c1"
+        },
+        {
+          "label": "8",
+          "id": "c2"
+        },
+        {
+          "label": "9",
+          "id": "c3"
+        },
+        {
+          "label": "10",
+          "id": "c4",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "a5",
-      "type": "drag-match",
       "prompt": {
         "en": "Match each sum to its answer",
         "vi": "Nối phép cộng với kết quả"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "drag-match",
       "pairs": [
         {
           "id": "p1",
@@ -199,47 +210,14 @@
             "label": "10"
           }
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a6",
-      "type": "sequence",
       "prompt": {
         "en": "Put the answers in order",
         "vi": "Sắp xếp các kết quả theo thứ tự"
       },
-      "items": [
-        {
-          "id": "s1",
-          "label": "1 + 1 = 2"
-        },
-        {
-          "id": "s2",
-          "label": "2 + 2 = 4"
-        },
-        {
-          "id": "s3",
-          "label": "3 + 3 = 6"
-        },
-        {
-          "id": "s4",
-          "label": "4 + 4 = 8"
-        },
-        {
-          "id": "s5",
-          "label": "5 + 5 = 10"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -249,7 +227,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "sequence",
+      "items": [
+        {
+          "label": "1 + 1 = 2",
+          "id": "s1"
+        },
+        {
+          "label": "2 + 2 = 4",
+          "id": "s2"
+        },
+        {
+          "label": "3 + 3 = 6",
+          "id": "s3"
+        },
+        {
+          "label": "4 + 4 = 8",
+          "id": "s4"
+        },
+        {
+          "label": "5 + 5 = 10",
+          "id": "s5"
+        }
+      ]
     }
   ],
   "rewards": {

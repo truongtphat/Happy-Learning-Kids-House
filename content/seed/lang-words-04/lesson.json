@@ -18,32 +18,14 @@
   "activities": [
     {
       "id": "a1",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which one is the apple?",
         "vi": "Đâu là quả táo (apple)?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "apple",
-          "symbol": "🍎",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "banana",
-          "symbol": "🍌",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "milk",
-          "symbol": "🥛",
-          "hideLabel": true
-        }
-      ],
+      "hint": {
+        "en": "Look for the round fruit.",
+        "vi": "Con tìm loại quả tròn nhé."
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -54,18 +36,49 @@
           "vi": "Mình thử lại nhé!"
         }
       },
-      "hint": {
-        "en": "Look for the round fruit.",
-        "vi": "Con tìm loại quả tròn nhé."
-      }
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "apple",
+          "hideLabel": true,
+          "symbol": "🍎",
+          "id": "c1",
+          "correct": true,
+          "image": "apple.webp"
+        },
+        {
+          "label": "banana",
+          "hideLabel": true,
+          "symbol": "🍌",
+          "id": "c2",
+          "image": "banana.webp"
+        },
+        {
+          "label": "milk",
+          "hideLabel": true,
+          "symbol": "🥛",
+          "id": "c3",
+          "image": "milk.webp"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the picture you hear",
         "vi": "Chạm vào hình con nghe thấy"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
       "targetAudio": {},
       "targetCaption": {
         "en": "banana",
@@ -73,84 +86,42 @@
       },
       "choices": [
         {
-          "id": "c1",
           "label": "milk",
-          "symbol": "🥛",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "banana",
-          "symbol": "🍌",
           "hideLabel": true,
-          "correct": true
+          "symbol": "🥛",
+          "id": "c1",
+          "image": "milk.webp"
         },
         {
-          "id": "c3",
+          "label": "banana",
+          "hideLabel": true,
+          "symbol": "🍌",
+          "id": "c2",
+          "correct": true,
+          "image": "banana.webp"
+        },
+        {
           "label": "bread",
+          "hideLabel": true,
           "symbol": "🍞",
-          "hideLabel": true
+          "id": "c3",
+          "image": "bread.webp"
         },
         {
-          "id": "c4",
           "label": "apple",
+          "hideLabel": true,
           "symbol": "🍎",
-          "hideLabel": true
+          "id": "c4",
+          "image": "apple.webp"
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match the word to the picture",
         "vi": "Nối từ với hình"
       },
-      "pairs": [
-        {
-          "id": "p1",
-          "item": {
-            "label": "apple"
-          },
-          "target": {
-            "label": "apple",
-            "symbol": "🍎",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p2",
-          "item": {
-            "label": "banana"
-          },
-          "target": {
-            "label": "banana",
-            "symbol": "🍌",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p3",
-          "item": {
-            "label": "milk"
-          },
-          "target": {
-            "label": "milk",
-            "symbol": "🥛",
-            "hideLabel": true
-          }
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -160,11 +131,49 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "drag-match",
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "apple"
+          },
+          "target": {
+            "label": "apple",
+            "hideLabel": true,
+            "symbol": "🍎",
+            "image": "apple.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "banana"
+          },
+          "target": {
+            "label": "banana",
+            "hideLabel": true,
+            "symbol": "🍌",
+            "image": "banana.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "milk"
+          },
+          "target": {
+            "label": "milk",
+            "hideLabel": true,
+            "symbol": "🥛",
+            "image": "milk.webp"
+          }
+        }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is this in Vietnamese: bread?",
         "vi": "Từ bread nghĩa là gì?"
@@ -173,17 +182,6 @@
         "en": "Look at the picture.",
         "vi": "Con nhìn hình nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "bánh mì",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "quả táo"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -193,7 +191,19 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "bánh mì",
+          "id": "c1",
+          "correct": true
+        },
+        {
+          "label": "quả táo",
+          "id": "c2"
+        }
+      ]
     }
   ],
   "rewards": {

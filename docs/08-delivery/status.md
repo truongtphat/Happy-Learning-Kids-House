@@ -29,7 +29,7 @@ related:
 | M2 Kids player | ✅ done 2026-12-17 (32 cards; merged to `main` with M1) |
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
-| M5 Content | 🚧 automated cards done (waves 1–4, gates M5-TA, M5-TB, e2e M5-15); waiting on user: M5-04 art, M5-05 review; then M5-06, M5-07, M5-16 |
+| M5 Content | 🚧 automated cards done (waves 1–4, gates M5-TA, M5-TB, e2e M5-15); M5-04 art done (38 of 39 pictures; `question` keeps its emoji); waiting on user: M5-05 review; then M5-06, M5-07, M5-16 |
 | M6–M7 | 📝 planned |
 
 ## Next steps (in order)
@@ -42,6 +42,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-18: M5-04 art delivered as six sheets, cropped to 38 `content/art/*.webp` (512 px, ≤ 21 KB) and applied: 55 images in 19 lessons; only `question` (lang-letters-04) is still an emoji. Full e2e green after fixing two stale expectations (the first Letters A to E activity is now "Tap the letter you hear", not "letter A"). The family and body pictures are more realistic than the cartoon animals: the user may want them redrawn. Next: M5-05 review, M5-06, M5-07, M5-16.
 - 2026-12-18: M5 waves 1–4 done: image picker, art checklist and apply-art script, four polish batches, gates M5-TA and M5-TB, and the e2e that plays every live lesson in EN and VI (it found the missing favicon). Remaining is blocked on you: M5-04 lesson art and M5-05 VI/EN review. After that: M5-06 pack build and smoke, M5-07 security review, M5-16 milestone review.
 - 2026-12-17: M5 planned in full ([outline](../03-content/mvp-lesson-outline.md), 17 cards). Order: wave 2 M5-08 image picker and M5-09 art checklist; wave 3 polish batches M5-10…M5-13 and M5-14 apply-art; wave 4 gates M5-TA, M5-TB and M5-15 play-every-lesson e2e; wave 5 your art (M5-04) and review (M5-05); wave 6 pack build and smoke gate; then security review and milestone review. Create branch `milestone/m5` from `main` before starting. English picture words were checked against the 2025 Starters list and eight off-list words replaced.
 - 2026-12-17: Rich seed content for tests (branch `feat/m5-rich-seed-content`): 26 lessons (was 6) across Language (letters A–Z, 6 first-word topics, 2 sound lessons) and Math (counting, comparing, adding, taking away), generated once and then hand-editable under `content/seed/`. They deliberately cover every case: all 5 activity templates, 2/3/4 choices, 2–4 drag pairs, 3–5 sequence items, counts 1–10, 3–6 activities per lesson, 1–3 stars, with/without hints, both frameworks; `content/src/seed-coverage.test.ts` guards that. Old curriculum codes were replaced by the new project codes. All VI text is machine-written (`TODO(review-vi)`): native review pending; content is test data and may be rewritten or removed. Topic order was checked against 2026 teaching plans (numbers to 10, then add/subtract within 10); no official change was found. New codes `GDPT-M1-SUB-10` (take away) is not yet in `curriculum-codes.md`.

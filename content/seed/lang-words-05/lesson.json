@@ -18,32 +18,14 @@
   "activities": [
     {
       "id": "a1",
-      "type": "tap-choice",
       "prompt": {
         "en": "Which one is the eye?",
         "vi": "Đâu là mắt (eye)?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "eye",
-          "symbol": "👁️",
-          "hideLabel": true,
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "ear",
-          "symbol": "👂",
-          "hideLabel": true
-        },
-        {
-          "id": "c3",
-          "label": "nose",
-          "symbol": "👃",
-          "hideLabel": true
-        }
-      ],
+      "hint": {
+        "en": "Find the part you use to blink.",
+        "vi": "Tìm bộ phận con dùng để chớp mắt nhé."
+      },
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -54,18 +36,49 @@
           "vi": "Mình thử lại nhé!"
         }
       },
-      "hint": {
-        "en": "Find the part you use to blink.",
-        "vi": "Tìm bộ phận con dùng để chớp mắt nhé."
-      }
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "eye",
+          "hideLabel": true,
+          "symbol": "👁️",
+          "id": "c1",
+          "correct": true,
+          "image": "eye.webp"
+        },
+        {
+          "label": "ear",
+          "hideLabel": true,
+          "symbol": "👂",
+          "id": "c2",
+          "image": "ear.webp"
+        },
+        {
+          "label": "nose",
+          "hideLabel": true,
+          "symbol": "👃",
+          "id": "c3",
+          "image": "nose.webp"
+        }
+      ]
     },
     {
       "id": "a2",
-      "type": "listen-and-pick",
       "prompt": {
         "en": "Tap the picture you hear",
         "vi": "Chạm vào hình con nghe thấy"
       },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      },
+      "type": "listen-and-pick",
       "targetAudio": {},
       "targetCaption": {
         "en": "ear",
@@ -73,84 +86,42 @@
       },
       "choices": [
         {
-          "id": "c1",
           "label": "nose",
-          "symbol": "👃",
-          "hideLabel": true
-        },
-        {
-          "id": "c2",
-          "label": "ear",
-          "symbol": "👂",
           "hideLabel": true,
-          "correct": true
+          "symbol": "👃",
+          "id": "c1",
+          "image": "nose.webp"
         },
         {
-          "id": "c3",
+          "label": "ear",
+          "hideLabel": true,
+          "symbol": "👂",
+          "id": "c2",
+          "correct": true,
+          "image": "ear.webp"
+        },
+        {
           "label": "mouth",
+          "hideLabel": true,
           "symbol": "👄",
-          "hideLabel": true
+          "id": "c3",
+          "image": "mouth.webp"
         },
         {
-          "id": "c4",
           "label": "eye",
+          "hideLabel": true,
           "symbol": "👁️",
-          "hideLabel": true
+          "id": "c4",
+          "image": "eye.webp"
         }
-      ],
-      "feedback": {
-        "correct": {
-          "en": "Great job!",
-          "vi": "Giỏi lắm!"
-        },
-        "retry": {
-          "en": "Let's try again!",
-          "vi": "Mình thử lại nhé!"
-        }
-      }
+      ]
     },
     {
       "id": "a3",
-      "type": "drag-match",
       "prompt": {
         "en": "Match the word to the picture",
         "vi": "Nối từ với hình"
       },
-      "pairs": [
-        {
-          "id": "p1",
-          "item": {
-            "label": "eye"
-          },
-          "target": {
-            "label": "eye",
-            "symbol": "👁️",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p2",
-          "item": {
-            "label": "ear"
-          },
-          "target": {
-            "label": "ear",
-            "symbol": "👂",
-            "hideLabel": true
-          }
-        },
-        {
-          "id": "p3",
-          "item": {
-            "label": "nose"
-          },
-          "target": {
-            "label": "nose",
-            "symbol": "👃",
-            "hideLabel": true
-          }
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Wonderful, you did it!",
@@ -160,11 +131,49 @@
           "en": "Almost! Have another look.",
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
-      }
+      },
+      "type": "drag-match",
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "eye"
+          },
+          "target": {
+            "label": "eye",
+            "hideLabel": true,
+            "symbol": "👁️",
+            "image": "eye.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "ear"
+          },
+          "target": {
+            "label": "ear",
+            "hideLabel": true,
+            "symbol": "👂",
+            "image": "ear.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "nose"
+          },
+          "target": {
+            "label": "nose",
+            "hideLabel": true,
+            "symbol": "👃",
+            "image": "nose.webp"
+          }
+        }
+      ]
     },
     {
       "id": "a4",
-      "type": "tap-choice",
       "prompt": {
         "en": "What is this in Vietnamese: mouth?",
         "vi": "Từ mouth nghĩa là gì?"
@@ -173,17 +182,6 @@
         "en": "Look at the picture.",
         "vi": "Con nhìn hình nhé."
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "miệng",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "mắt"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -193,28 +191,26 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "miệng",
+          "id": "c1",
+          "correct": true
+        },
+        {
+          "label": "mắt",
+          "id": "c2"
+        }
+      ]
     },
     {
       "id": "a5",
-      "type": "tap-choice",
       "prompt": {
         "en": "What do you use to hear?",
         "vi": "Con dùng gì để nghe?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "ear",
-          "symbol": "👂",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "nose",
-          "symbol": "👃"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -224,33 +220,30 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "ear",
+          "symbol": "👂",
+          "id": "c1",
+          "correct": true,
+          "image": "ear.webp"
+        },
+        {
+          "label": "nose",
+          "symbol": "👃",
+          "id": "c2",
+          "image": "nose.webp"
+        }
+      ]
     },
     {
       "id": "a6",
-      "type": "tap-choice",
       "prompt": {
         "en": "What do you use to see?",
         "vi": "Con dùng gì để nhìn?"
       },
-      "choices": [
-        {
-          "id": "c1",
-          "label": "eye",
-          "symbol": "👁️",
-          "correct": true
-        },
-        {
-          "id": "c2",
-          "label": "mouth",
-          "symbol": "👄"
-        },
-        {
-          "id": "c3",
-          "label": "ear",
-          "symbol": "👂"
-        }
-      ],
       "feedback": {
         "correct": {
           "en": "Great job!",
@@ -260,7 +253,29 @@
           "en": "Let's try again!",
           "vi": "Mình thử lại nhé!"
         }
-      }
+      },
+      "type": "tap-choice",
+      "choices": [
+        {
+          "label": "eye",
+          "symbol": "👁️",
+          "id": "c1",
+          "correct": true,
+          "image": "eye.webp"
+        },
+        {
+          "label": "mouth",
+          "symbol": "👄",
+          "id": "c2",
+          "image": "mouth.webp"
+        },
+        {
+          "label": "ear",
+          "symbol": "👂",
+          "id": "c3",
+          "image": "ear.webp"
+        }
+      ]
     }
   ],
   "rewards": {
