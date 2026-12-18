@@ -65,8 +65,8 @@ The four stickers of the [M6 spec](../../../01-product/m6-parent-area-spec.md#re
 The Rewards page and sticker art (M6-02, M6-14), any reward other than the four.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added `RewardRules` (pure rules) and `RewardGranter` (idempotent insert of missing `child_reward` rows), wired into `/sync` inside the existing save-and-retry block after the play-day upsert, and generated the `SeedRewards` migration with the four reward rows. Tests written, not run.
+- **Files changed:** `api/src/DreamyLearn.Api/Features/Rewards/RewardRules.cs`, `Features/Rewards/RewardGranter.cs`, `Features/Sync/SyncEndpoints.cs`, `Data/Migrations/20261218050052_SeedRewards.cs` and `.Designer.cs`, `api/tests/DreamyLearn.Api.Tests/Rewards/RewardRulesTests.cs`, `api/tests/DreamyLearn.Api.Tests/Integration/RewardTests.cs`.
+- **Static checks + results:** `dotnet build api/DreamyLearn.slnx` 0 Warning(s), 0 Error(s). `dotnet format api/DreamyLearn.slnx --verify-no-changes` exit 0. `pnpm lint` exit 0 (1 pre-existing warning in apps). `pnpm format:check` exit 0.
+- **Deviations from the card:** `GrantRewardsAsync` (in `SyncEndpoints.cs`) calls `RewardGranter.GrantAsync` then `SaveChangesAsync`, because `GrantAsync` only adds rows. `dotnet ef migrations add` also regenerated `DreamyLearnDbContextModelSnapshot.cs`, which was reverted (no model change). Working-copy files were normalised to LF to match `.editorconfig` (`end_of_line = lf`).
+- **Notes for the next agent:** `RewardGranter.GrantAsync` runs on every sync, including syncs with no events. Migration uses fixed reward ids `6d1f8a10-000N-...`, so tests can refer to them. Vietnamese reward names are marked `TODO(review-vi)`.
