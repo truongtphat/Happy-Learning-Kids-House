@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
 import { recordCompletion, recordEvent } from '../progress';
+import { isTimeUpNow } from '../time-limit';
 import { LessonRun } from './LessonRun';
 
 vi.mock('../progress', () => ({
@@ -13,13 +14,15 @@ vi.mock('../progress', () => ({
   recordCompletion: vi.fn(async () => ({})),
 }));
 
+vi.mock('../time-limit', () => ({ isTimeUpNow: vi.fn(async () => false) }));
+
 const pack = buildLessonPack({
   lessonId: 'lang-letters-01',
   activities: [SAMPLE_ACTIVITIES['tap-choice']],
 });
 const lessonRef = { lessonId: 'lang-letters-01', version: 1, title: pack.objective };
 
-function renderRun(persistProgress?: boolean) {
+function renderRun(persistProgress?: boolean, lessonPack = pack) {
   const router = createMemoryRouter(
     [
       {
@@ -27,16 +30,18 @@ function renderRun(persistProgress?: boolean) {
         element: (
           <LessonRun
             lessonRef={lessonRef}
-            pack={pack}
+            pack={lessonPack}
             onExit={() => undefined}
             persistProgress={persistProgress}
           />
         ),
       },
+      { path: '/time-up', element: <p>time up</p> },
     ],
     { initialEntries: ['/'] },
   );
   render(<RouterProvider router={router} />);
+  return router;
 }
 
 async function answerAndCheck() {
@@ -71,5 +76,28 @@ describe('LessonRun progress recording', () => {
     await answerAndCheck();
     expect(recordEvent).not.toHaveBeenCalled();
     expect(recordCompletion).not.toHaveBeenCalled();
+  });
+
+  it('goesToTimeUpScreenOnNextWhenTimeIsUp', async () => {
+    vi.mocked(isTimeUpNow).mockResolvedValue(true);
+    const twoActivityPack = buildLessonPack({
+      lessonId: 'lang-letters-01',
+      activities: [
+        SAMPLE_ACTIVITIES['tap-choice'],
+        { ...SAMPLE_ACTIVITIES['tap-choice'], id: 't2' },
+      ],
+    });
+    const router = renderRun(true, twoActivityPack);
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await vi.waitFor(() => expect(router.state.location.pathname).toBe('/time-up'));
+  });
+
+  it('finishesTheLessonEvenWhenTimeIsUp', async () => {
+    vi.mocked(isTimeUpNow).mockResolvedValue(true);
+    renderRun(true);
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await vi.waitFor(() => expect(recordCompletion).toHaveBeenCalled());
   });
 });

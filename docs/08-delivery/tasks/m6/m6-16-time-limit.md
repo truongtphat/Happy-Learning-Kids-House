@@ -71,8 +71,8 @@ A parent can set a daily time limit per child (stored on the device). When the c
 The settings control (M6-03), blocking mid-activity, countdown or warning banners, limits for the local (not signed-in) child.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the daily time limit check (`features/time-limit/`). Next in a lesson checks the limit (not on the last activity); map, island and lesson screens redirect to `/time-up` when the limit is reached. The new `TimeUpScreen` is a lazy route.
+- **Files changed:** `apps/kids/src/features/time-limit/` (time-limit.ts, time-up.ts, use-time-up-redirect.ts, TimeUpScreen.tsx, index.ts, and tests time-limit.test.ts, time-up.test.ts, TimeUpScreen.test.tsx); `features/lesson-player/LessonRun.tsx` (goNext), `LessonRun.test.tsx` (mock of `../time-limit`, two new tests, renderRun now returns the router and takes an optional pack); `LessonPlayerScreen.tsx`, `world-map/WorldMapScreen.tsx`, `island/IslandScreen.tsx` (one hook line each); `app/routes.tsx` (`/time-up` route before `*`).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing react-refresh warning in `features/activities/shared/ItemPicture.tsx`, not in owns); `pnpm format:check` exit 0. Tests not run (gate M6-TB).
+- **Deviations from the card:** Worktree was fast-forwarded to `milestone/m6` (717849a) before work, since the card and its base live there. Ran `pnpm install --frozen-lockfile` in the worktree (lockfile unchanged). Applied `eslint --fix` and `prettier --write` to owned files only (import sort in LessonPlayerScreen.tsx, export sort in time-limit/index.ts, formatting of the test files). `useTimeUpRedirect` uses `[navigate]` as the effect dependency instead of an empty array, to satisfy exhaustive-deps; the check still runs once per mount in practice.
+- **Notes for the next agent:** LessonPlayerScreen.tsx, WorldMapScreen.tsx and routes.tsx are also edited by M6-02 and M6-17; keep both sides when merging. The Next redirect uses plain `navigate` (push), while the mount redirect uses replace, as the card specifies.
