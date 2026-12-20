@@ -18,12 +18,12 @@ test('completes a lesson and keeps the stars after a reload', async ({ page }) =
   await expect(page.getByText('3 of 3 stars')).toBeVisible();
   await page.getByRole('button', { name: 'Back to the island', exact: true }).click();
   await expect(
-    page.getByRole('button', { name: 'Letters A to E, 3 of 3 stars', exact: true }),
+    page.getByRole('button', { name: '1. Letters A to E, 3 of 3 stars', exact: true }),
   ).toBeVisible();
 
   await page.reload();
   await expect(
-    page.getByRole('button', { name: 'Letters A to E, 3 of 3 stars', exact: true }),
+    page.getByRole('button', { name: '1. Letters A to E, 3 of 3 stars', exact: true }),
   ).toBeVisible();
 });
 

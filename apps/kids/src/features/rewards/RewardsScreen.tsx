@@ -62,9 +62,11 @@ function StickerCard({ slug, earned }: { slug: RewardSlug; earned: boolean }) {
 
   return (
     <li
-      className={`flex flex-col items-center gap-2 rounded-[var(--radius-card)] p-4 ${earned ? '' : 'opacity-60'}`}
+      className={`flex flex-col items-center gap-2 rounded-[var(--radius-card)] p-4 ${earned ? '' : 'border-2 border-dashed border-border'}`}
     >
-      <div className="flex h-24 w-24 items-center justify-center text-5xl">
+      <div
+        className={`flex h-24 w-24 items-center justify-center text-5xl ${earned ? '' : 'opacity-50 grayscale'}`}
+      >
         {pictureMissing ? (
           <span aria-hidden="true">⭐</span>
         ) : (

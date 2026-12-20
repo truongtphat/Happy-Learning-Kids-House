@@ -68,18 +68,20 @@ describe('IslandScreen', () => {
     expect(await screen.findByRole('heading', { name: 'Language' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Letters' })).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Letters A to E, 2 of 3 stars' }),
+      screen.getByRole('button', { name: '1. Letters A to E, 2 of 3 stars' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Letters F to J, 0 of 3 stars' }),
+      screen.getByRole('button', { name: '2. Letters F to J, 0 of 3 stars' }),
     ).toBeInTheDocument();
   });
 
   it('you are here is the next lesson', async () => {
     renderIsland('/island/language');
-    const nextButton = await screen.findByRole('button', { name: 'Letters F to J, 0 of 3 stars' });
+    const nextButton = await screen.findByRole('button', {
+      name: '2. Letters F to J, 0 of 3 stars',
+    });
     expect(nextButton.closest('li')).toContainElement(screen.getByText('You are here'));
-    const firstButton = screen.getByRole('button', { name: 'Letters A to E, 2 of 3 stars' });
+    const firstButton = screen.getByRole('button', { name: '1. Letters A to E, 2 of 3 stars' });
     expect(firstButton.closest('li')).not.toContainElement(screen.getByText('You are here'));
   });
 

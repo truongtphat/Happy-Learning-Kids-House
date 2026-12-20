@@ -44,8 +44,8 @@ export function LessonPath({ island, progress, nextLessonId, language, onOpen }:
                   ) : null}
                   <Button
                     variant="secondary"
-                    className={`w-full justify-start ${isNext ? 'bg-primary-soft' : ''}`}
-                    aria-label={t('island.lessonLabel', { title, count: stars })}
+                    className={`w-full justify-start ${isNext ? 'bg-primary-soft text-ink!' : ''}`}
+                    aria-label={`${numbers.get(lesson.lessonId)}. ${t('island.lessonLabel', { title, count: stars })}`}
                     onClick={() => onOpen(lesson.lessonId)}
                   >
                     <span>{numbers.get(lesson.lessonId)}.</span>
