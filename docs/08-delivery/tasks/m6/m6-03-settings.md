@@ -61,8 +61,8 @@ owns: [apps/kids/src/features/parent/settings/]
 Voice and accent pickers, clearing the device's local progress after deletion (follow-up for the security review), changing the password or email.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Built `SettingsScreen` (language, per-child daily time limit, export, delete account) plus `account-api.ts` and `download-json.ts`, and wrote the card's 8 tests (not run).
+- **Files changed:** `apps/kids/src/features/parent/settings/{account-api.ts,download-json.ts,SettingsScreen.tsx,download-json.test.ts,SettingsScreen.test.tsx}`, `apps/kids/.env.example` (`VITE_PRIVACY_URL=` placeholder).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing react-refresh warning in `activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` exit 0.
+- **Deviations from the card:** none in behavior. `SettingsScreen` reads the time limit from storage on render instead of copying it into state (no effect needed when `child` changes).
+- **Notes for the next agent:** Voice and accent pickers are still out of scope (no voices endpoint). Follow-up for the security review: local IndexedDB progress stays on the device after account deletion (the card's out-of-scope item). The time-limit "saved" notice is not cleared when the selected child changes.
