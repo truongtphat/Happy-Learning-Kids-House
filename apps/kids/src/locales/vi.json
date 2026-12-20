@@ -208,7 +208,6 @@
     "locked": "Chơi tiếp để nhận hình dán này nhé.",
     "syncNote": "Hình dán mới sẽ hiện sau khi ứng dụng đồng bộ.",
     "totalStars": "Số sao đến giờ: {{count}}",
-    "loadError": "Không mở được hình dán. Vui lòng thử lại.",
     "names": {
       "first-lesson": "Bài học đầu tiên",
       "five-lessons": "Năm bài học",
@@ -240,7 +239,6 @@
     "deleteConfirm": "Xóa tất cả",
     "deleteStart": "Xóa tài khoản của tôi",
     "deleteCancel": "Giữ tài khoản",
-    "deleteDone": "Tài khoản đã được xóa.",
     "deleteWrongPassword": "Mật khẩu chưa đúng.",
     "deleteError": "Không xóa được tài khoản. Vui lòng thử lại.",
     "privacy": "Thông báo quyền riêng tư"

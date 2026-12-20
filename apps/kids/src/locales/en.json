@@ -208,7 +208,6 @@
     "locked": "Keep playing to earn this one.",
     "syncNote": "New stickers show up after the app syncs.",
     "totalStars": "Stars so far: {{count}}",
-    "loadError": "We couldn't open your stickers. Please try again.",
     "names": {
       "first-lesson": "First lesson",
       "five-lessons": "Five lessons",
@@ -240,7 +239,6 @@
     "deleteConfirm": "Delete everything",
     "deleteStart": "Delete my account",
     "deleteCancel": "Keep my account",
-    "deleteDone": "Your account was deleted.",
     "deleteWrongPassword": "That password is not right.",
     "deleteError": "We couldn't delete the account. Please try again.",
     "privacy": "Privacy notice"
