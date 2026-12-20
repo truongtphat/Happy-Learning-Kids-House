@@ -46,8 +46,8 @@ owns: [apps/kids/src/features/parent/call-api.ts, apps/kids/src/features/parent/
 New endpoints, new error codes.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Moved `CallResult`, `ApiReply`, `NETWORK_STATUS` and `run` out of `children-api.ts` into `call-api.ts` as `callApi` (same body, default namespace `'children'`). `children-api.ts` imports `callApi` and re-exports `CallResult`.
+- **Files changed:** `apps/kids/src/features/parent/call-api.ts` (new), `apps/kids/src/features/parent/call-api.test.ts` (new), `apps/kids/src/features/parent/children-api.ts`.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0. `pnpm --filter kids exec vitest run src/features/parent` 5 files, 12 tests passed. `pnpm lint` exit 0 (1 pre-existing warning in `apps/kids/src/features/activities/shared/ItemPicture.tsx`, not touched). `pnpm format:check` exit 0.
+- **Deviations from the card:** None in code. The vitest static check also picked up the new `call-api.test.ts`, which passed.
+- **Notes for the next agent:** `ApiReply` and `NETWORK_STATUS` stay private to `call-api.ts`. M6-01 and M6-03 can import `callApi` from `./call-api`.
