@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-18 Share the parent API call helper"
-status: in-progress
+status: review
 updated: 2026-12-20
 related:
   - 08-delivery/roadmap-tasks.md
