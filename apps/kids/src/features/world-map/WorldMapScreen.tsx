@@ -15,7 +15,18 @@ export function WorldMapScreen() {
   const { progress } = useLessonProgress();
 
   return (
-    <ScreenFrame topBar={<TopBar title={t('map.title')} />}>
+    <ScreenFrame
+      topBar={
+        <TopBar
+          title={t('map.title')}
+          end={
+            <Button variant="ghost" icon="⭐" onClick={() => navigate('/rewards')}>
+              {t('rewards.open')}
+            </Button>
+          }
+        />
+      }
+    >
       <ArtImage
         art={WORLD_MAP_ART}
         alt={t('map.artLabel')}

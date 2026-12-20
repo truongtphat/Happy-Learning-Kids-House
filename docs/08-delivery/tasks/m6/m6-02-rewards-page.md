@@ -59,8 +59,8 @@ The child sees the four milestone stickers ([spec](../../../01-product/m6-parent
 The sticker artwork (M6-14, the user), earning stickers on the device before sync, sounds or animations, showing rewards in the parent area.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the rewards page at `/rewards` (four sticker cards with earned/locked state, total stars, empty message). Earned rewards from the sync response are stored per child in the Dexie `settings` table as a union (never removed). "My stickers" button added to the world map top bar. Tests written, not run.
+- **Files changed:** `apps/kids/src/features/rewards/` (rewards.ts, reward-store.ts, RewardsScreen.tsx, index.ts, reward-store.test.ts, RewardsScreen.test.tsx); `apps/kids/src/features/sync/run-sync.ts` + `run-sync.test.ts`; `apps/kids/src/features/world-map/WorldMapScreen.tsx` + `.test.tsx`; `apps/kids/src/app/routes.tsx`.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing react-refresh warning in `activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` exit 0.
+- **Deviations from the card:** `eslint --fix` sorted imports in `RewardsScreen.tsx` and `run-sync.test.ts`; `prettier --write` formatted `RewardsScreen.test.tsx`. The `rewards.loadError` locale key is unused: the card did not ask for an error state on the page.
+- **Notes for the next agent:** `RewardsScreen` treats a failed read as "no stickers" (silent catch), so the empty message shows on error. Sticker pictures (M6-14) are not present yet, so the ⭐ fallback is what displays today.
