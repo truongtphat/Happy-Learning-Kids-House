@@ -36,14 +36,34 @@ Repo root, branch `milestone/m6`, every card in `depends_on` merged. Chromium fo
 ## Report (fill in exactly this table, then the failure details with exact error text and test names)
 | # | Result (PASS/FAIL/BLOCKED) | Notes |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
+| 1 | PASS | `pnpm install --frozen-lockfile` exit 0 |
+| 2 | PASS | `tsc --noEmit` exit 0 |
+| 3 | PASS | 59 files, 235 tests passed (includes EN/VI locale parity) |
+| 4 | PASS | `eslint .` 0 errors, 1 warning (`ItemPicture.tsx:6` react-refresh/only-export-components); `prettier --check` clean |
+| 5 | PASS | build exit 0; PWA precache 44 entries |
+| 6 | PASS | initial JS 126.18 kB gzipped (budget 150 kB) |
+| 7 | FAIL | 63 passed, 4 failed, 110 skipped (6.2 min) |
+| 8 | PASS | no missing keys; exit 1 only because of unused keys: `rewards.loadError`, `settings.deleteDone` |
+| 9 | PASS | `OK: 4/4 scanners clean` (secret files, gitleaks, pnpm audit high+, dotnet vulnerable packages) |
+
+## Failure details
+
+Row 7 (`pnpm --filter kids e2e`), all in `e2e/all-lessons.spec.ts:45` (desktop project), same error in each:
+
+```
+1) [desktop] › all-lessons.spec.ts:45:7 › every catalog lesson › math-add-02 completes in en
+2) [desktop] › all-lessons.spec.ts:45:7 › every catalog lesson › math-add-02 completes in vi
+3) [desktop] › all-lessons.spec.ts:45:7 › every catalog lesson › math-sub-01 completes in en
+4) [desktop] › all-lessons.spec.ts:45:7 › every catalog lesson › math-sub-01 completes in vi
+
+Test timeout of 60000ms exceeded.
+Error: locator.click: Test timeout of 60000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Next', exact: true })   (vi: 'Tiếp theo')
+   at solve.ts:45
+> 45 |   await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
+```
+
+The lessons get through "Check" and then never show a "Next" button. Failing lessons: `math-add-02`, `math-sub-01`. Other catalog lessons pass. Traces are under `apps/kids/test-results/`. Full run output: `C:/Users/Truon/AppData/Local/Temp/claude/s/228972443811/scratchpad/e2e.txt`.
 
 Test runners **never change code or config**: only run, observe, report.
