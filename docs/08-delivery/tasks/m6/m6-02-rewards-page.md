@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-02 Rewards page (stickers and stars)"
-status: todo
+status: in-progress
 updated: 2026-12-20
 related:
   - 01-product/m6-parent-area-spec.md
