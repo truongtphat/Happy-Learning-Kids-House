@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-01 Parent dashboard (play time, lessons, skills)"
-status: in-progress
+status: done
 updated: 2026-12-20
 related:
   - 01-product/m6-parent-area-spec.md

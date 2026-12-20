@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-16 Kids: daily time limit and the see-you-tomorrow screen"
-status: review
+status: done
 updated: 2026-12-20
 related:
   - 01-product/m6-parent-area-spec.md
