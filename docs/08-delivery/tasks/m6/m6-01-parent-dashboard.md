@@ -68,8 +68,8 @@ owns: [apps/kids/src/features/parent/dashboard/]
 Tabs and child selection (M6-17), lesson titles instead of ids, charts beyond 7 bars, comparing children.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added the parent dashboard component (`DashboardScreen`) with its `PlayDaysChart`, the `getChildSummary` API wrapper and pure format helpers, plus the tests listed in the card.
+- **Files changed:** `apps/kids/src/features/parent/dashboard/` (summary-api.ts, summary-format.ts, PlayDaysChart.tsx, DashboardScreen.tsx, summary-format.test.ts, PlayDaysChart.test.tsx, DashboardScreen.test.tsx).
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0 · `pnpm lint` exit 0 (one pre-existing warning in `activities/shared/ItemPicture.tsx`, not touched) · `pnpm format:check` exit 0.
+- **Deviations from the card:** The effect does not call `setState` synchronously (the `react-hooks/set-state-in-effect` rule rejects it). Instead the result is stored with its request key (`childId:attempt`) and anything whose key does not match the current request is shown as loading. Same behavior. Tests were written but not run, as the card asks.
+- **Notes for the next agent:** `DashboardScreen` lives under `features/parent/dashboard/` and takes `child` as a prop; M6-17 mounts it in a tab. The error view shows `dashboard.loadError` only (the `errorKey` from `callApi` is not shown).
