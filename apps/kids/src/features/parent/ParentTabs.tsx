@@ -53,7 +53,11 @@ export function ParentTabs({ onPlay, onAccountDeleted }: ParentTabsProps) {
             type="button"
             role="tab"
             aria-selected={tab === name}
-            className="min-h-14 flex-1 rounded-xl px-3 text-lg"
+            className={`min-h-14 flex-1 rounded-xl border-2 px-3 text-lg ${
+              tab === name
+                ? 'border-primary bg-primary-soft font-heading font-semibold text-ink'
+                : 'border-transparent text-ink-soft'
+            }`}
             onClick={() => setTab(name)}
           >
             {t(`parentTabs.${name}`)}

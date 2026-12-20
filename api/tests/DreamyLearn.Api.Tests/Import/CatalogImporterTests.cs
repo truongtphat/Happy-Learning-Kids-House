@@ -32,6 +32,36 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
     }
 
     [Fact]
+    public async Task ImportingCreatesOneTagPerCodeAndLinksEachLessonOnce()
+    {
+        var catalog = BuildCatalog("tag-lesson-a", "tag-lesson-b");
+        const string content = """{"curriculum":[{"framework":"vn-gdpt-2018","level":"grade-1","code":"IMPORT-TEST-TAG"}]}""";
+
+        await ImportAsync(catalog, content);
+        await ImportAsync(catalog, content);
+
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        var tag = await db.CurriculumTags.SingleAsync(candidate => candidate.Code == "IMPORT-TEST-TAG", TestContext.Current.CancellationToken);
+        Assert.Equal("math", tag.Subject);
+        Assert.Equal(2, await db.LessonCurriculums.CountAsync(link => link.CurriculumTagId == tag.Id, TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public async Task ReimportingWithoutATagRemovesItsLink()
+    {
+        var catalog = BuildCatalog("untag-lesson");
+        await ImportAsync(catalog, """{"curriculum":[{"framework":"cambridge-yle","level":"pre-a1-starters","code":"IMPORT-TEST-UNTAG"}]}""");
+
+        await ImportAsync(catalog, "{}");
+
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        var tag = await db.CurriculumTags.SingleAsync(candidate => candidate.Code == "IMPORT-TEST-UNTAG", TestContext.Current.CancellationToken);
+        Assert.Equal(0, await db.LessonCurriculums.CountAsync(link => link.CurriculumTagId == tag.Id, TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public void RejectsALessonIdUsedTwice()
     {
         var catalog = BuildCatalog("dup-lesson", "dup-lesson");
@@ -39,11 +69,11 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
         Assert.Throws<InvalidOperationException>(() => CatalogImporter.EnsureLessonSlugsAreUnique(catalog));
     }
 
-    private async Task ImportAsync(CatalogFile catalog)
+    private async Task ImportAsync(CatalogFile catalog, string lessonJson = "{}")
     {
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
-        await CatalogImporter.ImportAsync(db, catalog, _ => "{}", TestContext.Current.CancellationToken);
+        await CatalogImporter.ImportAsync(db, catalog, _ => lessonJson, TestContext.Current.CancellationToken);
     }
 
     private static CatalogFile BuildCatalog(params string[] lessonIds)

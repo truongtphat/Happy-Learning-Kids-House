@@ -2,7 +2,10 @@ import { Button } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { Language } from '../../../shared/i18n/i18n';
+import { useCatalog } from '../../packs';
 import type { ChildProfile } from '../children-api';
+import { lessonTitles } from './lesson-titles';
 import { PlayDaysChart } from './PlayDaysChart';
 import { type ChildSummary, getChildSummary } from './summary-api';
 
@@ -13,7 +16,12 @@ type DashboardView = { status: 'error' } | { status: 'ready'; summary: ChildSumm
 type DashboardResult = { requestKey: string; view: DashboardView };
 
 export function DashboardScreen({ child }: DashboardScreenProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const catalog = useCatalog();
+  const titles = lessonTitles(
+    catalog.status === 'ready' ? catalog.value : undefined,
+    i18n.language === 'vi' ? 'vi' : ('en' satisfies Language),
+  );
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<DashboardResult>();
   const requestKey = `${child.id}:${attempt}`;
@@ -113,7 +121,7 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
                 key={`${lesson.lessonId}-${lesson.completedAt}`}
                 className="flex justify-between gap-4"
               >
-                <span>{lesson.lessonId}</span>
+                <span>{titles.get(lesson.lessonId) ?? lesson.lessonId}</span>
                 <span>{t('dashboard.recentStars', { count: Number(lesson.stars) })}</span>
               </li>
             ))}

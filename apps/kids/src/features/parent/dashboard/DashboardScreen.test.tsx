@@ -7,6 +7,32 @@ import { DashboardScreen } from './DashboardScreen';
 import { getChildSummary } from './summary-api';
 
 vi.mock('./summary-api', () => ({ getChildSummary: vi.fn() }));
+vi.mock('../../packs', () => ({
+  useCatalog: () => ({
+    status: 'ready',
+    value: {
+      islands: [
+        {
+          id: 'math',
+          status: 'live',
+          levels: [
+            {
+              id: 'l1',
+              title: { en: 'Counting', vi: 'Đếm' },
+              lessons: [
+                {
+                  lessonId: 'lesson-count-to-5',
+                  version: 1,
+                  title: { en: 'Count to 5', vi: 'Đếm đến 5' },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  }),
+}));
 
 const CHILD = { id: 'child-1', nickname: 'Mia' } as ChildProfile;
 
@@ -39,7 +65,7 @@ describe('DashboardScreen', () => {
     expect(screen.getByText('30')).toBeInTheDocument();
     expect(screen.getByText('41')).toBeInTheDocument();
     expect(screen.getByText('1 of 2 lessons')).toBeInTheDocument();
-    expect(screen.getByText('lesson-count-to-5')).toBeInTheDocument();
+    expect(screen.getByText('Count to 5')).toBeInTheDocument();
   });
 
   it('showsErrorAndRetries', async () => {

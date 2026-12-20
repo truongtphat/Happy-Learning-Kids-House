@@ -10,12 +10,14 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![A lesson with original watercolor pictures: which one is the cat?](docs/readme-media/lesson-player.webp)
 
+![Parent dashboard: minutes played each day, lessons, stars and skills](docs/readme-media/parent-dashboard.webp)
+
 - **World map → island → lesson.** Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order.
 - **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
-- **Parent area.** Optional accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard and settings are planned.
+- **Parent area.** Optional accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, with no streaks or rankings.
 - **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
 
 ## AI factor
