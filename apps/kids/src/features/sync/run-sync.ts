@@ -1,6 +1,7 @@
 import type { ApiClient, components } from '@dreamylearn/api-client';
 
 import { getApiClient } from '../../shared/api/api-client';
+import { loadDailyPlay } from '../daily-play';
 import { restore } from '../parent/session';
 import { getAccessToken } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
@@ -77,7 +78,8 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     const isPull = batch.length === 0;
     if (isPull && sentEvents) return 'synced';
 
-    const result = await sendBatch(deps, buildSyncRequest(childId, since, batch));
+    const playDay = todaysPlayDay(childId, deps.now());
+    const result = await sendBatch(deps, buildSyncRequest(childId, since, batch, playDay));
     if (result.kind === 'childMissing') await setActiveChildId(LOCAL_CHILD_ID);
     if (result.kind !== 'ok') return result.kind;
 
@@ -86,6 +88,11 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     if (isPull) return 'synced';
     sentEvents = true;
   }
+}
+
+function todaysPlayDay(childId: string, now: Date): SyncRequest['playDay'] {
+  const { date, seconds } = loadDailyPlay(childId, now);
+  return seconds === 0 ? undefined : { date, seconds };
 }
 
 function canSync(childId: string): boolean {

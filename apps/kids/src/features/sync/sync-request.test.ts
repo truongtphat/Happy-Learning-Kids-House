@@ -34,4 +34,16 @@ describe('buildSyncRequest', () => {
     expect(request.events?.[0]).not.toHaveProperty('childId');
     expect(request.events?.[0]).not.toHaveProperty('syncedAt');
   });
+
+  it('includesPlayDayWhenGiven', () => {
+    const request = buildSyncRequest('child-1', null, [], { date: '2026-12-17', seconds: 90 });
+
+    expect(request).toHaveProperty('playDay', { date: '2026-12-17', seconds: 90 });
+  });
+
+  it('omitsPlayDayWhenAbsent', () => {
+    const request = buildSyncRequest('child-1', null, [event]);
+
+    expect(request).not.toHaveProperty('playDay');
+  });
 });
