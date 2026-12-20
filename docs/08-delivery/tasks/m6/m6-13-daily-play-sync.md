@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-13 Kids: count daily play seconds and send them with sync"
-status: in-progress
+status: review
 updated: 2026-12-20
 related:
   - 01-product/m6-parent-area-spec.md
