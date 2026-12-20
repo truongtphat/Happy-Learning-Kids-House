@@ -56,7 +56,11 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
       setDeleteStatus(reply.status === 401 ? 'wrongPassword' : 'error');
       return;
     }
-    await setActiveChildId(LOCAL_CHILD_ID);
+    try {
+      await setActiveChildId(LOCAL_CHILD_ID);
+    } catch {
+      // The account is already gone on the server; a local storage error must not block sign-out.
+    }
     void logout();
     onAccountDeleted();
   }
@@ -72,8 +76,11 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
       <h2 className="font-heading text-2xl">{t('settings.title')}</h2>
 
       <section className="flex flex-col gap-3">
-        <h3 className="font-heading text-xl">{t('settings.language')}</h3>
+        <h3 id="settings-language" className="font-heading text-xl">
+          {t('settings.language')}
+        </h3>
         <select
+          aria-labelledby="settings-language"
           className="min-h-11 rounded-md border border-border px-3"
           value={i18n.language}
           onChange={(event) => void changeLanguage(event.target.value as Language)}
@@ -88,9 +95,12 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
 
       {child ? (
         <section className="flex flex-col gap-3">
-          <h3 className="font-heading text-xl">{t('settings.timeLimit')}</h3>
+          <h3 id="settings-time-limit" className="font-heading text-xl">
+            {t('settings.timeLimit')}
+          </h3>
           <p className="text-ink-soft">{t('settings.timeLimitHelp')}</p>
           <select
+            aria-labelledby="settings-time-limit"
             className="min-h-11 rounded-md border border-border px-3"
             value={getTimeLimitMinutes(child.id)}
             onChange={(event) => chooseTimeLimit(event.target.value)}
