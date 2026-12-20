@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { changeLanguage, type Language, SUPPORTED_LANGUAGES } from '../../../shared/i18n/i18n';
 import { setActiveChildId } from '../../progress/active-child';
+import { clearAccountLocalData } from '../../progress/clear-account-data';
 import { LOCAL_CHILD_ID } from '../../progress/progress-types';
 import { getTimeLimitMinutes, setTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
 import type { ChildProfile } from '../children-api';
@@ -57,6 +58,7 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
       return;
     }
     try {
+      await clearAccountLocalData();
       await setActiveChildId(LOCAL_CHILD_ID);
     } catch {
       // The account is already gone on the server; a local storage error must not block sign-out.
