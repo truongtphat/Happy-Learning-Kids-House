@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M7)"
 status: living
-updated: 2026-12-17
+updated: 2026-12-20
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -164,27 +164,30 @@ Scope: [lesson outline](../03-content/mvp-lesson-outline.md). The 26 seed lesson
 Going live (import into the API, R2) waits for the deploy (M3-10, M3-11).
 
 ## M6: Parent area + polish
-Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). Waves 1–3 are carded (API and landing page); the kids-app cards (M6-13, M6-01, M6-02, M6-03) and their gate are written after gate M6-TA, when the generated client exists.
+Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards are written: waves 1–3 (API, landing page) and waves 4–8 (kids app). M6-04 (privacy text) and M6-14 (sticker art) have no card.
 
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
 | M6-09 | Daily play seconds in `/sync` (`child_play_day`) | 1 | – | H | [card](tasks/m6/m6-09-play-days-api.md) |
 | M6-07 | Static parent landing page (`apps/landing`, EN/VI, no script) | 1 | – | H | [card](tasks/m6/m6-07-landing-page.md) |
-| M6-04 | Privacy notice + consent text (EN/VI), Decree 13 checklist | 1 | – | M |
+| M6-04 | Privacy notice + consent text (EN/VI), Decree 13 checklist | 1 | – | M | [doc](../05-policies/privacy-notice.md) (draft written; needs review) |
 | M6-10 | Reward catalog (4 stickers) and milestone rules in sync | 2 | M6-09 | H | [card](tasks/m6/m6-10-rewards-api.md) |
 | M6-11 | `GET /children/{id}/summary` for the dashboard | 2 | M6-09 | H | [card](tasks/m6/m6-11-summary-api.md) |
 | M6-12 | Account export and delete (`/account/export`, `DELETE /account`) | 2 | M6-09 | H | [card](tasks/m6/m6-12-export-delete-api.md) |
 | M6-TA | Gate A: API tests, regenerate `api-client` | 3 | M6-09…M6-12 | H | [card](tasks/m6/m6-ta-api-tests.md) |
-| M6-13 | Kids: send daily play seconds with sync; daily time limit | 4 | M6-TA | H |
-| M6-01 | Parent dashboard (play time, lessons, skills by curriculum) | 4 | M6-TA, M6-13 | H |
-| M6-02 | Rewards page (stickers, stars) | 4 | M6-TA | H |
-| M6-03 | Settings: language, voice/accent, daily time limit, export/delete | 4 | M6-TA, M6-13 | H |
-| M6-14 | Sticker art, 4 original pictures (you, `brand-art` skill) | 4 | M6-10 | U |
-| M6-TB | Gate B: kids parent area, i18n, size budget, e2e | 5 | M6-01…M6-03 | H |
-| M6-05 | Accessibility (WCAG 2.2 AA) + UX audit on real devices (iPhone, Android, iPad, desktop) + fixes | 6 | M6-TB | H |
-| M6-06 | Low-end device + 3G performance pass | 6 | M6-TB | H |
-| M6-08 | **Security review (pre-launch):** full ASVS L1 pass, data export/delete, privacy, dependency + secret scans, backup restore test | 7 | M6-05, M6-06, M6-07, M6-04 | M |
-| M6-15 | Milestone review, README pass, merge, plan M7 | 8 | M6-08 | M |
+| M6-13 | Kids: count daily play seconds and send them with sync | 4 | M6-TA | H | [card](tasks/m6/m6-13-daily-play-sync.md) |
+| M6-18 | Share the parent API call helper (`call-api.ts`) | 4 | M6-TA | H | [card](tasks/m6/m6-18-call-api-helper.md) |
+| M6-16 | Kids: daily time limit and the see-you-tomorrow screen | 5 | M6-13 | H | [card](tasks/m6/m6-16-time-limit.md) |
+| M6-01 | Parent dashboard (play time, lessons, skills by curriculum) | 5 | M6-18 | H | [card](tasks/m6/m6-01-parent-dashboard.md) |
+| M6-02 | Rewards page (stickers, stars) | 5 | M6-13 | H | [card](tasks/m6/m6-02-rewards-page.md) |
+| M6-03 | Settings: language, daily time limit, export/delete (voice/accent later) | 6 | M6-16, M6-18 | H | [card](tasks/m6/m6-03-settings.md) |
+| M6-17 | Parent area tabs (children, progress, settings) | 7 | M6-01, M6-03 | H | [card](tasks/m6/m6-17-parent-tabs.md) |
+| M6-14 | Sticker art, 4 original pictures (you, `brand-art` skill) | 5 | M6-10 | U |
+| M6-TB | Gate B: kids parent area, i18n, size budget, e2e | 8 | M6-13…M6-18 | H | [card](tasks/m6/m6-tb-kids-parent-area-tests.md) |
+| M6-05 | Accessibility (WCAG 2.2 AA) + UX audit on real devices (iPhone, Android, iPad, desktop) + fixes | 9 | M6-TB | H |
+| M6-06 | Low-end device + 3G performance pass | 9 | M6-TB | H |
+| M6-08 | **Security review (pre-launch):** full ASVS L1 pass, data export/delete, privacy, dependency + secret scans, backup restore test | 10 | M6-05, M6-06, M6-07, M6-04 | M |
+| M6-15 | Milestone review, README pass, merge, plan M7 | 11 | M6-08 | M |
 
 ## M7: Pilot
 | ID | Task | W | Depends on | Model |
