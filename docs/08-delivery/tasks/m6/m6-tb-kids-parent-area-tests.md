@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-TB Feature B tests: kids parent area, time limit, rewards, size budget"
-status: todo
+status: in-progress
 updated: 2026-12-20
 related:
   - 08-delivery/execution-model.md
