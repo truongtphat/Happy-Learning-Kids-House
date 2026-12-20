@@ -23,8 +23,7 @@ describe('useDailyPlayCounter', () => {
     renderHook(() => useDailyPlayCounter());
 
     await act(async () => {
-      vi.advanceTimersByTime(TICK_SECONDS * 1000);
-      await vi.runOnlyPendingTimersAsync();
+      await vi.advanceTimersByTimeAsync(TICK_SECONDS * 1000);
     });
 
     expect(loadDailyPlay('child-1').seconds).toBe(TICK_SECONDS);
