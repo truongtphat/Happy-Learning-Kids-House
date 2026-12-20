@@ -55,8 +55,8 @@ After the parent gate and sign-in, the parent area has three tabs: **Children** 
 Routes per tab, new strings, the rewards page (it is a child route, `/rewards`).
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Added `ParentTabs` (Children / Progress / Settings tabs with a shared child picker) and `ChildSelect`; `ParentArea` now renders `ParentTabs` instead of `ChildrenScreen`. Dashboard and Settings are lazy-loaded behind `Suspense`. Tests written, not run.
+- **Files changed:** `apps/kids/src/features/parent/ParentTabs.tsx` (new), `ChildSelect.tsx` (new), `ParentTabs.test.tsx` (new), `ParentArea.tsx` (edited), this card.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing warning in `features/activities/shared/ItemPicture.tsx`, not touched); `pnpm format:check` exit 0.
+- **Deviations from the card:** `DashboardScreen` and `SettingsScreen` export named components, so `React.lazy` wraps them with `.then((module) => ({ default: module.X }))`. `pnpm install --frozen-lockfile` was needed in the fresh worktree before the checks could run (no lockfile change).
+- **Notes for the next agent:** `ParentTabs` derives the selected child from `selectedId` (falls back to the first child). Its `listChildren()` reload on every tab change means the Progress and Settings child pickers reflect the latest list.

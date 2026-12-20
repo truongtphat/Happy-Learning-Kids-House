@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { AuthScreen } from './AuthScreen';
-import { ChildrenScreen } from './ChildrenScreen';
 import { chooseChild } from './choose-child';
 import { ParentGate } from './ParentGate';
+import { ParentTabs } from './ParentTabs';
 import { logout, restore, useSession } from './session';
 
 export function ParentArea() {
@@ -44,8 +44,9 @@ export function ParentArea() {
     >
       {session.status === 'unknown' ? <p className="text-lg">{t('account.loading')}</p> : null}
       {session.status === 'signedIn' ? (
-        <ChildrenScreen
+        <ParentTabs
           onPlay={(childId) => void chooseChild(childId).then(() => navigate('/map'))}
+          onAccountDeleted={() => navigate('/')}
         />
       ) : null}
       {session.status === 'signedOut' ? <AuthScreen /> : null}
