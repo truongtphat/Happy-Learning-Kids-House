@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M7)"
 status: living
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -184,9 +184,9 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | M6-17 | Parent area tabs (children, progress, settings) | 7 | M6-01, M6-03 | H | [card](tasks/m6/m6-17-parent-tabs.md) |
 | M6-14 | Sticker art, 4 original pictures (you, `brand-art` skill) | 5 | M6-10 | U |
 | M6-TB | Gate B: kids parent area, i18n, size budget, e2e | 8 | M6-13…M6-18 | H | [card](tasks/m6/m6-tb-kids-parent-area-tests.md) |
-| M6-05 | Accessibility (WCAG 2.2 AA) + UX audit on real devices (iPhone, Android, iPad, desktop) + fixes | 9 | M6-TB | H |
-| M6-06 | Low-end device + 3G performance pass | 9 | M6-TB | H |
-| M6-08 | **Security review (pre-launch):** full ASVS L1 pass, data export/delete, privacy, dependency + secret scans, backup restore test | 10 | M6-05, M6-06, M6-07, M6-04 | M |
+| M6-05 | **Automated part done 2026-12-21** (axe e2e on 7 screens + parent tabs, 3 viewports, EN/VI, all clean; fixes made). Real-device pass is yours. Accessibility (WCAG 2.2 AA) + UX audit on real devices (iPhone, Android, iPad, desktop) + fixes | 9 | M6-TB | H |
+| M6-06 | **Automated part done** (3G first load ≤ 3 s e2e green, kids JS 126 kB of 150 kB). Real low-end device pass is yours. Low-end device + 3G performance pass | 9 | M6-TB | H |
+| M6-08 | **Code-level review done 2026-12-21** ([log](../05-policies/security.md#security-review-log)); backup restore test and deployed-site checks wait for M3-11. **Security review (pre-launch):** full ASVS L1 pass, data export/delete, privacy, dependency + secret scans, backup restore test | 10 | M6-05, M6-06, M6-07, M6-04 | M |
 | M6-15 | Milestone review, README pass, merge, plan M7 | 11 | M6-08 | M |
 
 ## M7: Pilot
