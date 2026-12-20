@@ -25,7 +25,7 @@ dotnet run --project api/src/DreamyLearn.Api -- import-catalog "$REPO/content" >
 dotnet run --project api/src/DreamyLearn.Api -- create-staff reviewer@example.com admin >/dev/null || true
 (dotnet run --project api/src/DreamyLearn.Api --no-launch-profile > "$S/api.log" 2>&1 &)
 pnpm --filter @dreamylearn/content build-packs >/dev/null
-(cd apps/kids && VITE_ADMIN_ORIGIN=http://localhost:5174 pnpm exec vite --port 5173 --strictPort > "$S/kids.log" 2>&1 &)
+(cd apps/kids && VITE_API_URL=http://localhost:5080 VITE_ADMIN_ORIGIN=http://localhost:5174 pnpm exec vite --port 5173 --strictPort > "$S/kids.log" 2>&1 &)
 (cd apps/admin && VITE_API_URL=http://localhost:5080 VITE_KIDS_ORIGIN=http://localhost:5173 pnpm exec vite --port 5174 --strictPort > "$S/admin.log" 2>&1 &)
 sleep 20
 curl -s localhost:5080/health; echo
