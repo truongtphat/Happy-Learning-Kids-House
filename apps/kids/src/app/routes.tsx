@@ -53,5 +53,12 @@ export const appRoutes: RouteObject[] = [
       return { Component: PreviewScreen };
     },
   },
+  {
+    path: '/time-up',
+    lazy: async () => {
+      const { TimeUpScreen } = await import('../features/time-limit/TimeUpScreen');
+      return { Component: TimeUpScreen };
+    },
+  },
   { path: '*', element: <Navigate to="/" replace /> },
 ];

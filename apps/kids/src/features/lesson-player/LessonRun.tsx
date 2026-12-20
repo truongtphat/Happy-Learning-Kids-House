@@ -10,6 +10,7 @@ import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { packFileUrl } from '../packs';
 import { recordCompletion, recordEvent } from '../progress';
+import { isTimeUpNow } from '../time-limit';
 import { CompletionAction, CompletionView } from './completion';
 import { FeedbackPanel } from './FeedbackPanel';
 import type { LoadedLesson } from './load-lesson';
@@ -85,6 +86,14 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
 
   if (!activity || !template) return null;
 
+  function goNext() {
+    if (!persistProgress || state.activityIndex >= pack.activities.length - 1) {
+      dispatch({ type: 'next' });
+      return;
+    }
+    void isTimeUpNow().then((up) => (up ? navigate('/time-up') : dispatch({ type: 'next' })));
+  }
+
   function check() {
     if (!activity || !template) return;
     const correct = template.isCorrect(activity, state.answer);
@@ -128,7 +137,7 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
       }
       actionBar={
         state.result === 'correct' ? (
-          <Button size="lg" icon="→" onClick={() => dispatch({ type: 'next' })}>
+          <Button size="lg" icon="→" onClick={goNext}>
             {t('lesson.next')}
           </Button>
         ) : (

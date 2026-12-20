@@ -14,11 +14,13 @@ import { ISLAND_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
+import { useTimeUpRedirect } from '../time-limit';
 import { LessonPath } from './LessonPath';
 import { lessonsToPrefetch, prefetchLessons } from './prefetch-next';
 
 export function IslandScreen() {
   const { t, i18n } = useTranslation();
+  useTimeUpRedirect();
   const navigate = useNavigate();
   const { islandId } = useParams();
   const catalog = useCatalog();
