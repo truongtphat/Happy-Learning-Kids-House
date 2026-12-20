@@ -14,6 +14,7 @@ import {
   setSetting,
 } from '../progress/progress-store';
 import { LOCAL_CHILD_ID, type ProgressEvent } from '../progress/progress-types';
+import { saveEarnedRewards } from '../rewards';
 import { mergeServerProgress } from './merge-server-progress';
 import { buildSyncRequest, type SyncRequest } from './sync-request';
 
@@ -146,4 +147,5 @@ async function applySyncResponse(
   const localRows = await getAllLessonProgress();
   await putLessonProgress(mergeServerProgress(localRows, response.lessonProgress, childId));
   await setSetting(`syncCursor:${childId}`, response.cursor);
+  await saveEarnedRewards(childId, response.rewards);
 }
