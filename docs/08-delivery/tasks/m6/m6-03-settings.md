@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M6-03 Settings: language, daily time limit, export, delete account"
-status: in-progress
+status: review
 updated: 2026-12-20
 related:
   - 01-product/m6-parent-area-spec.md
