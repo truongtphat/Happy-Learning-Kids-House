@@ -44,6 +44,15 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     [state.outcomes, pack.rewards],
   );
   const completionSaved = useRef(false);
+  // Read at the Next tap without waiting: refreshed when an activity starts and when it is answered.
+  const timeUpRef = useRef(false);
+
+  useEffect(() => {
+    if (!persistProgress) return;
+    void isTimeUpNow().then((up) => {
+      timeUpRef.current = up;
+    });
+  }, [persistProgress, state.activityIndex, state.result]);
 
   useEffect(() => {
     if (!persistProgress) return;
@@ -91,7 +100,8 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
       dispatch({ type: 'next' });
       return;
     }
-    void isTimeUpNow().then((up) => (up ? navigate('/time-up') : dispatch({ type: 'next' })));
+    if (timeUpRef.current) navigate('/time-up');
+    else dispatch({ type: 'next' });
   }
 
   function check() {
