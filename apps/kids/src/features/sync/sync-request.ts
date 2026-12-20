@@ -21,6 +21,7 @@ export function buildSyncRequest(
   childId: string,
   since: string | null,
   events: ProgressEvent[],
+  playDay?: SyncRequest['playDay'],
 ): SyncRequest {
-  return { childId, since, events: events.map(toSyncEvent) };
+  return { childId, since, events: events.map(toSyncEvent), ...(playDay ? { playDay } : {}) };
 }

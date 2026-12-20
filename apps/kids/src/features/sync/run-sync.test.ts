@@ -3,6 +3,7 @@ import 'fake-indexeddb/auto';
 import type { ApiClient } from '@dreamylearn/api-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { saveDailyPlay } from '../daily-play/daily-play-storage';
 import { setAccessToken } from '../parent/session-token';
 import { setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
@@ -148,5 +149,17 @@ describe('runSync', () => {
 
     expect(first).toBe(second);
     expect(POST).toHaveBeenCalledTimes(1);
+  });
+
+  it('sendsTodaysPlayDay', async () => {
+    saveDailyPlay(CHILD, { date: '2026-12-17', seconds: 90 });
+    const { client, POST } = stubClient([{ status: 200, body: emptyResponse() }]);
+
+    await runSync(deps(client));
+
+    expect(POST.mock.calls[0]?.[1].body).toHaveProperty('playDay', {
+      date: '2026-12-17',
+      seconds: 90,
+    });
   });
 });

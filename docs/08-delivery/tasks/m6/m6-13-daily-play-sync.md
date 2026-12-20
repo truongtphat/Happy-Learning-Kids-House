@@ -69,8 +69,8 @@ The kids app counts today's play seconds per child and `/sync` sends them as `pl
 The time limit (M6-16), rewards storage (M6-02), any UI, per-device merging beyond what the server does.
 
 ## Report (filled in by the sub-agent)
-- **Summary:**
-- **Files changed:**
-- **Static checks + results:**
-- **Deviations from the card:**
-- **Notes for the next agent:**
+- **Summary:** Kids app counts today's play seconds per child in localStorage while the page is visible (every `TICK_SECONDS`), and `/sync` sends them as `playDay` (only when non-zero). Tests written, not run.
+- **Files changed:** `apps/kids/src/features/daily-play/{daily-play.ts, daily-play-storage.ts, use-daily-play-counter.ts, index.ts}` (new), plus the matching `*.test.ts(x)` files; `features/eye-health/index.ts`; `features/sync/{sync-request.ts, run-sync.ts, sync-request.test.ts, run-sync.test.ts}`; `app/App.tsx`.
+- **Static checks + results:** `pnpm --filter kids typecheck` exit 0; `pnpm lint` exit 0 (one pre-existing warning in `features/activities/shared/ItemPicture.tsx`, not in scope); `pnpm format:check` exit 0.
+- **Deviations from the card:** `run-sync.ts` import order was fixed by `eslint --fix` (simple-import-sort). The `sendsTodaysPlayDay` test imports `saveDailyPlay` statically at the top of the file.
+- **Notes for the next agent:** M6-02 also edits `run-sync.ts` (per status.md sequence). `todaysPlayDay` is a private helper there.
