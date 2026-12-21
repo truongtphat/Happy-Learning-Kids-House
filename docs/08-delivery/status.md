@@ -31,7 +31,7 @@ related:
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
-| M7 | 📝 planned |
+| M7 Pilot | 🚧 M7-01 pilot plan drafted ([plan](pilot-plan.md)), awaits your review. M7-02 metrics card waits on M3-11; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
 1. Orchestrator: launch M6 wave 4 (`tasks.py ready`: M6-13 and M6-18 on Haiku), then wave 5. (Old list below is M3 history.) Launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
@@ -43,6 +43,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-21 (evening): M3-10 stays parked: the user will provide the accounts only when they want to deploy (do not chase it). `apply-art` now also copies replaced pictures into lesson folders (follow-up closed). Pilot plan reviewed with the user; still `draft`.
 - 2026-12-21: M6 milestone review done and merged to `main`: lint, typecheck, kids 240 and admin 132 tests, API 298, kids JS 126.84 kB, scanners 4/4, worktrees cleaned. Next: M7 (plan it), plus your items above and M3-10/M3-11 deploy.
 - 2026-12-21 (later): M6 follow-ups done: bearer tokens are rejected (401) once the parent or staff row is gone (`AccountExistsValidator`; API 298 green with Docker), the Settings "Saved." notice is tied to the child it was set for, and `itemName` moved to `item-name.ts` (lint warning gone). Dashboard skills now show EN/VI descriptions from locale keys `curriculum.<code>`. Still open: M6-14 art; M6-15 review and merge (needs your go-ahead).
 - 2026-12-21: M6 built, merged on `milestone/m6` and green: kids 239 tests, admin 132, API 298, e2e 109 (journeys, all lessons, 3G perf, axe on 7 screens × EN/VI × 3 viewports, parent tabs checked by hand-run axe), kids JS 126.15 kB. Found and fixed on the way: Next-button race (e2e), unlabeled settings selects, island labels (WCAG 2.5.3), sticker contrast, **nothing wrote curriculum tags** (dashboard Skills were always empty: `LessonCurriculumSync` now runs on import and publish), children's data stayed on the device after account deletion (now cleared), `run-local` did not pass `VITE_API_URL` to the kids app. Follow-ups: dashboard skills show raw codes (add EN/VI descriptions from `curriculum-codes.md` to `curriculum_tag.description_json`); JWT parent-exists check (low); "Saved." notice in Settings does not clear when the child changes; `pnpm audit`-style checks after deploy. Next: M6-14 (your art), then M6-15 milestone review and merge to `main` (not done yet: needs your go-ahead to merge and push). The push hook runs the whole kids suite.

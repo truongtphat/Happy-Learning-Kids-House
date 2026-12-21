@@ -1,0 +1,73 @@
+---
+category: delivery
+title: "M7 pilot plan, observation guide and parent feedback form"
+status: draft
+updated: 2026-12-21
+related:
+  - 01-product/mvp-scope-and-roadmap.md
+  - 08-delivery/roadmap-tasks.md
+  - 05-policies/child-safety-and-privacy.md
+  - 05-policies/privacy-notice.md
+---
+
+# M7 pilot plan
+
+## Goal
+Learn whether children aged 6–8 can use DreamyLearn **on their own**, enjoy it, and whether parents trust it. Find and fix the top issues. This is not a launch: 5–10 families, invited by the user.
+
+## Preconditions
+- Deployed app reachable by families (M3-10, M3-11 done).
+- Privacy notice final and lawyer-reviewed; parents consent to the sign-up text.
+- Real-device accessibility and performance pass done (M6-05, M6-06 manual part).
+- Vietnamese text reviewed by a native speaker.
+
+## Participants
+- 5–10 families, at least 3 with a Vietnamese-speaking child and 2 with an English-first child.
+- Mix of devices: phone, iPad, low-end Android, desktop.
+- Parent gives consent first. No child name, photo or recording is stored: use a nickname and a family code (F01…F10) in all notes.
+
+## Session format (about 30 minutes, at home or by video call)
+1. Parent signs up and adds a child (parent observes, no help unless stuck for more than 2 minutes).
+2. Child plays freely for 15 minutes. The adult stays quiet and only observes.
+3. Short parent feedback form (below). Short, kind questions to the child ("Which part did you like?").
+4. A second, unobserved week: the family uses it as they like; usage metrics (M7-02) show what stuck.
+
+## Observation guide
+Note facts, not opinions. One line per event, with a timestamp.
+
+| Area | Watch for |
+|---|---|
+| First screen | Does the child know what to tap without help? Do they tap Nunu or the island? |
+| Navigation | Can they get from map to island to lesson and back? Do they get lost? |
+| Activities | Which of the five templates cause hesitation, mis-taps, or repeated failures? |
+| Audio | Do they tap to hear it? Missing or unclear voice? |
+| Reading | Do they read the text or rely on audio and pictures? |
+| Emotion | Smiles, frustration, boredom, asking to stop. Any copy that feels like shame. |
+| Help | When did the adult have to step in, and why? |
+| Parent area | Is the gate understood? Can the parent find progress and set the time limit? |
+| Technical | Slow loads, offline behavior, crashes, layout problems on the device. |
+
+## Parent feedback form (answers: 1–5 plus free text; EN and VI)
+1. My child could start playing without my help. (1–5)
+2. My child asked to play again. (1–5)
+3. The lessons were the right difficulty. (1–5: too hard … too easy)
+4. I understood what my child learned from the dashboard. (1–5)
+5. I felt my child's data was safe. (1–5)
+6. What did your child enjoy most?
+7. What confused or frustrated your child?
+8. What would make you use it every week?
+9. Anything that felt unsuitable for a child?
+
+Free-text answers stay in the pilot notes, not in the app database.
+
+## Success criteria (a guide, not a gate)
+- At least 70 % of children complete a first lesson without adult help.
+- At least 60 % of families come back for a second session in the week.
+- No safety or privacy concern raised by any parent.
+- Top five issues triaged into fix cards (M7-04).
+
+## Usage metrics (M7-02)
+First-party, anonymous and aggregate only: lessons started and completed, activity retry counts, sessions per week, device class, load time. No child identity, no third-party SDK, no cross-site tracking ([policy](../05-policies/child-safety-and-privacy.md)). Parents are told in the privacy notice.
+
+## Output
+A findings list per family code, triaged by severity (blocks play, confusing, polish), then fix cards for M7-04. Record decisions in the decision log.

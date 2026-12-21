@@ -2,7 +2,7 @@
 category: engineering
 title: "Testing & safe refactoring"
 status: decided
-updated: 2026-12-18
+updated: 2026-12-21
 related:
   - 07-engineering/coding-standards.md
   - 04-architecture/overview.md
@@ -35,6 +35,17 @@ related:
 - **CI** runs every test on every push and PR automatically.
 - **Before a push** the `pre-push` hook (`lefthook.yml`) runs the tests of the packages changed since `origin/main` and their dependents (everything when the lockfile or root config changed) and, when `api/` or `global.json` changed, `dotnet build`, so the failures CI would find show up locally first. Skip it only with a reason (`LEFTHOOK=0`).
 - **Refactors:** run the affected tests before you start and after you finish (the refactor is the feature).
+
+## 1c. Video review of e2e runs
+At the end of a feature the user reviews recordings instead of reading logs. Every run below records a video and a trace per test (desktop and phone) into git-ignored `test-results/`, plus an HTML report in `playwright-report/`. Open it with `pnpm --filter <app> e2e:report`.
+
+| What | Command | Needs |
+|---|---|---|
+| Kids journeys (offline, lessons, language) | `pnpm --filter kids e2e:review` | nothing (builds and previews the app) |
+| Parent area journey (gate, sign-up, child, progress, settings) | `pnpm --filter kids e2e:stack` | local stack running ([run-local](../../.claude/skills/run-local/SKILL.md)) |
+| Admin journey (staff sign-in, lessons, new draft, voices, media) | `pnpm --filter admin e2e:stack` | local stack running; `STAFF_EMAIL` and `STAFF_PASSWORD` of a staff account (`create-staff`) |
+
+Specs for the stack live in `apps/<app>/e2e-stack/`; they create their own data (parent e-mail is unique per run, admin drafts a new lesson version). Add a journey for every user-visible feature so it appears in the recordings. Set `PLAYWRIGHT_CHANNEL=msedge` to use the installed Edge instead of Playwright's Chromium.
 
 ## 2. How to write tests
 - **Test behavior, not implementation.** Assert what the user or caller sees, not private details. Then refactoring doesn't break tests needlessly.
