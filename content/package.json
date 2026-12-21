@@ -7,6 +7,7 @@
     "build-packs": "tsx scripts/build-packs.ts",
     "art-needs": "tsx scripts/list-art-needs.ts",
     "apply-art": "tsx scripts/apply-art.ts",
+    "gemini-art": "tsx scripts/gemini-art.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -14,7 +15,10 @@
     "@dreamylearn/lesson-schema": "workspace:*"
   },
   "devDependencies": {
+    "@dreamylearn/image-pipeline": "workspace:*",
     "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

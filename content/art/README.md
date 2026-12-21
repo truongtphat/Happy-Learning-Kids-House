@@ -8,3 +8,10 @@ Put finished pictures here, one file per picture item:
 - Original art only, following the brand-art skill rules. No copied or third-party art.
 
 Then run `pnpm --filter @dreamylearn/content apply-art`. It sets `image` on each matching item in `seed/<lessonId>/lesson.json` and copies the picture into that lesson's folder. Items without a picture keep their emoji, so art can arrive in parts. Running it again is safe.
+
+## Making pictures with Gemini (semi-automatic)
+Prompts live in `prompts.json` (one shared style plus one subject line per slug). Run `pnpm --filter @dreamylearn/content gemini-art [slug ...]` (no slug = all missing ones; `--force` redoes existing files).
+
+It opens Chrome with its own profile in `.local/` (git-ignored). The first run waits for you to sign in to Gemini yourself; the sign-in is kept for later runs. For each slug it types the prompt, waits for the image, clicks Download, cleans the corner watermark, resizes to 512 px and saves `art/<slug>.webp` (≤ 25 KB). Raw downloads stay in `.local/gemini-raw/`. Look at every result before `apply-art` (brand-art skill checklist).
+
+The page selectors at the top of `scripts/gemini-art.ts` may need a tweak when Gemini changes its layout. Using the Gemini website this way may not be allowed by Google's terms: check before relying on it for published art.

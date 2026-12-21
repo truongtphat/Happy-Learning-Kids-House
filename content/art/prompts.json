@@ -1,0 +1,14 @@
+{
+  "style": "Original 3D cartoon icon for a children's learning app (ages 6-8): {subject}. Simplified chubby cartoon proportions, soft rounded shapes, clay-toy 3D style, not realistic and not a photo. Soft diffuse lighting, muted low-saturation pastel colors, at most 3 main hues, gentle contrast, plain warm off-white background (#FAF7F2), centered with a generous margin, square 1:1 image, readable at small size. No text, no letters, no watermark, no neon, no saturated colors, no scary or sharp shapes.",
+  "subjects": {
+    "question": "a single soft rounded speech bubble in muted dusty blue with a large friendly white question mark inside it",
+    "baby": "a smiling baby with a tiny tuft of hair",
+    "dad": "a friendly dad with short hair and a warm smile",
+    "mum": "a friendly mum with a soft hair bun",
+    "grandma": "a kind grandma with gray hair and round glasses",
+    "ear": "one cute rounded ear",
+    "eye": "one big friendly eye",
+    "mouth": "a gentle smiling mouth",
+    "nose": "a small rounded nose"
+  }
+}

@@ -29,3 +29,6 @@ test-results/
 
 # generated
 apps/kids/public/packs/
+
+# local tool state (browser profiles, downloads)
+.local/
