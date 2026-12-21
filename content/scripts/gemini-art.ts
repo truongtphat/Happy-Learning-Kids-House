@@ -1,18 +1,23 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { appendFile, mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 import { type BrowserContext, chromium, type Page } from 'playwright-core';
 
 import { toArtWebp } from '../src/art-image';
-import { type ArtPrompts, buildPrompt, formatLogLine, selectSlugs } from '../src/art-prompts';
+import { type ArtPrompts, buildPrompt } from '../src/art-prompts';
+import {
+  ART_DIR,
+  type ArtArguments,
+  artExists,
+  loadPrompts,
+  LOCAL_DIR,
+  logPrompt,
+  parseArguments,
+} from './art-shared';
 
-const CONTENT_DIR = join(import.meta.dirname, '..');
-const ART_DIR = join(CONTENT_DIR, 'art');
-const LOCAL_DIR = resolve(CONTENT_DIR, '..', '.local');
 const PROFILE_DIR = join(LOCAL_DIR, 'gemini-profile');
 const RAW_DIR = join(LOCAL_DIR, 'gemini-raw');
-const PROMPT_LOG = join(ART_DIR, 'prompt-log.jsonl');
 
 const GEMINI_URL = 'https://gemini.google.com/app';
 const IMAGE_REQUEST_PREFIX = 'Generate an image: ';
@@ -28,10 +33,6 @@ const DOWNLOAD_BUTTON = 'button[aria-label*="ownload"]';
 
 const SIGN_IN_WAIT_MS = 5 * 60_000;
 const GENERATION_WAIT_MS = 3 * 60_000;
-
-function loadPrompts(): ArtPrompts {
-  return JSON.parse(readFileSync(join(ART_DIR, 'prompts.json'), 'utf8')) as ArtPrompts;
-}
 
 async function waitForSignIn(page: Page): Promise<void> {
   await page.goto(GEMINI_URL);
@@ -81,36 +82,26 @@ async function makeArt(
   await submitPrompt(page, prompt, reference ? join(ART_DIR, reference) : null);
   const raw = await downloadGeneratedImage(page);
   await writeFile(join(RAW_DIR, `${slug}-raw.png`), raw);
-  await writeFile(join(ART_DIR, `${slug}.webp`), await toArtWebp(raw));
-  await appendFile(
-    PROMPT_LOG,
-    formatLogLine({
-      date: new Date().toISOString().slice(0, 10),
-      slug,
-      tool: 'gemini-web',
-      prompt,
-      reference,
-      file: `${slug}.webp`,
-    }),
-  );
+  await writeFile(join(ART_DIR, `${slug}.webp`), await toArtWebp(raw, { coverWatermark: true }));
+  await logPrompt('gemini-web', slug, prompt, reference);
 }
 
 async function run(
   context: BrowserContext,
-  slugs: string[],
   prompts: ArtPrompts,
-  options: { force: boolean; reference: string | null },
+  args: ArtArguments,
+  reference: string | null,
 ) {
   const page = context.pages()[0] ?? (await context.newPage());
   await waitForSignIn(page);
   const failed: string[] = [];
-  for (const slug of slugs) {
-    if (!options.force && existsSync(join(ART_DIR, `${slug}.webp`))) {
+  for (const slug of args.slugs) {
+    if (!args.force && artExists(slug)) {
       console.log(`skip ${slug} (already in art/, use --force to redo)`);
       continue;
     }
     try {
-      await makeArt(page, prompts, slug, options.reference);
+      await makeArt(page, prompts, slug, reference);
       console.log(`saved art/${slug}.webp`);
     } catch (error) {
       failed.push(slug);
@@ -125,20 +116,12 @@ async function run(
 }
 
 async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  const force = args.includes('--force');
   const prompts = loadPrompts();
-  const referenceArg = args.find((arg) => arg.startsWith('--reference='))?.split('=')[1];
-  const reference = args.includes('--no-reference')
-    ? null
-    : (referenceArg ?? prompts.reference ?? null);
+  const args = parseArguments(prompts);
+  const reference = args.noReference ? null : (args.reference ?? prompts.reference ?? null);
   if (reference && !existsSync(join(ART_DIR, reference))) {
     throw new Error(`Reference image not found: art/${reference}`);
   }
-  const slugs = selectSlugs(
-    prompts,
-    args.filter((arg) => !arg.startsWith('--')),
-  );
 
   await mkdir(RAW_DIR, { recursive: true });
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
@@ -147,7 +130,7 @@ async function main(): Promise<void> {
     acceptDownloads: true,
   });
   try {
-    await run(context, slugs, prompts, { force, reference });
+    await run(context, prompts, args, reference);
   } finally {
     await context.close();
   }

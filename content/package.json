@@ -8,6 +8,7 @@
     "art-needs": "tsx scripts/list-art-needs.ts",
     "apply-art": "tsx scripts/apply-art.ts",
     "gemini-art": "tsx scripts/gemini-art.ts",
+    "cloudflare-art": "tsx scripts/cloudflare-art.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
