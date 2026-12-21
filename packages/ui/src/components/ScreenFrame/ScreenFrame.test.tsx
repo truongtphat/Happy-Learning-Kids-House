@@ -19,4 +19,9 @@ describe('ScreenFrame', () => {
       within(screen.getByRole('contentinfo')).getByRole('button', { name: 'Next' }),
     ).toBeInTheDocument();
   });
+
+  it('keepsTheActionBarOnScreenOnShortPhones', () => {
+    render(<ScreenFrame actionBar={<button type="button">Check</button>}>Body</ScreenFrame>);
+    expect(screen.getByRole('contentinfo')).toHaveClass('sticky', 'bottom-0');
+  });
 });
