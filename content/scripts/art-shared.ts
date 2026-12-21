@@ -22,8 +22,12 @@ export function loadPrompts(): ArtPrompts {
   return JSON.parse(readFileSync(join(ART_DIR, 'prompts.json'), 'utf8')) as ArtPrompts;
 }
 
+export function resolveFromCwd(argument: string): string {
+  return resolve(process.env.INIT_CWD ?? process.cwd(), argument);
+}
+
 function resolveOutDir(argument: string | undefined): string | undefined {
-  return argument ? resolve(process.env.INIT_CWD ?? process.cwd(), argument) : undefined;
+  return argument ? resolveFromCwd(argument) : undefined;
 }
 
 export function parseArguments(prompts: ArtPrompts): ArtArguments {
