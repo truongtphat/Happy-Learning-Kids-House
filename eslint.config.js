@@ -6,7 +6,18 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '**/dev-dist', '**/coverage', 'api/**', 'docs/**', '.claude/**'] },
+  {
+    ignores: [
+      '**/playwright-report',
+      '**/test-results',
+      '**/dist',
+      '**/dev-dist',
+      '**/coverage',
+      'api/**',
+      'docs/**',
+      '.claude/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
