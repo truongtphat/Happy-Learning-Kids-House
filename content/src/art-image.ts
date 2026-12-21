@@ -5,6 +5,7 @@ export const ART_SIZE = 512;
 export const ART_MAX_BYTES = 25 * 1024;
 const QUALITIES = [85, 75, 65, 55, 45, 35];
 const BACKGROUND_TOLERANCE = 12;
+const FRAME_MARGIN_PX = 20;
 const CHANNELS = 4;
 
 type Rgba = { data: Buffer; width: number; height: number };
@@ -50,6 +51,25 @@ export function clearEdgeBackground({ data, width, height }: Rgba): Buffer {
   return result;
 }
 
+async function fillFrame(cleared: Buffer, width: number, height: number): Promise<Buffer> {
+  const subject = await sharp(cleared, { raw: { width, height, channels: 4 } })
+    .trim()
+    .png()
+    .toBuffer();
+  const inner = ART_SIZE - 2 * FRAME_MARGIN_PX;
+  return sharp(subject)
+    .resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .extend({
+      top: FRAME_MARGIN_PX,
+      bottom: FRAME_MARGIN_PX,
+      left: FRAME_MARGIN_PX,
+      right: FRAME_MARGIN_PX,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
+}
+
 export type ArtOptions = { coverWatermark: boolean };
 
 export async function toArtWebp(source: Buffer, options: ArtOptions): Promise<Buffer> {
@@ -60,7 +80,7 @@ export async function toArtWebp(source: Buffer, options: ArtOptions): Promise<Bu
     .raw()
     .toBuffer({ resolveWithObject: true });
   const cleared = clearEdgeBackground({ data, width: info.width, height: info.height });
-  const picture = sharp(cleared, { raw: { width: info.width, height: info.height, channels: 4 } });
+  const picture = sharp(await fillFrame(cleared, info.width, info.height));
 
   for (const quality of QUALITIES) {
     const output = await picture.clone().webp({ quality, alphaQuality: quality }).toBuffer();

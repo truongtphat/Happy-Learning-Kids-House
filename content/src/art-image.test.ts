@@ -39,6 +39,12 @@ describe('toArtWebp', () => {
     expect(await alphaAt(output, ART_SIZE / 2, ART_SIZE / 2)).toBe(255);
   });
 
+  it('fillsFrameWithSubjectInsteadOfWideMargin', async () => {
+    const output = await toArtWebp(await pictureOnWhite(1024, 1024), { coverWatermark: false });
+    expect(await alphaAt(output, 30, 30)).toBe(255);
+    expect(await alphaAt(output, 5, 5)).toBe(0);
+  });
+
   it('coversWatermarkWhenAsked', async () => {
     const output = await toArtWebp(await pictureOnWhite(1024, 1024), { coverWatermark: true });
     expect((await sharp(output).metadata()).width).toBe(ART_SIZE);
