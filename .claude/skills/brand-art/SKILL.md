@@ -15,6 +15,9 @@ Build it from the starter prompt in the mascot doc, then add:
 
 Never reference or imitate existing brands or characters (KeyJoy, other capybara apps, League of Legends' Nunu).
 
+## Making lesson pictures (content/art)
+Use `content/art/prompts.json` (shared watercolor style + one subject per slug) and the tools in `content/art/README.md`: Gemini by hand + `convert-art` for pictures that must match the current set, `cloudflare-art` for simple objects. Always review first with `--out=<folder>` (it touches neither `art/` nor the prompt log), then run `apply-art`. Stage art files by name, never a whole folder.
+
 ## Reviewing an image
 Check, and report only what fails:
 1. Clearly a **capybara**: boxy head, long flat blunt snout, tiny high ears, no tail (not a bear).
