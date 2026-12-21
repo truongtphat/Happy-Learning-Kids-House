@@ -11,7 +11,8 @@ export function ScreenFrame({ topBar, actionBar, children }: ScreenFrameProps) {
       </main>
       {actionBar ? (
         // Main action at the bottom: centered on phone, bottom-right on tablet and desktop (guidelines §3).
-        <footer className="mx-auto flex w-full max-w-[1200px] justify-center px-4 pb-6 md:justify-end md:px-8">
+        // Sticky so it stays on screen when the content is taller than a small phone.
+        <footer className="sticky bottom-0 mx-auto flex w-full max-w-[1200px] justify-center bg-paper px-4 pb-6 pt-3 md:justify-end md:px-8">
           {actionBar}
         </footer>
       ) : null}
