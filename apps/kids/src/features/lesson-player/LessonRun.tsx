@@ -10,6 +10,7 @@ import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { packFileUrl } from '../packs';
 import { recordCompletion, recordEvent } from '../progress';
+import { isTimeUpNow } from '../time-limit';
 import { CompletionAction, CompletionView } from './completion';
 import { FeedbackPanel } from './FeedbackPanel';
 import type { LoadedLesson } from './load-lesson';
@@ -43,6 +44,15 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     [state.outcomes, pack.rewards],
   );
   const completionSaved = useRef(false);
+  // Read at the Next tap without waiting: refreshed when an activity starts and when it is answered.
+  const timeUpRef = useRef(false);
+
+  useEffect(() => {
+    if (!persistProgress) return;
+    void isTimeUpNow().then((up) => {
+      timeUpRef.current = up;
+    });
+  }, [persistProgress, state.activityIndex, state.result]);
 
   useEffect(() => {
     if (!persistProgress) return;
@@ -84,6 +94,15 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
   }
 
   if (!activity || !template) return null;
+
+  function goNext() {
+    if (!persistProgress || state.activityIndex >= pack.activities.length - 1) {
+      dispatch({ type: 'next' });
+      return;
+    }
+    if (timeUpRef.current) navigate('/time-up');
+    else dispatch({ type: 'next' });
+  }
 
   function check() {
     if (!activity || !template) return;
@@ -128,7 +147,7 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
       }
       actionBar={
         state.result === 'correct' ? (
-          <Button size="lg" icon="→" onClick={() => dispatch({ type: 'next' })}>
+          <Button size="lg" icon="→" onClick={goNext}>
             {t('lesson.next')}
           </Button>
         ) : (

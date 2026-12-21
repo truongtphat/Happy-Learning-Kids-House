@@ -2,7 +2,8 @@ import type { Choice } from '@dreamylearn/lesson-schema';
 import { ChoiceTile, type ChoiceTileState } from '@dreamylearn/ui';
 
 import type { Language } from '../../../shared/i18n/i18n';
-import { itemName, ItemPicture } from './ItemPicture';
+import { itemName } from './item-name';
+import { ItemPicture } from './ItemPicture';
 
 export type ChoiceGridProps = {
   choices: Choice[];

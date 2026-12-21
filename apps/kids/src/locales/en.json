@@ -175,5 +175,87 @@
       "bird": "Bird",
       "flower": "Flower"
     }
+  },
+  "parentTabs": {
+    "children": "Children",
+    "progress": "Progress",
+    "settings": "Settings",
+    "pickChild": "Child",
+    "noChildren": "Add a child first to see this page."
+  },
+  "dashboard": {
+    "title": "{{nickname}}'s progress",
+    "loading": "One moment…",
+    "loadError": "We couldn't load the progress. Please try again.",
+    "last7": "Last 7 days",
+    "chartLabel": "Minutes played each day",
+    "minutes": "{{count}} min",
+    "lessons": "Lessons finished",
+    "stars": "Stars earned",
+    "tries": "Tries",
+    "skills": "Skills",
+    "skillProgress": "{{done}} of {{total}} lessons",
+    "skillsEmpty": "Skills show up here after the first lessons.",
+    "recent": "Latest lessons",
+    "recentEmpty": "No lessons finished yet.",
+    "recentStars": "{{count}} of 3 stars"
+  },
+  "rewards": {
+    "title": "My stickers",
+    "open": "My stickers",
+    "empty": "Finish a lesson to earn your first sticker!",
+    "earned": "Earned",
+    "locked": "Keep playing to earn this one.",
+    "syncNote": "New stickers show up after the app syncs.",
+    "totalStars": "Stars so far: {{count}}",
+    "names": {
+      "first-lesson": "First lesson",
+      "five-lessons": "Five lessons",
+      "ten-lessons": "Ten lessons",
+      "three-stars": "Three stars"
+    }
+  },
+  "timeUp": {
+    "title": "See you tomorrow!",
+    "message": "You played a lot today. Nunu is going to sleep.",
+    "home": "Home",
+    "nunuLabel": "Nunu is sleeping"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "App language",
+    "timeLimit": "Daily play time",
+    "timeLimitHelp": "Nunu says goodnight after this much play. A lesson in progress can be finished first.",
+    "timeLimitOff": "No limit",
+    "timeLimitMinutes": "{{count}} minutes",
+    "saved": "Saved.",
+    "dataTitle": "Your data",
+    "export": "Download all data",
+    "exportDone": "Your file is ready.",
+    "exportError": "We couldn't create the file. Please try again.",
+    "deleteTitle": "Delete account",
+    "deleteWarning": "This removes your account, all children and all progress for good.",
+    "deletePassword": "Type your password to confirm",
+    "deleteConfirm": "Delete everything",
+    "deleteStart": "Delete my account",
+    "deleteCancel": "Keep my account",
+    "deleteWrongPassword": "That password is not right.",
+    "deleteError": "We couldn't delete the account. Please try again.",
+    "privacy": "Privacy notice"
+  },
+  "curriculum": {
+    "YLE-STA-ALPHABET": "Understand and write the letters of the alphabet",
+    "YLE-STA-NUMBERS-1-20": "Understand and write numbers 1–20",
+    "YLE-STA-ANIMALS": "Starters topic: Animals (cat, dog, fish, bird, frog, …)",
+    "YLE-STA-COLOURS": "Starters topic: Colours (red, blue, green, yellow, …)",
+    "YLE-STA-FAMILY-FRIENDS": "Starters topic: Family and friends (mum, dad, sister, brother, …)",
+    "YLE-STA-BODY-FACE": "Starters topic: The body and the face (arm, ear, eye, head, …)",
+    "YLE-STA-FOOD-DRINK": "Starters topic: Food and drink (apple, banana, bread, milk, …)",
+    "GDPT-M1-NUM-COUNT-10": "Count, read and write numbers up to 10",
+    "GDPT-M1-NUM-RECOGNISE-10": "Recognise numbers up to 10 and match them to quantities",
+    "GDPT-M1-NUM-COMPARE-10": "Compare numbers up to 10: more, fewer, equal (>, <, =)",
+    "GDPT-M1-NUM-ORDER-10": "Put numbers up to 10 in order",
+    "GDPT-M1-ADD-10": "Addition within 10",
+    "GDPT-M1-SUB-10": "Subtraction within 10 (take away)"
   }
 }

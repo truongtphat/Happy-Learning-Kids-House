@@ -3,7 +3,8 @@ import '../../../shared/i18n/i18n';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { itemName, ItemPicture } from './ItemPicture';
+import { itemName } from './item-name';
+import { ItemPicture } from './ItemPicture';
 
 const assetUrl = (file: string) => `/packs/x/${file}`;
 

@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-18
+updated: 2026-12-21
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -18,7 +18,7 @@ related:
 - **Phase:** **M5 content planned (cards in `tasks/m5/`); M3 deploy waits for M3-10.** Earlier: M3 API, accounts, sync, first deploy. M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m5` (M3-11 deploy and M3-12 review still wait on M3-10)
+- **Branch:** `main` (M6 merged) (M3-11 deploy and M3-12 review still wait on M3-10)
 
 ## Milestones
 | Milestone | State |
@@ -30,10 +30,11 @@ related:
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
-| M6–M7 | 📝 planned (M6 rows in the roadmap; cards are written when their dependencies exist) |
+| M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
+| M7 | 📝 planned |
 
 ## Next steps (in order)
-1. Orchestrator: launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
+1. Orchestrator: launch M6 wave 4 (`tasks.py ready`: M6-13 and M6-18 on Haiku), then wave 5. (Old list below is M3 history.) Launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
 2. After M3-01: M3-02 and M3-04 (both edit `Program.cs`: merge one line each), then gate M3-TA; then write the wave 3+ cards (M3-03, M3-05 with the full sync algorithm, M3-06…M3-09, M3-14, M3-11).
 3. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
@@ -42,6 +43,12 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-21: M6 milestone review done and merged to `main`: lint, typecheck, kids 240 and admin 132 tests, API 298, kids JS 126.84 kB, scanners 4/4, worktrees cleaned. Next: M7 (plan it), plus your items above and M3-10/M3-11 deploy.
+- 2026-12-21 (later): M6 follow-ups done: bearer tokens are rejected (401) once the parent or staff row is gone (`AccountExistsValidator`; API 298 green with Docker), the Settings "Saved." notice is tied to the child it was set for, and `itemName` moved to `item-name.ts` (lint warning gone). Dashboard skills now show EN/VI descriptions from locale keys `curriculum.<code>`. Still open: M6-14 art; M6-15 review and merge (needs your go-ahead).
+- 2026-12-21: M6 built, merged on `milestone/m6` and green: kids 239 tests, admin 132, API 298, e2e 109 (journeys, all lessons, 3G perf, axe on 7 screens × EN/VI × 3 viewports, parent tabs checked by hand-run axe), kids JS 126.15 kB. Found and fixed on the way: Next-button race (e2e), unlabeled settings selects, island labels (WCAG 2.5.3), sticker contrast, **nothing wrote curriculum tags** (dashboard Skills were always empty: `LessonCurriculumSync` now runs on import and publish), children's data stayed on the device after account deletion (now cleared), `run-local` did not pass `VITE_API_URL` to the kids app. Follow-ups: dashboard skills show raw codes (add EN/VI descriptions from `curriculum-codes.md` to `curriculum_tag.description_json`); JWT parent-exists check (low); "Saved." notice in Settings does not clear when the child changes; `pnpm audit`-style checks after deploy. Next: M6-14 (your art), then M6-15 milestone review and merge to `main` (not done yet: needs your go-ahead to merge and push). The push hook runs the whole kids suite.
+- 2026-12-20: M6 kids-app cards written: M6-13 (daily play seconds in sync), M6-18 (shared `call-api.ts`), wave 5 M6-16 (time limit), M6-01 (dashboard), M6-02 (rewards page), wave 6 M6-03 (settings), wave 7 M6-17 (parent tabs), wave 8 gate M6-TB. EN/VI strings for all of it were added to the locale files up front (VI is machine text, native review pending). Merge notes: M6-16 and M6-02 both edit `routes.tsx` and `WorldMapScreen.tsx` (one line each); M6-13 then M6-02 both edit `run-sync.ts` (sequence). Voice/accent picker is deferred (no voices endpoint). M6-04 privacy notice drafted in `docs/05-policies/privacy-notice.md` (operator details, lawyer review and a follow-up card to update the sign-up consent text are open). M6-14 sticker art is yours. Follow-ups for the M6 security review: JWT parent-exists check; local IndexedDB progress stays on the device after account deletion.
+- 2026-12-18: M6 wave 1-2 built and merged (M6-07, M6-09, M6-10, M6-11, M6-12); tests not run yet. Next: write gate M6-TA (needs Docker; regenerates `api-client`), then kids-app cards. Follow-up for the M6 security review: after account deletion the old access token still returns 200 with empty data (JWT validation does not check the parent exists); consider a parent-exists check. M6-07 privacy link `privacy/` needs M6-04's text.
+- 2026-12-18: M6 planned on `milestone/m6`. User decisions: dashboard time from synced daily play seconds; landing page in `apps/landing`; rewards = four milestone stickers ([spec](../01-product/m6-parent-area-spec.md), decision log). Cards: M6-09, M6-07 (wave 1, ready), M6-10, M6-11, M6-12 (wave 2, after M6-09; M6-09/M6-10 both edit `SyncEndpoints.cs`, M6-11/M6-12 both add a line to `Program.cs`: merge one at a time), gate M6-TA (needs Docker; regenerates `api-client`). M6-04 (privacy text, model main) has no card yet: write it directly. Docker must be running for the gate.
 - 2026-12-18: M5 closed (M5-16). README refreshed with a lesson-player picture. Lesson pictures now have transparent backgrounds (re-cut from the sheets, flood-fill from the edges; all ≤ 25 KB; e2e 53/53). Follow-ups: `apply-art` does not refresh an already-applied picture (copy new files into lesson folders by hand or fix the script); `question` picture missing; family/body pictures more realistic than the animals; lesson-art prompt log for the content workflow; six `GDPT-M1-*` codes unverified; the empty Nunu placeholder box above prompts until the pose cutouts exist; carried forward: publish to production (M3-10, M3-11), real TTS audio and R2 clients (provider keys), M4 backlog.
 - 2026-12-18: M5-07 security review passed (scanners 4/4, no critical/high/medium). One low: no prompt/tool log for the lesson art. Next: M5-16 milestone review.
 - 2026-12-18: M5-06 gate green (26 packs, largest 67 KB, kids JS 124.19 kB, all-lessons e2e 52/52, phone journey 4/4). Next: M5-07 security review, then M5-16 milestone review. Live publish waits for M3-11.

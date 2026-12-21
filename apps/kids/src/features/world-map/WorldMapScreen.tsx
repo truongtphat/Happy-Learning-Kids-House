@@ -6,16 +6,29 @@ import { ISLAND_ART, WORLD_MAP_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
+import { useTimeUpRedirect } from '../time-limit';
 import { islandStars } from './island-stars';
 
 export function WorldMapScreen() {
+  useTimeUpRedirect();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const catalog = useCatalog();
   const { progress } = useLessonProgress();
 
   return (
-    <ScreenFrame topBar={<TopBar title={t('map.title')} />}>
+    <ScreenFrame
+      topBar={
+        <TopBar
+          title={t('map.title')}
+          end={
+            <Button variant="ghost" icon="⭐" onClick={() => navigate('/rewards')}>
+              {t('rewards.open')}
+            </Button>
+          }
+        />
+      }
+    >
       <ArtImage
         art={WORLD_MAP_ART}
         alt={t('map.artLabel')}

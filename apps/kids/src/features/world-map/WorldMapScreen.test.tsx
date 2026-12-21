@@ -28,6 +28,7 @@ function renderMap() {
     [
       { path: '/map', element: <WorldMapScreen /> },
       { path: '/island/:islandId', element: <p>island page</p> },
+      { path: '/rewards', element: <p>rewards page</p> },
     ],
     { initialEntries: ['/map'] },
   );
@@ -101,6 +102,12 @@ describe('WorldMapScreen', () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('button', { name: 'Language, 2 stars' })).toBeInTheDocument();
+  });
+
+  it('hasAStickersButton', async () => {
+    renderMap();
+    await userEvent.click(await screen.findByRole('button', { name: 'My stickers' }));
+    expect(await screen.findByText('rewards page')).toBeInTheDocument();
   });
 
   it('speaks Vietnamese', async () => {

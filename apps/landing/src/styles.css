@@ -1,0 +1,79 @@
+:root {
+  --color-paper: #faf7f2;
+  --color-card: #fffdf9;
+  --color-border: #ddd5c8;
+  --color-ink: #2f3437;
+  --color-ink-soft: #5b6166;
+  --color-primary: #3a7699;
+  --font-heading: ui-rounded, system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --radius-card: 20px;
+  --radius-button: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.page,
+.page-footer {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--color-primary);
+}
+
+.points {
+  padding-left: 1.25rem;
+}
+
+.points li {
+  margin-bottom: 0.75rem;
+}
+
+.button,
+.language-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-button);
+  color: var(--color-card);
+  background-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.language-switch a {
+  background-color: var(--color-card);
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+}
+
+.page-footer {
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  border-top: 1px solid var(--color-border);
+}

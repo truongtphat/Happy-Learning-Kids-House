@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Account;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Children;
@@ -13,6 +14,7 @@ using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.Summary;
 using DreamyLearn.Api.Features.Sync;
 using DreamyLearn.Api.Features.Tts;
 using DreamyLearn.Api.Features.Voices;
@@ -103,6 +105,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
         };
+        options.Events = new JwtBearerEvents { OnTokenValidated = AccountExistsValidator.ValidateAsync };
     });
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
@@ -146,6 +149,8 @@ app.MapLessonEndpoints();
 app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapSyncEndpoints();
+app.MapSummaryEndpoints();
+app.MapAccountEndpoints();
 app.MapMediaEndpoints();
 app.MapTtsEndpoints();
 app.MapPackEndpoints();

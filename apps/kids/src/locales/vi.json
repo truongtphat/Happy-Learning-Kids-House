@@ -175,5 +175,87 @@
       "bird": "Con chim",
       "flower": "Bông hoa"
     }
+  },
+  "parentTabs": {
+    "children": "Các bé",
+    "progress": "Tiến độ",
+    "settings": "Cài đặt",
+    "pickChild": "Bé",
+    "noChildren": "Hãy thêm một bé trước để xem trang này."
+  },
+  "dashboard": {
+    "title": "Tiến độ của {{nickname}}",
+    "loading": "Chờ một chút…",
+    "loadError": "Không tải được tiến độ. Vui lòng thử lại.",
+    "last7": "7 ngày qua",
+    "chartLabel": "Số phút chơi mỗi ngày",
+    "minutes": "{{count}} phút",
+    "lessons": "Bài đã hoàn thành",
+    "stars": "Sao đã nhận",
+    "tries": "Số lần thử",
+    "skills": "Kỹ năng",
+    "skillProgress": "{{done}} trên {{total}} bài",
+    "skillsEmpty": "Kỹ năng sẽ hiện ở đây sau vài bài học đầu tiên.",
+    "recent": "Bài học gần đây",
+    "recentEmpty": "Chưa hoàn thành bài nào.",
+    "recentStars": "{{count}} trên 3 sao"
+  },
+  "rewards": {
+    "title": "Hình dán của em",
+    "open": "Hình dán của em",
+    "empty": "Hoàn thành một bài học để nhận hình dán đầu tiên nhé!",
+    "earned": "Đã nhận",
+    "locked": "Chơi tiếp để nhận hình dán này nhé.",
+    "syncNote": "Hình dán mới sẽ hiện sau khi ứng dụng đồng bộ.",
+    "totalStars": "Số sao đến giờ: {{count}}",
+    "names": {
+      "first-lesson": "Bài học đầu tiên",
+      "five-lessons": "Năm bài học",
+      "ten-lessons": "Mười bài học",
+      "three-stars": "Ba ngôi sao"
+    }
+  },
+  "timeUp": {
+    "title": "Hẹn gặp lại ngày mai!",
+    "message": "Hôm nay em đã chơi nhiều rồi. Nunu đi ngủ đây.",
+    "home": "Trang chính",
+    "nunuLabel": "Nunu đang ngủ"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "language": "Ngôn ngữ ứng dụng",
+    "timeLimit": "Thời gian chơi mỗi ngày",
+    "timeLimitHelp": "Nunu sẽ chúc ngủ ngon sau khoảng thời gian này. Bé có thể hoàn thành bài đang học trước.",
+    "timeLimitOff": "Không giới hạn",
+    "timeLimitMinutes": "{{count}} phút",
+    "saved": "Đã lưu.",
+    "dataTitle": "Dữ liệu của bạn",
+    "export": "Tải xuống toàn bộ dữ liệu",
+    "exportDone": "Tệp của bạn đã sẵn sàng.",
+    "exportError": "Không tạo được tệp. Vui lòng thử lại.",
+    "deleteTitle": "Xóa tài khoản",
+    "deleteWarning": "Thao tác này xóa vĩnh viễn tài khoản, tất cả các bé và toàn bộ tiến độ.",
+    "deletePassword": "Nhập mật khẩu để xác nhận",
+    "deleteConfirm": "Xóa tất cả",
+    "deleteStart": "Xóa tài khoản của tôi",
+    "deleteCancel": "Giữ tài khoản",
+    "deleteWrongPassword": "Mật khẩu chưa đúng.",
+    "deleteError": "Không xóa được tài khoản. Vui lòng thử lại.",
+    "privacy": "Thông báo quyền riêng tư"
+  },
+  "curriculum": {
+    "YLE-STA-ALPHABET": "Nhận biết và viết các chữ cái",
+    "YLE-STA-NUMBERS-1-20": "Nhận biết và viết các số 1–20",
+    "YLE-STA-ANIMALS": "Chủ đề động vật",
+    "YLE-STA-COLOURS": "Chủ đề màu sắc",
+    "YLE-STA-FAMILY-FRIENDS": "Chủ đề gia đình và bạn bè",
+    "YLE-STA-BODY-FACE": "Chủ đề cơ thể và khuôn mặt",
+    "YLE-STA-FOOD-DRINK": "Chủ đề đồ ăn thức uống",
+    "GDPT-M1-NUM-COUNT-10": "Đếm, đọc, viết các số trong phạm vi 10",
+    "GDPT-M1-NUM-RECOGNISE-10": "Nhận biết số và lượng trong phạm vi 10",
+    "GDPT-M1-NUM-COMPARE-10": "So sánh các số trong phạm vi 10",
+    "GDPT-M1-NUM-ORDER-10": "Sắp xếp thứ tự các số trong phạm vi 10",
+    "GDPT-M1-ADD-10": "Phép cộng trong phạm vi 10",
+    "GDPT-M1-SUB-10": "Phép trừ trong phạm vi 10"
   }
 }

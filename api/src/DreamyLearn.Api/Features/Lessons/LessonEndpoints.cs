@@ -2,6 +2,7 @@ using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Curriculum;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
@@ -276,6 +277,7 @@ public static class LessonEndpoints
             stored.ReviewerId = staffId;
             stored.PublishedAt = DateTimeOffset.UtcNow;
             lesson.CurrentPublishedVersion = stored.Version;
+            await LessonCurriculumSync.SyncAsync(db, lesson.Id, stored.ContentJson, cancellationToken);
 
             try
             {

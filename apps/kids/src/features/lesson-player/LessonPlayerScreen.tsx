@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
 import { useLoad } from '../packs';
+import { useTimeUpRedirect } from '../time-limit';
 import { LessonRun } from './LessonRun';
 import { loadLessonById } from './load-lesson';
 
 export function LessonPlayerScreen() {
+  useTimeUpRedirect();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { lessonId } = useParams();

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Curriculum;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Import;
@@ -166,5 +167,6 @@ public static class CatalogImporter
         }
 
         lesson.CurrentPublishedVersion = source.Version;
+        await LessonCurriculumSync.SyncAsync(db, lesson.Id, contentJson, cancellationToken);
     }
 }

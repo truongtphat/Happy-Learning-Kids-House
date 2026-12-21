@@ -1,0 +1,132 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Globalization;
+using DreamyLearn.Api.Features.Children;
+using Microsoft.EntityFrameworkCore;
+
+namespace DreamyLearn.Api.Tests.Integration;
+
+[Trait("Category", "Integration")]
+[Collection("postgres")]
+public sealed class AccountTests(PostgresApiFactory factory)
+{
+    // Fixed past instant: stays clear of the server's clock and the future-skew clamp.
+    private static readonly DateTimeOffset _baseTime = new(2026, 1, 1, 9, 0, 0, TimeSpan.Zero);
+
+    [Fact]
+    public async Task ExportRequiresLogin()
+    {
+        using var anonymous = ApiTestClient.CreateAnonymousClient(factory);
+
+        using var response = await anonymous.GetAsync("/account/export", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ExportOnlyOwnData()
+    {
+        using var owner = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var ownerChild = await ApiTestClient.CreateChildAsync(owner, "Mia");
+        using var stranger = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        await ApiTestClient.CreateChildAsync(stranger, "Leo");
+
+        using var response = await owner.GetAsync("/account/export", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var export = await ApiTestClient.ReadAsync<ExportResponse>(response);
+        var child = Assert.Single(export.Children);
+        Assert.Equal(ownerChild.Id, child.Id);
+    }
+
+    [Fact]
+    public async Task DeleteWithWrongPasswordKeepsAccount()
+    {
+        var email = ApiTestClient.NewEmail();
+        using var parent = await ApiTestClient.RegisterAsync(factory, email);
+
+        using var response = await parent.SendAsync(
+            new HttpRequestMessage(HttpMethod.Delete, "/account")
+            {
+                Content = JsonContent.Create(new { password = "wrong-horse-battery" }),
+            },
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        var stillThere = await ApiTestClient.QueryDatabaseAsync(factory, db =>
+            db.ParentAccounts.AnyAsync(account => account.Email == email));
+        Assert.True(stillThere);
+    }
+
+    [Fact]
+    public async Task DeleteRemovesEverything()
+    {
+        var email = ApiTestClient.NewEmail();
+        using var parent = await ApiTestClient.RegisterAsync(factory, email);
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        await ApiTestClient.SyncAsync(
+            parent,
+            child.Id,
+            since: null,
+            ApiTestClient.CompletedEvent(ApiTestClient.PublishedLessonSlug, 3, _baseTime));
+        var today = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        using var playDayResponse = await parent.PostAsJsonAsync(
+            "/sync",
+            new { childId = child.Id, since = (string?)null, events = Array.Empty<object>(), playDay = new { date = today, seconds = 300 } },
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, playDayResponse.StatusCode);
+
+        using var response = await parent.SendAsync(
+            new HttpRequestMessage(HttpMethod.Delete, "/account")
+            {
+                Content = JsonContent.Create(new { password = ApiTestClient.Password }),
+            },
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        await AssertNothingLeftAsync(email, child.Id);
+
+        using var staleToken = await parent.GetAsync("/children", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Unauthorized, staleToken.StatusCode);
+    }
+
+    [Fact]
+    public async Task DeleteRequiresPassword()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+
+        using var response = await parent.SendAsync(
+            new HttpRequestMessage(HttpMethod.Delete, "/account")
+            {
+                Content = JsonContent.Create(new { password = (string?)null }),
+            },
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["missing_credentials"], await ApiTestClient.ErrorCodesAsync(response));
+    }
+
+    private async Task AssertNothingLeftAsync(string email, Guid childId)
+    {
+        var counts = await ApiTestClient.QueryDatabaseAsync(factory, async db => new
+        {
+            Parents = await db.ParentAccounts.CountAsync(account => account.Email == email),
+            Children = await db.ChildProfiles.CountAsync(profile => profile.Id == childId),
+            ProgressEvents = await db.ProgressEvents.CountAsync(progressEvent => progressEvent.ChildId == childId),
+            LessonProgress = await db.LessonProgresses.CountAsync(progress => progress.ChildId == childId),
+            PlayDays = await db.ChildPlayDays.CountAsync(entry => entry.ChildId == childId),
+            Rewards = await db.ChildRewards.CountAsync(earned => earned.ChildId == childId),
+        });
+
+        Assert.Equal(0, counts.Parents);
+        Assert.Equal(0, counts.Children);
+        Assert.Equal(0, counts.ProgressEvents);
+        Assert.Equal(0, counts.LessonProgress);
+        Assert.Equal(0, counts.PlayDays);
+        Assert.Equal(0, counts.Rewards);
+    }
+
+    private sealed record ExportResponse(DateTimeOffset ExportedAt, IReadOnlyList<ExportChild> Children);
+
+    private sealed record ExportChild(Guid Id, string Nickname);
+}

@@ -3,7 +3,8 @@ import { type PointerEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
-import { itemName, ItemPicture } from '../shared/ItemPicture';
+import { itemName } from '../shared/item-name';
+import { ItemPicture } from '../shared/ItemPicture';
 import { seededShuffle } from '../shared/seeded-shuffle';
 import {
   itemOnTarget,

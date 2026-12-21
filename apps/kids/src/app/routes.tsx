@@ -40,10 +40,24 @@ export const appRoutes: RouteObject[] = [
     },
   },
   {
+    path: '/rewards',
+    lazy: async () => {
+      const { RewardsScreen } = await import('../features/rewards/RewardsScreen');
+      return { Component: RewardsScreen };
+    },
+  },
+  {
     path: '/preview',
     lazy: async () => {
       const { PreviewScreen } = await import('../features/preview/PreviewScreen');
       return { Component: PreviewScreen };
+    },
+  },
+  {
+    path: '/time-up',
+    lazy: async () => {
+      const { TimeUpScreen } = await import('../features/time-limit/TimeUpScreen');
+      return { Component: TimeUpScreen };
     },
   },
   { path: '*', element: <Navigate to="/" replace /> },

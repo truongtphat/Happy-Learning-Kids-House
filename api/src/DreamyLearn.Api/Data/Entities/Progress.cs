@@ -23,6 +23,14 @@ public sealed class LessonProgress
     public required DateTimeOffset UpdatedAt { get; set; }
 }
 
+public sealed class ChildPlayDay
+{
+    public required Guid ChildId { get; set; }
+    public required DateOnly Day { get; set; }
+    public required int Seconds { get; set; }
+    public required DateTimeOffset UpdatedAt { get; set; }
+}
+
 public sealed class Reward
 {
     public required Guid Id { get; set; }
