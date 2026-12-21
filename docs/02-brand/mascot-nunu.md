@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-17
+updated: 2026-12-21
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -55,7 +55,7 @@ The child is the **explorer** (their own avatar), and Nunu is their **companion*
 Wave · point · clap/jump · thinking · encouraging thumbs-up ("try again") · sleeping (loading screen)
 
 ## Art production
-AI-generated + manual cleanup for the MVP; hire an illustrator or 3D artist when there is budget or an investor. Keep a log of the prompts and tools used for every published image.
+AI-generated + manual cleanup for the MVP; hire an illustrator or 3D artist when there is budget or an investor. Keep a log of the prompts and tools used for every published image. Lesson pictures have helper tools and a prompt log (`content/art/prompt-log.jsonl`): see the [art README](../../content/art/README.md) and the [decision log](../06-decisions/decision-log.md).
 
 ### Starter AI prompt (character sheet)
 > Original 3D cartoon mascot character sheet for a children's learning app (ages 6–8): a cute, chubby baby capybara named Nunu, soft rounded shapes, warm brown fur, big friendly eyes, gentle smile. Wears a small dusty-blue explorer backpack and a muted mustard scarf; a tiny soft blue-gray bird sits on its head. Calm, kind, curious personality. Show front, side and back views plus 6 poses: waving, pointing, clapping happily, thinking, encouraging thumbs-up, sleeping. Soft diffuse lighting, **muted low-saturation pastel colors** (soft blue-gray bird, warm muted mustard scarf, dusty blue backpack), gentle contrast, plain warm off-white background (#FAF7F2), consistent character design, no text.
