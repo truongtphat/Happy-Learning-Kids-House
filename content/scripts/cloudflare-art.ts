@@ -14,7 +14,7 @@ import {
 } from './art-shared';
 
 const MODEL = '@cf/black-forest-labs/flux-1-schnell';
-const STEPS = 6;
+const STEPS = 8;
 const REQUEST_TIMEOUT_MS = 120_000;
 const RAW_DIR = join(LOCAL_DIR, 'cloudflare-raw');
 
