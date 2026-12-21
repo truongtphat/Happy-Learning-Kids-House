@@ -1,0 +1,23 @@
+import { defineConfig } from '@playwright/test';
+
+// Journeys that need the real API. Start the stack first (run-local skill), then
+// `pnpm --filter admin e2e:stack`. Videos land in test-results/, report in playwright-report/.
+export default defineConfig({
+  testDir: './e2e-stack',
+  timeout: 90_000,
+  retries: 0,
+  reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
+  use: {
+    baseURL: process.env.ADMIN_URL ?? 'http://localhost:5174',
+    channel: process.env.PLAYWRIGHT_CHANNEL,
+    video: { mode: 'on', size: { width: 1280, height: 720 } },
+    trace: 'on',
+  },
+  projects: [
+    { name: 'desktop', use: { viewport: { width: 1366, height: 768 } } },
+    {
+      name: 'phone',
+      use: { viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true },
+    },
+  ],
+});

@@ -192,7 +192,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 ## M7: Pilot
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M7-01 | Pilot plan, observation guide, parent feedback form | 1 | – | M |
+| M7-01 | Pilot plan, observation guide, parent feedback form (draft written, awaits your review) | 1 | – | M | [card](tasks/m7/m7-01-pilot-plan.md) |
 | M7-02 | First-party anonymous usage metrics | 1 | M3-11 | H |
 | M7-03 | Run sessions with 5–10 families | 2 | M7-01 | U |
 | M7-04 | Triage findings into fix cards and execute | 3 | M7-03 | M |
