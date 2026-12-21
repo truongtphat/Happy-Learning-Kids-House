@@ -1,0 +1,15 @@
+{
+  "reference": "cat.webp",
+  "style": "Soft hand-painted watercolor children's book illustration of {subject}. Realistic natural proportions, gentle semi-realistic style, not chibi, not cartoonish, no oversized head. Wet watercolor washes with soft pigment bleeds, a thin warm brown pencil outline, muted earthy colors with soft gradients, visible paper grain, calm and fully colored. A single subject, centered, with a generous margin, on a plain pure white background. No text, no letters, no watermark, no 3D, nothing scary.",
+  "subjects": {
+    "question": "a speech bubble painted in medium dusty blue with a large friendly question mark in the middle, the question mark painted in dark navy",
+    "baby": "a smiling baby with light brown hair and warm tan skin, head and shoulders, wearing a soft sage-green top, natural baby proportions",
+    "dad": "a friendly smiling dad with short dark hair and warm tan skin, head and shoulders, wearing a dusty blue t-shirt, realistic adult face",
+    "mum": "a friendly smiling mum with long wavy dark brown hair and warm tan skin, head and shoulders, wearing a dusty pink top, realistic adult face",
+    "grandma": "a kind smiling grandma with gray hair in a bun, round glasses and gentle wrinkles, warm tan skin, head and shoulders, wearing a muted lilac cardigan, realistic elderly face",
+    "ear": "a realistic watercolor study of a human ear in side view with warm tan skin tone, shown alone, filling most of the picture",
+    "eye": "a realistic watercolor study of a single human eye with a brown iris, eyelashes and an eyebrow above it, warm tan skin tone around it",
+    "mouth": "a realistic watercolor study of a closed smiling mouth with soft muted pink lips, front view, warm tan skin tone around it",
+    "nose": "a realistic watercolor study of a human nose in side view with warm tan skin tone, shown alone, filling most of the picture"
+  }
+}

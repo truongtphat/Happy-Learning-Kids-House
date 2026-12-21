@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./cover-watermark": "./src/cover-watermark.ts"
+  },
   "scripts": {
     "images": "tsx scripts/images.ts",
     "typecheck": "tsc --noEmit",

@@ -111,27 +111,28 @@
       "choices": [
         {
           "label": "plane",
+          "image": "plane.webp",
           "symbol": "✈️",
-          "id": "c1",
-          "image": "plane.webp"
+          "id": "c1"
         },
         {
           "label": "robot",
+          "image": "robot.webp",
           "symbol": "🤖",
           "id": "c2",
-          "correct": true,
-          "image": "robot.webp"
+          "correct": true
         },
         {
           "label": "question",
           "symbol": "❓",
-          "id": "c3"
+          "id": "c3",
+          "image": "question.webp"
         },
         {
           "label": "sun",
+          "image": "sun.webp",
           "symbol": "☀️",
-          "id": "c4",
-          "image": "sun.webp"
+          "id": "c4"
         }
       ]
     },
