@@ -16,15 +16,20 @@ related:
 Learn whether children aged 6–8 can use DreamyLearn **on their own**, enjoy it, and whether parents trust it. Find and fix the top issues. This is not a launch: 5–10 families, invited by the user.
 
 ## Preconditions
-- Deployed app reachable by families (M3-10, M3-11 done).
-- Privacy notice final and lawyer-reviewed; parents consent to the sign-up text.
-- Real-device accessibility and performance pass done (M6-05, M6-06 manual part).
-- Vietnamese text reviewed by a native speaker.
+Do them in this order; the first family can only be invited when all are done. The first two are the longest (outside parties), so start them early.
+1. Privacy notice final and lawyer-reviewed; the sign-up consent text updated to match.
+2. Vietnamese text reviewed by a native speaker.
+3. Deployed app reachable by families (M3-10, M3-11 done).
+4. Real-device accessibility and performance pass done (M6-05, M6-06 manual part) on the deployed app.
+
+## Definitions
+- **Without help:** the child finishes the first lesson (all activities, reaching the completion screen) and the adult never touches the screen, points, reads a prompt aloud or says what to tap. Hints from the app (audio, Nunu) are not help. Re-asking the child "What do you think?" is not help. If the adult steps in, record the time and the reason (see "Help" below); that session does not count toward the 70 % criterion.
+- **Second session:** a new play session on a different day within 7 days of the first.
 
 ## Participants
 - 5–10 families, at least 3 with a Vietnamese-speaking child and 2 with an English-first child.
 - Mix of devices: phone, iPad, low-end Android, desktop.
-- Parent gives consent first. No child name, photo or recording is stored: use a nickname and a family code (F01…F10) in all notes.
+- Parent gives consent first, in writing (a signed or emailed "yes" to the privacy notice and to being observed). Consent records are kept by the user outside this repository and outside the app database, in a private folder with restricted access, and are deleted when the pilot findings are final. No child name, photo or recording is stored: use a nickname and a family code (F01…F10) in all notes; the table that links a family code to a person lives with the consent records, not in the repo.
 
 ## Session format (about 30 minutes, at home or by video call)
 1. Parent signs up and adds a child (parent observes, no help unless stuck for more than 2 minutes).
@@ -61,6 +66,7 @@ Note facts, not opinions. One line per event, with a timestamp.
 Free-text answers stay in the pilot notes, not in the app database.
 
 ## Success criteria (a guide, not a gate)
+With 5–10 families each family is 10–20 % of the result, so read these as rough signals and report counts ("4 of 6"), not only percentages.
 - At least 70 % of children complete a first lesson without adult help.
 - At least 60 % of families come back for a second session in the week.
 - No safety or privacy concern raised by any parent.
