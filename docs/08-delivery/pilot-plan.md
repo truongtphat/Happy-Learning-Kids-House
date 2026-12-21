@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M7 pilot plan, observation guide and parent feedback form"
-status: draft
+status: decided
 updated: 2026-12-21
 related:
   - 01-product/mvp-scope-and-roadmap.md

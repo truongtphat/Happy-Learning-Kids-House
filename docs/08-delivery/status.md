@@ -31,7 +31,7 @@ related:
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
-| M7 Pilot | 🚧 M7-01 pilot plan drafted and revised with the review fixes ([plan](pilot-plan.md)), awaits your final read. M7-02 metrics card waits on M3-11; M7-03 needs the deployed app and real families |
+| M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 metrics card waits on M3-11; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
 1. Orchestrator: launch M6 wave 4 (`tasks.py ready`: M6-13 and M6-18 on Haiku), then wave 5. (Old list below is M3 history.) Launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
