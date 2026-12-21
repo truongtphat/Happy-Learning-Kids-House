@@ -18,7 +18,7 @@ related:
 - **Phase:** **M5 content planned (cards in `tasks/m5/`); M3 deploy waits for M3-10.** Earlier: M3 API, accounts, sync, first deploy. M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m6` (M5 merged to `main`) (M3-11 deploy and M3-12 review still wait on M3-10)
+- **Branch:** `main` (M6 merged) (M3-11 deploy and M3-12 review still wait on M3-10)
 
 ## Milestones
 | Milestone | State |
@@ -30,7 +30,7 @@ related:
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
-| M6 Parent area + polish | 🚧 built and green (gates M6-TA, M6-TB; axe a11y e2e; code-level security review; README refreshed). Waiting on you: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review. Then milestone review and merge (M6-15) |
+| M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 | 📝 planned |
 
 ## Next steps (in order)
@@ -43,6 +43,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-21: M6 milestone review done and merged to `main`: lint, typecheck, kids 240 and admin 132 tests, API 298, kids JS 126.84 kB, scanners 4/4, worktrees cleaned. Next: M7 (plan it), plus your items above and M3-10/M3-11 deploy.
 - 2026-12-21 (later): M6 follow-ups done: bearer tokens are rejected (401) once the parent or staff row is gone (`AccountExistsValidator`; API 298 green with Docker), the Settings "Saved." notice is tied to the child it was set for, and `itemName` moved to `item-name.ts` (lint warning gone). Dashboard skills now show EN/VI descriptions from locale keys `curriculum.<code>`. Still open: M6-14 art; M6-15 review and merge (needs your go-ahead).
 - 2026-12-21: M6 built, merged on `milestone/m6` and green: kids 239 tests, admin 132, API 298, e2e 109 (journeys, all lessons, 3G perf, axe on 7 screens × EN/VI × 3 viewports, parent tabs checked by hand-run axe), kids JS 126.15 kB. Found and fixed on the way: Next-button race (e2e), unlabeled settings selects, island labels (WCAG 2.5.3), sticker contrast, **nothing wrote curriculum tags** (dashboard Skills were always empty: `LessonCurriculumSync` now runs on import and publish), children's data stayed on the device after account deletion (now cleared), `run-local` did not pass `VITE_API_URL` to the kids app. Follow-ups: dashboard skills show raw codes (add EN/VI descriptions from `curriculum-codes.md` to `curriculum_tag.description_json`); JWT parent-exists check (low); "Saved." notice in Settings does not clear when the child changes; `pnpm audit`-style checks after deploy. Next: M6-14 (your art), then M6-15 milestone review and merge to `main` (not done yet: needs your go-ahead to merge and push). The push hook runs the whole kids suite.
 - 2026-12-20: M6 kids-app cards written: M6-13 (daily play seconds in sync), M6-18 (shared `call-api.ts`), wave 5 M6-16 (time limit), M6-01 (dashboard), M6-02 (rewards page), wave 6 M6-03 (settings), wave 7 M6-17 (parent tabs), wave 8 gate M6-TB. EN/VI strings for all of it were added to the locale files up front (VI is machine text, native review pending). Merge notes: M6-16 and M6-02 both edit `routes.tsx` and `WorldMapScreen.tsx` (one line each); M6-13 then M6-02 both edit `run-sync.ts` (sequence). Voice/accent picker is deferred (no voices endpoint). M6-04 privacy notice drafted in `docs/05-policies/privacy-notice.md` (operator details, lawyer review and a follow-up card to update the sign-up consent text are open). M6-14 sticker art is yours. Follow-ups for the M6 security review: JWT parent-exists check; local IndexedDB progress stays on the device after account deletion.
