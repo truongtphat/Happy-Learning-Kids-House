@@ -105,6 +105,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
         };
+        options.Events = new JwtBearerEvents { OnTokenValidated = AccountExistsValidator.ValidateAsync };
     });
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().

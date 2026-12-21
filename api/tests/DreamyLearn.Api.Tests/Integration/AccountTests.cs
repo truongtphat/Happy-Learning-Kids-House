@@ -87,8 +87,7 @@ public sealed class AccountTests(PostgresApiFactory factory)
         await AssertNothingLeftAsync(email, child.Id);
 
         using var staleToken = await parent.GetAsync("/children", TestContext.Current.CancellationToken);
-        Assert.Equal(HttpStatusCode.OK, staleToken.StatusCode);
-        Assert.Empty(await ApiTestClient.ReadAsync<List<ChildResponse>>(staleToken));
+        Assert.Equal(HttpStatusCode.Unauthorized, staleToken.StatusCode);
     }
 
     [Fact]

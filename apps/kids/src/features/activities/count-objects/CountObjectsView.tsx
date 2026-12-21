@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { ChoiceGrid } from '../shared/ChoiceGrid';
-import { itemName, ItemPicture } from '../shared/ItemPicture';
+import { itemName } from '../shared/item-name';
+import { ItemPicture } from '../shared/ItemPicture';
 
 type CountObjectsViewProps = ActivityViewProps<CountObjectsActivity, number | null>;
 

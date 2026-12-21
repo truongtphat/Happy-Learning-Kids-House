@@ -22,7 +22,7 @@ const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL;
 
 export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps) {
   const { t, i18n } = useTranslation();
-  const [timeLimitSaved, setTimeLimitSaved] = useState(false);
+  const [savedForChildId, setSavedForChildId] = useState<string>();
   const [exportStatus, setExportStatus] = useState<ExportStatus>('idle');
   const [exporting, setExporting] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -45,7 +45,7 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
   function chooseTimeLimit(value: string) {
     if (!child) return;
     setTimeLimitMinutes(child.id, Number(value));
-    setTimeLimitSaved(true);
+    setSavedForChildId(child.id);
   }
 
   async function confirmDelete() {
@@ -115,7 +115,9 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
               </option>
             ))}
           </select>
-          {timeLimitSaved ? <p role="status">{t('settings.saved')}</p> : null}
+          {child && savedForChildId === child.id ? (
+            <p role="status">{t('settings.saved')}</p>
+          ) : null}
         </section>
       ) : null}
 
