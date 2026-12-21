@@ -56,13 +56,15 @@ async function generateImage(prompt: string): Promise<Buffer> {
 
 async function main(): Promise<void> {
   const prompts = loadPrompts();
-  const { slugs, force } = parseArguments(prompts);
+  const { slugs, force, outDir } = parseArguments(prompts);
+  const targetDir = outDir ?? ART_DIR;
   await mkdir(RAW_DIR, { recursive: true });
+  await mkdir(targetDir, { recursive: true });
   const failed: string[] = [];
 
   for (const slug of slugs) {
-    if (!force && artExists(slug)) {
-      console.log(`skip ${slug} (already in art/, use --force to redo)`);
+    if (!force && artExists(slug, targetDir)) {
+      console.log(`skip ${slug} (already exists, use --force to redo)`);
       continue;
     }
     try {
@@ -70,11 +72,11 @@ async function main(): Promise<void> {
       const raw = await generateImage(prompt);
       await writeFile(join(RAW_DIR, `${slug}-raw.jpg`), raw);
       await writeFile(
-        join(ART_DIR, `${slug}.webp`),
+        join(targetDir, `${slug}.webp`),
         await toArtWebp(raw, { coverWatermark: false }),
       );
-      await logPrompt('cloudflare-flux-1-schnell', slug, prompt, null);
-      console.log(`saved art/${slug}.webp`);
+      if (!outDir) await logPrompt('cloudflare-flux-1-schnell', slug, prompt, null);
+      console.log(`saved ${join(targetDir, `${slug}.webp`)}`);
     } catch (error) {
       failed.push(slug);
       console.error(`failed ${slug}: ${(error as Error).message}`);

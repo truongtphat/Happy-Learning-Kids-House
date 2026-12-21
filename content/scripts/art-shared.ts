@@ -15,10 +15,15 @@ export type ArtArguments = {
   force: boolean;
   reference?: string;
   noReference: boolean;
+  outDir?: string;
 };
 
 export function loadPrompts(): ArtPrompts {
   return JSON.parse(readFileSync(join(ART_DIR, 'prompts.json'), 'utf8')) as ArtPrompts;
+}
+
+function resolveOutDir(argument: string | undefined): string | undefined {
+  return argument ? resolve(process.env.INIT_CWD ?? process.cwd(), argument) : undefined;
 }
 
 export function parseArguments(prompts: ArtPrompts): ArtArguments {
@@ -31,11 +36,12 @@ export function parseArguments(prompts: ArtPrompts): ArtArguments {
     force: args.includes('--force'),
     reference: args.find((arg) => arg.startsWith('--reference='))?.split('=')[1],
     noReference: args.includes('--no-reference'),
+    outDir: resolveOutDir(args.find((arg) => arg.startsWith('--out='))?.split('=')[1]),
   };
 }
 
-export function artExists(slug: string): boolean {
-  return existsSync(join(ART_DIR, `${slug}.webp`));
+export function artExists(slug: string, dir = ART_DIR): boolean {
+  return existsSync(join(dir, `${slug}.webp`));
 }
 
 export async function logPrompt(
