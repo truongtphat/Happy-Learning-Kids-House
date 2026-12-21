@@ -26,7 +26,7 @@ AI speeds up the work, and a person stays in charge of what children see.
 
 - **AI-assisted lesson drafting.** The CMS asks an LLM for a draft lesson from a topic, island, level and activity types. The output is validated against the lesson schema, filtered (no links or markup) and never saved automatically; a human edits, reviews and publishes it.
 - **AI text-to-speech voices.** Missing audio is generated per voice and accent and converted to small Opus files; the kids app falls back from the preferred voice to another voice to plain text, so a missing file never breaks a lesson. Human-recorded voices can be added alongside.
-- **AI-generated art with manual cleanup.** Nunu the mascot, islands, icons and the lesson pictures start from AI image prompts; the pictures are cropped, sized and reviewed by hand.
+- **AI-generated art with manual cleanup.** Nunu the mascot, islands, icons and the lesson pictures start from AI image prompts; the pictures are cropped, sized and reviewed by hand. Small tools in `content/` help: `cloudflare-art` generates simple pictures on Cloudflare Workers AI's free tier, `gemini-art` and `convert-art` turn Gemini results into lesson-ready 512 px pictures, and every prompt is logged ([art README](content/art/README.md)).
 - **Built with AI agents.** One developer works with Claude, Gemini and Codex under shared rules ([AGENTS.md](AGENTS.md)) and reusable skills.
 - **Child safety.** No child data is ever sent to an AI provider; AI only sees lesson text the staff entered.
 
