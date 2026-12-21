@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { type ArtPrompts, buildPrompt, selectSlugs } from './art-prompts';
+import { type ArtPrompts, buildPrompt, formatLogLine, selectSlugs } from './art-prompts';
 
 const prompts: ArtPrompts = {
   style: 'Icon of {subject}, calm colors.',
@@ -28,5 +28,21 @@ describe('selectSlugs', () => {
 
   it('rejectsUnknownSlugs', () => {
     expect(() => selectSlugs(prompts, ['dog', 'cow'])).toThrow('cow');
+  });
+});
+
+describe('formatLogLine', () => {
+  it('writesOneJsonLineEndingInNewline', () => {
+    const entry = {
+      date: '2026-12-21',
+      slug: 'cat',
+      tool: 'gemini-web',
+      prompt: 'Icon of a cat',
+      reference: null,
+      file: 'cat.webp',
+    };
+    const line = formatLogLine(entry);
+    expect(line.endsWith('\n')).toBe(true);
+    expect(JSON.parse(line)).toEqual(entry);
   });
 });
