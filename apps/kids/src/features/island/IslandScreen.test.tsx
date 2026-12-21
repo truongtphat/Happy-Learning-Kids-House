@@ -1,7 +1,7 @@
 import '../../shared/i18n/i18n';
 
 import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -94,10 +94,12 @@ describe('IslandScreen', () => {
   it('prefetches from the next lesson', async () => {
     renderIsland('/island/language');
     await screen.findByRole('heading', { name: 'Language' });
-    expect(prefetchLessons).toHaveBeenCalledWith(
-      [expect.objectContaining({ lessonId: 'lang-letters-02' })],
-      'language',
-      'en',
+    await waitFor(() =>
+      expect(prefetchLessons).toHaveBeenCalledWith(
+        [expect.objectContaining({ lessonId: 'lang-letters-02' })],
+        'language',
+        'en',
+      ),
     );
   });
 
