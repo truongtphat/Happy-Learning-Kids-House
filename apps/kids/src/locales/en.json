@@ -242,5 +242,20 @@
     "deleteWrongPassword": "That password is not right.",
     "deleteError": "We couldn't delete the account. Please try again.",
     "privacy": "Privacy notice"
+  },
+  "curriculum": {
+    "YLE-STA-ALPHABET": "Understand and write the letters of the alphabet",
+    "YLE-STA-NUMBERS-1-20": "Understand and write numbers 1–20",
+    "YLE-STA-ANIMALS": "Starters topic: Animals (cat, dog, fish, bird, frog, …)",
+    "YLE-STA-COLOURS": "Starters topic: Colours (red, blue, green, yellow, …)",
+    "YLE-STA-FAMILY-FRIENDS": "Starters topic: Family and friends (mum, dad, sister, brother, …)",
+    "YLE-STA-BODY-FACE": "Starters topic: The body and the face (arm, ear, eye, head, …)",
+    "YLE-STA-FOOD-DRINK": "Starters topic: Food and drink (apple, banana, bread, milk, …)",
+    "GDPT-M1-NUM-COUNT-10": "Count, read and write numbers up to 10",
+    "GDPT-M1-NUM-RECOGNISE-10": "Recognise numbers up to 10 and match them to quantities",
+    "GDPT-M1-NUM-COMPARE-10": "Compare numbers up to 10: more, fewer, equal (>, <, =)",
+    "GDPT-M1-NUM-ORDER-10": "Put numbers up to 10 in order",
+    "GDPT-M1-ADD-10": "Addition within 10",
+    "GDPT-M1-SUB-10": "Subtraction within 10 (take away)"
   }
 }

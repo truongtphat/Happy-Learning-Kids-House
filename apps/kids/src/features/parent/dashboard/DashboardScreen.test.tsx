@@ -68,6 +68,30 @@ describe('DashboardScreen', () => {
     expect(screen.getByText('Count to 5')).toBeInTheDocument();
   });
 
+  it('describesKnownSkillCodesAndFallsBackToTheCode', async () => {
+    mockedGetChildSummary.mockResolvedValue({
+      ok: true,
+      data: {
+        ...FULL_SUMMARY,
+        skills: [
+          {
+            framework: 'cambridge-yle',
+            code: 'YLE-STA-ALPHABET',
+            lessonsCompleted: 1,
+            lessonsTotal: 2,
+          },
+          { framework: 'MATH', code: 'A1', lessonsCompleted: 0, lessonsTotal: 1 },
+        ],
+      },
+    } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(
+      await screen.findByText('Understand and write the letters of the alphabet'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('A1')).toBeInTheDocument();
+  });
+
   it('showsErrorAndRetries', async () => {
     mockedGetChildSummary
       .mockResolvedValueOnce({ ok: false, status: 500, errorKey: 'error' } as never)

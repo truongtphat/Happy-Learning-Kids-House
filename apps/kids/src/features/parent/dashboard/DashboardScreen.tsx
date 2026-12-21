@@ -98,7 +98,7 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
               const percent = total > 0 ? Math.round((100 * done) / total) : 0;
               return (
                 <li key={`${skill.framework}-${skill.code}`} className="flex flex-col gap-1">
-                  <span>{`${skill.framework} ${skill.code}`}</span>
+                  <span>{t(`curriculum.${skill.code}`, { defaultValue: skill.code })}</span>
                   <span>{t('dashboard.skillProgress', { done, total })}</span>
                   <div className="h-3 w-full overflow-hidden rounded-full bg-surface-muted">
                     <div className="h-full bg-primary-soft" style={{ width: `${percent}%` }} />

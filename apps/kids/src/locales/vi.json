@@ -242,5 +242,20 @@
     "deleteWrongPassword": "Mật khẩu chưa đúng.",
     "deleteError": "Không xóa được tài khoản. Vui lòng thử lại.",
     "privacy": "Thông báo quyền riêng tư"
+  },
+  "curriculum": {
+    "YLE-STA-ALPHABET": "Nhận biết và viết các chữ cái",
+    "YLE-STA-NUMBERS-1-20": "Nhận biết và viết các số 1–20",
+    "YLE-STA-ANIMALS": "Chủ đề động vật",
+    "YLE-STA-COLOURS": "Chủ đề màu sắc",
+    "YLE-STA-FAMILY-FRIENDS": "Chủ đề gia đình và bạn bè",
+    "YLE-STA-BODY-FACE": "Chủ đề cơ thể và khuôn mặt",
+    "YLE-STA-FOOD-DRINK": "Chủ đề đồ ăn thức uống",
+    "GDPT-M1-NUM-COUNT-10": "Đếm, đọc, viết các số trong phạm vi 10",
+    "GDPT-M1-NUM-RECOGNISE-10": "Nhận biết số và lượng trong phạm vi 10",
+    "GDPT-M1-NUM-COMPARE-10": "So sánh các số trong phạm vi 10",
+    "GDPT-M1-NUM-ORDER-10": "Sắp xếp thứ tự các số trong phạm vi 10",
+    "GDPT-M1-ADD-10": "Phép cộng trong phạm vi 10",
+    "GDPT-M1-SUB-10": "Phép trừ trong phạm vi 10"
   }
 }
