@@ -7,7 +7,7 @@ Put finished pictures here, one file per picture item:
 - Size: 512 × 512 px, 40 KB or less.
 - Original art only, following the brand-art skill rules. No copied or third-party art.
 
-Then run `pnpm --filter @dreamylearn/content apply-art`. It sets `image` on each matching item in `seed/<lessonId>/lesson.json` and copies the picture into that lesson's folder. Items without a picture keep their emoji, so art can arrive in parts. Running it again is safe.
+Then run `pnpm --filter @dreamylearn/content apply-art`. It sets `image` on each matching item in `seed/<lessonId>/lesson.json` and copies the picture into that lesson's folder. Items without a picture keep their emoji, so art can arrive in parts. Running it again is safe, and it also copies over any picture you replaced in `art/`.
 
 ## Making pictures with Cloudflare Workers AI (automatic, free tier)
 `pnpm --filter @dreamylearn/content cloudflare-art [slug ...]` (no slug = every missing one; `--force` redoes existing). It calls FLUX.1 schnell with the prompts in `prompts.json`, removes the plain white background (flood-fill from the edges, so the picture is transparent like the others), resizes to 512 px, saves `art/<slug>.webp` (≤ 25 KB) and logs the prompt in `prompt-log.jsonl`. Add `--out=<folder>` (for example `--out=.local/art-review`) to write somewhere else for review: it then touches neither `art/` nor the prompt log. Needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the git-ignored `.env`. It has no reference-image option, so the style comes from the prompt alone. Review every result before `apply-art`.

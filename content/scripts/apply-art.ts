@@ -41,31 +41,42 @@ function writeLesson(lessonId: string, lesson: LessonPack): void {
   writeFileSync(file, `${JSON.stringify(lesson, null, 2)}\n`);
 }
 
-function copyArt(lessonId: string, fileNames: string[]): void {
+function copyArt(lessonId: string, fileNames: string[]): number {
+  let refreshed = 0;
   for (const fileName of fileNames) {
-    copyFileSync(join(ART_DIR, fileName), join(SEED_DIR, lessonId, fileName));
+    const source = join(ART_DIR, fileName);
+    const target = join(SEED_DIR, lessonId, fileName);
+    if (existsSync(target) && readFileSync(source).equals(readFileSync(target))) continue;
+    copyFileSync(source, target);
+    refreshed += 1;
   }
+  return refreshed;
 }
 
 const artFiles = loadArtFiles();
 const availableSlugs = new Set(artFiles.map((name) => name.slice(0, -ART_EXTENSION.length)));
 const referencedImages = new Set<string>();
 let appliedImages = 0;
+let refreshedImages = 0;
 let changedLessons = 0;
 
 for (const lessonId of loadCatalogLessonIds()) {
   const { lesson, used } = applyArt(loadLesson(lessonId), availableSlugs);
-  imagesIn(lesson).forEach((image) => referencedImages.add(image));
-  if (used.length === 0) continue;
+  const images = imagesIn(lesson);
+  images.forEach((image) => referencedImages.add(image));
 
-  const imageFiles = used.map((slug) => `${slug}${ART_EXTENSION}`);
-  writeLesson(lessonId, lesson);
-  copyArt(lessonId, imageFiles);
-  appliedImages += imageFiles.length;
-  changedLessons += 1;
+  if (used.length > 0) {
+    writeLesson(lessonId, lesson);
+    appliedImages += used.length;
+    changedLessons += 1;
+  }
+  const available = [...new Set(images)].filter((image) => artFiles.includes(image));
+  refreshedImages += copyArt(lessonId, available);
 }
 
-console.log(`applied ${appliedImages} images in ${changedLessons} lessons`);
+console.log(
+  `applied ${appliedImages} images in ${changedLessons} lessons; copied ${refreshedImages} new or changed files`,
+);
 for (const fileName of artFiles) {
   if (!referencedImages.has(fileName)) console.log(`unused: ${fileName}`);
 }
