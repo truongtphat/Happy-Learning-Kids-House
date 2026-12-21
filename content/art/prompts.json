@@ -1,15 +1,15 @@
 {
   "reference": "cat.webp",
-  "style": "Soft hand-painted watercolor storybook illustration of {subject}, for a children's learning app (ages 6-8). Gentle rounded shapes, a clear thin darker outline in the same hue, well-defined edges, muted low-saturation colors, at most 3 main hues, soft paper-like texture, gentle contrast. A single subject, centered, with a generous margin, on a plain pure white background. No text, no letters, no watermark, no scary or sharp shapes.",
+  "style": "Hand-painted watercolor children's book illustration of {subject}. Wet watercolor washes with soft pigment bleeds and gentle blooms, a thin warm brown pencil outline, warm natural colors with soft gradients, visible paper grain, naturally proportioned and friendly, fully colored and not washed out. A single subject, centered, with a generous margin, on a plain pure white background. No text, no letters, no watermark, not chibi, not flat vector, not 3D, nothing scary.",
   "subjects": {
     "question": "a speech bubble painted in medium dusty blue with a large friendly question mark in the middle, the question mark painted in dark navy",
-    "baby": "a smiling baby with a tiny tuft of hair",
-    "dad": "a friendly dad with short hair and a warm smile",
-    "mum": "a friendly mum with a soft hair bun",
-    "grandma": "a kind grandma with gray hair and round glasses",
-    "ear": "a cute cartoon child's ear, side view, shown alone",
-    "eye": "one big friendly eye",
-    "mouth": "a gentle smiling mouth",
-    "nose": "a small rounded nose"
+    "baby": "a smiling baby with light brown hair, head and shoulders, wearing a soft green top",
+    "dad": "a friendly smiling dad with short dark hair, head and shoulders, wearing a blue t-shirt",
+    "mum": "a friendly smiling mum with long wavy dark hair, head and shoulders, wearing a pink top",
+    "grandma": "a kind smiling grandma with gray hair in a bun and round glasses, head and shoulders, wearing a lilac cardigan",
+    "ear": "a human ear, side view, shown alone",
+    "eye": "a single human eye with a brown iris and an eyebrow above it",
+    "mouth": "a smiling mouth with soft pink lips",
+    "nose": "a human nose, side view, shown alone"
   }
 }
