@@ -152,7 +152,7 @@ importers:
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
-        version: 4.14.1(playwright-core@1.66.1)
+        version: 4.14.1(playwright-core@1.66.0)
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
@@ -224,8 +224,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       playwright-core:
-        specifier: ^1.66.1
-        version: 1.66.1
+        specifier: 1.66.0
+        version: 1.66.0
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -2884,11 +2884,6 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright-core@1.66.1:
-    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
-    engines: {node: '>=20'}
-    hasBin: true
-
   playwright@1.66.0:
     resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
     engines: {node: '>=20'}
@@ -3553,10 +3548,10 @@ snapshots:
       jsonpointer: 5.0.1
       leven: 3.1.0
 
-  '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.0)':
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.66.1
+      playwright-core: 1.66.0
 
   '@babel/code-frame@7.29.20':
     dependencies:
@@ -6074,8 +6069,6 @@ snapshots:
   picomatch@4.0.7: {}
 
   playwright-core@1.66.0: {}
-
-  playwright-core@1.66.1: {}
 
   playwright@1.66.0:
     dependencies:
