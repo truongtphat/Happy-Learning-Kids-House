@@ -31,6 +31,7 @@ const UPLOAD_FILES_ITEM =
   '[role="menuitem"]:has-text("Upload files"), button:has-text("Upload files")';
 const DOWNLOAD_BUTTON = 'button[aria-label*="ownload"]';
 
+const DEFAULT_ATTACH_URL = 'http://localhost:9222';
 const SIGN_IN_WAIT_MS = 5 * 60_000;
 const GENERATION_WAIT_MS = 3 * 60_000;
 
@@ -92,7 +93,7 @@ async function run(
   args: ArtArguments,
   reference: string | null,
 ) {
-  const page = context.pages()[0] ?? (await context.newPage());
+  const page = await context.newPage();
   await waitForSignIn(page);
   const failed: string[] = [];
   for (const slug of args.slugs) {
@@ -109,10 +110,17 @@ async function run(
       await page.screenshot({ path: join(LOCAL_DIR, `gemini-fail-${slug}.png`) });
     }
   }
+  await page.close();
   if (failed.length > 0) {
     console.error(`failed: ${failed.join(', ')} (screenshots in .local/)`);
     process.exitCode = 1;
   }
+}
+
+function attachTarget(): string | null {
+  const argument = process.argv.slice(2).find((arg) => arg.startsWith('--attach'));
+  if (!argument) return null;
+  return argument.split('=')[1] ?? DEFAULT_ATTACH_URL;
 }
 
 async function main(): Promise<void> {
@@ -124,6 +132,19 @@ async function main(): Promise<void> {
   }
 
   await mkdir(RAW_DIR, { recursive: true });
+  const attachUrl = attachTarget();
+  if (attachUrl) {
+    const browser = await chromium.connectOverCDP(attachUrl);
+    const context = browser.contexts()[0];
+    if (!context) throw new Error(`No browser window found at ${attachUrl}`);
+    try {
+      await run(context, prompts, args, reference);
+    } finally {
+      await browser.close();
+    }
+    return;
+  }
+
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
     channel: 'chrome',
     headless: false,
