@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (child access merged in PR #26; the shared time limit in PR #27; M7-16 is on `fix/sign-in-limit-and-local-day`)
+- **Branch:** `main` (child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28)
 
 ## Milestones
 | Milestone | State |
@@ -34,18 +34,19 @@ related:
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
-1. Merge `fix/sign-in-limit-and-local-day` (M7-16), if it is not in `main` yet.
+1. Merge `fix/vietnamese-review`, if it is not in `main` yet.
 2. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
-3. **User:** send the lawyer brief and the Vietnamese review workbook (`.local/review/`, not in git).
+3. **User:** send the lawyer brief.
 4. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
-5. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
+5. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
-- M3-10 accounts, sticker art (M6-14), Vietnamese review, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
+- M3-10 accounts, sticker art (M6-14), privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (Vietnamese): the user read the review workbook and approved the Vietnamese app, landing page and lesson text, with "con" for the child and "ảnh đại diện" everywhere. The privacy notice and consent text stay `TODO(review-vi)` until the lawyer is done. The user provides the lawyer's answer, the art and the hosting accounts later: do not chase.
 - 2026-12-22 (M7-16): two fixes found while testing M7-15. Token refresh no longer uses up sign-in tries and signed-in password checks count per account; the play day follows the device's date, also in the dashboard. Still per address: login and sign-up (10 a minute) and everything together (300 a minute), so a class signing up at the same moment behind one address could still be slowed down.
 - 2026-12-22 (M7-15): the daily time limit is on the child's profile (migration `AddDailyLimit`) and reaches every device with sync. Play time is still counted per device.
 - 2026-12-22 (child access): M7-07 to M7-14 built. New: migration `AddChildAccess`, `Features/Access`, kids `features/access` and `parent/access`, `e2e-stack/child-access.spec.ts`. The kids app has no play without an account except two demo lessons, so e2e tests seed a child with `e2e/open-child.ts`. Deploy (M3-11): the API must be same-site with the kids app, or the `SameSite=Strict` device cookie is not sent. The Vietnamese texts are machine text.
