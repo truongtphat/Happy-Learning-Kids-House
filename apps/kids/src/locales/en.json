@@ -16,7 +16,6 @@
   },
   "map": {
     "title": "Your world",
-    "artLabel": "Map of the islands",
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars",
     "comingSoon": "Coming soon!",
@@ -204,7 +203,6 @@
     "minutes": "{{count}} min",
     "lessons": "Lessons finished",
     "stars": "Stars earned",
-    "tries": "Tries",
     "skills": "Skills",
     "skillProgress": "{{done}} of {{total}} lessons",
     "skillsEmpty": "Skills show up here after the first lessons.",
@@ -214,11 +212,8 @@
   },
   "rewards": {
     "title": "My stickers",
-    "open": "My stickers",
     "empty": "Finish a lesson to earn your first sticker!",
     "earned": "Earned",
-    "locked": "Keep playing to earn this one.",
-    "syncNote": "New stickers show up after the app syncs.",
     "totalStars": "Stars so far: {{count}}",
     "names": {
       "first-lesson": "First lesson",

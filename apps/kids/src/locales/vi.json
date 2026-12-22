@@ -16,7 +16,6 @@
   },
   "map": {
     "title": "Thế giới của con",
-    "artLabel": "Bản đồ các hòn đảo",
     "stars_one": "{{count}} ngôi sao",
     "stars_other": "{{count}} ngôi sao",
     "comingSoon": "Sắp ra mắt!",
@@ -204,7 +203,6 @@
     "minutes": "{{count}} phút",
     "lessons": "Bài đã hoàn thành",
     "stars": "Sao đã nhận",
-    "tries": "Số lần thử",
     "skills": "Kỹ năng",
     "skillProgress": "{{done}} trên {{total}} bài",
     "skillsEmpty": "Kỹ năng sẽ hiện ở đây sau vài bài học đầu tiên.",
@@ -214,11 +212,8 @@
   },
   "rewards": {
     "title": "Hình dán của con",
-    "open": "Hình dán của con",
     "empty": "Hoàn thành một bài học để nhận hình dán đầu tiên nhé!",
     "earned": "Đã nhận",
-    "locked": "Chơi tiếp để nhận hình dán này nhé.",
-    "syncNote": "Hình dán mới sẽ hiện sau khi ứng dụng đồng bộ.",
     "totalStars": "Số sao đến giờ: {{count}}",
     "names": {
       "first-lesson": "Bài học đầu tiên",
