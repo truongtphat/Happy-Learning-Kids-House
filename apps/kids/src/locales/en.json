@@ -309,7 +309,7 @@
     "title": "Settings",
     "language": "App language",
     "timeLimit": "Daily play time",
-    "timeLimitHelp": "Nunu says goodnight after this much play. A lesson in progress can be finished first.",
+    "timeLimitHelp": "Nunu says goodnight after this much play. A lesson in progress can be finished first. It counts on each device your child uses.",
     "timeLimitOff": "No limit",
     "timeLimitMinutes": "{{count}} minutes",
     "saved": "Saved.",

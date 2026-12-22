@@ -105,6 +105,10 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<int>("DailyLimitMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("daily_limit_minutes");
+
                     b.Property<string>("Nickname")
                         .IsRequired()
                         .HasMaxLength(40)

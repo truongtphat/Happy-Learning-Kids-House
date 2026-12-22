@@ -5,7 +5,7 @@ public sealed record OpenPassRequest(DateTimeOffset? EndsAt, string? Password);
 public sealed record AccessPassResponse(DateTimeOffset? EndsAt, bool Active, bool RenewedOnDevice);
 
 // What a playing device needs to lock and unlock while offline.
-public sealed record ChildAccess(DateTimeOffset? EndsAt, DateTimeOffset ServerTime, string? GrownUpPinHash);
+public sealed record ChildAccess(DateTimeOffset? EndsAt, DateTimeOffset ServerTime, string? GrownUpPinHash, int DailyLimitMinutes);
 
 public sealed record LinkCodeResponse(string Code, DateTimeOffset ExpiresAt);
 

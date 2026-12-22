@@ -27,6 +27,8 @@ public sealed class ChildProfile
     public Guid? VoiceViId { get; set; }
     public required bool AutoVoice { get; set; }
     public string? PicturePinHash { get; set; }
+    // 0 means no limit.
+    public int DailyLimitMinutes { get; set; }
     public required DateTimeOffset CreatedAt { get; set; }
 }
 

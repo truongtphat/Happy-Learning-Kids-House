@@ -1600,6 +1600,70 @@
         }
       }
     },
+    "/children/{id}/time-limit": {
+      "put": {
+        "tags": [
+          "Children"
+        ],
+        "operationId": "SetTimeLimit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTimeLimitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/children/{id}/pin": {
       "put": {
         "tags": [
@@ -2857,7 +2921,8 @@
         "required": [
           "endsAt",
           "serverTime",
-          "grownUpPinHash"
+          "grownUpPinHash",
+          "dailyLimitMinutes"
         ],
         "type": "object",
         "properties": {
@@ -2877,6 +2942,14 @@
               "null",
               "string"
             ]
+          },
+          "dailyLimitMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -2890,7 +2963,8 @@
           "voiceEnId",
           "voiceViId",
           "autoVoice",
-          "hasPin"
+          "hasPin",
+          "dailyLimitMinutes"
         ],
         "type": "object",
         "properties": {
@@ -2934,6 +3008,14 @@
           },
           "hasPin": {
             "type": "boolean"
+          },
+          "dailyLimitMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -3215,6 +3297,7 @@
           "voiceViId",
           "autoVoice",
           "hasPicturePin",
+          "dailyLimitMinutes",
           "createdAt",
           "lessonProgress",
           "playDays",
@@ -3265,6 +3348,14 @@
           },
           "hasPicturePin": {
             "type": "boolean"
+          },
+          "dailyLimitMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           },
           "createdAt": {
             "type": "string",
@@ -4197,6 +4288,23 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "SetTimeLimitRequest": {
+        "required": [
+          "minutes"
+        ],
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },

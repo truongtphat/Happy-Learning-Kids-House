@@ -19,14 +19,14 @@ public static class ChildAccessReader
         CancellationToken cancellationToken)
     {
         var pass = await FindCurrentPassAsync(db, childId, cancellationToken);
-        var pinHash = await (
+        var settings = await (
             from child in db.ChildProfiles
             join parent in db.ParentAccounts on child.ParentId equals parent.Id
             where child.Id == childId
-            select parent.GrownUpPinHash)
+            select new { parent.GrownUpPinHash, child.DailyLimitMinutes })
             .FirstOrDefaultAsync(cancellationToken);
 
-        return new ChildAccess(pass?.EndsAt, now, pinHash);
+        return new ChildAccess(pass?.EndsAt, now, settings?.GrownUpPinHash, settings?.DailyLimitMinutes ?? 0);
     }
 
     // Renewals are saved by id, so a retried sync stores each one once.

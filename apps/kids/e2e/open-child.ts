@@ -53,7 +53,7 @@ function answerSync(route: Route, endsAt: string, pinHash?: string) {
       lessonProgress: [],
       rewards: [],
       rejected: [],
-      access: { endsAt, serverTime: now, grownUpPinHash: pinHash ?? null },
+      access: { endsAt, serverTime: now, grownUpPinHash: pinHash ?? null, dailyLimitMinutes: 0 },
     }),
   });
 }

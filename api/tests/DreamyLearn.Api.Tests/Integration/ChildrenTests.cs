@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Features.Children;
+using DreamyLearn.Api.Features.Sync;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Tests.Integration;
@@ -72,5 +73,42 @@ public sealed class ChildrenTests(PostgresApiFactory factory)
             db.LessonProgresses.CountAsync(progress => progress.ChildId == child.Id));
         Assert.Equal(0, progressEvents);
         Assert.Equal(0, lessonProgress);
+    }
+
+    [Fact]
+    public async Task ATimeLimitReachesTheChildsOwnDevice()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        Assert.Equal(0, child.DailyLimitMinutes);
+        using var device = await ApiTestClient.LinkDeviceAsync(factory, parent, child.Id);
+
+        Assert.Equal(HttpStatusCode.NoContent, await SetTimeLimitAsync(parent, child.Id, 30));
+
+        using var response = await device.PostAsJsonAsync("/device/sync", new { childId = child.Id, events = Array.Empty<object>() }, TestContext.Current.CancellationToken);
+        Assert.Equal(30, (await ApiTestClient.ReadAsync<SyncResponse>(response)).Access.DailyLimitMinutes);
+        Assert.Equal(30, (await ApiTestClient.SyncAsync(parent, child.Id, since: null)).Access.DailyLimitMinutes);
+
+        // Editing the profile must not reset it.
+        using var update = await parent.PutAsJsonAsync($"/children/{child.Id}", ApiTestClient.ChildBody("Mai"), TestContext.Current.CancellationToken);
+        Assert.Equal(30, (await ApiTestClient.ReadAsync<ChildResponse>(update)).DailyLimitMinutes);
+    }
+
+    [Fact]
+    public async Task OnlyTheParentSetsAKnownTimeLimit()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        using var stranger = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+
+        Assert.Equal(HttpStatusCode.NotFound, await SetTimeLimitAsync(stranger, child.Id, 30));
+        Assert.Equal(HttpStatusCode.BadRequest, await SetTimeLimitAsync(parent, child.Id, 25));
+        Assert.Equal(HttpStatusCode.BadRequest, await SetTimeLimitAsync(parent, child.Id, null));
+    }
+
+    private static async Task<HttpStatusCode> SetTimeLimitAsync(HttpClient client, Guid childId, int? minutes)
+    {
+        using var response = await client.PutAsJsonAsync($"/children/{childId}/time-limit", new { minutes }, TestContext.Current.CancellationToken);
+        return response.StatusCode;
     }
 }

@@ -38,6 +38,17 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await child.goto('/map');
   await expect(child.getByRole('button', { name: 'Language, 3 stars' })).toBeVisible();
 
+  await setTimeLimit(parent, '15');
+  await playForToday(child, 15);
+  await syncOnReturn(child);
+  await child.goto('/map');
+  await expect(child.getByRole('heading', { name: 'See you tomorrow!' })).toBeVisible();
+  await setTimeLimit(parent, '0');
+  await child.goto('/');
+  await syncOnReturn(child);
+  await child.goto('/map');
+  await expect(child.getByRole('heading', { name: 'Your world' })).toBeVisible();
+
   await parent.getByRole('tab', { name: 'Progress' }).click();
   await expect(parent.getByText('No lessons finished yet.')).toBeHidden();
   await parent.getByRole('tab', { name: 'Children' }).click();
@@ -78,6 +89,30 @@ async function setPin(page: Page, password: string): Promise<void> {
     .fill(password);
   await page.getByRole('button', { name: 'Save PIN' }).click();
   await expect(page.getByText(/^PIN saved/)).toBeVisible();
+}
+
+async function setTimeLimit(page: Page, minutes: string): Promise<void> {
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  const saved = page.waitForResponse('**/time-limit');
+  await page.getByLabel('Daily play time').selectOption(minutes);
+  await saved;
+  await expect(page.getByText('Saved.')).toBeVisible();
+}
+
+// Pretends the child has already played this long, as the play counter stores it.
+async function playForToday(page: Page, minutes: number): Promise<void> {
+  await page.evaluate((played) => {
+    const key = Object.keys(localStorage).find((name) => name.startsWith('dreamylearn.dailyPlay.'));
+    const childId = Object.keys(localStorage)
+      .find((name) => name.startsWith('dreamylearn.timeLimit.'))!
+      .split('.')
+      .pop();
+    const date = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(
+      key ?? `dreamylearn.dailyPlay.${childId}`,
+      JSON.stringify({ date, seconds: played * 60 }),
+    );
+  }, minutes);
 }
 
 async function syncOnReturn(page: Page): Promise<void> {

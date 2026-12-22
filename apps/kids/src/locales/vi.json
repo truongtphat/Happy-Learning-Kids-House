@@ -309,7 +309,7 @@
     "title": "Cài đặt",
     "language": "Ngôn ngữ ứng dụng",
     "timeLimit": "Thời gian chơi mỗi ngày",
-    "timeLimitHelp": "Nunu sẽ chúc ngủ ngon sau khoảng thời gian này. Bé có thể hoàn thành bài đang học trước.",
+    "timeLimitHelp": "Nunu sẽ chúc ngủ ngon sau khoảng thời gian này. Bé có thể hoàn thành bài đang học trước. Thời gian được tính riêng trên từng thiết bị của bé.",
     "timeLimitOff": "Không giới hạn",
     "timeLimitMinutes": "{{count}} phút",
     "saved": "Đã lưu.",

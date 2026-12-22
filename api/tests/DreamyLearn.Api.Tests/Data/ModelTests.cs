@@ -42,7 +42,7 @@ public sealed class ModelTests
 
         var expected = new[]
         {
-            "AutoVoice", "AvatarId", "BirthYear", "CreatedAt", "Id", "Nickname",
+            "AutoVoice", "AvatarId", "BirthYear", "CreatedAt", "DailyLimitMinutes", "Id", "Nickname",
             "ParentId", "PicturePinHash", "UiLocale", "VoiceEnId", "VoiceViId",
         };
         Assert.Equal(expected, propertyNames);

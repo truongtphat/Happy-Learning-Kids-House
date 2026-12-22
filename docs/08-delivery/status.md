@@ -15,10 +15,10 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M7 pilot: child access (M7-07 to M7-14) is built and tested on `feat/m7-child-access`, not merged yet.** M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
+- **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-15).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `feat/m7-child-access` (`main` has PRs #22, #23 and #24)
+- **Branch:** `main` (child access merged in PR #26; the shared time limit is on `feat/m7-shared-time-limit`)
 
 ## Milestones
 | Milestone | State |
@@ -34,7 +34,7 @@ related:
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
-1. Merge `feat/m7-child-access` (needs the user's go-ahead).
+1. Merge `feat/m7-shared-time-limit` (M7-15), if it is not in `main` yet.
 2. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
 3. **User:** send the lawyer brief and the Vietnamese review workbook (`.local/review/`, not in git).
 4. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
@@ -46,7 +46,8 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-22 (child access): M7-07 to M7-14 built. New: migration `AddChildAccess`, `Features/Access`, kids `features/access` and `parent/access`, `e2e-stack/child-access.spec.ts`. The kids app has no play without an account except two demo lessons, so e2e tests seed a child with `e2e/open-child.ts`. Deploy (M3-11): the API must be same-site with the kids app, or the `SameSite=Strict` device cookie is not sent. The daily time limit is stored per device and does not reach a linked device. The Vietnamese texts are machine text.
+- 2026-12-22 (M7-15): the daily time limit is on the child's profile (migration `AddDailyLimit`) and reaches every device with sync. Play time is still counted per device. Found while testing, not changed: `/auth/refresh` shares the limit of 10 sign-in calls a minute per internet address with login and sign-up, so many families behind one address (school, mobile carrier) could block each other; and the app's day starts at midnight UTC, 7:00 in Vietnam.
+- 2026-12-22 (child access): M7-07 to M7-14 built. New: migration `AddChildAccess`, `Features/Access`, kids `features/access` and `parent/access`, `e2e-stack/child-access.spec.ts`. The kids app has no play without an account except two demo lessons, so e2e tests seed a child with `e2e/open-child.ts`. Deploy (M3-11): the API must be same-site with the kids app, or the `SameSite=Strict` device cookie is not sent. The Vietnamese texts are machine text.
 - 2026-12-22 (evening): the user decided that an adult opens the app for each child, with access passes that expire (decision log, [spec](../01-product/child-access-spec.md)). Decree 13 was replaced by Law 91/2025 and Decree 356/2025: docs corrected. M7-06 closes the gaps found between the privacy notice and the app.
 - 2026-12-22 (merge): PR #22 (dependencies, CI green including the GitHub Actions bumps) and PR #23 (M7-02) merged to `main`. No agent-ready cards remain: M3-10 is the user's. Optional: PR #10 (xunit.v3 4, needs Microsoft.Testing.Platform).
 - 2026-12-22 (later): M7-02 usage metrics built on `feat/m7-usage-metrics`: `POST /metrics` (anonymous), table `metric_counter` (new migration `AddMetricCounter`), kids collector in `features/metrics`. Privacy notice updated; its Vietnamese sentence is machine text. M3-11 must allow the API origin in the kids `connect-src`, or no totals arrive.
