@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { type BrowserContext, chromium, type Page } from 'playwright-core';
 
 import { toArtWebp } from '../src/art-image';
-import { type ArtPrompts, buildPrompt } from '../src/art-prompts';
+import { type ArtPrompts, buildImageRequest, buildPrompt } from '../src/art-prompts';
 import { attachEndpoint } from '../src/gemini-attach';
 import {
   ART_DIR,
@@ -21,7 +21,6 @@ const PROFILE_DIR = join(LOCAL_DIR, 'gemini-profile');
 const RAW_DIR = join(LOCAL_DIR, 'gemini-raw');
 
 const GEMINI_URL = 'https://gemini.google.com/app?hl=en';
-const IMAGE_REQUEST_PREFIX = 'Generate an image: ';
 
 // Gemini's page markup changes: when a step fails, adjust these selectors first.
 const PROMPT_BOX = 'rich-textarea [contenteditable="true"], div[role="textbox"]';
@@ -77,9 +76,14 @@ async function attachReference(page: Page, referencePath: string): Promise<void>
 async function submitPrompt(page: Page, prompt: string, referencePath: string | null) {
   await page.goto(GEMINI_URL);
   const promptBox = page.locator(PROMPT_BOX).first();
+  await promptBox.waitFor({ state: 'visible' });
+  await page.waitForTimeout(PAGE_SETTLE_MS);
+  if ((await page.locator(GENERATED_IMAGE).count()) > 0) {
+    throw new Error('The new chat already shows a picture, so the result could be an old one');
+  }
   if (referencePath) await attachReference(page, referencePath);
   await promptBox.click();
-  await promptBox.fill(`${IMAGE_REQUEST_PREFIX}${prompt}`);
+  await promptBox.fill(buildImageRequest(prompt, referencePath !== null));
   await page.keyboard.press('Enter');
 }
 
@@ -119,6 +123,7 @@ async function makeArt(
   const prompt = buildPrompt(prompts, slug);
   await submitPrompt(page, prompt, reference ? join(ART_DIR, reference) : null);
   const raw = await readGeneratedImage(page);
+  console.log(`read ${slug} from ${page.url()}`);
   await writeFile(join(RAW_DIR, `${slug}-raw.png`), raw);
   await writeFile(
     join(outDir ?? ART_DIR, `${slug}.webp`),
