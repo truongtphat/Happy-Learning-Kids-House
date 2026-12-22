@@ -41,11 +41,6 @@ function endOfChosenDay(value: string): Date | undefined {
   return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 23, 59, 59, 999);
 }
 
-export function toDateInput(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
 export function latestEnd(ends: (string | undefined)[]): string | undefined {
   return ends
     .filter((end): end is string => end !== undefined)

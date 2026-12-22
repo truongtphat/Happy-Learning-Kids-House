@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Account;
 using DreamyLearn.Api.Features.Sync;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Tests.Integration;
@@ -46,6 +47,30 @@ public sealed class AccessTests(PostgresApiFactory factory)
         Assert.Equal(["missing_credentials"], await ApiTestClient.ErrorCodesAsync(missing));
         Assert.Equal(["invalid_pass_end"], await ApiTestClient.ErrorCodesAsync(tooLong));
         Assert.Equal(0, await ApiTestClient.QueryDatabaseAsync(factory, db => db.AccessPasses.CountAsync(pass => pass.ChildId == child.Id)));
+    }
+
+    [Fact]
+    public async Task PasswordTriesAreCountedPerAccountNotPerAddress()
+    {
+        using var strict = factory.WithWebHostBuilder(builder => builder.UseSetting("RateLimiting:AuthPermitPerMinute", "3"));
+        using var parent = await ApiTestClient.RegisterAsync(strict, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        using var neighbour = await ApiTestClient.RegisterAsync(strict, ApiTestClient.NewEmail());
+        var neighbourChild = await ApiTestClient.CreateChildAsync(neighbour, "Leo");
+
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, await TryWrongPasswordAsync(parent, child.Id));
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, await TryWrongPasswordAsync(parent, child.Id));
+        Assert.Equal(HttpStatusCode.Unauthorized, await TryWrongPasswordAsync(neighbour, neighbourChild.Id));
+    }
+
+    private static async Task<HttpStatusCode> TryWrongPasswordAsync(HttpClient client, Guid childId)
+    {
+        using var response = await client.PutAsJsonAsync($"/children/{childId}/pass", new { endsAt = _nextMonth, password = "wrong-horse" }, Token);
+        return response.StatusCode;
     }
 
     [Fact]

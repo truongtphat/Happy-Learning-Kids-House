@@ -1,7 +1,8 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { endOfDay, type PassChoice, type PassLength, toDateInput } from './access-state';
+import { toLocalDate } from '../../shared/date/local-date';
+import { endOfDay, type PassChoice, type PassLength } from './access-state';
 
 type PassLengthPickerProps = {
   lengths: PassLength[];
@@ -36,8 +37,8 @@ export function PassLengthPicker({ lengths, maxDays, choice, onChange }: PassLen
           <input
             type="date"
             className="min-h-14 rounded-md border border-border px-3 text-lg"
-            min={toDateInput(now)}
-            max={toDateInput(endOfDay(now, maxDays))}
+            min={toLocalDate(now)}
+            max={toLocalDate(endOfDay(now, maxDays))}
             value={choice.date}
             onChange={(event) => onChange({ ...choice, date: event.target.value })}
           />

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import { toLocalDate } from '../../shared/date/local-date';
 import {
   BREAK_INTERVAL_SECONDS,
   isBreakDue,
   type PlayTime,
   readPlayTime,
   takeBreak,
-  today,
 } from './play-time';
 
 const NOW = new Date('2026-12-17T10:00:00Z');
@@ -14,7 +14,7 @@ const NOW = new Date('2026-12-17T10:00:00Z');
 describe('play-time', () => {
   it('starts fresh without saved data', () => {
     expect(readPlayTime(null, NOW)).toEqual({
-      date: today(NOW),
+      date: toLocalDate(NOW),
       playedSeconds: 0,
       lastBreakAtSeconds: 0,
     });
@@ -31,7 +31,7 @@ describe('play-time', () => {
 
   it('ignores broken saved data', () => {
     expect(readPlayTime('{oops', NOW)).toEqual({
-      date: today(NOW),
+      date: toLocalDate(NOW),
       playedSeconds: 0,
       lastBreakAtSeconds: 0,
     });

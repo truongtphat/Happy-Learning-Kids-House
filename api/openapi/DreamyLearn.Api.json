@@ -130,6 +130,13 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "today",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {

@@ -32,7 +32,7 @@ public static class AccessEndpoints
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status429TooManyRequests)
-            .RequireRateLimiting(RateLimiting.AuthPolicy);
+            .RequireRateLimiting(RateLimiting.PasswordPolicy);
         child.MapDelete("/pass", EndPass)
             .WithName("EndAccessPass")
             .Produces(StatusCodes.Status204NoContent)
@@ -67,7 +67,7 @@ public static class AccessEndpoints
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status429TooManyRequests)
-            .RequireRateLimiting(RateLimiting.AuthPolicy);
+            .RequireRateLimiting(RateLimiting.PasswordPolicy);
 
         return endpoints;
     }

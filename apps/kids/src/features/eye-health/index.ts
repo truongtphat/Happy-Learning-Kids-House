@@ -1,2 +1,2 @@
 export { BreakReminder } from './BreakReminder';
-export { TICK_SECONDS, today } from './play-time';
+export { TICK_SECONDS } from './play-time';

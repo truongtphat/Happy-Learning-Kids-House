@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,6 +25,7 @@ public static class SummaryEndpoints
 
     private static async Task<IResult> GetChildSummary(
         Guid id,
+        string? today,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
@@ -37,8 +39,8 @@ public static class SummaryEndpoints
             return TypedResults.NotFound();
         }
 
-        var today = DateOnly.FromDateTime(DateTimeOffset.UtcNow.UtcDateTime);
-        var firstPlayDay = today.AddDays(-(SummaryBuilder.PlayDayWindowDays - 1));
+        var lastPlayDay = PlayDayRules.LocalToday(today, DateTimeOffset.UtcNow);
+        var firstPlayDay = lastPlayDay.AddDays(-(SummaryBuilder.PlayDayWindowDays - 1));
 
         var progressRows = await db.LessonProgresses
             .AsNoTracking()
@@ -76,7 +78,7 @@ public static class SummaryEndpoints
 
         return TypedResults.Ok(new SummaryResponse(
             SummaryBuilder.Totals(progressRows),
-            SummaryBuilder.PlayDays(playDayRows.Select(row => (row.Day, row.Seconds)), today),
+            SummaryBuilder.PlayDays(playDayRows.Select(row => (row.Day, row.Seconds)), lastPlayDay),
             SummaryBuilder.Skills(
                 publishedLessonTags.Select(link => (link.LessonId, link.Framework, link.Code)),
                 completedLessonIds),

@@ -16,7 +16,7 @@ What M6 builds and the rules the cards follow. Decisions of 2026-12-18 are in th
 
 ## Daily play time (feeds the dashboard and the time limit)
 - The kids app already counts play time on the device ([eye-health](../05-policies/child-safety-and-privacy.md)). New: one number per child per day, `playSeconds`, is sent with `/sync`.
-- Server table `child_play_day (child_id, day date, seconds int, updated_at)`, primary key `(child_id, day)`. A sync stores `max(existing, sent)` so retries and two devices never lower it. `seconds` is 0–86400; `day` is not in the future (UTC today +1 day at most) and not older than 400 days.
+- Server table `child_play_day (child_id, day date, seconds int, updated_at)`, primary key `(child_id, day)`. A sync stores `max(existing, sent)` so retries and two devices never lower it. `seconds` is 0–86400; `day` is the date on the device (UTC today +1 day at most) and not older than 400 days.
 - It is first-party, aggregate and per child: no new personal data. It is included in the export and removed with the account.
 
 ## Rewards: star milestones and stickers
@@ -34,7 +34,7 @@ Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.
 ## Parent dashboard
 `GET /children/{id}/summary` (own children only):
 - `totals`: lessons completed, total best stars, total attempts;
-- `playDays`: the last 7 days, always 7 entries (`date`, `seconds`), zeros where nothing was played;
+- `playDays`: the 7 days up to the parent's local date (`?today=`, UTC when missing or impossible), always 7 entries (`date`, `seconds`), zeros where nothing was played;
 - `skills`: per curriculum tag the child's lessons touch: `framework`, `code`, `lessonsCompleted`, `lessonsTotal` (published lessons carrying the tag);
 - `recent`: the last 5 completed lessons (`lessonId`, `stars`, `completedAt`).
 The screen shows minutes per day, lessons and stars, and skills as "x of y lessons"; calm wording, no ranking or comparison between children.

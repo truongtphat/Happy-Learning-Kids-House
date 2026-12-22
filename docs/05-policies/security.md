@@ -34,7 +34,7 @@ related:
 ## 2. Secure-by-default rules
 | Area | Rule |
 |---|---|
-| **Auth** | Passwords hashed with ASP.NET Core Identity (PBKDF2) or Argon2. Short-lived JWT access tokens (≤ 15 min); refresh tokens rotated on each use, stored hashed, revocable. Rate-limit login, register and reset |
+| **Auth** | Passwords hashed with ASP.NET Core Identity (PBKDF2) or Argon2. Short-lived JWT access tokens (≤ 15 min); refresh tokens rotated on each use, stored hashed, revocable. Rate-limit login, register and reset per internet address, and password checks of a signed-in parent per account. Token refresh has only the general limit, because the token cannot be guessed |
 | **Tokens in the browser** | Refresh token in an `HttpOnly; Secure; SameSite=Strict` cookie. The access token is kept in memory, **never in `localStorage`** |
 | **Authorization** | Every endpoint checks ownership: a parent can only reach their own children's data. Staff roles are checked server-side. Deny by default |
 | **Input** | Validate every request (schema/validators) and every lesson pack (`lesson-schema`). Parameterized queries only (EF Core) |

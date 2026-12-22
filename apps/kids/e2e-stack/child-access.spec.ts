@@ -107,7 +107,7 @@ async function playForToday(page: Page, minutes: number): Promise<void> {
       .find((name) => name.startsWith('dreamylearn.timeLimit.'))!
       .split('.')
       .pop();
-    const date = new Date().toISOString().slice(0, 10);
+    const date = new Intl.DateTimeFormat('en-CA').format(new Date());
     localStorage.setItem(
       key ?? `dreamylearn.dailyPlay.${childId}`,
       JSON.stringify({ date, seconds: played * 60 }),
