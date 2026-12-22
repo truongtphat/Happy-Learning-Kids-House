@@ -158,8 +158,7 @@
     }
   },
   "picker": {
-    "title": "Ai đang chơi nào?",
-    "localChild": "Chơi không cần hồ sơ"
+    "title": "Ai đang chơi nào?"
   },
   "pin": {
     "setTitle": "Chọn 3 hình bí mật",
@@ -224,6 +223,87 @@
     "message": "Hôm nay em đã chơi nhiều rồi. Nunu đi ngủ đây.",
     "home": "Trang chính",
     "nunuLabel": "Nunu đang ngủ"
+  },
+  "try": {
+    "title": "Học thử một bài",
+    "more": "Muốn học thêm? Con nhờ người lớn mở tất cả bài học nhé."
+  },
+  "waiting": {
+    "title": "Nunu đang đợi người lớn của con",
+    "message": "Ngôi sao và hình dán của con vẫn còn nguyên.",
+    "grownUp": "Người lớn đến rồi",
+    "nunuLabel": "Nunu đang đợi"
+  },
+  "renew": {
+    "title": "Mở lại",
+    "pin": "Mã PIN người lớn",
+    "submit": "Mở",
+    "wrong": "Mã PIN chưa đúng.",
+    "wait": "Đã thử quá nhiều lần. Vui lòng đợi 5 phút.",
+    "longer": "Cần hơn một tuần? Hãy dùng tài khoản của bạn.",
+    "noPin": "Đăng nhập để chọn ngày kết thúc mới. Bạn cũng có thể đặt mã PIN người lớn trong phần Cài đặt để làm việc này khi không có mạng.",
+    "useAccount": "Dùng tài khoản của tôi"
+  },
+  "open": {
+    "title": "Mở cho bé",
+    "message": "Nhập mã từ thiết bị của bạn. Sau đó, thiết bị này sẽ dành cho một bé.",
+    "code": "Mã",
+    "submit": "Mở",
+    "haveCode": "Tôi có mã từ thiết bị khác"
+  },
+  "access": {
+    "openUntil": "Mở đến hết ngày {{date}}.",
+    "closed": "Chưa mở. Hãy chọn thời gian bé được học.",
+    "endsSoon": "Sắp hết thời gian. Bạn có thể chọn ngày kết thúc mới ngay bây giờ.",
+    "renewedOnDevice": "Đã gia hạn trên thiết bị của bé bằng mã PIN người lớn.",
+    "openFor": "Mở cho {{nickname}}",
+    "change": "Đổi ngày kết thúc",
+    "endNow": "Kết thúc ngay",
+    "devices": "Thiết bị khác",
+    "lengthLabel": "Trong bao lâu?",
+    "lengths": {
+      "today": "Chỉ hôm nay",
+      "week": "1 tuần",
+      "month": "1 tháng",
+      "date": "Đến một ngày"
+    },
+    "lastDay": "Ngày cuối cùng",
+    "password": "Mật khẩu tài khoản của bạn",
+    "save": "Mở",
+    "errors": {
+      "invalid_pass_end": "Vui lòng kiểm tra ngày cuối cùng.",
+      "invalid_grown_up_pin": "Hãy dùng 6 chữ số không giống hệt nhau.",
+      "invalid_link_code": "Mã này không dùng được. Vui lòng tạo mã mới.",
+      "device_limit": "Bé có quá nhiều thiết bị. Hãy ngắt kết nối một thiết bị trước.",
+      "wrongPassword": "Mật khẩu chưa đúng.",
+      "storage": "Trình duyệt này không lưu được dữ liệu. Vui lòng thử trình duyệt khác."
+    }
+  },
+  "devices": {
+    "add": "Thêm thiết bị",
+    "scan": "Quét mã này bằng thiết bị của bé.",
+    "qrLabel": "Mã QR để mở DreamyLearn",
+    "orType": "Hoặc mở {{address}} trên thiết bị đó và nhập:",
+    "expires": "Mã dùng được một lần, trong 10 phút.",
+    "done": "Xong",
+    "list": "Thiết bị đã kết nối",
+    "kinds": {
+      "phone": "Điện thoại",
+      "tablet": "Máy tính bảng",
+      "desktop": "Máy tính"
+    },
+    "lastSeen": "Dùng lần cuối {{date}}",
+    "disconnect": "Ngắt kết nối",
+    "disconnectNote": "Thiết bị bị ngắt kết nối sẽ đóng lại và xóa dữ liệu của bé khi có mạng trở lại."
+  },
+  "grownUpPin": {
+    "title": "Mã PIN người lớn",
+    "help": "Giúp bạn mở lại DreamyLearn trên thiết bị của bé, kể cả khi không có mạng, tối đa một tuần.",
+    "choose": "Chọn 6 chữ số",
+    "new": "Mã PIN mới (6 chữ số)",
+    "password": "Mật khẩu tài khoản của bạn",
+    "save": "Lưu mã PIN",
+    "saved": "Đã lưu mã PIN. Thiết bị của bé sẽ nhận mã khi có mạng trở lại."
   },
   "settings": {
     "title": "Cài đặt",

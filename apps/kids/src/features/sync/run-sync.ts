@@ -1,8 +1,10 @@
 import type { ApiClient, components } from '@dreamylearn/api-client';
 
 import { getApiClient } from '../../shared/api/api-client';
+import { readProblemCodes } from '../../shared/api/problem';
+import { applyServerAccess, getLinkedChildId, getPendingRenewals } from '../access/access-store';
 import { loadDailyPlay } from '../daily-play';
-import { restore } from '../parent/session';
+import { getSessionState, restore } from '../parent/session';
 import { getAccessToken, getAccountId } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { clearChildLocalData } from '../progress/clear-account-data';
@@ -32,7 +34,13 @@ export type SyncDeps = {
 type SendResult =
   { kind: 'ok'; data: SyncResponse } | { kind: Exclude<SyncOutcome, 'skipped' | 'synced'> };
 
+// A child's own device is not signed in: it syncs its one child with its device link.
+type SyncPath = '/sync' | '/device/sync';
+
 const BATCH_SIZE = 100;
+// The API takes at most 20 per request.
+const RENEWALS_PER_REQUEST = 20;
+const DEVICE_UNLINKED = 'device_unlinked';
 const HTTP_UNAUTHORIZED = 401;
 const HTTP_NOT_FOUND = 404;
 const NO_RESPONSE_STATUS = 0;
@@ -69,7 +77,9 @@ async function performSync(deps: SyncDeps): Promise<SyncOutcome> {
 
 async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
   const childId = await getActiveChildId();
-  if (!canSync(childId)) return 'skipped';
+  if (childId === LOCAL_CHILD_ID || !isOnline()) return 'skipped';
+  const path: SyncPath = (await getLinkedChildId()) === childId ? '/device/sync' : '/sync';
+  if (path === '/sync' && !(await isSignedIn(deps))) return 'skipped';
 
   const cursorKey = `syncCursor:${childId}`;
   let since = (await getSetting(cursorKey)) ?? null;
@@ -81,11 +91,15 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     if (isPull && sentEvents) return 'synced';
 
     const playDay = todaysPlayDay(childId, deps.now());
-    const result = await sendBatch(deps, buildSyncRequest(childId, since, batch, playDay));
-    if (result.kind === 'childMissing') await leaveMissingChild(childId);
+    const renewals = (await getPendingRenewals(childId)).slice(0, RENEWALS_PER_REQUEST);
+    const request = buildSyncRequest(childId, since, batch, playDay, renewals);
+    const result =
+      path === '/sync' ? await sendBatch(deps, request) : await sendFromLinkedDevice(deps, request);
+    if (result.kind === 'childMissing') await leaveMissingChild(childId, path);
     if (result.kind !== 'ok') return result.kind;
 
     await applySyncResponse(deps, childId, batch, result.data);
+    await applyServerAccess(childId, result.data.access, renewals);
     since = result.data.cursor;
     if (isPull) return 'synced';
     sentEvents = true;
@@ -94,7 +108,11 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
 
 // The server also answers "not found" for another parent's child. Only a child this parent synced
 // before was really deleted; anyone else's unsent progress must stay.
-async function leaveMissingChild(childId: string): Promise<void> {
+async function leaveMissingChild(childId: string, path: SyncPath): Promise<void> {
+  if (path === '/device/sync') {
+    await clearChildLocalData(childId);
+    return;
+  }
   const accountId = getAccountId();
   const owner = await getSetting(`syncOwner:${childId}`);
   if (accountId !== undefined && owner === accountId) await clearChildLocalData(childId);
@@ -106,8 +124,12 @@ function todaysPlayDay(childId: string, now: Date): SyncRequest['playDay'] {
   return seconds === 0 ? undefined : { date, seconds };
 }
 
-function canSync(childId: string): boolean {
-  return getAccessToken() !== undefined && childId !== LOCAL_CHILD_ID && isOnline();
+// The access token lives in memory, so after a restart the session comes back from its cookie.
+async function isSignedIn(deps: SyncDeps): Promise<boolean> {
+  if (getAccessToken() === undefined && getSessionState().status === 'unknown') {
+    await deps.restore();
+  }
+  return getAccessToken() !== undefined;
 }
 
 function isOnline(): boolean {
@@ -119,25 +141,39 @@ async function nextBatch(childId: string): Promise<ProgressEvent[]> {
 }
 
 async function sendBatch(deps: SyncDeps, request: SyncRequest): Promise<SendResult> {
-  let reply = await post(deps, request);
+  let reply = await post(deps, '/sync', request);
   if (reply.status === HTTP_UNAUTHORIZED) {
     await deps.restore();
-    reply = await post(deps, request);
+    reply = await post(deps, '/sync', request);
   }
   if (reply.status === HTTP_UNAUTHORIZED) return { kind: 'signedOut' };
   if (reply.status === HTTP_NOT_FOUND) return { kind: 'childMissing' };
+  return okOrRetry(reply);
+}
+
+// Only a clear "this link is gone" removes the child from the device; a lost cookie keeps the data.
+async function sendFromLinkedDevice(deps: SyncDeps, request: SyncRequest): Promise<SendResult> {
+  const reply = await post(deps, '/device/sync', request);
+  if (reply.errorCodes?.includes(DEVICE_UNLINKED)) return { kind: 'childMissing' };
+  if (reply.status === HTTP_UNAUTHORIZED || reply.status === HTTP_NOT_FOUND) {
+    return { kind: 'signedOut' };
+  }
+  return okOrRetry(reply);
+}
+
+function okOrRetry(reply: PostReply): SendResult {
   if (reply.data && reply.status >= 200 && reply.status < 300) {
     return { kind: 'ok', data: reply.data };
   }
   return { kind: 'retryLater' };
 }
 
-type PostReply = { status: number; data?: SyncResponse };
+type PostReply = { status: number; data?: SyncResponse; errorCodes?: readonly string[] };
 
-async function post(deps: SyncDeps, body: SyncRequest): Promise<PostReply> {
+async function post(deps: SyncDeps, path: SyncPath, body: SyncRequest): Promise<PostReply> {
   try {
-    const { data, response } = await deps.client.POST('/sync', { body });
-    return { status: response.status, data };
+    const { data, error, response } = await deps.client.POST(path, { body });
+    return { status: response.status, data, errorCodes: readProblemCodes(error) };
   } catch {
     return { status: NO_RESPONSE_STATUS };
   }

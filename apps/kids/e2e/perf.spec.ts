@@ -1,5 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { openForChild } from './open-child';
+
 const THREE_G = {
   offline: false,
   latency: 300,
@@ -54,7 +56,7 @@ test('the lesson player loads only when a lesson starts', async ({ page }) => {
     if (request.url().endsWith('.js')) requestedScripts.push(request.url());
   });
 
-  await page.goto('/');
+  await openForChild(page);
   await page.goto('/map');
   await expect(page.getByText('Your world')).toBeVisible();
   const scriptsBeforeLesson = new Set(requestedScripts);

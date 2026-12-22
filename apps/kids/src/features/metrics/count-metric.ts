@@ -30,7 +30,7 @@ export function saveCounts(counts: MetricCount[]): void {
   }
 }
 
-function currentDevice() {
+export function currentDevice() {
   const isTouch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
   return deviceClass(window.innerWidth, window.innerHeight, isTouch);
 }

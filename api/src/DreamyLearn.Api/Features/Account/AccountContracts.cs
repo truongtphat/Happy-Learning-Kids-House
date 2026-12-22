@@ -11,7 +11,7 @@ public sealed record AccountExport(
     IReadOnlyList<ExportedSession> Sessions,
     IReadOnlyList<ExportedChild> Children);
 
-public sealed record ExportedAccount(string Email, string UiLocale, DateTimeOffset ConsentAt, string ConsentVersion, DateTimeOffset CreatedAt);
+public sealed record ExportedAccount(string Email, string UiLocale, DateTimeOffset ConsentAt, string ConsentVersion, bool HasGrownUpPin, DateTimeOffset CreatedAt);
 
 public sealed record ExportedSession(DateTimeOffset SignedInAt, DateTimeOffset LastUsedAt, DateTimeOffset ExpiresAt);
 
@@ -29,7 +29,13 @@ public sealed record ExportedChild(
     IReadOnlyList<ExportedLessonProgress> LessonProgress,
     IReadOnlyList<ExportedPlayDay> PlayDays,
     IReadOnlyList<ExportedReward> Rewards,
-    IReadOnlyList<ExportedLearningEvent> LearningEvents);
+    IReadOnlyList<ExportedLearningEvent> LearningEvents,
+    IReadOnlyList<ExportedAccessPass> AccessPasses,
+    IReadOnlyList<ExportedDevice> Devices);
+
+public sealed record ExportedAccessPass(DateTimeOffset OpenedAt, DateTimeOffset EndsAt, DateTimeOffset? EndedAt, bool RenewedOnDevice);
+
+public sealed record ExportedDevice(string DeviceKind, DateTimeOffset LinkedAt, DateTimeOffset LastSeenAt);
 
 public sealed record ExportedLessonProgress(string LessonId, int BestStars, DateTimeOffset? CompletedAt, int Attempts);
 
@@ -60,4 +66,6 @@ public sealed record AccountExportRows(
     IReadOnlyList<ChildPlayDay> PlayDays,
     IReadOnlyList<ChildRewardRow> Rewards,
     IReadOnlyList<LearningEventRow> LearningEvents,
-    IReadOnlyList<SessionRow> Sessions);
+    IReadOnlyList<SessionRow> Sessions,
+    IReadOnlyList<AccessPass> AccessPasses,
+    IReadOnlyList<DeviceLink> Devices);

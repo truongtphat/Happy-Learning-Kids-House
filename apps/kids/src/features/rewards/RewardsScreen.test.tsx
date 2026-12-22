@@ -11,6 +11,7 @@ import { LOCAL_CHILD_ID } from '../progress/progress-types';
 import { saveEarnedRewards } from './reward-store';
 import { RewardsScreen } from './RewardsScreen';
 
+vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
 vi.mock('../progress', () => ({
   useLessonProgress: () => ({
     ready: true,

@@ -1,15 +1,13 @@
 import { getApiClient } from '../../../shared/api/api-client';
 import { callApi } from '../call-api';
-import { restore, withSession } from '../session';
-import { getAccessToken } from '../session-token';
+import { withPassword, withSession } from '../session';
 
 export function exportAccount() {
   const client = getApiClient();
   return callApi(() => withSession(() => client.GET('/account/export')));
 }
 
-export async function deleteAccount(password: string) {
-  if (getAccessToken() === undefined) await restore();
+export function deleteAccount(password: string) {
   const client = getApiClient();
-  return callApi(() => client.DELETE('/account', { body: { password } }));
+  return callApi(() => withPassword(() => client.DELETE('/account', { body: { password } })));
 }

@@ -196,15 +196,15 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | M7-02 | First-party anonymous usage metrics | 1 | – | M | [card](tasks/m7/m7-02-usage-metrics.md) |
 | M7-06 | Close the gaps between the privacy notice and the app | 1 | – | M | [card](tasks/m7/m7-06-privacy-notice-gaps.md) |
 | M7-07 | API: access passes ([spec](../01-product/child-access-spec.md)) | 2 | M7-06 | H | [card](tasks/m7/m7-07-access-pass-api.md) |
-| M7-08 | API: device links, link codes and the limited device credential | 3 | M7-07 | H |
-| M7-09 | API: sync from a linked device, offline renewals | 4 | M7-08 | H |
-| M7-TA | Gate: child access API | 5 | M7-07…M7-09 | H |
-| M7-10 | Kids: demo lessons without an account; remove "play without a profile" | 6 | M7-TA | H |
-| M7-11 | Kids: pass check, "waiting for your grown-up" screen, renewing | 6 | M7-TA | H |
-| M7-12 | Kids: "Open for my child" (QR and typed code), linked devices list | 7 | M7-11 | H |
-| M7-13 | Kids: grown-up PIN | 7 | M7-11 | H |
-| M7-TB | Gate: child access in the kids app, i18n, size budget, e2e | 8 | M7-10…M7-13 | H |
-| M7-14 | Security review of child access; update the privacy notice and the Vietnamese review sheet | 9 | M7-TB | M |
+| M7-08 | API: device links, link codes and the limited device credential | 3 | M7-07 | H | [card](tasks/m7/m7-08-device-links-api.md) |
+| M7-09 | API: sync from a linked device, offline renewals | 4 | M7-08 | H | [card](tasks/m7/m7-09-device-sync-api.md) |
+| M7-TA | Gate: child access API | 5 | M7-07…M7-09 | H | [card](tasks/m7/m7-ta-access-api-tests.md) |
+| M7-10 | Kids: demo lessons without an account; remove "play without a profile" | 6 | M7-TA | H | [card](tasks/m7/m7-10-demo-lessons.md) |
+| M7-11 | Kids: pass check, "waiting for your grown-up" screen, renewing | 6 | M7-TA | H | [card](tasks/m7/m7-11-pass-check-and-renewing.md) |
+| M7-12 | Kids: "Open for my child" (QR and typed code), linked devices list | 7 | M7-11 | H | [card](tasks/m7/m7-12-open-for-my-child.md) |
+| M7-13 | Kids: grown-up PIN | 7 | M7-11 | H | [card](tasks/m7/m7-13-grown-up-pin.md) |
+| M7-TB | Gate: child access in the kids app, i18n, size budget, e2e | 8 | M7-10…M7-13 | H | [card](tasks/m7/m7-tb-kids-access-tests.md) |
+| M7-14 | Security review of child access; update the privacy notice and the Vietnamese review sheet | 9 | M7-TB | M | [card](tasks/m7/m7-14-access-security-review.md) |
 | M7-03 | Run sessions with 5–10 families | 10 | M7-01, M7-14 | U |
 | M7-04 | Triage findings into fix cards and execute | 11 | M7-03 | M |
 | M7-05 | Security review (post-pilot) + incident-response checklist | 12 | M7-04 | M |

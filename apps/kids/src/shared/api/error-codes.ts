@@ -1,4 +1,4 @@
-export type ErrorNamespace = 'account' | 'children';
+export type ErrorNamespace = 'account' | 'children' | 'access';
 
 const ACCOUNT_CODES = [
   'invalid_email',
@@ -20,6 +20,14 @@ const CHILD_CODES = [
   'invalid_pin',
 ];
 
+const ACCESS_CODES = [
+  'invalid_pass_end',
+  'invalid_grown_up_pin',
+  'invalid_link_code',
+  'device_limit',
+];
+const WRONG_PASSWORD = 'invalid_credentials';
+
 const NETWORK_STATUS = 0;
 const TOO_MANY_REQUESTS = 429;
 
@@ -34,6 +42,8 @@ export function describeApiError(
 
   const code = errors?.[0];
   if (code === undefined) return 'account.errors.generic';
+  if (namespace === 'access' && code === WRONG_PASSWORD) return 'access.errors.wrongPassword';
+  if (ACCESS_CODES.includes(code)) return `access.errors.${code}`;
   if (namespace === 'children' && CHILD_CODES.includes(code)) return `children.errors.${code}`;
   if (namespace === 'account' && ACCOUNT_CODES.includes(code)) return `account.errors.${code}`;
   if (CHILD_CODES.includes(code)) return `children.errors.${code}`;

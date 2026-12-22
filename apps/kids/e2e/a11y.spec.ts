@@ -1,9 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { openForChild } from './open-child';
+
 const LANGUAGE_STORAGE_KEY = 'dreamylearn.language';
 const LANGUAGES = ['en', 'vi'] as const;
-const SCREENS = [
+type Visitor = 'child' | 'noAccount' | 'passEnded';
+
+const SCREENS: { name: string; path: string; visitor?: Visitor }[] = [
   { name: 'welcome', path: '/' },
   { name: 'map', path: '/map' },
   { name: 'island', path: '/island/language' },
@@ -11,6 +15,10 @@ const SCREENS = [
   { name: 'rewards', path: '/rewards' },
   { name: 'time-up', path: '/time-up' },
   { name: 'parent gate', path: '/parent' },
+  { name: 'demo lessons', path: '/try', visitor: 'noAccount' },
+  { name: 'open device', path: '/open', visitor: 'noAccount' },
+  { name: 'waiting', path: '/waiting', visitor: 'passEnded' },
+  { name: 'renew', path: '/renew', visitor: 'passEnded' },
 ];
 
 for (const language of LANGUAGES) {
@@ -20,8 +28,12 @@ for (const language of LANGUAGES) {
         LANGUAGE_STORAGE_KEY,
         language,
       ] as const);
-      await page.goto('/');
-      await page.goto(screen.path);
+      const { path, visitor = 'child' } = screen;
+      if (visitor === 'child') await openForChild(page);
+      if (visitor === 'passEnded') await openForChild(page, { daysLeft: -1, pinHash: 'any' });
+      if (visitor === 'noAccount') await page.goto('/');
+      await page.goto(path);
+      await expect(page).toHaveURL(path);
       await page.waitForLoadState('networkidle');
 
       const results = await new AxeBuilder({ page })

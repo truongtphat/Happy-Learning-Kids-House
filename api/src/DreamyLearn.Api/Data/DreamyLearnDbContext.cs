@@ -22,6 +22,9 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<ChildReward> ChildRewards => Set<ChildReward>();
     public DbSet<ChildPlayDay> ChildPlayDays => Set<ChildPlayDay>();
+    public DbSet<AccessPass> AccessPasses => Set<AccessPass>();
+    public DbSet<DeviceLink> DeviceLinks => Set<DeviceLink>();
+    public DbSet<DeviceLinkCode> DeviceLinkCodes => Set<DeviceLinkCode>();
     public DbSet<MetricCounter> MetricCounters => Set<MetricCounter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -29,7 +32,47 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureAccounts(modelBuilder);
         ConfigureContent(modelBuilder);
         ConfigureProgress(modelBuilder);
+        ConfigureAccess(modelBuilder);
         ConfigureMetrics(modelBuilder);
+    }
+
+    private static void ConfigureAccess(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<AccessPass>(entity =>
+        {
+            entity.ToTable("access_pass");
+            entity.HasKey(pass => pass.Id);
+            entity.Property(pass => pass.Id).ValueGeneratedNever();
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(pass => pass.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<DeviceLink>(entity =>
+        {
+            entity.ToTable("device_link");
+            entity.HasKey(link => link.Id);
+            entity.Property(link => link.TokenHash).HasMaxLength(64);
+            entity.Property(link => link.DeviceKind).HasMaxLength(20);
+            entity.HasIndex(link => link.TokenHash).IsUnique();
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(link => link.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<DeviceLinkCode>(entity =>
+        {
+            entity.ToTable("device_link_code");
+            entity.HasKey(code => code.Id);
+            entity.Property(code => code.CodeHash).HasMaxLength(64);
+            entity.HasIndex(code => code.CodeHash).IsUnique();
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(code => code.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 
     private static void ConfigureMetrics(ModelBuilder modelBuilder) =>
@@ -50,6 +93,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasKey(parent => parent.Id);
             entity.Property(parent => parent.Email).HasMaxLength(320);
             entity.Property(parent => parent.ConsentVersion).HasMaxLength(20);
+            entity.Property(parent => parent.GrownUpPinHash).HasMaxLength(200);
             entity.HasIndex(parent => parent.Email).IsUnique();
             entity.HasMany(parent => parent.Children)
                 .WithOne()

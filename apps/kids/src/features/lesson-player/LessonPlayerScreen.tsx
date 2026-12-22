@@ -2,16 +2,18 @@ import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
+import { DEMO_LESSON_IDS, useAccessGuard } from '../access';
 import { useLoad } from '../packs';
 import { useTimeUpRedirect } from '../time-limit';
 import { LessonRun } from './LessonRun';
 import { loadLessonById } from './load-lesson';
 
 export function LessonPlayerScreen() {
-  useTimeUpRedirect();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { lessonId } = useParams();
+  useTimeUpRedirect();
+  const access = useAccessGuard({ allowDemo: DEMO_LESSON_IDS.includes(lessonId ?? '') });
   const lesson = useLoad(lessonId ?? null, loadLessonById);
 
   const topBar = (
@@ -23,7 +25,8 @@ export function LessonPlayerScreen() {
     />
   );
 
-  if (lesson.status === 'loading') {
+  // Wait for the access check too, so a locked lesson never starts for a moment.
+  if (lesson.status === 'loading' || access === undefined) {
     return (
       <ScreenFrame topBar={topBar}>
         <p role="status" className="text-center text-xl text-ink-soft">
@@ -52,7 +55,8 @@ export function LessonPlayerScreen() {
     <LessonRun
       key={lesson.value.lessonRef.lessonId}
       {...lesson.value}
-      onExit={() => navigate(`/island/${lesson.value.pack.island}`)}
+      persistProgress={access === 'open'}
+      onExit={() => navigate(access === 'demo' ? '/try' : `/island/${lesson.value.pack.island}`)}
     />
   );
 }

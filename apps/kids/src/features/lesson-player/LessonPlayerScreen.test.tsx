@@ -9,9 +9,11 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
+import { getAccessState } from '../access/access-store';
 import { recordCompletion, recordEvent } from '../progress';
 import { LessonPlayerScreen } from './LessonPlayerScreen';
 
+vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
 vi.mock('../progress', () => ({
   recordEvent: vi.fn(async () => ({})),
   recordCompletion: vi.fn(async () => ({})),
@@ -38,6 +40,8 @@ function renderPlayer(lessonPath = '/lesson/lang-letters-01') {
       { path: '/lesson/:lessonId', element: <LessonPlayerScreen /> },
       { path: '/island/:islandId', element: <p>island page</p> },
       { path: '/map', element: <p>map page</p> },
+      { path: '/try', element: <p>try page</p> },
+      { path: '/waiting', element: <p>waiting page</p> },
     ],
     { initialEntries: [lessonPath] },
   );
@@ -77,6 +81,36 @@ describe('LessonPlayerScreen', () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Back to the map' }));
     expect(screen.getByText('map page')).toBeInTheDocument();
+  });
+
+  it('a demo lesson saves nothing and returns to the demo page', async () => {
+    vi.mocked(getAccessState).mockResolvedValueOnce('demo');
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: '3' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Back to the island' }));
+
+    expect(await screen.findByText('try page')).toBeInTheDocument();
+    expect(recordEvent).not.toHaveBeenCalled();
+    expect(recordCompletion).not.toHaveBeenCalled();
+  });
+
+  it('other lessons need an account', async () => {
+    vi.mocked(getAccessState).mockResolvedValueOnce('demo');
+    renderPlayer('/lesson/lang-letters-02');
+    expect(await screen.findByText('try page')).toBeInTheDocument();
+  });
+
+  it('a lesson never starts after the pass has ended', async () => {
+    vi.mocked(getAccessState).mockResolvedValueOnce('closed');
+    renderPlayer();
+    expect(await screen.findByText('waiting page')).toBeInTheDocument();
+    expect(recordEvent).not.toHaveBeenCalled();
   });
 
   it('check waits for an answer', async () => {

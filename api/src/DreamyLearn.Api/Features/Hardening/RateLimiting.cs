@@ -12,6 +12,7 @@ public static class RateLimiting
     public const string PinPolicy = "pin";
     public const string MetricsPolicy = "metrics";
 
+    private const string GlobalPermitsSetting = "RateLimiting:GlobalPermitPerMinute";
     private const int GlobalPermitsPerMinute = 300;
     private const string AuthPermitsSetting = "RateLimiting:AuthPermitPerMinute";
     private const int AuthPermitsPerMinute = 10;
@@ -36,9 +37,9 @@ public static class RateLimiting
             };
 
             options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
-                FixedWindow(ClientIpKey(context), GlobalPermitsPerMinute));
+                FixedWindow(ClientIpKey(context), ConfiguredPermits(context, GlobalPermitsSetting, GlobalPermitsPerMinute)));
 
-            options.AddPolicy<string>(AuthPolicy, context => FixedWindow(ClientIpKey(context), ConfiguredAuthPermits(context)));
+            options.AddPolicy<string>(AuthPolicy, context => FixedWindow(ClientIpKey(context), ConfiguredPermits(context, AuthPermitsSetting, AuthPermitsPerMinute)));
             options.AddPolicy<string>(PinPolicy, context => FixedWindow(PinKey(context), PinPermitsPerMinute));
             options.AddPolicy<string>(MetricsPolicy, context => FixedWindow(ClientIpKey(context), MetricsPermitsPerMinute));
         });
@@ -53,8 +54,8 @@ public static class RateLimiting
             QueueLimit = 0,
         });
 
-    private static int ConfiguredAuthPermits(HttpContext context) =>
-        context.RequestServices.GetRequiredService<IConfiguration>().GetValue(AuthPermitsSetting, AuthPermitsPerMinute);
+    private static int ConfiguredPermits(HttpContext context, string setting, int defaultPermits) =>
+        context.RequestServices.GetRequiredService<IConfiguration>().GetValue(setting, defaultPermits);
 
     private static string ClientIpKey(HttpContext context) =>
         context.Connection.RemoteIpAddress?.ToString() ?? UnknownClientKey;

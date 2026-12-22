@@ -1,3 +1,5 @@
+import { getLinkedChildId } from '../access/access-store';
+import { setActiveChildId } from '../progress/active-child';
 import { clearAccountLocalData } from '../progress/clear-account-data';
 import { getPendingEvents } from '../progress/progress-store';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
@@ -8,15 +10,18 @@ export type SignOutResult = 'signedOut' | 'unsavedProgress';
 
 /**
  * Signs out and removes the children's data from this device. Progress that never reached the
- * server would be lost, so it stops and says so unless `discardUnsaved` is set.
+ * server would be lost, so it stops and says so unless `discardUnsaved` is set. The child this device
+ * is linked to stays: they play without anyone being signed in.
  */
 export async function signOut({ discardUnsaved = false } = {}): Promise<SignOutResult> {
+  const linkedChildId = await getLinkedChildId();
   if (!discardUnsaved) {
     await runSync();
-    if (await hasUnsavedProgress()) return 'unsavedProgress';
+    if (await hasUnsavedProgress(linkedChildId)) return 'unsavedProgress';
   }
   try {
-    await clearAccountLocalData();
+    await clearAccountLocalData({ keepChildId: linkedChildId });
+    if (linkedChildId) await setActiveChildId(linkedChildId);
   } finally {
     // Offline the request fails: this app forgets the session, the server ends it only when reached.
     await logout().catch(() => undefined);
@@ -24,7 +29,9 @@ export async function signOut({ discardUnsaved = false } = {}): Promise<SignOutR
   return 'signedOut';
 }
 
-async function hasUnsavedProgress(): Promise<boolean> {
+async function hasUnsavedProgress(linkedChildId: string | undefined): Promise<boolean> {
   const pending = await getPendingEvents(Number.MAX_SAFE_INTEGER);
-  return pending.some((event) => event.childId !== LOCAL_CHILD_ID);
+  return pending.some(
+    (event) => event.childId !== LOCAL_CHILD_ID && event.childId !== linkedChildId,
+  );
 }

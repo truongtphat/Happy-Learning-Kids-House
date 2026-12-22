@@ -158,8 +158,7 @@
     }
   },
   "picker": {
-    "title": "Who is playing?",
-    "localChild": "Play without a profile"
+    "title": "Who is playing?"
   },
   "pin": {
     "setTitle": "Choose 3 secret pictures",
@@ -224,6 +223,87 @@
     "message": "You played a lot today. Nunu is going to sleep.",
     "home": "Home",
     "nunuLabel": "Nunu is sleeping"
+  },
+  "try": {
+    "title": "Try a lesson",
+    "more": "Want more? Ask your grown-up to open every lesson."
+  },
+  "waiting": {
+    "title": "Nunu is waiting for your grown-up",
+    "message": "Your stars and stickers are safe.",
+    "grownUp": "My grown-up is here",
+    "nunuLabel": "Nunu is waiting"
+  },
+  "renew": {
+    "title": "Open again",
+    "pin": "Grown-up PIN",
+    "submit": "Open",
+    "wrong": "That PIN is not right.",
+    "wait": "Too many tries. Please wait 5 minutes.",
+    "longer": "Need more than a week? Use your account.",
+    "noPin": "Log in to choose a new end date. You can also set a grown-up PIN in Settings, to do this without internet.",
+    "useAccount": "Use my account"
+  },
+  "open": {
+    "title": "Open for your child",
+    "message": "Type the code from your own device. After that, this device is for one child.",
+    "code": "Code",
+    "submit": "Open",
+    "haveCode": "I have a code from another device"
+  },
+  "access": {
+    "openUntil": "Open until {{date}}.",
+    "closed": "Not open. Choose how long your child can play.",
+    "endsSoon": "Access ends soon. You can choose a new end date now.",
+    "renewedOnDevice": "Renewed on your child's device with the grown-up PIN.",
+    "openFor": "Open for {{nickname}}",
+    "change": "Change end date",
+    "endNow": "End access",
+    "devices": "Other devices",
+    "lengthLabel": "How long?",
+    "lengths": {
+      "today": "Today only",
+      "week": "1 week",
+      "month": "1 month",
+      "date": "Until a date"
+    },
+    "lastDay": "Last day",
+    "password": "Your account password",
+    "save": "Open",
+    "errors": {
+      "invalid_pass_end": "Please check the last day.",
+      "invalid_grown_up_pin": "Use 6 digits that are not all the same.",
+      "invalid_link_code": "This code does not work. Please make a new one.",
+      "device_limit": "This child has too many devices. Disconnect one first.",
+      "wrongPassword": "That password is not right.",
+      "storage": "This browser can't save data. Please try another browser."
+    }
+  },
+  "devices": {
+    "add": "Add a device",
+    "scan": "Scan this with your child's device.",
+    "qrLabel": "QR code that opens DreamyLearn",
+    "orType": "Or open {{address}} there and type:",
+    "expires": "The code works once, for 10 minutes.",
+    "done": "Done",
+    "list": "Connected devices",
+    "kinds": {
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Computer"
+    },
+    "lastSeen": "Last used {{date}}",
+    "disconnect": "Disconnect",
+    "disconnectNote": "A disconnected device closes and removes your child's data when it is next online."
+  },
+  "grownUpPin": {
+    "title": "Grown-up PIN",
+    "help": "Lets you open DreamyLearn again on your child's device, even without internet, for up to a week.",
+    "choose": "Choose 6 digits",
+    "new": "New PIN (6 digits)",
+    "password": "Your account password",
+    "save": "Save PIN",
+    "saved": "PIN saved. Your child's devices learn it when they are next online."
   },
   "settings": {
     "title": "Settings",

@@ -12,7 +12,8 @@ related:
 
 ```
 -- Accounts
-parent_account    (id, email, password_hash, ui_locale, consent_at, consent_version, created_at)
+parent_account    (id, email, password_hash, ui_locale, consent_at, consent_version,
+                   grown_up_pin_hash?, created_at)
 child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
                    voice_en_id?, voice_vi_id?, auto_voice bool, picture_pin_hash?, created_at)
 staff_user        (id, email, password_hash, role: admin|author|reviewer)
@@ -37,6 +38,9 @@ reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
 
 -- Anonymous usage totals: never linked to an account, child or device; rows older than 400 days are deleted
+access_pass       (id, child_id, created_at, ends_at, ended_at?, renewed_on_device)
+device_link       (id, child_id, token_hash, device_kind: phone|tablet|desktop, linked_at, last_seen_at)
+device_link_code  (id, child_id, code_hash, expires_at)
 metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 ```
 
