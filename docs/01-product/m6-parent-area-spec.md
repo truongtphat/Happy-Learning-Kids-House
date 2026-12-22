@@ -2,7 +2,7 @@
 category: product
 title: "M6 parent area spec"
 status: decided
-updated: 2026-12-18
+updated: 2026-12-22
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 04-architecture/data-model.md
@@ -47,7 +47,7 @@ Language (EN/VI), voice and accent per child (existing profile fields), **daily 
 - `DELETE /account` with the current password in the body deletes the account; children, progress events, progress, play days and rewards go with it (cascade) and refresh tokens are revoked.
 
 ## Privacy text
-EN and VI privacy notice and sign-up consent text plus a Decree 13/2023 checklist, written as a doc under `docs/05-policies/`. Not legal advice: a professional reviews it before launch.
+EN and VI privacy notice and sign-up consent text plus a legal checklist, written as a doc under `docs/05-policies/`. Not legal advice: a professional reviews it before launch.
 
 ## Parent landing page
 A static, no-script page in `apps/landing` (own build, own Cloudflare Pages project): what DreamyLearn is, how it keeps children safe, EN and VI, a link to the privacy notice. No tracking.

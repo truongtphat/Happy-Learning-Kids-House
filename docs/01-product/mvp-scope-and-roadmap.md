@@ -2,7 +2,7 @@
 category: product
 title: "MVP scope & roadmap"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -30,7 +30,7 @@ Games page, Stories/Science/Logic content, payments, leaderboards, teacher/class
 | M4 | **CMS** | Lesson editor, AI draft, review/publish, TTS job, human-audio upload, pack build to R2 |
 | M5 | **Content** | Language Island Level 1 (~10 lessons: letters, first words) and Math Island Level 1 (~10 lessons: counting 1–10, comparing, simple addition), EN + VI |
 | M6 | **Parent area + polish** | Parent dashboard (time, lessons, skills), rewards page, celebrations, accessibility pass, budgets met on throttled 3G and a low-end Android device |
-| M7 | **Pilot** | 5–10 families; observe kids using it independently; fix the top issues |
+| M7 | **Pilot** | An adult opens the app for each child ([spec](child-access-spec.md)); 5–10 families; observe kids using it independently; fix the top issues |
 
 M0 (code) and M1 (art) can run in parallel.
 

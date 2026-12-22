@@ -170,7 +170,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 |---|---|---|---|---|
 | M6-09 | Daily play seconds in `/sync` (`child_play_day`) | 1 | – | H | [card](tasks/m6/m6-09-play-days-api.md) |
 | M6-07 | Static parent landing page (`apps/landing`, EN/VI, no script) | 1 | – | H | [card](tasks/m6/m6-07-landing-page.md) |
-| M6-04 | Privacy notice + consent text (EN/VI), Decree 13 checklist | 1 | – | M | [doc](../05-policies/privacy-notice.md) (draft written; needs review) |
+| M6-04 | Privacy notice + consent text (EN/VI), legal checklist | 1 | – | M | [doc](../05-policies/privacy-notice.md) (draft written; needs review) |
 | M6-10 | Reward catalog (4 stickers) and milestone rules in sync | 2 | M6-09 | H | [card](tasks/m6/m6-10-rewards-api.md) |
 | M6-11 | `GET /children/{id}/summary` for the dashboard | 2 | M6-09 | H | [card](tasks/m6/m6-11-summary-api.md) |
 | M6-12 | Account export and delete (`/account/export`, `DELETE /account`) | 2 | M6-09 | H | [card](tasks/m6/m6-12-export-delete-api.md) |
@@ -194,6 +194,17 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 |---|---|---|---|---|
 | M7-01 | Pilot plan, observation guide, parent feedback form (draft written, awaits your review) | 1 | – | M | [card](tasks/m7/m7-01-pilot-plan.md) |
 | M7-02 | First-party anonymous usage metrics | 1 | – | M | [card](tasks/m7/m7-02-usage-metrics.md) |
-| M7-03 | Run sessions with 5–10 families | 2 | M7-01 | U |
-| M7-04 | Triage findings into fix cards and execute | 3 | M7-03 | M |
-| M7-05 | Security review (post-pilot) + incident-response checklist | 4 | M7-04 | M |
+| M7-06 | Close the gaps between the privacy notice and the app | 1 | – | M | [card](tasks/m7/m7-06-privacy-notice-gaps.md) |
+| M7-07 | API: access passes ([spec](../01-product/child-access-spec.md)) | 2 | M7-06 | H | [card](tasks/m7/m7-07-access-pass-api.md) |
+| M7-08 | API: device links, link codes and the limited device credential | 3 | M7-07 | H |
+| M7-09 | API: sync from a linked device, offline renewals | 4 | M7-08 | H |
+| M7-TA | Gate: child access API | 5 | M7-07…M7-09 | H |
+| M7-10 | Kids: demo lessons without an account; remove "play without a profile" | 6 | M7-TA | H |
+| M7-11 | Kids: pass check, "waiting for your grown-up" screen, renewing | 6 | M7-TA | H |
+| M7-12 | Kids: "Open for my child" (QR and typed code), linked devices list | 7 | M7-11 | H |
+| M7-13 | Kids: grown-up PIN | 7 | M7-11 | H |
+| M7-TB | Gate: child access in the kids app, i18n, size budget, e2e | 8 | M7-10…M7-13 | H |
+| M7-14 | Security review of child access; update the privacy notice and the Vietnamese review sheet | 9 | M7-TB | M |
+| M7-03 | Run sessions with 5–10 families | 10 | M7-01, M7-14 | U |
+| M7-04 | Triage findings into fix cards and execute | 11 | M7-03 | M |
+| M7-05 | Security review (post-pilot) + incident-response checklist | 12 | M7-04 | M |

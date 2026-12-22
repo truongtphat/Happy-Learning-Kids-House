@@ -19,8 +19,9 @@ Learn whether children aged 6–8 can use DreamyLearn **on their own**, enjoy it
 Do them in this order; the first family can only be invited when all are done. The first two are the longest (outside parties), so start them early.
 1. Privacy notice final and lawyer-reviewed; the sign-up consent text updated to match.
 2. Vietnamese text reviewed by a native speaker.
-3. Deployed app reachable by families (M3-10, M3-11 done).
-4. Real-device accessibility and performance pass done (M6-05, M6-06 manual part) on the deployed app.
+3. An adult opens the app for each child, with access passes ([spec](../01-product/child-access-spec.md), cards M7-07 to M7-14).
+4. Deployed app reachable by families (M3-10, M3-11 done).
+5. Real-device accessibility and performance pass done (M6-05, M6-06 manual part) on the deployed app.
 
 ## Definitions
 - **Without help:** the child finishes the first lesson (all activities, reaching the completion screen) and the adult never touches the screen, points, reads a prompt aloud or says what to tap. Hints from the app (audio, Nunu) are not help. Re-asking the child "What do you think?" is not help. If the adult steps in, record the time and the reason (see "Help" below); that session does not count toward the 70 % criterion.
@@ -32,7 +33,7 @@ Do them in this order; the first family can only be invited when all are done. T
 - Parent gives consent first, in writing (a signed or emailed "yes" to the privacy notice and to being observed). Consent records are kept by the user outside this repository and outside the app database, in a private folder with restricted access, and are deleted when the pilot findings are final. No child name, photo or recording is stored: use a nickname and a family code (F01…F10) in all notes; the table that links a family code to a person lives with the consent records, not in the repo.
 
 ## Session format (about 30 minutes, at home or by video call)
-1. Parent signs up and adds a child (parent observes, no help unless stuck for more than 2 minutes).
+1. Parent signs up, adds a child and opens the app for them with an access pass (observer watches, no help unless stuck for more than 2 minutes).
 2. Child plays freely for 15 minutes. The adult stays quiet and only observes.
 3. Short parent feedback form (below). Short, kind questions to the child ("Which part did you like?").
 4. A second, unobserved week: the family uses it as they like; usage metrics (M7-02) show what stuck.

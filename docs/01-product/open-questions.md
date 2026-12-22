@@ -2,7 +2,7 @@
 category: product
 title: "Open questions"
 status: living
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 06-decisions/decision-log.md
   - 04-architecture/hosting.md
@@ -17,5 +17,6 @@ When a question is answered, record it in the [decision log](../06-decisions/dec
 | # | Question | Needed by | Notes |
 |---|---|---|---|
 | 1 | Who records the first human voices (you, a teacher, a voice actor)? | M4–M5 | TTS covers everything until then. See [audio & voices](../03-content/audio-and-voices.md) |
-| 2 | API server: Oracle Always-Free or Hetzner? | M3 | See [hosting](../04-architecture/hosting.md). Suggestion: try Oracle Free, fall back to Hetzner |
+| 2 | API server: Oracle Always-Free or Hetzner? | M3 | See [hosting](../04-architecture/hosting.md). Suggestion: try Oracle Free, fall back to Hetzner. **Wait for the lawyer's advice on storing data outside Vietnam** |
+| 4 | Legal: child's own consent from age 7, age check, whether learning progress is sensitive data, filings, teacher consent, how long to keep unused data | Before the pilot | For the lawyer. See the [checklist](../05-policies/privacy-notice.md#legal-checklist) and [child access](child-access-spec.md#waiting-for-the-lawyer) |
 | 3 | Final product name after the trademark check | Public launch | See [naming & trademark](../02-brand/naming-and-trademark.md) |

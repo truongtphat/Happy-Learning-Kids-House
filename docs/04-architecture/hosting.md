@@ -2,7 +2,7 @@
 category: architecture
 title: "Hosting"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 04-architecture/tech-stack.md
   - 01-product/open-questions.md
@@ -36,6 +36,8 @@ related:
 |---|---|---|
 | **Oracle Cloud Always Free** (ARM VM) | $0 | Free forever, but sign-up can fail, free machines are sometimes unavailable, and Oracle may reclaim idle ones |
 | **Hetzner** small cloud server | ~€4–5/month | Cheap, reliable, simple; Singapore region is close to Vietnam |
+
+**Do not choose yet:** both options may store family data outside Vietnam, which may need a filing; wait for the lawyer ([checklist](../05-policies/privacy-notice.md#legal-checklist)).
 
 Suggestion: try Oracle Free first and switch to Hetzner if it causes trouble. With Docker, moving takes about an hour.
 
