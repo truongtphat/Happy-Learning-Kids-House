@@ -2,7 +2,8 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { MAX_PASS_DAYS, type PassChoice, passEnd, toDateInput } from '../../access/access-state';
+import { toLocalDate } from '../../../shared/date/local-date';
+import { MAX_PASS_DAYS, type PassChoice, passEnd } from '../../access/access-state';
 import { PassLengthPicker } from '../../access/PassLengthPicker';
 import { type AccessPass, openPass } from './access-api';
 
@@ -12,7 +13,7 @@ export function PassForm({ childId, onOpened }: PassFormProps) {
   const { t } = useTranslation();
   const [choice, setChoice] = useState<PassChoice>(() => ({
     length: 'month',
-    date: toDateInput(new Date()),
+    date: toLocalDate(new Date()),
   }));
   const [password, setPassword] = useState('');
   const [errorKey, setErrorKey] = useState<string>();

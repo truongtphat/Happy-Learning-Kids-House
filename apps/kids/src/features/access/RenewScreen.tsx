@@ -3,15 +3,10 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
+import { toLocalDate } from '../../shared/date/local-date';
 import { getActiveChildId } from '../progress/active-child';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
-import {
-  MAX_RENEWAL_DAYS,
-  type PassChoice,
-  passEnd,
-  PIN_LENGTH,
-  toDateInput,
-} from './access-state';
+import { MAX_RENEWAL_DAYS, type PassChoice, passEnd, PIN_LENGTH } from './access-state';
 import { getStoredAccess, renewOnDevice } from './access-store';
 import { checkGrownUpPin, type PinCheck } from './grown-up-pin';
 import { PassLengthPicker } from './PassLengthPicker';
@@ -25,7 +20,7 @@ export function RenewScreen() {
   const [target, setTarget] = useState<RenewTarget>();
   const [choice, setChoice] = useState<PassChoice>(() => ({
     length: 'week',
-    date: toDateInput(new Date()),
+    date: toLocalDate(new Date()),
   }));
   const [pin, setPin] = useState('');
   const [result, setResult] = useState<PinCheck>();

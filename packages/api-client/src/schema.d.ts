@@ -1241,7 +1241,9 @@ export interface operations {
     };
     GetChildSummary: {
         parameters: {
-            query?: never;
+            query?: {
+                today?: string;
+            };
             header?: never;
             path: {
                 id: string;

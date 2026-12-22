@@ -38,6 +38,22 @@ public sealed class RateLimitingTests
     }
 
     [Fact]
+    public async Task ReopeningTheAppDoesNotUseUpSignInTries()
+    {
+        using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+        using var client = factory.CreateClient();
+
+        for (var attempt = 0; attempt < 15; attempt++)
+        {
+            using var refresh = await client.PostAsync("/auth/refresh", null, TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.Unauthorized, refresh.StatusCode);
+        }
+
+        using var login = await client.PostAsJsonAsync("/auth/login", new { email = string.Empty, password = string.Empty }, TestContext.Current.CancellationToken);
+        Assert.NotEqual(HttpStatusCode.TooManyRequests, login.StatusCode);
+    }
+
+    [Fact]
     public async Task MetricsAreLimitedAfterTenRequests()
     {
         using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.UseEnvironment("Development"));

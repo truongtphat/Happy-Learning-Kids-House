@@ -206,6 +206,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | M7-TB | Gate: child access in the kids app, i18n, size budget, e2e | 8 | M7-10…M7-13 | H | [card](tasks/m7/m7-tb-kids-access-tests.md) |
 | M7-14 | Security review of child access; update the privacy notice and the Vietnamese review sheet | 9 | M7-TB | M | [card](tasks/m7/m7-14-access-security-review.md) |
 | M7-15 | The daily time limit follows the child to every device | 9 | M7-14 | M | [card](tasks/m7/m7-15-shared-time-limit.md) |
+| M7-16 | Fair sign-in limit; the day starts at local midnight | 9 | M7-15 | M | [card](tasks/m7/m7-16-sign-in-limit-and-local-day.md) |
 | M7-03 | Run sessions with 5–10 families | 10 | M7-01, M7-14 | U |
 | M7-04 | Triage findings into fix cards and execute | 11 | M7-03 | M |
 | M7-05 | Security review (post-pilot) + incident-response checklist | 12 | M7-04 | M |

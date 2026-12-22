@@ -23,21 +23,23 @@ public static class AuthEndpoints
     {
         var group = endpoints.MapGroup("/auth")
             .WithTags("Auth")
-            .AllowAnonymous()
-            .RequireRateLimiting(RateLimiting.AuthPolicy);
+            .AllowAnonymous();
 
         group.MapPost("/register", Register)
             .WithName("Register")
             .Produces<AuthResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status409Conflict)
-            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+            .ProducesProblem(StatusCodes.Status429TooManyRequests)
+            .RequireRateLimiting(RateLimiting.AuthPolicy);
         group.MapPost("/login", Login)
             .WithName("Login")
             .Produces<AuthResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+            .ProducesProblem(StatusCodes.Status429TooManyRequests)
+            .RequireRateLimiting(RateLimiting.AuthPolicy);
+        // No sign-in limit: apps call this whenever they open, and a random token cannot be guessed.
         group.MapPost("/refresh", Refresh)
             .WithName("Refresh")
             .Produces<AuthResponse>(StatusCodes.Status200OK)

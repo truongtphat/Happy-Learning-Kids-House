@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { endsSoon, isOpen, latestEnd, passEnd, toDateInput } from './access-state';
+import { endsSoon, isOpen, latestEnd, passEnd } from './access-state';
 
 const now = new Date(2026, 0, 31, 10, 30);
 const iso = (date: Date) => date.toISOString();
@@ -39,7 +39,6 @@ describe('access state', () => {
     expect(chosen('2026-02-08')).toBeUndefined();
     expect(chosen('2026-01-30')).toBeUndefined();
     expect(chosen('')).toBeUndefined();
-    expect(toDateInput(now)).toBe('2026-01-31');
   });
 
   it('picksTheLatestEnd', () => {
