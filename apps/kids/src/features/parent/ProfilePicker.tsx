@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { getActiveChildId } from '../progress/active-child';
-import { LOCAL_CHILD_ID } from '../progress/progress-types';
+import { getPass } from './access/access-api';
 import { AVATAR_EMOJI, type AvatarId, type PictureId } from './avatars';
 import { type ChildProfile, listChildren, verifyChildPin } from './children-api';
 import { chooseChild } from './choose-child';
@@ -37,6 +37,7 @@ export function ProfilePicker() {
   }, []);
 
   async function choose(childId: string) {
+    await getPass(childId);
     await chooseChild(childId);
     navigate('/map');
   }
@@ -83,12 +84,6 @@ export function ProfilePicker() {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          <ChoiceTile
-            label={t('picker.localChild')}
-            icon={<span className="text-5xl">🙂</span>}
-            state={activeChildId === LOCAL_CHILD_ID || !activeChildId ? 'selected' : 'idle'}
-            onSelect={() => void choose(LOCAL_CHILD_ID)}
-          />
           {children.map((child) => (
             <ChoiceTile
               key={child.id}

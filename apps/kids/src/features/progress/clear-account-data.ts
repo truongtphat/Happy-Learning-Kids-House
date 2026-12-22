@@ -2,14 +2,17 @@ import { getActiveChildId, setActiveChildId } from './active-child';
 import { LOCAL_CHILD_ID } from './progress-types';
 
 const LOCAL_STORAGE_PREFIXES = ['dreamylearn.dailyPlay.', 'dreamylearn.timeLimit.'];
-const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:'];
+const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:', 'access:', 'renewals:'];
+
+const LINKED_CHILD_KEY = 'linkedChildId';
 
 type ChildMatch = (childId: string) => boolean;
 
 // After sign-out or account deletion the children's data must leave this device too.
-// The local, signed-out profile is kept.
-export async function clearAccountLocalData(): Promise<void> {
-  await clearChildren((childId) => childId !== LOCAL_CHILD_ID);
+// The local, signed-out profile is kept, and so is `keepChildId`: on a child's own device an adult
+// may sign in and out, and the child goes on playing.
+export async function clearAccountLocalData({ keepChildId }: { keepChildId?: string } = {}) {
+  await clearChildren((childId) => childId !== LOCAL_CHILD_ID && childId !== keepChildId);
 }
 
 export async function clearChildLocalData(childId: string): Promise<void> {
@@ -23,6 +26,8 @@ async function clearChildren(matches: ChildMatch): Promise<void> {
   await db.progressEvents.filter((event) => matches(event.childId)).delete();
   await db.lessonProgress.filter((row) => matches(row.childId)).delete();
   await db.settings.filter((entry) => isChildKey(entry.key, SETTING_PREFIXES, matches)).delete();
+  const linked = await db.settings.get(LINKED_CHILD_KEY);
+  if (linked && matches(linked.value)) await db.settings.delete(LINKED_CHILD_KEY);
   clearLocalStorage(matches);
 }
 

@@ -1,3 +1,5 @@
+import { toLocalDate } from '../../shared/date/local-date';
+
 export const BREAK_INTERVAL_SECONDS = 15 * 60;
 export const BREAK_PAUSE_SECONDS = 20;
 export const TICK_SECONDS = 10;
@@ -5,13 +7,9 @@ export const PLAY_TIME_KEY = 'dreamylearn.playTime';
 
 export type PlayTime = { date: string; playedSeconds: number; lastBreakAtSeconds: number };
 
-export function today(now: Date): string {
-  return now.toISOString().slice(0, 10);
-}
-
 /** A new day starts from zero. */
 export function readPlayTime(raw: string | null, now: Date): PlayTime {
-  const fresh = { date: today(now), playedSeconds: 0, lastBreakAtSeconds: 0 };
+  const fresh = { date: toLocalDate(now), playedSeconds: 0, lastBreakAtSeconds: 0 };
   if (!raw) return fresh;
   try {
     const parsed = JSON.parse(raw) as Partial<PlayTime>;

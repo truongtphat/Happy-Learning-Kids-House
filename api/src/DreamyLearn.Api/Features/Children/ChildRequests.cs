@@ -29,7 +29,15 @@ public sealed record ChildResponse(
     Guid? VoiceEnId,
     Guid? VoiceViId,
     bool AutoVoice,
-    bool HasPin);
+    bool HasPin,
+    int DailyLimitMinutes);
+
+public sealed record SetTimeLimitRequest(int? Minutes)
+{
+    private static readonly int[] _allowedMinutes = [0, 15, 30, 45, 60];
+
+    public bool IsValid() => Minutes is { } minutes && _allowedMinutes.Contains(minutes);
+}
 
 public sealed record SetPinRequest(string[]? Pictures);
 

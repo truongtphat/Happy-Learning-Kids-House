@@ -3,6 +3,12 @@ import 'fake-indexeddb/auto';
 import type { ApiClient } from '@dreamylearn/api-client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import {
+  getPendingRenewals,
+  getStoredAccess,
+  renewOnDevice,
+  setLinkedChildId,
+} from '../access/access-store';
 import { saveDailyPlay } from '../daily-play/daily-play-storage';
 import { setAccessToken } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
@@ -24,7 +30,7 @@ function stubClient(replies: Reply[]) {
     return {
       data: reply.status === 200 ? reply.body : undefined,
       response,
-      error: undefined,
+      error: reply.status === 200 ? undefined : reply.body,
       init,
     };
   });
@@ -32,7 +38,13 @@ function stubClient(replies: Reply[]) {
 }
 
 function emptyResponse(cursor = 'cursor-1', rejected: { id: string; reason: string }[] = []) {
-  return { cursor, lessonProgress: [], rewards: [], rejected };
+  const access = {
+    endsAt: null,
+    serverTime: '2026-12-17T10:00:00.000Z',
+    grownUpPinHash: null,
+    dailyLimitMinutes: 0,
+  };
+  return { cursor, lessonProgress: [], rewards: [], rejected, access };
 }
 
 const tokenFor = (accountId: string) => `h.${btoa(JSON.stringify({ sub: accountId }))}.s`;
@@ -168,6 +180,89 @@ describe('runSync', () => {
 
     expect(await pendingCount()).toBe(1);
     expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
+  });
+
+  it('restoresTheSessionAfterARestart', async () => {
+    setAccessToken(undefined);
+    const restore = vi.fn(async () => {
+      setAccessToken('access-token');
+      return undefined;
+    });
+    const { client } = stubClient([]);
+
+    expect(await runSync(deps(client, restore))).toBe('synced');
+    expect(restore).toHaveBeenCalledOnce();
+  });
+
+  it('storesTheAccessAndSendsRenewalsOnce', async () => {
+    const now = new Date('2026-12-17T09:00:00.000Z');
+    await renewOnDevice(CHILD, new Date('2026-12-20T09:00:00.000Z'), now);
+    const access = {
+      endsAt: '2027-01-17T09:00:00.000Z',
+      serverTime: now.toISOString(),
+      grownUpPinHash: 'hash',
+      dailyLimitMinutes: 0,
+    };
+    const { client, POST } = stubClient([
+      { status: 200, body: { ...emptyResponse(), access } },
+      { status: 200, body: { ...emptyResponse(), access } },
+    ]);
+
+    await runSync(deps(client));
+    await runSync(deps(client));
+
+    expect(POST.mock.calls[0]?.[1].body).toHaveProperty('renewals', [
+      expect.objectContaining({ endsAt: '2026-12-20T09:00:00.000Z' }),
+    ]);
+    expect(POST.mock.calls[1]?.[1].body).not.toHaveProperty('renewals');
+    expect(await getStoredAccess(CHILD)).toEqual({ endsAt: access.endsAt, pinHash: 'hash' });
+  });
+
+  it('keepsRenewalsWhenTheServerIsUnreachable', async () => {
+    await renewOnDevice(CHILD, new Date('2026-12-20T09:00:00.000Z'));
+    const { client } = stubClient([new TypeError('network down')]);
+
+    expect(await runSync(deps(client))).toBe('retryLater');
+
+    expect(await getPendingRenewals(CHILD)).toHaveLength(1);
+  });
+
+  describe('on a linked device', () => {
+    beforeEach(async () => {
+      setAccessToken(undefined);
+      await setLinkedChildId(CHILD);
+      await queueEvent();
+    });
+
+    it('syncsWithoutAnyoneSignedIn', async () => {
+      const restore = vi.fn(async () => undefined);
+      const { client, POST } = stubClient([]);
+
+      expect(await runSync(deps(client, restore))).toBe('synced');
+
+      expect(POST.mock.calls[0]?.[0]).toBe('/device/sync');
+      expect(restore).not.toHaveBeenCalled();
+      expect(await pendingCount()).toBe(0);
+    });
+
+    it('removesTheChildWhenAnAdultDisconnectedIt', async () => {
+      const { client } = stubClient([{ status: 401, body: { errors: ['device_unlinked'] } }]);
+
+      expect(await runSync(deps(client))).toBe('childMissing');
+
+      expect(await progressDatabase.progressEvents.count()).toBe(0);
+      expect(await progressDatabase.settings.get('linkedChildId')).toBeUndefined();
+      expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
+    });
+
+    it('keepsTheChildWhenOnlyTheCookieIsGone', async () => {
+      const { client } = stubClient([{ status: 401, body: { errors: ['device_unknown'] } }]);
+
+      expect(await runSync(deps(client))).toBe('signedOut');
+
+      expect(await pendingCount()).toBe(1);
+      expect(await getActiveChildId()).toBe(CHILD);
+    });
   });
 
   it('isSingleFlight', async () => {

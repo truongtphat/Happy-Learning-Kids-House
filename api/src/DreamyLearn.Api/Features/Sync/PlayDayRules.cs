@@ -19,13 +19,20 @@ public static class PlayDayRules
             return InvalidPlayDay;
         }
 
-        var today = DateOnly.FromDateTime(now.UtcDateTime);
-        if (day > today.AddDays(MaxDaysInFuture) || day < today.AddDays(-MaxDaysInPast))
+        var utcToday = DateOnly.FromDateTime(now.UtcDateTime);
+        if (day > utcToday.AddDays(MaxDaysInFuture) || day < utcToday.AddDays(-MaxDaysInPast))
         {
             return InvalidPlayDay;
         }
 
         return playDay.Seconds is < 0 or > MaxSecondsPerDay ? InvalidPlayDay : null;
+    }
+
+    // The device knows its own date; a date no time zone can have now falls back to UTC.
+    public static DateOnly LocalToday(string? deviceDate, DateTimeOffset now)
+    {
+        var utcToday = DateOnly.FromDateTime(now.UtcDateTime);
+        return ParseDay(deviceDate) is { } day && Math.Abs(day.DayNumber - utcToday.DayNumber) <= MaxDaysInFuture ? day : utcToday;
     }
 
     public static DateOnly? ParseDay(string? date) =>

@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
+import { useAccessGuard } from '../access';
 import { useLessonProgress } from '../progress';
 import { getActiveChildId } from '../progress/active-child';
 import { getEarnedRewards } from './reward-store';
 import { REWARD_SLUGS, type RewardSlug, stickerSrc } from './rewards';
 
 export function RewardsScreen() {
+  useAccessGuard();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { progress } = useLessonProgress();

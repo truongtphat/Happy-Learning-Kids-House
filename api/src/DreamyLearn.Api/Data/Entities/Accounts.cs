@@ -9,6 +9,8 @@ public sealed class ParentAccount
     public required DateTimeOffset ConsentAt { get; set; }
     // Which consent text the parent accepted; see ConsentVersions.
     public required string ConsentVersion { get; set; }
+    // Renews an access pass on a child's device without internet; see GrownUpPin.
+    public string? GrownUpPinHash { get; set; }
     public required DateTimeOffset CreatedAt { get; set; }
     public List<ChildProfile> Children { get; } = [];
 }
@@ -25,6 +27,8 @@ public sealed class ChildProfile
     public Guid? VoiceViId { get; set; }
     public required bool AutoVoice { get; set; }
     public string? PicturePinHash { get; set; }
+    // 0 means no limit.
+    public int DailyLimitMinutes { get; set; }
     public required DateTimeOffset CreatedAt { get; set; }
 }
 

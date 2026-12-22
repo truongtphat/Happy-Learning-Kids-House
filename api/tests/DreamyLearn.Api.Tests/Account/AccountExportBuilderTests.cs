@@ -7,8 +7,9 @@ namespace DreamyLearn.Api.Tests.Account;
 public sealed class AccountExportBuilderTests
 {
     private const string PasswordHashValue = "AQAAAAEAACcQAAAAEXAMPLEPASSWORDHASH==";
+    private const string GrownUpPinHashValue = "pbkdf2-sha256$600000$EXAMPLESALT==$EXAMPLEHASH==";
     private const string PicturePinHashValue = "AQAAAAEAACcQAAAAEXAMPLEPINHASH==";
-    private static readonly AccountExportRows _noRows = new([], [], [], [], []);
+    private static readonly AccountExportRows _noRows = new([], [], [], [], [], [], []);
     private static readonly DateTimeOffset _now = new(2026, 12, 18, 9, 0, 0, TimeSpan.Zero);
 
     [Fact]
@@ -24,6 +25,7 @@ public sealed class AccountExportBuilderTests
         Assert.DoesNotContain("picturePinHash", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(PasswordHashValue, json, StringComparison.Ordinal);
         Assert.DoesNotContain(PicturePinHashValue, json, StringComparison.Ordinal);
+        Assert.DoesNotContain("EXAMPLEHASH", json, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -49,7 +51,7 @@ public sealed class AccountExportBuilderTests
             new ChildRewardRow(leo.Id, "five-lessons", _now),
         };
 
-        var export = AccountExportBuilder.Build(_now, parent, [mia, leo], new AccountExportRows(lessonProgress, playDays, rewards, [], []));
+        var export = AccountExportBuilder.Build(_now, parent, [mia, leo], _noRows with { LessonProgress = lessonProgress, PlayDays = playDays, Rewards = rewards });
 
         Assert.Equal(2, export.Children.Count);
         var miaExport = export.Children.Single(child => child.Id == mia.Id);
@@ -137,6 +139,7 @@ public sealed class AccountExportBuilderTests
         Id = Guid.NewGuid(),
         Email = "parent@example.com",
         PasswordHash = PasswordHashValue,
+        GrownUpPinHash = GrownUpPinHashValue,
         UiLocale = "en",
         ConsentAt = _now,
         ConsentVersion = "2026-12-22",

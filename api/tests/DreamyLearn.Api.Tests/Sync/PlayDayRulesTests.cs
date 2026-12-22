@@ -46,4 +46,17 @@ public sealed class PlayDayRulesTests
         Assert.Equal(600, PlayDayRules.Merge(600, 300));
         Assert.Equal(600, PlayDayRules.Merge(300, 600));
     }
+
+    [Theory]
+    [InlineData("2026-12-23", "2026-12-23")]
+    [InlineData("2026-12-21", "2026-12-21")]
+    [InlineData("2026-12-24", "2026-12-22")]
+    [InlineData("tomorrow", "2026-12-22")]
+    [InlineData(null, "2026-12-22")]
+    public void LocalTodayTrustsOnlyAPossibleDate(string? deviceDate, string expected)
+    {
+        var now = new DateTimeOffset(2026, 12, 22, 20, 0, 0, TimeSpan.Zero);
+
+        Assert.Equal(PlayDayRules.ParseDay(expected), PlayDayRules.LocalToday(deviceDate, now));
+    }
 }

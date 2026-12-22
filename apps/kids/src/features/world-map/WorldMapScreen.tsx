@@ -4,12 +4,14 @@ import { useNavigate } from 'react-router';
 
 import { ISLAND_ART, WORLD_MAP_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
+import { useAccessGuard } from '../access';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
 import { islandStars } from './island-stars';
 
 export function WorldMapScreen() {
+  useAccessGuard();
   useTimeUpRedirect();
   const { t } = useTranslation();
   const navigate = useNavigate();

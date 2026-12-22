@@ -1,4 +1,4 @@
-import { today } from '../eye-health/play-time';
+import { toLocalDate } from '../../shared/date/local-date';
 import { type DailyPlay, dailyPlayKey, readDailyPlay } from './daily-play';
 
 export function loadDailyPlay(childId: string, now: Date = new Date()): DailyPlay {
@@ -8,7 +8,7 @@ export function loadDailyPlay(childId: string, now: Date = new Date()): DailyPla
   } catch {
     raw = null;
   }
-  return readDailyPlay(raw, today(now));
+  return readDailyPlay(raw, toLocalDate(now));
 }
 
 export function saveDailyPlay(childId: string, value: DailyPlay): void {

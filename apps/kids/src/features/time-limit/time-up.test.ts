@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { today } from '../eye-health/play-time';
+import { toLocalDate } from '../../shared/date/local-date';
 import { getActiveChildId } from '../progress/active-child';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
 import { isTimeUpNow } from './time-up';
@@ -18,7 +18,7 @@ describe('isTimeUpNow', () => {
     localStorage.setItem('dreamylearn.timeLimit.' + LOCAL_CHILD_ID, '15');
     localStorage.setItem(
       'dreamylearn.dailyPlay.' + LOCAL_CHILD_ID,
-      JSON.stringify({ date: today(new Date()), seconds: 9999 }),
+      JSON.stringify({ date: toLocalDate(new Date()), seconds: 9999 }),
     );
     expect(await isTimeUpNow()).toBe(false);
   });
@@ -28,7 +28,7 @@ describe('isTimeUpNow', () => {
     localStorage.setItem('dreamylearn.timeLimit.child-a', '15');
     localStorage.setItem(
       'dreamylearn.dailyPlay.child-a',
-      JSON.stringify({ date: today(new Date()), seconds: 900 }),
+      JSON.stringify({ date: toLocalDate(new Date()), seconds: 900 }),
     );
     expect(await isTimeUpNow()).toBe(true);
   });

@@ -1,5 +1,6 @@
 import type { components } from '@dreamylearn/api-client';
 
+import type { PendingRenewal } from '../access/access-state';
 import type { ProgressEvent } from '../progress/progress-types';
 
 export type SyncEvent = components['schemas']['SyncEvent'];
@@ -22,6 +23,13 @@ export function buildSyncRequest(
   since: string | null,
   events: ProgressEvent[],
   playDay?: SyncRequest['playDay'],
+  renewals: PendingRenewal[] = [],
 ): SyncRequest {
-  return { childId, since, events: events.map(toSyncEvent), ...(playDay ? { playDay } : {}) };
+  return {
+    childId,
+    since,
+    events: events.map(toSyncEvent),
+    ...(playDay ? { playDay } : {}),
+    ...(renewals.length > 0 ? { renewals } : {}),
+  };
 }

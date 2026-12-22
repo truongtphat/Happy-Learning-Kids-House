@@ -5,14 +5,14 @@ namespace DreamyLearn.Api.Features.Account;
 
 public static class AccountExportBuilder
 {
-    // Password, PIN and refresh token hashes are deliberately not mapped: they are secrets, not information.
+    // Password, PIN, sign-in and device token hashes are deliberately not mapped: they are secrets, not information.
     public static AccountExport Build(
         DateTimeOffset exportedAt,
         ParentAccount parent,
         IReadOnlyList<ChildProfile> children,
         AccountExportRows rows)
     {
-        var account = new ExportedAccount(parent.Email, parent.UiLocale, parent.ConsentAt, parent.ConsentVersion, parent.CreatedAt);
+        var account = new ExportedAccount(parent.Email, parent.UiLocale, parent.ConsentAt, parent.ConsentVersion, parent.GrownUpPinHash is not null, parent.CreatedAt);
         var exportedChildren = children
             .Select(child => new ExportedChild(
                 child.Id,
@@ -24,11 +24,14 @@ public static class AccountExportBuilder
                 child.VoiceViId,
                 child.AutoVoice,
                 child.PicturePinHash is not null,
+                child.DailyLimitMinutes,
                 child.CreatedAt,
                 LessonProgressFor(child.Id, rows.LessonProgress),
                 PlayDaysFor(child.Id, rows.PlayDays),
                 RewardsFor(child.Id, rows.Rewards),
-                LearningEventsFor(child.Id, rows.LearningEvents)))
+                LearningEventsFor(child.Id, rows.LearningEvents),
+                AccessPassesFor(child.Id, rows.AccessPasses),
+                DevicesFor(child.Id, rows.Devices)))
             .ToList();
 
         return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren);
@@ -43,6 +46,20 @@ public static class AccountExportBuilder
                 family.Max(row => row.CreatedAt),
                 family.Max(row => row.ExpiresAt)))
             .OrderBy(session => session.SignedInAt)
+            .ToList();
+
+    private static List<ExportedAccessPass> AccessPassesFor(Guid childId, IReadOnlyList<AccessPass> rows) =>
+        rows
+            .Where(row => row.ChildId == childId)
+            .OrderBy(row => row.CreatedAt)
+            .Select(row => new ExportedAccessPass(row.CreatedAt, row.EndsAt, row.EndedAt, row.RenewedOnDevice))
+            .ToList();
+
+    private static List<ExportedDevice> DevicesFor(Guid childId, IReadOnlyList<DeviceLink> rows) =>
+        rows
+            .Where(row => row.ChildId == childId)
+            .OrderBy(row => row.LinkedAt)
+            .Select(row => new ExportedDevice(row.DeviceKind, row.LinkedAt, row.LastSeenAt))
             .ToList();
 
     private static List<ExportedLearningEvent> LearningEventsFor(Guid childId, IReadOnlyList<LearningEventRow> rows) =>

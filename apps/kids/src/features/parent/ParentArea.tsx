@@ -72,7 +72,14 @@ export function ParentArea() {
           onAccountDeleted={() => navigate('/')}
         />
       ) : null}
-      {session.status === 'signedOut' ? <AuthScreen /> : null}
+      {session.status === 'signedOut' ? (
+        <div className="flex flex-col gap-6">
+          <AuthScreen />
+          <Button variant="ghost" onClick={() => navigate('/open')}>
+            {t('open.haveCode')}
+          </Button>
+        </div>
+      ) : null}
     </ScreenFrame>
   );
 }

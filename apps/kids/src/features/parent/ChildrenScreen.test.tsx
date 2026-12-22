@@ -7,6 +7,7 @@ import { deleteChild, listChildren } from './children-api';
 import { ChildrenScreen } from './ChildrenScreen';
 
 vi.mock('./children-api', () => ({ listChildren: vi.fn(), deleteChild: vi.fn() }));
+vi.mock('./access/ChildAccess', () => ({ ChildAccess: () => null }));
 vi.mock('../progress/active-child', () => ({ getActiveChildId: vi.fn(async () => 'child-1') }));
 vi.mock('../progress/clear-account-data', () => ({ clearChildLocalData: vi.fn() }));
 
