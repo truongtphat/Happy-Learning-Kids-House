@@ -40,6 +40,7 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - **Refactor safely:** green tests first → add characterization tests if coverage is missing → small steps → all tests green. Never mix refactors with behavior changes; never delete or weaken a test to pass CI.
 
 ## Working conventions
+- **Plan fully before executing:** a new plan or milestone is completely defined and approved before work starts. If a change affects remaining tasks, dependencies, timelines or deliverables, stop and update the whole affected plan first ([rule](docs/08-delivery/execution-model.md#planning-before-execution)).
 - Small, focused changes; one milestone task per branch: `feat/m2-lesson-player`, `fix/...`.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
 - TypeScript `strict`. C# nullable enabled, warnings as errors.
