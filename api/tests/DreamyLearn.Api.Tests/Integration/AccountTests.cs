@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Globalization;
+using DreamyLearn.Api.Features.Account;
+using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Children;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +39,29 @@ public sealed class AccountTests(PostgresApiFactory factory)
         var export = await ApiTestClient.ReadAsync<ExportResponse>(response);
         var child = Assert.Single(export.Children);
         Assert.Equal(ownerChild.Id, child.Id);
+    }
+
+    [Fact]
+    public async Task ExportHasTheConsentSessionsAndEveryLearningEvent()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        await ApiTestClient.SyncAsync(
+            parent,
+            child.Id,
+            since: null,
+            ApiTestClient.StartedEvent(ApiTestClient.PublishedLessonSlug, _baseTime),
+            ApiTestClient.CompletedEvent(ApiTestClient.PublishedLessonSlug, 3, _baseTime.AddMinutes(4)));
+
+        using var response = await parent.GetAsync("/account/export", TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var export = await ApiTestClient.ReadAsync<AccountExport>(response);
+        Assert.Equal(ConsentVersions.Current, export.Account.ConsentVersion);
+        Assert.Single(export.Sessions);
+        var events = Assert.Single(export.Children).LearningEvents;
+        Assert.Equal(["started", "completed"], events.Select(entry => entry.Type));
+        Assert.Equal(3, events[1].Details.GetProperty("stars").GetInt32());
     }
 
     [Fact]

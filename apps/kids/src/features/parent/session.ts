@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { getApiClient } from '../../shared/api/api-client';
 import { describeApiError, type ErrorNamespace } from '../../shared/api/error-codes';
 import { readProblemCodes } from '../../shared/api/problem';
+import { CONSENT_VERSION } from './consent-version';
 import { setAccessToken } from './session-token';
 
 export type SessionState = { status: 'unknown' } | { status: 'signedOut' } | { status: 'signedIn' };
@@ -51,7 +52,7 @@ export async function register(
   consent: boolean,
 ): Promise<SessionResult> {
   const { data, error, response } = await getApiClient().POST('/auth/register', {
-    body: { email, password, uiLocale, consent },
+    body: { email, password, uiLocale, consent, consentVersion: CONSENT_VERSION },
   });
   if (!data) return failure(response?.status ?? 0, error, 'account');
   return signIn(data.accessToken);

@@ -1,0 +1,74 @@
+import 'fake-indexeddb/auto';
+
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { getActiveChildId, setActiveChildId } from '../progress/active-child';
+import { progressDatabase } from '../progress/db';
+import { recordEvent } from '../progress/progress-store';
+import { LOCAL_CHILD_ID } from '../progress/progress-types';
+import { runSync } from '../sync/run-sync';
+import { logout } from './session';
+import { signOut } from './sign-out';
+
+vi.mock('../sync/run-sync', () => ({ runSync: vi.fn() }));
+vi.mock('./session', () => ({ logout: vi.fn() }));
+
+function recordStart() {
+  return recordEvent({ lessonId: 'l1', lessonVersion: 1, type: 'started', payload: {} });
+}
+
+beforeEach(async () => {
+  await progressDatabase.progressEvents.clear();
+  await progressDatabase.settings.clear();
+  await setActiveChildId('child-1');
+  vi.mocked(runSync).mockReset().mockResolvedValue('retryLater');
+  vi.mocked(logout).mockReset().mockResolvedValue(undefined);
+});
+
+describe('signOut', () => {
+  it('savesFirstThenRemovesTheChildrenFromTheDevice', async () => {
+    await recordStart();
+    vi.mocked(runSync).mockImplementation(async () => {
+      await progressDatabase.progressEvents.toCollection().modify({ syncedAt: 'now' });
+      return 'synced';
+    });
+
+    expect(await signOut()).toBe('signedOut');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(0);
+    expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
+    expect(logout).toHaveBeenCalledOnce();
+  });
+
+  it('keepsEverythingWhenProgressCouldNotBeSaved', async () => {
+    await recordStart();
+
+    expect(await signOut()).toBe('unsavedProgress');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(1);
+    expect(logout).not.toHaveBeenCalled();
+  });
+
+  it('discardsUnsavedProgressOnlyWhenAsked', async () => {
+    await recordStart();
+
+    expect(await signOut({ discardUnsaved: true })).toBe('signedOut');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(0);
+    expect(logout).toHaveBeenCalledOnce();
+  });
+
+  it('keepsTheProfileWithoutAnAccount', async () => {
+    await setActiveChildId(LOCAL_CHILD_ID);
+    await recordStart();
+
+    expect(await signOut()).toBe('signedOut');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(1);
+  });
+
+  it('finishesWhenTheServerCannotBeReached', async () => {
+    vi.mocked(logout).mockRejectedValue(new TypeError('offline'));
+    await expect(signOut()).resolves.toBe('signedOut');
+  });
+});

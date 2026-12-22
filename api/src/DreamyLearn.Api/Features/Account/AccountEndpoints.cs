@@ -76,13 +76,24 @@ public static class AccountEndpoints
             select new ChildRewardRow(earned.ChildId, reward.Slug, earned.EarnedAt))
             .ToListAsync(cancellationToken);
 
+        var learningEvents = await (
+            from progressEvent in db.ProgressEvents.AsNoTracking()
+            join lesson in db.Lessons.AsNoTracking() on progressEvent.LessonId equals lesson.Id
+            where childIds.Contains(progressEvent.ChildId)
+            select new LearningEventRow(progressEvent.ChildId, lesson.Slug, progressEvent))
+            .ToListAsync(cancellationToken);
+
+        var sessions = await db.RefreshTokens
+            .AsNoTracking()
+            .Where(token => token.ParentId == parentId && token.AccountKind == AccountKind.Parent)
+            .Select(token => new SessionRow(token.FamilyId, token.CreatedAt, token.ExpiresAt))
+            .ToListAsync(cancellationToken);
+
         var export = AccountExportBuilder.Build(
             DateTimeOffset.UtcNow,
             parent,
             children,
-            lessonProgress,
-            playDays,
-            rewards);
+            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions));
 
         response.Headers["Content-Disposition"] = "attachment; filename=\"dreamylearn-export.json\"";
         response.Headers["Cache-Control"] = "no-store";

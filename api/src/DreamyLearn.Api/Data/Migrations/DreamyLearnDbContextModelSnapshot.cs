@@ -490,6 +490,12 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("consent_at");
 
+                    b.Property<string>("ConsentVersion")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("consent_version");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");

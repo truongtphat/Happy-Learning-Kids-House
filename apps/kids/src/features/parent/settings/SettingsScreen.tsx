@@ -3,11 +3,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { changeLanguage, type Language, SUPPORTED_LANGUAGES } from '../../../shared/i18n/i18n';
-import { setActiveChildId } from '../../progress/active-child';
 import { clearAccountLocalData } from '../../progress/clear-account-data';
-import { LOCAL_CHILD_ID } from '../../progress/progress-types';
 import { getTimeLimitMinutes, setTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
 import type { ChildProfile } from '../children-api';
+import { PrivacyLink } from '../PrivacyLink';
 import { logout } from '../session';
 import { deleteAccount, exportAccount } from './account-api';
 import { downloadJson } from './download-json';
@@ -17,8 +16,6 @@ type SettingsScreenProps = { child?: ChildProfile; onAccountDeleted: () => void 
 type ExportStatus = 'idle' | 'done' | 'error';
 
 type DeleteStatus = 'idle' | 'wrongPassword' | 'error';
-
-const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL;
 
 export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps) {
   const { t, i18n } = useTranslation();
@@ -59,7 +56,6 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
     }
     try {
       await clearAccountLocalData();
-      await setActiveChildId(LOCAL_CHILD_ID);
     } catch {
       // The account is already gone on the server; a local storage error must not block sign-out.
     }
@@ -165,11 +161,7 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
         )}
       </section>
 
-      {PRIVACY_URL ? (
-        <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">
-          {t('settings.privacy')}
-        </a>
-      ) : null}
+      <PrivacyLink />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { saveDailyPlay } from '../daily-play/daily-play-storage';
 import { setAccessToken } from '../parent/session-token';
-import { setActiveChildId } from '../progress/active-child';
+import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
 import { recordEvent } from '../progress/progress-store';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
@@ -34,6 +34,8 @@ function stubClient(replies: Reply[]) {
 function emptyResponse(cursor = 'cursor-1', rejected: { id: string; reason: string }[] = []) {
   return { cursor, lessonProgress: [], rewards: [], rejected };
 }
+
+const tokenFor = (accountId: string) => `h.${btoa(JSON.stringify({ sub: accountId }))}.s`;
 
 function deps(client: ApiClient, restore = vi.fn(async () => undefined)): SyncDeps {
   return { client, now: () => new Date('2026-12-17T10:00:00.000Z'), restore };
@@ -141,6 +143,31 @@ describe('runSync', () => {
     const second = await progressDatabase.lessonProgress.toArray();
 
     expect(second).toEqual(first);
+  });
+
+  it('removesTheDeviceCopyOfAChildThisParentDeletedElsewhere', async () => {
+    setAccessToken(tokenFor('parent-1'));
+    const { client } = stubClient([{ status: 200, body: emptyResponse() }, { status: 404 }]);
+    await runSync(deps(client));
+    await queueEvent();
+
+    expect(await runSync(deps(client))).toBe('childMissing');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(0);
+    expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
+  });
+
+  it('keepsUnsentProgressOfAnotherParentsChild', async () => {
+    setAccessToken(tokenFor('parent-1'));
+    const { client } = stubClient([{ status: 200, body: emptyResponse() }, { status: 404 }]);
+    await runSync(deps(client));
+    await queueEvent();
+    setAccessToken(tokenFor('parent-2'));
+
+    expect(await runSync(deps(client))).toBe('childMissing');
+
+    expect(await pendingCount()).toBe(1);
+    expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
   });
 
   it('isSingleFlight', async () => {

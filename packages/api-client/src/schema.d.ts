@@ -508,6 +508,7 @@ export interface components {
             /** Format: date-time */
             exportedAt: string;
             account: components["schemas"]["ExportedAccount"];
+            sessions: components["schemas"]["ExportedSession"][];
             children: components["schemas"]["ExportedChild"][];
         };
         AuthResponse: {
@@ -592,6 +593,7 @@ export interface components {
             uiLocale: string;
             /** Format: date-time */
             consentAt: string;
+            consentVersion: string;
             /** Format: date-time */
             createdAt: string;
         };
@@ -603,6 +605,10 @@ export interface components {
             /** Format: int32 */
             birthYear: number | string;
             uiLocale: string;
+            /** Format: uuid */
+            voiceEnId: null | string;
+            /** Format: uuid */
+            voiceViId: null | string;
             autoVoice: boolean;
             hasPicturePin: boolean;
             /** Format: date-time */
@@ -610,6 +616,19 @@ export interface components {
             lessonProgress: components["schemas"]["ExportedLessonProgress"][];
             playDays: components["schemas"]["ExportedPlayDay"][];
             rewards: components["schemas"]["ExportedReward"][];
+            learningEvents: components["schemas"]["ExportedLearningEvent"][];
+        };
+        ExportedLearningEvent: {
+            lessonId: string;
+            /** Format: int32 */
+            lessonVersion: number | string;
+            activityId: null | string;
+            type: string;
+            details: components["schemas"]["JsonElement"];
+            /** Format: date-time */
+            occurredAt: string;
+            /** Format: date-time */
+            receivedAt: string;
         };
         ExportedLessonProgress: {
             lessonId: string;
@@ -630,6 +649,14 @@ export interface components {
             slug: string;
             /** Format: date-time */
             earnedAt: string;
+        };
+        ExportedSession: {
+            /** Format: date-time */
+            signedInAt: string;
+            /** Format: date-time */
+            lastUsedAt: string;
+            /** Format: date-time */
+            expiresAt: string;
         };
         HealthResponse: {
             status: string;
@@ -765,6 +792,7 @@ export interface components {
             password: null | string;
             uiLocale: null | string;
             consent: boolean;
+            consentVersion: null | string;
         };
         RejectedEvent: {
             /** Format: uuid */

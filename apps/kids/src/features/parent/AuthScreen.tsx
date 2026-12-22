@@ -2,6 +2,7 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { PrivacyLink } from './PrivacyLink';
 import { login, register } from './session';
 
 type AuthMode = 'login' | 'register';
@@ -77,15 +78,18 @@ export function AuthScreen() {
           {isRegister ? <span className="text-ink-soft">{t('account.passwordHint')}</span> : null}
         </label>
         {isRegister ? (
-          <label className="flex min-h-11 items-start gap-3">
-            <input
-              type="checkbox"
-              className="mt-1 size-5"
-              checked={consent}
-              onChange={(event) => setConsent(event.target.checked)}
-            />
-            <span>{t('account.consent')}</span>
-          </label>
+          <div className="flex flex-col gap-2">
+            <label className="flex min-h-11 items-start gap-3">
+              <input
+                type="checkbox"
+                className="mt-1 size-5"
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+              />
+              <span>{t('account.consent')}</span>
+            </label>
+            <PrivacyLink />
+          </div>
         ) : null}
         {errorKey ? (
           <p role="alert" className="text-retry">

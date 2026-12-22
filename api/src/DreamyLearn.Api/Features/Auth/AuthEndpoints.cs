@@ -80,6 +80,7 @@ public static class AuthEndpoints
             PasswordHash = string.Empty,
             UiLocale = request.UiLocale!,
             ConsentAt = now,
+            ConsentVersion = request.ConsentVersion!,
             CreatedAt = now,
         };
         parent.PasswordHash = passwordHasher.HashPassword(parent, request.Password!);
@@ -259,6 +260,7 @@ public static class AuthEndpoints
         PasswordHash = string.Empty,
         UiLocale = string.Empty,
         ConsentAt = DateTimeOffset.UnixEpoch,
+        ConsentVersion = string.Empty,
         CreatedAt = DateTimeOffset.UnixEpoch,
     };
 

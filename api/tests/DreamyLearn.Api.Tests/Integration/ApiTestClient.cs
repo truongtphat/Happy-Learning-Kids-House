@@ -26,7 +26,7 @@ public static class ApiTestClient
     public static string NewEmail() => $"{Guid.NewGuid():N}@example.com";
 
     public static object RegisterBody(string email) =>
-        new { email, password = Password, uiLocale = "en", consent = true };
+        new { email, password = Password, uiLocale = "en", consent = true, consentVersion = ConsentVersions.Current };
 
     public static object ChildBody(string nickname) => new
     {

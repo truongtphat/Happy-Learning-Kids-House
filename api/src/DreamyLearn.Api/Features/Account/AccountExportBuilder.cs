@@ -1,19 +1,18 @@
+using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 
 namespace DreamyLearn.Api.Features.Account;
 
 public static class AccountExportBuilder
 {
-    // Password and PIN hashes, refresh tokens and progress events are deliberately not mapped.
+    // Password, PIN and refresh token hashes are deliberately not mapped: they are secrets, not information.
     public static AccountExport Build(
         DateTimeOffset exportedAt,
         ParentAccount parent,
         IReadOnlyList<ChildProfile> children,
-        IReadOnlyList<LessonProgressRow> lessonProgress,
-        IReadOnlyList<ChildPlayDay> playDays,
-        IReadOnlyList<ChildRewardRow> rewards)
+        AccountExportRows rows)
     {
-        var account = new ExportedAccount(parent.Email, parent.UiLocale, parent.ConsentAt, parent.CreatedAt);
+        var account = new ExportedAccount(parent.Email, parent.UiLocale, parent.ConsentAt, parent.ConsentVersion, parent.CreatedAt);
         var exportedChildren = children
             .Select(child => new ExportedChild(
                 child.Id,
@@ -21,16 +20,44 @@ public static class AccountExportBuilder
                 child.AvatarId,
                 child.BirthYear,
                 child.UiLocale,
+                child.VoiceEnId,
+                child.VoiceViId,
                 child.AutoVoice,
                 child.PicturePinHash is not null,
                 child.CreatedAt,
-                LessonProgressFor(child.Id, lessonProgress),
-                PlayDaysFor(child.Id, playDays),
-                RewardsFor(child.Id, rewards)))
+                LessonProgressFor(child.Id, rows.LessonProgress),
+                PlayDaysFor(child.Id, rows.PlayDays),
+                RewardsFor(child.Id, rows.Rewards),
+                LearningEventsFor(child.Id, rows.LearningEvents)))
             .ToList();
 
-        return new AccountExport(exportedAt, account, exportedChildren);
+        return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren);
     }
+
+    // Each token refresh adds a row to the same family, so one family is one sign-in.
+    private static List<ExportedSession> SessionsFrom(IReadOnlyList<SessionRow> rows) =>
+        rows
+            .GroupBy(row => row.FamilyId)
+            .Select(family => new ExportedSession(
+                family.Min(row => row.CreatedAt),
+                family.Max(row => row.CreatedAt),
+                family.Max(row => row.ExpiresAt)))
+            .OrderBy(session => session.SignedInAt)
+            .ToList();
+
+    private static List<ExportedLearningEvent> LearningEventsFor(Guid childId, IReadOnlyList<LearningEventRow> rows) =>
+        rows
+            .Where(row => row.ChildId == childId)
+            .OrderBy(row => row.Event.OccurredAt)
+            .Select(row => new ExportedLearningEvent(
+                row.LessonSlug,
+                row.Event.LessonVersion,
+                row.Event.ActivityId,
+                JsonNamingPolicy.CamelCase.ConvertName(row.Event.Type.ToString()),
+                JsonElement.Parse(row.Event.PayloadJson),
+                row.Event.OccurredAt,
+                row.Event.ReceivedAt))
+            .ToList();
 
     private static List<ExportedLessonProgress> LessonProgressFor(Guid childId, IReadOnlyList<LessonProgressRow> rows) =>
         rows
