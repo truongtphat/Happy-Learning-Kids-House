@@ -12,6 +12,7 @@ using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Metrics;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Summary;
@@ -155,6 +156,7 @@ app.MapMediaEndpoints();
 app.MapTtsEndpoints();
 app.MapPackEndpoints();
 app.MapDraftingEndpoints();
+app.MapMetricsEndpoints();
 
 app.Run();
 return 0;

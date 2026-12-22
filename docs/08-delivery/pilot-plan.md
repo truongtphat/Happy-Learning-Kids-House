@@ -2,7 +2,7 @@
 category: delivery
 title: "M7 pilot plan, observation guide and parent feedback form"
 status: decided
-updated: 2026-12-21
+updated: 2026-12-22
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/roadmap-tasks.md
@@ -73,7 +73,20 @@ With 5–10 families each family is 10–20 % of the result, so read these as ro
 - Top five issues triaged into fix cards (M7-04).
 
 ## Usage metrics (M7-02)
-First-party, anonymous and aggregate only: lessons started and completed, activity retry counts, sessions per week, device class, load time. No child identity, no third-party SDK, no cross-site tracking ([policy](../05-policies/child-safety-and-privacy.md)). Parents are told in the privacy notice.
+First-party, anonymous and aggregate only: lessons started and completed, activity retry counts, sessions, device class, load time. No child identity, no third-party SDK, no cross-site tracking ([policy](../05-policies/child-safety-and-privacy.md)). Parents are told in the privacy notice.
+
+### Reading the numbers
+Run on the server's database. Counts are totals for all families together.
+
+```sql
+-- Totals per week
+SELECT date_trunc('week', day)::date AS week, name, bucket, device, sum(count) AS total
+FROM metric_counter GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4;
+
+-- Which activity types cause the most wrong answers
+SELECT bucket, sum(count) AS retries
+FROM metric_counter WHERE name = 'activity_retry' GROUP BY bucket ORDER BY retries DESC;
+```
 
 ## Output
 A findings list per family code, triaged by severity (blocks play, confusing, polish), then fix cards for M7-04. Record decisions in the decision log.

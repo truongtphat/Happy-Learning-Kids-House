@@ -36,4 +36,22 @@ public sealed class RateLimitingTests
         Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
         Assert.True(limited.Headers.Contains("Retry-After"));
     }
+
+    [Fact]
+    public async Task MetricsAreLimitedAfterTenRequests()
+    {
+        using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+        using var client = factory.CreateClient();
+        var emptyMetrics = new { counters = Array.Empty<object>() };
+
+        for (var attempt = 0; attempt < 10; attempt++)
+        {
+            using var allowed = await client.PostAsJsonAsync("/metrics", emptyMetrics, TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.BadRequest, allowed.StatusCode);
+        }
+
+        using var limited = await client.PostAsJsonAsync("/metrics", emptyMetrics, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+    }
 }

@@ -22,13 +22,25 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<ChildReward> ChildRewards => Set<ChildReward>();
     public DbSet<ChildPlayDay> ChildPlayDays => Set<ChildPlayDay>();
+    public DbSet<MetricCounter> MetricCounters => Set<MetricCounter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ConfigureAccounts(modelBuilder);
         ConfigureContent(modelBuilder);
         ConfigureProgress(modelBuilder);
+        ConfigureMetrics(modelBuilder);
     }
+
+    private static void ConfigureMetrics(ModelBuilder modelBuilder) =>
+        modelBuilder.Entity<MetricCounter>(entity =>
+        {
+            entity.ToTable("metric_counter");
+            entity.HasKey(counter => new { counter.Day, counter.Name, counter.Bucket, counter.Device });
+            entity.Property(counter => counter.Name).HasMaxLength(40);
+            entity.Property(counter => counter.Bucket).HasMaxLength(40);
+            entity.Property(counter => counter.Device).HasMaxLength(20);
+        });
 
     private static void ConfigureAccounts(ModelBuilder modelBuilder)
     {

@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
+import { countMetric } from '../metrics';
 import { recordCompletion, recordEvent } from '../progress';
 import { isTimeUpNow } from '../time-limit';
 import { LessonRun } from './LessonRun';
@@ -13,6 +14,8 @@ vi.mock('../progress', () => ({
   recordEvent: vi.fn(async () => ({})),
   recordCompletion: vi.fn(async () => ({})),
 }));
+
+vi.mock('../metrics', () => ({ countMetric: vi.fn() }));
 
 vi.mock('../time-limit', () => ({ isTimeUpNow: vi.fn(async () => false) }));
 
@@ -76,6 +79,26 @@ describe('LessonRun progress recording', () => {
     await answerAndCheck();
     expect(recordEvent).not.toHaveBeenCalled();
     expect(recordCompletion).not.toHaveBeenCalled();
+    expect(countMetric).not.toHaveBeenCalled();
+  });
+
+  it('counts the start, wrong answers and the completion', async () => {
+    renderRun();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    const wrongChoice = screen
+      .getAllByRole('button')
+      .find((button) => /^[AC-Z]$/.test(button.textContent?.trim() ?? ''));
+    await userEvent.click(wrongChoice!);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await vi.waitFor(() =>
+      expect(vi.mocked(countMetric).mock.calls.map(([metric]) => metric)).toEqual([
+        { name: 'lesson_start' },
+        { name: 'activity_retry', bucket: 'tap-choice' },
+        { name: 'lesson_complete' },
+      ]),
+    );
   });
 
   it('goesToTimeUpScreenOnNextWhenTimeIsUp', async () => {

@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-21
+updated: 2026-12-22
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -72,3 +72,4 @@ Newest first. Each entry: date, decision, why, and where the details live.
 | 2026-12-18 | The parent landing page is a separate static app `apps/landing` (own Cloudflare Pages project), not a route in the kids app | Zero impact on the kids app's 150 KB JS budget; marketing text stays out of the child area | [M6 spec](../01-product/m6-parent-area-spec.md) |
 | 2026-12-18 | Rewards are four original stickers earned at simple star/lesson milestones (`first-lesson`, `five-lessons`, `ten-lessons`, `three-stars`), granted during sync and never revoked | Kind motivation with no streaks, timers or leaderboards | [M6 spec](../01-product/m6-parent-area-spec.md) |
 | 2026-12-21 | M7 pilot plan approved as written (5–10 invited families, "without help" defined, consent records kept outside the repo, success criteria are rough signals) | Review fixes were applied and the user approved the plan; preconditions (privacy lawyer review, VI review, deploy, real-device pass) still gate the first invite | [pilot plan](../08-delivery/pilot-plan.md) |
+| 2026-12-22 | Pilot usage metrics (M7-02) are always on, include load time, are read with SQL (no admin screen) and are kept 400 days | They are anonymous totals with no link to an account, child or device; real-device load times cannot come from e2e; 5–10 families do not need a screen. The lawyer review confirms "always on" | [M7-02](../08-delivery/tasks/m7/m7-02-usage-metrics.md) |
