@@ -4,7 +4,7 @@ Removes only things that are safe to lose:
   - agent worktrees whose branch is merged into HEAD and that have no uncommitted changes
   - merged temporary branches: worktree-agent-*, tmp/*
   - build and test artifacts: coverage/, playwright-report/, test-results/, TestResults/, dev-dist/, *.log
-Never touches: node_modules, .env, source files, unmerged branches, dirty worktrees, docs,
+Never touches: node_modules, .local, .env, source files, unmerged branches, dirty worktrees, docs,
 or worktrees whose branch has no commits of its own (they may belong to a just-started agent).
 Run it only when no sub-agents are running (milestone review).
 """
@@ -17,8 +17,9 @@ sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 
 ROOT = Path(__file__).resolve().parents[4]
 TEMP_BRANCH_PREFIXES = ("worktree-agent-", "tmp/")
+AGENT_WORKTREES = ROOT / ".claude" / "worktrees"
 ARTIFACT_DIRS = {"coverage", "playwright-report", "test-results", "TestResults", "dev-dist"}
-SKIP_DIRS = {"node_modules", ".git", ".claude"}
+SKIP_DIRS = {"node_modules", ".git", ".claude", ".local"}  # .local: the user's own files (browser profile, art sources)
 
 
 def git(*args):
@@ -69,7 +70,9 @@ def main():
         branch = worktree.get("branch", "(detached)")
         dirty = git("-C", str(worktree["path"]), "status", "--porcelain")[1] if worktree["path"].exists() else ""
         no_own_commits = git("rev-parse", branch)[1] == git("rev-parse", "HEAD")[1]
-        if no_own_commits:
+        if AGENT_WORKTREES not in worktree["path"].resolve().parents:
+            kept.append(f"worktree {worktree['path'].name} ({branch}): not an agent worktree, remove it by hand")
+        elif no_own_commits:
             kept.append(f"worktree {worktree['path'].name} ({branch}): no commits yet (agent may be running)")
         elif branch != "(detached)" and is_merged(branch) and not dirty:
             actions.append(("worktree", worktree["path"], branch))
@@ -108,7 +111,7 @@ def main():
     if apply:
         git("worktree", "prune")
         registered = {w["path"].resolve() for w in find_worktrees()}
-        worktree_root = ROOT / ".claude" / "worktrees"
+        worktree_root = AGENT_WORKTREES
         for leftover in worktree_root.glob("agent-*") if worktree_root.exists() else []:
             if leftover.resolve() not in registered:
                 remove_tree(leftover)

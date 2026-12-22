@@ -2,8 +2,10 @@ import type { Choice } from '@dreamylearn/lesson-schema';
 import { ChoiceTile, type ChoiceTileState } from '@dreamylearn/ui';
 
 import type { Language } from '../../../shared/i18n/i18n';
+import { gridColumns } from './grid-columns';
 import { itemName } from './item-name';
 import { ItemPicture } from './ItemPicture';
+import { hasLargeLabels } from './large-labels';
 
 export type ChoiceGridProps = {
   choices: Choice[];
@@ -14,9 +16,6 @@ export type ChoiceGridProps = {
   assetUrl: (file: string) => string;
   stateLabels: { correct: string; retry: string };
 };
-
-// One row on tablet and desktop, 2 × 2 on phone.
-const COLUMNS = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' } as const;
 
 function tileState(isSelected: boolean, result: ChoiceGridProps['result']): ChoiceTileState {
   if (!isSelected) return 'idle';
@@ -34,15 +33,17 @@ export function ChoiceGrid({
   assetUrl,
   stateLabels,
 }: ChoiceGridProps) {
-  const columns = COLUMNS[choices.length as 2 | 3 | 4] ?? 'md:grid-cols-4';
+  const large = hasLargeLabels(choices, language);
   return (
-    <div className={`grid grid-cols-2 gap-4 ${columns}`}>
+    <div className={`grid gap-3 md:gap-5 ${gridColumns(choices, language)}`}>
       {choices.map((choice) => {
         const isSelected = choice.id === selectedId;
         const hasPicture = Boolean(choice.image || choice.symbol);
         return (
           <ChoiceTile
             key={choice.id}
+            fill
+            large={large}
             label={itemName(choice, language)}
             labelHidden={choice.hideLabel}
             icon={

@@ -30,7 +30,9 @@ describe('ChoiceTile', () => {
     unmount();
 
     render(<ChoiceTile label="6" state="retry" />);
-    expect(screen.getByRole('button', { name: '6' })).toHaveTextContent('↻');
+    expect(
+      screen.getByRole('button', { name: '6' }).querySelector('[data-icon="again"]'),
+    ).not.toBeNull();
   });
 
   it('a hidden label is still the accessible name', () => {

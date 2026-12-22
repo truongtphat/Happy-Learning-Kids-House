@@ -28,6 +28,7 @@ export function PicturePin({ title, onConfirm, errorMessage }: PicturePinProps) 
       <div className="grid grid-cols-4 gap-3">
         {PICTURE_IDS.map((picture) => (
           <ChoiceTile
+            fill
             key={picture}
             label={t(`pin.pictures.${picture}`)}
             icon={<span className="text-4xl">{PICTURE_EMOJI[picture]}</span>}

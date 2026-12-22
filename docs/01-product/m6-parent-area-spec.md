@@ -29,7 +29,7 @@ Four original stickers, earned automatically during `/sync`, never taken back, n
 | `ten-lessons` | 10 completed lessons |
 | `three-stars` | any lesson has 3 best stars |
 
-Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.webp`) and `child_reward`. The sticker pictures are user art (card M6-14); until they exist the page shows a star.
+Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.webp`) and `child_reward`. The sticker pictures will be Nunu poses (M9-04, instead of the dropped M6-14); until they exist the page shows a star.
 
 ## Parent dashboard
 `GET /children/{id}/summary` (own children only):

@@ -53,7 +53,8 @@ describe('DragMatchView', () => {
     const user = userEvent.setup();
     const { container, props } = renderView({ answer: { p1: 'p2' } });
 
-    expect(itemButton(container, 'p1')).toBeNull();
+    // It keeps its spot, but can't be placed twice.
+    expect(itemButton(container, 'p1')).toBeDisabled();
     const filledTarget = screen.getByRole('button', { name: 'cat, on dog' });
     await user.click(filledTarget);
     expect(props.onAnswerChange).toHaveBeenCalledWith({});
@@ -77,6 +78,20 @@ describe('DragMatchView', () => {
 
     expect(props.onAnswerChange).toHaveBeenCalledWith({ p1: 'p2' });
     vi.restoreAllMocks();
+  });
+
+  it('marks only the wrong places', () => {
+    const base = activity.pairs[0]!;
+    const three = { ...activity, pairs: [...activity.pairs, { ...base, id: 'p3' }] };
+    const { container } = renderView({
+      activity: three,
+      answer: { p1: 'p2', p2: 'p1', p3: 'p3' },
+      result: 'retry',
+    });
+    const isMarked = (id: string) =>
+      targetButton(container, id)?.querySelector('[data-icon="again"]') !== null;
+    expect(['p1', 'p2', 'p3'].map(isMarked)).toEqual([true, true, false]);
+    expect(targetButton(container, 'p1')).toHaveAccessibleName(/Try again/);
   });
 
   it('locked after a correct answer', () => {

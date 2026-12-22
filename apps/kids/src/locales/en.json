@@ -11,8 +11,8 @@
     "retry": "Try again"
   },
   "nav": {
-    "home": "Home",
-    "back": "Back"
+    "back": "Back",
+    "map": "Map"
   },
   "map": {
     "title": "Your world",
@@ -53,7 +53,11 @@
     "loading": "Getting your lesson ready…",
     "loadError": "We couldn't open this lesson. Let's go back to the map.",
     "nunuHappy": "Nunu is happy",
-    "nunuThinking": "Nunu is thinking"
+    "nunuCheering": "Nunu is cheering you on",
+    "leaveTitle": "Leave the lesson?",
+    "leaveText": "You can play it again any time.",
+    "stay": "Keep playing",
+    "leave": "Leave"
   },
   "activities": {
     "caption": "You hear: {{text}}",
@@ -69,7 +73,8 @@
     "stars_one": "{{count}} of {{max}} stars",
     "stars_other": "{{count}} of {{max}} stars",
     "continue": "Back to the island",
-    "nunuLabel": "Nunu is clapping"
+    "nunuLabel": "Nunu is clapping",
+    "nextLesson": "Next lesson"
   },
   "break": {
     "title": "Let's rest our eyes!",

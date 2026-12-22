@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-21
+updated: 2026-12-22
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -53,6 +53,8 @@ The child is the **explorer** (their own avatar), and Nunu is their **companion*
 
 ### Pose set
 Wave · point · clap/jump · thinking · encouraging thumbs-up ("try again") · sleeping (loading screen)
+
+The same poses are used as the four stickers ([decision log](../06-decisions/decision-log.md)).
 
 ## Art production
 AI-generated + manual cleanup for the MVP; hire an illustrator or 3D artist when there is budget or an investor. Keep a log of the prompts and tools used for every published image. Lesson pictures have helper tools and a prompt log (`content/art/prompt-log.jsonl`): see the [art README](../../content/art/README.md) and the [decision log](../06-decisions/decision-log.md).

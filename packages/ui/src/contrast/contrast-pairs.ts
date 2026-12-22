@@ -31,6 +31,8 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   text('ink', 'reward'),
   text('ink', 'success-soft'),
   text('ink', 'retry-soft'),
+  nonText('white', 'success'),
+  nonText('white', 'retry'),
   nonText('success', 'paper'),
   nonText('success', 'card'),
   nonText('retry', 'paper'),

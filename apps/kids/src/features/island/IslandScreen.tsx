@@ -5,7 +5,7 @@ import {
   islandLessons,
   type LessonRef,
 } from '@dreamylearn/lesson-schema';
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
@@ -43,12 +43,7 @@ export function IslandScreen() {
   }, [progressReady, catalogValue, liveIsland, next, uiLanguage]);
 
   const backTopBar = (
-    <TopBar
-      backLabel={t('nav.back')}
-      onBack={() => navigate(-1)}
-      homeLabel={t('nav.home')}
-      onHome={() => navigate('/map')}
-    />
+    <TopBar backLabel={t('nav.map')} backIcon="map" onBack={() => navigate('/map')} />
   );
 
   if (catalog.status === 'loading') {
@@ -60,7 +55,7 @@ export function IslandScreen() {
       <ScreenFrame topBar={backTopBar}>
         <p className="text-xl md:text-2xl">{t('island.notFound')}</p>
         <div className="flex justify-center">
-          <Button size="lg" icon="←" onClick={() => navigate('/map')}>
+          <Button size="lg" icon={<Icon name="map" />} onClick={() => navigate('/map')}>
             {t('common.backToMap')}
           </Button>
         </div>
@@ -73,15 +68,18 @@ export function IslandScreen() {
       topBar={
         <TopBar
           title={t(`islands.${liveIsland.id}`)}
-          backLabel={t('nav.back')}
-          onBack={() => navigate(-1)}
-          homeLabel={t('nav.home')}
-          onHome={() => navigate('/map')}
+          backLabel={t('nav.map')}
+          backIcon="map"
+          onBack={() => navigate('/map')}
         />
       }
       actionBar={
         next ? (
-          <Button size="lg" icon="▶" onClick={() => navigate(`/lesson/${next.lessonId}`)}>
+          <Button
+            size="lg"
+            icon={<Icon name="play" />}
+            onClick={() => navigate(`/lesson/${next.lessonId}`)}
+          >
             {t('island.play')}
           </Button>
         ) : null

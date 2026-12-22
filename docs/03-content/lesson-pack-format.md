@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -69,7 +69,7 @@ New content means new data, not new code. Add a template only when a lesson trul
 ## Template fields (schema v1)
 Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
 
-An **item** (a choice, a drag item or target, a sequence item, the counted object) has a `label` (plain text for target content such as "B", or `{en, vi}`), plus an optional `image` (a file in the pack) or `symbol` (one emoji, for seed content without art). The label is the accessible name; `hideLabel: true` shows only the picture.
+An **item** (a choice, a drag item or target, a sequence item, the counted object) has a `label` (plain text for target content such as "B", or `{en, vi}`), plus an optional `image` (a file in the pack) or `symbol` (one emoji, or a group to count such as `🍎🍎`; a space starts a new line: `🐟 🐟🐟🐟`; for seed content without art). The label is the accessible name; `hideLabel: true` shows only the picture.
 
 | Type | Extra fields | Answer is right when |
 |---|---|---|

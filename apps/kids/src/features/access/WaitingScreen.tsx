@@ -1,9 +1,9 @@
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
+import { NunuPicture } from '../../shared/ui/NunuPicture';
 import { getAccessState } from './access-store';
 
 const CHECK_EVERY_MS = 60_000;
@@ -43,10 +43,10 @@ export function WaitingScreen() {
   return (
     <ScreenFrame topBar={<TopBar />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-        <ArtPlaceholder label={t('waiting.nunuLabel')} className="h-32 w-32" />
+        <NunuPicture pose="stand" label={t('waiting.nunuLabel')} className="h-48 w-auto" />
         <h2 className="font-heading text-3xl">{t('waiting.title')}</h2>
         <p className="text-xl">{t('waiting.message')}</p>
-        <Button size="lg" icon="👋" onClick={() => navigate('/renew')}>
+        <Button size="lg" icon={<Icon name="adult" />} onClick={() => navigate('/renew')}>
           {t('waiting.grownUp')}
         </Button>
       </div>

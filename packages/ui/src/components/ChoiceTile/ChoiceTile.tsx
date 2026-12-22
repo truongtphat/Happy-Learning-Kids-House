@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Icon } from '../Icon/Icon';
+
 export type ChoiceTileState = 'idle' | 'selected' | 'correct' | 'retry';
 
 export type ChoiceTileProps = {
@@ -10,6 +12,10 @@ export type ChoiceTileProps = {
   stateLabel?: string;
   onSelect?: () => void;
   disabled?: boolean;
+  /** In a grid the columns set the width, so four short answers fit on a phone. */
+  fill?: boolean;
+  /** Letters and numbers are the answer itself. In a set, give every tile the same value. */
+  large?: boolean;
 };
 
 const STATE_CLASSES = {
@@ -19,7 +25,14 @@ const STATE_CLASSES = {
   retry: 'border-retry bg-retry-soft',
 } as const;
 
-const STATE_MARKS = { idle: null, selected: null, correct: '✓', retry: '↻' } as const;
+const STATE_MARKS = {
+  idle: null,
+  selected: null,
+  correct: { icon: 'check', color: 'bg-success' },
+  retry: { icon: 'again', color: 'bg-retry' },
+} as const;
+
+const LARGE_LABEL_LENGTH = 3;
 
 export function ChoiceTile({
   label,
@@ -29,6 +42,8 @@ export function ChoiceTile({
   stateLabel,
   onSelect,
   disabled = false,
+  fill = false,
+  large = !icon && label.length <= LARGE_LABEL_LENGTH,
 }: ChoiceTileProps) {
   const mark = STATE_MARKS[state];
   return (
@@ -37,12 +52,20 @@ export function ChoiceTile({
       aria-pressed={state === 'selected'}
       disabled={disabled}
       onClick={onSelect}
-      className={`flex min-h-24 min-w-24 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border-4 p-4 font-heading text-3xl text-ink transition-transform active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${STATE_CLASSES[state]}`}
+      className={`relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-3xl border-3 border-b-[7px] p-2 text-center font-heading leading-tight text-ink transition-transform active:translate-y-[3px] motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-3 ${
+        fill ? 'min-w-14' : 'min-w-24'
+      } ${large ? 'text-[clamp(2.375rem,min(10cqw,16cqh),4.5rem)]' : 'text-[clamp(1.25rem,4cqw,1.875rem)]'} ${STATE_CLASSES[state]}`}
     >
       {icon ? <span aria-hidden="true">{icon}</span> : null}
-      <span className={labelHidden ? 'sr-only' : undefined}>{label}</span>
-      {mark ? <span aria-hidden="true">{mark}</span> : null}
-      {mark && stateLabel ? <span className="sr-only">{stateLabel}</span> : null}
+      <span className={labelHidden ? 'sr-only' : 'max-w-full break-words'}>{label}</span>
+      {mark ? (
+        <span
+          className={`absolute -right-2 -top-2 grid size-9 place-items-center rounded-full text-white md:size-10 ${mark.color}`}
+        >
+          <Icon name={mark.icon} />
+          {stateLabel ? <span className="sr-only">{stateLabel}</span> : null}
+        </span>
+      ) : null}
     </button>
   );
 }

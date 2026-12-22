@@ -19,6 +19,7 @@ export async function solveActivity(
   page: Page,
   activity: Activity,
   language: 'en' | 'vi' = 'en',
+  beforeCheck: () => Promise<void> = async () => undefined,
 ): Promise<void> {
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   switch (activity.type) {
@@ -41,6 +42,7 @@ export async function solveActivity(
       }
       break;
   }
+  await beforeCheck();
   await button(language === 'vi' ? 'Kiểm tra' : 'Check').click();
   await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
 }

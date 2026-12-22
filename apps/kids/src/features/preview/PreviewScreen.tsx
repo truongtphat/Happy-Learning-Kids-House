@@ -36,17 +36,17 @@ export function PreviewScreen() {
 
   const { pack } = preview;
   return (
-    <>
-      <p role="note" className="bg-surface-muted p-2 text-center text-lg text-ink-soft">
-        {t('preview.banner')}
-      </p>
-      <LessonRun
-        key={pack.lessonId}
-        lessonRef={{ lessonId: pack.lessonId, version: 1, title: pack.objective }}
-        pack={pack}
-        onExit={() => window.close()}
-        persistProgress={false}
-      />
-    </>
+    <LessonRun
+      key={pack.lessonId}
+      lessonRef={{ lessonId: pack.lessonId, version: 1, title: pack.objective }}
+      pack={pack}
+      onExit={() => window.close()}
+      persistProgress={false}
+      banner={
+        <p role="note" className="bg-surface-muted p-2 text-center text-lg text-ink-soft">
+          {t('preview.banner')}
+        </p>
+      }
+    />
   );
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamyLearn redesign review</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); background: #dfe4e3; font-size: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 18px; background: var(--card); border-bottom: 1px solid var(--border); }
+h1 { font: 600 20px/1.2 var(--heading); margin-right: auto; }
+.seg { display: flex; background: var(--muted); border-radius: 12px; padding: 3px; }
+.seg button { min-height: 40px; padding: 0 14px; border-radius: 10px; font-weight: 700; }
+.seg button[aria-pressed='true'] { background: var(--card); box-shadow: var(--lift); }
+header a { color: var(--ink); font-weight: 700; }
+#stage { overflow: auto; display: grid; place-items: center; padding: 18px; }
+#frame { border: 0; background: var(--paper); border-radius: 22px; box-shadow: 0 0 0 10px var(--ink), var(--float); transform-origin: 0 0; }
+#box { overflow: visible; }
+#before { background: var(--paper); padding: 24px; border-radius: 20px; max-width: 1240px; display: grid; gap: 28px; }
+#before h2 { font: 600 22px/1.2 var(--heading); margin-bottom: 8px; } #before img { width: 100%; border-radius: 12px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DreamyLearn redesign</h1>
+  <div class="seg" id="views"><button data-view="kids">Kids app</button><button data-view="studio">Studio</button><button data-view="before">Before</button></div>
+  <div class="seg" id="sizes"><button data-size="390x844">Phone</button><button data-size="820x1180">iPad upright</button><button data-size="1180x820">iPad</button><button data-size="1440x900">Computer</button></div>
+  <a id="open" target="_blank" rel="noopener">Open full screen</a>
+</header>
+<div id="stage"><div id="box"><iframe id="frame" title="Prototype"></iframe></div>
+  <div id="before" hidden><section><h2>Kids app today, iPad</h2><img src="before/kids-tablet.webp" alt="Six current kids app screens on an iPad"></section><section><h2>Kids app today, phone</h2><img src="before/kids-phone.webp" alt="Six current kids app screens on a phone"></section><section><h2>Studio today</h2><img src="before/studio.webp" alt="Six current Studio screens"></section></div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const size = { kids: '1180x820', studio: '1440x900' };
+let view = 'kids';
+function fit() {
+  if (view === 'before') return;
+  const [w, h] = size[view].split('x').map(Number);
+  const scale = Math.min(1, ($('stage').clientWidth - 56) / w, ($('stage').clientHeight - 56) / h);
+  $('frame').style.cssText = `width:${w}px;height:${h}px;transform:scale(${scale})`;
+  $('box').style.cssText = `width:${w * scale}px;height:${h * scale}px`;
+}
+function show() {
+  const before = view === 'before';
+  $('box').hidden = $('sizes').hidden = $('open').hidden = before;
+  $('before').hidden = !before;
+  if (!before && !$('frame').src.endsWith(`${view}.html`)) $('frame').src = `${view}.html`;
+  if (!before) $('open').href = `${view}.html`;
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+  document.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.size === size[view]));
+  fit();
+}
+document.addEventListener('click', ({ target }) => {
+  if (target.dataset.view) view = target.dataset.view; else if (target.dataset.size) size[view] = target.dataset.size; else return;
+  show();
+});
+addEventListener('resize', fit);
+show();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 
+import { expectFitsEveryScreen } from './lesson-layout';
 import { openForChild } from './open-child';
 import { readSeedLesson, solveActivity } from './solve';
 
@@ -72,7 +73,9 @@ test.describe('every catalog lesson', () => {
         await page.goto(`/lesson/${lessonId}`);
 
         for (const activity of readSeedLesson(lessonId).activities) {
-          await solveActivity(page, activity, language);
+          const checkLayout = () => expectFitsEveryScreen(page, `${lessonId} ${activity.id}`);
+          await checkLayout();
+          await solveActivity(page, activity, language, checkLayout);
         }
 
         await expect(

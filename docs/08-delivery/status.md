@@ -30,8 +30,9 @@ related:
 | M3 API, accounts, sync, deploy | 🚧 waves 1–3 built (gates M3-TA, M3-TB green); api-client generated (M3-06) |
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
-| M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
+| M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
+| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 is built on `milestone/m8`, gate and security review passed; the milestone review (M8-09) waits for the user |
 
 ## Next steps (in order)
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
@@ -40,12 +41,17 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- **M8-09:** confirm that two lessons play well on a real phone or tablet, and merge the M8 pull request. Then M9 starts with M9-01.
+- [Redesign](../02-brand/redesign-plan.md), needed before M10: may the Studio show the kids app's `/preview` page inside the editor (needed for M10)?
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
-- M3-10 accounts, sticker art (M6-14), privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
+- M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (M8 review, agent part): README lesson recording, a fix for uneven answer sizes, a safer `cleanup.py` and all M9 cards are done ([M8-09](tasks/m8/m8-09-milestone-review.md)). The user approved the texts and the M9 plan.
+- 2026-12-22 (M8 built): the new lesson screen, five activities and lesson end are done; M8-TA and M8-08 passed (reports in the cards). In lesson content, a space inside a `symbol` now starts a new line of the group.
+- 2026-12-22 (redesign): the user approved the [prototype](../02-brand/redesign-prototype/index.html) and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.
 - 2026-12-22 (map stars, renewal): choosing a child now starts a sync at once (before, nothing did), the map and islands refresh when it brings progress, and a PIN renewal made during a running sync is sent right after it. M7-01: the plan was already approved; its Vietnamese parent form is now drafted.
 - 2026-12-22 (child-access test): `e2e-stack/child-access.spec.ts` sometimes failed because it left the page before the app had saved the sync reply; it now waits for the save.
 - 2026-12-22 (Gemini art tool): `gemini-art` was run against the live site and fixed on `fix/gemini-art` (sign-in check, upload item, stuck tabs, reading the picture, `--out`). `--attach` now uses the Chrome that is already open. Proven live in one uninterrupted run (`ear`, review folder only). The prompt now says the attached picture is a style reference only; the art clean-up also removes specks, copes with an uneven white background and no longer crops tall or wide pictures. Sending the same prompt and reference twice returned an identical picture once (cause unconfirmed): change the prompt to get a new one. The `question` picture was replaced with the result. Still open: check Google's terms before relying on it for published art.

@@ -1,4 +1,4 @@
-import { Button, IslandCard, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, IslandCard, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
@@ -24,7 +24,11 @@ export function WorldMapScreen() {
         <TopBar
           title={t('map.title')}
           end={
-            <Button variant="ghost" icon="⭐" onClick={() => navigate('/rewards')}>
+            <Button
+              variant="ghost"
+              icon={<Icon name="star" className="text-reward" />}
+              onClick={() => navigate('/rewards')}
+            >
               {t('rewards.open')}
             </Button>
           }
@@ -42,7 +46,7 @@ export function WorldMapScreen() {
         <>
           <p className="text-center text-xl">{t('map.loadError')}</p>
           <div className="flex justify-center">
-            <Button variant="secondary" icon="↻" onClick={catalog.reload}>
+            <Button variant="secondary" icon={<Icon name="again" />} onClick={catalog.reload}>
               {t('common.retry')}
             </Button>
           </div>
