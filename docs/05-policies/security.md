@@ -39,7 +39,7 @@ related:
 | **Authorization** | Every endpoint checks ownership: a parent can only reach their own children's data. Staff roles are checked server-side. Deny by default |
 | **Input** | Validate every request (schema/validators) and every lesson pack (`lesson-schema`). Parameterized queries only (EF Core) |
 | **Output** | No `dangerouslySetInnerHTML` with user or CMS content. Escape everything |
-| **HTTP** | HTTPS only (Cloudflare). Headers: CSP (no inline scripts, no third-party origins), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`. CORS restricted to our own origins |
+| **HTTP** | HTTPS only (Cloudflare). Headers: CSP (no inline scripts, no third-party origins), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'` (from M10 the kids `/preview` page alone allows the Studio's origin). CORS restricted to our own origins |
 | **Uploads (CMS)** | Allowed types and size limits; re-encode images and audio; store on R2 with random keys; never execute or serve uploads as HTML |
 | **AI features** | LLM output is untrusted: schema-validated and human-reviewed before publishing. Never send child data to an LLM |
 | **Errors and logs** | No stack traces to clients. Never log passwords, tokens or child data beyond IDs |

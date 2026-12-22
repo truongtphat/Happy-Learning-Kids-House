@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M10)"
 status: living
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -243,7 +243,7 @@ All cards are written and approved by the user (2026-12-22); building starts aft
 | M9-08 | Milestone review, then plan M10 | 6 | M9-07 | M | [card](tasks/m9/m9-08-milestone-review.md) |
 
 ## M10: Redesign: Studio
-Needs the user's answer on showing `/preview` inside the editor ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). Cards are written at the M9 milestone review.
+The editor may show the kids app's `/preview` page, for the Studio's address only ([choice 5](../02-brand/redesign-plan.md#4-rule-changes), approved 2026-12-23). Cards are written at the M9 milestone review.
 
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|

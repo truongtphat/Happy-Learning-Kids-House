@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-23 | **The Studio, and only the Studio, may show the kids app's `/preview` page inside the lesson editor.** Every other kids page stays blocked from being embedded. Built in M10 and checked in its security review | Authors see the lesson as a child does while they edit; approved by the user (choice 5 of the redesign) | [Redesign plan](../02-brand/redesign-plan.md#4-rule-changes) |
 | 2026-12-22 | **A new sticker is shown as soon as the lesson ends**, worked out on the device with the server's four rules. The server keeps its own record at sync; both lists are joined and nothing is taken back. The M9 plan is approved with it | A child should see the reward when it is earned, also offline | [M9-04](../08-delivery/tasks/m9/m9-04-stickers.md) |
 | 2026-12-22 | **Redesign of the kids app and the Studio approved** from the prototype: the art becomes the interface in the kids app, lessons stay plain, the Studio opens on what needs doing. It is built as M8 (lesson), M9 (kids world and parent area) and M10 (Studio) | The user reviewed the prototype. Nunu was still a grey box, the map could not be tapped, and an answer could be cut off on phones | [Redesign plan](../02-brand/redesign-plan.md) |
 | 2026-12-22 | Rules changed by the redesign: art may fill the screen on welcome, map, island and lesson end, never in a lesson; one way back per screen instead of Home and Back; no bottom navigation on phones; Nunu poses are the four stickers, so separate sticker art (M6-14) is dropped | Choosing is the moment for atmosphere, learning is not; from an island, Home and Back lead to the same place; a child has only two places to go | [UX/UI guidelines](../02-brand/ux-ui-guidelines.md), [colors](../02-brand/color-and-eye-comfort.md) |

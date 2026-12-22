@@ -34,4 +34,6 @@ In progress. Done on 2026-12-23:
 - **Rules and skills:** the rules check is clean and no skill needed a change. README recordings have now been made by hand three times: a candidate for a skill (backlog in [skills](../../../07-engineering/skills.md)).
 - **Cleanup:** test reports removed. The worktree `dreamylearn-gemini-art` is the user's and stays.
 
-Still open, for the user: try the new screens on a real phone or tablet and approve the Vietnamese texts (step 1), merge the pull request, and answer choice 5 (step 4).
+Still open, for the user: try the new screens on a real phone or tablet and approve the Vietnamese texts (step 1), and merge the pull request.
+
+Choice 5 was approved on 2026-12-23. The M10 cards (step 4) are not written yet.

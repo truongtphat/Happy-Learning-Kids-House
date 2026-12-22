@@ -2,7 +2,7 @@
 category: brand
 title: "Redesign plan: kids app and Studio"
 status: in-progress
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 02-brand/ux-ui-guidelines.md
   - 02-brand/color-and-eye-comfort.md
@@ -12,7 +12,7 @@ related:
 
 # Redesign plan: kids app and Studio
 
-**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 is still open; only M10 needs it. M8 is done (PR #34); M9 is being built.
+**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 is done (PR #34); M9 is being built.
 
 **Prototype:** open [redesign-prototype/index.html](redesign-prototype/index.html) in a browser (no server; run `pnpm install` once for the fonts). It switches between the kids app, the Studio, screen sizes and pictures of today's screens. All 26 lessons can be played in EN and VI.
 
@@ -56,7 +56,7 @@ The color tokens, fonts and stack do not change.
 | Studio media and voices | Picture grid with drop area; listen to a voice from the list |
 
 ## 4. Rule changes
-1–4 are approved ([decision log](../06-decisions/decision-log.md)). **5 is open.**
+All five are approved ([decision log](../06-decisions/decision-log.md)); 5 is built in M10.
 
 | # | Proposal | Today's rule | Why |
 |---|---|---|---|

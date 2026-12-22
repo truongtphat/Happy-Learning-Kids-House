@@ -41,14 +41,15 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- [Redesign](../02-brand/redesign-plan.md), needed before M10: may the Studio show the kids app's `/preview` page inside the editor (needed for M10)?
+- M9 (PR #35): try the new screens on a real device, approve the new Vietnamese texts, then merge.
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts, merge, and answer choice 5 of the redesign plan; then write the M10 cards.
+- 2026-12-23 (M9-08): the user approved the Studio preview (choice 5) and is trying M9 on a phone before merging PR #35. Next for the agent: write the M10 cards and get them approved.
+- 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts and merge.
 - 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.
 - 2026-12-22: M9-05 done: the parent area in the new look; all M9 build cards are done. Next: gate M9-TA (needs Docker for the stack e2e; also remove `dashboard.tries`).
 - 2026-12-22 (M9-06): waiting, break, time up, sample lessons, open and renew have the new look. Only M9-05 (parent area) is left to build in M9; it can use `PanelScreen` and `ADULT_INPUT` from `shared/ui`. Then gate M9-TA.
