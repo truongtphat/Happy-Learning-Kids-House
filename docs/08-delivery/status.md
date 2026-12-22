@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28)
+- **Branch:** `main` (child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -34,11 +34,10 @@ related:
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
-1. Merge `fix/vietnamese-review`, if it is not in `main` yet.
-2. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
-3. **User:** send the lawyer brief.
-4. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
-5. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
+1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
+2. **User:** send the lawyer brief.
+3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
+4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
@@ -46,6 +45,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (Gemini art tool): `gemini-art` was run against the live site and fixed on `fix/gemini-art` (sign-in check, upload item, stuck tabs, reading the picture, `--out`). `--attach` now uses the Chrome that is already open. Proven live in one uninterrupted run (`ear`, review folder only). The prompt now says the attached picture is a style reference only; the art clean-up also removes specks, copes with an uneven white background and no longer crops tall or wide pictures. Sending the same prompt and reference twice returned an identical picture once (cause unconfirmed): change the prompt to get a new one. The `question` picture was replaced with the result. Still open: check Google's terms before relying on it for published art.
 - 2026-12-22 (Vietnamese): the user read the review workbook and approved the Vietnamese app, landing page and lesson text, with "con" for the child and "ảnh đại diện" everywhere. The privacy notice and consent text stay `TODO(review-vi)` until the lawyer is done. The user provides the lawyer's answer, the art and the hosting accounts later: do not chase.
 - 2026-12-22 (M7-16): two fixes found while testing M7-15. Token refresh no longer uses up sign-in tries and signed-in password checks count per account; the play day follows the device's date, also in the dashboard. Still per address: login and sign-up (10 a minute) and everything together (300 a minute), so a class signing up at the same moment behind one address could still be slowed down.
 - 2026-12-22 (M7-15): the daily time limit is on the child's profile (migration `AddDailyLimit`) and reaches every device with sync. Play time is still counted per device.
