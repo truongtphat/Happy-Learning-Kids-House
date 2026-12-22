@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M9-TA Gate: kids world and parent area"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -40,7 +40,7 @@ Prove the new screens work everywhere, by touch, keyboard and screen reader.
 | 8 | `ux-review` skill on every changed screen | checklist clean |
 
 ## Report
-**Not finished: test 7 (stack e2e) still has to run; it needs Docker.** Results of 2026-12-22:
+ALL PASS, 2026-12-23.
 
 | # | Result |
 |---|---|
@@ -50,7 +50,7 @@ Prove the new screens work everywhere, by touch, keyboard and screen reader.
 | 4 | PASS: 132.6 kB |
 | 5 | PASS: 175 passed; 164 skipped on purpose (`world` and `all-lessons` run on one project only) |
 | 6 | PASS: first visit 2436 ms, repeat visit 245 ms |
-| 7 | **NOT RUN** |
+| 7 | PASS: 4 tests against the real API (sign-up, child, progress, time limit; opening a device, ending access, renewing with the PIN), desktop and phone |
 | 8 | PASS: checklist clean, with the screenshots taken for each build card |
 
-New: `e2e/world.spec.ts` (30 tests), and axe on the break screen in `a11y.spec.ts`. The journey, performance and stack tests needed no changes in this gate.
+New: `e2e/world.spec.ts` (30 tests), and axe on the break screen in `a11y.spec.ts`. The journey, performance and stack tests needed no changes in this gate. The API tests pass as well (373).

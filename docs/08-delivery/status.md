@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -48,7 +48,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-22 (M9-TA, open): every part of the gate passes except the stack e2e, which has not run because Docker was off. Start Docker, run it (`run-local` skill, then `pnpm --filter kids e2e:stack`), then close the gate. Next M9-07 (security review).
+- 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.
 - 2026-12-22: M9-05 done: the parent area in the new look; all M9 build cards are done. Next: gate M9-TA (needs Docker for the stack e2e; also remove `dashboard.tries`).
 - 2026-12-22 (M9-06): waiting, break, time up, sample lessons, open and renew have the new look. Only M9-05 (parent area) is left to build in M9; it can use `PanelScreen` and `ADULT_INPUT` from `shared/ui`. Then gate M9-TA.
 - 2026-12-22 (M9-04): stickers are shown at the lesson end and in the new album. The child's side of M9 is built; next M9-05 (parent area) and M9-06 (access, break, time up), then gate M9-TA.

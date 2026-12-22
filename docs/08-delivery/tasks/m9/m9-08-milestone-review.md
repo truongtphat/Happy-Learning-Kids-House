@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M9-08 Milestone review, then plan M10"
-status: todo
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
   - 08-delivery/roadmap-tasks.md

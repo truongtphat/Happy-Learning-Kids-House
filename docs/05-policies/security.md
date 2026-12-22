@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -79,3 +79,4 @@ The review covers:
 | M6 (code review) | 2026-12-20 | Pass: 4/4 scanners clean; `/account/export` and `DELETE /account` are scoped to the signed-in parent (export omits password and PIN hashes and sets `no-store`; delete re-checks the password, is rate limited and cascades children, progress, play days and rewards); `/children/{id}/summary` returns 404 for another parent's child; `playDay` is validated server-side (date window, 0–86400 s, max-merge); rewards are granted only on the server; the kids app has no new external links and the privacy link renders only when `VITE_PRIVACY_URL` is set. Fixed in review: children's data stayed in IndexedDB/localStorage after account deletion (now cleared on the device). Axe WCAG A/AA scan on 7 public screens and the parent tabs: clean | Low: an access token stays valid up to 15 min after account deletion (data endpoints then return empty, 404 or 401; `POST /children` may return 500 because the parent row is gone); add a parent-exists check on token validation. Open for the pre-launch pass (needs a deployment): backup restore test, headers on the deployed site, legal items in the [privacy notice](privacy-notice.md) |
 | M7 child access | 2026-12-22 | Pass: 4/4 scanners clean; passes, link codes, the device cookie, offline renewals and the grown-up PIN reviewed; no critical or high findings ([M7-14](../08-delivery/tasks/m7/m7-14-access-security-review.md)) | 3 low, accepted: the PIN is checked on the device, its hash can be guessed with skill, a lost device cookie needs a new code |
 | M8 | 2026-12-22 | Pass: 4/4 scanners clean; no new dependency, no API or CSP change, no HTML injection sink or new stored data; the next lesson re-checks access and the time limit ([M8-08](../08-delivery/tasks/m8/m8-08-security-review.md)) | – |
+| M9 | 2026-12-23 | Pass: 4/4 scanners clean; new look only: gate, sign-in, passes, PIN and consent text unchanged; stickers shown early are display only; no new dependency, stored data, API or CSP change ([M9-07](../08-delivery/tasks/m9/m9-07-security-review.md)) | – |
