@@ -3,7 +3,7 @@ import '../../shared/i18n/i18n';
 import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createMemoryRouter, RouterProvider } from 'react-router';
+import { createMemoryRouter, RouterProvider, useParams } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
@@ -19,16 +19,23 @@ vi.mock('../progress', () => ({
         lessonId: 'lang-letters-01',
         bestStars: 2,
         attempts: 1,
+        completedAt: '2026-12-21T10:00:00Z',
       },
     },
   }),
 }));
+
+function LessonPage() {
+  return <p>lesson {useParams().lessonId}</p>;
+}
 
 function renderMap() {
   const router = createMemoryRouter(
     [
       { path: '/map', element: <WorldMapScreen /> },
       { path: '/island/:islandId', element: <p>island page</p> },
+      { path: '/lesson/:lessonId', element: <LessonPage /> },
+      { path: '/', element: <p>welcome page</p> },
       { path: '/rewards', element: <p>rewards page</p> },
     ],
     { initialEntries: ['/map'] },
@@ -56,18 +63,19 @@ describe('WorldMapScreen', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('shows the map art', () => {
-    renderMap();
-    expect(screen.getByRole('img', { name: 'Map of the islands' })).toBeInTheDocument();
-  });
-
   it('lists the islands in catalog order', async () => {
     renderMap();
     const list = await screen.findByRole('list');
     const names = within(list)
-      .getAllByRole('listitem')
-      .map((item) => item.querySelector('.font-heading')?.textContent);
-    expect(names).toEqual(['Language', 'Math', 'Science', 'Logic', 'Stories']);
+      .getAllByRole('button')
+      .map((button) => button.getAttribute('aria-label'));
+    expect(names).toEqual([
+      'Language, 2 stars',
+      'Math, 0 stars',
+      'Science, Coming soon!',
+      'Logic, Coming soon!',
+      'Stories, Coming soon!',
+    ]);
   });
 
   it('shows stars from local progress', async () => {
@@ -76,11 +84,36 @@ describe('WorldMapScreen', () => {
     expect(screen.getByRole('button', { name: 'Math, 0 stars' })).toBeInTheDocument();
   });
 
-  it('coming soon is calm', async () => {
+  it('tells kindly that an island is not open yet, until the next tap or Escape', async () => {
     renderMap();
-    await screen.findByRole('button', { name: 'Language, 2 stars' });
-    expect(screen.getAllByText('Coming soon!')).toHaveLength(3);
-    expect(screen.queryByRole('button', { name: 'Science' })).not.toBeInTheDocument();
+    const message = 'Nunu is still building this island!';
+    const science = await screen.findByRole('button', { name: 'Science, Coming soon!' });
+    expect(screen.queryByText(message)).not.toBeInTheDocument();
+
+    await userEvent.click(science);
+    expect(screen.getByRole('status')).toHaveTextContent(message);
+    await userEvent.click(screen.getByRole('heading', { name: 'Your world' }));
+    expect(screen.queryByText(message)).not.toBeInTheDocument();
+
+    await userEvent.click(science);
+    await userEvent.click(screen.getByRole('button', { name: 'Logic, Coming soon!' }));
+    expect(screen.getByRole('status')).toHaveTextContent(message);
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByText(message)).not.toBeInTheDocument();
+  });
+
+  it('offers the next lesson in the bar', async () => {
+    renderMap();
+    expect(await screen.findByText('Next · Language')).toBeInTheDocument();
+    expect(screen.getByText('Letters F to J')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(await screen.findByText('lesson lang-letters-02')).toBeInTheDocument();
+  });
+
+  it('goes back to the welcome screen', async () => {
+    renderMap();
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(await screen.findByText('welcome page')).toBeInTheDocument();
   });
 
   it('opens an island', async () => {
@@ -105,9 +138,9 @@ describe('WorldMapScreen', () => {
     expect(await screen.findByRole('button', { name: 'Language, 2 stars' })).toBeInTheDocument();
   });
 
-  it('hasAStickersButton', async () => {
+  it('has a stickers button with all stars', async () => {
     renderMap();
-    await userEvent.click(await screen.findByRole('button', { name: 'My stickers' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Stickers, 2 stars' }));
     expect(await screen.findByText('rewards page')).toBeInTheDocument();
   });
 
