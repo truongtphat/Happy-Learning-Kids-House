@@ -28,7 +28,7 @@ Close M8 and prepare the next step.
 4. Write the full M9 cards and get the user's approval before building.
 
 ## Report
-**Open:** step 1 (user), pull request, cleanup before the merge, approval of the M9 cards.
+The user approved the new Vietnamese texts and the M9 plan on 2026-12-22. **Open:** the user's result from a real phone or tablet, and the merge of the pull request.
 
 Done so far, 2026-12-22:
 - README: new recording and picture of a lesson. The older recordings still show the previous screens; they are replaced in M9-08, because M9 changes the map and the parent area again.

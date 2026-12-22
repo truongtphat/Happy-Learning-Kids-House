@@ -21,8 +21,8 @@ owns: [apps/kids/src/features/rewards/, apps/kids/src/features/lesson-player/com
 ## Goal
 Stickers are worth looking forward to, and a new one appears the moment it is earned, also offline.
 
-## Decision this card needs (approved together with the M9 plan)
-Today only the server gives stickers, so a child sees them after the next sync. **Proposal:** the app applies the same four rules to the progress on the device and shows the sticker at once. The server keeps applying its own rules at sync. Both lists are joined and nothing is ever taken back, as today.
+## Decision (approved by the user on 2026-12-22)
+Today only the server gives stickers, so a child sees them after the next sync. **New:** the app applies the same four rules to the progress on the device and shows the sticker at once. The server keeps applying its own rules at sync. Both lists are joined and nothing is ever taken back, as today.
 
 ## Changes
 | Part | Change |

@@ -228,7 +228,7 @@ Scope and look: [redesign plan](../02-brand/redesign-plan.md). All cards are wri
 | M8-09 | Milestone review, then plan M9 | 7 | M8-08 | M | [card](tasks/m8/m8-09-milestone-review.md) |
 
 ## M9: Redesign: kids world and parent area
-All cards are written (2026-12-22) and **wait for the user's approval**; building starts after M8-09. M9-02, M9-05 and M9-06 own separate folders and can run at the same time, and so can M9-03 and M9-04.
+All cards are written and approved by the user (2026-12-22); building starts after M8-09. M9-02, M9-05 and M9-06 own separate folders and can run at the same time, and so can M9-03 and M9-04.
 
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|

@@ -29,7 +29,7 @@ The first screen says "adventure", and still opens within 3 s on slow 3G.
 | Loading order | Text and Start are shown first on the plain background color. The map and Nunu are requested only after the first paint, so they never compete with the app's code |
 | `en.json`, `vi.json` | **All new M9 texts are added here**, so no other M9 card edits these files |
 
-## New texts (Vietnamese waits for the user's approval)
+## New texts (Vietnamese approved by the user on 2026-12-22)
 | Key | English | Vietnamese |
 |---|---|---|
 | `map.nextUp` | Next | Tiếp theo |
