@@ -2,7 +2,7 @@
 category: policies
 title: "Privacy notice, sign-up consent and Decree 13 checklist"
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 related:
   - 05-policies/child-safety-and-privacy.md
   - 05-policies/security.md
@@ -24,6 +24,7 @@ The notice describes only what the app really does today. If the data model chan
 | Three secret pictures (stored only as a hash), optional | Child | Let a child open their own profile | Parent |
 | Completed lessons, best stars, tries, daily play seconds, earned stickers | Child | Save progress, show the parent dashboard, give stickers | The app, while the child plays |
 | Refresh cookie (HttpOnly, strictly necessary) | Parent | Keep the parent signed in | The server |
+| Anonymous totals per day: app opens, lessons started and finished, wrong answers per activity type, loading time, kind of device (phone, tablet, desktop). Kept 400 days | Nobody: not linked to a parent, child or device | Find and fix what is slow or confusing | The app, always on, sent without the sign-in |
 
 Not collected: child email, real name, photo, location, contacts, advertising ids. No ads, no third-party analytics or trackers, no external links in the kids area. Lessons work offline; progress is saved on the device first and synced when online.
 
@@ -32,7 +33,7 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 
 **What we collect and why.** We collect only what the app needs: for a parent, an email, a password (kept as a salted hash) and the language; for each child, a nickname, an avatar, a birth year, a language and voice choice, and learning progress (completed lessons, stars, tries, minutes played per day, stickers). We never ask for a child's email, real name, photo or location.
 
-**How we use it.** To let the child learn and keep their progress, to show you how your child is doing, and to keep the service secure. We do not sell data, show ads or share it with advertisers. We do not use third-party tracking or analytics.
+**How we use it.** To let the child learn and keep their progress, to show you how your child is doing, and to keep the service secure. We do not sell data, show ads or share it with advertisers. We do not use third-party tracking or analytics. The app counts anonymous totals (like "lessons finished today on phones") to help us improve it; they cannot be traced to you or your child.
 
 **Children.** The app is for children aged 6 to 8 and is set up by a parent or guardian. A child's profile is created only after the parent gives consent. The parent area is protected by a parent check.
 
@@ -51,7 +52,7 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 
 **Chúng tôi thu thập gì và để làm gì.** Chúng tôi chỉ thu thập những gì ứng dụng cần: với phụ huynh là email, mật khẩu (chỉ lưu dạng băm có muối) và ngôn ngữ; với mỗi bé là biệt danh, hình đại diện, năm sinh, ngôn ngữ, lựa chọn giọng đọc và tiến độ học (bài đã hoàn thành, số sao, số lần thử, số phút chơi mỗi ngày, hình dán). Chúng tôi không bao giờ hỏi email, họ tên thật, ảnh hay vị trí của bé.
 
-**Chúng tôi dùng dữ liệu thế nào.** Để bé học và lưu tiến độ, để cha mẹ xem bé học ra sao, và để giữ dịch vụ an toàn. Chúng tôi không bán dữ liệu, không hiển thị quảng cáo và không chia sẻ cho nhà quảng cáo. Chúng tôi không dùng công cụ theo dõi hay phân tích của bên thứ ba.
+**Chúng tôi dùng dữ liệu thế nào.** Để bé học và lưu tiến độ, để cha mẹ xem bé học ra sao, và để giữ dịch vụ an toàn. Chúng tôi không bán dữ liệu, không hiển thị quảng cáo và không chia sẻ cho nhà quảng cáo. Chúng tôi không dùng công cụ theo dõi hay phân tích của bên thứ ba. Ứng dụng đếm các con số tổng ẩn danh (như "số bài học hoàn thành hôm nay trên điện thoại") để giúp chúng tôi cải thiện; các con số này không thể truy ngược về bạn hay bé.
 
 **Trẻ em.** Ứng dụng dành cho trẻ 6 đến 8 tuổi và do cha mẹ hoặc người giám hộ thiết lập. Hồ sơ của bé chỉ được tạo sau khi cha mẹ đồng ý. Khu vực dành cho người lớn được bảo vệ bằng bước kiểm tra phụ huynh.
 

@@ -45,6 +45,13 @@ test.describe('every catalog lesson', () => {
       test(`${lessonId} completes in ${language}`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'desktop');
 
+        // A local .env can name an API that is not running; the lessons must not need one.
+        await page
+          .context()
+          .route('**/metrics', (route) =>
+            route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*' } }),
+          );
+
         const consoleErrors: string[] = [];
         page.on('console', (message) => {
           if (message.type() === 'error') {

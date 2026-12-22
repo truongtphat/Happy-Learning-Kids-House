@@ -8,6 +8,7 @@ import { localize } from '../../shared/i18n/localize';
 import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
 import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
+import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
 import { recordCompletion, recordEvent } from '../progress';
 import { isTimeUpNow } from '../time-limit';
@@ -17,7 +18,7 @@ import type { LoadedLesson } from './load-lesson';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
 
-// persistProgress=false (lesson preview) plays the lesson without writing any progress.
+// persistProgress=false (lesson preview) plays the lesson without writing any progress or metrics.
 export type LessonRunProps = LoadedLesson & { onExit: () => void; persistProgress?: boolean };
 
 export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: LessonRunProps) {
@@ -56,6 +57,7 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
 
   useEffect(() => {
     if (!persistProgress) return;
+    countMetric({ name: 'lesson_start' });
     recordEvent({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
@@ -75,6 +77,7 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
   useEffect(() => {
     if (!persistProgress || !state.finished || completionSaved.current) return;
     completionSaved.current = true;
+    countMetric({ name: 'lesson_complete' });
     recordCompletion({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
@@ -109,6 +112,7 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     const correct = template.isCorrect(activity, state.answer);
     dispatch({ type: 'check', correct });
     if (!persistProgress) return;
+    if (!correct) countMetric({ name: 'activity_retry', bucket: activity.type });
     recordEvent({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,

@@ -448,6 +448,37 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("media_asset", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.MetricCounter", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Bucket")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("bucket");
+
+                    b.Property<string>("Device")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("device");
+
+                    b.Property<long>("Count")
+                        .HasColumnType("bigint")
+                        .HasColumnName("count");
+
+                    b.HasKey("Day", "Name", "Bucket", "Device")
+                        .HasName("pk_metric_counter");
+
+                    b.ToTable("metric_counter", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ParentAccount", b =>
                 {
                     b.Property<Guid>("Id")

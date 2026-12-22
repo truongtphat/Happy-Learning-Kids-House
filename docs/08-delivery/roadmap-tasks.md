@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M7)"
 status: living
-updated: 2026-12-21
+updated: 2026-12-22
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -193,7 +193,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
 | M7-01 | Pilot plan, observation guide, parent feedback form (draft written, awaits your review) | 1 | – | M | [card](tasks/m7/m7-01-pilot-plan.md) |
-| M7-02 | First-party anonymous usage metrics (design card drafted, needs decisions) | 1 | M3-11 | H | [card](tasks/m7/m7-02-usage-metrics.md) |
+| M7-02 | First-party anonymous usage metrics | 1 | – | M | [card](tasks/m7/m7-02-usage-metrics.md) |
 | M7-03 | Run sessions with 5–10 families | 2 | M7-01 | U |
 | M7-04 | Triage findings into fix cards and execute | 3 | M7-03 | M |
 | M7-05 | Security review (post-pilot) + incident-response checklist | 4 | M7-04 | M |

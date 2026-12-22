@@ -10,11 +10,13 @@ public static class RateLimiting
 {
     public const string AuthPolicy = "auth";
     public const string PinPolicy = "pin";
+    public const string MetricsPolicy = "metrics";
 
     private const int GlobalPermitsPerMinute = 300;
     private const string AuthPermitsSetting = "RateLimiting:AuthPermitPerMinute";
     private const int AuthPermitsPerMinute = 10;
     private const int PinPermitsPerMinute = 5;
+    private const int MetricsPermitsPerMinute = 10;
     private const int RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     private const string UnknownClientKey = "unknown";
 
@@ -38,6 +40,7 @@ public static class RateLimiting
 
             options.AddPolicy<string>(AuthPolicy, context => FixedWindow(ClientIpKey(context), ConfiguredAuthPermits(context)));
             options.AddPolicy<string>(PinPolicy, context => FixedWindow(PinKey(context), PinPermitsPerMinute));
+            options.AddPolicy<string>(MetricsPolicy, context => FixedWindow(ClientIpKey(context), MetricsPermitsPerMinute));
         });
 
     public static string PinKey(Guid parentId, Guid childId) => $"{parentId}:{childId}";

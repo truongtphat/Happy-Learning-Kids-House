@@ -11,7 +11,7 @@ public sealed class ModelTests
     [
         "parent_account", "child_profile", "staff_user", "island", "level", "lesson", "lesson_version",
         "media_asset", "voice", "curriculum_tag", "lesson_curriculum", "progress_event", "lesson_progress",
-        "reward", "child_reward", "refresh_token", "child_play_day",
+        "reward", "child_reward", "refresh_token", "child_play_day", "metric_counter",
     ];
 
     private static readonly DreamyLearnDbContext _context = new(
@@ -45,6 +45,17 @@ public sealed class ModelTests
             "ParentId", "PicturePinHash", "UiLocale", "VoiceEnId", "VoiceViId",
         };
         Assert.Equal(expected, propertyNames);
+    }
+
+    [Fact]
+    public void MetricCounterHoldsOnlyAnonymousTotals()
+    {
+        var metricCounter = _context.Model.FindEntityType(typeof(MetricCounter))!;
+
+        Assert.Equal(
+            ["Bucket", "Count", "Day", "Device", "Name"],
+            metricCounter.GetProperties().Select(property => property.Name).OrderBy(name => name));
+        Assert.Empty(metricCounter.GetForeignKeys());
     }
 
     [Fact]

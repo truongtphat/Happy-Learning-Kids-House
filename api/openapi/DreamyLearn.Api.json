@@ -317,6 +317,39 @@
         }
       }
     },
+    "/metrics": {
+      "post": {
+        "tags": [
+          "Metrics"
+        ],
+        "operationId": "AddMetrics",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetricsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/register": {
       "post": {
         "tags": [
@@ -2987,6 +3020,58 @@
           }
         }
       },
+      "MetricCount": {
+        "required": [
+          "name",
+          "bucket",
+          "device",
+          "day",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "device": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "MetricsRequest": {
+        "required": [
+          "counters"
+        ],
+        "type": "object",
+        "properties": {
+          "counters": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MetricCount"
+            }
+          }
+        }
+      },
       "PackCheckResponse": {
         "required": [
           "ok",
@@ -3719,6 +3804,9 @@
     },
     {
       "name": "Staff Drafting"
+    },
+    {
+      "name": "Metrics"
     },
     {
       "name": "Auth"

@@ -2,7 +2,7 @@
 category: architecture
 title: "Data model"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 04-architecture/overview.md
   - 05-policies/child-safety-and-privacy.md
@@ -35,6 +35,9 @@ progress_event    (id uuid [client-generated → idempotent], child_id, lesson_i
 lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts, updated_at)   -- derived / upserted
 reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
+
+-- Anonymous usage totals: never linked to an account, child or device; rows older than 400 days are deleted
+metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 ```
 
 ## Sync contract
