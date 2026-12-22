@@ -4,6 +4,7 @@ import { readSeedLesson, solveActivity } from '../e2e/solve';
 import { signUpWithChild } from './sign-up';
 
 const PIN = '493817';
+const SYNC_PENDING = 'sync-pending';
 
 test("an adult opens the child's own device, ends access and renews it with the PIN", async ({
   page: parent,
@@ -56,7 +57,8 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await expect(parent.getByRole('button', { name: 'Open for Mai' })).toBeVisible();
 
   await syncOnReturn(child);
-  await child.goto('/map');
+  // A renewal during a running sync is only sent by the next one, so let the map's own sync finish.
+  await untilSyncSaved(child, () => child.goto('/map'));
   await expect(
     child.getByRole('heading', { name: 'Nunu is waiting for your grown-up' }),
   ).toBeVisible();
@@ -116,7 +118,22 @@ async function playForToday(page: Page, minutes: number): Promise<void> {
 }
 
 async function syncOnReturn(page: Page): Promise<void> {
+  await untilSyncSaved(page, () => page.reload());
+}
+
+// The app writes or removes the time limit last, so once the marker is gone the reply is saved.
+async function untilSyncSaved(page: Page, action: () => Promise<unknown>): Promise<void> {
+  const limitKey = await page.evaluate((marker) => {
+    const key = Object.keys(localStorage).find((name) =>
+      name.startsWith('dreamylearn.timeLimit.'),
+    )!;
+    localStorage.setItem(key, marker);
+    return key;
+  }, SYNC_PENDING);
   const synced = page.waitForResponse('**/device/sync');
-  await page.reload();
+  await action();
   await synced;
+  await expect
+    .poll(() => page.evaluate((key) => localStorage.getItem(key), limitKey))
+    .not.toBe(SYNC_PENDING);
 }
