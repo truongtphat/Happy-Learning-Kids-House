@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { toLocalDate } from '../../shared/date/local-date';
+import { ADULT_INPUT } from '../../shared/ui/adult-input';
 import { endOfDay, type PassChoice, type PassLength } from './access-state';
 
 type PassLengthPickerProps = {
@@ -24,7 +25,7 @@ export function PassLengthPicker({ lengths, maxDays, choice, onChange }: PassLen
           <input
             type="radio"
             name={groupName}
-            className="size-5"
+            className="size-6 accent-primary"
             checked={choice.length === length}
             onChange={() => onChange({ ...choice, length })}
           />
@@ -36,7 +37,7 @@ export function PassLengthPicker({ lengths, maxDays, choice, onChange }: PassLen
           {t('access.lastDay')}
           <input
             type="date"
-            className="min-h-14 rounded-md border border-border px-3 text-lg"
+            className={ADULT_INPUT}
             min={toLocalDate(now)}
             max={toLocalDate(endOfDay(now, maxDays))}
             value={choice.date}
