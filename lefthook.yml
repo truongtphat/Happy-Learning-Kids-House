@@ -20,7 +20,8 @@ pre-commit:
       run: python .claude/skills/project-docs/scripts/check_docs.py
 
 pre-push:
-  parallel: true
+  # One at a time: two test suites at once overload the computer and tests time out.
+  parallel: false
   commands:
     web-tests-changed:
       run: pnpm --filter "...[origin/main]" test
