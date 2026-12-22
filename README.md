@@ -21,6 +21,26 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 - **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, with no streaks or rankings.
 - **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
 
+## See it work
+
+Key moments from screen recordings of the running app, with made-up families and seed lessons. The empty squares are placeholders for the Nunu pictures.
+
+**Parent and child on separate devices.** The parent opens the child's tablet with a one-time code, sees the stars arrive, ends access and opens it again.
+
+![Parent's phone next to the child's tablet: opening the tablet with a code, playing a lesson, stars reaching the parent, ending access and opening it again](docs/readme-media/two-devices.gif)
+
+**One family on one device.** Sign up, add a child, play a Language and a Math lesson, earn stickers, switch to Vietnamese and check progress.
+
+![Family journey on a desktop: adding a child, playing two lessons, stickers, Vietnamese and the parent dashboard](docs/readme-media/family-journey-desktop.gif)
+
+**The same journey on a phone.**
+
+![Family journey on a phone: adding a child, a lesson, the island map, stickers, Vietnamese and the parent dashboard](docs/readme-media/family-journey-phone.gif)
+
+**Admin studio.** Staff draft a new version of a lesson, edit both languages, preview it in the real player, then review and publish it.
+
+![Admin studio: lesson list, editing a draft in two languages, preview in the player, approval and publishing](docs/readme-media/admin-studio.gif)
+
 ## AI factor
 
 AI speeds up the work, and a person stays in charge of what children see.
