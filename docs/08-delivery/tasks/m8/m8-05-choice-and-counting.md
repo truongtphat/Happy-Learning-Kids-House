@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-05 Choice, listening and counting activities"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -42,4 +42,4 @@ Large answers that fit every phone, and counting by touch, as the lesson hints a
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. Found at the gate: symbols that are a group (`⭐⭐⭐⭐⭐`, `🦆🦆🦆🦆`) were sized like one picture and did not fit. `ItemPicture` now shows groups smaller and lets them wrap. A space in a symbol (`🐟 🐟🐟🐟`) starts a new line, so "2 and 2" and "1 and 3" never look the same.

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-02 SVG icons instead of emoji and text signs"
-status: review
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md

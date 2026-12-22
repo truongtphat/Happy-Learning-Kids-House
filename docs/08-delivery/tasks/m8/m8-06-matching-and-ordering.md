@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-06 Matching and ordering activities"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -43,4 +43,4 @@ Both activities fit a small phone without scrolling and stay calm while the chil
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. The 8 px spacing exception is recorded in `ux-ui-guidelines.md` §3.

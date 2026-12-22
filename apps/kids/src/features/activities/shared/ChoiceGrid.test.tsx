@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ChoiceGrid, type ChoiceGridProps } from './ChoiceGrid';
+import { gridColumns } from './grid-columns';
 
 const choices = (SAMPLE_ACTIVITIES['tap-choice'] as { choices: Choice[] }).choices;
 const assetUrl = (file: string) => `/packs/x/${file}`;
@@ -26,6 +27,22 @@ function renderGrid(overrides: Partial<ChoiceGridProps> = {}) {
   render(<ChoiceGrid {...props} />);
   return props;
 }
+
+describe('gridColumns', () => {
+  const texts = (...labels: string[]) => labels.map((label) => ({ id: label, label }));
+
+  it('keeps two, three and four short answers in one row', () => {
+    expect(gridColumns(texts('1', '2'), 'en')).toBe('grid-cols-2');
+    expect(gridColumns(texts('1', '2', '3'), 'en')).toBe('grid-cols-3');
+    expect(gridColumns(texts('1', '2', '3', '4'), 'en')).toBe('grid-cols-4');
+  });
+
+  it('gives four pictures or long words two rows on a phone', () => {
+    const pictures = texts('a', 'b', 'c', 'd').map((choice) => ({ ...choice, symbol: '🐱' }));
+    expect(gridColumns(pictures, 'en')).toMatch(/^grid-cols-2 /);
+    expect(gridColumns(texts('grandmother', 'b', 'c', 'd'), 'en')).toMatch(/^grid-cols-2 /);
+  });
+});
 
 describe('ChoiceGrid', () => {
   it('selects a choice', async () => {

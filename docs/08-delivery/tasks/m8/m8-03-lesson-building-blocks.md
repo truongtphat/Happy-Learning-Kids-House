@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-03 Speech bubble, bottom bar, steps and answer tile"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -43,4 +43,4 @@ The shared parts that the new lesson screen is made of. Look: the prototype's le
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. `SpeechBubble`, `BottomBar`, `ProgressSteps` added; `ChoiceTile` and `TopBar` changed as listed. `ProgressSteps` takes `done` instead of `current`. `TopBar` also takes `backIcon`, so an island shows Map. New theme variant `short` for windows up to 760 px high. All 19 contrast pairs pass.

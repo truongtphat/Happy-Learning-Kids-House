@@ -1,5 +1,5 @@
 import type { ListenAndPickActivity } from '@dreamylearn/lesson-schema';
-import { Button, Icon } from '@dreamylearn/ui';
+import { Icon } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -45,14 +45,21 @@ export function ListenAndPickView({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,1.75rem)]">
       {hasAudio ? (
-        <Button variant="secondary" icon={<Icon name="sound" />} onClick={listenAgain}>
+        <button
+          type="button"
+          onClick={listenAgain}
+          className="flex items-center gap-4 self-center rounded-full bg-surface-muted p-2 pr-7 font-heading text-2xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span className="grid size-16 place-items-center rounded-full bg-card text-primary short:size-14">
+            <Icon name="sound" size={34} />
+          </span>
           {t('lesson.listen')}
-        </Button>
+        </button>
       ) : null}
       {audioPlayed === false ? (
-        <p className="font-heading text-2xl">
+        <p className="text-center font-heading text-2xl">
           {t('activities.caption', { text: localize(activity.targetCaption, contentLanguage) })}
         </p>
       ) : null}

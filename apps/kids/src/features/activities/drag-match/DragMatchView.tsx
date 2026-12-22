@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { itemName } from '../shared/item-name';
-import { ItemPicture } from '../shared/ItemPicture';
+import { ItemFace } from '../shared/ItemFace';
+import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
+import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
 import {
   itemOnTarget,
@@ -24,12 +26,6 @@ type DragState = {
   dy: number;
 };
 
-const POOL_ITEM_BASE =
-  'flex min-h-24 min-w-24 touch-none flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border-4 bg-card p-4 font-heading text-2xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary';
-
-const TARGET_BASE =
-  'flex min-h-32 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] border-4 bg-surface-muted p-4 font-heading text-2xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary';
-
 export function DragMatchView({
   activity,
   answer,
@@ -48,7 +44,6 @@ export function DragMatchView({
     () => new Map(activity.pairs.map((pair) => [pair.id, pair])),
     [activity],
   );
-  const pool = activity.pairs.filter((pair) => answer[pair.id] === undefined);
 
   function handleItemClick(itemId: string) {
     if (suppressClick.current) {
@@ -99,23 +94,26 @@ export function DragMatchView({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <p className="text-center text-xl text-ink-soft">{t('activities.dragHelp')}</p>
+    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,2rem)]">
+      <p className="text-center text-xl text-ink-soft max-md:sr-only short:sr-only">
+        {t('activities.dragHelp')}
+      </p>
 
-      <div className="flex flex-wrap justify-center gap-4">
-        {pool.map((pair) => {
+      <div className={rowClasses(activity.pairs.length)}>
+        {activity.pairs.map((pair) => {
+          const isUsed = answer[pair.id] !== undefined;
           const isHeld = heldId === pair.id;
           const dragOffset = drag && drag.itemId === pair.id ? drag : null;
-          const stateClass = isHeld ? 'border-primary bg-primary-soft' : 'border-border';
-          const draggingClass = dragOffset ? 'relative z-10 shadow-soft' : '';
           return (
             <button
               key={pair.id}
               type="button"
               data-item-id={pair.id}
               aria-pressed={isHeld}
-              disabled={locked}
-              className={`${POOL_ITEM_BASE} ${stateClass} ${draggingClass}`}
+              disabled={locked || isUsed}
+              className={`${TILE_CLASSES} min-h-20 touch-none border-b-[7px] ${
+                isHeld ? 'border-primary bg-primary-soft' : 'border-border bg-card'
+              } ${isUsed ? 'opacity-35' : ''} ${dragOffset ? 'z-10 shadow-soft' : ''}`}
               style={
                 dragOffset
                   ? { transform: `translate(${dragOffset.dx}px, ${dragOffset.dy}px)` }
@@ -127,16 +125,13 @@ export function DragMatchView({
               onPointerUp={(event) => handleItemPointerUp(event, pair.id)}
               onPointerCancel={() => setDrag(null)}
             >
-              <ItemPicture item={pair.item} assetUrl={assetUrl} />
-              <span className={pair.item.hideLabel ? 'sr-only' : undefined}>
-                {itemName(pair.item, contentLanguage)}
-              </span>
+              <ItemFace item={pair.item} language={contentLanguage} assetUrl={assetUrl} />
             </button>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className={rowClasses(targets.length)}>
         {targets.map((pair) => {
           const placedItemId = itemOnTarget(answer, pair.id);
           const placedPair = placedItemId === undefined ? undefined : pairById.get(placedItemId);
@@ -147,25 +142,39 @@ export function DragMatchView({
                 target: targetName,
               })
             : targetName;
-          const borderClass = heldId !== null ? 'border-primary' : 'border-dashed border-border';
+          const mark = placedPair ? placeMark(result, placedPair.id === pair.id) : 'none';
           return (
             <button
               key={pair.id}
               type="button"
               data-target-id={pair.id}
-              aria-label={accessibleName}
+              aria-label={
+                mark === 'retry' ? `${accessibleName}. ${t('lesson.tryAgain')}` : accessibleName
+              }
               disabled={locked}
-              className={`${TARGET_BASE} ${borderClass}`}
+              className={`${TILE_CLASSES} justify-between gap-2 bg-surface-muted ${
+                heldId !== null ? 'border-primary' : 'border-transparent'
+              }`}
               onClick={() => handleTargetClick(pair.id)}
             >
-              <ItemPicture item={pair.target} assetUrl={assetUrl} size="lg" />
-              <span className={pair.target.hideLabel ? 'sr-only' : undefined}>{targetName}</span>
-              {placedPair && (
-                <span className="flex items-center gap-2 rounded bg-card p-2">
-                  <ItemPicture item={placedPair.item} assetUrl={assetUrl} />
-                  <span>{itemName(placedPair.item, contentLanguage)}</span>
-                </span>
-              )}
+              <span className="flex flex-1 flex-col items-center justify-center">
+                <ItemFace item={pair.target} language={contentLanguage} assetUrl={assetUrl} />
+              </span>
+              <span
+                className={`relative flex min-h-[clamp(4rem,20cqh,8.5rem)] w-full flex-col items-center justify-center rounded-xl border-3 p-0.5 md:rounded-2xl ${
+                  placedPair ? PLACE_MARK_CLASSES[mark] : 'border-dashed border-border bg-card'
+                }`}
+              >
+                {placedPair ? (
+                  <ItemFace
+                    item={placedPair.item}
+                    language={contentLanguage}
+                    assetUrl={assetUrl}
+                    size="sm"
+                  />
+                ) : null}
+                <PlaceMarkBadge mark={mark} />
+              </span>
             </button>
           );
         })}

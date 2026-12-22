@@ -1,13 +1,36 @@
 import type { Item } from '@dreamylearn/lesson-schema';
 
+export type ItemPictureSize = 'sm' | 'md' | 'lg';
+
 export type ItemPictureProps = {
   item: Item;
   assetUrl: (file: string) => string;
-  size?: 'md' | 'lg';
+  size?: ItemPictureSize;
 };
 
-const IMAGE_SIZE = { md: 'h-16 w-16', lg: 'h-24 w-24 md:h-28 md:w-28' } as const;
-const SYMBOL_SIZE = { md: 'text-5xl', lg: 'text-6xl md:text-7xl' } as const;
+// cqw/cqh: share of the activity area (LessonFrame), so pictures fit any phone, tablet or preview.
+const IMAGE_SIZE: Record<ItemPictureSize, string> = {
+  sm: 'size-[clamp(2.75rem,min(12cqw,13cqh),6rem)]',
+  md: 'size-[clamp(3rem,min(15cqw,16cqh),7.5rem)]',
+  lg: 'size-[clamp(3.5rem,min(22cqw,24cqh),11rem)]',
+};
+const SYMBOL_SIZE: Record<ItemPictureSize, string> = {
+  sm: 'text-[clamp(1.75rem,min(8cqw,9cqh),4rem)]',
+  md: 'text-[clamp(2.25rem,min(10cqw,11cqh),5rem)]',
+  lg: 'text-[clamp(2.75rem,min(14cqw,16cqh),7rem)]',
+};
+// A group to count, such as 🦆🦆🦆🦆: smaller, and it wraps (⭐ and • never do so by themselves).
+const GROUP_SIZE: Record<ItemPictureSize, string> = {
+  sm: 'text-[clamp(1.25rem,min(5cqw,6cqh),3rem)]',
+  md: 'text-[clamp(1.25rem,min(5.5cqw,7cqh),3.5rem)]',
+  lg: 'text-[clamp(2.25rem,min(8cqw,11cqh),5rem)]',
+};
+
+const graphemes = new Intl.Segmenter();
+
+function isGroup(symbol: string): boolean {
+  return [...graphemes.segment(symbol)].length > 1;
+}
 
 /** Decorative: the item's label is its accessible name, given by the caller. */
 export function ItemPicture({ item, assetUrl, size = 'md' }: ItemPictureProps) {
@@ -17,8 +40,23 @@ export function ItemPicture({ item, assetUrl, size = 'md' }: ItemPictureProps) {
         src={assetUrl(item.image)}
         alt=""
         aria-hidden="true"
-        className={`${IMAGE_SIZE[size]} object-contain`}
+        draggable={false}
+        className={`${IMAGE_SIZE[size]} max-w-full object-contain`}
       />
+    );
+  }
+  if (item.symbol && isGroup(item.symbol)) {
+    // "🐟 🐟🐟🐟" is one and three: each part keeps its own line, however narrow the tile is.
+    const parts = item.symbol.split(' ');
+    return (
+      <span
+        aria-hidden="true"
+        className={`${GROUP_SIZE[parts.length > 1 ? 'sm' : size]} flex max-w-full flex-col gap-[0.5em] text-center leading-none wrap-anywhere`}
+      >
+        {parts.map((part, index) => (
+          <span key={index}>{part}</span>
+        ))}
+      </span>
     );
   }
   if (item.symbol) {

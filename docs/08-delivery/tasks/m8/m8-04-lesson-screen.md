@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-04 New lesson screen with bottom feedback"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -46,4 +46,4 @@ Nunu asks, the child answers, the bottom bar replies. Nothing important is ever 
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. New `LessonFrame` and `LeaveQuestion`; `FeedbackPanel` removed. After a wrong answer Check is hidden until the answer changes (before, it was shown disabled). The island screen now has Map as its only way back.

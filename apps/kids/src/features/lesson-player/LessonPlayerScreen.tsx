@@ -9,26 +9,22 @@ import { LessonRun } from './LessonRun';
 import { loadLessonById } from './load-lesson';
 
 export function LessonPlayerScreen() {
+  const { lessonId = '' } = useParams();
+  // The key runs the access and time checks again when the next lesson opens.
+  return <LessonPlayer key={lessonId} lessonId={lessonId} />;
+}
+
+function LessonPlayer({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { lessonId } = useParams();
   useTimeUpRedirect();
-  const access = useAccessGuard({ allowDemo: DEMO_LESSON_IDS.includes(lessonId ?? '') });
-  const lesson = useLoad(lessonId ?? null, loadLessonById);
-
-  const topBar = (
-    <TopBar
-      backLabel={t('nav.back')}
-      onBack={() => navigate(-1)}
-      homeLabel={t('nav.home')}
-      onHome={() => navigate('/map')}
-    />
-  );
+  const access = useAccessGuard({ allowDemo: DEMO_LESSON_IDS.includes(lessonId) });
+  const lesson = useLoad(lessonId, loadLessonById);
 
   // Wait for the access check too, so a locked lesson never starts for a moment.
   if (lesson.status === 'loading' || access === undefined) {
     return (
-      <ScreenFrame topBar={topBar}>
+      <ScreenFrame topBar={<TopBar backLabel={t('nav.back')} onBack={() => navigate(-1)} />}>
         <p role="status" className="text-center text-xl text-ink-soft">
           {t('lesson.loading')}
         </p>
@@ -39,7 +35,6 @@ export function LessonPlayerScreen() {
   if (lesson.status === 'error') {
     return (
       <ScreenFrame
-        topBar={topBar}
         actionBar={
           <Button size="lg" icon={<Icon name="map" />} onClick={() => navigate('/map')}>
             {t('common.backToMap')}
@@ -56,6 +51,9 @@ export function LessonPlayerScreen() {
       key={lesson.value.lessonRef.lessonId}
       {...lesson.value}
       persistProgress={access === 'open'}
+      onNextLesson={
+        access === 'open' ? (nextId) => navigate(`/lesson/${nextId}`, { replace: true }) : undefined
+      }
       onExit={() => navigate(access === 'demo' ? '/try' : `/island/${lesson.value.pack.island}`)}
     />
   );

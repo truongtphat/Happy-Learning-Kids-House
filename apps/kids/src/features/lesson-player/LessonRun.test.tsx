@@ -11,6 +11,7 @@ import { isTimeUpNow } from '../time-limit';
 import { LessonRun } from './LessonRun';
 
 vi.mock('../progress', () => ({
+  getAllLessonProgress: vi.fn(async () => []),
   recordEvent: vi.fn(async () => ({})),
   recordCompletion: vi.fn(async () => ({})),
 }));

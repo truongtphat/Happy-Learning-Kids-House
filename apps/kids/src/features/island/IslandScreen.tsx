@@ -43,12 +43,7 @@ export function IslandScreen() {
   }, [progressReady, catalogValue, liveIsland, next, uiLanguage]);
 
   const backTopBar = (
-    <TopBar
-      backLabel={t('nav.back')}
-      onBack={() => navigate(-1)}
-      homeLabel={t('nav.home')}
-      onHome={() => navigate('/map')}
-    />
+    <TopBar backLabel={t('nav.map')} backIcon="map" onBack={() => navigate('/map')} />
   );
 
   if (catalog.status === 'loading') {
@@ -73,10 +68,9 @@ export function IslandScreen() {
       topBar={
         <TopBar
           title={t(`islands.${liveIsland.id}`)}
-          backLabel={t('nav.back')}
-          onBack={() => navigate(-1)}
-          homeLabel={t('nav.home')}
-          onHome={() => navigate('/map')}
+          backLabel={t('nav.map')}
+          backIcon="map"
+          onBack={() => navigate('/map')}
         />
       }
       actionBar={

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-01 Nunu pictures in the app"
-status: review
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md

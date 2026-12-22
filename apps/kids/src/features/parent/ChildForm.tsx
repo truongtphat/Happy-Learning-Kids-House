@@ -65,6 +65,7 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
         <div className="grid grid-cols-4 gap-3">
           {AVATAR_IDS.map((id) => (
             <ChoiceTile
+              fill
               key={id}
               label={t(`children.avatars.${id}`)}
               icon={<span className="text-3xl">{AVATAR_EMOJI[id]}</span>}

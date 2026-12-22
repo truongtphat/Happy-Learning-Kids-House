@@ -1,3 +1,6 @@
+/* Short windows (small phones, laptops with a tall browser bar): everything one size smaller. */
+@custom-variant short (@media (max-height: 47.5rem));
+
 @theme {
   --color-paper: #faf7f2;
   --color-card: #fffdf9;

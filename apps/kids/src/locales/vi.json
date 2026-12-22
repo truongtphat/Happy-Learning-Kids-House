@@ -11,8 +11,8 @@
     "retry": "Thử lại"
   },
   "nav": {
-    "home": "Trang chính",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "map": "Bản đồ"
   },
   "map": {
     "title": "Thế giới của con",
@@ -53,7 +53,11 @@
     "loading": "Đang chuẩn bị bài học…",
     "loadError": "Chưa mở được bài học. Mình về bản đồ nhé.",
     "nunuHappy": "Nunu đang vui",
-    "nunuThinking": "Nunu đang suy nghĩ"
+    "nunuCheering": "Nunu đang cổ vũ con",
+    "leaveTitle": "Con muốn dừng bài học?",
+    "leaveText": "Con có thể chơi lại bất cứ lúc nào.",
+    "stay": "Chơi tiếp",
+    "leave": "Dừng lại"
   },
   "activities": {
     "caption": "Con nghe: {{text}}",
@@ -69,7 +73,8 @@
     "stars_one": "{{count}} trên {{max}} ngôi sao",
     "stars_other": "{{count}} trên {{max}} ngôi sao",
     "continue": "Về đảo",
-    "nunuLabel": "Nunu đang vỗ tay"
+    "nunuLabel": "Nunu đang vỗ tay",
+    "nextLesson": "Bài tiếp theo"
   },
   "break": {
     "title": "Mình cùng nghỉ mắt nhé!",

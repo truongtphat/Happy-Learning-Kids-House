@@ -15,6 +15,7 @@ import { LessonPlayerScreen } from './LessonPlayerScreen';
 
 vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
 vi.mock('../progress', () => ({
+  getAllLessonProgress: vi.fn(async () => []),
   recordEvent: vi.fn(async () => ({})),
   recordCompletion: vi.fn(async () => ({})),
 }));
@@ -93,7 +94,9 @@ describe('LessonPlayerScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: '3' }));
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Back to the island' }));
+    const back = await screen.findByRole('button', { name: 'Back to the island' });
+    expect(screen.queryByRole('button', { name: 'Next lesson' })).toBeNull();
+    await userEvent.click(back);
 
     expect(await screen.findByText('try page')).toBeInTheDocument();
     expect(recordEvent).not.toHaveBeenCalled();
@@ -127,11 +130,12 @@ describe('LessonPlayerScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: 'A' }));
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Try again');
-    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    // The same wrong answer can't be checked twice; Check returns with a new answer.
+    expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'B' }));
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Great job!');
-    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
   });
 
   it('hint after the second wrong try', async () => {
@@ -166,6 +170,34 @@ describe('LessonPlayerScreen', () => {
       stars: 3,
     });
     expect(recordEvent).toHaveBeenCalled();
+  });
+
+  it('Back asks first, then leaves to the island', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    const back = screen.getByRole('button', { name: 'Back' });
+    await userEvent.click(back);
+    await userEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(back).toHaveFocus();
+    await userEvent.click(back);
+    await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    expect(screen.getByText('island page')).toBeInTheDocument();
+    expect(recordCompletion).not.toHaveBeenCalled();
+  });
+
+  it('the next lesson checks access again', async () => {
+    renderPlayer();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: '3' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    vi.mocked(getAccessState).mockResolvedValueOnce('closed');
+    await userEvent.click(await screen.findByRole('button', { name: 'Next lesson' }));
+    expect(await screen.findByText('waiting page')).toBeInTheDocument();
   });
 
   it('goes back to the island', async () => {

@@ -1,38 +1,28 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '../Button/Button';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconProps } from '../Icon/Icon';
 
 export type TopBarProps = {
   title?: string;
-  homeLabel?: string;
-  onHome?: () => void;
+  /** The only way back on the screen, always in the top-left corner. */
   backLabel?: string;
+  backIcon?: IconProps['name'];
   onBack?: () => void;
   end?: ReactNode;
 };
 
-export function TopBar({ title, homeLabel, onHome, backLabel, onBack, end }: TopBarProps) {
+export function TopBar({ title, backLabel, backIcon = 'back', onBack, end }: TopBarProps) {
   return (
     <header className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-3 px-4 pt-4 md:px-8">
       {onBack && backLabel ? (
         <Button
           variant="secondary"
-          icon={<Icon name="back" />}
+          icon={<Icon name={backIcon} />}
           className="whitespace-nowrap"
           onClick={onBack}
         >
           {backLabel}
-        </Button>
-      ) : null}
-      {onHome && homeLabel ? (
-        <Button
-          variant="secondary"
-          icon={<Icon name="map" />}
-          className="whitespace-nowrap"
-          onClick={onHome}
-        >
-          {homeLabel}
         </Button>
       ) : null}
       {/* basis-48: on narrow phones the title wraps to its own line instead of being cut off */}

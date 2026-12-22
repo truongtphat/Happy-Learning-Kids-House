@@ -50,6 +50,20 @@ describe('CountObjectsView', () => {
     expect(screen.getAllByText('cube')).toHaveLength(2);
   });
 
+  it('counts objects in the order they are tapped, without answering', async () => {
+    const props = renderView(base);
+    const apples = screen.getAllByRole('button', { name: 'apple' });
+    await userEvent.click(apples[2]!);
+    await userEvent.click(apples[0]!);
+    expect(apples[2]).toHaveAccessibleName('apple 1');
+    expect(apples[0]).toHaveAccessibleName('apple 2');
+
+    await userEvent.click(apples[2]!);
+    expect(apples[2]).toHaveAccessibleName('apple');
+    expect(apples[0]).toHaveAccessibleName('apple 1');
+    expect(props.onAnswerChange).not.toHaveBeenCalled();
+  });
+
   it('tapping a number answers with a number', async () => {
     const props = renderView(base);
     await userEvent.click(screen.getByRole('button', { name: '3' }));

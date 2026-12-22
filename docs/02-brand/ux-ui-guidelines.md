@@ -43,7 +43,7 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 | Item | Rule |
 |---|---|
 | Minimum target | **56 × 56 px** for children's controls (above the 44–48 px adult guidelines, because young children tap less precisely); answer choices **≥ 96 px** |
-| Spacing | ≥ 12 px between targets |
+| Spacing | ≥ 12 px between targets. Exception: ≥ 8 px in matching and ordering on phones, so four pairs fit in one row with targets still ≥ 56 px |
 | Primary button | Filled `primary`, white label + icon, large (≥ 56 px tall). **Only one per screen** |
 | Secondary | Outline or soft fill; never competes with the primary |
 | Label | Icon + 1–2 words ("▶ Start", "→ Next"); the label is also spoken on long-press/focus if audio hints are on |

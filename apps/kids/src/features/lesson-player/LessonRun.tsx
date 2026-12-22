@@ -1,27 +1,56 @@
-import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
-import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+import { BottomBar, Button, Icon, ProgressSteps, SpeechBubble } from '@dreamylearn/ui';
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { localize } from '../../shared/i18n/localize';
-import { NunuPicture } from '../../shared/ui/NunuPicture';
+import { type NunuPose, preloadNunu } from '../../shared/ui/nunu';
 import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
 import { recordCompletion, recordEvent } from '../progress';
 import { isTimeUpNow } from '../time-limit';
-import { CompletionAction, CompletionView } from './completion';
-import { FeedbackPanel } from './FeedbackPanel';
+import { CompletionView, useNextLesson } from './completion';
+import { LeaveQuestion } from './LeaveQuestion';
+import { LessonFrame } from './LessonFrame';
 import type { LoadedLesson } from './load-lesson';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
+import type { CheckResult } from './template';
+
+const NUNU_REACTIONS: Record<CheckResult, { pose: NunuPose; labelKey: string }> = {
+  none: { pose: 'think', labelKey: 'lesson.nunuLabel' },
+  correct: { pose: 'clap', labelKey: 'lesson.nunuHappy' },
+  retry: { pose: 'thumb', labelKey: 'lesson.nunuCheering' },
+};
 
 // persistProgress=false (lesson preview) plays the lesson without writing any progress or metrics.
-export type LessonRunProps = LoadedLesson & { onExit: () => void; persistProgress?: boolean };
+export type LessonRunProps = LoadedLesson & {
+  onExit: () => void;
+  /** Without it the lesson end only offers the way back (demo and preview). */
+  onNextLesson?: (lessonId: string) => void;
+  persistProgress?: boolean;
+  banner?: ReactNode;
+};
 
-export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: LessonRunProps) {
+export function LessonRun({
+  lessonRef,
+  pack,
+  onExit,
+  onNextLesson,
+  persistProgress = true,
+  banner,
+}: LessonRunProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const uiLanguage: Language = i18n.language === 'vi' ? 'vi' : 'en';
@@ -44,6 +73,8 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     () => scoreLesson(state.outcomes, pack.rewards),
     [state.outcomes, pack.rewards],
   );
+  const nextLessonId = useNextLesson(pack.island, pack.lessonId, onNextLesson !== undefined);
+  const [askingToLeave, setAskingToLeave] = useState(false);
   const completionSaved = useRef(false);
   // Read at the Next tap without waiting: refreshed when an activity starts and when it is answered.
   const timeUpRef = useRef(false);
@@ -66,6 +97,8 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     }).catch(() => undefined);
   }, [pack.lessonId, lessonRef.version, persistProgress]);
 
+  useEffect(() => preloadNunu(['think', 'clap', 'thumb', 'stand']), []);
+
   useEffect(() => {
     if (activity && !template) dispatch({ type: 'skip' });
   }, [activity, template]);
@@ -87,12 +120,12 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
 
   if (state.finished) {
     return (
-      <ScreenFrame
-        topBar={<TopBar homeLabel={t('nav.home')} onHome={() => navigate('/map')} />}
-        actionBar={<CompletionAction onContinue={onExit} />}
-      >
-        <CompletionView stars={score.stars} maxStars={pack.rewards.stars} />
-      </ScreenFrame>
+      <CompletionView
+        stars={score.stars}
+        maxStars={pack.rewards.stars}
+        onBack={onExit}
+        onNextLesson={onNextLesson && nextLessonId ? () => onNextLesson(nextLessonId) : undefined}
+      />
     );
   }
 
@@ -122,81 +155,104 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
     }).catch(() => undefined);
   }
 
-  const nunuLabel =
-    state.result === 'correct'
-      ? t('lesson.nunuHappy')
-      : state.result === 'retry'
-        ? t('lesson.nunuThinking')
-        : t('lesson.nunuLabel');
+  const isCorrect = state.result === 'correct';
+  const reaction = NUNU_REACTIONS[state.result];
   const promptFiles = activity.promptAudio?.[uiLanguage];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
+  const hint = showHint(state) ? activity.hint : undefined;
 
-  return (
-    <ScreenFrame
-      topBar={
-        <TopBar
-          backLabel={t('nav.back')}
-          onBack={() => navigate(-1)}
-          homeLabel={t('nav.home')}
-          onHome={() => navigate('/map')}
-          end={
-            <p className="text-xl text-ink-soft">
-              {t('lesson.progress', {
-                current: state.activityIndex + 1,
-                total: pack.activities.length,
-              })}
-            </p>
-          }
-        />
-      }
-      actionBar={
-        state.result === 'correct' ? (
-          <Button size="lg" icon={<Icon name="next" />} onClick={goNext}>
-            {t('lesson.next')}
-          </Button>
-        ) : (
+  const bottomBar =
+    state.result === 'none' ? (
+      <BottomBar
+        action={
           <Button
+            key="check"
             size="lg"
             icon={<Icon name="check" />}
-            disabled={state.result === 'retry' || !template.isComplete(activity, state.answer)}
+            className="max-md:flex-1"
+            disabled={!template.isComplete(activity, state.answer)}
             onClick={check}
           >
             {t('lesson.check')}
           </Button>
-        )
-      }
-    >
-      <div className="flex flex-col items-center gap-4">
-        <NunuPicture pose="think" label={nunuLabel} className="h-24 w-auto" />
-        <h2 className="text-center font-heading text-[length:var(--text-prompt)]">
-          {localize(activity.prompt, uiLanguage)}
-        </h2>
-        {hasPromptAudio ? (
-          <Button
-            variant="secondary"
-            icon={<Icon name="sound" />}
-            onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
+        }
+      />
+    ) : (
+      <BottomBar
+        tone={state.result}
+        message={localize(activity.feedback[state.result], uiLanguage)}
+        detail={hint ? `${t('lesson.hint')}: ${localize(hint, uiLanguage)}` : undefined}
+        action={
+          isCorrect ? (
+            <Button key="next" size="lg" icon={<Icon name="next" />} onClick={goNext} autoFocus>
+              {t('lesson.next')}
+            </Button>
+          ) : undefined
+        }
+      />
+    );
+
+  return (
+    <>
+      <LessonFrame
+        banner={banner}
+        topBar={
+          <>
+            <Button
+              variant="secondary"
+              icon={<Icon name="back" />}
+              onClick={() => setAskingToLeave(true)}
+            >
+              {t('nav.back')}
+            </Button>
+            <ProgressSteps
+              total={pack.activities.length}
+              done={state.activityIndex + (isCorrect ? 1 : 0)}
+              label={t('lesson.progress', {
+                current: state.activityIndex + 1,
+                total: pack.activities.length,
+              })}
+            />
+          </>
+        }
+        nunu={{ pose: reaction.pose, label: t(reaction.labelKey), happy: isCorrect }}
+        question={
+          <SpeechBubble
+            action={
+              hasPromptAudio ? (
+                <button
+                  type="button"
+                  aria-label={t('lesson.listen')}
+                  onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
+                  className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:size-16 short:size-14"
+                >
+                  <Icon name="sound" size={32} />
+                </button>
+              ) : undefined
+            }
           >
-            {t('lesson.listen')}
-          </Button>
-        ) : null}
-      </div>
-      <template.View
-        activity={activity}
-        answer={state.answer}
-        onAnswerChange={(answer) => dispatch({ type: 'answer', answer })}
-        result={state.result}
-        contentLanguage={content}
-        uiLanguage={uiLanguage}
-        assetUrl={assetUrl}
-        playAudio={playAudio}
-      />
-      <FeedbackPanel
-        result={state.result}
-        feedback={activity.feedback}
-        hint={showHint(state) ? activity.hint : undefined}
-        language={uiLanguage}
-      />
-    </ScreenFrame>
+            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl">
+              {localize(activity.prompt, uiLanguage)}
+            </h1>
+          </SpeechBubble>
+        }
+        bottomBar={bottomBar}
+      >
+        <template.View
+          key={activity.id}
+          activity={activity}
+          answer={state.answer}
+          onAnswerChange={(answer) => dispatch({ type: 'answer', answer })}
+          result={state.result}
+          contentLanguage={content}
+          uiLanguage={uiLanguage}
+          assetUrl={assetUrl}
+          playAudio={playAudio}
+        />
+      </LessonFrame>
+      {askingToLeave ? (
+        <LeaveQuestion onStay={() => setAskingToLeave(false)} onLeave={onExit} />
+      ) : null}
+    </>
   );
 }

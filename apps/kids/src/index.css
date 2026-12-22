@@ -22,6 +22,14 @@
     opacity: 1;
   }
 }
+@keyframes hop {
+  40% {
+    transform: translateY(-1.25rem);
+  }
+}
+@utility animate-hop {
+  animation: hop 300ms ease-out;
+}
 @utility animate-star-pop {
   animation: star-pop 400ms ease-out both;
 }

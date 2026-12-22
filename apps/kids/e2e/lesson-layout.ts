@@ -1,0 +1,46 @@
+import { expect, type Page } from '@playwright/test';
+
+const SCREENS = [
+  { width: 375, height: 667 },
+  { width: 390, height: 844 },
+  { width: 820, height: 1180 },
+  { width: 1180, height: 820 },
+  { width: 1366, height: 768 },
+];
+const MIN_TARGET_PX = 56;
+
+/** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
+export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {
+  await expect(page.locator('[data-activity-area] button').first()).toBeVisible();
+  const original = page.viewportSize();
+  const problems: string[] = [];
+  for (const screen of SCREENS) {
+    await page.setViewportSize(screen);
+    const found = await page.evaluate(findLayoutProblems, MIN_TARGET_PX);
+    problems.push(
+      ...found.map((problem) => `${where} ${screen.width}x${screen.height}: ${problem}`),
+    );
+  }
+  if (original) await page.setViewportSize(original);
+  expect(problems).toEqual([]);
+}
+
+async function findLayoutProblems(minTarget: number): Promise<string[]> {
+  await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
+  const problems: string[] = [];
+  const area = document.querySelector('[data-activity-area]')!;
+  if (area.scrollHeight > area.clientHeight + 1)
+    problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);
+  if (area.scrollWidth > area.clientWidth + 1) problems.push('wider than the screen');
+  if (document.documentElement.scrollHeight > window.innerHeight + 1) problems.push('page scrolls');
+  for (const button of document.querySelectorAll<HTMLElement>('main button')) {
+    const name = button.getAttribute('aria-label') ?? button.textContent;
+    const box = button.getBoundingClientRect();
+    if (box.top < 0 || box.left < 0 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1)
+      problems.push(`"${name}" is outside the screen`);
+    if (box.width < minTarget - 0.5 || box.height < minTarget - 0.5)
+      problems.push(`"${name}" is ${Math.round(box.width)}x${Math.round(box.height)}`);
+    if (button.scrollWidth > button.clientWidth + 9) problems.push(`"${name}" text is cut off`);
+  }
+  return problems;
+}

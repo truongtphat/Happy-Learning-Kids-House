@@ -44,10 +44,16 @@ describe('SequenceView', () => {
     expect(props.onAnswerChange).toHaveBeenCalledWith(['i2']);
   });
 
-  it('placed items leave the pool', () => {
+  it('placed items keep their spot but are used', () => {
     renderView({ answer: ['i2'] });
-    const pool = screen.getAllByRole('button', { name: /^[13]$/ });
-    expect(pool).toHaveLength(2);
+    const pool = screen.getAllByRole('button', { name: /^[123]$/ });
+    expect(pool.map((item) => [item.textContent, item.hasAttribute('disabled')])).toEqual(
+      expect.arrayContaining([
+        ['1', false],
+        ['2', true],
+        ['3', false],
+      ]),
+    );
     expect(screen.getByRole('button', { name: 'Take back 2' })).toBeInTheDocument();
   });
 
@@ -55,6 +61,13 @@ describe('SequenceView', () => {
     const props = renderView({ answer: ['i2', 'i1'] });
     await userEvent.click(screen.getByRole('button', { name: 'Take back 2' }));
     expect(props.onAnswerChange).toHaveBeenCalledWith(['i1']);
+  });
+
+  it('marks only the wrong places', () => {
+    renderView({ answer: ['i1', 'i3', 'i2'], result: 'retry' });
+    expect(screen.getByRole('button', { name: 'Take back 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Take back 3. Try again' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Take back 2. Try again' })).toBeInTheDocument();
   });
 
   it('complete and correct', () => {

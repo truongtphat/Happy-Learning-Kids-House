@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M8-07 Lesson end with 'Next lesson'"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -41,4 +41,4 @@ Celebrate briefly, then make the next lesson one tap away.
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. The next lesson is worked out while the child plays, so the end screen never waits. When every lesson is finished, the last lesson of the island only offers the way back.

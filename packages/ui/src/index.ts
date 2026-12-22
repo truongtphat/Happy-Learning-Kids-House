@@ -1,3 +1,5 @@
+export type { BottomBarProps, BottomBarTone } from './components/BottomBar/BottomBar';
+export { BottomBar } from './components/BottomBar/BottomBar';
 export type { ButtonProps } from './components/Button/Button';
 export { Button } from './components/Button/Button';
 export type { ChoiceTileProps, ChoiceTileState } from './components/ChoiceTile/ChoiceTile';
@@ -7,7 +9,11 @@ export { Icon } from './components/Icon/Icon';
 export type { IconName } from './components/Icon/icon-paths';
 export type { IslandCardProps, IslandId } from './components/IslandCard/IslandCard';
 export { IslandCard } from './components/IslandCard/IslandCard';
+export type { ProgressStepsProps } from './components/ProgressSteps/ProgressSteps';
+export { ProgressSteps } from './components/ProgressSteps/ProgressSteps';
 export type { ScreenFrameProps } from './components/ScreenFrame/ScreenFrame';
 export { ScreenFrame } from './components/ScreenFrame/ScreenFrame';
+export type { SpeechBubbleProps } from './components/SpeechBubble/SpeechBubble';
+export { SpeechBubble } from './components/SpeechBubble/SpeechBubble';
 export type { TopBarProps } from './components/TopBar/TopBar';
 export { TopBar } from './components/TopBar/TopBar';
