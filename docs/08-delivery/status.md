@@ -48,6 +48,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (M9 started): M8 is merged (PR #34). M9-01 (welcome) is built on `milestone/m9`; next M9-02 (map), then M9-05 and M9-06.
 - 2026-12-22 (M8 review, agent part): README lesson recording, a fix for uneven answer sizes, a safer `cleanup.py` and all M9 cards are done ([M8-09](tasks/m8/m8-09-milestone-review.md)). The user approved the texts and the M9 plan.
 - 2026-12-22 (M8 built): the new lesson screen, five activities and lesson end are done; M8-TA and M8-08 passed (reports in the cards). In lesson content, a space inside a `symbol` now starts a new line of the group.
 - 2026-12-22 (redesign): the user approved the [prototype](../02-brand/redesign-prototype/index.html) and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.

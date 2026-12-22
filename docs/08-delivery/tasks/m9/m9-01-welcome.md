@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M9-01 Welcome: text first, art after it"
-status: in-progress
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -54,4 +54,4 @@ Texts that are no longer used (`map.artLabel`, `rewards.open`, `rewards.locked`,
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. The map and Nunu are requested only after the first paint (`use-after-first-paint.ts`); Nunu's space is kept from the start, so nothing moves. First visit on simulated 3G: 2.3–2.4 s in three runs (limit 3 s), repeat visit 0.2 s. Kids JS 132.5 kB. Unit 365, journeys and welcome axe 18: all pass. Checked in EN and VI at 375×667, 390×844, 820×1180, 1180×820, 1366×768 and 667×375: no scrolling, all targets ≥ 56 px. On a 375 px phone the two Vietnamese corner buttons stand one under the other.

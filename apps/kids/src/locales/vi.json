@@ -20,7 +20,10 @@
     "stars_one": "{{count}} ngôi sao",
     "stars_other": "{{count}} ngôi sao",
     "comingSoon": "Sắp ra mắt!",
-    "loadError": "Chưa mở được bản đồ. Mình thử lại nhé."
+    "loadError": "Chưa mở được bản đồ. Mình thử lại nhé.",
+    "nextUp": "Tiếp theo",
+    "soonMessage": "Nunu vẫn đang xây hòn đảo này!",
+    "stickers": "Hình dán"
   },
   "islands": {
     "language": "Ngôn ngữ",
@@ -74,7 +77,8 @@
     "stars_other": "{{count}} trên {{max}} ngôi sao",
     "continue": "Về đảo",
     "nunuLabel": "Nunu đang vỗ tay",
-    "nextLesson": "Bài tiếp theo"
+    "nextLesson": "Bài tiếp theo",
+    "newSticker": "Hình dán mới!"
   },
   "break": {
     "title": "Mình cùng nghỉ mắt nhé!",
@@ -221,7 +225,10 @@
       "five-lessons": "Năm bài học",
       "ten-lessons": "Mười bài học",
       "three-stars": "Ba ngôi sao"
-    }
+    },
+    "toGo_one": "Còn {{count}} bài nữa",
+    "toGo_other": "Còn {{count}} bài nữa",
+    "toGoStars": "Đạt 3 sao trong một bài"
   },
   "timeUp": {
     "title": "Hẹn gặp lại ngày mai!",
