@@ -235,5 +235,8 @@ document.addEventListener('submit', (event) => {
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && state.asking) ACTIONS.stay(); });
 addEventListener('resize', () => { drawTrails(); centreMap(); });
 document.fonts?.ready.then(drawTrails);
-if (params.get('lesson') && lessonRef(params.get('lesson'))) openLesson(params.get('lesson'));
-else go(SCREENS[params.get('screen')] && !['lesson', 'finish'].includes(params.get('screen')) ? params.get('screen') : 'welcome');
+// Values from the address are only looked up in the known lists, never used themselves.
+const startLesson = lessonRef(params.get('lesson'));
+const startScreen = ['welcome', 'map', 'island', 'stickers', 'gate', 'parent'].find((name) => name === params.get('screen'));
+if (startLesson) openLesson(startLesson.lessonId);
+else go(startScreen ?? 'welcome');

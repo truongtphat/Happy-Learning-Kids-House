@@ -290,5 +290,13 @@ document.addEventListener('submit', (event) => {
   else finish('draft', s().saidBack);
 });
 
-if (params.get('open') && state.lessons[params.get('open')]) { openLesson(params.get('open')); if (params.get('at')) { state.at = Number(params.get('at')); resetPlay(); render(); } }
-else { state.screen = ['home', 'lessons', 'media', 'voices'].includes(params.get('screen')) ? params.get('screen') : 'home'; render(); }
+// Values from the address are only looked up in the known lists, never used themselves.
+const startLesson = lessonRef(params.get('open'));
+if (startLesson) {
+  openLesson(startLesson.lessonId);
+  const at = Number(params.get('at'));
+  if (DATA.lessons[startLesson.lessonId].activities[at]) { state.at = at; resetPlay(); render(); }
+} else {
+  state.screen = ['home', 'lessons', 'media', 'voices'].find((name) => name === params.get('screen')) ?? 'home';
+  render();
+}
