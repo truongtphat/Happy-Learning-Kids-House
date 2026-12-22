@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { itemName } from '../shared/item-name';
 import { ItemFace } from '../shared/ItemFace';
+import { hasLargeLabels } from '../shared/large-labels';
 import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
 import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
@@ -43,6 +44,15 @@ export function DragMatchView({
   const pairById = useMemo(
     () => new Map(activity.pairs.map((pair) => [pair.id, pair])),
     [activity],
+  );
+
+  const largeItems = hasLargeLabels(
+    activity.pairs.map((pair) => pair.item),
+    contentLanguage,
+  );
+  const largeTargets = hasLargeLabels(
+    activity.pairs.map((pair) => pair.target),
+    contentLanguage,
   );
 
   function handleItemClick(itemId: string) {
@@ -125,7 +135,12 @@ export function DragMatchView({
               onPointerUp={(event) => handleItemPointerUp(event, pair.id)}
               onPointerCancel={() => setDrag(null)}
             >
-              <ItemFace item={pair.item} language={contentLanguage} assetUrl={assetUrl} />
+              <ItemFace
+                item={pair.item}
+                language={contentLanguage}
+                assetUrl={assetUrl}
+                large={largeItems}
+              />
             </button>
           );
         })}
@@ -158,7 +173,12 @@ export function DragMatchView({
               onClick={() => handleTargetClick(pair.id)}
             >
               <span className="flex flex-1 flex-col items-center justify-center">
-                <ItemFace item={pair.target} language={contentLanguage} assetUrl={assetUrl} />
+                <ItemFace
+                  item={pair.target}
+                  language={contentLanguage}
+                  assetUrl={assetUrl}
+                  large={largeTargets}
+                />
               </span>
               <span
                 className={`relative flex min-h-[clamp(4rem,20cqh,8.5rem)] w-full flex-col items-center justify-center rounded-xl border-3 p-0.5 md:rounded-2xl ${
@@ -171,6 +191,7 @@ export function DragMatchView({
                     language={contentLanguage}
                     assetUrl={assetUrl}
                     size="sm"
+                    large={largeItems}
                   />
                 ) : null}
                 <PlaceMarkBadge mark={mark} />

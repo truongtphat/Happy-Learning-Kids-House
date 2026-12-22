@@ -9,14 +9,13 @@ export type ItemFaceProps = {
   language: Language;
   assetUrl: (file: string) => string;
   size?: ItemPictureSize;
+  /** From `hasLargeLabels` for the whole set. */
+  large: boolean;
 };
 
-const LARGE_LABEL_LENGTH = 3;
-
 /** An item as shown in matching and ordering: its picture and its name. */
-export function ItemFace({ item, language, assetUrl, size = 'md' }: ItemFaceProps) {
+export function ItemFace({ item, language, assetUrl, size = 'md', large }: ItemFaceProps) {
   const name = itemName(item, language);
-  const isLarge = !item.image && !item.symbol && name.length <= LARGE_LABEL_LENGTH;
   return (
     <>
       <ItemPicture item={item} assetUrl={assetUrl} size={size} />
@@ -25,9 +24,9 @@ export function ItemFace({ item, language, assetUrl, size = 'md' }: ItemFaceProp
           item.hideLabel
             ? 'sr-only'
             : `max-w-full break-words ${
-                isLarge
+                large
                   ? 'text-[clamp(2rem,min(8cqw,12cqh),4rem)]'
-                  : 'text-[clamp(1.25rem,3cqw,1.75rem)]'
+                  : 'text-[clamp(1.25rem,4cqw,1.875rem)]'
               }`
         }
       >

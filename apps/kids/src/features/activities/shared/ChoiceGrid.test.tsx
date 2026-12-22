@@ -65,6 +65,17 @@ describe('ChoiceGrid', () => {
     screen.getAllByRole('button').forEach((button) => expect(button).toBeEnabled());
   });
 
+  it('shows all answers in the same text size', () => {
+    renderGrid({
+      choices: [
+        { id: 'c1', label: 'miệng' },
+        { id: 'c2', label: 'mắt' },
+      ],
+    });
+    const [longWord, shortWord] = screen.getAllByRole('button');
+    expect(shortWord?.className).toBe(longWord?.className);
+  });
+
   it('picture-only choices keep a name', () => {
     renderGrid({
       choices: [{ id: 'c9', label: 'cat', symbol: '🐱', hideLabel: true }],

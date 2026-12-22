@@ -5,6 +5,7 @@ import type { Language } from '../../../shared/i18n/i18n';
 import { gridColumns } from './grid-columns';
 import { itemName } from './item-name';
 import { ItemPicture } from './ItemPicture';
+import { hasLargeLabels } from './large-labels';
 
 export type ChoiceGridProps = {
   choices: Choice[];
@@ -32,6 +33,7 @@ export function ChoiceGrid({
   assetUrl,
   stateLabels,
 }: ChoiceGridProps) {
+  const large = hasLargeLabels(choices, language);
   return (
     <div className={`grid gap-3 md:gap-5 ${gridColumns(choices, language)}`}>
       {choices.map((choice) => {
@@ -41,6 +43,7 @@ export function ChoiceGrid({
           <ChoiceTile
             key={choice.id}
             fill
+            large={large}
             label={itemName(choice, language)}
             labelHidden={choice.hideLabel}
             icon={

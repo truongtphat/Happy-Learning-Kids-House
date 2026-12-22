@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { itemName } from '../shared/item-name';
 import { ItemFace } from '../shared/ItemFace';
+import { hasLargeLabels } from '../shared/large-labels';
 import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
 import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
@@ -22,6 +23,7 @@ export function SequenceView({
   const pool = useMemo(() => seededShuffle(activity.items, activity.id), [activity]);
   const byId = new Map(activity.items.map((item) => [item.id, item]));
   const placedIds = new Set(answer);
+  const large = hasLargeLabels(activity.items, contentLanguage);
 
   const takeBack = (placedId: string) => onAnswerChange(answer.filter((id) => id !== placedId));
 
@@ -63,7 +65,12 @@ export function SequenceView({
                 onClick={() => takeBack(placedId)}
                 className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] w-full ${PLACE_MARK_CLASSES[mark]}`}
               >
-                <ItemFace item={placed} language={contentLanguage} assetUrl={assetUrl} />
+                <ItemFace
+                  item={placed}
+                  language={contentLanguage}
+                  assetUrl={assetUrl}
+                  large={large}
+                />
                 <PlaceMarkBadge mark={mark} />
               </button>
             </li>
@@ -84,7 +91,7 @@ export function SequenceView({
                 isUsed ? 'opacity-35' : ''
               }`}
             >
-              <ItemFace item={item} language={contentLanguage} assetUrl={assetUrl} />
+              <ItemFace item={item} language={contentLanguage} assetUrl={assetUrl} large={large} />
             </button>
           );
         })}

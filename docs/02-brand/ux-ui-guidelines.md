@@ -55,6 +55,7 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 |---|---|
 | Fonts | Headings **Baloo 2**, body **Nunito** (both with Vietnamese glyphs; Fredoka was dropped because it has none) |
 | Size (child UI) | Body ≥ **20 px** on phone, **22–24 px** on tablet/desktop; lesson prompts ≥ 28 px; headings 32–48 px |
+| Answers | All answers of one question use the same text size, so none stands out |
 | Line height | 1.5 (1.6 for Vietnamese, because of diacritics stacked above/below letters) |
 | Length | Short sentences, ≤ ~8 words for children; ≤ 60 characters per line |
 | Style | Sentence case; no ALL CAPS; no italics for children's text; left-aligned (center only short titles) |

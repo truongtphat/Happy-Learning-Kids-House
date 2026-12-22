@@ -14,6 +14,8 @@ export type ChoiceTileProps = {
   disabled?: boolean;
   /** In a grid the columns set the width, so four short answers fit on a phone. */
   fill?: boolean;
+  /** Letters and numbers are the answer itself. In a set, give every tile the same value. */
+  large?: boolean;
 };
 
 const STATE_CLASSES = {
@@ -41,10 +43,9 @@ export function ChoiceTile({
   onSelect,
   disabled = false,
   fill = false,
+  large = !icon && label.length <= LARGE_LABEL_LENGTH,
 }: ChoiceTileProps) {
   const mark = STATE_MARKS[state];
-  // Letters and numbers are the answer itself, so they are shown as large as the space allows.
-  const isLarge = !icon && label.length <= LARGE_LABEL_LENGTH;
   return (
     <button
       type="button"
@@ -53,7 +54,7 @@ export function ChoiceTile({
       onClick={onSelect}
       className={`relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-3xl border-3 border-b-[7px] p-2 text-center font-heading leading-tight text-ink transition-transform active:translate-y-[3px] motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-3 ${
         fill ? 'min-w-14' : 'min-w-24'
-      } ${isLarge ? 'text-[clamp(2.375rem,min(10cqw,16cqh),4.5rem)]' : 'text-[clamp(1.25rem,4cqw,1.875rem)]'} ${STATE_CLASSES[state]}`}
+      } ${large ? 'text-[clamp(2.375rem,min(10cqw,16cqh),4.5rem)]' : 'text-[clamp(1.25rem,4cqw,1.875rem)]'} ${STATE_CLASSES[state]}`}
     >
       {icon ? <span aria-hidden="true">{icon}</span> : null}
       <span className={labelHidden ? 'sr-only' : 'max-w-full break-words'}>{label}</span>
