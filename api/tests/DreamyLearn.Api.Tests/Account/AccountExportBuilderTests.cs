@@ -8,6 +8,7 @@ public sealed class AccountExportBuilderTests
 {
     private const string PasswordHashValue = "AQAAAAEAACcQAAAAEXAMPLEPASSWORDHASH==";
     private const string PicturePinHashValue = "AQAAAAEAACcQAAAAEXAMPLEPINHASH==";
+    private static readonly AccountExportRows _noRows = new([], [], [], [], []);
     private static readonly DateTimeOffset _now = new(2026, 12, 18, 9, 0, 0, TimeSpan.Zero);
 
     [Fact]
@@ -16,7 +17,7 @@ public sealed class AccountExportBuilderTests
         var parent = NewParent();
         var child = NewChild(parent.Id, "Mia", picturePinHash: PicturePinHashValue);
 
-        var export = AccountExportBuilder.Build(_now, parent, [child], [], [], []);
+        var export = AccountExportBuilder.Build(_now, parent, [child], _noRows);
         var json = JsonSerializer.Serialize(export, JsonSerializerOptions.Web);
 
         Assert.DoesNotContain("passwordHash", json, StringComparison.OrdinalIgnoreCase);
@@ -48,7 +49,7 @@ public sealed class AccountExportBuilderTests
             new ChildRewardRow(leo.Id, "five-lessons", _now),
         };
 
-        var export = AccountExportBuilder.Build(_now, parent, [mia, leo], lessonProgress, playDays, rewards);
+        var export = AccountExportBuilder.Build(_now, parent, [mia, leo], new AccountExportRows(lessonProgress, playDays, rewards, [], []));
 
         Assert.Equal(2, export.Children.Count);
         var miaExport = export.Children.Single(child => child.Id == mia.Id);
@@ -68,11 +69,68 @@ public sealed class AccountExportBuilderTests
         var withPin = NewChild(parent.Id, "Mia", picturePinHash: PicturePinHashValue);
         var withoutPin = NewChild(parent.Id, "Leo");
 
-        var export = AccountExportBuilder.Build(_now, parent, [withPin, withoutPin], [], [], []);
+        var export = AccountExportBuilder.Build(_now, parent, [withPin, withoutPin], _noRows);
 
         Assert.True(export.Children.Single(child => child.Id == withPin.Id).HasPicturePin);
         Assert.False(export.Children.Single(child => child.Id == withoutPin.Id).HasPicturePin);
     }
+
+    [Fact]
+    public void ListsEveryLearningEventInOrderForItsChild()
+    {
+        var parent = NewParent();
+        var mia = NewChild(parent.Id, "Mia");
+        var leo = NewChild(parent.Id, "Leo");
+        var rows = _noRows with
+        {
+            LearningEvents =
+            [
+                NewEventRow(mia.Id, ProgressEventType.Completed, _now, "{\"stars\":3}"),
+                NewEventRow(mia.Id, ProgressEventType.Answered, _now.AddMinutes(-1), "{\"correct\":false,\"attempt\":1}"),
+                NewEventRow(leo.Id, ProgressEventType.Started, _now, "{}"),
+            ],
+        };
+
+        var export = AccountExportBuilder.Build(_now, parent, [mia, leo], rows);
+
+        var events = export.Children.Single(child => child.Id == mia.Id).LearningEvents;
+        Assert.Equal(["answered", "completed"], events.Select(entry => entry.Type));
+        Assert.False(events[0].Details.GetProperty("correct").GetBoolean());
+        Assert.Single(export.Children.Single(child => child.Id == leo.Id).LearningEvents);
+    }
+
+    [Fact]
+    public void ShowsOneSessionPerSignIn()
+    {
+        var laptop = Guid.NewGuid();
+        var rows = _noRows with
+        {
+            Sessions =
+            [
+                new SessionRow(laptop, _now.AddDays(-2), _now.AddDays(28)),
+                new SessionRow(laptop, _now, _now.AddDays(30)),
+                new SessionRow(Guid.NewGuid(), _now.AddDays(-1), _now.AddDays(29)),
+            ],
+        };
+
+        var export = AccountExportBuilder.Build(_now, NewParent(), [], rows);
+
+        Assert.Equal(2, export.Sessions.Count);
+        Assert.Equal(new ExportedSession(_now.AddDays(-2), _now, _now.AddDays(30)), export.Sessions[0]);
+    }
+
+    private static LearningEventRow NewEventRow(Guid childId, ProgressEventType type, DateTimeOffset occurredAt, string payload) =>
+        new(childId, "counting-1", new ProgressEvent
+        {
+            Id = Guid.NewGuid(),
+            ChildId = childId,
+            LessonId = Guid.NewGuid(),
+            LessonVersion = 1,
+            Type = type,
+            PayloadJson = payload,
+            OccurredAt = occurredAt,
+            ReceivedAt = occurredAt,
+        });
 
     private static ParentAccount NewParent() => new()
     {
@@ -81,6 +139,7 @@ public sealed class AccountExportBuilderTests
         PasswordHash = PasswordHashValue,
         UiLocale = "en",
         ConsentAt = _now,
+        ConsentVersion = "2026-12-22",
         CreatedAt = _now,
     };
 

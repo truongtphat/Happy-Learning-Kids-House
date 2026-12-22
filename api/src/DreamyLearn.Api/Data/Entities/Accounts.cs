@@ -7,6 +7,8 @@ public sealed class ParentAccount
     public required string PasswordHash { get; set; }
     public required string UiLocale { get; set; }
     public required DateTimeOffset ConsentAt { get; set; }
+    // Which consent text the parent accepted; see ConsentVersions.
+    public required string ConsentVersion { get; set; }
     public required DateTimeOffset CreatedAt { get; set; }
     public List<ChildProfile> Children { get; } = [];
 }

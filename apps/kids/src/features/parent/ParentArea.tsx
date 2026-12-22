@@ -7,13 +7,16 @@ import { AuthScreen } from './AuthScreen';
 import { chooseChild } from './choose-child';
 import { ParentGate } from './ParentGate';
 import { ParentTabs } from './ParentTabs';
-import { logout, restore, useSession } from './session';
+import { restore, useSession } from './session';
+import { signOut } from './sign-out';
 
 export function ParentArea() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const session = useSession();
   const [gatePassed, setGatePassed] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [unsavedProgress, setUnsavedProgress] = useState(false);
 
   useEffect(() => {
     if (gatePassed && session.status === 'unknown') void restore();
@@ -21,6 +24,15 @@ export function ParentArea() {
 
   if (!gatePassed) {
     return <ParentGate onPass={() => setGatePassed(true)} onCancel={() => navigate('/')} />;
+  }
+
+  async function leave(discardUnsaved: boolean) {
+    setSigningOut(true);
+    try {
+      setUnsavedProgress((await signOut({ discardUnsaved })) === 'unsavedProgress');
+    } finally {
+      setSigningOut(false);
+    }
   }
 
   const signedIn = session.status === 'signedIn';
@@ -34,7 +46,7 @@ export function ParentArea() {
           onBack={() => navigate('/')}
           end={
             signedIn ? (
-              <Button variant="ghost" onClick={() => void logout()}>
+              <Button variant="ghost" onClick={() => void leave(false)} disabled={signingOut}>
                 {t('account.logout')}
               </Button>
             ) : undefined
@@ -42,6 +54,17 @@ export function ParentArea() {
         />
       }
     >
+      {signedIn && unsavedProgress ? (
+        <div role="alert" className="mb-6 flex flex-col gap-3 rounded-md bg-surface-muted p-4">
+          <p>{t('account.unsavedProgress')}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => setUnsavedProgress(false)}>{t('account.staySignedIn')}</Button>
+            <Button variant="ghost" onClick={() => void leave(true)} disabled={signingOut}>
+              {t('account.logoutAnyway')}
+            </Button>
+          </div>
+        </div>
+      ) : null}
       {session.status === 'unknown' ? <p className="text-lg">{t('account.loading')}</p> : null}
       {session.status === 'signedIn' ? (
         <ParentTabs

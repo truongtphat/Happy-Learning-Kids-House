@@ -12,7 +12,7 @@ related:
 
 ```
 -- Accounts
-parent_account    (id, email, password_hash, ui_locale, consent_at, created_at)
+parent_account    (id, email, password_hash, ui_locale, consent_at, consent_version, created_at)
 child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
                    voice_en_id?, voice_vi_id?, auto_voice bool, picture_pin_hash?, created_at)
 staff_user        (id, email, password_hash, role: admin|author|reviewer)

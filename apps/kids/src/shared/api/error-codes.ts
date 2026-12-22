@@ -4,6 +4,7 @@ const ACCOUNT_CODES = [
   'invalid_email',
   'weak_password',
   'consent_required',
+  'consent_outdated',
   'email_taken',
   'invalid_credentials',
   'missing_credentials',

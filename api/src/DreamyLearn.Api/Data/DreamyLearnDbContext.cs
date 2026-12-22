@@ -49,6 +49,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.ToTable("parent_account");
             entity.HasKey(parent => parent.Id);
             entity.Property(parent => parent.Email).HasMaxLength(320);
+            entity.Property(parent => parent.ConsentVersion).HasMaxLength(20);
             entity.HasIndex(parent => parent.Email).IsUnique();
             entity.HasMany(parent => parent.Children)
                 .WithOne()

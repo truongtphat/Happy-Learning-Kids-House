@@ -2152,6 +2152,7 @@
         "required": [
           "exportedAt",
           "account",
+          "sessions",
           "children"
         ],
         "type": "object",
@@ -2162,6 +2163,12 @@
           },
           "account": {
             "$ref": "#/components/schemas/ExportedAccount"
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedSession"
+            }
           },
           "children": {
             "type": "array",
@@ -2503,6 +2510,7 @@
           "email",
           "uiLocale",
           "consentAt",
+          "consentVersion",
           "createdAt"
         ],
         "type": "object",
@@ -2517,6 +2525,9 @@
             "type": "string",
             "format": "date-time"
           },
+          "consentVersion": {
+            "type": "string"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -2530,12 +2541,15 @@
           "avatarId",
           "birthYear",
           "uiLocale",
+          "voiceEnId",
+          "voiceViId",
           "autoVoice",
           "hasPicturePin",
           "createdAt",
           "lessonProgress",
           "playDays",
-          "rewards"
+          "rewards",
+          "learningEvents"
         ],
         "type": "object",
         "properties": {
@@ -2559,6 +2573,20 @@
           },
           "uiLocale": {
             "type": "string"
+          },
+          "voiceEnId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "voiceViId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "autoVoice": {
             "type": "boolean"
@@ -2587,6 +2615,57 @@
             "items": {
               "$ref": "#/components/schemas/ExportedReward"
             }
+          },
+          "learningEvents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedLearningEvent"
+            }
+          }
+        }
+      },
+      "ExportedLearningEvent": {
+        "required": [
+          "lessonId",
+          "lessonVersion",
+          "activityId",
+          "type",
+          "details",
+          "occurredAt",
+          "receivedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "lessonVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "activityId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/JsonElement"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -2659,6 +2738,28 @@
             "type": "string"
           },
           "earnedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ExportedSession": {
+        "required": [
+          "signedInAt",
+          "lastUsedAt",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "signedInAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
             "type": "string",
             "format": "date-time"
           }
@@ -3210,7 +3311,8 @@
           "email",
           "password",
           "uiLocale",
-          "consent"
+          "consent",
+          "consentVersion"
         ],
         "type": "object",
         "properties": {
@@ -3234,6 +3336,12 @@
           },
           "consent": {
             "type": "boolean"
+          },
+          "consentVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

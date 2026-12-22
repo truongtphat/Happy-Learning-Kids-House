@@ -3,8 +3,9 @@ import type { ApiClient, components } from '@dreamylearn/api-client';
 import { getApiClient } from '../../shared/api/api-client';
 import { loadDailyPlay } from '../daily-play';
 import { restore } from '../parent/session';
-import { getAccessToken } from '../parent/session-token';
+import { getAccessToken, getAccountId } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
+import { clearChildLocalData } from '../progress/clear-account-data';
 import {
   getAllLessonProgress,
   getPendingEvents,
@@ -81,7 +82,7 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
 
     const playDay = todaysPlayDay(childId, deps.now());
     const result = await sendBatch(deps, buildSyncRequest(childId, since, batch, playDay));
-    if (result.kind === 'childMissing') await setActiveChildId(LOCAL_CHILD_ID);
+    if (result.kind === 'childMissing') await leaveMissingChild(childId);
     if (result.kind !== 'ok') return result.kind;
 
     await applySyncResponse(deps, childId, batch, result.data);
@@ -89,6 +90,15 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     if (isPull) return 'synced';
     sentEvents = true;
   }
+}
+
+// The server also answers "not found" for another parent's child. Only a child this parent synced
+// before was really deleted; anyone else's unsent progress must stay.
+async function leaveMissingChild(childId: string): Promise<void> {
+  const accountId = getAccountId();
+  const owner = await getSetting(`syncOwner:${childId}`);
+  if (accountId !== undefined && owner === accountId) await clearChildLocalData(childId);
+  else await setActiveChildId(LOCAL_CHILD_ID);
 }
 
 function todaysPlayDay(childId: string, now: Date): SyncRequest['playDay'] {
@@ -147,5 +157,7 @@ async function applySyncResponse(
   const localRows = await getAllLessonProgress();
   await putLessonProgress(mergeServerProgress(localRows, response.lessonProgress, childId));
   await setSetting(`syncCursor:${childId}`, response.cursor);
+  const accountId = getAccountId();
+  if (accountId !== undefined) await setSetting(`syncOwner:${childId}`, accountId);
   await saveEarnedRewards(childId, response.rewards);
 }

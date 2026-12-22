@@ -16,7 +16,6 @@ vi.mock('../../../shared/i18n/i18n', async (importOriginal) => ({
 vi.mock('./account-api', () => ({ exportAccount: vi.fn(), deleteAccount: vi.fn() }));
 vi.mock('./download-json', () => ({ downloadJson: vi.fn() }));
 vi.mock('../session', () => ({ logout: vi.fn() }));
-vi.mock('../../progress/active-child', () => ({ setActiveChildId: vi.fn() }));
 vi.mock('../../progress/clear-account-data', () => ({ clearAccountLocalData: vi.fn() }));
 
 const CHILD = { id: 'child-1', nickname: 'Mia' } as ChildProfile;

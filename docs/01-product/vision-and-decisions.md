@@ -2,7 +2,7 @@
 category: product
 title: "Vision & key decisions"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 06-decisions/decision-log.md
@@ -24,7 +24,7 @@ Visual/UX direction: [session summary](../00-ideas/DreamyLearn_Session_Summary.m
 | Languages | **Bilingual EN + VI**, **English by default**; switchable per child profile | [Bilingual model](../03-content/bilingual-model.md) |
 | Business model | **Free MVP**: no payments, no ads, no trackers | |
 | MVP scope | The world map shows all 5 islands; **Language + Math Islands** are playable end-to-end; the others show a friendly "Coming soon" | [MVP scope & roadmap](mvp-scope-and-roadmap.md) |
-| Login | **Parent account + kid profiles** (avatar picker, optional picture-PIN) | [Data model](../04-architecture/data-model.md) |
+| Login | **An adult opens the app for each child**, for a time they choose (access pass). Parent account + kid profiles (avatar, optional picture-PIN); children never sign in; without an account only demo lessons | [Child access spec](child-access-spec.md) |
 | Content | **Admin CMS with AI-assisted drafting**, human review before publish; **teachers/partners can be authors** | [Content workflow](../03-content/content-workflow.md) |
 | Audio | **Human-recorded and AI TTS voices**; the user picks a voice and English accent or accepts the system's suggestion | [Audio & voices](../03-content/audio-and-voices.md) |
 | Curriculum | **Both** Vietnam GDPT 2018 (Grades 1–2) and Cambridge Pre-A1 Starters | [Curriculum](../03-content/curriculum.md) |

@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace DreamyLearn.Api.Features.Auth;
 
-public sealed record RegisterRequest(string? Email, string? Password, string? UiLocale, bool Consent);
+public sealed record RegisterRequest(string? Email, string? Password, string? UiLocale, bool Consent, string? ConsentVersion);
 
 public sealed record LoginRequest(string? Email, string? Password);
 
@@ -14,6 +14,7 @@ public static class AuthRequestValidator
     public const string WeakPassword = "weak_password";
     public const string InvalidLocale = "invalid_locale";
     public const string ConsentRequired = "consent_required";
+    public const string ConsentOutdated = "consent_outdated";
     public const string MissingCredentials = "missing_credentials";
 
     private const int MaxEmailLength = 320;
@@ -47,6 +48,10 @@ public static class AuthRequestValidator
         if (!request.Consent)
         {
             errors.Add(ConsentRequired);
+        }
+        else if (!ConsentVersions.IsAccepted(request.ConsentVersion))
+        {
+            errors.Add(ConsentOutdated);
         }
 
         return errors;

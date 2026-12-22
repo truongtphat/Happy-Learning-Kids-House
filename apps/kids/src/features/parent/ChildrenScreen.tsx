@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getActiveChildId } from '../progress/active-child';
+import { clearChildLocalData } from '../progress/clear-account-data';
 import { AVATAR_EMOJI, type AvatarId, MAX_CHILDREN, type PictureId } from './avatars';
 import { ChildForm } from './ChildForm';
 import {
@@ -44,6 +45,18 @@ export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
     applyChildrenResult(await listChildren());
     setActiveChildId(await getActiveChildId());
     setMode({ kind: 'list' });
+  }
+
+  async function removeChild(childId: string) {
+    const result = await deleteChild(childId);
+    if (result.ok) {
+      try {
+        await clearChildLocalData(childId);
+      } catch {
+        // The child is already gone on the server; a local storage error must not hide that.
+      }
+    }
+    await reload();
   }
 
   useEffect(() => {
@@ -123,10 +136,7 @@ export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
               <div className="flex flex-col gap-2 rounded-md bg-surface-muted p-3">
                 <p>{t('children.deleteConfirm', { nickname: child.nickname })}</p>
                 <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant="secondary"
-                    onClick={() => void deleteChild(child.id).then(reload)}
-                  >
+                  <Button variant="secondary" onClick={() => void removeChild(child.id)}>
                     {t('children.deleteYes')}
                   </Button>
                   <Button variant="ghost" onClick={() => setMode({ kind: 'list' })}>
