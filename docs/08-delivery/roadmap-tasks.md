@@ -228,25 +228,27 @@ Scope and look: [redesign plan](../02-brand/redesign-plan.md). All cards are wri
 | M8-09 | Milestone review, then plan M9 | 7 | M8-08 | M | [card](tasks/m8/m8-09-milestone-review.md) |
 
 ## M9: Redesign: kids world and parent area
-Cards are written at the M8 milestone review.
+All cards are written (2026-12-22) and **wait for the user's approval**; building starts after M8-09. M9-02, M9-05 and M9-06 own separate folders and can run at the same time, and so can M9-03 and M9-04.
 
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M9-01 | Welcome: text first, art after it (3 s on 3G) | 1 | M8-09 | M |
-| M9-02 | World map with islands to tap, swipe on phones, next-lesson bar | 1 | M8-09 | M |
-| M9-03 | Island path with stones | 2 | M9-02 | M |
-| M9-04 | Sticker album with Nunu poses; decide how a new sticker is shown after a lesson | 2 | M8-09 | M |
-| M9-05 | Parent area: sign-up, children, progress, settings | 3 | M9-01 | M |
-| M9-06 | Access, break and time-up screens | 3 | M9-01 | M |
-| M9-TA | Gate, then security review and milestone review | 4 | M9-01…M9-06 | M |
+| M9-01 | Welcome: text first, art after it (3 s on 3G) | 1 | M8-09 | M | [card](tasks/m9/m9-01-welcome.md) |
+| M9-02 | World map with islands to tap, swipe on phones, next-lesson bar | 2 | M9-01 | M | [card](tasks/m9/m9-02-world-map.md) |
+| M9-03 | Island path with stones | 3 | M9-02 | M | [card](tasks/m9/m9-03-island-path.md) |
+| M9-04 | Sticker album with Nunu poses; a new sticker is shown at the lesson end | 3 | M9-02 | M | [card](tasks/m9/m9-04-stickers.md) |
+| M9-05 | Parent area: sign-up, children, progress, settings | 2 | M9-01 | M | [card](tasks/m9/m9-05-parent-area.md) |
+| M9-06 | Access, break and time-up screens | 2 | M9-01 | M | [card](tasks/m9/m9-06-access-break-time-up.md) |
+| M9-TA | Gate: kids world and parent area | 4 | M9-03…M9-06 | M | [card](tasks/m9/m9-ta-kids-world-tests.md) |
+| M9-07 | Security review | 5 | M9-TA | M | [card](tasks/m9/m9-07-security-review.md) |
+| M9-08 | Milestone review, then plan M10 | 6 | M9-07 | M | [card](tasks/m9/m9-08-milestone-review.md) |
 
 ## M10: Redesign: Studio
 Needs the user's answer on showing `/preview` inside the editor ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). Cards are written at the M9 milestone review.
 
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M10-01 | API: island and level names in the staff lesson list; new `api-client` | 1 | M9-TA | M |
-| M10-02 | Studio frame: side menu, icons, compact components, fonts | 1 | M9-TA | M |
+| M10-01 | API: island and level names in the staff lesson list; new `api-client` | 1 | M9-08 | M |
+| M10-02 | Studio frame: side menu, icons, compact components, fonts | 1 | M9-08 | M |
 | M10-03 | Home and lesson list | 2 | M10-01, M10-02 | M |
 | M10-04 | Editor: activity list, one activity at a time, checks, live preview | 3 | M10-03 | M |
 | M10-05 | Media library and voices | 3 | M10-02 | M |

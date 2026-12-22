@@ -8,11 +8,11 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![Nunu the capybara, the guide](docs/readme-media/nunu.webp)
 
-![A lesson with original watercolor pictures: which one is the cat?](docs/readme-media/lesson-player.webp)
+![A lesson: Nunu asks which one is the cat, and three pictures to choose from](docs/readme-media/lesson-player.webp)
 
 ![Parent dashboard: minutes played each day, lessons, stars and skills](docs/readme-media/parent-dashboard.webp)
 
-- **World map → island → lesson.** Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order.
+- **World map → island → lesson.** Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
 - **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
@@ -23,7 +23,13 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ## See it work
 
-Key moments from screen recordings of the running app, with made-up families and seed lessons. The empty squares are placeholders for the Nunu pictures.
+Key moments from the running app, with made-up families and seed lessons.
+
+**A lesson.** Nunu asks, a wrong answer gets a kind second try, and the end offers the next lesson.
+
+![A lesson on a tablet: finding the cat after a second try, listening, matching words to pictures, and the stars at the end](docs/readme-media/lesson.gif)
+
+The recordings below were made before the new lesson screens, so they still show empty squares instead of Nunu.
 
 **Parent and child on separate devices.** The parent opens the child's tablet with a one-time code, sees the stars arrive, ends access and opens it again.
 

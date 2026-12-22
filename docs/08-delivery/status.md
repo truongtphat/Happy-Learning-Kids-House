@@ -41,7 +41,8 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- **M8-09:** play two lessons on a real phone or tablet, and approve the new Vietnamese texts: "Bản đồ" (Map), "Con muốn dừng bài học?", "Con có thể chơi lại bất cứ lúc nào.", "Chơi tiếp", "Dừng lại", "Bài tiếp theo", "Nunu đang cổ vũ con". Then: README recording, pull request to `main`, M9 cards.
+- **M9 plan:** approve the [cards](roadmap-tasks.md#m9-redesign-kids-world-and-parent-area), including one decision: show a new sticker at once from the progress on the device ([M9-04](tasks/m9/m9-04-stickers.md)), and the six new Vietnamese texts ([M9-01](tasks/m9/m9-01-welcome.md)).
+- **M8-09:** play two lessons on a real phone or tablet, and approve the new Vietnamese texts: "Bản đồ" (Map), "Con muốn dừng bài học?", "Con có thể chơi lại bất cứ lúc nào.", "Chơi tiếp", "Dừng lại", "Bài tiếp theo", "Nunu đang cổ vũ con". Then: cleanup and pull request to `main`.
 - [Redesign](../02-brand/redesign-plan.md), needed before M10: may the Studio show the kids app's `/preview` page inside the editor (needed for M10)?
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
@@ -49,6 +50,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (M8 review, agent part): README lesson recording, a fix for uneven answer sizes, a safer `cleanup.py` and all M9 cards are done ([M8-09](tasks/m8/m8-09-milestone-review.md)). Building M9 waits for the user's approval.
 - 2026-12-22 (M8 built): the new lesson screen, five activities and lesson end are done; M8-TA and M8-08 passed (reports in the cards). In lesson content, a space inside a `symbol` now starts a new line of the group.
 - 2026-12-22 (redesign): the user approved the [prototype](../02-brand/redesign-prototype/index.html) and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.
 - 2026-12-22 (map stars, renewal): choosing a child now starts a sync at once (before, nothing did), the map and islands refresh when it brings progress, and a PIN renewal made during a running sync is sent right after it. M7-01: the plan was already approved; its Vietnamese parent form is now drafted.
