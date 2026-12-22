@@ -192,7 +192,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 ## M7: Pilot
 | ID | Task | W | Depends on | Model |
 |---|---|---|---|---|
-| M7-01 | Pilot plan, observation guide, parent feedback form (draft written, awaits your review) | 1 | – | M | [card](tasks/m7/m7-01-pilot-plan.md) |
+| M7-01 | Pilot plan, observation guide, parent feedback form (plan approved 2026-12-21; the Vietnamese form awaits your review) | 1 | – | M | [card](tasks/m7/m7-01-pilot-plan.md) |
 | M7-02 | First-party anonymous usage metrics | 1 | – | M | [card](tasks/m7/m7-02-usage-metrics.md) |
 | M7-06 | Close the gaps between the privacy notice and the app | 1 | – | M | [card](tasks/m7/m7-06-privacy-notice-gaps.md) |
 | M7-07 | API: access passes ([spec](../01-product/child-access-spec.md)) | 2 | M7-06 | H | [card](tasks/m7/m7-07-access-pass-api.md) |

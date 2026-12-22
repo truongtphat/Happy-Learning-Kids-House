@@ -40,12 +40,14 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, sticker art (M6-14), privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-22 (child-access test): `e2e-stack/child-access.spec.ts` sometimes failed because it left the page before the app had saved the sync reply; it now waits for the save. Small app follow-up, not fixed: when an adult renews by PIN while a sync is already running, `runSync` shares that run, so the renewal is sent only by a later sync. It stays queued on the device and opens access there at once.
+- 2026-12-22 (map stars, renewal): choosing a child now starts a sync at once (before, nothing did), the map and islands refresh when it brings progress, and a PIN renewal made during a running sync is sent right after it. M7-01: the plan was already approved; its Vietnamese parent form is now drafted.
+- 2026-12-22 (child-access test): `e2e-stack/child-access.spec.ts` sometimes failed because it left the page before the app had saved the sync reply; it now waits for the save.
 - 2026-12-22 (Gemini art tool): `gemini-art` was run against the live site and fixed on `fix/gemini-art` (sign-in check, upload item, stuck tabs, reading the picture, `--out`). `--attach` now uses the Chrome that is already open. Proven live in one uninterrupted run (`ear`, review folder only). The prompt now says the attached picture is a style reference only; the art clean-up also removes specks, copes with an uneven white background and no longer crops tall or wide pictures. Sending the same prompt and reference twice returned an identical picture once (cause unconfirmed): change the prompt to get a new one. The `question` picture was replaced with the result. Still open: check Google's terms before relying on it for published art.
 - 2026-12-22 (Vietnamese): the user read the review workbook and approved the Vietnamese app, landing page and lesson text, with "con" for the child and "ảnh đại diện" everywhere. The privacy notice and consent text stay `TODO(review-vi)` until the lawyer is done. The user provides the lawyer's answer, the art and the hosting accounts later: do not chase.
 - 2026-12-22 (M7-16): two fixes found while testing M7-15. Token refresh no longer uses up sign-in tries and signed-in password checks count per account; the play day follows the device's date, also in the dashboard. Still per address: login and sign-up (10 a minute) and everything together (300 a minute), so a class signing up at the same moment behind one address could still be slowed down.
