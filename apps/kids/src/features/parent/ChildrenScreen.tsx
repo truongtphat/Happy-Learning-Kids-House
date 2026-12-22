@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getActiveChildId } from '../progress/active-child';
 import { clearChildLocalData } from '../progress/clear-account-data';
+import { ChildAccess } from './access/ChildAccess';
 import { AVATAR_EMOJI, type AvatarId, MAX_CHILDREN, type PictureId } from './avatars';
 import { ChildForm } from './ChildForm';
 import {
@@ -109,10 +110,8 @@ export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
                 <span className="ml-2 text-base text-ink-soft">{t('children.active')}</span>
               ) : null}
             </p>
+            <ChildAccess child={child} onPlay={() => onPlay(child.id)} />
             <div className="flex flex-wrap gap-2">
-              <Button size="md" onClick={() => onPlay(child.id)}>
-                {t('children.playAs', { nickname: child.nickname })}
-              </Button>
               <Button variant="secondary" onClick={() => setMode({ kind: 'edit', child })}>
                 {t('children.edit')}
               </Button>

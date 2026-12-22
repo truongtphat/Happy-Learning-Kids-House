@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 
+import { openForChild } from './open-child';
 import { readSeedLesson, solveActivity } from './solve';
 
 type Language = 'en' | 'vi';
@@ -67,7 +68,7 @@ test.describe('every catalog lesson', () => {
           LANGUAGE_STORAGE_KEY,
           language,
         ] as const);
-        await page.goto('/');
+        await openForChild(page);
         await page.goto(`/lesson/${lessonId}`);
 
         for (const activity of readSeedLesson(lessonId).activities) {

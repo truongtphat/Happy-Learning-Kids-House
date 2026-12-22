@@ -95,6 +95,18 @@ export async function withSession<T extends { response: Response }>(
   return call();
 }
 
+// For calls that check the password: a wrong password is also a 401 and must not be tried twice.
+export async function withPassword<T extends { error?: unknown; response: Response }>(
+  call: () => Promise<T>,
+): Promise<T> {
+  const first = await call();
+  if (first.response.status !== 401) return first;
+  if (readProblemCodes(first.error)?.includes('invalid_credentials')) return first;
+  await restore();
+  if (state.status !== 'signedIn') return first;
+  return call();
+}
+
 export function resetSessionForTests(): void {
   setAccessToken(undefined);
   setState({ status: 'unknown' });

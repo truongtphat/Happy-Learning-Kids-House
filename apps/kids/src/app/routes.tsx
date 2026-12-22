@@ -60,5 +60,33 @@ export const appRoutes: RouteObject[] = [
       return { Component: TimeUpScreen };
     },
   },
+  {
+    path: '/try',
+    lazy: async () => {
+      const { TryScreen } = await import('../features/access/TryScreen');
+      return { Component: TryScreen };
+    },
+  },
+  {
+    path: '/waiting',
+    lazy: async () => {
+      const { WaitingScreen } = await import('../features/access/WaitingScreen');
+      return { Component: WaitingScreen };
+    },
+  },
+  {
+    path: '/renew',
+    lazy: async () => {
+      const { RenewScreen } = await import('../features/access/RenewScreen');
+      return { Component: RenewScreen };
+    },
+  },
+  {
+    path: '/open',
+    lazy: async () => {
+      const { OpenDeviceScreen } = await import('../features/access/OpenDeviceScreen');
+      return { Component: OpenDeviceScreen };
+    },
+  },
   { path: '*', element: <Navigate to="/" replace /> },
 ];

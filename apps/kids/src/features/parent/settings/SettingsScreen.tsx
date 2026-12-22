@@ -10,6 +10,7 @@ import { PrivacyLink } from '../PrivacyLink';
 import { logout } from '../session';
 import { deleteAccount, exportAccount } from './account-api';
 import { downloadJson } from './download-json';
+import { GrownUpPinSection } from './GrownUpPinSection';
 
 type SettingsScreenProps = { child?: ChildProfile; onAccountDeleted: () => void };
 
@@ -116,6 +117,8 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
           ) : null}
         </section>
       ) : null}
+
+      <GrownUpPinSection />
 
       <section className="flex flex-col gap-3">
         <h3 className="font-heading text-xl">{t('settings.dataTitle')}</h3>

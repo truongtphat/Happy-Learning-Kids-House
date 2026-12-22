@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { setLinkedChildId } from '../access/access-store';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
 import { recordEvent } from '../progress/progress-store';
@@ -65,6 +66,16 @@ describe('signOut', () => {
     expect(await signOut()).toBe('signedOut');
 
     expect(await progressDatabase.progressEvents.count()).toBe(1);
+  });
+
+  it('leavesTheLinkedChildPlayingWithTheirUnsavedProgress', async () => {
+    await setLinkedChildId('child-1');
+    await recordStart();
+
+    expect(await signOut()).toBe('signedOut');
+
+    expect(await progressDatabase.progressEvents.count()).toBe(1);
+    expect(await getActiveChildId()).toBe('child-1');
   });
 
   it('finishesWhenTheServerCannotBeReached', async () => {

@@ -14,6 +14,7 @@ vi.mock('../../../shared/i18n/i18n', async (importOriginal) => ({
   changeLanguage: vi.fn(),
 }));
 vi.mock('./account-api', () => ({ exportAccount: vi.fn(), deleteAccount: vi.fn() }));
+vi.mock('./GrownUpPinSection', () => ({ GrownUpPinSection: () => null }));
 vi.mock('./download-json', () => ({ downloadJson: vi.fn() }));
 vi.mock('../session', () => ({ logout: vi.fn() }));
 vi.mock('../../progress/clear-account-data', () => ({ clearAccountLocalData: vi.fn() }));

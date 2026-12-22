@@ -10,6 +10,7 @@ import i18n from '../../shared/i18n/i18n';
 import { IslandScreen } from './IslandScreen';
 import { prefetchLessons } from './prefetch-next';
 
+vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
 vi.mock('../progress', () => ({
   useLessonProgress: () => ({
     ready: true,
