@@ -18,7 +18,8 @@ import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
-import { recordCompletion, recordEvent } from '../progress';
+import { recordEvent } from '../progress';
+import { completeLesson, type RewardSlug } from '../rewards';
 import { isTimeUpNow } from '../time-limit';
 import { CompletionView, useNextLesson } from './completion';
 import { LeaveQuestion } from './LeaveQuestion';
@@ -75,6 +76,7 @@ export function LessonRun({
   );
   const nextLessonId = useNextLesson(pack.island, pack.lessonId, onNextLesson !== undefined);
   const [askingToLeave, setAskingToLeave] = useState(false);
+  const [newStickers, setNewStickers] = useState<readonly RewardSlug[]>([]);
   const completionSaved = useRef(false);
   // Read at the Next tap without waiting: refreshed when an activity starts and when it is answered.
   const timeUpRef = useRef(false);
@@ -111,11 +113,13 @@ export function LessonRun({
     if (!persistProgress || !state.finished || completionSaved.current) return;
     completionSaved.current = true;
     countMetric({ name: 'lesson_complete' });
-    recordCompletion({
+    completeLesson({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
       stars: score.stars,
-    }).catch(() => undefined);
+    })
+      .then(setNewStickers)
+      .catch(() => undefined);
   }, [persistProgress, state.finished, pack.lessonId, lessonRef.version, score.stars]);
 
   if (state.finished) {
@@ -123,6 +127,7 @@ export function LessonRun({
       <CompletionView
         stars={score.stars}
         maxStars={pack.rewards.stars}
+        newStickers={newStickers}
         onBack={onExit}
         onNextLesson={onNextLesson && nextLessonId ? () => onNextLesson(nextLessonId) : undefined}
       />

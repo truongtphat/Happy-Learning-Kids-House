@@ -48,6 +48,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (M9-04): stickers are shown at the lesson end and in the new album. The child's side of M9 is built; next M9-05 (parent area) and M9-06 (access, break, time up), then gate M9-TA.
 - 2026-12-22 (M9-03): the island path is built. Next M9-04 (stickers), M9-05 (parent area) and M9-06 (access, break, time up), then gate M9-TA.
 - 2026-12-22 (M9-02): the world map is built: islands are tapped on the picture, Nunu stands on the current one and a bottom bar offers the next lesson (`features/next-lesson`, for M9-03 too). Next M9-03 (island path), M9-05 and M9-06; M9-04 per its card.
 - 2026-12-22 (M9 started): M8 is merged (PR #34). M9-01 (welcome) is built on `milestone/m9`; next M9-02 (map), then M9-05 and M9-06.
