@@ -5,7 +5,7 @@ description: Find missing or unused EN/VI UI strings in the kids app. Use after 
 
 # i18n check
 
-Rules: AGENTS.md (no hard-coded user-facing strings; add `en.json` and `vi.json` in the same change; mark machine translations `// TODO(review-vi)`).
+Rules: AGENTS.md (no hard-coded user-facing strings; add `en.json` and `vi.json` in the same change; mark machine translations `// TODO(review-vi)`). Vietnamese calls the child "con", never "em", when speaking to them, and says "ảnh đại diện" for avatar.
 
 1. Run `python .claude/skills/i18n-check/scripts/i18n_check.py`. It prints only problems: keys missing in one language and keys no source file references. Plural keys (`_one`, `_other`) count once.
 2. "possibly unused" can be a dynamic key (`` t(`islands.${id}`) ``): the script recognises that pattern; for anything else grep before deleting.

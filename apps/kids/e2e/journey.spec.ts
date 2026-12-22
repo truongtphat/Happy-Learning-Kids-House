@@ -61,7 +61,7 @@ test('switches to Vietnamese', async ({ page }) => {
   await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Xin chào, nhà thám hiểm!' })).toBeVisible();
   await page.getByRole('button', { name: 'Bắt đầu', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Thế giới của em' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Thế giới của con' })).toBeVisible();
   await page.getByRole('button', { name: 'Ngôn ngữ, 0 ngôi sao', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ngôn ngữ' })).toBeVisible();
   await page.getByRole('button', { name: 'Chơi', exact: true }).click();

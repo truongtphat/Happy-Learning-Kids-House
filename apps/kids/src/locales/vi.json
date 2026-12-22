@@ -15,7 +15,7 @@
     "back": "Quay lại"
   },
   "map": {
-    "title": "Thế giới của em",
+    "title": "Thế giới của con",
     "artLabel": "Bản đồ các hòn đảo",
     "stars_one": "{{count}} ngôi sao",
     "stars_other": "{{count}} ngôi sao",
@@ -204,8 +204,8 @@
     "recentStars": "{{count}} trên 3 sao"
   },
   "rewards": {
-    "title": "Hình dán của em",
-    "open": "Hình dán của em",
+    "title": "Hình dán của con",
+    "open": "Hình dán của con",
     "empty": "Hoàn thành một bài học để nhận hình dán đầu tiên nhé!",
     "earned": "Đã nhận",
     "locked": "Chơi tiếp để nhận hình dán này nhé.",
@@ -220,7 +220,7 @@
   },
   "timeUp": {
     "title": "Hẹn gặp lại ngày mai!",
-    "message": "Hôm nay em đã chơi nhiều rồi. Nunu đi ngủ đây.",
+    "message": "Hôm nay con đã chơi nhiều rồi. Nunu đi ngủ đây.",
     "home": "Trang chính",
     "nunuLabel": "Nunu đang ngủ"
   },

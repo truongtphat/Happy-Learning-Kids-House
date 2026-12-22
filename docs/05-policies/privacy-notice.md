@@ -55,7 +55,7 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 ## Thông báo quyền riêng tư: Tiếng Việt (TODO(review-vi))
 **Chúng tôi là ai.** DreamyLearn do `[tên đơn vị vận hành, địa chỉ]` vận hành. Liên hệ về quyền riêng tư: `[email liên hệ]`.
 
-**Chúng tôi thu thập gì và để làm gì.** Chúng tôi chỉ thu thập những gì ứng dụng cần: với phụ huynh là email, mật khẩu (chỉ lưu dạng băm có muối) và ngôn ngữ; với mỗi bé là biệt danh, hình đại diện, năm sinh, ngôn ngữ và tiến độ học (từng câu trả lời và thời điểm trả lời, bài đã hoàn thành, số sao, số lần thử, số phút chơi mỗi ngày, hình dán), thời hạn và thời lượng mỗi ngày bé được học, và loại của mỗi thiết bị bạn kết nối cho bé. Nếu bạn chọn mã PIN người lớn, chúng tôi chỉ lưu mã dạng băm. Chúng tôi không bao giờ hỏi email, họ tên thật, ảnh hay vị trí của bé.
+**Chúng tôi thu thập gì và để làm gì.** Chúng tôi chỉ thu thập những gì ứng dụng cần: với phụ huynh là email, mật khẩu (được mã hóa một chiều, chúng tôi không đọc được) và ngôn ngữ; với mỗi bé là biệt danh, ảnh đại diện, năm sinh, ngôn ngữ và tiến độ học (từng câu trả lời và thời điểm trả lời, bài đã hoàn thành, số sao, số lần thử, số phút chơi mỗi ngày, hình dán), thời hạn và thời lượng mỗi ngày bé được học, và loại của mỗi thiết bị bạn kết nối cho bé. Nếu bạn chọn mã PIN người lớn, mã cũng được mã hóa một chiều và chúng tôi không đọc được. Chúng tôi không bao giờ hỏi email, họ tên thật, ảnh hay vị trí của bé.
 
 **Chúng tôi dùng dữ liệu thế nào.** Để bé học và lưu tiến độ, để cha mẹ xem bé học ra sao, và để giữ dịch vụ an toàn. Chúng tôi không bán dữ liệu, không hiển thị quảng cáo và không chia sẻ cho nhà quảng cáo. Chúng tôi không dùng công cụ theo dõi hay phân tích của bên thứ ba. Ứng dụng đếm các con số tổng ẩn danh (như "số bài học hoàn thành hôm nay trên điện thoại") để giúp chúng tôi cải thiện; các con số này không thể truy ngược về bạn hay bé.
 
@@ -67,7 +67,7 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 
 **Quyền của bạn.** Trong khu vực người lớn, bạn có thể tải xuống toàn bộ dữ liệu của gia đình và xóa tài khoản cùng dữ liệu của các bé. Bạn cũng có thể yêu cầu chỉnh sửa dữ liệu hoặc rút lại sự đồng ý qua `[email liên hệ]`. Chúng tôi phản hồi trong `[72 giờ hoặc thời hạn theo luật]`.
 
-**Bảo mật.** Mật khẩu được băm, kết nối được mã hóa và quyền truy cập bị giới hạn. Nếu dữ liệu của bạn gặp sự cố, chúng tôi sẽ thông báo cho bạn và cơ quan chức năng theo quy định.
+**Bảo mật.** Mật khẩu được mã hóa một chiều, chúng tôi không đọc được; kết nối được mã hóa và quyền truy cập bị giới hạn. Nếu dữ liệu của bạn gặp sự cố, chúng tôi sẽ thông báo cho bạn và cơ quan chức năng theo quy định.
 
 **Thay đổi.** Chúng tôi sẽ báo trong ứng dụng trước khi có thay đổi quan trọng. Cập nhật lần cuối: `[ngày]`.
 
@@ -75,7 +75,7 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 Shown with a tick box on the sign-up form (key `account.consent`; keep the box unticked by default and the link to the notice next to it).
 
 - **EN:** I am the parent or guardian of the child. I agree that DreamyLearn stores my email and my child's nickname, avatar, birth year, language and learning progress as described in the privacy notice. I can download or delete this data at any time.
-- **VI** (`TODO(review-vi)`): Tôi là cha mẹ hoặc người giám hộ của bé. Tôi đồng ý để DreamyLearn lưu email của tôi và biệt danh, hình đại diện, năm sinh, ngôn ngữ và tiến độ học của bé như mô tả trong thông báo quyền riêng tư. Tôi có thể tải xuống hoặc xóa dữ liệu này bất cứ lúc nào.
+- **VI** (`TODO(review-vi)`): Tôi là cha mẹ hoặc người giám hộ của bé. Tôi đồng ý để DreamyLearn lưu email của tôi và biệt danh, ảnh đại diện, năm sinh, ngôn ngữ và tiến độ học của bé như mô tả trong thông báo quyền riêng tư. Tôi có thể tải xuống hoặc xóa dữ liệu này bất cứ lúc nào.
 
 The app's current sign-up text is shorter and does not mention the email, birth year or the download/delete right. After the lawyer's review, update `account.consent` in `en.json`/`vi.json` together with a new version in `consent-version.ts` and `ConsentVersions.cs` (a test fails otherwise). The link to the notice is in place.
 

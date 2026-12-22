@@ -2,7 +2,7 @@
 category: content
 title: "Bilingual model (EN + VI)"
 status: decided
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 03-content/audio-and-voices.md
   - 03-content/lesson-pack-format.md
@@ -17,3 +17,7 @@ related:
 - **Math Island:** the whole lesson (instructions and spoken numbers) exists in both languages.
 - **Fonts** must render Vietnamese diacritics (Baloo 2 + Nunito, self-hosted subsets with Vietnamese glyphs).
 - Machine translations must be reviewed by a human before publishing (see [content workflow](content-workflow.md)).
+
+## Vietnamese wording
+- Speaking to the child: "con", never "em". Speaking to an adult about their child: "bé"; to the adult: "bạn".
+- Avatar: "ảnh đại diện".
