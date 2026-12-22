@@ -22,6 +22,41 @@ namespace DreamyLearn.Api.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AccessPass", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<DateTimeOffset>("EndsAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ends_at");
+
+                    b.Property<bool>("RenewedOnDevice")
+                        .HasColumnType("boolean")
+                        .HasColumnName("renewed_on_device");
+
+                    b.HasKey("Id")
+                        .HasName("pk_access_pass");
+
+                    b.HasIndex("ChildId")
+                        .HasDatabaseName("ix_access_pass_child_id");
+
+                    b.ToTable("access_pass", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>
                 {
                     b.Property<Guid>("ChildId")
@@ -171,6 +206,84 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasName("pk_curriculum_tag");
 
                     b.ToTable("curriculum_tag", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<string>("DeviceKind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("device_kind");
+
+                    b.Property<DateTimeOffset>("LastSeenAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_seen_at");
+
+                    b.Property<DateTimeOffset>("LinkedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("linked_at");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("token_hash");
+
+                    b.HasKey("Id")
+                        .HasName("pk_device_link");
+
+                    b.HasIndex("ChildId")
+                        .HasDatabaseName("ix_device_link_child_id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_device_link_token_hash");
+
+                    b.ToTable("device_link", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLinkCode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("code_hash");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_device_link_code");
+
+                    b.HasIndex("ChildId")
+                        .HasDatabaseName("ix_device_link_code_child_id");
+
+                    b.HasIndex("CodeHash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_device_link_code_code_hash");
+
+                    b.ToTable("device_link_code", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
@@ -506,6 +619,11 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("character varying(320)")
                         .HasColumnName("email");
 
+                    b.Property<string>("GrownUpPinHash")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("grown_up_pin_hash");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text")
@@ -741,6 +859,16 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("voice", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AccessPass", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_access_pass_child_profile_child_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
@@ -788,6 +916,26 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_child_reward_reward_reward_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLink", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_device_link_child_profile_child_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLinkCode", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_device_link_code_child_profile_child_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Lesson", b =>

@@ -15,7 +15,7 @@ public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncL
 {
     private const string PostgresImage = "postgres:17-alpine";
     private const int SigningKeyBytes = 48;
-    private const string TestAuthPermitsPerMinute = "1000";
+    private const string TestPermitsPerMinute = "5000";
 
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder(PostgresImage).Build();
     private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(SigningKeyBytes));
@@ -24,7 +24,8 @@ public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncL
     {
         builder.UseSetting("ConnectionStrings:Default", _container.GetConnectionString());
         builder.UseSetting("Jwt:SigningKey", _signingKey);
-        builder.UseSetting("RateLimiting:AuthPermitPerMinute", TestAuthPermitsPerMinute);
+        builder.UseSetting("RateLimiting:AuthPermitPerMinute", TestPermitsPerMinute);
+        builder.UseSetting("RateLimiting:GlobalPermitPerMinute", TestPermitsPerMinute);
     }
 
     public async ValueTask InitializeAsync()

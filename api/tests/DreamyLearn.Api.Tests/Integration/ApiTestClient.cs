@@ -4,6 +4,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Sync;
@@ -95,6 +96,39 @@ public static class ApiTestClient
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
         return await ReadAsync<ChildResponse>(response);
+    }
+
+    public static async Task<AccessPassResponse> OpenPassAsync(HttpClient parent, Guid childId, DateTimeOffset endsAt)
+    {
+        using var response = await parent.PutAsJsonAsync(
+            $"/children/{childId}/pass",
+            new { endsAt, password = Password },
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        return await ReadAsync<AccessPassResponse>(response);
+    }
+
+    public static async Task<string> CreateLinkCodeAsync(HttpClient parent, Guid childId)
+    {
+        using var response = await parent.PostAsync($"/children/{childId}/link-codes", null, TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+
+        return (await ReadAsync<LinkCodeResponse>(response)).Code;
+    }
+
+    // The returned client is the child's device: its cookie container holds the device cookie, and nobody is signed in.
+    public static async Task<HttpClient> LinkDeviceAsync(WebApplicationFactory<Program> factory, HttpClient parent, Guid childId)
+    {
+        var code = await CreateLinkCodeAsync(parent, childId);
+        var device = CreateAnonymousClient(factory);
+        using var response = await device.PostAsJsonAsync(
+            "/device/link",
+            new { code, deviceKind = "tablet" },
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+
+        return device;
     }
 
     public static async Task<SyncResponse> SyncAsync(HttpClient client, Guid childId, string? since, params object[] events)

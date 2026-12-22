@@ -12,8 +12,6 @@ namespace DreamyLearn.Api.Features.Account;
 
 public static class AccountEndpoints
 {
-    private const string InvalidCredentials = "invalid_credentials";
-
     public static IEndpointRouteBuilder MapAccountEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/account")
@@ -89,11 +87,20 @@ public static class AccountEndpoints
             .Select(token => new SessionRow(token.FamilyId, token.CreatedAt, token.ExpiresAt))
             .ToListAsync(cancellationToken);
 
+        var accessPasses = await db.AccessPasses
+            .AsNoTracking()
+            .Where(pass => childIds.Contains(pass.ChildId))
+            .ToListAsync(cancellationToken);
+        var devices = await db.DeviceLinks
+            .AsNoTracking()
+            .Where(link => childIds.Contains(link.ChildId))
+            .ToListAsync(cancellationToken);
+
         var export = AccountExportBuilder.Build(
             DateTimeOffset.UtcNow,
             parent,
             children,
-            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions));
+            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions, accessPasses, devices));
 
         response.Headers["Content-Disposition"] = "attachment; filename=\"dreamylearn-export.json\"";
         response.Headers["Cache-Control"] = "no-store";
@@ -107,31 +114,14 @@ public static class AccountEndpoints
         PasswordHasher<ParentAccount> passwordHasher,
         CancellationToken cancellationToken)
     {
-        if (string.IsNullOrEmpty(request.Password))
-        {
-            return TypedResults.Problem(
-                title: "Invalid request.",
-                statusCode: StatusCodes.Status400BadRequest,
-                extensions: new Dictionary<string, object?> { ["errors"] = new[] { AuthRequestValidator.MissingCredentials } });
-        }
-
         var parentId = user.GetParentId();
-        var parent = await db.ParentAccounts.FirstOrDefaultAsync(account => account.Id == parentId, cancellationToken);
-        if (parent is null)
+        var check = await ParentPasswordCheck.VerifyAsync(db, passwordHasher, parentId, request.Password, cancellationToken);
+        if (check.Problem is not null)
         {
-            return TypedResults.Unauthorized();
+            return check.Problem;
         }
 
-        var verification = passwordHasher.VerifyHashedPassword(parent, parent.PasswordHash, request.Password);
-        if (verification == PasswordVerificationResult.Failed)
-        {
-            return TypedResults.Problem(
-                title: "Invalid credentials.",
-                statusCode: StatusCodes.Status401Unauthorized,
-                extensions: new Dictionary<string, object?> { ["errors"] = new[] { InvalidCredentials } });
-        }
-
-        // Children, progress, play days and rewards cascade from the parent row in the database.
+        // Children and everything stored about them cascade from the parent row in the database.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.RefreshTokens
             .Where(token => token.ParentId == parentId && token.AccountKind == AccountKind.Parent)

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Rewards;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -13,6 +14,8 @@ namespace DreamyLearn.Api.Features.Sync;
 public static class SyncEndpoints
 {
     private const int MaxEventsPerRequest = 200;
+    private const int MaxRenewalsPerRequest = 20;
+    private const string TooManyRenewals = "too_many_renewals";
     private const string TooManyEvents = "too_many_events";
     private const string InvalidCursor = "invalid_cursor";
     private const string IdConflict = "id_conflict";
@@ -49,6 +52,18 @@ public static class SyncEndpoints
         if (!ownsChild)
         {
             return TypedResults.NotFound();
+        }
+
+        return await SyncChildAsync(request, db, cancellationToken);
+    }
+
+    // The caller has already checked that this child is theirs to sync.
+    public static async Task<IResult> SyncChildAsync(SyncRequest request, DreamyLearnDbContext db, CancellationToken cancellationToken)
+    {
+        var renewals = request.Renewals ?? [];
+        if (renewals.Count > MaxRenewalsPerRequest)
+        {
+            return Problem(StatusCodes.Status400BadRequest, "Too many renewals.", TooManyRenewals);
         }
 
         var events = request.Events ?? [];
@@ -96,6 +111,7 @@ public static class SyncEndpoints
                 await StoreAndMergeAsync(db, request.ChildId, validEvents, now, rejected, cancellationToken);
                 await UpsertPlayDayAsync(db, request.ChildId, request.PlayDay, now, cancellationToken);
                 await GrantRewardsAsync(db, request.ChildId, now, cancellationToken);
+                await ChildAccessReader.SaveRenewalsAsync(db, request.ChildId, renewals, now, cancellationToken);
                 break;
             }
             catch (DbUpdateException exception) when (IsUniqueViolation(exception))
@@ -363,7 +379,8 @@ public static class SyncEndpoints
                 .Select(row => new LessonProgressDto(row.Slug, row.BestStars, row.CompletedAt, row.Attempts))
                 .ToList(),
             rewards,
-            rejected);
+            rejected,
+            await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken));
     }
 
     private static DateTimeOffset? ParseCursor(string? since)

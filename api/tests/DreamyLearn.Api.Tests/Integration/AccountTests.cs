@@ -101,6 +101,9 @@ public sealed class AccountTests(PostgresApiFactory factory)
             TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, playDayResponse.StatusCode);
 
+        await ApiTestClient.OpenPassAsync(parent, child.Id, DateTimeOffset.UtcNow.AddDays(30));
+        using var device = await ApiTestClient.LinkDeviceAsync(factory, parent, child.Id);
+
         using var response = await parent.SendAsync(
             new HttpRequestMessage(HttpMethod.Delete, "/account")
             {
@@ -141,6 +144,8 @@ public sealed class AccountTests(PostgresApiFactory factory)
             LessonProgress = await db.LessonProgresses.CountAsync(progress => progress.ChildId == childId),
             PlayDays = await db.ChildPlayDays.CountAsync(entry => entry.ChildId == childId),
             Rewards = await db.ChildRewards.CountAsync(earned => earned.ChildId == childId),
+            Passes = await db.AccessPasses.CountAsync(pass => pass.ChildId == childId),
+            Devices = await db.DeviceLinks.CountAsync(link => link.ChildId == childId),
         });
 
         Assert.Equal(0, counts.Parents);
@@ -149,6 +154,8 @@ public sealed class AccountTests(PostgresApiFactory factory)
         Assert.Equal(0, counts.LessonProgress);
         Assert.Equal(0, counts.PlayDays);
         Assert.Equal(0, counts.Rewards);
+        Assert.Equal(0, counts.Passes);
+        Assert.Equal(0, counts.Devices);
     }
 
     private sealed record ExportResponse(DateTimeOffset ExportedAt, IReadOnlyList<ExportChild> Children);
