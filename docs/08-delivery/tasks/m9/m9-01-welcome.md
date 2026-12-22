@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M9-01 Welcome: text first, art after it"
-status: todo
+status: in-progress
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
