@@ -2,7 +2,7 @@
 category: delivery
 title: "Execution model (orchestrator + Haiku sub-agents)"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 08-delivery/status.md
   - 08-delivery/roadmap-tasks.md
@@ -86,5 +86,30 @@ todo ──► in-progress ──► review ──► done
 2. Run `python .claude/skills/orchestrate/scripts/tasks.py ready`.
 3. Open only the cards you will work on.
 
-## Planning depth
-The current milestone has full Haiku-ready cards. Later milestones are rows in `roadmap-tasks.md` and become cards at the start of their milestone.
+## Planning before execution
+**Rule:** plan a new milestone (or any other new plan) completely before any of it is executed, and never continue on an outdated plan. **Why:** everyone, the user and every agent, needs the same clear, current picture before work moves forward.
+
+**Before the first card starts**, the plan defines:
+- the goal, the deliverables, and what is out of scope
+- every task as a card, with its dependencies, wave, owned files and test gate
+- the order of work, any dates that matter, and what waits for the user
+- open questions and risks, each answered or clearly marked as not blocking
+
+The user approves the plan. Then it is committed and linked from `status.md`, and execution starts.
+
+**Planning depth:** the current milestone has full Haiku-ready cards. Later milestones are rows in `roadmap-tasks.md` and get their full plan and cards at the start of their milestone, before execution.
+
+## When the plan changes during execution
+Changes and surprises are normal. First check whether the change affects any **remaining task, dependency, timeline or deliverable**.
+
+| Impact | What to do |
+|---|---|
+| None: it stays inside the current card | Adjust the card, note it in the card's report, and continue |
+| Any | Stop before the next step and replan, as below |
+
+To replan:
+1. Start no new cards. Cards already running that the change does not touch may finish; stop the ones it does.
+2. Reassess **everything** the change reaches, not only the card where it appeared: later cards, `depends_on`, waves, `owns`, test gates, reviews, later milestones, dates and deliverables.
+3. Update all of it together: cards, `roadmap-tasks.md`, the spec or topic docs, the decision log if a decision changed, and `status.md`.
+4. Tell the user what changed, why, and what it affects. Get approval if scope, deliverables, timeline or a decision changes.
+5. Commit the updated plan, then continue.

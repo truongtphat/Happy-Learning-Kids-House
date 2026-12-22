@@ -2,7 +2,7 @@
 category: delivery
 title: "Task card templates (build + test gate)"
 status: decided
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 08-delivery/execution-model.md
 ---
@@ -60,6 +60,7 @@ One or two sentences.
 - **Files changed:**
 - **Static checks + results:**
 - **Deviations from the card:**
+- **Impact on other tasks, dependencies, dates or deliverables:** (none, or what)
 - **Notes for the next agent:**
 ````
 
