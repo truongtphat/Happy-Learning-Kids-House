@@ -9,11 +9,9 @@ export function totalMinutes(days: readonly { seconds: number | string }[]): num
   return toMinutes(days.reduce((sum, { seconds }) => sum + Number(seconds), 0));
 }
 
-export function barPercent(seconds: number | string, maxSeconds: number | string): number {
-  const playedSeconds = Number(seconds);
-  const maxPlayedSeconds = Number(maxSeconds);
-  if (maxPlayedSeconds <= 0 || playedSeconds <= 0) return 0;
-  return Math.max(MIN_VISIBLE_BAR_PERCENT, Math.round((100 * playedSeconds) / maxPlayedSeconds));
+export function barPercent(value: number, maxValue: number): number {
+  if (maxValue <= 0 || value <= 0) return 0;
+  return Math.max(MIN_VISIBLE_BAR_PERCENT, Math.round((100 * value) / maxValue));
 }
 
 export function weekdayLabel(isoDate: string, language: string): string {

@@ -28,4 +28,10 @@ Close M9 and prepare the Studio.
 4. Get the user's answer on the Studio preview ([choice 5](../../../02-brand/redesign-plan.md#4-rule-changes)), then write the M10 cards.
 
 ## Report
-_Filled in when the card is done._
+In progress. Done on 2026-12-23:
+- **README:** new recordings of the family journey (phone and desktop) and of parent and child on two devices; new map and dashboard pictures. The minutes of the week in them are example data in the throwaway database.
+- **Found while recording and fixed:** a day with only a few seconds of play showed "0" under a full bar. The bars now use the same rounded minutes as the numbers (`PlayDaysChart`, with a test).
+- **Rules and skills:** the rules check is clean and no skill needed a change. README recordings have now been made by hand three times: a candidate for a skill (backlog in [skills](../../../07-engineering/skills.md)).
+- **Cleanup:** test reports removed. The worktree `dreamylearn-gemini-art` is the user's and stays.
+
+Still open, for the user: try the new screens on a real phone or tablet and approve the Vietnamese texts (step 1), merge the pull request, and answer choice 5 (step 4).

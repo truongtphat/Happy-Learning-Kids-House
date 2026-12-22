@@ -48,6 +48,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts, merge, and answer choice 5 of the redesign plan; then write the M10 cards.
 - 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.
 - 2026-12-22: M9-05 done: the parent area in the new look; all M9 build cards are done. Next: gate M9-TA (needs Docker for the stack e2e; also remove `dashboard.tries`).
 - 2026-12-22 (M9-06): waiting, break, time up, sample lessons, open and renew have the new look. Only M9-05 (parent area) is left to build in M9; it can use `PanelScreen` and `ADULT_INPUT` from `shared/ui`. Then gate M9-TA.

@@ -4,21 +4,21 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ## Highlights
 
-![World map with the five islands](docs/readme-media/world-map.webp)
+![The world map: Nunu stands on the Language island, and a bar offers the next lesson](docs/readme-media/world-map.webp)
 
 ![Nunu the capybara, the guide](docs/readme-media/nunu.webp)
 
 ![A lesson: Nunu asks which one is the cat, and three pictures to choose from](docs/readme-media/lesson-player.webp)
 
-![Parent dashboard: minutes played each day, lessons, stars and skills](docs/readme-media/parent-dashboard.webp)
+![Parent dashboard: finished lessons, stars, minutes of the week and skills](docs/readme-media/parent-dashboard.webp)
 
-- **World map → island → lesson.** Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
+- **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
 - **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
 - **Opened by an adult, for as long as they choose.** A child never signs in. A parent opens the app for a day, a week, a month or until a date, on their own device or on the child's with a QR code; afterwards Nunu kindly waits for the grown-up, and progress is kept. Without an account, two sample lessons are open.
-- **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, with no streaks or rankings.
+- **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, shown at the end of a lesson even offline, with no streaks or rankings.
 - **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
 
 ## See it work
@@ -28,8 +28,6 @@ Key moments from the running app, with made-up families and seed lessons.
 **A lesson.** Nunu asks, a wrong answer gets a kind second try, and the end offers the next lesson.
 
 ![A lesson on a tablet: finding the cat after a second try, listening, matching words to pictures, and the stars at the end](docs/readme-media/lesson.gif)
-
-The recordings below were made before the new lesson screens, so they still show empty squares instead of Nunu.
 
 **Parent and child on separate devices.** The parent opens the child's tablet with a one-time code, sees the stars arrive, ends access and opens it again.
 
