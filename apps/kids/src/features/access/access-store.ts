@@ -3,6 +3,7 @@ import type { components } from '@dreamylearn/api-client';
 import { getActiveChildId } from '../progress/active-child';
 import { getSetting, setSetting } from '../progress/progress-store';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
+import { setTimeLimitMinutes } from '../time-limit/time-limit';
 import {
   type AccessState,
   isOpen,
@@ -66,6 +67,7 @@ export async function applyServerAccess(
   await setSetting(renewalsKey(childId), JSON.stringify(waiting));
   await setSetting(accessKey(childId), JSON.stringify(stored));
   await setSetting(LATEST_TIME_KEY, access.serverTime);
+  setTimeLimitMinutes(childId, Number(access.dailyLimitMinutes));
 }
 
 /** An adult renewed on this device: open now, tell the server at the next sync. */

@@ -38,7 +38,12 @@ function stubClient(replies: Reply[]) {
 }
 
 function emptyResponse(cursor = 'cursor-1', rejected: { id: string; reason: string }[] = []) {
-  const access = { endsAt: null, serverTime: '2026-12-17T10:00:00.000Z', grownUpPinHash: null };
+  const access = {
+    endsAt: null,
+    serverTime: '2026-12-17T10:00:00.000Z',
+    grownUpPinHash: null,
+    dailyLimitMinutes: 0,
+  };
   return { cursor, lessonProgress: [], rewards: [], rejected, access };
 }
 
@@ -196,6 +201,7 @@ describe('runSync', () => {
       endsAt: '2027-01-17T09:00:00.000Z',
       serverTime: now.toISOString(),
       grownUpPinHash: 'hash',
+      dailyLimitMinutes: 0,
     };
     const { client, POST } = stubClient([
       { status: 200, body: { ...emptyResponse(), access } },

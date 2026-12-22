@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { changeLanguage, type Language, SUPPORTED_LANGUAGES } from '../../../shared/i18n/i18n';
 import { clearAccountLocalData } from '../../progress/clear-account-data';
-import { getTimeLimitMinutes, setTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
-import type { ChildProfile } from '../children-api';
+import { getTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
+import { type ChildProfile, saveTimeLimit } from '../children-api';
 import { PrivacyLink } from '../PrivacyLink';
 import { logout } from '../session';
 import { deleteAccount, exportAccount } from './account-api';
@@ -21,6 +21,8 @@ type DeleteStatus = 'idle' | 'wrongPassword' | 'error';
 export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps) {
   const { t, i18n } = useTranslation();
   const [savedForChildId, setSavedForChildId] = useState<string>();
+  const [savingTimeLimit, setSavingTimeLimit] = useState(false);
+  const [timeLimitErrorKey, setTimeLimitErrorKey] = useState<string>();
   const [exportStatus, setExportStatus] = useState<ExportStatus>('idle');
   const [exporting, setExporting] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -40,10 +42,13 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
     setExportStatus('done');
   }
 
-  function chooseTimeLimit(value: string) {
+  async function chooseTimeLimit(value: string) {
     if (!child) return;
-    setTimeLimitMinutes(child.id, Number(value));
-    setSavedForChildId(child.id);
+    setSavingTimeLimit(true);
+    const reply = await saveTimeLimit(child.id, Number(value));
+    setSavingTimeLimit(false);
+    setTimeLimitErrorKey(reply.ok ? undefined : reply.errorKey);
+    setSavedForChildId(reply.ok ? child.id : undefined);
   }
 
   async function confirmDelete() {
@@ -102,7 +107,8 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
             aria-labelledby="settings-time-limit"
             className="min-h-11 rounded-md border border-border px-3"
             value={getTimeLimitMinutes(child.id)}
-            onChange={(event) => chooseTimeLimit(event.target.value)}
+            disabled={savingTimeLimit}
+            onChange={(event) => void chooseTimeLimit(event.target.value)}
           >
             {TIME_LIMIT_OPTIONS.map((minutes) => (
               <option key={minutes} value={minutes}>
@@ -114,6 +120,11 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
           </select>
           {child && savedForChildId === child.id ? (
             <p role="status">{t('settings.saved')}</p>
+          ) : null}
+          {timeLimitErrorKey ? (
+            <p role="alert" className="text-retry">
+              {t(timeLimitErrorKey)}
+            </p>
           ) : null}
         </section>
       ) : null}

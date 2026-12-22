@@ -25,6 +25,7 @@ public sealed record ExportedChild(
     Guid? VoiceViId,
     bool AutoVoice,
     bool HasPicturePin,
+    int DailyLimitMinutes,
     DateTimeOffset CreatedAt,
     IReadOnlyList<ExportedLessonProgress> LessonProgress,
     IReadOnlyList<ExportedPlayDay> PlayDays,

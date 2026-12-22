@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as activeChild from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
+import { getTimeLimitMinutes } from '../time-limit/time-limit';
 import {
   applyServerAccess,
   getAccessState,
@@ -78,6 +79,12 @@ describe('applyServerAccess', () => {
     endsAt,
     serverTime: at(10).toISOString(),
     grownUpPinHash: 'hash',
+    dailyLimitMinutes: 30,
+  });
+
+  it('learnsTheDailyLimit', async () => {
+    await applyServerAccess(CHILD, answer(at(20).toISOString()), []);
+    expect(getTimeLimitMinutes(CHILD)).toBe(30);
   });
 
   it('theServerCanEndAccessEarly', async () => {

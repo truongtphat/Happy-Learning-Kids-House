@@ -40,7 +40,7 @@ Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.
 The screen shows minutes per day, lessons and stars, and skills as "x of y lessons"; calm wording, no ranking or comparison between children.
 
 ## Settings (parent area, behind the parent gate)
-Language (EN/VI), voice and accent per child (existing profile fields), **daily time limit** per child (off, 15, 30, 45, 60 minutes; stored on the device, applied by the kids app), data export, delete account. The time limit never cuts a lesson mid-way: at the limit the child finishes the current activity, then sees a kind "see you tomorrow" screen.
+Language (EN/VI), voice and accent per child (existing profile fields), **daily time limit** per child (off, 15, 30, 45, 60 minutes; kept on the child's profile, synced to every device and applied there, also offline), data export, delete account. The time limit never cuts a lesson mid-way: at the limit the child finishes the current activity, then sees a kind "see you tomorrow" screen.
 
 ## Data export and delete
 - `GET /account/export` returns one JSON document: account (email, locale, consent time; never the password hash), children (no PIN hash), lesson progress, play days, rewards.

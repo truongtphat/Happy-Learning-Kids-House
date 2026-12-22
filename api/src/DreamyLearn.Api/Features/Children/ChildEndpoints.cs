@@ -15,6 +15,7 @@ public static class ChildEndpoints
     private const string ChildLimit = "child_limit";
     private const string InvalidVoice = "invalid_voice";
     private const string InvalidPin = "invalid_pin";
+    private const string InvalidTimeLimit = "invalid_time_limit";
 
     public static IEndpointRouteBuilder MapChildEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -41,6 +42,12 @@ public static class ChildEndpoints
         group.MapDelete("/{id:guid}", DeleteChild)
             .WithName("DeleteChild")
             .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapPut("/{id:guid}/time-limit", SetTimeLimit)
+            .WithName("SetTimeLimit")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound);
         group.MapPut("/{id:guid}/pin", SetChildPin)
@@ -178,6 +185,30 @@ public static class ChildEndpoints
         return TypedResults.NoContent();
     }
 
+    private static async Task<IResult> SetTimeLimit(
+        Guid id,
+        SetTimeLimitRequest request,
+        ClaimsPrincipal user,
+        DreamyLearnDbContext db,
+        CancellationToken cancellationToken)
+    {
+        if (!request.IsValid())
+        {
+            return InvalidRequest([InvalidTimeLimit]);
+        }
+
+        var child = await FindOwnedChildAsync(db, user, id, cancellationToken);
+        if (child is null)
+        {
+            return TypedResults.NotFound();
+        }
+
+        child.DailyLimitMinutes = request.Minutes!.Value;
+        await db.SaveChangesAsync(cancellationToken);
+
+        return TypedResults.NoContent();
+    }
+
     private static async Task<IResult> SetChildPin(
         Guid id,
         SetPinRequest request,
@@ -295,7 +326,8 @@ public static class ChildEndpoints
         child.VoiceEnId,
         child.VoiceViId,
         child.AutoVoice,
-        child.PicturePinHash is not null);
+        child.PicturePinHash is not null,
+        child.DailyLimitMinutes);
 
     private static ProblemHttpResult InvalidRequest(IReadOnlyList<string> errors) =>
         TypedResults.Problem(

@@ -86,7 +86,12 @@ describe('RenewScreen', () => {
   beforeEach(() =>
     applyServerAccess(
       CHILD,
-      { endsAt: inDays(-1), serverTime: new Date().toISOString(), grownUpPinHash: HASH },
+      {
+        endsAt: inDays(-1),
+        serverTime: new Date().toISOString(),
+        grownUpPinHash: HASH,
+        dailyLimitMinutes: 0,
+      },
       [],
     ),
   );
@@ -125,7 +130,12 @@ describe('OpenDeviceScreen', () => {
     childId: 'child-2',
     nickname: 'Mai',
     avatarId: 'fox',
-    access: { endsAt: inDays(30), serverTime: new Date().toISOString(), grownUpPinHash: null },
+    access: {
+      endsAt: inDays(30),
+      serverTime: new Date().toISOString(),
+      grownUpPinHash: null,
+      dailyLimitMinutes: 0,
+    },
   };
 
   it('opensTheChildAndDropsTheCodeFromTheAddress', async () => {

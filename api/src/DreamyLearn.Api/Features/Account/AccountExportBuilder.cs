@@ -24,6 +24,7 @@ public static class AccountExportBuilder
                 child.VoiceViId,
                 child.AutoVoice,
                 child.PicturePinHash is not null,
+                child.DailyLimitMinutes,
                 child.CreatedAt,
                 LessonProgressFor(child.Id, rows.LessonProgress),
                 PlayDaysFor(child.Id, rows.PlayDays),

@@ -3,8 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { changeLanguage } from '../../../shared/i18n/i18n';
-import { getTimeLimitMinutes } from '../../time-limit';
-import type { ChildProfile } from '../children-api';
+import { type ChildProfile, saveTimeLimit } from '../children-api';
 import { deleteAccount, exportAccount } from './account-api';
 import { downloadJson } from './download-json';
 import { SettingsScreen } from './SettingsScreen';
@@ -13,6 +12,7 @@ vi.mock('../../../shared/i18n/i18n', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../shared/i18n/i18n')>()),
   changeLanguage: vi.fn(),
 }));
+vi.mock('../children-api', () => ({ saveTimeLimit: vi.fn() }));
 vi.mock('./account-api', () => ({ exportAccount: vi.fn(), deleteAccount: vi.fn() }));
 vi.mock('./GrownUpPinSection', () => ({ GrownUpPinSection: () => null }));
 vi.mock('./download-json', () => ({ downloadJson: vi.fn() }));
@@ -41,12 +41,27 @@ describe('SettingsScreen', () => {
   });
 
   it('savesTheTimeLimitPerChild', async () => {
+    vi.mocked(saveTimeLimit).mockResolvedValue({ ok: true, data: undefined } as never);
     render(<SettingsScreen child={CHILD} onAccountDeleted={vi.fn()} />);
 
     await userEvent.selectOptions(screen.getByRole('combobox', { name: /daily play time/i }), '30');
 
-    expect(getTimeLimitMinutes('child-1')).toBe(30);
+    expect(saveTimeLimit).toHaveBeenCalledWith('child-1', 30);
     expect(await screen.findByRole('status')).toHaveTextContent(/saved/i);
+  });
+
+  it('saysSoWhenTheTimeLimitWasNotSaved', async () => {
+    vi.mocked(saveTimeLimit).mockResolvedValue({
+      ok: false,
+      status: 0,
+      errorKey: 'account.errors.network',
+    });
+    render(<SettingsScreen child={CHILD} onAccountDeleted={vi.fn()} />);
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: /daily play time/i }), '30');
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('hidesTheTimeLimitWithoutAChild', () => {
