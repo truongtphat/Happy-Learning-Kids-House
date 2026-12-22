@@ -1,4 +1,4 @@
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
@@ -41,7 +41,7 @@ export function LessonPlayerScreen() {
       <ScreenFrame
         topBar={topBar}
         actionBar={
-          <Button size="lg" icon="←" onClick={() => navigate('/map')}>
+          <Button size="lg" icon={<Icon name="map" />} onClick={() => navigate('/map')}>
             {t('common.backToMap')}
           </Button>
         }

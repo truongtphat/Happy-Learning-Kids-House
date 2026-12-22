@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 
 export type TopBarProps = {
   title?: string;
@@ -15,12 +16,22 @@ export function TopBar({ title, homeLabel, onHome, backLabel, onBack, end }: Top
   return (
     <header className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-3 px-4 pt-4 md:px-8">
       {onBack && backLabel ? (
-        <Button variant="secondary" icon="←" className="whitespace-nowrap" onClick={onBack}>
+        <Button
+          variant="secondary"
+          icon={<Icon name="back" />}
+          className="whitespace-nowrap"
+          onClick={onBack}
+        >
           {backLabel}
         </Button>
       ) : null}
       {onHome && homeLabel ? (
-        <Button variant="secondary" icon="⌂" className="whitespace-nowrap" onClick={onHome}>
+        <Button
+          variant="secondary"
+          icon={<Icon name="map" />}
+          className="whitespace-nowrap"
+          onClick={onHome}
+        >
           {homeLabel}
         </Button>
       ) : null}

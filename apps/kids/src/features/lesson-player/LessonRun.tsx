@@ -1,11 +1,11 @@
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { localize } from '../../shared/i18n/localize';
-import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
+import { NunuPicture } from '../../shared/ui/NunuPicture';
 import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
@@ -151,13 +151,13 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
       }
       actionBar={
         state.result === 'correct' ? (
-          <Button size="lg" icon="→" onClick={goNext}>
+          <Button size="lg" icon={<Icon name="next" />} onClick={goNext}>
             {t('lesson.next')}
           </Button>
         ) : (
           <Button
             size="lg"
-            icon="✓"
+            icon={<Icon name="check" />}
             disabled={state.result === 'retry' || !template.isComplete(activity, state.answer)}
             onClick={check}
           >
@@ -167,14 +167,14 @@ export function LessonRun({ lessonRef, pack, onExit, persistProgress = true }: L
       }
     >
       <div className="flex flex-col items-center gap-4">
-        <ArtPlaceholder label={nunuLabel} className="h-24 w-24" />
+        <NunuPicture pose="think" label={nunuLabel} className="h-24 w-auto" />
         <h2 className="text-center font-heading text-[length:var(--text-prompt)]">
           {localize(activity.prompt, uiLanguage)}
         </h2>
         {hasPromptAudio ? (
           <Button
             variant="secondary"
-            icon="🔊"
+            icon={<Icon name="sound" />}
             onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
           >
             {t('lesson.listen')}

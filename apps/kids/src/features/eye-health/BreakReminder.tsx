@@ -1,8 +1,8 @@
-import { Button } from '@dreamylearn/ui';
+import { Button, Icon } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
+import { NunuPicture } from '../../shared/ui/NunuPicture';
 import { BREAK_PAUSE_SECONDS } from './play-time';
 import { useBreakReminder } from './use-break-reminder';
 
@@ -18,7 +18,7 @@ function BreakCountdown({ onDone }: { onDone: () => void }) {
 
   if (secondsLeft === 0) {
     return (
-      <Button size="lg" icon="▶" onClick={onDone} autoFocus>
+      <Button size="lg" icon={<Icon name="play" />} onClick={onDone} autoFocus>
         {t('break.continue')}
       </Button>
     );
@@ -51,7 +51,7 @@ export function BreakReminder() {
         aria-labelledby="break-title"
         className="flex max-w-lg flex-col items-center gap-6 rounded-[var(--radius-card)] bg-card p-8 text-center shadow-soft"
       >
-        <ArtPlaceholder label={t('break.nunuLabel')} className="h-32 w-32" />
+        <NunuPicture pose="sleep" label={t('break.nunuLabel')} className="h-36 w-auto" />
         <h2 id="break-title" className="font-heading text-3xl">
           {t('break.title')}
         </h2>

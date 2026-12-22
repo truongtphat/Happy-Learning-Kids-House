@@ -1,5 +1,5 @@
 import { islandLessons, type LessonRef } from '@dreamylearn/lesson-schema';
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -41,7 +41,7 @@ export function TryScreen() {
       {catalog.status === 'error' ? (
         <div className="flex flex-col items-center gap-4">
           <p className="text-center text-xl">{t('map.loadError')}</p>
-          <Button variant="secondary" icon="↻" onClick={catalog.reload}>
+          <Button variant="secondary" icon={<Icon name="again" />} onClick={catalog.reload}>
             {t('common.retry')}
           </Button>
         </div>

@@ -43,7 +43,7 @@ describe('ChoiceGrid', () => {
   it('marks a retry kindly', () => {
     renderGrid({ selectedId: 'c1', result: 'retry' });
     const retried = screen.getByRole('button', { name: /^A/ });
-    expect(retried).toHaveTextContent('↻');
+    expect(retried.querySelector('[data-icon="again"]')).not.toBeNull();
     expect(retried).toHaveTextContent('Try again');
     screen.getAllByRole('button').forEach((button) => expect(button).toBeEnabled());
   });

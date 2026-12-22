@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 
 import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -145,7 +145,7 @@ describe('OpenDeviceScreen', () => {
     client.POST.mockResolvedValue({ data: linked, response: new Response(null, { status: 201 }) });
     const router = open('/open#ABCD2345');
     expect(await screen.findByLabelText('Code')).toHaveValue('ABCD2345');
-    expect(router.state.location.hash).toBe('');
+    await waitFor(() => expect(router.state.location.hash).toBe(''));
     expect(client.POST).not.toHaveBeenCalled();
 
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));

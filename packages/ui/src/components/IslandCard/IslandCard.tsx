@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Icon } from '../Icon/Icon';
+
 export type IslandId = 'language' | 'math' | 'science' | 'logic' | 'stories';
 
 export type IslandCardProps = {
@@ -39,7 +41,7 @@ export function IslandCard({
         {art}
         <span className="font-heading text-2xl">{name}</span>
         <span className="flex items-center gap-2 text-ink-soft">
-          <span aria-hidden="true">🌱</span>
+          <Icon name="sprout" />
           {comingSoonLabel}
         </span>
       </div>
@@ -57,9 +59,7 @@ export function IslandCard({
       <span className="font-heading text-2xl">{name}</span>
       {stars !== undefined ? (
         <span className="flex items-center gap-1">
-          <span aria-hidden="true" className="text-reward">
-            ★
-          </span>
+          <Icon name="star" className="text-reward" />
           <span>{stars}</span>
         </span>
       ) : null}

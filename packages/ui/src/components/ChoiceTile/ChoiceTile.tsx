@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Icon } from '../Icon/Icon';
+
 export type ChoiceTileState = 'idle' | 'selected' | 'correct' | 'retry';
 
 export type ChoiceTileProps = {
@@ -19,7 +21,7 @@ const STATE_CLASSES = {
   retry: 'border-retry bg-retry-soft',
 } as const;
 
-const STATE_MARKS = { idle: null, selected: null, correct: '✓', retry: '↻' } as const;
+const STATE_MARKS = { idle: null, selected: null, correct: 'check', retry: 'again' } as const;
 
 export function ChoiceTile({
   label,
@@ -41,7 +43,7 @@ export function ChoiceTile({
     >
       {icon ? <span aria-hidden="true">{icon}</span> : null}
       <span className={labelHidden ? 'sr-only' : undefined}>{label}</span>
-      {mark ? <span aria-hidden="true">{mark}</span> : null}
+      {mark ? <Icon name={mark} size="1em" /> : null}
       {mark && stateLabel ? <span className="sr-only">{stateLabel}</span> : null}
     </button>
   );

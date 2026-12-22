@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { localize } from '../../shared/i18n/localize';
-import { ArtPlaceholder } from '../../shared/ui/ArtPlaceholder';
+import { NunuPicture } from '../../shared/ui/NunuPicture';
 import { StarRow } from '../lesson-player/completion/StarRow';
 import type { LessonProgress } from '../progress';
 
@@ -38,7 +38,11 @@ export function LessonPath({ island, progress, nextLessonId, language, onOpen }:
                 <li key={lesson.lessonId}>
                   {isNext ? (
                     <p className="flex items-center gap-2 text-lg text-primary">
-                      <ArtPlaceholder label={t('lesson.nunuLabel')} className="h-10 w-10" />
+                      <NunuPicture
+                        pose="point"
+                        label={t('lesson.nunuLabel')}
+                        className="h-14 w-auto"
+                      />
                       {t('island.youAreHere')}
                     </p>
                   ) : null}

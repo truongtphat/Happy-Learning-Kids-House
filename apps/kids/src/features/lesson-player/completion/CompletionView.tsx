@@ -1,14 +1,14 @@
-import { Button } from '@dreamylearn/ui';
+import { Button, Icon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
-import { ArtPlaceholder } from '../../../shared/ui/ArtPlaceholder';
+import { NunuPicture } from '../../../shared/ui/NunuPicture';
 import { StarRow } from './StarRow';
 
 export function CompletionView({ stars, maxStars }: { stars: number; maxStars: number }) {
   const { t } = useTranslation();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-      <ArtPlaceholder label={t('completion.nunuLabel')} className="h-32 w-32" />
+      <NunuPicture pose="clap" label={t('completion.nunuLabel')} className="h-48 w-auto" />
       <h2 className="font-heading text-4xl md:text-5xl">{t('completion.title')}</h2>
       <StarRow
         stars={stars}
@@ -23,7 +23,7 @@ export function CompletionView({ stars, maxStars }: { stars: number; maxStars: n
 export function CompletionAction({ onContinue }: { onContinue: () => void }) {
   const { t } = useTranslation();
   return (
-    <Button size="lg" icon="→" onClick={onContinue}>
+    <Button size="lg" icon={<Icon name="next" />} onClick={onContinue}>
       {t('completion.continue')}
     </Button>
   );
