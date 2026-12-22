@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-21
+updated: 2026-12-22
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -15,10 +15,10 @@ related:
 > **and open only the cards it lists.** Process: [execution model](execution-model.md).
 
 ## Now
-- **Phase:** **M5 content planned (cards in `tasks/m5/`); M3 deploy waits for M3-10.** Earlier: M3 API, accounts, sync, first deploy. M2 is done and merged to `main` (CI green). M3 waves 1–2 are carded in `tasks/m3/` (M3-01, M3-02, M3-04, M3-10, gate M3-TA); later waves are carded when their dependencies exist.
+- **Phase:** **M7 pilot, waiting on the user.** M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (M6 merged) (M3-11 deploy and M3-12 review still wait on M3-10)
+- **Branch:** `main`; dependency updates on `chore/deps-batch` (tested, not merged)
 
 ## Milestones
 | Milestone | State |
@@ -34,15 +34,16 @@ related:
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 metrics card waits on M3-11; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
-1. Orchestrator: launch M6 wave 4 (`tasks.py ready`: M6-13 and M6-18 on Haiku), then wave 5. (Old list below is M3 history.) Launch M3 wave 1 (`tasks.py ready`: M3-01 on Haiku). **User:** do M3-10 (accounts: Cloudflare, VPS, R2) any time before M3-11.
-2. After M3-01: M3-02 and M3-04 (both edit `Program.cs`: merge one line each), then gate M3-TA; then write the wave 3+ cards (M3-03, M3-05 with the full sync algorithm, M3-06…M3-09, M3-14, M3-11).
+1. **User:** answer the four open decisions in [M7-02](tasks/m7/m7-02-usage-metrics.md#open-decisions-ask-the-user); its code can then be carded and built before the deploy.
+2. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
 3. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- Approval of this plan.
+- M7-02 decisions, M3-10 accounts, sticker art (M6-14), Vietnamese review, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22: Nine green Dependabot PRs (#1–#9) combined on `chore/deps-batch` and tested together: API 298, kids 240, admin 132, e2e 109, kids JS 126.87 kB, scanners 4/4. The GitHub Actions bumps are only proven when CI runs on the branch. PR #10 (xunit.v3 4) is left out: it needs `dotnet test` moved to Microsoft.Testing.Platform (`global.json`, CI command, `run-tests` commands).
 - 2026-12-21 (art tools, merged in PR #15 and #16): `content/scripts` now has `cloudflare-art` (FLUX.1 schnell on Cloudflare Workers AI, free tier, keys in the git-ignored `.env`), `convert-art` (a folder of hand-made downloads to `art/<slug>.webp`) and `gemini-art` (drives Gemini in Chrome, `--attach` for an open Chrome; selectors untested, Google's terms unchecked). `apply-art` also copies replaced pictures. Prompts: `content/art/prompts.json`; log: `content/art/prompt-log.jsonl`. New `question` picture. The 8 family and body pictures are now the user's 3D set (mixed with watercolor on purpose, see decision log); the user's PNG sources are in `.local/art-source-3d/` (git-ignored). Open: look at the whole app once for the 3D/watercolor mix; real-run the Gemini tool; M3-10 stays parked until the user wants to deploy; M7-01 pilot plan awaits review (suggested fixes: define "without help", small-sample caveat, consent record location, order the preconditions).
 - 2026-12-21 (evening): M3-10 stays parked: the user will provide the accounts only when they want to deploy (do not chase it). `apply-art` now also copies replaced pictures into lesson folders (follow-up closed). Pilot plan reviewed with the user; still `draft`.
 - 2026-12-21: M6 milestone review done and merged to `main`: lint, typecheck, kids 240 and admin 132 tests, API 298, kids JS 126.84 kB, scanners 4/4, worktrees cleaned. Next: M7 (plan it), plus your items above and M3-10/M3-11 deploy.
