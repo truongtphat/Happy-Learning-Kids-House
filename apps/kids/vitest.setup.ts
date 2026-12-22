@@ -10,6 +10,7 @@ configure({ asyncUtilTimeout: 5000 });
 
 // jsdom has no scrolling.
 Element.prototype.scrollTo = () => undefined;
+Element.prototype.scrollIntoView = () => undefined;
 
 // i18n is a singleton: reset it with storage so tests don't leak language state.
 beforeEach(async () => {
