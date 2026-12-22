@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot, waiting on the user.** M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main`; dependency updates on `chore/deps-batch` (PR #22); M7-02 on `feat/m7-usage-metrics`, stacked on it
+- **Branch:** `main` (dependency batch PR #22 and M7-02 PR #23 merged)
 
 ## Milestones
 | Milestone | State |
@@ -31,18 +31,18 @@ related:
 | M4 CMS | ✅ done 2026-12-17 (security review and milestone review passed; merge to `main` below) |
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: sticker art (M6-14), real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
-| M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics built 2026-12-22 (in review); M7-03 needs the deployed app and real families |
+| M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-03 needs the deployed app and real families |
 
 ## Next steps (in order)
-1. **User:** review and merge PR #22 (dependencies), then `feat/m7-usage-metrics`.
-2. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
-3. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
+1. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
+2. M2 follow-ups still open: native review of the Vietnamese seed text; Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
 - M3-10 accounts, sticker art (M6-14), Vietnamese review, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (merge): PR #22 (dependencies, CI green including the GitHub Actions bumps) and PR #23 (M7-02) merged to `main`. No agent-ready cards remain: M3-10 is the user's. Optional: PR #10 (xunit.v3 4, needs Microsoft.Testing.Platform).
 - 2026-12-22 (later): M7-02 usage metrics built on `feat/m7-usage-metrics`: `POST /metrics` (anonymous), table `metric_counter` (new migration `AddMetricCounter`), kids collector in `features/metrics`. Privacy notice updated; its Vietnamese sentence is machine text. M3-11 must allow the API origin in the kids `connect-src`, or no totals arrive.
 - 2026-12-22: Nine green Dependabot PRs (#1–#9) combined on `chore/deps-batch` and tested together: API 298, kids 240, admin 132, e2e 109, kids JS 126.87 kB, scanners 4/4. The GitHub Actions bumps are only proven when CI runs on the branch. PR #10 (xunit.v3 4) is left out: it needs `dotnet test` moved to Microsoft.Testing.Platform (`global.json`, CI command, `run-tests` commands).
 - 2026-12-21 (art tools, merged in PR #15 and #16): `content/scripts` now has `cloudflare-art` (FLUX.1 schnell on Cloudflare Workers AI, free tier, keys in the git-ignored `.env`), `convert-art` (a folder of hand-made downloads to `art/<slug>.webp`) and `gemini-art` (drives Gemini in Chrome, `--attach` for an open Chrome; selectors untested, Google's terms unchecked). `apply-art` also copies replaced pictures. Prompts: `content/art/prompts.json`; log: `content/art/prompt-log.jsonl`. New `question` picture. The 8 family and body pictures are now the user's 3D set (mixed with watercolor on purpose, see decision log); the user's PNG sources are in `.local/art-source-3d/` (git-ignored). Open: look at the whole app once for the 3D/watercolor mix; real-run the Gemini tool; M3-10 stays parked until the user wants to deploy; M7-01 pilot plan awaits review (suggested fixes: define "without help", small-sample caveat, consent record location, order the preconditions).

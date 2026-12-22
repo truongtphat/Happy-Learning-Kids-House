@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M7-02 First-party anonymous usage metrics"
-status: review
+status: done
 updated: 2026-12-22
 related:
   - 08-delivery/pilot-plan.md
