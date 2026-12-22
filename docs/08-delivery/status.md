@@ -46,6 +46,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-22 (Gemini art tool): `gemini-art` was run against the live site and fixed on `fix/gemini-art` (sign-in check, upload item, stuck tabs, reading the picture, `--out`). `--attach` now uses the Chrome that is already open. Every step was proven live, but not yet in one uninterrupted run. The `question` picture was replaced with the result. Still open: check Google's terms before relying on it for published art.
 - 2026-12-22 (evening): the user decided that an adult opens the app for each child, with access passes that expire (decision log, [spec](../01-product/child-access-spec.md)). Decree 13 was replaced by Law 91/2025 and Decree 356/2025: docs corrected. M7-06 closes the gaps found between the privacy notice and the app.
 - 2026-12-22 (merge): PR #22 (dependencies, CI green including the GitHub Actions bumps) and PR #23 (M7-02) merged to `main`. No agent-ready cards remain: M3-10 is the user's. Optional: PR #10 (xunit.v3 4, needs Microsoft.Testing.Platform).
 - 2026-12-22 (later): M7-02 usage metrics built on `feat/m7-usage-metrics`: `POST /metrics` (anonymous), table `metric_counter` (new migration `AddMetricCounter`), kids collector in `features/metrics`. Privacy notice updated; its Vietnamese sentence is machine text. M3-11 must allow the API origin in the kids `connect-src`, or no totals arrive.
