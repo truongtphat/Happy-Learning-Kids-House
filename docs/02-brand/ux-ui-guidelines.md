@@ -2,7 +2,7 @@
 category: brand
 title: "UX/UI guidelines (mobile, iPad, desktop)"
 status: decided
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 02-brand/color-and-eye-comfort.md
   - 05-policies/child-safety-and-privacy.md
@@ -26,7 +26,7 @@ Design **tablet-first** (iPad is the main device for this age), then adapt to ph
 
 | Breakpoint | Width | Typical devices | Layout |
 |---|---|---|---|
-| `phone` | < 640 px | iPhone SE → Pro Max, Android phones | One column; bottom navigation; world map becomes a scrollable island list/map; lesson choices stack 2×2 |
+| `phone` | < 640 px | iPhone SE → Pro Max, Android phones | One column; the child swipes across the world map; lesson choices in one row, or 2×2 for four pictures |
 | `tablet` | 640–1199 px | iPad mini, iPad, iPad Air (portrait 744–834, landscape 1024–1194) | Map fills the screen; panels below (portrait) or beside it (landscape); lesson choices in one row |
 | `desktop` | ≥ 1200 px | Laptops, desktops | Content centered with a max width (~1200 px); never stretched edge to edge; same touch-sized controls (many kids use touchscreens and trackpads) |
 
@@ -63,8 +63,8 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 
 ## 5. Navigation
 - **Shallow:** Map → Island → Lesson. At most **3 levels** for children.
-- **Always visible:** a 🏠 *Home (map)* button and a ← *Back* button in the same corner on every child screen.
-- **Phone:** bottom navigation with ≤ 4 items (Map, Rewards, Me). **Tablet/desktop:** the same items in a simple top bar.
+- **Always visible:** one way back, in the top-left corner of every child screen: ← *Back*, or *Map* on an island.
+- **No bottom navigation.** The map has a *Stickers* button in the top-right corner, and a bar at the bottom that offers the next lesson.
 - **"You are here":** Nunu stands on the current island/level; the current level is highlighted on the path.
 - **Leaving a lesson:** asks once in a friendly way ("Leave the lesson? Your stars are saved ⭐"); progress is never lost.
 - **Parent area** is separate, behind the parent gate, with an adult style (smaller text allowed, ≥ 16 px).
@@ -87,7 +87,7 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 ## 8. Review checklist (every UI task)
 Used by the orchestrator and the `ux-review` skill:
 - [ ] Works on phone, tablet (both orientations) and desktop widths
-- [ ] One primary action; Home/Back present and in the usual place
+- [ ] One primary action; one way back, in the top-left corner
 - [ ] Targets ≥ 56 px (choices ≥ 96 px), spacing ≥ 12 px
 - [ ] Text sizes and lengths within the rules; EN and VI both fit without overflow
 - [ ] Only palette tokens; ≤ 2 accent colors; meaning not by color alone

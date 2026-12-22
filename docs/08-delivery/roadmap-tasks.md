@@ -1,6 +1,6 @@
 ---
 category: delivery
-title: "Roadmap task breakdown (M0–M7)"
+title: "Roadmap task breakdown (M0–M10)"
 status: living
 updated: 2026-12-22
 related:
@@ -182,7 +182,7 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | M6-02 | Rewards page (stickers, stars) | 5 | M6-13 | H | [card](tasks/m6/m6-02-rewards-page.md) |
 | M6-03 | Settings: language, daily time limit, export/delete (voice/accent later) | 6 | M6-16, M6-18 | H | [card](tasks/m6/m6-03-settings.md) |
 | M6-17 | Parent area tabs (children, progress, settings) | 7 | M6-01, M6-03 | H | [card](tasks/m6/m6-17-parent-tabs.md) |
-| M6-14 | Sticker art, 4 original pictures (you, `brand-art` skill) | 5 | M6-10 | U |
+| M6-14 | **Dropped 2026-12-22:** the stickers use Nunu poses (M9). Sticker art, 4 original pictures | 5 | M6-10 | U |
 | M6-TB | Gate B: kids parent area, i18n, size budget, e2e | 8 | M6-13…M6-18 | H | [card](tasks/m6/m6-tb-kids-parent-area-tests.md) |
 | M6-05 | **Automated part done 2026-12-21** (axe e2e on 7 screens + parent tabs, 3 viewports, EN/VI, all clean; fixes made). Real-device pass is yours. Accessibility (WCAG 2.2 AA) + UX audit on real devices (iPhone, Android, iPad, desktop) + fixes | 9 | M6-TB | H |
 | M6-06 | **Automated part done** (3G first load ≤ 3 s e2e green, kids JS 126 kB of 150 kB). Real low-end device pass is yours. Low-end device + 3G performance pass | 9 | M6-TB | H |
@@ -210,3 +210,44 @@ Scope: [M6 parent area spec](../01-product/m6-parent-area-spec.md). All cards ar
 | M7-03 | Run sessions with 5–10 families | 10 | M7-01, M7-14 | U |
 | M7-04 | Triage findings into fix cards and execute | 11 | M7-03 | M |
 | M7-05 | Security review (post-pilot) + incident-response checklist | 12 | M7-04 | M |
+
+## M8: Redesign: shared pieces and the lesson
+Scope and look: [redesign plan](../02-brand/redesign-plan.md). All cards are written; building started 2026-12-22. M8-05, M8-06 and M8-07 own separate folders and can run at the same time.
+
+| ID | Task | W | Depends on | Model |
+|---|---|---|---|---|
+| M8-01 | Nunu pictures in the app | 1 | – | M | [card](tasks/m8/m8-01-nunu-pictures.md) |
+| M8-02 | SVG icons instead of emoji and text signs | 1 | – | M | [card](tasks/m8/m8-02-icon-set.md) |
+| M8-03 | Speech bubble, bottom bar, steps and answer tile | 2 | M8-01, M8-02 | M | [card](tasks/m8/m8-03-lesson-building-blocks.md) |
+| M8-04 | New lesson screen with bottom feedback | 3 | M8-03 | M | [card](tasks/m8/m8-04-lesson-screen.md) |
+| M8-05 | Choice, listening and counting activities | 4 | M8-04 | M | [card](tasks/m8/m8-05-choice-and-counting.md) |
+| M8-06 | Matching and ordering activities | 4 | M8-04 | M | [card](tasks/m8/m8-06-matching-and-ordering.md) |
+| M8-07 | Lesson end with "Next lesson" | 4 | M8-04 | M | [card](tasks/m8/m8-07-lesson-end.md) |
+| M8-TA | Gate: the new lesson | 5 | M8-05, M8-06, M8-07 | M | [card](tasks/m8/m8-ta-lesson-tests.md) |
+| M8-08 | Security review | 6 | M8-TA | M | [card](tasks/m8/m8-08-security-review.md) |
+| M8-09 | Milestone review, then plan M9 | 7 | M8-08 | M | [card](tasks/m8/m8-09-milestone-review.md) |
+
+## M9: Redesign: kids world and parent area
+Cards are written at the M8 milestone review.
+
+| ID | Task | W | Depends on | Model |
+|---|---|---|---|---|
+| M9-01 | Welcome: text first, art after it (3 s on 3G) | 1 | M8-09 | M |
+| M9-02 | World map with islands to tap, swipe on phones, next-lesson bar | 1 | M8-09 | M |
+| M9-03 | Island path with stones | 2 | M9-02 | M |
+| M9-04 | Sticker album with Nunu poses; decide how a new sticker is shown after a lesson | 2 | M8-09 | M |
+| M9-05 | Parent area: sign-up, children, progress, settings | 3 | M9-01 | M |
+| M9-06 | Access, break and time-up screens | 3 | M9-01 | M |
+| M9-TA | Gate, then security review and milestone review | 4 | M9-01…M9-06 | M |
+
+## M10: Redesign: Studio
+Needs the user's answer on showing `/preview` inside the editor ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). Cards are written at the M9 milestone review.
+
+| ID | Task | W | Depends on | Model |
+|---|---|---|---|---|
+| M10-01 | API: island and level names in the staff lesson list; new `api-client` | 1 | M9-TA | M |
+| M10-02 | Studio frame: side menu, icons, compact components, fonts | 1 | M9-TA | M |
+| M10-03 | Home and lesson list | 2 | M10-01, M10-02 | M |
+| M10-04 | Editor: activity list, one activity at a time, checks, live preview | 3 | M10-03 | M |
+| M10-05 | Media library and voices | 3 | M10-02 | M |
+| M10-TA | Gate, then security review and milestone review | 4 | M10-03…M10-05 | M |

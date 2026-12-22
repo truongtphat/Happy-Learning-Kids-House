@@ -2,7 +2,7 @@
 category: brand
 title: "Color palette & eye comfort"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-22
 related:
   - 02-brand/ux-ui-guidelines.md
   - 02-brand/mascot-nunu.md
@@ -45,7 +45,7 @@ Muted tints, used only on the island landmark, its card's edge or icon, **never 
 Language `#7FA6C4` · Math `#D2B26E` · Science `#8FB48D` · Logic `#A99CC8` · Stories `#CF9E91`
 
 ## Rules
-1. **60-30-10:** about 60% neutral background, 30% cards/surfaces, ≤ 10% accent.
+1. **60-30-10:** about 60% neutral background, 30% cards/surfaces, ≤ 10% accent. **Exception:** on the welcome, map, island and lesson-end screens the approved art may fill the screen; text there always sits on a plain card. Lesson screens never have background art.
 2. **At most 2 accent colors per screen** (besides neutrals and the island marker). One `primary` action per screen.
 3. **Meaning never depends on color alone:** pair it with an icon, shape, text or sound (✓ / ↻, a star shape), which also supports color-blind children.
 4. **Text:** always `ink` or `ink-soft` on light neutrals or soft tints. Never colored text on colored backgrounds.
