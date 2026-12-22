@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M7-06 Close the gaps between the privacy notice and the app"
-status: review
+status: done
 updated: 2026-12-22
 related:
   - 05-policies/privacy-notice.md

@@ -17,7 +17,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
-- **Parent area.** Optional accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, with no streaks or rankings.
+- **Opened by an adult, for as long as they choose.** A child never signs in. A parent opens the app for a day, a week, a month or until a date, on their own device or on the child's with a QR code; afterwards Nunu kindly waits for the grown-up, and progress is kept. Without an account, two sample lessons are open.
+- **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, with no streaks or rankings.
 - **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
 
 ## AI factor

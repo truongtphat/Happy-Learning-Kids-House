@@ -24,23 +24,26 @@ The notice describes only what the app really does today. If the data model chan
 | Three secret pictures (stored only as a hash), optional | Child | Let a child open their own profile | Parent |
 | Each lesson start, answer (right or wrong, which try) and finish, with its time | Child | Work out progress and stickers | The app, while the child plays |
 | Completed lessons, best stars, tries, daily play seconds, earned stickers | Child | Save progress, show the parent dashboard, give stickers | The app, while the child plays |
+| Until when a child may play, when that was changed, and whether it was renewed on the child's device | Child | Let the adult decide how long the child plays | Parent |
+| Linked devices: kind (phone, tablet, computer), when linked and last used, and a token hash with its device cookie (HttpOnly, strictly necessary) | Child | Let the child play on their own device without signing in | The server |
+| Grown-up PIN (stored only as a slow hash, also on the child's devices), optional | Parent | Renew without internet | Parent |
 | Sign-in sessions (times and a token hash) and the refresh cookie (HttpOnly, strictly necessary) | Parent | Keep the parent signed in | The server |
-| Anonymous totals per day: app opens, lessons started and finished, wrong answers per activity type, loading time, kind of device (phone, tablet, desktop). Kept 400 days | Nobody: not linked to a parent, child or device | Find and fix what is slow or confusing | The app, always on, sent without the sign-in |
+| Anonymous totals per day: app opens, lessons started and finished, wrong answers per activity type, loading time, kind of device (phone, tablet, desktop). Kept 400 days. Not counted without an account | Nobody: not linked to a parent, child or device | Find and fix what is slow or confusing | The app, always on, sent without the sign-in |
 
 Not collected: child email, real name, photo, location, contacts, advertising ids. No ads, no third-party analytics or trackers, no external links in the kids area. Lessons work offline; progress is saved on the device first and synced when online.
 
 ## Privacy notice: English
 **Who we are.** DreamyLearn is operated by `[operator name, address]`. Contact for privacy questions: `[privacy contact email]`.
 
-**What we collect and why.** We collect only what the app needs: for a parent, an email, a password (kept as a salted hash) and the language; for each child, a nickname, an avatar, a birth year, a language, and learning progress (each answer and when it was given, completed lessons, stars, tries, minutes played per day, stickers). We never ask for a child's email, real name, photo or location.
+**What we collect and why.** We collect only what the app needs: for a parent, an email, a password (kept as a salted hash) and the language; for each child, a nickname, an avatar, a birth year, a language, and learning progress (each answer and when it was given, completed lessons, stars, tries, minutes played per day, stickers), until when they may play, and the kind of each device you connect for them. If you choose a grown-up PIN, we keep it only as a hash. We never ask for a child's email, real name, photo or location.
 
 **How we use it.** To let the child learn and keep their progress, to show you how your child is doing, and to keep the service secure. We do not sell data, show ads or share it with advertisers. We do not use third-party tracking or analytics. The app counts anonymous totals (like "lessons finished today on phones") to help us improve it; they cannot be traced to you or your child.
 
-**Children.** The app is for children aged 6 to 8 and is set up by a parent or guardian. A child's profile is created only after the parent gives consent. The parent area is protected by a parent check.
+**Children.** The app is for children aged 6 to 8 and is set up by a parent or guardian. A child's profile is created only after the parent gives consent, and the child plays only for as long as the parent allows. Without an account two sample lessons are open, and nothing about them is saved. The parent area is protected by a parent check.
 
 **Where it is kept and who can see it.** On our server `[hosting provider and country]` and on the devices your child plays on, so lessons work offline. Our service providers (hosting and network) process it only to run the service. `[Add any transfer of data outside Vietnam here.]`
 
-**How long.** Until you delete it. We delete accounts you remove right away, and backups within `[30]` days. Logging out, deleting a child or deleting the account also removes the children's data from that device; on other devices, log out there too.
+**How long.** Until you delete it. We delete accounts you remove right away, and backups within `[30]` days. Logging out, deleting a child or deleting the account also removes the children's data from that device; on other devices you signed in on, log out there too. A device you connected for one child keeps that child's data until you disconnect it, or delete the child or the account; it is removed when the device is next online.
 
 **Your rights.** In the parent area you can download all your family's data and delete the account, with all children's data. You can also ask us to correct data or withdraw consent at `[privacy contact email]`. We answer within `[72 hours or the legal period]`.
 
@@ -51,15 +54,15 @@ Not collected: child email, real name, photo, location, contacts, advertising id
 ## Thông báo quyền riêng tư: Tiếng Việt (TODO(review-vi))
 **Chúng tôi là ai.** DreamyLearn do `[tên đơn vị vận hành, địa chỉ]` vận hành. Liên hệ về quyền riêng tư: `[email liên hệ]`.
 
-**Chúng tôi thu thập gì và để làm gì.** Chúng tôi chỉ thu thập những gì ứng dụng cần: với phụ huynh là email, mật khẩu (chỉ lưu dạng băm có muối) và ngôn ngữ; với mỗi bé là biệt danh, hình đại diện, năm sinh, ngôn ngữ và tiến độ học (từng câu trả lời và thời điểm trả lời, bài đã hoàn thành, số sao, số lần thử, số phút chơi mỗi ngày, hình dán). Chúng tôi không bao giờ hỏi email, họ tên thật, ảnh hay vị trí của bé.
+**Chúng tôi thu thập gì và để làm gì.** Chúng tôi chỉ thu thập những gì ứng dụng cần: với phụ huynh là email, mật khẩu (chỉ lưu dạng băm có muối) và ngôn ngữ; với mỗi bé là biệt danh, hình đại diện, năm sinh, ngôn ngữ và tiến độ học (từng câu trả lời và thời điểm trả lời, bài đã hoàn thành, số sao, số lần thử, số phút chơi mỗi ngày, hình dán), thời hạn bé được học và loại của mỗi thiết bị bạn kết nối cho bé. Nếu bạn chọn mã PIN người lớn, chúng tôi chỉ lưu mã dạng băm. Chúng tôi không bao giờ hỏi email, họ tên thật, ảnh hay vị trí của bé.
 
 **Chúng tôi dùng dữ liệu thế nào.** Để bé học và lưu tiến độ, để cha mẹ xem bé học ra sao, và để giữ dịch vụ an toàn. Chúng tôi không bán dữ liệu, không hiển thị quảng cáo và không chia sẻ cho nhà quảng cáo. Chúng tôi không dùng công cụ theo dõi hay phân tích của bên thứ ba. Ứng dụng đếm các con số tổng ẩn danh (như "số bài học hoàn thành hôm nay trên điện thoại") để giúp chúng tôi cải thiện; các con số này không thể truy ngược về bạn hay bé.
 
-**Trẻ em.** Ứng dụng dành cho trẻ 6 đến 8 tuổi và do cha mẹ hoặc người giám hộ thiết lập. Hồ sơ của bé chỉ được tạo sau khi cha mẹ đồng ý. Khu vực dành cho người lớn được bảo vệ bằng bước kiểm tra phụ huynh.
+**Trẻ em.** Ứng dụng dành cho trẻ 6 đến 8 tuổi và do cha mẹ hoặc người giám hộ thiết lập. Hồ sơ của bé chỉ được tạo sau khi cha mẹ đồng ý, và bé chỉ học trong thời gian cha mẹ cho phép. Khi chưa có tài khoản, bé học thử được hai bài và không có gì được lưu lại. Khu vực dành cho người lớn được bảo vệ bằng bước kiểm tra phụ huynh.
 
 **Dữ liệu được lưu ở đâu và ai xem được.** Trên máy chủ của chúng tôi `[nhà cung cấp và quốc gia]` và trên các thiết bị bé dùng để học, để bài học chạy được khi không có mạng. Các nhà cung cấp dịch vụ (lưu trữ, mạng) chỉ xử lý dữ liệu để vận hành dịch vụ. `[Ghi rõ nếu dữ liệu được chuyển ra ngoài Việt Nam.]`
 
-**Lưu trong bao lâu.** Cho đến khi bạn xóa. Tài khoản bạn xóa sẽ được xóa ngay, bản sao lưu được xóa trong `[30]` ngày. Khi bạn đăng xuất, xóa hồ sơ của bé hoặc xóa tài khoản, dữ liệu của các bé trên thiết bị đó cũng được xóa; với các thiết bị khác, hãy đăng xuất trên từng thiết bị.
+**Lưu trong bao lâu.** Cho đến khi bạn xóa. Tài khoản bạn xóa sẽ được xóa ngay, bản sao lưu được xóa trong `[30]` ngày. Khi bạn đăng xuất, xóa hồ sơ của bé hoặc xóa tài khoản, dữ liệu của các bé trên thiết bị đó cũng được xóa; với các thiết bị khác mà bạn đã đăng nhập, hãy đăng xuất trên từng thiết bị. Thiết bị bạn đã kết nối cho một bé sẽ giữ dữ liệu của bé đó cho đến khi bạn ngắt kết nối, xóa hồ sơ của bé hoặc xóa tài khoản; dữ liệu được xóa khi thiết bị có mạng trở lại.
 
 **Quyền của bạn.** Trong khu vực người lớn, bạn có thể tải xuống toàn bộ dữ liệu của gia đình và xóa tài khoản cùng dữ liệu của các bé. Bạn cũng có thể yêu cầu chỉnh sửa dữ liệu hoặc rút lại sự đồng ý qua `[email liên hệ]`. Chúng tôi phản hồi trong `[72 giờ hoặc thời hạn theo luật]`.
 
@@ -99,4 +102,3 @@ Law 91/2025/QH15 and Decree 356/2025/NĐ-CP apply since 2026-01-01 and replaced 
 - Native review of the Vietnamese text.
 - Lawyer review of the notice and every `open` item above.
 - Update the sign-up consent text after the review.
-- Update this notice when [access passes and device links](../01-product/child-access-spec.md) are built: they store new data.

@@ -41,7 +41,7 @@ related:
 - The adult can also renew or end a pass from their own device; the child's device picks it up when it is online.
 
 ### With the daily time limit
-The daily limit answers "how long today" and opens again tomorrow. The pass answers "until what date" and waits for an adult. Both can be on; whichever ends first applies.
+The daily limit answers "how long today" and opens again tomorrow. The pass answers "until what date" and waits for an adult. Both can be on; whichever ends first applies. Today the daily limit is stored only on the device where it was set, so it does not reach a linked device.
 
 ### Offline rules
 - Linking a device needs internet once. After that, play never waits for the network ([rule](../../AGENTS.md)).
@@ -49,12 +49,13 @@ The daily limit answers "how long today" and opens again tomorrow. The pass answ
 - An expired adult sign-in pauses sync. It never locks the child.
 - Ending a pass or disconnecting a device early takes effect when that device is next online.
 - The app remembers the latest time it has seen, so turning the clock back does not extend a pass. This is meant for children, not as strong protection.
+- Logging out on a linked device keeps its child, who goes on playing. Only disconnecting the device, or deleting the child or the account, removes that child's data.
 - When a device learns that its link or child is gone, it removes that child's data. This also covers an account deleted on another device.
 
 ### Security rules
 - A link code is random, works once, expires after 10 minutes, is stored only as a hash and is rate limited. In the QR link it sits after `#`, so it never reaches server logs.
 - A linked device gets its own credential in an `HttpOnly` cookie, stored hashed, that can do only two things: read its own child's name, avatar and pass, and sync that child's progress. It cannot open the parent area, export, delete or see siblings.
-- The grown-up PIN is stored only as a slow hash. After 5 wrong tries the app waits 5 minutes. Someone with technical skill and the device could still break a 6-digit PIN, so it can only renew a pass, nothing else.
+- The grown-up PIN is stored only as a slow hash. After 5 wrong tries the app waits 5 minutes. Someone with technical skill and the device could still break a 6-digit PIN, so it can only renew a pass, nothing else. The device checks the PIN, not the server: the adult's protection is that every such renewal lasts at most 7 days and is shown to them.
 - Passes, links and their times are part of the account download and are deleted with the child.
 
 ## After the pilot
