@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
-type ButtonSize = 'md' | 'lg';
+type ButtonSize = 'sm' | 'md' | 'lg';
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
@@ -22,7 +22,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 // 56 px and 64 px: child-sized tap targets (see docs/02-brand/ux-ui-guidelines.md §3).
+// sm is only for the grown-ups' screens.
 const SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: 'min-h-12 text-lg',
   md: 'min-h-14 text-xl',
   lg: 'min-h-16 text-2xl',
 };

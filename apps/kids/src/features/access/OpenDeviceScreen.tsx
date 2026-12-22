@@ -3,7 +3,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
-import { ADULT_INPUT } from '../../shared/ui/adult-input';
+import { ADULT_CODE_INPUT } from '../../shared/ui/adult-input';
 import { PanelScreen } from '../../shared/ui/PanelScreen';
 import { linkDevice } from './link-device';
 
@@ -46,7 +46,7 @@ export function OpenDeviceScreen() {
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            className={ADULT_INPUT}
+            className={ADULT_CODE_INPUT}
             value={code}
             onChange={(event) => setCode(event.target.value)}
           />

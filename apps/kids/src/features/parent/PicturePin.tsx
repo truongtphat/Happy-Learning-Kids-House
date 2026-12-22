@@ -24,24 +24,26 @@ export function PicturePin({ title, onConfirm, errorMessage }: PicturePinProps) 
 
   return (
     <section className="flex flex-col gap-6">
-      <h2 className="font-heading text-2xl md:text-3xl">{title}</h2>
-      <div className="grid grid-cols-4 gap-3">
+      <h2 className="font-heading text-2xl font-semibold md:text-3xl">{title}</h2>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:gap-5">
         {PICTURE_IDS.map((picture) => (
           <ChoiceTile
             fill
             key={picture}
             label={t(`pin.pictures.${picture}`)}
-            icon={<span className="text-4xl">{PICTURE_EMOJI[picture]}</span>}
+            icon={
+              <span className="text-5xl leading-none md:text-7xl">{PICTURE_EMOJI[picture]}</span>
+            }
             state={selected.includes(picture) ? 'selected' : 'idle'}
             onSelect={() => toggle(picture)}
           />
         ))}
       </div>
-      <p aria-live="polite" className="text-lg">
+      <p aria-live="polite" className="text-xl">
         {t('pin.selected', { count: selected.length })}
       </p>
       {errorMessage ? (
-        <p role="alert" className="text-lg text-retry">
+        <p role="alert" className="text-xl text-retry">
           {errorMessage}
         </p>
       ) : null}

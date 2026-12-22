@@ -3,8 +3,10 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { toLocalDate } from '../../../shared/date/local-date';
+import { ADULT_INPUT } from '../../../shared/ui/adult-input';
 import { MAX_PASS_DAYS, type PassChoice, passEnd } from '../../access/access-state';
 import { PassLengthPicker } from '../../access/PassLengthPicker';
+import { Field } from '../shared/Field';
 import { type AccessPass, openPass } from './access-api';
 
 type PassFormProps = { childId: string; onOpened: (pass: AccessPass) => void };
@@ -34,7 +36,7 @@ export function PassForm({ childId, onOpened }: PassFormProps) {
   return (
     <form
       onSubmit={(event) => void submit(event)}
-      className="flex flex-col gap-4 rounded-md bg-surface-muted p-4"
+      className="flex flex-col gap-4 rounded-2xl bg-surface-muted p-4"
     >
       <PassLengthPicker
         lengths={['today', 'week', 'month', 'date']}
@@ -42,22 +44,21 @@ export function PassForm({ childId, onOpened }: PassFormProps) {
         choice={choice}
         onChange={setChoice}
       />
-      <label className="flex flex-col gap-2">
-        {t('access.password')}
+      <Field label={t('access.password')}>
         <input
           type="password"
           autoComplete="current-password"
-          className="min-h-11 rounded-md border border-border bg-card px-3"
+          className={ADULT_INPUT}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-      </label>
+      </Field>
       {errorKey ? (
         <p role="alert" className="text-retry">
           {t(errorKey)}
         </p>
       ) : null}
-      <Button type="submit" disabled={saving || !endsAt || password === ''}>
+      <Button size="sm" type="submit" disabled={saving || !endsAt || password === ''}>
         {t('access.save')}
       </Button>
     </form>

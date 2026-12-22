@@ -1,10 +1,11 @@
-import { Button } from '@dreamylearn/ui';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Button, Icon } from '@dreamylearn/ui';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { endsSoon } from '../../access/access-state';
-import { type AccessPass, endPass, getPass } from './access-api';
+import { endPass } from './access-api';
 import { PassForm } from './PassForm';
+import { PassStatus } from './PassStatus';
+import { openPassEnd, useChildPass } from './use-child-pass';
 
 const DevicesPanel = lazy(() =>
   import('./DevicesPanel').then((module) => ({ default: module.DevicesPanel })),
@@ -19,22 +20,9 @@ type OpenPanel = 'none' | 'pass' | 'devices';
 
 /** One child's access: until when they may play, and on which devices. */
 export function ChildAccess({ child, onPlay }: ChildAccessProps) {
-  const { t, i18n } = useTranslation();
-  const [pass, setPass] = useState<AccessPass>();
-  const [errorKey, setErrorKey] = useState<string>();
+  const { t } = useTranslation();
+  const { pass, setPass, errorKey, setErrorKey } = useChildPass(child.id);
   const [panel, setPanel] = useState<OpenPanel>('none');
-
-  useEffect(() => {
-    let mounted = true;
-    void getPass(child.id).then((result) => {
-      if (!mounted) return;
-      if (result.ok) setPass(result.data);
-      else setErrorKey(result.errorKey);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [child.id]);
 
   async function endNow() {
     const result = await endPass(child.id);
@@ -47,13 +35,10 @@ export function ChildAccess({ child, onPlay }: ChildAccessProps) {
   }
 
   const nickname = child.nickname;
-  const endsAt = pass?.active && pass.endsAt ? pass.endsAt : undefined;
-  const lastDay = endsAt
-    ? new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(endsAt))
-    : undefined;
+  const endsAt = openPassEnd(pass);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {errorKey ? (
         <p role="alert" className="text-retry">
           {t(errorKey)}
@@ -61,29 +46,27 @@ export function ChildAccess({ child, onPlay }: ChildAccessProps) {
       ) : null}
       {pass ? (
         <>
-          <p>{lastDay ? t('access.openUntil', { date: lastDay }) : t('access.closed')}</p>
-          {endsAt && endsSoon(endsAt, new Date()) ? (
-            <p className="rounded-md bg-surface-muted p-3">{t('access.endsSoon')}</p>
-          ) : null}
-          {endsAt && pass.renewedOnDevice ? (
-            <p className="text-ink-soft">{t('access.renewedOnDevice')}</p>
-          ) : null}
-          <div className="flex flex-wrap gap-3">
+          <PassStatus pass={pass} />
+          <div className="flex flex-wrap gap-2">
             {endsAt ? (
               <>
-                <Button onClick={onPlay}>{t('children.playAs', { nickname })}</Button>
-                <Button variant="secondary" onClick={() => toggle('pass')}>
+                <Button size="sm" icon={<Icon name="play" />} onClick={onPlay}>
+                  {t('children.playAs', { nickname })}
+                </Button>
+                <Button size="sm" variant="secondary" onClick={() => toggle('pass')}>
                   {t('access.change')}
                 </Button>
               </>
             ) : (
-              <Button onClick={() => toggle('pass')}>{t('access.openFor', { nickname })}</Button>
+              <Button size="sm" onClick={() => toggle('pass')}>
+                {t('access.openFor', { nickname })}
+              </Button>
             )}
-            <Button variant="secondary" onClick={() => toggle('devices')}>
+            <Button size="sm" variant="secondary" onClick={() => toggle('devices')}>
               {t('access.devices')}
             </Button>
             {endsAt ? (
-              <Button variant="ghost" onClick={() => void endNow()}>
+              <Button size="sm" variant="ghost" onClick={() => void endNow()}>
                 {t('access.endNow')}
               </Button>
             ) : null}

@@ -2,10 +2,12 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { getPass } from '../access/access-api';
 import type { ChildProfile } from '../children-api';
 import { DashboardScreen } from './DashboardScreen';
 import { getChildSummary } from './summary-api';
 
+vi.mock('../access/access-api', () => ({ getPass: vi.fn(), openPass: vi.fn() }));
 vi.mock('./summary-api', () => ({ getChildSummary: vi.fn() }));
 vi.mock('../../packs', () => ({
   useCatalog: () => ({
@@ -38,7 +40,10 @@ const CHILD = { id: 'child-1', nickname: 'Mia' } as ChildProfile;
 
 const FULL_SUMMARY = {
   totals: { lessonsCompleted: 12, stars: 30, attempts: 41 },
-  playDays: [{ date: '2026-12-20', seconds: 600 }],
+  playDays: [
+    { date: '2026-12-19', seconds: 630 },
+    { date: '2026-12-20', seconds: 630 },
+  ],
   skills: [{ framework: 'MATH', code: 'A1', lessonsCompleted: 1, lessonsTotal: 2 }],
   recent: [{ lessonId: 'lesson-count-to-5', stars: 3, completedAt: '2026-12-20T08:00:00Z' }],
 };
@@ -55,6 +60,10 @@ const mockedGetChildSummary = vi.mocked(getChildSummary);
 describe('DashboardScreen', () => {
   beforeEach(() => {
     mockedGetChildSummary.mockReset();
+    vi.mocked(getPass).mockResolvedValue({
+      ok: true,
+      data: { endsAt: null, active: false, renewedOnDevice: false },
+    } as never);
   });
 
   it('showsTotalsSkillsAndRecent', async () => {
@@ -63,9 +72,38 @@ describe('DashboardScreen', () => {
 
     expect(await screen.findByText('12')).toBeInTheDocument();
     expect(screen.getByText('30')).toBeInTheDocument();
-    expect(screen.getByText('41')).toBeInTheDocument();
+    expect(screen.queryByText('41')).not.toBeInTheDocument();
     expect(screen.getByText('1 of 2 lessons')).toBeInTheDocument();
     expect(screen.getByText('Count to 5')).toBeInTheDocument();
+  });
+
+  it('addsUpTheMinutesOfTheWeek', async () => {
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    // 2 x 10.5 minutes: rounded only once, at the end.
+    expect((await screen.findByText('Last 7 days')).parentElement).toHaveTextContent('21 min');
+  });
+
+  it('showsUntilWhenTheChildMayPlayAndLetsTheParentChangeIt', async () => {
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    vi.mocked(getPass).mockResolvedValue({
+      ok: true,
+      data: { endsAt: '2099-01-21T12:00:00Z', active: true, renewedOnDevice: false },
+    } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(await screen.findByText('Open until January 21, 2099.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Change end date' }));
+    expect(screen.getByLabelText('Your account password')).toBeInTheDocument();
+  });
+
+  it('saysWhenThereIsNoAccess', async () => {
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(await screen.findByText(/^Not open\./)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open for Mia' })).toBeInTheDocument();
   });
 
   it('describesKnownSkillCodesAndFallsBackToTheCode', async () => {

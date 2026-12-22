@@ -2,8 +2,11 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ADULT_INPUT } from '../../shared/ui/adult-input';
 import { PrivacyLink } from './PrivacyLink';
 import { login, register } from './session';
+import { Field } from './shared/Field';
+import { TabList } from './shared/TabList';
 
 type AuthMode = 'login' | 'register';
 
@@ -36,53 +39,43 @@ export function AuthScreen() {
   const isRegister = mode === 'register';
 
   return (
-    <section className="flex flex-col gap-6">
-      <div role="tablist" className="flex gap-2">
-        <Button
-          role="tab"
-          aria-selected={!isRegister}
-          variant={isRegister ? 'secondary' : 'primary'}
-          onClick={() => switchMode('login')}
-        >
-          {t('account.loginTab')}
-        </Button>
-        <Button
-          role="tab"
-          aria-selected={isRegister}
-          variant={isRegister ? 'primary' : 'secondary'}
-          onClick={() => switchMode('register')}
-        >
-          {t('account.registerTab')}
-        </Button>
-      </div>
-      <form onSubmit={submit} className="flex flex-col gap-4 text-base">
-        <label className="flex flex-col gap-2">
-          {t('account.email')}
+    <div className="flex flex-col gap-5">
+      <TabList
+        tabs={[
+          { id: 'login', label: t('account.loginTab') },
+          { id: 'register', label: t('account.registerTab') },
+        ]}
+        selected={mode}
+        onSelect={switchMode}
+      />
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <Field label={t('account.email')}>
           <input
             type="email"
             autoComplete="email"
-            className="min-h-11 rounded-md border border-border px-3"
+            className={ADULT_INPUT}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
-        </label>
-        <label className="flex flex-col gap-2">
-          {t('account.password')}
+        </Field>
+        <Field
+          label={t('account.password')}
+          hint={isRegister ? t('account.passwordHint') : undefined}
+        >
           <input
             type="password"
             autoComplete={isRegister ? 'new-password' : 'current-password'}
-            className="min-h-11 rounded-md border border-border px-3"
+            className={ADULT_INPUT}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          {isRegister ? <span className="text-ink-soft">{t('account.passwordHint')}</span> : null}
-        </label>
+        </Field>
         {isRegister ? (
           <div className="flex flex-col gap-2">
             <label className="flex min-h-11 items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 size-5"
+                className="mt-0.5 size-6 shrink-0 accent-primary"
                 checked={consent}
                 onChange={(event) => setConsent(event.target.checked)}
               />
@@ -100,6 +93,6 @@ export function AuthScreen() {
           {loading ? t('account.loading') : isRegister ? t('account.register') : t('account.login')}
         </Button>
       </form>
-    </section>
+    </div>
   );
 }

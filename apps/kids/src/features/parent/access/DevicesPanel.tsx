@@ -43,7 +43,7 @@ export function DevicesPanel({ childId }: { childId: string }) {
     new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(value));
 
   return (
-    <section className="flex flex-col gap-4 rounded-md bg-surface-muted p-4">
+    <section className="flex flex-col gap-4 rounded-2xl bg-surface-muted p-4">
       {code ? (
         <div className="flex flex-col items-center gap-3 text-center">
           <p>{t('devices.scan')}</p>
@@ -55,7 +55,7 @@ export function DevicesPanel({ childId }: { childId: string }) {
           <p className="text-ink-soft">{t('devices.expires')}</p>
         </div>
       ) : (
-        <Button variant="secondary" onClick={() => void showCode()}>
+        <Button size="sm" variant="secondary" onClick={() => void showCode()}>
           {t('devices.add')}
         </Button>
       )}
@@ -65,7 +65,11 @@ export function DevicesPanel({ childId }: { childId: string }) {
         </p>
       ) : null}
       {code ? (
-        <Button variant="secondary" onClick={() => void reload().then(() => setCode(undefined))}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => void reload().then(() => setCode(undefined))}
+        >
           {t('devices.done')}
         </Button>
       ) : null}
@@ -79,7 +83,7 @@ export function DevicesPanel({ childId }: { childId: string }) {
                   {t('devices.lastSeen', { date: formatDate(device.lastSeenAt) })}
                 </span>
               </span>
-              <Button variant="ghost" onClick={() => void disconnect(device.id)}>
+              <Button size="sm" variant="ghost" onClick={() => void disconnect(device.id)}>
                 {t('devices.disconnect')}
               </Button>
             </li>

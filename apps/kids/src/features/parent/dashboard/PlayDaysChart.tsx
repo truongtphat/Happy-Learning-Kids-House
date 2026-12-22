@@ -5,7 +5,7 @@ import { barPercent, toMinutes, weekdayLabel } from './summary-format';
 
 type PlayDaysChartProps = { days: ChildSummary['playDays'] };
 
-const TRACK_HEIGHT_CLASS = 'h-24';
+const TRACK_HEIGHT_CLASS = 'h-28';
 
 export function PlayDaysChart({ days }: PlayDaysChartProps) {
   const { t, i18n } = useTranslation();
@@ -15,17 +15,20 @@ export function PlayDaysChart({ days }: PlayDaysChartProps) {
     <ol className="grid grid-cols-7 gap-2" aria-label={t('dashboard.chartLabel')}>
       {days.map((day) => (
         <li key={day.date} className="flex flex-col items-center gap-1">
-          <div
-            className={`flex w-full items-end rounded-md bg-surface-muted ${TRACK_HEIGHT_CLASS}`}
-          >
+          <span aria-hidden="true" className="text-base font-semibold">
+            {toMinutes(day.seconds)}
+          </span>
+          <div className={`flex w-full max-w-10 items-end ${TRACK_HEIGHT_CLASS}`}>
             <div
               aria-hidden
-              className="w-full rounded-md bg-primary-soft"
+              className="min-h-[3px] w-full rounded-t-lg bg-primary"
               style={{ height: `${barPercent(day.seconds, maxSeconds)}%` }}
             />
           </div>
-          <span>{weekdayLabel(day.date, i18n.language)}</span>
-          <span>{t('dashboard.minutes', { count: toMinutes(day.seconds) })}</span>
+          <span className="text-base text-ink-soft">{weekdayLabel(day.date, i18n.language)}</span>
+          <span className="sr-only">
+            {t('dashboard.minutes', { count: toMinutes(day.seconds) })}
+          </span>
         </li>
       ))}
     </ol>

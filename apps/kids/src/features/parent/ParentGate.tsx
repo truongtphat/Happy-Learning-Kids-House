@@ -2,7 +2,9 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ADULT_CODE_INPUT } from '../../shared/ui/adult-input';
 import { checkGateAnswer, createGateChallenge, type GateChallenge } from './parent-gate';
+import { Field } from './shared/Field';
 
 type ParentGateProps = {
   onPass: () => void;
@@ -28,31 +30,31 @@ export function ParentGate({ onPass, onCancel, random = Math.random }: ParentGat
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
-      <h1 className="font-heading text-3xl">{t('gate.title')}</h1>
-      <form onSubmit={submit} className="flex flex-col gap-4">
-        <p className="text-lg">{t('gate.question', { a: challenge.a, b: challenge.b })}</p>
-        <label className="flex flex-col gap-2 text-base">
-          {t('gate.answerLabel')}
-          <input
-            className="min-h-11 rounded-md border border-border px-3 text-lg"
-            inputMode="numeric"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-          />
-        </label>
-        {wrong ? (
-          <p role="alert" className="text-base text-retry">
-            {t('gate.wrong')}
-          </p>
-        ) : null}
-        <Button type="submit" size="md">
-          {t('gate.submit')}
-        </Button>
-        <Button variant="ghost" onClick={onCancel}>
-          {t('gate.cancel')}
-        </Button>
-      </form>
+    <main className="flex min-h-dvh p-4">
+      <div className="m-auto w-full max-w-md rounded-3xl border border-border bg-card p-6 text-lg sm:p-8">
+        <h1 className="font-heading text-3xl font-semibold leading-tight">{t('gate.title')}</h1>
+        <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
+          <p className="text-xl">{t('gate.question', { a: challenge.a, b: challenge.b })}</p>
+          <Field label={t('gate.answerLabel')}>
+            <input
+              className={ADULT_CODE_INPUT}
+              inputMode="numeric"
+              autoComplete="off"
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+            />
+          </Field>
+          {wrong ? (
+            <p role="alert" className="text-retry">
+              {t('gate.wrong')}
+            </p>
+          ) : null}
+          <Button type="submit">{t('gate.submit')}</Button>
+          <Button variant="secondary" onClick={onCancel}>
+            {t('gate.cancel')}
+          </Button>
+        </form>
+      </div>
     </main>
   );
 }

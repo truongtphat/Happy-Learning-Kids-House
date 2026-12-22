@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { toLocalDate } from '../../shared/date/local-date';
-import { ADULT_INPUT } from '../../shared/ui/adult-input';
+import { ADULT_CODE_INPUT } from '../../shared/ui/adult-input';
 import { PanelScreen } from '../../shared/ui/PanelScreen';
 import { getActiveChildId } from '../progress/active-child';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
@@ -77,7 +77,7 @@ export function RenewScreen() {
               inputMode="numeric"
               autoComplete="off"
               maxLength={PIN_LENGTH}
-              className={ADULT_INPUT}
+              className={ADULT_CODE_INPUT}
               value={pin}
               onChange={(event) => setPin(event.target.value.replace(/\D/g, ''))}
             />

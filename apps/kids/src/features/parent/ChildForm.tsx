@@ -3,8 +3,10 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type Language, SUPPORTED_LANGUAGES } from '../../shared/i18n/i18n';
+import { ADULT_INPUT } from '../../shared/ui/adult-input';
 import { AVATAR_EMOJI, AVATAR_IDS, type AvatarId } from './avatars';
 import { type ChildInput, type ChildProfile, createChild, updateChild } from './children-api';
+import { Field } from './shared/Field';
 
 const BIRTH_YEAR_SPAN = 14;
 
@@ -51,18 +53,17 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5 text-base">
-      <label className="flex flex-col gap-2">
-        {t('children.nickname')}
+    <form onSubmit={submit} className="flex flex-col gap-5">
+      <Field label={t('children.nickname')}>
         <input
-          className="min-h-11 rounded-md border border-border px-3"
+          className={ADULT_INPUT}
           value={nickname}
           onChange={(event) => setNickname(event.target.value)}
         />
-      </label>
+      </Field>
       <fieldset className="flex flex-col gap-2">
-        <legend>{t('children.avatar')}</legend>
-        <div className="grid grid-cols-4 gap-3">
+        <legend className="mb-1.5">{t('children.avatar')}</legend>
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
           {AVATAR_IDS.map((id) => (
             <ChoiceTile
               fill
@@ -75,10 +76,9 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
           ))}
         </div>
       </fieldset>
-      <label className="flex flex-col gap-2">
-        {t('children.birthYear')}
+      <Field label={t('children.birthYear')}>
         <select
-          className="min-h-11 rounded-md border border-border px-3"
+          className={ADULT_INPUT}
           value={birthYear}
           onChange={(event) => setBirthYear(Number(event.target.value))}
         >
@@ -88,11 +88,10 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
             </option>
           ))}
         </select>
-      </label>
-      <label className="flex flex-col gap-2">
-        {t('children.language')}
+      </Field>
+      <Field label={t('children.language')}>
         <select
-          className="min-h-11 rounded-md border border-border px-3"
+          className={ADULT_INPUT}
           value={uiLocale}
           onChange={(event) => setUiLocale(event.target.value as Language)}
         >
@@ -102,17 +101,17 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
             </option>
           ))}
         </select>
-      </label>
+      </Field>
       {errorKey ? (
         <p role="alert" className="text-retry">
           {t(errorKey)}
         </p>
       ) : null}
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={saving}>
+        <Button size="sm" type="submit" disabled={saving}>
           {t('children.save')}
         </Button>
-        <Button variant="secondary" onClick={onCancel}>
+        <Button size="sm" variant="secondary" onClick={onCancel}>
           {t('children.cancel')}
         </Button>
       </div>

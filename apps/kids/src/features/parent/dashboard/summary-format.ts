@@ -4,6 +4,11 @@ export function toMinutes(seconds: number | string): number {
   return Math.round(Number(seconds) / 60);
 }
 
+/** Added up in seconds, so seven rounded days cannot drift from the real total. */
+export function totalMinutes(days: readonly { seconds: number | string }[]): number {
+  return toMinutes(days.reduce((sum, { seconds }) => sum + Number(seconds), 0));
+}
+
 export function barPercent(seconds: number | string, maxSeconds: number | string): number {
   const playedSeconds = Number(seconds);
   const maxPlayedSeconds = Number(maxSeconds);
