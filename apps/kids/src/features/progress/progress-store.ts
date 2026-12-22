@@ -8,6 +8,8 @@ import {
 } from './progress-types';
 
 export const PROGRESS_RECORDED_EVENT = 'dl:progress-recorded';
+// Separate from the event above, which starts a sync: this one is sent by a sync.
+export const PROGRESS_RECEIVED_EVENT = 'dl:progress-received';
 
 // Dexie is loaded on first use so it stays out of the initial bundle.
 async function database() {
@@ -83,6 +85,7 @@ export async function putLessonProgress(rows: LessonProgress[]): Promise<void> {
   await db.transaction('rw', db.lessonProgress, async () => {
     await db.lessonProgress.bulkPut(rows);
   });
+  window.dispatchEvent(new Event(PROGRESS_RECEIVED_EVENT));
 }
 
 export async function getSetting(key: string): Promise<string | undefined> {

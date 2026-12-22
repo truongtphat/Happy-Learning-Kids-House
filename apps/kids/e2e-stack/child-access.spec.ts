@@ -57,14 +57,16 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await expect(parent.getByRole('button', { name: 'Open for Mai' })).toBeVisible();
 
   await syncOnReturn(child);
-  // A renewal during a running sync is only sent by the next one, so let the map's own sync finish.
-  await untilSyncSaved(child, () => child.goto('/map'));
+  await child.goto('/map');
   await expect(
     child.getByRole('heading', { name: 'Nunu is waiting for your grown-up' }),
   ).toBeVisible();
   await child.getByRole('button', { name: 'My grown-up is here' }).click();
   await child.getByLabel('Grown-up PIN').fill(PIN);
-  const renewed = child.waitForResponse('**/device/sync');
+  const renewed = child.waitForResponse(
+    (response) =>
+      response.url().endsWith('/device/sync') && response.request().postDataJSON()?.renewals,
+  );
   await child.getByRole('button', { name: 'Open', exact: true }).click();
   await expect(child.getByRole('button', { name: 'Language, 3 stars' })).toBeVisible();
   await renewed;

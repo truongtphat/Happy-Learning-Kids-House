@@ -16,7 +16,7 @@ import { progressDatabase } from '../progress/db';
 import { recordEvent } from '../progress/progress-store';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
 import { getEarnedRewards } from '../rewards/reward-store';
-import { runSync, type SyncDeps } from './run-sync';
+import { runSync, runSyncAfterCurrent, type SyncDeps } from './run-sync';
 
 const CHILD = '22222222-2222-4222-8222-222222222222';
 
@@ -272,6 +272,30 @@ describe('runSync', () => {
 
     expect(first).toBe(second);
     expect(POST).toHaveBeenCalledTimes(1);
+  });
+
+  it('sendsARenewalMadeDuringARunningSync', async () => {
+    const { client, POST } = stubClient([]);
+    let answerFirst = () => {};
+    const firstAnswer = new Promise<void>((resolve) => (answerFirst = resolve));
+    const answer = POST.getMockImplementation()!;
+    POST.mockImplementationOnce(async (path, init) => {
+      await firstAnswer;
+      return answer(path, init);
+    });
+
+    const running = runSync(deps(client));
+    await vi.waitFor(() => expect(POST).toHaveBeenCalledTimes(1));
+    await renewOnDevice(CHILD, new Date('2026-12-20T10:00:00.000Z'));
+    const afterwards = runSyncAfterCurrent(deps(client));
+    answerFirst();
+    await Promise.all([running, afterwards]);
+
+    expect(POST).toHaveBeenCalledTimes(2);
+    expect(POST.mock.calls[1]?.[1].body).toMatchObject({
+      renewals: [{ endsAt: '2026-12-20T10:00:00.000Z' }],
+    });
+    expect(await getPendingRenewals(CHILD)).toEqual([]);
   });
 
   it('storesRewardsFromTheResponse', async () => {

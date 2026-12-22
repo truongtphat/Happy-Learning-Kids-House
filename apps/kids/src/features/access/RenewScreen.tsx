@@ -47,7 +47,7 @@ export function RenewScreen() {
       setResult(check);
       if (check !== 'right') return;
       await renewOnDevice(target.childId, endsAt);
-      void import('../sync/run-sync').then((sync) => sync.runSync());
+      void import('../sync/run-sync').then((sync) => sync.runSyncAfterCurrent());
       navigate('/map', { replace: true });
     } finally {
       setChecking(false);

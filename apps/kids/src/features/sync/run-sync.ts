@@ -55,6 +55,12 @@ export function runSync(deps?: SyncDeps): Promise<SyncOutcome> {
   return inFlight;
 }
 
+// For changes that must reach the server now: a run in progress may have read the queue before them.
+export async function runSyncAfterCurrent(deps?: SyncDeps): Promise<SyncOutcome> {
+  await inFlight;
+  return runSync(deps);
+}
+
 function defaultDeps(): SyncDeps {
   return { client: getApiClient(), now: () => new Date(), restore: safeRestore };
 }

@@ -64,6 +64,19 @@ Note facts, not opinions. One line per event, with a timestamp.
 8. What would make you use it every week?
 9. Anything that felt unsuitable for a child?
 
+### Vietnamese version
+<!-- TODO(review-vi): draft, needs a native review before the first family gets it. -->
+Trả lời câu 1–5 theo thang điểm: 1 = hoàn toàn không đồng ý, 5 = hoàn toàn đồng ý. Riêng câu 3: 1 = quá khó, 5 = quá dễ.
+1. Con tôi có thể bắt đầu chơi mà không cần tôi giúp. (1–5)
+2. Con tôi muốn được chơi lại. (1–5)
+3. Độ khó của các bài học với con tôi. (1 = quá khó … 5 = quá dễ)
+4. Tôi hiểu con đã học được gì qua trang tiến độ. (1–5)
+5. Tôi thấy yên tâm về dữ liệu của con. (1–5)
+6. Con thích điều gì nhất?
+7. Điều gì làm con bối rối hoặc khó chịu?
+8. Điều gì sẽ khiến gia đình dùng ứng dụng hằng tuần?
+9. Có điều gì anh/chị thấy không phù hợp với trẻ em không?
+
 Free-text answers stay in the pilot notes, not in the app database.
 
 ## Success criteria (a guide, not a gate)

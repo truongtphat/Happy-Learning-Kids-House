@@ -27,7 +27,10 @@ const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOS
 
 const client = { POST: vi.fn() };
 vi.mock('../../shared/api/api-client', () => ({ getApiClient: () => client }));
-vi.mock('../sync/run-sync', () => ({ runSync: vi.fn(async () => 'retryLater') }));
+vi.mock('../sync/run-sync', () => ({
+  runSync: vi.fn(async () => 'retryLater'),
+  runSyncAfterCurrent: vi.fn(async () => 'retryLater'),
+}));
 
 function open(path: string) {
   const router = createMemoryRouter(appRoutes, { initialEntries: [path] });
