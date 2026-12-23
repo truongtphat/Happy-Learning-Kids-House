@@ -63,7 +63,7 @@ The review covers:
 1. **Automated:** run all scanners (`.claude/skills/security-review/scripts/security_scan.py`) and resolve the findings.
 2. **Secrets:** scan the full git history; check that `.env.example` contains only placeholders.
 3. **Changes this milestone:** review new endpoints, auth and authorization, input handling, uploads, headers and dependencies against §2 and the matching **OWASP ASVS Level 1** items.
-4. **Child data:** any new data collected? Is it still minimal, consented and deletable?
+4. **Child data:** any new data collected? Is it still minimal, consented, deletable and used only for [supervision and the child's development](child-safety-and-privacy.md#adult-supervision-and-online-time)?
 5. **Report:** findings with severity (critical / high / medium / low), each fixed or turned into a task card. Logged in [security reviews](#security-review-log).
 
 ## Security review log

@@ -2,7 +2,7 @@
 category: product
 title: "Open questions"
 status: living
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 06-decisions/decision-log.md
   - 04-architecture/hosting.md
@@ -20,3 +20,4 @@ When a question is answered, record it in the [decision log](../06-decisions/dec
 | 2 | API server: Oracle Always-Free or Hetzner? | M3 | See [hosting](../04-architecture/hosting.md). Suggestion: try Oracle Free, fall back to Hetzner. **Wait for the lawyer's advice on storing data outside Vietnam** |
 | 4 | Legal: child's own consent from age 7, age check, whether learning progress is sensitive data, filings, teacher consent, how long to keep unused data | Before the pilot | For the lawyer. See the [checklist](../05-policies/privacy-notice.md#legal-checklist) and [child access](child-access-spec.md#waiting-for-the-lawyer) |
 | 3 | Final product name after the trademark check | Public launch | See [naming & trademark](../02-brand/naming-and-trademark.md) |
+| 5 | Custom learning paths, lesson maker and AI help for parents: who approves, whose AI key, contributor code, uploads | Before planning the lesson maker (phase B) | Recommendations in the [proposal](custom-learning-paths-spec.md#choices-to-make). |

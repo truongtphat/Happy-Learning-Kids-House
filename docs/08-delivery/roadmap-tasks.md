@@ -270,3 +270,20 @@ Approved 2026-12-23. 57 lessons for the 2026–2027 school year ([outline](../03
 | M11-04 | Security review | 5 | M11-TA | M | [card](tasks/m11/m11-04-security-review.md) |
 | M11-05 | Milestone review | 6 | M11-04 | M | [card](tasks/m11/m11-05-milestone-review.md) |
 
+## M12: My paths and adult supervision
+Approved 2026-12-23, **on hold until the user says to start** ([plan](m12-plan.md)). Out of scope: making lessons, AI, teachers, sharing.
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M12-00 | Approve the plan and the new texts | 1 | – | U | [card](tasks/m12/m12-00-approve-plan.md) |
+| M12-01 | API: play time per device and days played offline | 2 | M12-00 | M | [card](tasks/m12/m12-01-play-time-api.md) |
+| M12-02 | API: learning paths | 3 | M12-01 | M | [card](tasks/m12/m12-02-paths-api.md) |
+| M12-TA | Gate: play time and paths API | 4 | M12-01, M12-02 | M | [card](tasks/m12/m12-ta-api-tests.md) |
+| M12-03 | Kids refactor: one path screen for islands and paths | 2 | M12-00 | M | [card](tasks/m12/m12-03-shared-path-screen.md) |
+| M12-04 | Kids: time per device, offline days, all new texts | 5 | M12-TA | M | [card](tasks/m12/m12-04-play-time-app.md) |
+| M12-05 | Kids: My path on the map, its screen and lessons | 6 | M12-03, M12-04 | M | [card](tasks/m12/m12-05-my-path.md) |
+| M12-06 | Parent area: make and give paths | 6 | M12-04 | M | [card](tasks/m12/m12-06-path-builder.md) |
+| M12-07 | Parent area: four weeks of time and path progress | 7 | M12-06 | M | [card](tasks/m12/m12-07-supervision-view.md) |
+| M12-TB | Gate: paths and supervision in the app | 8 | M12-05…M12-07 | M | [card](tasks/m12/m12-tb-app-tests.md) |
+| M12-08 | Security and privacy review | 9 | M12-TB | M | [card](tasks/m12/m12-08-security-review.md) |
+| M12-09 | Milestone review | 10 | M12-08 | M | [card](tasks/m12/m12-09-milestone-review.md) |

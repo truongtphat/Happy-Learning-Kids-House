@@ -33,6 +33,7 @@ related:
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 | M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
+| M12 My paths and adult supervision | 📝 plan approved 2026-12-23, **building on hold** until the user says to start ([plan](m12-plan.md)) |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)
@@ -42,12 +43,14 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- **The word to start M12.** The [plan](m12-plan.md) and its texts are approved. Then set M12-01 and M12-03 from `blocked` to `todo`; the branch is `milestone/m12`.
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M12 planned): custom learning paths, phase A, and correct play time over all devices. New rule: children learn under adult supervision, and data about them serves only that and their development. Planning found that time played offline is lost when the date changes; fixed in M12-01 and M12-04.
 - 2026-12-23 (M11 closed): 57 grade 1 lessons are built and their Vietnamese is approved ([outline](../03-content/grade-1-outline.md)); 83 lessons in total. PR #48 and #49 are merged; gate, security review and milestone review passed. The new lessons have no recordings yet (needs the speech account). A database made before needs the migration `AddLevelContentLanguage` and a new catalog import. New levels go at the end of an island, because the importer recognises a level by its position.
 - 2026-12-23 (M10 closed): PR #45 is merged and the redesign (M8–M10) is finished. No build card is open; the next steps are the user's (above). Possible agent work meanwhile: phone access for `run-local`.
 - 2026-12-23 (M10 built): the Studio has its new look, one activity at a time, plain checks and a live preview; gate M10-TA passes completely and the security review has no open finding above low. **For the deployment (M3-11): build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN`, and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`.** Without them the security headers block the API and the preview. Waiting for the user: try-out and merge (M10-09).

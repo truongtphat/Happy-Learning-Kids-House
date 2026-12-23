@@ -2,7 +2,7 @@
 category: product
 title: "Child access spec: an adult opens the app for each child"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 01-product/vision-and-decisions.md
   - 04-architecture/data-model.md
@@ -63,7 +63,7 @@ The daily limit answers "how long today" and opens again tomorrow. The pass answ
 |---|---|
 | Parent or guardian | Create the child, consent, see progress, download, delete, approve a class |
 | Second guardian (invited) | See progress, open the app and renew passes |
-| Teacher | Open the app for their class on class devices and see learning progress. Cannot see the parents' details or delete a child |
+| Teacher | Open the app for their class on class devices and see time and learning progress in that class only, never time at home. Cannot see the parents' details or delete a child |
 
 - **Parents create the child and join a class with a code.** A teacher probably cannot consent for a parent (question for the lawyer).
 - Class devices show the class list; each child enters their picture PIN.
