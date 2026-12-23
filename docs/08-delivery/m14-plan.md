@@ -2,7 +2,7 @@
 category: delivery
 title: "M14 plan: Art corner and learning record"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 01-product/art-corner-spec.md
   - 01-product/learning-record-spec.md
@@ -28,6 +28,14 @@ They share one milestone because both change the same sync and the same parent p
 4. The end of the daily limit [while drawing](../01-product/art-corner-spec.md#time-limit-and-breaks).
 5. The place on the map: the open water at the top right.
 6. The [new texts](#new-texts).
+
+## Checked against M13 (2026-12-24)
+The plan holds; no card, order or approved point changes. To know while building:
+- Every new API address needs a row in `EndpointMatrixTests`, or the build fails (M14-04, M14-05).
+- Staff roles come from the database at each call. Tables that two people may edit get the same row mark as `LessonVersion` (`art_kit`, `coloring_page`).
+- Kids app size before M14: 136 of 150 KB, so the drawing screen must load on demand, as planned.
+- `art-corner` is reserved as a folder under `content/`; no scene can take that name.
+- `e2e:demo` records the demos; add the Art corner there.
 
 ## Order of work
 | Wave | Cards |
