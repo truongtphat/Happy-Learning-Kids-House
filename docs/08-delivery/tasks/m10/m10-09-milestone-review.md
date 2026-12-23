@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-09 Milestone review: redesign finished"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -29,7 +29,7 @@ Close M10 and the redesign.
 
 ## Report
 
-2026-12-23, open: waiting for step 1 (the user's try-out).
+Done 2026-12-23: the user had the Studio running to try and asked to merge; PR #45 is on `main`. All GitHub checks passed. No remarks on the Vietnamese texts were given.
 - README: new editor picture and a new recording from draft to published.
 - Skills updated: `run-local` (author account, own database name, faster start), `i18n-check` (Studio too). `run-local` has no phone access yet: it listens on this computer only.
 - Prototype deleted, redesign plan updated.
