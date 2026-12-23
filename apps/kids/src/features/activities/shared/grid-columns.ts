@@ -5,7 +5,7 @@ import { itemName } from './item-name';
 
 const COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' } as const;
 const TWO_BY_TWO = 'grid-cols-2 @min-[33rem]:grid-cols-4';
-const TWO_BY_TWO_ON_A_CARD = 'grid-cols-2 @min-[54rem]:grid-cols-4';
+const TWO_BY_TWO_ON_A_CARD = 'grid-cols-2 @min-[54rem]:grid-cols-4 sideways-phone:grid-cols-4';
 const STACKED = 'grid-cols-1 @min-[33rem]:grid-cols-3';
 const LONG_LABEL_LENGTH = 9;
 // The longest word that stays on one line in a quarter or a third of the smallest phone.

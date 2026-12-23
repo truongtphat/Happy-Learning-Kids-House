@@ -6,6 +6,10 @@ const SCREENS = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
   { width: 1366, height: 768 },
+  // Phones held sideways.
+  { width: 667, height: 375 },
+  { width: 740, height: 360 },
+  { width: 844, height: 390 },
 ];
 const MIN_TARGET_PX = 56;
 // Linux rounds every letter up to whole pixels. The extra spacing makes a word that only just fits

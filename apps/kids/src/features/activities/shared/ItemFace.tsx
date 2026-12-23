@@ -15,7 +15,7 @@ export type ItemFaceProps = {
 };
 
 const TEXT_SIZES: Record<LabelSize, string> = {
-  normal: 'text-[clamp(1.25rem,4cqw,1.875rem)]',
+  normal: 'text-[clamp(1.25rem,4cqw,1.875rem)] sideways-phone:text-[1.25rem]',
   medium: 'text-[clamp(1.25rem,min(5.5cqw,10cqh),3rem)]',
   large: 'text-[clamp(2rem,min(8cqw,12cqh),4rem)]',
 };

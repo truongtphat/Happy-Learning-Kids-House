@@ -282,7 +282,7 @@ export function LessonRun({
             </button>
           ) : undefined,
           text: (
-            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl">
+            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl sideways-phone:text-2xl">
               {localize(activity.prompt, uiLanguage)}
             </h1>
           ),

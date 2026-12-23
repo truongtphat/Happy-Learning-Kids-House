@@ -23,9 +23,9 @@ describe('gridColumns', () => {
     ).toMatch(narrow);
   });
 
-  it('gives long words two rows on the card of a scene', () => {
+  it('gives long words two rows on the card of a scene, one row on a sideways phone', () => {
     expect(gridColumns(choices('plane', 'robot', 'question', 'sun'), 'en')).toBe(
-      'grid-cols-2 @min-[54rem]:grid-cols-4',
+      'grid-cols-2 @min-[54rem]:grid-cols-4 sideways-phone:grid-cols-4',
     );
   });
 
