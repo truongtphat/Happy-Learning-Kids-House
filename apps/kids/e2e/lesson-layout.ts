@@ -8,8 +8,9 @@ const SCREENS = [
   { width: 1366, height: 768 },
 ];
 const MIN_TARGET_PX = 56;
-// Some systems round every letter up to whole pixels; a word that only just fits must fail here.
-const WIDER_FONT_SPACING = '0.04em';
+// Linux rounds every letter up to whole pixels. The extra spacing makes a word that only just fits
+// fail on every system; elsewhere it is larger, to stand in for that rounding.
+const WIDER_FONT_SPACING = process.platform === 'linux' ? '0.04em' : '0.07em';
 
 /** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
 export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {
