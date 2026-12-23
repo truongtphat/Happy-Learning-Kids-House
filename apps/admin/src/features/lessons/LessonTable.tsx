@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 
 import { LinkButton } from '../../shared/ui/LinkButton';
 import type { LessonGroup } from './filter-lessons';
+import { lessonLinkState } from './lesson-list-address';
 import { latestVersionPath, nextStep, type Viewer } from './lesson-next-step';
 import { pickTitle } from './lesson-title';
 import type { LessonListItem } from './lessons-api';
@@ -66,6 +68,7 @@ export function LessonTable({ group, viewer }: { group: LessonGroup; viewer: Vie
 
 function LessonRow({ lesson, viewer }: { lesson: LessonListItem; viewer: Viewer }) {
   const { t, i18n } = useTranslation();
+  const { search } = useLocation();
   const title = pickTitle(lesson.title, i18n.language);
   const otherLanguage = i18n.language === 'vi' ? 'en' : 'vi';
   const stepLabel = t(`common.${nextStep(lesson, viewer)}`);
@@ -93,7 +96,11 @@ function LessonRow({ lesson, viewer }: { lesson: LessonListItem; viewer: Viewer 
         )}
       </td>
       <td className={`${CELL} text-right max-sm:border-t-0`}>
-        <LinkButton to={latestVersionPath(lesson)} aria-label={`${stepLabel}: ${title}`}>
+        <LinkButton
+          to={latestVersionPath(lesson)}
+          state={lessonLinkState(search)}
+          aria-label={`${stepLabel}: ${title}`}
+        >
           {stepLabel}
         </LinkButton>
       </td>

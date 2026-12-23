@@ -2,7 +2,9 @@ import type { CountObjectsActivity } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
+import { INPUT_CLASSES } from '../../../../shared/ui/input-classes';
 import type { ActivityFormProps } from '../../activity-forms';
+import { ImagePathField } from '../ImagePathField';
 import {
   addNumberChoice,
   clampInteger,
@@ -48,54 +50,63 @@ export function CountObjectsForm({ activity, readOnly, onChange }: CountObjectsF
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <ItemLabelField
+          field="object.label"
           label={t('editor.count.objectLabel')}
           value={object.label}
           readOnly={readOnly}
           onChange={(label) => onChange({ object: { ...object, label } })}
         />
-        <label className="flex flex-col gap-1 text-base">
+        <label className="flex flex-col gap-1">
           {t('editor.choice.symbol')}
           <input
             type="text"
             maxLength={8}
-            className="rounded-md border border-border p-2 text-base"
+            className={INPUT_CLASSES}
             value={object.symbol ?? ''}
             disabled={readOnly}
             onChange={(event) =>
               onChange({ object: { ...object, symbol: event.target.value || undefined } })
             }
           />
-          <span className="text-sm text-ink-soft">{t('editor.choice.symbolHelp')}</span>
+          <span className="text-ink-soft">{t('editor.choice.symbolHelp')}</span>
         </label>
+        <ImagePathField
+          label={t('editor.choice.image')}
+          value={object.image}
+          readOnly={readOnly}
+          onChange={(image) => onChange({ object: { ...object, image } })}
+        />
       </div>
 
-      <label className="flex flex-col gap-1 text-base">
+      <label className="flex flex-col gap-1">
         {t('editor.count.count')}
         <input
           type="number"
           min={MIN_COUNT}
           max={MAX_COUNT}
-          className="w-32 rounded-md border border-border p-2 text-base"
+          data-field="count"
+          className={INPUT_CLASSES}
           value={count}
           disabled={readOnly}
           onChange={(event) => changeCount(event.target.value)}
         />
-        <span className="text-sm text-ink-soft">{t('editor.count.countHelp')}</span>
+        <span className="text-ink-soft">{t('editor.count.countHelp')}</span>
       </label>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="font-heading text-lg">{t('editor.count.choices')}</legend>
+        <legend className="font-heading text-lg font-semibold">{t('editor.count.choices')}</legend>
         {choices.map((value, index) => {
           const number = index + 1;
           return (
             <div key={index} className="flex flex-wrap items-end gap-3">
-              <label className="flex flex-col gap-1 text-base">
+              <label className="flex flex-col gap-1">
                 {t('editor.count.choiceNumber', { number })}
                 <input
                   type="number"
                   min={MIN_CHOICE_NUMBER}
                   max={MAX_CHOICE_NUMBER}
-                  className="w-32 rounded-md border border-border p-2 text-base"
+                  data-field={`choices.${index}`}
+                  className={INPUT_CLASSES}
                   value={value}
                   disabled={readOnly}
                   onChange={(event) => changeChoice(index, event.target.value)}
@@ -103,6 +114,7 @@ export function CountObjectsForm({ activity, readOnly, onChange }: CountObjectsF
               </label>
               {readOnly ? null : (
                 <Button
+                  size="compact"
                   variant="ghost"
                   disabled={choices.length <= MIN_CHOICES}
                   onClick={() => removeChoice(index)}
@@ -116,6 +128,7 @@ export function CountObjectsForm({ activity, readOnly, onChange }: CountObjectsF
         {readOnly ? null : (
           <div>
             <Button
+              size="compact"
               variant="secondary"
               disabled={choices.length >= MAX_CHOICES}
               onClick={() => onChange({ choices: addNumberChoice(choices) })}
@@ -124,9 +137,9 @@ export function CountObjectsForm({ activity, readOnly, onChange }: CountObjectsF
             </Button>
           </div>
         )}
-        <span className="text-sm text-ink-soft">{t('editor.count.choicesHelp')}</span>
+        <span className="text-ink-soft">{t('editor.count.choicesHelp')}</span>
         {countMissingFromChoices ? (
-          <p role="alert" className="text-base text-retry">
+          <p role="alert" className="text-retry">
             {t('editor.count.missingCount', { count })}
           </p>
         ) : null}

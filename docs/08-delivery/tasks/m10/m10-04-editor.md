@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-04 Editor: one activity at a time"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -47,3 +47,11 @@ Editing a lesson no longer means scrolling 16 screens.
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
+
+Done 2026-12-23.
+- One activity at a time, chosen in `ActivityOutline` (column from 1200 px, numbered steps below). `lesson-checks.ts` lists what to fix in plain sentences; each opens and focuses its field, also inside the folded part. The preview column comes with M10-07.
+- **Missing Vietnamese now blocks "Submit for review"** in the Studio. The API still accepts it (the schema has VI optional).
+- Bug fixed: the picture list stored the full storage path, which publishing refuses. It now stores the file name.
+- Bug fixed: when the connection was lost, a save never finished and gave no message. `api-client.ts` now turns it into the "No connection" message on every screen, and a lost connection no longer signs anybody out in the middle of editing.
+- JSON view: admins only, as planned. Back returns to the same search and filter.
+- Existing tests: lookups changed for the new layout; the JSON test signs in as admin; "request changes" now goes through the dialog. 197 Studio tests pass. Checked at 1366, 820 and 375 px in both languages: no overflow.

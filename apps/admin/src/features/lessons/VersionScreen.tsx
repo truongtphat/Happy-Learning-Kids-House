@@ -1,8 +1,9 @@
-import { Button } from '@dreamylearn/ui';
+import { Button, Icon, ToolIcon } from '@dreamylearn/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 
+import { Notice } from '../../shared/ui/Notice';
 import type { LessonDraft } from '../editor/draft-ops';
 import { LessonEditor } from '../editor/LessonEditor';
 import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
@@ -10,18 +11,24 @@ import { openPreview } from '../preview/open-preview';
 import { useSession } from '../session/session';
 import {
   availableActions,
+  canCreateDraft,
   canEditContent,
   type LessonAction,
   type LessonStatus,
 } from './lesson-actions';
-import { useCurrentStaffId, useVersion } from './lesson-hooks';
+import { useCurrentStaffId, useLesson, useVersion } from './lesson-hooks';
+import { readBackTo } from './lesson-list-address';
+import { pickTitle } from './lesson-title';
 import {
+  createDraft,
   isStatus,
+  type LessonDetail,
   type LessonTransitionTarget,
   type LessonVersion,
   saveContent,
   transitionVersion,
 } from './lessons-api';
+import { PublishDialog, SendBackDialog } from './ReviewDialogs';
 import { StatusBadge } from './StatusBadge';
 
 const ACTION_TARGETS: Record<LessonAction, LessonTransitionTarget> = {
@@ -29,6 +36,12 @@ const ACTION_TARGETS: Record<LessonAction, LessonTransitionTarget> = {
   requestChanges: 'draft',
   publish: 'published',
   archive: 'archived',
+};
+
+const DONE_KEYS: Partial<Record<LessonAction, string>> = {
+  submitForReview: 'editor.done.sent',
+  requestChanges: 'editor.done.sentBack',
+  publish: 'editor.done.published',
 };
 
 const ACTION_LABEL_KEYS: Record<LessonAction, string> = {
@@ -46,33 +59,31 @@ export function VersionScreen() {
   const versionNumber = Number(version);
   const [versionState, reloadVersion] = useVersion(lessonId, versionNumber);
   const [staffState] = useCurrentStaffId();
+  const [lessonState, reloadLesson] = useLesson(lessonId);
 
   if (versionState.status === 'loading' || staffState.status === 'loading') {
     return <p role="status">{t('lessons.loading')}</p>;
   }
   if (versionState.status === 'failed') {
-    return (
-      <p role="alert" className="text-retry">
-        {t(versionState.errorKey)}
-      </p>
-    );
+    return <Notice tone="error">{t(versionState.errorKey)}</Notice>;
   }
   if (staffState.status === 'failed') {
-    return (
-      <p role="alert" className="text-retry">
-        {t(staffState.errorKey)}
-      </p>
-    );
+    return <Notice tone="error">{t(staffState.errorKey)}</Notice>;
   }
 
   return (
     <VersionBody
+      key={versionNumber}
       lessonId={lessonId}
       versionNumber={versionNumber}
       version={versionState.data}
       role={role}
       currentStaffId={staffState.data}
-      onChanged={reloadVersion}
+      lesson={lessonState.status === 'ready' ? lessonState.data : undefined}
+      onChanged={() => {
+        reloadVersion();
+        reloadLesson();
+      }}
     />
   );
 }
@@ -83,6 +94,8 @@ interface VersionBodyProps {
   version: LessonVersion;
   role: string;
   currentStaffId: string;
+  /** Only adds the title and whether a newer version exists; the editor works without it. */
+  lesson: LessonDetail | undefined;
   onChanged: () => void;
 }
 
@@ -92,24 +105,23 @@ function VersionBody({
   version,
   role,
   currentStaffId,
+  lesson,
   onChanged,
 }: VersionBodyProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [draft, setDraft] = useState<LessonDraft>(() => version.content as LessonDraft);
   const [savedJson, setSavedJson] = useState(() => JSON.stringify(version.content));
-  const [note, setNote] = useState('');
+  const [openDialog, setOpenDialog] = useState<'publish' | 'requestChanges'>();
   const [errorKey, setErrorKey] = useState<string>();
+  const [doneKey, setDoneKey] = useState<string>();
   const [busy, setBusy] = useState(false);
   const hasUnsavedChanges = JSON.stringify(draft) !== savedJson;
   useUnsavedChangesGuard(hasUnsavedChanges);
 
-  if (!isStatus(version.status)) {
-    return (
-      <p role="alert" className="text-retry">
-        {t('errors.generic')}
-      </p>
-    );
-  }
+  if (!isStatus(version.status)) return <Notice tone="error">{t('errors.generic')}</Notice>;
+
   const status: LessonStatus = version.status;
   const isAuthor = version.authorId === currentStaffId;
   const editable = canEditContent(role, status, isAuthor);
@@ -117,14 +129,24 @@ function VersionBody({
   const actions = availableActions(role, status, isAuthor).filter(
     (action) => action !== 'submitForReview',
   );
+  const isLatest = lesson?.versions.every((other) => Number(other.version) <= versionNumber);
+  const canStartDraft =
+    canCreateDraft(role) && isLatest && (status === 'published' || status === 'archived');
+  const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
 
-  async function run(call: () => Promise<{ ok: true } | { ok: false; errorKey: string }>) {
+  async function run(
+    call: () => Promise<{ ok: true } | { ok: false; errorKey: string }>,
+    successKey?: string,
+  ) {
     setBusy(true);
     setErrorKey(undefined);
+    setDoneKey(undefined);
     const result = await call();
     setBusy(false);
-    if (result.ok) onChanged();
-    else setErrorKey(result.errorKey);
+    if (result.ok) {
+      setDoneKey(successKey);
+      onChanged();
+    } else setErrorKey(result.errorKey);
   }
 
   function saveDraft(nextDraft: LessonDraft) {
@@ -132,82 +154,136 @@ function VersionBody({
       const result = await saveContent(lessonId, versionNumber, nextDraft);
       if (result.ok) setSavedJson(JSON.stringify(nextDraft));
       return result;
-    });
+    }, 'editor.done.saved');
   }
 
-  function transition(action: LessonAction) {
-    const requestNote = action === 'requestChanges' ? note.trim() : undefined;
-    void run(() => transitionVersion(lessonId, versionNumber, ACTION_TARGETS[action], requestNote));
+  function transition(action: LessonAction, note?: string) {
+    setOpenDialog(undefined);
+    void run(
+      () => transitionVersion(lessonId, versionNumber, ACTION_TARGETS[action], note),
+      DONE_KEYS[action],
+    );
   }
+
+  function start(action: LessonAction) {
+    if (action === 'publish' || action === 'requestChanges') setOpenDialog(action);
+    else transition(action);
+  }
+
+  async function startDraft() {
+    setBusy(true);
+    setErrorKey(undefined);
+    const result = await createDraft(lessonId);
+    setBusy(false);
+    if (result.ok) {
+      void navigate(`/lessons/${lessonId}/versions/${result.data.version}`, {
+        state: location.state,
+      });
+    } else setErrorKey(result.errorKey);
+  }
+
+  const versionLabel = t('lessons.versionLabel', { version: versionNumber });
 
   return (
-    <section className="flex flex-col gap-6">
-      <Link className="underline" to={`/lessons/${lessonId}`}>
-        {t('lessons.backToVersions')}
-      </Link>
-      <h1 className="font-heading text-3xl">
-        {t('lessons.versionLabel', { version: versionNumber })}
-      </h1>
-      <StatusBadge status={status} />
-
-      <div>
-        <Button
-          variant="secondary"
-          disabled={!import.meta.env.VITE_KIDS_ORIGIN}
-          onClick={() => openPreview(import.meta.env.VITE_KIDS_ORIGIN ?? '', version.content)}
-        >
-          {t('lessons.previewButton')}
-        </Button>
-      </div>
-
-      {status === 'draft' ? (
-        <LessonEditor
-          draft={draft}
-          onChange={setDraft}
-          onSave={saveDraft}
-          onSubmitForReview={() => transition('submitForReview')}
-          hasUnsavedChanges={hasUnsavedChanges}
-          busy={busy}
-          readOnly={!editable}
-        />
-      ) : (
-        <pre className="overflow-x-auto rounded-md border border-border p-3 text-base">
-          {JSON.stringify(version.content, null, 2)}
-        </pre>
-      )}
-
-      {actions.includes('requestChanges') ? (
-        <label className="flex flex-col gap-2 text-base">
-          {t('lessons.noteLabel')}
-          <textarea
-            className="min-h-24 rounded-md border border-border p-3 text-base"
-            maxLength={2000}
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-          />
-        </label>
-      ) : null}
-
-      {actions.length > 0 ? (
-        <div className="flex flex-wrap gap-3">
-          {actions.map((action) => (
-            <Button
-              key={action}
-              variant={action === 'publish' ? 'primary' : 'secondary'}
-              disabled={busy || (action === 'requestChanges' && note.trim() === '')}
-              onClick={() => transition(action)}
+    <>
+      <LessonEditor
+        draft={draft}
+        onChange={(next) => {
+          setDraft(next);
+          setDoneKey(undefined);
+        }}
+        onSave={saveDraft}
+        onSubmitForReview={() => transition('submitForReview')}
+        hasUnsavedChanges={hasUnsavedChanges}
+        busy={busy}
+        readOnly={!editable}
+        canEditJson={role === 'admin'}
+        heading={
+          <div className="flex min-w-0 flex-1 basis-80 items-center gap-2">
+            <Link
+              to={readBackTo(location.state)}
+              aria-label={t('lessons.backToList')}
+              title={t('lessons.backToList')}
+              className="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-surface-muted focus-visible:outline-3 focus-visible:outline-primary"
             >
-              {t(ACTION_LABEL_KEYS[action])}
+              <Icon name="back" />
+            </Link>
+            <div className="min-w-0">
+              <h1 className="font-heading text-xl leading-tight font-semibold">
+                {lesson ? pickTitle(lesson.title, i18n.language) : versionLabel}
+              </h1>
+              <Link
+                to={`/lessons/${lessonId}`}
+                title={t('lessons.backToVersions')}
+                className="inline-flex min-h-11 items-center underline"
+              >
+                {versionLabel}
+              </Link>
+            </div>
+            <StatusBadge status={status} />
+          </div>
+        }
+        actions={
+          <>
+            <Button
+              size="compact"
+              variant="secondary"
+              icon={<Icon name="play" size={20} />}
+              disabled={!kidsOrigin}
+              onClick={() => openPreview(kidsOrigin, draft)}
+            >
+              {t('lessons.previewButton')}
             </Button>
-          ))}
-        </div>
+            {canStartDraft ? (
+              <Button
+                size="compact"
+                icon={<ToolIcon name="pencil" size={20} />}
+                disabled={busy}
+                onClick={() => void startDraft()}
+              >
+                {t('lessons.newDraft')}
+              </Button>
+            ) : null}
+            {actions.map((action) => (
+              <Button
+                key={action}
+                size="compact"
+                variant={action === 'publish' ? 'primary' : 'secondary'}
+                disabled={busy}
+                onClick={() => start(action)}
+              >
+                {t(ACTION_LABEL_KEYS[action])}
+              </Button>
+            ))}
+          </>
+        }
+        messages={
+          <>
+            {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
+            {doneKey ? <Notice tone="success">{t(doneKey)}</Notice> : null}
+            {status === 'in_review' && actions.length > 0 ? (
+              <p>{t('editor.review.intro')}</p>
+            ) : null}
+            {status === 'draft' && version.reviewNote ? (
+              <Notice tone="warning">
+                {t('editor.done.sentBack')}: {version.reviewNote}
+              </Notice>
+            ) : null}
+          </>
+        }
+      />
+      {openDialog === 'publish' ? (
+        <PublishDialog
+          onConfirm={() => transition('publish')}
+          onCancel={() => setOpenDialog(undefined)}
+        />
       ) : null}
-
-      {errorKey ? (
-        <p role="alert" className="text-retry">
-          {t(errorKey)}
-        </p>
+      {openDialog === 'requestChanges' ? (
+        <SendBackDialog
+          onConfirm={(note) => transition('requestChanges', note)}
+          onCancel={() => setOpenDialog(undefined)}
+        />
       ) : null}
-    </section>
+    </>
   );
 }

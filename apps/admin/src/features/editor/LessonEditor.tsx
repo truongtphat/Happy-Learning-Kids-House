@@ -1,21 +1,24 @@
-import type { Activity, ActivityType } from '@dreamylearn/lesson-schema';
+import type { ActivityType } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
-import { useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { activityAnchorId } from './activity-anchor';
-import { ActivityList } from './ActivityList';
+import { INPUT_CLASSES } from '../../shared/ui/input-classes';
+import { Notice } from '../../shared/ui/Notice';
+import { ActivityEditor } from './ActivityEditor';
+import { ActivityOutline, type EditorSection } from './ActivityOutline';
+import { ChecksPanel } from './ChecksPanel';
 import {
   addActivity,
   type LessonDraft,
   moveActivity,
-  type MoveDirection,
   removeActivity,
   updateActivity,
 } from './draft-ops';
+import { focusField } from './field-focus';
+import type { LessonCheck } from './lesson-checks';
 import { MetadataForm } from './MetadataForm';
 import { useValidationIssues } from './use-validation';
-import { ValidationPanel } from './ValidationPanel';
 
 type EditorView = 'form' | 'json';
 
@@ -27,6 +30,13 @@ interface LessonEditorProps {
   hasUnsavedChanges: boolean;
   busy: boolean;
   readOnly: boolean;
+  canEditJson?: boolean;
+  /** Title and status, at the start of the bar. */
+  heading?: ReactNode;
+  /** More buttons, at the end of the bar. */
+  actions?: ReactNode;
+  /** Messages under the bar. */
+  messages?: ReactNode;
 }
 
 function isPlainObject(value: unknown): value is LessonDraft {
@@ -41,20 +51,37 @@ export function LessonEditor({
   hasUnsavedChanges,
   busy,
   readOnly,
+  canEditJson = false,
+  heading,
+  actions,
+  messages,
 }: LessonEditorProps) {
   const { t } = useTranslation();
-  const issues = useValidationIssues(draft);
+  const checks = useValidationIssues(draft);
+  const formRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<EditorView>('form');
-  const [jsonText, setJsonText] = useState(() => JSON.stringify(draft, null, 2));
+  const [section, setSection] = useState<EditorSection>('details');
+  const [checkToOpen, setCheckToOpen] = useState<LessonCheck>();
+  const [jsonText, setJsonText] = useState('');
   const [jsonErrorKey, setJsonErrorKey] = useState<string>();
 
+  const activities = draft.activities ?? [];
+  const activityIndex =
+    section === 'details'
+      ? -1
+      : activities.findIndex((activity) => activity.id === section.activityId);
+  const activity = activities[activityIndex];
   const submitBlockedKey =
-    issues.length > 0
+    checks.length > 0
       ? 'editor.submitBlocked'
       : hasUnsavedChanges
         ? 'editor.submitUnsaved'
         : undefined;
-  const saveDisabled = busy || jsonErrorKey !== undefined;
+
+  // Runs after the chosen form is on the screen.
+  useEffect(() => {
+    if (checkToOpen && formRef.current) focusField(formRef.current, checkToOpen.field);
+  }, [checkToOpen]);
 
   function switchView(next: EditorView) {
     if (next === 'form' && jsonErrorKey) return;
@@ -78,75 +105,121 @@ export function LessonEditor({
     }
   }
 
-  function goToActivity(activityIndex: number) {
-    const activity = draft.activities?.[activityIndex];
-    if (!activity) return;
-    const element = document.getElementById(activityAnchorId(activity.id));
-    element?.scrollIntoView({ block: 'center' });
-    element?.focus();
+  function openCheck(check: LessonCheck) {
+    const target = activities[check.activityIndex ?? -1];
+    setSection(target ? { activityId: target.id } : 'details');
+    // A new object each time, so the same check can be opened twice.
+    setCheckToOpen({ ...check });
   }
 
-  const activities = draft.activities ?? [];
+  function add(type: ActivityType) {
+    const next = addActivity(draft, type);
+    const added = next.activities?.at(-1);
+    onChange(next);
+    if (added) setSection({ activityId: added.id });
+  }
+
+  function remove(activityId: string) {
+    const neighbor = activities[activityIndex + 1] ?? activities[activityIndex - 1];
+    onChange(removeActivity(draft, activityId));
+    setSection(neighbor ? { activityId: neighbor.id } : 'details');
+  }
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex justify-end">
-        <Button variant="ghost" onClick={() => switchView(view === 'form' ? 'json' : 'form')}>
-          {view === 'form' ? t('editor.views.json') : t('editor.views.form')}
-        </Button>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        {heading}
+        {canEditJson ? (
+          <Button
+            size="compact"
+            variant="ghost"
+            onClick={() => switchView(view === 'form' ? 'json' : 'form')}
+          >
+            {view === 'form' ? t('editor.views.json') : t('editor.views.form')}
+          </Button>
+        ) : null}
+        {readOnly ? null : (
+          <>
+            <p role="status" className="text-ink-soft">
+              {hasUnsavedChanges
+                ? t('editor.state.unsaved')
+                : checks.length > 0
+                  ? t('editor.state.saved')
+                  : t('editor.state.ready')}
+            </p>
+            <Button
+              size="compact"
+              variant="secondary"
+              onClick={() => onSave(draft)}
+              disabled={busy || jsonErrorKey !== undefined}
+            >
+              {t('lessons.saveDraft')}
+            </Button>
+            <Button
+              size="compact"
+              onClick={onSubmitForReview}
+              disabled={busy || submitBlockedKey !== undefined}
+              title={submitBlockedKey ? t(submitBlockedKey) : undefined}
+            >
+              {t('lessons.actions.submitForReview')}
+            </Button>
+          </>
+        )}
+        {actions}
       </div>
+      {messages}
+      {jsonErrorKey ? <Notice tone="error">{t(jsonErrorKey)}</Notice> : null}
 
       {view === 'json' ? (
-        <label className="flex flex-col gap-2 text-base">
-          {t('lessons.contentLabel')}
-          <textarea
-            className="min-h-64 rounded-md border border-border p-3 font-mono text-base"
-            value={jsonText}
-            disabled={readOnly}
-            onChange={(event) => handleJsonChange(event.target.value)}
-          />
-        </label>
-      ) : (
         <>
-          <MetadataForm draft={draft} onChange={onChange} readOnly={readOnly} />
-          <ActivityList
-            activities={activities}
-            readOnly={readOnly}
-            onAdd={(type: ActivityType) => onChange(addActivity(draft, type))}
-            onMove={(activityId: string, direction: MoveDirection) =>
-              onChange(moveActivity(draft, activityId, direction))
-            }
-            onRemove={(activityId: string) => onChange(removeActivity(draft, activityId))}
-            onUpdate={(activityId: string, patch: Partial<Activity>) =>
-              onChange(updateActivity(draft, activityId, patch))
-            }
-          />
+          <ChecksPanel checks={checks} />
+          <label className="flex flex-col gap-2">
+            {t('lessons.contentLabel')}
+            <textarea
+              className={`${INPUT_CLASSES} min-h-[60dvh] font-mono`}
+              value={jsonText}
+              disabled={readOnly}
+              onChange={(event) => handleJsonChange(event.target.value)}
+            />
+          </label>
         </>
-      )}
-
-      {jsonErrorKey ? (
-        <p role="alert" className="text-retry">
-          {t(jsonErrorKey)}
-        </p>
-      ) : null}
-
-      <ValidationPanel issues={issues} onGoTo={view === 'form' ? goToActivity : undefined} />
-
-      {readOnly ? null : (
-        <div className="flex flex-wrap gap-3">
-          <Button onClick={() => onSave(draft)} disabled={saveDisabled}>
-            {t('lessons.saveDraft')}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={onSubmitForReview}
-            disabled={busy || submitBlockedKey !== undefined}
-            title={submitBlockedKey ? t(submitBlockedKey) : undefined}
-          >
-            {t('lessons.actions.submitForReview')}
-          </Button>
+      ) : (
+        <div className="grid items-start gap-5 min-[1200px]:grid-cols-[13rem_minmax(0,1fr)]">
+          <div className="min-[1200px]:sticky min-[1200px]:top-4 min-[1200px]:max-h-[calc(100dvh-2rem)] min-[1200px]:overflow-y-auto">
+            <ActivityOutline
+              activities={activities}
+              checks={checks}
+              section={section}
+              readOnly={readOnly}
+              onSelect={setSection}
+              onAdd={add}
+            />
+          </div>
+          <div className="flex min-w-0 flex-col gap-4">
+            <ChecksPanel checks={checks} onOpen={openCheck} />
+            <div
+              ref={formRef}
+              tabIndex={-1}
+              className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-card p-5"
+            >
+              {activity ? (
+                <ActivityEditor
+                  key={activity.id}
+                  activity={activity}
+                  index={activityIndex}
+                  count={activities.length}
+                  readOnly={readOnly}
+                  onMove={(direction) => onChange(moveActivity(draft, activity.id, direction))}
+                  onRemove={() => remove(activity.id)}
+                  onUpdate={(patch) => onChange(updateActivity(draft, activity.id, patch))}
+                />
+              ) : (
+                <MetadataForm draft={draft} onChange={onChange} readOnly={readOnly} />
+              )}
+            </div>
+          </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }

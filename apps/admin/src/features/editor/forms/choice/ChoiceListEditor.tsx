@@ -3,6 +3,7 @@ import { Button } from '@dreamylearn/ui';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { INPUT_CLASSES } from '../../../../shared/ui/input-classes';
 import { ImagePathField } from '../ImagePathField';
 import { addChoice, MAX_CHOICES, MIN_CHOICES, removeChoice, setCorrect } from './choice-ops';
 import { ItemLabelField } from './ItemLabelField';
@@ -23,56 +24,18 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
 
   return (
     <div className="flex flex-col gap-4">
-      <h4 className="font-heading text-lg">{t('editor.choice.heading')}</h4>
+      <h3 className="font-heading text-lg font-semibold">{t('editor.sections.answers')}</h3>
       {choices.map((choice, index) => {
         const number = index + 1;
         return (
           <fieldset
             key={choice.id}
-            className="flex flex-col gap-3 rounded-md border border-border p-3"
+            className={`flex flex-col gap-3 rounded-2xl border p-4 ${choice.correct ? 'border-success bg-success-soft' : 'border-border'}`}
           >
-            <legend className="px-1 text-base font-semibold">
+            <legend className="px-1 font-bold">
               {t('editor.choice.choiceNumber', { number })}
             </legend>
-            <span className="text-sm text-ink-soft">
-              {t('editor.choice.idLabel', { id: choice.id })}
-            </span>
-            <ItemLabelField
-              label={t('editor.choice.labelField', { number })}
-              value={choice.label}
-              readOnly={readOnly}
-              onChange={(label) => updateChoice(choice.id, { label })}
-            />
-            <label className="flex flex-col gap-1 text-base">
-              {t('editor.choice.symbol')}
-              <input
-                type="text"
-                maxLength={8}
-                className="rounded-md border border-border p-2 text-base"
-                value={choice.symbol ?? ''}
-                disabled={readOnly}
-                onChange={(event) =>
-                  updateChoice(choice.id, { symbol: event.target.value || undefined })
-                }
-              />
-              <span className="text-sm text-ink-soft">{t('editor.choice.symbolHelp')}</span>
-            </label>
-            <ImagePathField
-              label={t('editor.choice.image')}
-              value={choice.image}
-              readOnly={readOnly}
-              onChange={(image) => updateChoice(choice.id, { image })}
-            />
-            <label className="flex items-center gap-2 text-base">
-              <input
-                type="checkbox"
-                checked={choice.hideLabel === true}
-                disabled={readOnly}
-                onChange={(event) => updateChoice(choice.id, { hideLabel: event.target.checked })}
-              />
-              {t('editor.choice.hideLabel')}
-            </label>
-            <label className="flex items-center gap-2 text-base">
+            <label className="flex min-h-11 items-center gap-2">
               <input
                 type="radio"
                 name={correctGroupName}
@@ -82,9 +45,46 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
               />
               {t('editor.choice.correct')}
             </label>
+            <ItemLabelField
+              field={`choices.${index}.label`}
+              label={t('editor.choice.labelField', { number })}
+              value={choice.label}
+              readOnly={readOnly}
+              onChange={(label) => updateChoice(choice.id, { label })}
+            />
+            <label className="flex flex-col gap-1">
+              {t('editor.choice.symbol')}
+              <input
+                type="text"
+                maxLength={8}
+                className={INPUT_CLASSES}
+                value={choice.symbol ?? ''}
+                disabled={readOnly}
+                onChange={(event) =>
+                  updateChoice(choice.id, { symbol: event.target.value || undefined })
+                }
+              />
+              <span className="text-ink-soft">{t('editor.choice.symbolHelp')}</span>
+            </label>
+            <ImagePathField
+              label={t('editor.choice.image')}
+              value={choice.image}
+              readOnly={readOnly}
+              onChange={(image) => updateChoice(choice.id, { image })}
+            />
+            <label className="flex min-h-11 items-center gap-2">
+              <input
+                type="checkbox"
+                checked={choice.hideLabel === true}
+                disabled={readOnly}
+                onChange={(event) => updateChoice(choice.id, { hideLabel: event.target.checked })}
+              />
+              {t('editor.choice.hideLabel')}
+            </label>
             {readOnly ? null : (
               <div>
                 <Button
+                  size="compact"
                   variant="ghost"
                   disabled={choices.length <= MIN_CHOICES}
                   onClick={() => onChange(removeChoice(choices, choice.id))}
@@ -99,13 +99,14 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
       {readOnly ? null : (
         <div className="flex flex-wrap items-center gap-3">
           <Button
+            size="compact"
             variant="secondary"
             disabled={choices.length >= MAX_CHOICES}
             onClick={() => onChange(addChoice(choices))}
           >
             {t('editor.choice.add')}
           </Button>
-          <span className="text-sm text-ink-soft">{t('editor.choice.limitHelp')}</span>
+          <span className="text-ink-soft">{t('editor.choice.limitHelp')}</span>
         </div>
       )}
     </div>

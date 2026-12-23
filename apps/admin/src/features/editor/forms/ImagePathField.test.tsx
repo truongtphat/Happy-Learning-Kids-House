@@ -3,11 +3,12 @@ import '../../../shared/i18n/i18n';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { listMedia, type MediaAsset } from '../../media/media-api';
+import { getMediaFile, listMedia, type MediaAsset } from '../../media/media-api';
 import { ImagePathField, type ImagePathFieldProps } from './ImagePathField';
 
 vi.mock('../../media/media-api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../media/media-api')>()),
+  getMediaFile: vi.fn(),
   listMedia: vi.fn(),
 }));
 
@@ -49,6 +50,7 @@ function renderField(overrides: Partial<ImagePathFieldProps> = {}) {
 describe('ImagePathField', () => {
   beforeEach(() => {
     vi.mocked(listMedia).mockReset();
+    vi.mocked(getMediaFile).mockResolvedValue({ ok: false, errorKey: 'errors.generic' });
   });
 
   it('shows uploaded images as options', async () => {
@@ -68,6 +70,18 @@ describe('ImagePathField', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'cat-1.webp' } });
 
     expect(onChange).toHaveBeenCalledWith('cat-1.webp');
+  });
+
+  it('shows names and stores only the file name, which is what publishing accepts', async () => {
+    const stored = { ...IMAGE_ASSETS[0]!, name: 'Red apple', r2Key: 'media/image/123.png' };
+    vi.mocked(listMedia).mockResolvedValue({ ok: true, data: [stored] });
+    const { onChange } = renderField({ value: 'not-uploaded.webp' });
+
+    await screen.findByRole('option', { name: 'Red apple' });
+    expect(screen.getByRole('combobox')).toHaveValue('not-uploaded.webp');
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '123.png' } });
+
+    expect(onChange).toHaveBeenCalledWith('123.png');
   });
 
   it('choosing none clears the value', async () => {

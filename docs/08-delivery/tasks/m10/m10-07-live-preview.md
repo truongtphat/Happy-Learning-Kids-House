@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-07 Live preview inside the editor"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
