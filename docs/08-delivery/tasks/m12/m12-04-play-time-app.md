@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-04 Kids: count time per device, keep offline days, all new texts"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -54,3 +54,8 @@ No minute gets lost, and the daily limit counts all of the child's devices.
 A counter or warning shown to the child.
 
 ## Report
+
+Done 2026-12-23. The tests of the four changed features pass (68); typecheck, lint and format are clean.
+
+- One text more than the approved list: the button "Leave" / "Thoát" of the question "Leave without saving?" (`paths.leave`).
+- Edit, Delete, Save and Cancel reuse the texts of the Children tab.

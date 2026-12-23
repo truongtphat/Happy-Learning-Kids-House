@@ -22,7 +22,9 @@
     "loadError": "Chưa mở được bản đồ. Mình thử lại nhé.",
     "nextUp": "Tiếp theo",
     "soonMessage": "Nunu vẫn đang xây hòn đảo này!",
-    "stickers": "Hình dán"
+    "stickers": "Hình dán",
+    "myPath": "Hành trình của con",
+    "pathFinished": "Con đã học xong tất cả các bài ở đây!"
   },
   "islands": {
     "language": "Ngôn ngữ",
@@ -82,7 +84,8 @@
     "continue": "Về đảo",
     "nunuLabel": "Nunu đang vỗ tay",
     "nextLesson": "Bài tiếp theo",
-    "newSticker": "Hình dán mới!"
+    "newSticker": "Hình dán mới!",
+    "continuePath": "Về hành trình của con"
   },
   "break": {
     "title": "Mình cùng nghỉ mắt nhé!",
@@ -194,6 +197,7 @@
   },
   "parentTabs": {
     "children": "Các bé",
+    "paths": "Lộ trình",
     "progress": "Tiến độ",
     "settings": "Cài đặt",
     "pickChild": "Bé",
@@ -213,7 +217,44 @@
     "skillsEmpty": "Kỹ năng sẽ hiện ở đây sau vài bài học đầu tiên.",
     "recent": "Bài học gần đây",
     "recentEmpty": "Chưa hoàn thành bài nào.",
-    "recentStars": "{{count}} trên 3 sao"
+    "recentStars": "{{count}} trên 3 sao",
+    "last4Weeks": "4 tuần gần đây",
+    "days_one": "{{count}} ngày",
+    "days_other": "{{count}} ngày",
+    "timeNote": "Thời gian dùng DreamyLearn trên mọi thiết bị, tính đến lần kết nối gần nhất."
+  },
+  "paths": {
+    "title": "Lộ trình học",
+    "intro": "Chọn bài học và sắp xếp thứ tự. Bé sẽ thấy các bài này ở chiếc thuyền nhỏ trên bản đồ.",
+    "empty": "Chưa có lộ trình nào.",
+    "new": "Tạo lộ trình",
+    "name": "Tên lộ trình",
+    "nameHelp": "Bé sẽ thấy tên này. Vui lòng không ghi họ tên đầy đủ hay địa chỉ.",
+    "inPath": "Trong lộ trình",
+    "count_one": "{{count}} bài",
+    "count_other": "{{count}} bài",
+    "find": "Tìm bài học",
+    "allSubjects": "Tất cả các môn",
+    "noMatch": "Không tìm thấy bài học nào.",
+    "add": "Thêm",
+    "added": "Đã thêm",
+    "moveUp": "Đưa lên",
+    "moveDown": "Đưa xuống",
+    "remove": "Bỏ ra",
+    "moved": "{{lesson}} hiện ở vị trí {{position}}.",
+    "lessonLimit": "Mỗi lộ trình có tối đa 30 bài.",
+    "limit": "Bạn có thể tạo tối đa 20 lộ trình.",
+    "mixHint": "Các bài ở đây đều thuộc một môn. Xen kẽ nhiều môn sẽ giúp bé học hứng thú hơn.",
+    "lessonsGone": "Một số bài không còn nữa và đã được bỏ ra.",
+    "giveTitle": "Lộ trình này dành cho bé nào?",
+    "replace": "{{nickname}} đang học “{{name}}”. Lộ trình này sẽ thay thế.",
+    "deleteQuestion": "Xóa “{{name}}”? Bé vẫn giữ tất cả các ngôi sao.",
+    "leaveQuestion": "Thoát mà không lưu?",
+    "leave": "Thoát",
+    "errors": {
+      "invalid_path_title": "Vui lòng nhập tên tối đa 40 ký tự, không có đường dẫn.",
+      "save": "Chưa lưu được lộ trình. Vui lòng thử lại."
+    }
   },
   "rewards": {
     "title": "Hình dán của con",
@@ -321,7 +362,7 @@
     "title": "Cài đặt",
     "language": "Ngôn ngữ ứng dụng",
     "timeLimit": "Thời gian chơi mỗi ngày",
-    "timeLimitHelp": "Nunu sẽ chúc ngủ ngon sau khoảng thời gian này. Bé có thể hoàn thành bài đang học trước. Thời gian được tính riêng trên từng thiết bị của bé.",
+    "timeLimitHelp": "Nunu sẽ chúc bé ngủ ngon sau khoảng thời gian này. Bé vẫn có thể học xong bài đang làm. Thời gian được tính chung trên mọi thiết bị của bé.",
     "timeLimitOff": "Không giới hạn",
     "timeLimitMinutes": "{{count}} phút",
     "saved": "Đã lưu.",

@@ -2,8 +2,9 @@ import type { ApiClient, components } from '@dreamylearn/api-client';
 
 import { getApiClient } from '../../shared/api/api-client';
 import { readProblemCodes } from '../../shared/api/problem';
+import { toLocalDate } from '../../shared/date/local-date';
 import { applyServerAccess, getLinkedChildId, getPendingRenewals } from '../access/access-store';
-import { loadDailyPlay } from '../daily-play';
+import { loadPlayDays, removeSentDays } from '../daily-play';
 import { getSessionState, restore } from '../parent/session';
 import { getAccessToken, getAccountId } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
@@ -18,6 +19,7 @@ import {
 } from '../progress/progress-store';
 import { LOCAL_CHILD_ID, type ProgressEvent } from '../progress/progress-types';
 import { saveEarnedRewards } from '../rewards';
+import { savePlayedElsewhere } from '../time-limit';
 import { mergeServerProgress } from './merge-server-progress';
 import { buildSyncRequest, type SyncRequest } from './sync-request';
 
@@ -96,15 +98,19 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     const isPull = batch.length === 0;
     if (isPull && sentEvents) return 'synced';
 
-    const playDay = todaysPlayDay(childId, deps.now());
+    const today = toLocalDate(deps.now());
+    const playDays = loadPlayDays(childId);
     const renewals = (await getPendingRenewals(childId)).slice(0, RENEWALS_PER_REQUEST);
-    const request = buildSyncRequest(childId, since, batch, playDay, renewals);
+    const request = buildSyncRequest(childId, since, batch, { ...playDays, today }, renewals);
     const result =
       path === '/sync' ? await sendBatch(deps, request) : await sendFromLinkedDevice(deps, request);
     if (result.kind === 'childMissing') await leaveMissingChild(childId, path);
     if (result.kind !== 'ok') return result.kind;
 
     await applySyncResponse(deps, childId, batch, result.data);
+    removeSentDays(childId, playDays.days, today);
+    const { date, seconds } = result.data.playedElsewhere;
+    savePlayedElsewhere(childId, { date, seconds: Number(seconds) });
     await applyServerAccess(childId, result.data.access, renewals);
     since = result.data.cursor;
     if (isPull) return 'synced';
@@ -123,11 +129,6 @@ async function leaveMissingChild(childId: string, path: SyncPath): Promise<void>
   const owner = await getSetting(`syncOwner:${childId}`);
   if (accountId !== undefined && owner === accountId) await clearChildLocalData(childId);
   else await setActiveChildId(LOCAL_CHILD_ID);
-}
-
-function todaysPlayDay(childId: string, now: Date): SyncRequest['playDay'] {
-  const { date, seconds } = loadDailyPlay(childId, now);
-  return seconds === 0 ? undefined : { date, seconds };
 }
 
 // The access token lives in memory, so after a restart the session comes back from its cookie.

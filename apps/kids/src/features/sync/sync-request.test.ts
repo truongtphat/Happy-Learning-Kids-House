@@ -14,9 +14,11 @@ const event: ProgressEvent = {
   syncedAt: undefined,
 };
 
+const PLAY_TIME = { sourceId: 'source-1', today: '2026-12-17', days: [] };
+
 describe('buildSyncRequest', () => {
   it('mapsEventsWithoutLocalFields', () => {
-    const request = buildSyncRequest('child-1', null, [event]);
+    const request = buildSyncRequest('child-1', null, [event], PLAY_TIME);
 
     expect(request.childId).toBe('child-1');
     expect(request.since).toBeNull();
@@ -35,15 +37,7 @@ describe('buildSyncRequest', () => {
     expect(request.events?.[0]).not.toHaveProperty('syncedAt');
   });
 
-  it('includesPlayDayWhenGiven', () => {
-    const request = buildSyncRequest('child-1', null, [], { date: '2026-12-17', seconds: 90 });
-
-    expect(request).toHaveProperty('playDay', { date: '2026-12-17', seconds: 90 });
-  });
-
-  it('omitsPlayDayWhenAbsent', () => {
-    const request = buildSyncRequest('child-1', null, [event]);
-
-    expect(request).not.toHaveProperty('playDay');
+  it('always tells the date of this device, also without play time', () => {
+    expect(buildSyncRequest('child-1', null, [], PLAY_TIME)).toHaveProperty('playTime', PLAY_TIME);
   });
 });

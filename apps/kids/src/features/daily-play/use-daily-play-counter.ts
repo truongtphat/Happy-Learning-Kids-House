@@ -3,8 +3,7 @@ import { useEffect, useRef } from 'react';
 import { TICK_SECONDS } from '../eye-health/play-time';
 import { getActiveChildId } from '../progress/active-child';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
-import { addDailySeconds } from './daily-play';
-import { loadDailyPlay, saveDailyPlay } from './daily-play-storage';
+import { countPlaySeconds } from './daily-play-storage';
 
 export function useDailyPlayCounter(): void {
   const busyRef = useRef(false);
@@ -26,5 +25,5 @@ export function useDailyPlayCounter(): void {
 async function countTick(): Promise<void> {
   const childId = await getActiveChildId();
   if (childId === LOCAL_CHILD_ID) return;
-  saveDailyPlay(childId, addDailySeconds(loadDailyPlay(childId), TICK_SECONDS));
+  countPlaySeconds(childId, TICK_SECONDS);
 }

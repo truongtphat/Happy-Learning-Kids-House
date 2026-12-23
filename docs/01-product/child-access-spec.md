@@ -41,7 +41,7 @@ related:
 - The adult can also renew or end a pass from their own device; the child's device picks it up when it is online.
 
 ### With the daily time limit
-The daily limit answers "how long today" and opens again tomorrow. The pass answers "until what date" and waits for an adult. Both can be on; whichever ends first applies. The daily limit reaches every device of the child at its next sync. Play time is counted on each device, so a child with two devices can play that long on each.
+The daily limit answers "how long today" and opens again tomorrow. The pass answers "until what date" and waits for an adult. Both can be on; whichever ends first applies. The daily limit reaches every device of the child at its next sync. Play time on all of the child's devices is added up. A device without internet uses its own time plus the last total it knew.
 
 ### Offline rules
 - Linking a device needs internet once. After that, play never waits for the network ([rule](../../AGENTS.md)).

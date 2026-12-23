@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TICK_SECONDS } from '../eye-health/play-time';
-import { loadDailyPlay } from './daily-play-storage';
+import { secondsPlayedToday } from './daily-play-storage';
 import { useDailyPlayCounter } from './use-daily-play-counter';
 
 vi.mock('../progress/active-child', () => ({
@@ -26,6 +26,6 @@ describe('useDailyPlayCounter', () => {
       await vi.advanceTimersByTimeAsync(TICK_SECONDS * 1000);
     });
 
-    expect(loadDailyPlay('child-1').seconds).toBe(TICK_SECONDS);
+    expect(secondsPlayedToday('child-1')).toBe(TICK_SECONDS);
   });
 });

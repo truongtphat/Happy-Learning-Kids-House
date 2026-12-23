@@ -56,6 +56,8 @@ describe('clearAccountLocalData', () => {
       { key: 'activeChildId', value: 'child-1' },
     ]);
     localStorage.setItem('dreamylearn.dailyPlay.child-1', '{}');
+    localStorage.setItem('dreamylearn.playDays.child-1', '{}');
+    localStorage.setItem('dreamylearn.playedElsewhere.child-1', '{}');
     localStorage.setItem('dreamylearn.timeLimit.child-1', '30');
     localStorage.setItem(`dreamylearn.dailyPlay.${LOCAL_CHILD_ID}`, '{}');
     localStorage.setItem('dreamylearn.language', 'vi');
@@ -64,6 +66,8 @@ describe('clearAccountLocalData', () => {
 
     expect(await db.settings.toArray()).toEqual([{ key: 'activeChildId', value: LOCAL_CHILD_ID }]);
     expect(localStorage.getItem('dreamylearn.dailyPlay.child-1')).toBeNull();
+    expect(localStorage.getItem('dreamylearn.playDays.child-1')).toBeNull();
+    expect(localStorage.getItem('dreamylearn.playedElsewhere.child-1')).toBeNull();
     expect(localStorage.getItem('dreamylearn.timeLimit.child-1')).toBeNull();
     expect(localStorage.getItem(`dreamylearn.dailyPlay.${LOCAL_CHILD_ID}`)).not.toBeNull();
     expect(localStorage.getItem('dreamylearn.language')).toBe('vi');

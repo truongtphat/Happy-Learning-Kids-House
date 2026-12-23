@@ -22,7 +22,9 @@
     "loadError": "We couldn't open the map. Let's try again.",
     "nextUp": "Next",
     "soonMessage": "Nunu is still building this island!",
-    "stickers": "Stickers"
+    "stickers": "Stickers",
+    "myPath": "My path",
+    "pathFinished": "You finished every lesson here!"
   },
   "islands": {
     "language": "Language",
@@ -82,7 +84,8 @@
     "continue": "Back to the island",
     "nunuLabel": "Nunu is clapping",
     "nextLesson": "Next lesson",
-    "newSticker": "New sticker!"
+    "newSticker": "New sticker!",
+    "continuePath": "Back to my path"
   },
   "break": {
     "title": "Let's rest our eyes!",
@@ -194,6 +197,7 @@
   },
   "parentTabs": {
     "children": "Children",
+    "paths": "Paths",
     "progress": "Progress",
     "settings": "Settings",
     "pickChild": "Child",
@@ -213,7 +217,44 @@
     "skillsEmpty": "Skills show up here after the first lessons.",
     "recent": "Latest lessons",
     "recentEmpty": "No lessons finished yet.",
-    "recentStars": "{{count}} of 3 stars"
+    "recentStars": "{{count}} of 3 stars",
+    "last4Weeks": "Last 4 weeks",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "timeNote": "Time in DreamyLearn on all devices, as of their last connection."
+  },
+  "paths": {
+    "title": "Learning paths",
+    "intro": "Choose lessons and put them in order. Your child finds them at the little boat on the map.",
+    "empty": "No paths yet.",
+    "new": "New path",
+    "name": "Name",
+    "nameHelp": "Your child sees this name. Please leave out full names and addresses.",
+    "inPath": "In this path",
+    "count_one": "{{count}} lesson",
+    "count_other": "{{count}} lessons",
+    "find": "Find a lesson",
+    "allSubjects": "All subjects",
+    "noMatch": "No lesson found.",
+    "add": "Add",
+    "added": "Added",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "moved": "{{lesson}} is now number {{position}}.",
+    "lessonLimit": "A path can have up to 30 lessons.",
+    "limit": "You can have up to 20 paths.",
+    "mixHint": "All lessons here are from one subject. A mix keeps learning fresh.",
+    "lessonsGone": "Some lessons are no longer available and were taken out.",
+    "giveTitle": "Who is this path for?",
+    "replace": "{{nickname}} now has “{{name}}”. This path will replace it.",
+    "deleteQuestion": "Delete “{{name}}”? Your child keeps all stars.",
+    "leaveQuestion": "Leave without saving?",
+    "leave": "Leave",
+    "errors": {
+      "invalid_path_title": "Please enter a name of up to 40 characters, without links.",
+      "save": "We couldn't save the path. Please try again."
+    }
   },
   "rewards": {
     "title": "My stickers",
@@ -321,7 +362,7 @@
     "title": "Settings",
     "language": "App language",
     "timeLimit": "Daily play time",
-    "timeLimitHelp": "Nunu says goodnight after this much play. A lesson in progress can be finished first. It counts on each device your child uses.",
+    "timeLimitHelp": "Nunu says goodnight after this much play. A lesson in progress can be finished first. It counts all of your child's devices together.",
     "timeLimitOff": "No limit",
     "timeLimitMinutes": "{{count}} minutes",
     "saved": "Saved.",
