@@ -15,6 +15,7 @@
     "@dreamylearn/api-client": "workspace:*",
     "@dreamylearn/lesson-schema": "workspace:*",
     "@dreamylearn/ui": "workspace:*",
+    "@fontsource/baloo-2": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
     "i18next": "^27.2.13",
     "react": "^19.3.1",

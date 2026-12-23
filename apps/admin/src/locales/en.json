@@ -7,12 +7,12 @@
   "nav": {
     "title": "DreamyLearn Studio",
     "lessons": "Lessons",
-    "dashboard": "Dashboard",
     "signOut": "Sign out",
     "switchLanguage": "Tiếng Việt",
     "loading": "Loading…",
     "voices": "Voices",
-    "media": "Media library"
+    "media": "Media library",
+    "home": "Home"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -82,7 +82,9 @@
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
       "versionConflict": "Someone else created a version at the same time. Reload and try again."
-    }
+    },
+    "search": "Find a lesson",
+    "noMatch": "No lesson matches. Try another word or status."
   },
   "editor": {
     "image": {
@@ -199,6 +201,41 @@
       "remove": "Remove item {{number}}",
       "add": "Add item",
       "limitHelp": "Use 3 to 5 items."
+    },
+    "state": {
+      "ready": "Ready for review",
+      "problems_one": "{{count}} thing to fix",
+      "problems_other": "{{count}} things to fix",
+      "saved": "Saved",
+      "unsaved": "Unsaved changes"
+    },
+    "preview": {
+      "title": "Live preview",
+      "language": "Playing in",
+      "again": "Play again",
+      "failed": "The preview could not be opened."
+    },
+    "checks": {
+      "viMissing": "{{field}}: Vietnamese is missing",
+      "enMissing": "{{field}}: English is missing",
+      "missingCount": "The answers must include {{count}}",
+      "oneCorrect": "Pick one correct answer"
+    },
+    "sections": {
+      "feedback": "Hint and feedback",
+      "answers": "Answers"
+    },
+    "done": {
+      "saved": "Draft saved",
+      "sent": "Sent for review",
+      "published": "Published",
+      "sentBack": "Sent back to the author"
+    },
+    "review": {
+      "publishTitle": "Publish this lesson?",
+      "publishText": "Children get it the next time their device is online.",
+      "noteTitle": "What should the author change?",
+      "intro": "You are reviewing. Play it on the right, then decide."
     }
   },
   "voices": {
@@ -273,7 +310,29 @@
       "file": "File",
       "limit": "Maximum size: {{limit}}.",
       "submit": "Upload",
-      "submitting": "Uploading…"
-    }
+      "submitting": "Uploading…",
+      "drop": "Drop pictures or audio here",
+      "choose": "Choose files",
+      "name": "Picture name"
+    },
+    "search": "Find a picture"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "send": "Send",
+    "review": "Review",
+    "continue": "Continue",
+    "open": "Open",
+    "edit": "Edit",
+    "all": "All",
+    "listen": "Listen",
+    "clearFilters": "Clear filters"
+  },
+  "home": {
+    "title": "What needs you",
+    "waiting": "Waiting for your review",
+    "drafts": "Drafts to finish",
+    "coverage": "Live lessons by island",
+    "nothing": "Nothing is waiting for you."
   }
 }

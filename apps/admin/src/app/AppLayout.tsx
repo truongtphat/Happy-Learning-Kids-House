@@ -1,4 +1,4 @@
-import { Button } from '@dreamylearn/ui';
+import { Icon, ToolIcon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 
@@ -6,54 +6,68 @@ import { logout, useSession } from '../features/session/session';
 import { changeLanguage } from '../shared/i18n/i18n';
 
 const NAV_ITEMS = [
-  { to: '/', labelKey: 'nav.dashboard', roles: ['admin', 'author', 'reviewer'], end: true },
-  { to: '/lessons', labelKey: 'nav.lessons', roles: ['admin', 'author', 'reviewer'], end: false },
-  { to: '/voices', labelKey: 'nav.voices', roles: ['admin', 'author', 'reviewer'], end: false },
-  { to: '/media', labelKey: 'nav.media', roles: ['admin', 'author', 'reviewer'], end: false },
+  { to: '/', labelKey: 'nav.home', icon: <Icon name="home" />, end: true },
+  { to: '/lessons', labelKey: 'nav.lessons', icon: <ToolIcon name="book" />, end: false },
+  { to: '/media', labelKey: 'nav.media', icon: <ToolIcon name="image" />, end: false },
+  { to: '/voices', labelKey: 'nav.voices', icon: <ToolIcon name="voice" />, end: false },
 ];
+
+const MENU_ENTRY_CLASSES =
+  'flex min-h-11 items-center gap-3 rounded-xl px-3 text-left font-bold hover:bg-ink/6 ' +
+  'focus-visible:outline-3 focus-visible:outline-primary';
 
 export function AppLayout() {
   const { t, i18n } = useTranslation();
   const session = useSession();
-  const role = session.status === 'signedIn' ? session.role : undefined;
-  const visibleItems = NAV_ITEMS.filter((item) => role !== undefined && item.roles.includes(role));
+  const otherLanguage = i18n.language === 'en' ? 'vi' : 'en';
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-4">
-        <div className="flex items-center gap-4">
-          <span className="font-heading text-2xl">{t('nav.title')}</span>
-          {role ? <span className="text-ink-soft">{t(`roles.${role}`)}</span> : null}
+    <div className="flex min-h-dvh flex-col min-[900px]:flex-row">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-surface-muted p-3 min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-dvh min-[900px]:w-56 min-[900px]:shrink-0 min-[900px]:flex-col min-[900px]:flex-nowrap min-[900px]:items-stretch min-[900px]:overflow-y-auto min-[900px]:py-5">
+        <div className="flex items-center gap-3 px-2 min-[900px]:pb-4">
+          <img src="/icon-192.png" alt="" className="size-10 rounded-xl" />
+          <span className="font-heading text-lg leading-tight font-semibold max-sm:sr-only">
+            {t('nav.title')}
+          </span>
         </div>
-        <div className="flex gap-2">
-          <Button
-            variant="secondary"
-            onClick={() => changeLanguage(i18n.language === 'en' ? 'vi' : 'en')}
-          >
-            {t('nav.switchLanguage')}
-          </Button>
-          <Button variant="secondary" onClick={() => void logout()}>
-            {t('nav.signOut')}
-          </Button>
-        </div>
-      </header>
-      <div className="flex flex-1 flex-col gap-6 md:flex-row">
-        <nav aria-label={t('nav.title')} className="flex gap-2 p-4 md:w-56 md:flex-col">
-          {visibleItems.map((item) => (
+        <nav
+          aria-label={t('nav.title')}
+          className="flex flex-wrap gap-1 max-[900px]:order-last max-[900px]:w-full min-[900px]:flex-col"
+        >
+          {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className="rounded-md px-3 py-2 text-base"
+              className={`${MENU_ENTRY_CLASSES} aria-[current=page]:bg-card aria-[current=page]:shadow-soft aria-[current=page]:[&>svg]:text-primary`}
             >
+              {item.icon}
               {t(item.labelKey)}
             </NavLink>
           ))}
         </nav>
-        <main className="flex-1 p-4">
-          <Outlet />
-        </main>
-      </div>
+        <div className="ml-auto flex items-center gap-1 min-[900px]:mt-auto min-[900px]:ml-0 min-[900px]:flex-col min-[900px]:items-stretch min-[900px]:border-t min-[900px]:border-border min-[900px]:pt-3">
+          {session.status === 'signedIn' ? (
+            <p className="px-3 text-ink-soft">{t(`roles.${session.role}`)}</p>
+          ) : null}
+          <button
+            type="button"
+            lang={otherLanguage}
+            className={MENU_ENTRY_CLASSES}
+            onClick={() => void changeLanguage(otherLanguage)}
+          >
+            <ToolIcon name="globe" />
+            <span className="max-sm:sr-only">{t('nav.switchLanguage')}</span>
+          </button>
+          <button type="button" className={MENU_ENTRY_CLASSES} onClick={() => void logout()}>
+            <ToolIcon name="logout" />
+            <span className="max-sm:sr-only">{t('nav.signOut')}</span>
+          </button>
+        </div>
+      </header>
+      <main className="min-w-0 flex-1 p-4 min-[900px]:p-8">
+        <Outlet />
+      </main>
     </div>
   );
 }

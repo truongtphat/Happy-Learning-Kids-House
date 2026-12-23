@@ -3,7 +3,11 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
+import { Notice } from '../../shared/ui/Notice';
+import { Panel } from '../../shared/ui/Panel';
 import { login } from './session';
+
+const INPUT_CLASSES = 'min-h-11 rounded-xl border border-ink-soft bg-card px-3';
 
 export function SignInScreen() {
   const { t } = useTranslation();
@@ -24,38 +28,39 @@ export function SignInScreen() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
-      <h1 className="font-heading text-3xl">{t('signIn.title')}</h1>
-      <form onSubmit={submit} className="flex flex-col gap-4 text-base">
-        <label className="flex flex-col gap-2">
-          {t('signIn.email')}
-          <input
-            type="email"
-            autoComplete="username"
-            className="min-h-11 rounded-md border border-border px-3"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </label>
-        <label className="flex flex-col gap-2">
-          {t('signIn.password')}
-          <input
-            type="password"
-            autoComplete="current-password"
-            className="min-h-11 rounded-md border border-border px-3"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-        </label>
-        {errorKey ? (
-          <p role="alert" className="text-retry">
-            {t(errorKey)}
-          </p>
-        ) : null}
-        <Button type="submit" disabled={sending}>
-          {sending ? t('signIn.submitting') : t('signIn.submit')}
-        </Button>
-      </form>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center p-6">
+      <Panel>
+        <div className="mb-5 flex items-center gap-3">
+          <img src="/icon-192.png" alt="" className="size-12 rounded-xl" />
+          <h1 className="font-heading text-2xl font-semibold">{t('signIn.title')}</h1>
+        </div>
+        <form onSubmit={submit} className="flex flex-col gap-4">
+          <label className="flex flex-col gap-2">
+            {t('signIn.email')}
+            <input
+              type="email"
+              autoComplete="username"
+              className={INPUT_CLASSES}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </label>
+          <label className="flex flex-col gap-2">
+            {t('signIn.password')}
+            <input
+              type="password"
+              autoComplete="current-password"
+              className={INPUT_CLASSES}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </label>
+          {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
+          <Button type="submit" size="compact" disabled={sending}>
+            {sending ? t('signIn.submitting') : t('signIn.submit')}
+          </Button>
+        </form>
+      </Panel>
     </main>
   );
 }

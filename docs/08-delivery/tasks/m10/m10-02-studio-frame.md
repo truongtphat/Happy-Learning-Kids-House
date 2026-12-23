@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-02 Studio frame, small components and all new texts"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -74,3 +74,9 @@ The Studio looks like a finished tool: side menu, icons, right fonts, compact co
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
+
+Done 2026-12-23.
+- **Icons:** the Studio's icons are a separate `ToolIcon` in `packages/ui`. In the existing `Icon` they would have been downloaded by every child. Checked in the build: none reach the kids app (132.65 kB, 411 kids tests pass).
+- **Added beyond the card:** button size `compact` (44 px), `buttonClasses` and `LinkButton` for links that look like buttons, `Dialog` under `ConfirmDialog` (needed by M10-05), and the app icon in `apps/admin/public/`.
+- **Texts:** all are in `en.json` and `vi.json`. "Version", "Pairs", "Correct order" and "Lesson details" already existed. Keys not used yet belong to M10-04 to M10-07; gate M10-TA removes leftovers.
+- **Checked in the browser** at 1366×768, 820×1180 and 375×667: no sideways scrolling, frame targets are at least 44 px.

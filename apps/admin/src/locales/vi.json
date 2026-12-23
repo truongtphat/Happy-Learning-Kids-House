@@ -7,12 +7,12 @@
   "nav": {
     "title": "DreamyLearn Studio",
     "lessons": "Bài học",
-    "dashboard": "Bảng điều khiển",
     "signOut": "Đăng xuất",
     "switchLanguage": "English",
     "loading": "Đang tải…",
     "voices": "Giọng đọc",
-    "media": "Thư viện đa phương tiện"
+    "media": "Thư viện đa phương tiện",
+    "home": "Trang chính"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -82,7 +82,9 @@
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
       "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
-    }
+    },
+    "search": "Tìm bài học",
+    "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác."
   },
   "editor": {
     "image": {
@@ -199,6 +201,41 @@
       "remove": "Xóa mục {{number}}",
       "add": "Thêm mục",
       "limitHelp": "Dùng từ 3 đến 5 mục."
+    },
+    "state": {
+      "ready": "Sẵn sàng gửi duyệt",
+      "problems_one": "{{count}} mục cần sửa",
+      "problems_other": "{{count}} mục cần sửa",
+      "saved": "Đã lưu",
+      "unsaved": "Có thay đổi chưa lưu"
+    },
+    "preview": {
+      "title": "Xem thử trực tiếp",
+      "language": "Ngôn ngữ xem thử",
+      "again": "Chơi lại",
+      "failed": "Chưa mở được phần xem thử."
+    },
+    "checks": {
+      "viMissing": "{{field}}: thiếu tiếng Việt",
+      "enMissing": "{{field}}: thiếu tiếng Anh",
+      "missingCount": "Các đáp án phải có số {{count}}",
+      "oneCorrect": "Hãy chọn một đáp án đúng"
+    },
+    "sections": {
+      "feedback": "Gợi ý và phản hồi",
+      "answers": "Đáp án"
+    },
+    "done": {
+      "saved": "Đã lưu bản nháp",
+      "sent": "Đã gửi duyệt",
+      "published": "Đã xuất bản",
+      "sentBack": "Đã gửi lại cho tác giả"
+    },
+    "review": {
+      "publishTitle": "Xuất bản bài học này?",
+      "publishText": "Các bé sẽ nhận bài khi thiết bị có mạng lần tới.",
+      "noteTitle": "Tác giả cần sửa gì?",
+      "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định."
     }
   },
   "voices": {
@@ -273,7 +310,29 @@
       "file": "Tệp",
       "limit": "Dung lượng tối đa: {{limit}}.",
       "submit": "Tải lên",
-      "submitting": "Đang tải lên…"
-    }
+      "submitting": "Đang tải lên…",
+      "drop": "Thả hình ảnh hoặc âm thanh vào đây",
+      "choose": "Chọn tệp",
+      "name": "Tên hình ảnh"
+    },
+    "search": "Tìm hình ảnh"
+  },
+  "common": {
+    "cancel": "Hủy",
+    "send": "Gửi",
+    "review": "Duyệt",
+    "continue": "Làm tiếp",
+    "open": "Mở",
+    "edit": "Sửa",
+    "all": "Tất cả",
+    "listen": "Nghe thử",
+    "clearFilters": "Xóa bộ lọc"
+  },
+  "home": {
+    "title": "Việc cần làm",
+    "waiting": "Đang chờ bạn duyệt",
+    "drafts": "Bản nháp cần hoàn thành",
+    "coverage": "Bài đã xuất bản theo đảo",
+    "nothing": "Hiện không có việc nào đang chờ."
   }
 }

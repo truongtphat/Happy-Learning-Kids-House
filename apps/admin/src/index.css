@@ -2,6 +2,13 @@
 @import '@dreamylearn/ui/theme.css';
 @source '../../../packages/ui/src';
 
+/* The Studio is a work tool: denser than the kids app, same tokens. */
+@layer base {
+  body {
+    font-size: 1rem;
+  }
+}
+
 #root {
   min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
