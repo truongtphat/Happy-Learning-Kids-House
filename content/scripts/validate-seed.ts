@@ -1,10 +1,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { validateCatalog, validateLessonPack } from '@dreamylearn/lesson-schema';
+import { type Catalog, validateCatalog, validateLessonPack } from '@dreamylearn/lesson-schema';
+
+import { catalogScenes, readScene } from '../src/scenes';
 
 const CONTENT_DIR = join(import.meta.dirname, '..');
 const SEED_DIR = join(CONTENT_DIR, 'seed');
+const SCENES_DIR = join(CONTENT_DIR, 'scenes');
 const CATALOG_FILE = join(CONTENT_DIR, 'catalog.json');
 const MAX_LESSON_BYTES = 800 * 1024;
 const MAX_ESTIMATED_MINUTES = 5;
@@ -67,6 +70,22 @@ function checkLesson(
   }
 }
 
+function checkScenes(catalog: Catalog, problems: string[]): number {
+  try {
+    const sceneIds = catalogScenes(catalog).map((ref) => ref.sceneId);
+    for (const sceneId of sceneIds) readScene(CONTENT_DIR, sceneId);
+    for (const folder of readdirSync(SCENES_DIR)) {
+      if (!sceneIds.includes(folder)) {
+        problems.push(`✗ scenes/${folder}: not used in catalog.json`);
+      }
+    }
+    return sceneIds.length;
+  } catch (error) {
+    problems.push(`✗ ${(error as Error).message}`);
+    return 0;
+  }
+}
+
 const problems: string[] = [];
 const catalogJson = loadJson(CATALOG_FILE, problems);
 const catalogResult = catalogJson === undefined ? undefined : validateCatalog(catalogJson);
@@ -99,8 +118,11 @@ if (catalogResult?.ok) {
     }
   }
 
+  const sceneCount = checkScenes(catalogResult.value, problems);
   if (problems.length === 0) {
-    console.log(`OK: ${catalogLessons.length} lessons valid, catalog valid`);
+    console.log(
+      `OK: ${catalogLessons.length} lessons and ${sceneCount} scenes valid, catalog valid`,
+    );
   }
 }
 

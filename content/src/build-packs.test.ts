@@ -10,8 +10,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { validateManifest } from '@dreamylearn/lesson-schema';
+import { type Scene, validateManifest } from '@dreamylearn/lesson-schema';
 import { buildCatalog, buildLessonPack } from '@dreamylearn/lesson-schema/testing';
+import { buildScene } from '@dreamylearn/lesson-schema/testing/scene';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { buildPacks } from './build-packs';
@@ -70,7 +71,7 @@ describe('buildPacks', () => {
   it('builds lesson, manifest and catalog', () => {
     const result = buildPacks(contentDir, outDir);
 
-    expect(result).toEqual({ lessons: 1, files: 3 });
+    expect(result).toEqual({ lessons: 1, scenes: 0, files: 3 });
     expect(readJson(join(outDir, LESSON_ID, 'v1', 'lesson.json'))).toMatchObject({
       lessonId: LESSON_ID,
     });
@@ -114,6 +115,76 @@ describe('buildPacks', () => {
     writeFileSync(join(contentDir, 'seed', LESSON_ID, 'notes.txt'), 'hello');
 
     expect(() => buildPacks(contentDir, outDir)).toThrow('unsupported file notes.txt');
+  });
+
+  describe('scenes', () => {
+    const sceneDir = () => join(contentDir, 'scenes', 'forest');
+
+    function writeForest(scene: Scene = buildScene()): void {
+      writeJson(join(sceneDir(), 'scene.json'), scene);
+      writeFileSync(join(sceneDir(), 'background.webp'), Buffer.alloc(10));
+      writeFileSync(join(sceneDir(), 'bird.webp'), Buffer.alloc(5));
+    }
+
+    beforeEach(() => {
+      const catalogFile = join(contentDir, 'catalog.json');
+      const catalog = readJson(catalogFile) as ReturnType<typeof buildCatalog>;
+      catalog.islands[0]!.scene = { sceneId: 'forest', version: 2 };
+      writeJson(catalogFile, catalog);
+    });
+
+    it('writes the scene, its pictures and their sizes', () => {
+      writeForest();
+      const result = buildPacks(contentDir, outDir);
+      const target = join(outDir, 'scenes', 'forest', 'v2');
+
+      expect(result).toEqual({ lessons: 1, scenes: 1, files: 7 });
+      expect(readJson(join(target, 'scene.json'))).toEqual(buildScene());
+      expect(existsSync(join(target, 'bird.webp'))).toBe(true);
+      expect(readJson(join(target, 'files.json'))).toEqual({
+        files: [
+          { path: 'scene.json', bytes: statSync(join(target, 'scene.json')).size },
+          { path: 'background.webp', bytes: 10 },
+          { path: 'bird.webp', bytes: 5 },
+        ],
+      });
+    });
+
+    it('refuses a scene without a folder', () => {
+      expect(() => buildPacks(contentDir, outDir)).toThrow('missing scenes/forest/scene.json');
+    });
+
+    it('refuses a missing picture', () => {
+      writeForest();
+      rmSync(join(sceneDir(), 'bird.webp'));
+      expect(() => buildPacks(contentDir, outDir)).toThrow('missing picture bird.webp');
+    });
+
+    it('refuses an unused file', () => {
+      writeForest();
+      writeFileSync(join(sceneDir(), 'old.webp'), Buffer.alloc(1));
+      expect(() => buildPacks(contentDir, outDir)).toThrow('unused file old.webp');
+    });
+
+    it('refuses pictures over 200 KB together', () => {
+      writeForest();
+      writeFileSync(join(sceneDir(), 'background.webp'), Buffer.alloc(200 * 1024));
+      expect(() => buildPacks(contentDir, outDir)).toThrow('over 200 KB');
+    });
+
+    it('refuses a scene stored under another name', () => {
+      writeForest(buildScene({ sceneId: 'farm' }));
+      expect(() => buildPacks(contentDir, outDir)).toThrow('scene.json has sceneId farm');
+    });
+
+    it('refuses two versions of one scene', () => {
+      writeForest();
+      const catalogFile = join(contentDir, 'catalog.json');
+      const catalog = readJson(catalogFile) as ReturnType<typeof buildCatalog>;
+      catalog.islands[0]!.levels[0]!.lessons[0]!.scene = { sceneId: 'forest', version: 1 };
+      writeJson(catalogFile, catalog);
+      expect(() => buildPacks(contentDir, outDir)).toThrow('the catalog names v2 and v1');
+    });
   });
 
   it('removes old output', () => {

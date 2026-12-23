@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
-import type { NunuPose } from './nunu';
+import type { DrawnPose } from './nunu';
 import { NunuPicture } from './NunuPicture';
 
 export type QuietCardProps = {
-  pose: NunuPose;
+  pose: DrawnPose;
   nunuLabel: string;
   title: string;
   /** Names a dialog; the title is then a part of the screen behind it. */

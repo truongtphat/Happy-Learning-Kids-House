@@ -11,6 +11,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "e2e:review": "playwright test -c playwright.review.config.ts --project=desktop --project=phone journey",
+    "e2e:demo": "playwright test -c playwright.demo.config.ts",
     "e2e:stack": "playwright test -c playwright.stack.config.ts",
     "e2e:report": "playwright show-report playwright-report",
     "size": "size-limit"

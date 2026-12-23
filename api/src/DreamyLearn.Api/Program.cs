@@ -81,6 +81,7 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddSingleton<SignInLimiter>();
 builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
 builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
 builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();

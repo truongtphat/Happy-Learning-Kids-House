@@ -11,12 +11,17 @@ Source of truth: `docs/02-brand/mascot-nunu.md` (look, outfits, poses, starter p
 Build it from the starter prompt in the mascot doc, then add:
 - **Every open "Fix in vN" item** from the latest version section, so old mistakes don't come back.
 - The style lock: *original 3D cartoon, soft rounded shapes, soft diffuse lighting, muted low-saturation colors, gentle contrast, warm off-white background, consistent design, no text*. Avoid neon, high saturation, busy patterns and many competing colors: the art must stay calm behind lesson content.
-- For maps, islands and scene backgrounds: swap "original 3D cartoon" in the style lock for *soft 2D hand-drawn watercolor storybook illustration* (characters stay 3D; see the mascot doc's style rule), and use no characters in the background. Add the island's landmark and outfit from the docs, and leave space for UI (title, buttons).
+- For maps, islands and scene backgrounds: swap "original 3D cartoon" in the style lock for *soft 2D hand-drawn watercolor storybook illustration* (characters stay 3D; see the mascot doc's style rule), and use no characters in the background. Add the island's landmark from the docs (outfits belong to scenes and are added by the app, so draw Nunu with the standard scarf and backpack), and leave space for UI (title, buttons).
 
 Never reference or imitate existing brands or characters (KeyJoy, other capybara apps, League of Legends' Nunu).
 
 ## Making lesson pictures (content/art)
 Use `content/art/prompts.json` (shared watercolor style + one subject per slug) and the tools in `content/art/README.md`: Gemini by hand + `convert-art` for pictures that must match the current set, `cloudflare-art` for simple objects. Always review first with `--out=<folder>` (it touches neither `art/` nor the prompt log), then run `apply-art`. Stage art files by name, never a whole folder.
+
+## Nunu poses and lesson scenes
+- **Pose:** cut out, 480 px high, feet on the lower edge, ≤ 25 KB, `apps/kids/public/art/nunu/<pose>-v1.webp`. Draw the scarf outline into `packages/image-pipeline/nunu-outlines.json` (pose pixels), run `pnpm --filter @dreamylearn/image-pipeline nunu-layers <artDir> <pose>`, then add size and eye position in `apps/kids/src/shared/ui/nunu.ts`. Check every outfit color by eye: gaps in the scarf and color on the chest are the usual faults.
+- **Scene:** `content/scenes/<id>/` with `scene.json`, `background.webp` (1600 px wide, no movement or characters in it) and friends (512 px); ≤ 200 KB in all. The lower half must work cut to an upright phone: look for straight edges there. Raise `version` once a scene is published, then `pnpm --filter @dreamylearn/content validate`.
+- Show the result with `pnpm --filter kids e2e:demo` (videos in `apps/kids/demo-results/`).
 
 ## Reviewing an image
 Check, and report only what fails:

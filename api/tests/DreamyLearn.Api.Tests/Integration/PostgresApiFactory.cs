@@ -25,6 +25,8 @@ public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncL
         builder.UseSetting("ConnectionStrings:Default", _container.GetConnectionString());
         builder.UseSetting("Jwt:SigningKey", _signingKey);
         builder.UseSetting("RateLimiting:AuthPermitPerMinute", TestPermitsPerMinute);
+        // The tests replay a token at once and expect what a late copy gets; Security/RefreshRaceTests uses the real ten seconds.
+        builder.UseSetting("Jwt:RefreshReuseGraceSeconds", "0");
         builder.UseSetting("RateLimiting:GlobalPermitPerMinute", TestPermitsPerMinute);
     }
 

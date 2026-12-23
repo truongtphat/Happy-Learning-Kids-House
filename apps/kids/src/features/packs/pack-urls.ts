@@ -1,3 +1,5 @@
+import type { SceneRef } from '@dreamylearn/lesson-schema';
+
 export const PACKS_BASE = '/packs';
 export type PackRef = { lessonId: string; version: number };
 
@@ -7,4 +9,8 @@ export function catalogUrl(): string {
 
 export function packFileUrl(ref: PackRef, file: string): string {
   return `${PACKS_BASE}/${encodeURIComponent(ref.lessonId)}/v${ref.version}/${encodeURIComponent(file)}`;
+}
+
+export function sceneFileUrl(ref: SceneRef, file: string): string {
+  return `${PACKS_BASE}/scenes/${encodeURIComponent(ref.sceneId)}/v${ref.version}/${encodeURIComponent(file)}`;
 }

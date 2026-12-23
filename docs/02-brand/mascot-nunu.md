@@ -2,7 +2,7 @@
 category: brand
 title: "Mascot: Nunu the capybara"
 status: in-progress
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 02-brand/naming-and-trademark.md
   - 00-ideas/DreamyLearn_Session_Summary.md
@@ -42,7 +42,9 @@ The child is the **explorer** (their own avatar), and Nunu is their **companion*
 - Dusty-blue explorer backpack + warm muted-mustard scarf; **a tiny soft blue-gray bird sits on its head**. All colors muted (see [color & eye comfort](color-and-eye-comfort.md)).
 - Must not resemble existing capybara characters (e.g. Japan's *Kapibara-san*, other capybara apps).
 
-### Outfit per island
+### Outfits
+The outfit belongs to the **scene** of a lesson: one item for the head or face, a scarf color and a backpack color, chosen from fixed lists ([M13 plan](../08-delivery/m13-plan.md)). The table is a list of ideas for later items, no longer a rule per island.
+
 | Island | Outfit |
 |---|---|
 | Language | Reading glasses 👓 |
@@ -52,7 +54,9 @@ The child is the **explorer** (their own avatar), and Nunu is their **companion*
 | Stories | Cosy pyjamas 🌙 |
 
 ### Pose set
-Wave · point · clap/jump · thinking · encouraging thumbs-up ("try again") · sleeping (loading screen)
+Wave · point · clap/jump · thinking · encouraging thumbs-up ("try again") · sleeping (loading screen) · standing
+
+**New from M13:** listen · look · count · carry · arrange · jump · dance · proud · heart · idea ([when each is used](../08-delivery/m13-plan.md#nunus-poses)). Never a sad or disappointed face.
 
 The same poses are used as the four stickers ([decision log](../06-decisions/decision-log.md)).
 

@@ -1,22 +1,38 @@
+import { SpeechBubble } from '@dreamylearn/ui';
 import type { ReactNode } from 'react';
 
-import type { NunuPose } from '../../shared/ui/nunu';
+import type { DrawnPose } from '../../shared/ui/nunu';
 import { NunuPicture } from '../../shared/ui/NunuPicture';
+import type { LessonScene } from '../scene';
+import { SceneLessonFrame } from './SceneLessonFrame';
 
 export type LessonFrameProps = {
   banner?: ReactNode;
   topBar: ReactNode;
-  nunu: { pose: NunuPose; label: string; happy: boolean };
-  question: ReactNode;
+  nunu: { pose: DrawnPose; label: string; happy: boolean };
+  /** The action is, for example, a round Listen button. */
+  question: { text: ReactNode; action?: ReactNode };
+  activityId: string;
   children: ReactNode;
   bottomBar: ReactNode;
+  /** Without it the lesson has the plain screen. */
+  lessonScene?: LessonScene;
+  celebrating?: boolean;
 };
+
+export function LessonFrame({ lessonScene, ...props }: LessonFrameProps) {
+  return lessonScene ? (
+    <SceneLessonFrame {...props} lessonScene={lessonScene} />
+  ) : (
+    <PlainLessonFrame {...props} />
+  );
+}
 
 /**
  * Fills the window exactly, so the answers and the bottom bar are never below its edge.
  * The activity area is a size container: activities scale with the space they really have.
  */
-export function LessonFrame({
+function PlainLessonFrame({
   banner,
   topBar,
   nunu,
@@ -38,7 +54,9 @@ export function LessonFrame({
             nunu.happy ? 'animate-hop motion-reduce:animate-none' : ''
           }`}
         />
-        <div className="self-end pt-1 lg:self-start lg:pt-4 lg:short:pt-1">{question}</div>
+        <div className="self-end pt-1 lg:self-start lg:pt-4 lg:short:pt-1">
+          <SpeechBubble action={question.action}>{question.text}</SpeechBubble>
+        </div>
         <div
           data-activity-area
           className="col-span-2 min-h-0 overflow-y-auto [container-type:size] lg:col-span-1 lg:col-start-2"

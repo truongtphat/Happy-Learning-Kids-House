@@ -25,6 +25,7 @@ media-data/
 .idea/
 playwright-report/
 test-results/
+demo-results/
 .claude/worktrees/
 
 # generated

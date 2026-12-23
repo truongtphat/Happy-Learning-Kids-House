@@ -63,7 +63,8 @@ public static class StaffAuthEndpoints
         PasswordHasher<StaffUser> passwordHasher,
         TokenService tokenService,
         IOptions<AuthOptions> authOptions,
-        HttpResponse response,
+        SignInLimiter signInLimiter,
+        HttpContext httpContext,
         CancellationToken cancellationToken)
     {
         var errors = StaffAuthRequestValidator.ValidateLogin(request);
@@ -74,6 +75,15 @@ public static class StaffAuthEndpoints
 
         var email = AuthRequestValidator.NormalizeEmail(request.Email);
         var password = request.Password!;
+        var now = DateTimeOffset.UtcNow;
+        var cookie = httpContext.Request.Cookies[RefreshCookieName];
+        var cookieHash = string.IsNullOrEmpty(cookie) ? null : tokenService.HashRefreshToken(cookie);
+        var limitKey = await SignInLimiter.KeyAsync(db, AccountKind.Staff, email, cookieHash, now, cancellationToken);
+        if (signInLimiter.WaitBeforeTry(limitKey, now) is { } wait)
+        {
+            return SignInLimiter.TooManyTries(httpContext.Response, wait);
+        }
+
         var staff = await db.StaffUsers.FirstOrDefaultAsync(user => user.Email == email, cancellationToken);
         if (staff is null)
         {
@@ -92,7 +102,8 @@ public static class StaffAuthEndpoints
             staff.PasswordHash = passwordHasher.HashPassword(staff, password);
         }
 
-        var session = IssueSession(db, tokenService, authOptions.Value, response, staff, Guid.NewGuid(), DateTimeOffset.UtcNow);
+        signInLimiter.Succeeded(limitKey);
+        var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, Guid.NewGuid(), now);
         await db.SaveChangesAsync(cancellationToken);
 
         return TypedResults.Ok(session);
@@ -111,40 +122,20 @@ public static class StaffAuthEndpoints
             return InvalidCredentials();
         }
 
-        var hash = tokenService.HashRefreshToken(presentedToken);
-        var stored = await db.RefreshTokens.FirstOrDefaultAsync(
-            token => token.TokenHash == hash && token.AccountKind == AccountKind.Staff,
-            cancellationToken);
-        if (stored is null)
-        {
-            return InvalidCredentials();
-        }
-
-        var now = DateTimeOffset.UtcNow;
-        switch (RefreshTokenRules.Evaluate(stored, now))
-        {
-            case RefreshTokenState.Valid:
-                // Roles are read from the database whenever a token is issued, so a demoted or removed staff member loses access at the next refresh.
+        return await RefreshRotation.RotateAsync(
+            db,
+            tokenService.HashRefreshToken(presentedToken),
+            AccountKind.Staff,
+            authOptions.Value.RefreshReuseGrace,
+            async (stored, now) =>
+            {
+                // The role is read whenever a token is issued, and the session ends once the staff member is gone.
                 var staff = await db.StaffUsers.FirstOrDefaultAsync(user => user.Id == stored.ParentId, cancellationToken);
-                if (staff is null)
-                {
-                    await RevokeFamilyAsync(db, stored.FamilyId, now, cancellationToken);
-                    return InvalidCredentials();
-                }
-
-                stored.UsedAt = now;
-                var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, stored.FamilyId, now);
-                await db.SaveChangesAsync(cancellationToken);
-                return TypedResults.Ok(session);
-
-            case RefreshTokenState.Reused:
-                // A reused token means it was copied: revoke the whole family.
-                await RevokeFamilyAsync(db, stored.FamilyId, now, cancellationToken);
-                return InvalidCredentials();
-
-            default:
-                return InvalidCredentials();
-        }
+                return staff is null
+                    ? null
+                    : IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, stored.FamilyId, now);
+            },
+            cancellationToken);
     }
 
     private static async Task<IResult> Logout(
@@ -162,7 +153,7 @@ public static class StaffAuthEndpoints
                 cancellationToken);
             if (stored is not null)
             {
-                await RevokeFamilyAsync(db, stored.FamilyId, DateTimeOffset.UtcNow, cancellationToken);
+                await RefreshRotation.RevokeFamilyAsync(db, stored.FamilyId, DateTimeOffset.UtcNow, cancellationToken);
             }
         }
 
@@ -201,15 +192,6 @@ public static class StaffAuthEndpoints
             tokenService.CreateAccessToken(staff.Id, now, AccountKind.Staff, staff.Role),
             options.AccessTokenMinutes * 60);
     }
-
-    private static Task<int> RevokeFamilyAsync(
-        DreamyLearnDbContext db,
-        Guid familyId,
-        DateTimeOffset now,
-        CancellationToken cancellationToken) =>
-        db.RefreshTokens
-            .Where(token => token.FamilyId == familyId && token.RevokedAt == null)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(token => token.RevokedAt, (DateTimeOffset?)now), cancellationToken);
 
     private static CookieOptions RefreshCookieOptions(DateTimeOffset expires) => new()
     {

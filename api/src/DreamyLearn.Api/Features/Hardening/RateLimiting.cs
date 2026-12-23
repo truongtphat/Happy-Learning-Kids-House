@@ -70,10 +70,10 @@ public static class RateLimiting
         ?? context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
         ?? ClientIpKey(context);
 
-    // The limiter runs after UseAuthentication, so the parent id is known for signed-in callers; anonymous calls share the Guid.Empty parent.
+    // The limiter runs after UseAuthentication, so the parent id is known for signed-in parents; everyone else shares the Guid.Empty parent and is refused afterwards.
     private static string PinKey(HttpContext context)
     {
-        var parentId = context.User.Identity?.IsAuthenticated == true ? context.User.GetParentId() : Guid.Empty;
+        var parentId = context.User.FindParentId() ?? Guid.Empty;
         var childId = context.Request.RouteValues["id"]?.ToString();
         return PinKey(parentId, Guid.TryParse(childId, out var parsedChildId) ? parsedChildId : Guid.Empty);
     }

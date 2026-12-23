@@ -3,11 +3,14 @@ import { z } from 'zod';
 import { contentLanguageSchema } from './content-language';
 import { islandIdSchema } from './lesson-pack';
 import { localizedTextSchema } from './localized-text';
+import { lessonIdSchema } from './reserved-ids';
+import { sceneRefSchema } from './scene';
 
 export const lessonRefSchema = z.object({
-  lessonId: z.string().min(1),
+  lessonId: lessonIdSchema,
   version: z.number().int().min(1),
   title: localizedTextSchema,
+  scene: sceneRefSchema.optional(),
 });
 export const levelSchema = z.object({
   id: z.string().min(1),
@@ -18,6 +21,7 @@ export const levelSchema = z.object({
 export const catalogIslandSchema = z.object({
   id: islandIdSchema,
   status: z.enum(['live', 'coming_soon']),
+  scene: sceneRefSchema.optional(),
   levels: z.array(levelSchema),
 });
 export const catalogSchema = z

@@ -1,0 +1,170 @@
+using System.Net;
+using System.Text;
+using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Tests.Integration;
+using DreamyLearn.Api.Tests.StaffAuth;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace DreamyLearn.Api.Tests.Security;
+
+[Flags]
+public enum Callers
+{
+    None = 0,
+    Anonymous = 1,
+    Parent = 2,
+    Author = 4,
+    Reviewer = 8,
+    Admin = 16,
+    Staff = Author | Reviewer | Admin,
+    Everyone = Anonymous | Parent | Staff,
+}
+
+// Who may call which address. The addresses come from the running app: a new one without a row here fails.
+[Trait("Category", "Integration")]
+[Collection("postgres")]
+public sealed class EndpointMatrixTests(PostgresApiFactory factory)
+{
+    private static readonly Dictionary<string, Callers> _allowed = new(StringComparer.Ordinal)
+    {
+        ["GET /health"] = Callers.Everyone,
+        ["GET /catalog"] = Callers.Everyone,
+        ["POST /metrics"] = Callers.Everyone,
+        ["POST /auth/register"] = Callers.Everyone,
+        ["POST /auth/login"] = Callers.Everyone,
+        ["POST /auth/refresh"] = Callers.Everyone,
+        ["POST /auth/logout"] = Callers.Everyone,
+        ["POST /device/link"] = Callers.Everyone,
+        ["POST /device/sync"] = Callers.Everyone,
+        ["POST /staff/login"] = Callers.Everyone,
+        ["POST /staff/refresh"] = Callers.Everyone,
+        ["POST /staff/logout"] = Callers.Everyone,
+        // Program.cs opens this one only on a developer's computer.
+        ["GET /openapi/{documentName}.json"] = Callers.Everyone,
+
+        ["GET /account/export"] = Callers.Parent,
+        ["DELETE /account"] = Callers.Parent,
+        ["GET /account/grown-up-pin"] = Callers.Parent,
+        ["PUT /account/grown-up-pin"] = Callers.Parent,
+        ["GET /children"] = Callers.Parent,
+        ["POST /children"] = Callers.Parent,
+        ["PUT /children/{id:guid}"] = Callers.Parent,
+        ["DELETE /children/{id:guid}"] = Callers.Parent,
+        ["PUT /children/{id:guid}/time-limit"] = Callers.Parent,
+        ["PUT /children/{id:guid}/pin"] = Callers.Parent,
+        ["DELETE /children/{id:guid}/pin"] = Callers.Parent,
+        ["POST /children/{id:guid}/pin/verify"] = Callers.Parent,
+        ["GET /children/{id:guid}/summary"] = Callers.Parent,
+        ["PUT /children/{id:guid}/path"] = Callers.Parent,
+        ["GET /children/{id:guid}/pass"] = Callers.Parent,
+        ["PUT /children/{id:guid}/pass"] = Callers.Parent,
+        ["DELETE /children/{id:guid}/pass"] = Callers.Parent,
+        ["POST /children/{id:guid}/link-codes"] = Callers.Parent,
+        ["GET /children/{id:guid}/devices"] = Callers.Parent,
+        ["DELETE /children/{id:guid}/devices/{deviceId:guid}"] = Callers.Parent,
+        ["GET /paths"] = Callers.Parent,
+        ["POST /paths"] = Callers.Parent,
+        ["PUT /paths/{id:guid}"] = Callers.Parent,
+        ["DELETE /paths/{id:guid}"] = Callers.Parent,
+        ["POST /sync"] = Callers.Parent,
+
+        ["GET /staff/me"] = Callers.Staff,
+        ["GET /staff/lessons"] = Callers.Staff,
+        ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
+        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff,
+        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/pack-check"] = Callers.Staff,
+        ["POST /staff/lessons/{lessonId:guid}/versions/{version:int}/transition"] = Callers.Staff,
+        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/tts/plan"] = Callers.Staff,
+        ["GET /staff/media"] = Callers.Staff,
+        ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff,
+        ["GET /staff/voices"] = Callers.Staff,
+        ["POST /staff/lessons/draft"] = Callers.Author | Callers.Admin,
+        ["POST /staff/lessons/{lessonId:guid}/versions"] = Callers.Author | Callers.Admin,
+        ["PUT /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Author | Callers.Admin,
+        ["POST /staff/media"] = Callers.Author | Callers.Admin,
+        ["POST /staff/lessons/{lessonId:guid}/versions/{version:int}/tts"] = Callers.Reviewer | Callers.Admin,
+        ["POST /staff/voices"] = Callers.Admin,
+        ["PUT /staff/voices/{id:guid}"] = Callers.Admin,
+        ["DELETE /staff/voices/{id:guid}"] = Callers.Admin,
+    };
+
+    [Fact]
+    public void EveryAddressHasADecidedRule()
+    {
+        var addresses = Addresses();
+
+        Assert.Empty(addresses.Except(_allowed.Keys));
+        Assert.Empty(_allowed.Keys.Except(addresses));
+    }
+
+    [Theory]
+    [InlineData(Callers.Anonymous)]
+    [InlineData(Callers.Parent)]
+    [InlineData(Callers.Author)]
+    [InlineData(Callers.Reviewer)]
+    [InlineData(Callers.Admin)]
+    public async Task EachKindOfPersonReachesOnlyTheirAddresses(Callers caller)
+    {
+        using var client = await ClientAsync(caller);
+        var wrong = new List<string>();
+
+        foreach (var (address, allowed) in _allowed)
+        {
+            var reached = await ReachesAsync(client, address);
+            if (reached != allowed.HasFlag(caller))
+            {
+                wrong.Add($"{address}: {caller} {(reached ? "gets in" : "is refused")}");
+            }
+        }
+
+        Assert.Empty(wrong);
+    }
+
+    private List<string> Addresses() => factory.Services.GetServices<EndpointDataSource>()
+        .SelectMany(source => source.Endpoints)
+        .OfType<RouteEndpoint>()
+        .SelectMany(endpoint => endpoint.Metadata.GetRequiredMetadata<HttpMethodMetadata>().HttpMethods
+            .Select(method => $"{method} /{endpoint.RoutePattern.RawText!.Trim('/')}"))
+        .Distinct()
+        .ToList();
+
+    private async Task<HttpClient> ClientAsync(Callers caller) => caller switch
+    {
+        Callers.Anonymous => ApiTestClient.CreateAnonymousClient(factory),
+        Callers.Parent => await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail()),
+        Callers.Author => await StaffAsync(StaffRole.Author),
+        Callers.Reviewer => await StaffAsync(StaffRole.Reviewer),
+        Callers.Admin => await StaffAsync(StaffRole.Admin),
+        _ => throw new ArgumentOutOfRangeException(nameof(caller)),
+    };
+
+    private async Task<HttpClient> StaffAsync(StaffRole role) =>
+        await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, role));
+
+    // Ids are random and bodies are empty, so an allowed call ends in "not found" or "invalid" and changes nothing.
+    private static async Task<bool> ReachesAsync(HttpClient client, string address)
+    {
+        var parts = address.Split(' ');
+        var path = parts[1].Replace("{version:int}", "1", StringComparison.Ordinal)
+            .Replace("{documentName}", "v1", StringComparison.Ordinal);
+        foreach (var id in new[] { "{id:guid}", "{lessonId:guid}", "{mediaId:guid}", "{deviceId:guid}" })
+        {
+            path = path.Replace(id, Guid.NewGuid().ToString(), StringComparison.Ordinal);
+        }
+
+        using var request = new HttpRequestMessage(new HttpMethod(parts[0]), path);
+        if (parts[0] is "POST" or "PUT" or "DELETE")
+        {
+            request.Content = new StringContent("{}", Encoding.UTF8, "application/json");
+        }
+
+        Attack.FromAnotherAddress(request);
+        using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        // Sign-in itself also answers 401 or 403, but only the access check sends no body.
+        var refused = response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
+            && (await response.Content.ReadAsByteArrayAsync(TestContext.Current.CancellationToken)).Length == 0;
+        return !refused;
+    }
+}

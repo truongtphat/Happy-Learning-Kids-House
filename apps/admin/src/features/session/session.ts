@@ -12,6 +12,9 @@ export type SessionResult = { ok: true } | { ok: false; errorKey: string };
 
 type Listener = () => void;
 
+const SUPERSEDED = 'refresh_superseded';
+const OTHER_TAB_MS = 300;
+
 let state: SessionState = { status: 'unknown' };
 let pendingRestore: Promise<void> | undefined;
 const listeners = new Set<Listener>();
@@ -76,8 +79,16 @@ export async function logout(): Promise<void> {
   }
 }
 
+// Two tabs share one cookie. If the other tab refreshed first, its new cookie works a moment later.
+async function refreshOnceMoreAfterOtherTab() {
+  const first = await getApiClient().POST('/staff/refresh');
+  if (!readProblemCodes(first.error)?.includes(SUPERSEDED)) return first;
+  await new Promise((resolve) => setTimeout(resolve, OTHER_TAB_MS));
+  return getApiClient().POST('/staff/refresh');
+}
+
 async function refreshSession(): Promise<void> {
-  const { data, response } = await getApiClient().POST('/staff/refresh');
+  const { data, response } = await refreshOnceMoreAfterOtherTab();
   if (!data) {
     if (!keepsSession(response)) signOutLocally();
     return;

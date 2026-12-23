@@ -28,7 +28,7 @@ export function SequenceView({
   const takeBack = (placedId: string) => onAnswerChange(answer.filter((id) => id !== placedId));
 
   return (
-    <div className="flex flex-col gap-[clamp(1rem,6cqh,2.5rem)]">
+    <div className="flex flex-col gap-[clamp(1rem,6cqh,2.5rem)] sideways-phone:gap-2">
       <p className="text-center text-xl text-ink-soft max-md:sr-only short:sr-only">
         {t('activities.sequenceHelp')}
       </p>
@@ -41,7 +41,7 @@ export function SequenceView({
             return (
               <li
                 key={`slot-${index}`}
-                className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] border-dashed border-border bg-surface-muted text-2xl text-ink-soft`}
+                className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] sideways-phone:min-h-15 sideways-phone:flex-row border-dashed border-border bg-surface-muted text-2xl text-ink-soft`}
               >
                 <span aria-hidden="true">{index + 1}</span>
                 <span className="sr-only">
@@ -63,7 +63,7 @@ export function SequenceView({
                   mark === 'retry' ? `${takeBackLabel}. ${t('lesson.tryAgain')}` : takeBackLabel
                 }
                 onClick={() => takeBack(placedId)}
-                className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] w-full ${PLACE_MARK_CLASSES[mark]}`}
+                className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] sideways-phone:min-h-15 sideways-phone:flex-row w-full ${PLACE_MARK_CLASSES[mark]}`}
               >
                 <ItemFace
                   item={placed}
@@ -87,7 +87,7 @@ export function SequenceView({
               type="button"
               disabled={locked || isUsed}
               onClick={() => onAnswerChange([...answer, item.id])}
-              className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] border-b-[7px] border-border bg-card ${
+              className={`${TILE_CLASSES} min-h-[clamp(5rem,28cqh,11rem)] sideways-phone:min-h-15 sideways-phone:flex-row border-b-[7px] sideways-phone:border-b-4 border-border bg-card ${
                 isUsed ? 'opacity-35' : ''
               }`}
             >

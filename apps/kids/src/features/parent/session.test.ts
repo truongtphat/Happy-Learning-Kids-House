@@ -53,4 +53,27 @@ describe('parent session', () => {
     expect(getAccessToken()).toBeUndefined();
     expect(getSessionState()).toEqual({ status: 'signedOut' });
   });
+
+  it('triesOnceMoreWhenAnotherTabRefreshedFirst', async () => {
+    client.POST.mockResolvedValueOnce({
+      ...reply(401),
+      error: { errors: ['refresh_superseded'] },
+    }).mockResolvedValueOnce(reply(200, { accessToken: 'secret-token', expiresInSeconds: 900 }));
+
+    await restore();
+
+    expect(client.POST).toHaveBeenCalledTimes(2);
+    expect(getSessionState()).toEqual({ status: 'signedIn' });
+  });
+
+  it('sharesOneRefreshBetweenCallsAtTheSameMoment', async () => {
+    client.POST.mockResolvedValueOnce(
+      reply(200, { accessToken: 'secret-token', expiresInSeconds: 900 }),
+    );
+
+    await Promise.all([restore(), restore(), restore()]);
+
+    expect(client.POST).toHaveBeenCalledTimes(1);
+    expect(getSessionState()).toEqual({ status: 'signedIn' });
+  });
 });

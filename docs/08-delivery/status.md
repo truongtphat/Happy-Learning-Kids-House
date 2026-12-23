@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -34,6 +34,10 @@ related:
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 | M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
 | M12 My paths and adult supervision | ✅ done 2026-12-23 ([plan](m12-plan.md)); PR #51 |
+| M13 Lively lessons | 🚧 built and tested 2026-12-24 with the security fixes of M16-15 ([plan](m13-plan.md)); the user approved the results on 2026-12-24. Final pictures (M13-01, M13-02, M13-08) are open |
+| M14 Art corner and learning record | 📝 approved 2026-12-23, starts after M13 ([plan](m14-plan.md)) |
+| M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
+| M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)
@@ -49,6 +53,8 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-24 (M13 built): gate M13-TA and the security review pass; work is on `feat/m13-lively-lessons`. The user approved the results on 2026-12-24; the pull request to `main` comes next. Until the final art arrives, lessons use the prototype's backgrounds and three poses. Still to do: merge pull request #53, then cleanup (it deletes the demo videos). The prototype `docs/02-brand/scene-prototype/` matches the finished app and is deleted with M13-08. An existing database needs the migration `AddLessonVersionRowMark` (it changes no table).
+- 2026-12-23 (M13 to M16 planned): M13 scenes and more Nunu poses in lessons; M14 the Art corner and a record of time and results per lesson; then the scene maker (M15) and access for AI tools (M16). The values of both prototypes (`docs/02-brand/scene-prototype/`, `art-corner-prototype/`) are in the cards; the folders stay as the visual reference until each milestone ends. The user approved all four on 2026-12-23. Next: the ready cards of M13, and M16-15 (security gaps in today's code). M13-01 and M13-02 are art by the user; the code does not wait for them.
 - 2026-12-23 (M12 closed): PR #51 is merged with all GitHub checks green. No build card is open; the next steps are the user's (above).
 - 2026-12-23 (M12 built): paths, play time over all devices and four weeks of time are done; M12-TB and M12-08 passed. An existing database needs the migrations `AddPlayDaySource` and `AddLearningPaths`. Offline end-to-end tests of the stack need a production build of the kids app (`KIDS_URL`), not the dev server.
 - 2026-12-23 (M12 started): the user gave the word. M12-01 and M12-03 are started on `milestone/m12`.

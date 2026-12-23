@@ -3,7 +3,8 @@ import {
   buildLessonPack,
   SAMPLE_ACTIVITIES,
 } from '@dreamylearn/lesson-schema/testing';
-import { render, screen } from '@testing-library/react';
+import { buildScene } from '@dreamylearn/lesson-schema/testing/scene';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -270,6 +271,50 @@ describe('LessonPlayerScreen', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Back' }));
       await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
       expect(screen.getByText('path page')).toBeInTheDocument();
+    });
+  });
+
+  describe('with a scene', () => {
+    const FOREST = '/packs/scenes/forest/v1';
+
+    function serve(sceneFile: () => Response) {
+      const catalog = buildCatalog();
+      catalog.islands[0]!.scene = { sceneId: 'forest', version: 1 };
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (input: RequestInfo | URL) => {
+          const url = String(input);
+          if (url === '/packs/catalog.json') return jsonResponse(catalog);
+          if (url === '/packs/lang-letters-01/v1/lesson.json') return jsonResponse(lessonPack);
+          if (url === `${FOREST}/scene.json`) return sceneFile();
+          return new Response('not found', { status: 404 });
+        }),
+      );
+    }
+    const background = () => document.querySelector(`img[src="${FOREST}/background.webp"]`);
+
+    it('shows it around the lesson and cheers until Next', async () => {
+      serve(() => jsonResponse(buildScene()));
+      renderPlayer();
+      await screen.findByRole('heading', { name: 'Which one is B?' });
+      await waitFor(() => expect(background()).not.toBeNull());
+      expect(screen.getByRole('img', { name: 'Nunu' })).toBeInTheDocument();
+      expect(document.querySelector('[data-cheer]')).toBeNull();
+      await userEvent.click(screen.getByRole('button', { name: 'B' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+      await waitFor(() => expect(document.querySelector('[data-cheer]')).not.toBeNull());
+      expect(await screen.findByRole('img', { name: 'Nunu is happy' })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+      expect(document.querySelector('[data-cheer]')).toBeNull();
+    });
+
+    it('plays the plain lesson when the scene cannot be loaded', async () => {
+      serve(() => new Response('', { status: 404 }));
+      renderPlayer();
+      await waitFor(() => expect(fetch).toHaveBeenCalledWith(`${FOREST}/scene.json`));
+      await waitFor(() => expect(document.querySelector('[data-lesson-card]')).toBeNull());
+      await playToTheEnd();
+      expect(await screen.findByText('You did it!')).toBeInTheDocument();
     });
   });
 

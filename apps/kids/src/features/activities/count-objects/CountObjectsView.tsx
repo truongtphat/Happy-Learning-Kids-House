@@ -34,8 +34,8 @@ export function CountObjectsView({
   }
 
   return (
-    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,1.75rem)]">
-      <ul className="flex flex-wrap justify-center gap-2 rounded-[28px] bg-surface-muted p-2 md:gap-4 md:p-5">
+    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,1.75rem)] sideways-phone:grid sideways-phone:grid-cols-[minmax(0,1fr)_minmax(12.5rem,36%)] sideways-phone:items-center sideways-phone:gap-3">
+      <ul className="flex flex-wrap justify-center gap-2 rounded-[28px] bg-surface-muted p-2 md:gap-4 md:p-5 sideways-phone:gap-1 sideways-phone:p-1">
         {Array.from({ length: activity.count }, (_, index) => {
           const number = touched.indexOf(index) + 1;
           return (

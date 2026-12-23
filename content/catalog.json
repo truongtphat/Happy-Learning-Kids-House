@@ -4,6 +4,7 @@
     {
       "id": "language",
       "status": "live",
+      "scene": { "sceneId": "forest", "version": 1 },
       "levels": [
         {
           "id": "lang-l1",
@@ -468,6 +469,7 @@
     {
       "id": "math",
       "status": "live",
+      "scene": { "sceneId": "sea", "version": 1 },
       "levels": [
         {
           "id": "math-l1",

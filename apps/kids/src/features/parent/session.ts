@@ -12,7 +12,11 @@ export type SessionResult = { ok: true } | { ok: false; errorKey: string };
 
 type Listener = () => void;
 
+const SUPERSEDED = 'refresh_superseded';
+const OTHER_TAB_MS = 300;
+
 let state: SessionState = { status: 'unknown' };
+let pendingRestore: Promise<void> | undefined;
 const listeners = new Set<Listener>();
 
 function setState(next: SessionState) {
@@ -73,15 +77,31 @@ export async function logout(): Promise<void> {
   }
 }
 
-// Called when /parent opens and once after a 401: refreshes the in-memory token from the HttpOnly cookie.
-export async function restore(): Promise<void> {
-  const { data, response } = await getApiClient().POST('/auth/refresh');
+// Two tabs share one cookie. If the other tab refreshed first, its new cookie works a moment later.
+async function refreshOnceMoreAfterOtherTab() {
+  const first = await getApiClient().POST('/auth/refresh');
+  if (!readProblemCodes(first.error)?.includes(SUPERSEDED)) return first;
+  await new Promise((resolve) => setTimeout(resolve, OTHER_TAB_MS));
+  return getApiClient().POST('/auth/refresh');
+}
+
+async function refreshSession(): Promise<void> {
+  const { data, response } = await refreshOnceMoreAfterOtherTab();
   if (!data || response.status === 401) {
     setAccessToken(undefined);
     setState({ status: 'signedOut' });
     return;
   }
   signIn(data.accessToken);
+}
+
+// Called when /parent opens and once after a 401: refreshes the in-memory token from the HttpOnly cookie.
+// Concurrent calls share one refresh, because refresh tokens rotate.
+export function restore(): Promise<void> {
+  pendingRestore ??= refreshSession().finally(() => {
+    pendingRestore = undefined;
+  });
+  return pendingRestore;
 }
 
 // Runs a signed-in call; on 401 restores the session once and retries once.
@@ -108,6 +128,7 @@ export async function withPassword<T extends { error?: unknown; response: Respon
 }
 
 export function resetSessionForTests(): void {
+  pendingRestore = undefined;
   setAccessToken(undefined);
   setState({ status: 'unknown' });
 }

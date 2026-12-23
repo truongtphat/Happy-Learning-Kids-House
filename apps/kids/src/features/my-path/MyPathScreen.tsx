@@ -7,7 +7,7 @@ import { WORLD_MAP_ART } from '../../shared/ui/art';
 import { useAccessGuard } from '../access';
 import { contentLanguage } from '../audio';
 import { PathScreen } from '../island/PathScreen';
-import { prefetchLessons } from '../island/prefetch-next';
+import { prefetchLessons, prefetchScenes } from '../island/prefetch-next';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
@@ -37,6 +37,10 @@ export function MyPathScreen() {
         const taught = contentLanguage(island.id, uiLanguage, level.contentLanguage);
         await prefetchLessons([lesson], taught, uiLanguage);
       }
+      await prefetchScenes(
+        catalogValue,
+        upcoming.slice(0, PREFETCH_COUNT).map(({ lesson }) => lesson),
+      );
     })();
   }, [catalogValue, path, progress, progressReady, uiLanguage]);
 

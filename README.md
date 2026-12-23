@@ -8,7 +8,7 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![Nunu the capybara, the guide](docs/readme-media/nunu.webp)
 
-![A lesson: Nunu asks which one is the cat, and three pictures to choose from](docs/readme-media/lesson-player.webp)
+![A lesson in the forest: Nunu with a flower crown claps after a right answer, next to a card with three letters](docs/readme-media/lesson-player.webp)
 
 ![Language Island with the Tiếng Việt path chosen: lessons for letters and rhymes](docs/readme-media/tieng-viet-path.webp)
 
@@ -16,7 +16,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
-- **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 83 lessons, most of them for grade 1 (letters, words, sounds, numbers to 100, shapes, measuring, clocks and days), with original watercolor pictures and exactly drawn shapes, rulers and clocks; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
+- **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 83 lessons, most of them for grade 1 (letters, words, sounds, numbers to 100, shapes, measuring, clocks and days), with original watercolor pictures and exactly drawn shapes, rulers and clocks; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. All answers fit on the screen, and the next lesson is one tap away.
+- **Lively lessons, calm thinking.** Language lessons play in a forest and Math lessons under water, and Nunu dresses for the place. While the child thinks, nothing moves; Nunu thinks along, cheers after a wrong answer, and after a right one the whole scene celebrates for about four seconds. Works offline, and stays still for families who switch movement off.
 - **English and Vietnamese.** English is the default; every screen is bilingual. Language Island has two paths: English, and Tiếng Việt with 24 reading lessons from the first letters to short texts.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math and Tiếng Việt) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
@@ -30,9 +31,9 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 Key moments from the running app, with made-up families and seed lessons.
 
-**A lesson.** Nunu asks, a wrong answer gets a kind second try, and the end offers the next lesson.
+**A right answer.** Nunu jumps and claps, leaves fall and the bird flies in the forest; fish and bubbles rise in the sea. Then it is quiet again for the next question.
 
-![A lesson on a tablet: finding the cat after a second try, listening, matching words to pictures, and the stars at the end](docs/readme-media/lesson.gif)
+![Two right answers: Nunu jumps in the forest while leaves fall, then under water while fish swim by](docs/readme-media/lesson.gif)
 
 **Parent and child on separate devices.** The parent opens the child's tablet with a one-time code, sees the stars arrive, ends access and opens it again.
 

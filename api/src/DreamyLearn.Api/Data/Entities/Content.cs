@@ -47,6 +47,8 @@ public sealed class LessonVersion
     public string? PackUrl { get; set; }
     public string? PackHash { get; set; }
     public DateTimeOffset? PublishedAt { get; set; }
+    // PostgreSQL's own row mark (xmin): a save fails when someone else changed the row since it was read.
+    public uint RowVersion { get; set; }
 }
 
 public sealed class MediaAsset

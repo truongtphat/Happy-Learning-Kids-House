@@ -1,15 +1,20 @@
 import { expect, type Page } from '@playwright/test';
 
+/** Answers the question for grown-ups in front of the parent area. */
+export async function passGrownUpQuestion(page: Page): Promise<void> {
+  const question = await page.getByText(/What is \d+ × \d+\?/).innerText();
+  const [, a, b] = question.match(/(\d+) × (\d+)/) ?? [];
+  await page.getByLabel('Your answer').fill(String(Number(a) * Number(b)));
+  await page.getByRole('button', { name: 'Continue' }).click();
+}
+
 /** Creates a parent account with the child "Mai" and returns its password. */
 export async function signUpWithChild(page: Page): Promise<string> {
   const email = `parent-${crypto.randomUUID()}@example.com`;
   const password = `Pw-${Date.now()}-journey`;
 
   await page.goto('/parent');
-  const question = await page.getByText(/What is \d+ × \d+\?/).innerText();
-  const [, a, b] = question.match(/(\d+) × (\d+)/) ?? [];
-  await page.getByLabel('Your answer').fill(String(Number(a) * Number(b)));
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await passGrownUpQuestion(page);
 
   await page.getByRole('tab', { name: 'Create account' }).click();
   await page.getByLabel('Email').fill(email);

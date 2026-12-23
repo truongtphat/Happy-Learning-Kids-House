@@ -104,7 +104,7 @@ export function DragMatchView({
   }
 
   return (
-    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,2rem)]">
+    <div className="flex flex-col gap-[clamp(0.75rem,4cqh,2rem)] sideways-phone:gap-2">
       <p className="text-center text-xl text-ink-soft max-md:sr-only short:sr-only">
         {t('activities.dragHelp')}
       </p>
@@ -121,7 +121,7 @@ export function DragMatchView({
               data-item-id={pair.id}
               aria-pressed={isHeld}
               disabled={locked || isUsed}
-              className={`${TILE_CLASSES} min-h-20 touch-none border-b-[7px] ${
+              className={`${TILE_CLASSES} min-h-20 touch-none border-b-[7px] sideways-phone:min-h-14 sideways-phone:flex-row sideways-phone:border-b-4 ${
                 isHeld ? 'border-primary bg-primary-soft' : 'border-border bg-card'
               } ${isUsed ? 'opacity-35' : ''} ${dragOffset ? 'z-10 shadow-soft' : ''}`}
               style={
@@ -167,7 +167,7 @@ export function DragMatchView({
                 mark === 'retry' ? `${accessibleName}. ${t('lesson.tryAgain')}` : accessibleName
               }
               disabled={locked}
-              className={`${TILE_CLASSES} justify-between gap-2 bg-surface-muted ${
+              className={`${TILE_CLASSES} justify-between gap-2 bg-surface-muted sideways-phone:flex-row sideways-phone:gap-1 ${
                 heldId !== null ? 'border-primary' : 'border-transparent'
               }`}
               onClick={() => handleTargetClick(pair.id)}
@@ -181,7 +181,7 @@ export function DragMatchView({
                 />
               </span>
               <span
-                className={`relative flex min-h-[clamp(4rem,20cqh,8.5rem)] w-full flex-col items-center justify-center rounded-xl border-3 p-0.5 md:rounded-2xl ${
+                className={`relative flex min-h-[clamp(4rem,20cqh,8.5rem)] w-full flex-col sideways-phone:min-h-14 sideways-phone:flex-[0_0_48%] sideways-phone:flex-row sideways-phone:gap-0.5 sideways-phone:px-0 items-center justify-center rounded-xl border-3 p-0.5 md:rounded-2xl ${
                   placedPair ? PLACE_MARK_CLASSES[mark] : 'border-dashed border-border bg-card'
                 }`}
               >

@@ -6,6 +6,10 @@ const SCREENS = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
   { width: 1366, height: 768 },
+  // Phones held sideways.
+  { width: 667, height: 375 },
+  { width: 740, height: 360 },
+  { width: 844, height: 390 },
 ];
 const MIN_TARGET_PX = 56;
 // Linux rounds every letter up to whole pixels. The extra spacing makes a word that only just fits
@@ -20,6 +24,7 @@ export async function expectFitsEveryScreen(page: Page, where: string): Promise<
   await setLetterSpacing(page, WIDER_FONT_SPACING);
   for (const screen of SCREENS) {
     await page.setViewportSize(screen);
+    await page.evaluate(untilPainted);
     const found = await page.evaluate(findLayoutProblems, MIN_TARGET_PX);
     problems.push(
       ...found.map((problem) => `${where} ${screen.width}x${screen.height}: ${problem}`),
@@ -36,16 +41,31 @@ async function setLetterSpacing(page: Page, spacing: string): Promise<void> {
   }, spacing);
 }
 
+// The lesson arranges itself while the browser draws; two frames later the screen is what a child sees.
+async function untilPainted(): Promise<void> {
+  for (let frame = 0; frame < 2; frame++)
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
-  await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
+  // A fixed list: the scene's pictures may join while the others are still loading.
+  const images = [...document.images];
+  await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
   const problems: string[] = [];
-  for (const image of document.images) {
+  for (const image of images) {
     if (image.naturalWidth === 0) problems.push(`picture ${image.src} does not show`);
   }
   const area = document.querySelector('[data-activity-area]')!;
   if (area.scrollHeight > area.clientHeight + 1)
     problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);
   if (area.scrollWidth > area.clientWidth + 1) problems.push('wider than the screen');
+  const card = document.querySelector('[data-lesson-card] > :first-child')?.getBoundingClientRect();
+  const nunu = document.querySelector('[data-nunu]')?.getBoundingClientRect();
+  if (card && nunu) {
+    if (nunu.right > card.left + 1 && nunu.top < card.bottom - 1)
+      problems.push('Nunu is on the card');
+    if (nunu.height < 80) problems.push(`Nunu is only ${Math.round(nunu.height)} px high`);
+  }
   if (document.documentElement.scrollHeight > window.innerHeight + 1) problems.push('page scrolls');
   for (const label of area.querySelectorAll('span')) {
     const text = label.firstChild;

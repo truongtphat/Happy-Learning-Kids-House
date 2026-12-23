@@ -75,7 +75,7 @@
       "invalidContent": "The content must be a JSON object.",
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
-      "versionConflict": "Someone else created a version at the same time. Reload and try again."
+      "versionConflict": "Someone else changed this lesson at the same time. Reload and try again."
     },
     "search": "Find a lesson",
     "noMatch": "No lesson matches. Try another word or status."

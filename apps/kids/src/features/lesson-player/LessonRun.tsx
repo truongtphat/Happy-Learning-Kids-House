@@ -1,4 +1,4 @@
-import { BottomBar, Button, Icon, ProgressSteps, SpeechBubble } from '@dreamylearn/ui';
+import { BottomBar, Button, Icon, ProgressSteps } from '@dreamylearn/ui';
 import {
   type ReactNode,
   useCallback,
@@ -13,26 +13,30 @@ import { useNavigate } from 'react-router';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { localize } from '../../shared/i18n/localize';
-import { type NunuPose, preloadNunu } from '../../shared/ui/nunu';
+import { drawnPose, poseUrl, preloadPictures } from '../../shared/ui/nunu';
+import { dressedPoseUrls } from '../../shared/ui/nunu-outfit/outfit-layers';
 import { getTemplate } from '../activities/registry';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
 import { recordEvent } from '../progress';
 import { completeLesson, type RewardSlug } from '../rewards';
+import { useCelebration, useLessonScene } from '../scene';
 import { isTimeUpNow } from '../time-limit';
 import { CompletionView, useNextLesson } from './completion';
 import { LeaveQuestion } from './LeaveQuestion';
 import { LessonFrame } from './LessonFrame';
 import type { LoadedLesson } from './load-lesson';
+import { poseFor, posesAhead } from './nunu-acting';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
 import type { CheckResult } from './template';
 
-const NUNU_REACTIONS: Record<CheckResult, { pose: NunuPose; labelKey: string }> = {
-  none: { pose: 'think', labelKey: 'lesson.nunuLabel' },
-  correct: { pose: 'clap', labelKey: 'lesson.nunuHappy' },
-  retry: { pose: 'thumb', labelKey: 'lesson.nunuCheering' },
+// A screen reader hears what the reaction means, not which pose shows it.
+const NUNU_LABELS: Record<CheckResult, string> = {
+  none: 'lesson.nunuLabel',
+  correct: 'lesson.nunuHappy',
+  retry: 'lesson.nunuCheering',
 };
 
 // persistProgress=false (lesson preview) plays the lesson without writing any progress or metrics.
@@ -53,6 +57,8 @@ export type LessonRunProps = LoadedLesson & {
 export function LessonRun({
   lessonRef,
   pack,
+  sceneRef,
+  placeInLevel = 0,
   onExit,
   onNextLesson,
   fromPath = false,
@@ -118,7 +124,21 @@ export function LessonRun({
     }).catch(() => undefined);
   }, [pack.lessonId, lessonRef.version, persistProgress]);
 
-  useEffect(() => preloadNunu(['think', 'clap', 'thumb', 'stand']), []);
+  const lessonScene = useLessonScene(sceneRef);
+  const outfit = lessonScene?.scene?.outfit;
+  const isSceneSettled = !lessonScene || outfit !== undefined;
+  const rightCount = placeInLevel + state.outcomes.length;
+  const isCorrect = state.result === 'correct';
+  const celebrating = useCelebration(isCorrect, activity?.id);
+
+  useEffect(() => {
+    if (!activity || !isSceneSettled) return;
+    const poses = posesAhead(activity.type, rightCount).map(drawnPose);
+    preloadPictures([
+      ...poses.flatMap((pose) => (outfit ? dressedPoseUrls(pose, outfit) : [poseUrl(pose)])),
+      poseUrl('stand'),
+    ]);
+  }, [activity, rightCount, outfit, isSceneSettled]);
 
   useEffect(() => {
     if (activity && !template) dispatch({ type: 'skip' });
@@ -180,11 +200,16 @@ export function LessonRun({
     }).catch(() => undefined);
   }
 
-  const isCorrect = state.result === 'correct';
-  const reaction = NUNU_REACTIONS[state.result];
   const promptFiles = activity.promptAudio?.[uiLanguage];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
   const hint = showHint(state) ? activity.hint : undefined;
+  const pose = poseFor({
+    activityType: activity.type,
+    result: state.result,
+    hintShown: hint !== undefined,
+    rightCount,
+    wrongCount: state.attempts,
+  });
 
   const bottomBar =
     state.result === 'none' ? (
@@ -232,6 +257,7 @@ export function LessonRun({
             </Button>
             <ProgressSteps
               total={pack.activities.length}
+              onPicture={lessonScene !== undefined}
               done={state.activityIndex + (isCorrect ? 1 : 0)}
               label={t('lesson.progress', {
                 current: state.activityIndex + 1,
@@ -240,27 +266,27 @@ export function LessonRun({
             />
           </>
         }
-        nunu={{ pose: reaction.pose, label: t(reaction.labelKey), happy: isCorrect }}
-        question={
-          <SpeechBubble
-            action={
-              hasPromptAudio ? (
-                <button
-                  type="button"
-                  aria-label={t('lesson.listen')}
-                  onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
-                  className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:size-16 short:size-14"
-                >
-                  <Icon name="sound" size={32} />
-                </button>
-              ) : undefined
-            }
-          >
-            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl">
+        nunu={{ pose: drawnPose(pose), label: t(NUNU_LABELS[state.result]), happy: isCorrect }}
+        activityId={activity.id}
+        lessonScene={lessonScene}
+        celebrating={celebrating}
+        question={{
+          action: hasPromptAudio ? (
+            <button
+              type="button"
+              aria-label={t('lesson.listen')}
+              onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
+              className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:size-16 short:size-14"
+            >
+              <Icon name="sound" size={32} />
+            </button>
+          ) : undefined,
+          text: (
+            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl sideways-phone:text-2xl">
               {localize(activity.prompt, uiLanguage)}
             </h1>
-          </SpeechBubble>
-        }
+          ),
+        }}
         bottomBar={bottomBar}
       >
         <template.View

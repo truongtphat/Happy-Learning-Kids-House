@@ -2,7 +2,7 @@
 category: brand
 title: "UX/UI guidelines (mobile, iPad, desktop)"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 02-brand/color-and-eye-comfort.md
   - 05-policies/child-safety-and-privacy.md
@@ -75,7 +75,7 @@ iPhone SE (375×667) · iPhone 15 (393×852) · mid-range Android (360×800) · 
 - **Immediate feedback** (< 100 ms visual response to every tap).
 - **Correct:** soft green check + short sound + Nunu claps; then move on automatically or with a big "Next".
 - **Incorrect:** soft apricot ↻ + "Let's try again!" + a hint after the 2nd try; never a red ✗, buzzer or score loss.
-- **Celebrations** are short (≤ 2 s), only at lesson completion and rewards.
+- **Celebrations:** after a right answer the scene and Nunu may move for about 4 s, then everything is still again. It never covers the card and never delays Next. At lesson completion and rewards ≤ 2 s.
 - **Motion:** gentle (≤ 300 ms transitions), purposeful, no constant looping animations on lesson screens; all non-essential motion is off under `prefers-reduced-motion`.
 
 ## 7. Accessibility (WCAG 2.2 AA minimum)

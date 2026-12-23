@@ -8,6 +8,7 @@
   },
   "scripts": {
     "images": "tsx scripts/images.ts",
+    "nunu-layers": "tsx scripts/nunu-layers.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

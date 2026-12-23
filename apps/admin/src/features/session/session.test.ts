@@ -52,6 +52,19 @@ describe('staff session', () => {
     expect(getSessionState()).toEqual({ status: 'signedOut' });
   });
 
+  it('triesOnceMoreWhenAnotherTabRefreshedFirst', async () => {
+    client.POST.mockResolvedValueOnce({
+      ...reply(401),
+      error: { errors: ['refresh_superseded'] },
+    }).mockResolvedValueOnce(reply(200, { accessToken: 'fresh', expiresInSeconds: 900 }));
+    client.GET.mockResolvedValueOnce(reply(200, { id: 'staff-1', role: 'admin' }));
+
+    await restore();
+
+    expect(client.POST).toHaveBeenCalledTimes(2);
+    expect(getSessionState()).toEqual({ status: 'signedIn', role: 'admin' });
+  });
+
   it('withSessionRetriesOnceAfterA401', async () => {
     client.POST.mockResolvedValueOnce(reply(200, { accessToken: 'fresh', expiresInSeconds: 900 }));
     client.GET.mockResolvedValueOnce(reply(200, { id: 'staff-1', role: 'admin' }));

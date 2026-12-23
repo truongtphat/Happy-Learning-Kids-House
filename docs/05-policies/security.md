@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -34,9 +34,9 @@ related:
 ## 2. Secure-by-default rules
 | Area | Rule |
 |---|---|
-| **Auth** | Passwords hashed with ASP.NET Core Identity (PBKDF2) or Argon2. Short-lived JWT access tokens (≤ 15 min); refresh tokens rotated on each use, stored hashed, revocable. Rate-limit login, register and reset per internet address, and password checks of a signed-in parent per account. Token refresh has only the general limit, because the token cannot be guessed |
+| **Auth** | Passwords hashed with ASP.NET Core Identity (PBKDF2) or Argon2. Short-lived JWT access tokens (≤ 15 min); refresh tokens rotated on each use, stored hashed, revocable. Refreshing swaps a token in one database step; a second use within 10 seconds (two tabs) is refused, a later one ends the session. Rate-limit login, register and reset per internet address, and password checks of a signed-in parent per account. Sign-in also has a limit per account, for unknown emails too: after 5 misses 1 minute, doubling up to 15; a device that already has a session of the account counts on its own, so nobody can lock the owner out. Token refresh has only the general limit, because the token cannot be guessed |
 | **Tokens in the browser** | Refresh token in an `HttpOnly; Secure; SameSite=Strict` cookie. The access token is kept in memory, **never in `localStorage`** |
-| **Authorization** | Every endpoint checks ownership: a parent can only reach their own children's data. Staff roles are checked server-side. Deny by default |
+| **Authorization** | Every endpoint checks ownership: a parent can only reach their own children's data. Staff roles are read from the database at every call, never from the token. Deny by default. Every address has a decided rule per kind of person in `EndpointMatrixTests`; a new address without one fails the build |
 | **Input** | Validate every request (schema/validators) and every lesson pack (`lesson-schema`). Parameterized queries only (EF Core) |
 | **Output** | No `dangerouslySetInnerHTML` with user or CMS content. Escape everything |
 | **HTTP** | HTTPS only (Cloudflare). Headers: CSP (no inline scripts, no third-party origins), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'` (from M10 the kids `/preview` page alone allows the Studio's origin). CORS restricted to our own origins |
@@ -53,6 +53,7 @@ related:
 | Secret scan (gitleaks) | Pre-commit + CI |
 | Dependency vulnerabilities (`pnpm audit --audit-level high`, `dotnet list package --vulnerable --include-transitive`) | CI |
 | Static analysis (CodeQL for JS/TS and C#) | CI (GitHub) |
+| Every attack in the [attack list](ai-access-security.md#attack-list) of a finished card has a test (`check_attack_tests.py`) | CI |
 | .NET analyzers + warnings as errors | Build |
 | Dependabot updates | GitHub (weekly) |
 
@@ -83,3 +84,4 @@ The review covers:
 | M10 | 2026-12-23 | Pass: 4/4 scanners clean; only the Studio can embed `/preview` (tested with real sites), reading media is staff only and by id, the Studio got its own strict headers (closes the M4 finding), and the kids policy now allows its API ([M10-08](../08-delivery/tasks/m10/m10-08-security-review.md)) | 1 low, accepted: missing Vietnamese is blocked in the Studio, not by the API |
 | M11 | 2026-12-23 | Pass: 4/4 scanners clean; one new catalog field, no new endpoint, package or child data; no links or markup in the 83 lessons ([M11-04](../08-delivery/tasks/m11/m11-04-security-review.md)) | none |
 | M12 | 2026-12-23 | Pass: 4/4 scanners clean; every path call checked with another parent, staff and a linked device; path names are plain text; the random device number is per child, not logged, in the download and deleted with the child; no new dependency ([M12-08](../08-delivery/tasks/m12/m12-08-security-review.md)) | none |
+| M13 + M16-15 | 2026-12-24 | Pass: 4/4 scanners clean; scenes name plain `.webp` files only, checked by schema, build and loader; security headers unchanged; scenes and poses are not recorded; no new dependency; sign-in, roles and publishing tightened with 26 new attack tests ([M13-09](../08-delivery/tasks/m13/m13-09-security-review.md), [M16-15](../08-delivery/tasks/m16/m16-15-close-gaps.md)) | Low: lesson content is fully checked only in the Studio, until M16-02. Final art gets its own check in M13-08 |

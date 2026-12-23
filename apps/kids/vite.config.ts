@@ -35,7 +35,14 @@ export default defineConfig(({ mode }) => {
             {
               urlPattern: ({ url }) => url.pathname.startsWith('/art/'),
               handler: 'CacheFirst',
-              options: { cacheName: 'dl-art-v1', expiration: { maxEntries: 80 } },
+              options: { cacheName: 'dl-art-v1', expiration: { maxEntries: 120 } },
+            },
+            {
+              // The app saves packs in this cache itself; pictures shown by an <img> must find them there.
+              urlPattern: ({ url, request }) =>
+                url.pathname.startsWith('/packs/') && request.destination === 'image',
+              handler: 'CacheFirst',
+              options: { cacheName: 'dl-packs-v1' },
             },
           ],
         },
