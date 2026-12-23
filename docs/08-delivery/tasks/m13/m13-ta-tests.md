@@ -60,4 +60,4 @@ Prove that every lesson still works and fits, now with a scene.
 - A hill in the sea was cut off straight, visible on phones.
 - Tests that failed by chance or by time of day: break reminder (every evening from 23:45), child access, celebration.
 
-**Known, not new:** on a phone held sideways some activities still scroll (27 of 68 looked at, 33 before M13).
+**Fixed after the gate:** on a phone held sideways every matching, ordering and counting activity scrolled (138 of 398 activities). Now none does; `lesson-layout.ts` checks three sideways sizes for every lesson, EN and VI. Rerun on 2026-12-24: kids unit tests 572 pass, browser suite 340 pass, 0 fail, 428 skipped by design, 136.4 KB. Command 7 was not run again, because the change is only layout for that screen size.

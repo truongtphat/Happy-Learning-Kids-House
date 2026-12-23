@@ -18,10 +18,10 @@ legend{float:left;color:var(--soft);font-size:15px}
 .seg button{border:0;background:none;min-height:40px;padding:0 12px;border-radius:10px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 .desk{flex:1;min-height:560px;display:grid;place-items:center;overflow:hidden}
-.stage{position:relative;width:100%;height:100%;container-type:size;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.stage{--bar:104px;position:relative;width:100%;height:100%;container-type:size;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
 .phone .desk{padding:16px;overflow:auto;min-height:792px}
 .phone .stage{width:min(390px,100%);height:760px;border-radius:34px;box-shadow:0 0 0 8px #2f3437}
-.scenery{position:absolute;inset:0 0 104px;width:100%;height:calc(100% - 104px)}
+.scenery{position:absolute;inset:0;width:100%;height:calc(100% - var(--bar));object-fit:cover;object-position:50% 100%}[hidden]{display:none!important}
 .top{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 16px}
 .back{justify-self:start;min-height:56px;padding:0 20px 0 14px;border:2px solid var(--blue);border-radius:16px;background:var(--card);color:var(--blue);font:600 18px 'Baloo 2',sans-serif;display:flex;align-items:center;gap:8px}
 .steps{display:flex;gap:9px;background:var(--card);padding:8px 12px;border-radius:99px;margin:0}
@@ -42,56 +42,65 @@ h1{margin:0;font:600 clamp(26px,3.1cqw,38px)/1.15 'Baloo 2',sans-serif}
 .cheer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}.cheer>*{position:absolute;opacity:0}.cheer img{width:100%;display:block}
 .dots button{width:40px;height:40px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 1px var(--line);padding:0}.dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}.dots{display:flex;gap:7px;padding:3px}
 .friend{position:absolute;z-index:2}.friend img{width:100%;display:block}
-.bar{position:relative;z-index:4;height:104px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,7cqw,120px);background:var(--card)}
+.bar{position:relative;z-index:4;height:var(--bar);flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,7cqw,120px);background:var(--card)}
 .bar.ok{background:var(--ok2)}.bar.re{background:var(--re2)}
 .bar p{margin:0;font:600 clamp(21px,2.4cqw,28px)/1.15 'Baloo 2',sans-serif;display:flex;align-items:center;gap:12px}
 .bar p svg{flex:none;width:46px;height:46px;border-radius:50%;padding:9px;color:#fff;background:var(--ok)}.bar.re p svg{background:var(--re)}
 .go{flex:none;min-height:64px;padding:0 30px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:600 22px 'Baloo 2',sans-serif}
 .go:disabled{background:var(--muted);color:var(--soft);cursor:default}
 @container (max-width:700px){
- .top{padding:12px}.panel{left:14px;right:14px;top:0;transform:none}.nunu{left:16px;bottom:4%;height:min(25cqh,200px)}
+ .top{padding:12px}.panel{left:14px;right:14px;top:0;transform:none}.nunu{left:16px;bottom:4%;height:min(25cqh,200px)}.play:has(.panel:not(.counting)) .nunu{height:min(22cqh,160px)}
  .friend{left:var(--px)!important;top:auto!important;bottom:var(--pb);width:var(--pw)!important}.friend.wide{display:none}
+ .match{gap:8px}.match>div{min-height:56px;padding:6px;font-size:21px}.match .to img{height:48px}.match .slot{min-height:56px}
 }
 @media(max-width:700px){.desk{min-height:740px;flex:none;height:740px}.phone .desk{height:auto}}
 @media(prefers-reduced-motion:no-preference){
- .happy .nunu{transform-origin:50% 100%;animation:jump .8s ease-in-out 4}
- .happy .m-hop{animation:hopfar 4s ease-in-out}
- .happy .m-swim{animation:swim 4s ease-in-out}
- .happy .m-crawl{animation:crawl 4s ease-in-out}
- .happy .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 1.3s ease-in-out 3}
- .happy .fall{animation:fall 3s ease-in var(--d) both}
- .happy .cross{animation:cross 3.2s ease-in-out var(--d) both}
- .happy .up{animation:up 2.6s ease-out var(--d) both}
- .happy .rise{animation:rise 2.4s ease-out}
+ body:not(.still) .happy .nunu{transform-origin:50% 100%;animation:jump .8s ease-in-out 4}
+ body:not(.still) .happy .m-hop{animation:hopfar 4s ease-in-out}
+ body:not(.still) .happy .m-swim{animation:swim 4s ease-in-out}
+ body:not(.still) .happy .m-crawl{animation:crawl 4s ease-in-out}
+ body:not(.still) .happy .fall{animation:fall 3s ease-in var(--d) both}
+ body:not(.still) .happy .cross{animation:cross 3.2s ease-in-out var(--d) both}
+ body:not(.still) .happy .up{animation:up 2.6s ease-out var(--d) both}
 }
 @keyframes jump{0%,100%{transform:none}15%{transform:scale(1.05,.93)}50%{transform:translateY(-15%) scale(.98,1.03) rotate(-3deg)}85%{transform:scale(1.04,.95)}}
 @keyframes hopfar{0%,100%{transform:none}10%{transform:translate(-15%,-60%)}20%{transform:translate(-30%,0)}30%{transform:translate(-45%,-70%)}40%{transform:translate(-60%,0)}60%{transform:translate(-20%,-190%) rotate(-12deg)}80%{transform:translate(10%,-120%) rotate(8deg)}}
 @keyframes swim{0%,100%{transform:none}25%{transform:translate(-90%,-50%) rotate(-10deg)}50%{transform:translate(20%,70%) rotate(12deg)}75%{transform:translate(70%,-60%) rotate(-12deg)}}
 @keyframes crawl{0%,100%{transform:none}50%{transform:translate(330%,-40%) rotate(10deg)}}
-@keyframes sway{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
 @keyframes fall{0%{opacity:0;transform:translateY(-10cqh)}12%{opacity:1}50%{transform:translate(5cqw,36cqh) rotate(170deg)}88%{opacity:1}100%{opacity:0;transform:translate(-2cqw,84cqh) rotate(330deg)}}
 @keyframes cross{0%{opacity:1;transform:translateX(-20cqw)}50%{transform:translate(50cqw,-5cqh)}99%{opacity:1}100%{opacity:0;transform:translate(115cqw,2cqh)}}
 @keyframes up{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(2cqw,-78cqh)}}
-@keyframes rise{0%{transform:none}90%{transform:translateY(-330px);opacity:0}91%{transform:none;opacity:0}}
+.phone.sideways .desk{min-height:400px}.phone.sideways .stage{width:740px;height:360px;flex:none;--bar:88px}
+.match{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.match>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;padding:8px;font:600 24px/1.1 'Baloo 2',sans-serif;border:3px solid var(--line);background:var(--card);min-height:72px}
+.match .to{background:var(--muted);border-color:transparent}.match .to img{height:clamp(56px,13cqh,110px)}.match .slot{width:100%;min-height:60px;display:grid;place-items:center;border:3px dashed var(--line);border-radius:14px;background:var(--card)}
+@container (min-width:640px) and (max-height:480px){
+ .top{padding:8px 12px 6px}.panel{left:17cqw;right:1.5cqw;top:0;transform:none;max-width:none;border-radius:26px;padding:6px 12px;gap:4px}h1{font-size:24px}
+ .nunu{left:1.5cqw;height:min(58cqh,21cqw)}.friend.wide{display:none}
+ .panel.counting{grid-template-columns:minmax(0,1fr) minmax(200px,36%);align-items:center;column-gap:12px}.counting h1{grid-column:1/-1}
+ .count{padding:4px;gap:4px;font-size:34px}.ans{gap:12px}.ans button{min-height:92px;font-size:36px}
+ .match{gap:8px}.match>div{flex-direction:row;min-height:56px;padding:4px}.match .to img{height:48px}.match .slot{flex:0 0 44%;min-height:56px}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style></head><body>
 <div class="tools" id="tools"></div>
 <div class="desk"><main class="stage" id="stage">
- <svg class="scenery" id="scenery" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <img class="scenery" id="scenery" alt="" hidden>
  <div class="top"><button class="back" id="back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg>Back</button><div class="steps" role="img" aria-label="Question 2 of 4"><i></i><i></i><i></i><i></i></div></div>
  <div class="play"><div class="nunu" id="nunu"></div><div id="friends"></div><div class="cheer" id="cheer" aria-hidden="true"></div>
-  <section class="panel"><h1>How many flowers?</h1><div class="count" role="img" aria-label="A row of flowers to count" id="count"></div><div class="ans" id="ans"></div></section></div>
+  <section class="panel" id="panel"><h1 id="ask"></h1><div class="count" role="img" aria-label="A row of flowers to count" id="count"></div><div class="match" id="match"></div><div class="ans" id="ans"></div></section></div>
  <footer class="bar" id="bar"><p role="status" id="msg"></p><button class="go" id="go"></button></footer>
 </main></div>
 <script>{
 const $=i=>document.getElementById(i);
-/* A scene is only data: scenery, Nunu's outfit, friends, and what comes by after a right answer. */
+/* Shows the look of the finished app (M13). The app is the truth: content/scenes/ and apps/kids/src/features/scene/.
+   A scene is only data: background, Nunu's outfit, friends, and what comes by after a right answer. */
 const SCENES={
- none:{name:'Today',scenery:'none',wears:'none',scarf:'mustard',bag:'blue',cheer:'none',friends:[]},
- forest:{name:'Forest',scenery:'forest',wears:'leaves',scarf:'mustard',bag:'green',cheer:'petals',friends:[
+ none:{name:'No scene',wears:'none',scarf:'mustard',bag:'blue',cheer:'none',friends:[]},
+ forest:{name:'Forest',background:'../../../content/scenes/forest/background.webp',wears:'leaves',scarf:'mustard',bag:'green',cheer:'petals',friends:[
   {art:'bird',move:'hop',x:29,y:61,w:8.5,phone:[64,5,84]},
   {art:'ladybug',move:'crawl',x:3,y:83,w:4.4,turn:62,phone:[47,3,42]}]},
- sea:{name:'Underwater',scenery:'sea',wears:'mask',scarf:'coral',bag:'blue',cheer:'school',friends:[
+ sea:{name:'Underwater',background:'../../../content/scenes/sea/background.webp',wears:'mask',scarf:'coral',bag:'blue',cheer:'school',friends:[
   {art:'fish',move:'swim',x:27,y:12,w:10,phone:[60,11,108]},
   {art:'fish',move:'swim',x:3,y:23,w:5.5,flip:1,wide:1}]}};
 const WEARS={none:'Nothing',leaves:'Leaf crown',mask:'Diving mask'};
@@ -103,55 +112,28 @@ petals:()=>Array.from({length:22},(_,i)=>`<svg class="fall" viewBox="0 0 20 28" 
 school:()=>[[4,9],[12,6],[19,8],[66,7],[74,10],[82,6]].map(([y,w],i)=>`<div class="cross" style="left:0;top:${y}%;width:max(${w}cqw,54px);--d:${i*.14}s"><img src="art/fish.webp" alt=""></div>`).join('')+Array.from({length:18},(_,i)=>`<svg class="up" viewBox="0 0 20 20" style="left:${(i*41+3)%98}%;top:92%;width:${14+i%4*8}px;--d:${(i*5%13)/10}s"><circle cx="10" cy="10" r="8.6" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="1.3"/><circle cx="7" cy="7" r="2" fill="#fff"/></svg>`).join('')};
 const POSE={think:{w:270,x:157,y:134,r:-13,d:103},clap:{w:266,x:97,y:136,r:6,d:105},thumb:{w:316,x:147,y:133,r:0,d:104}};
 
-const blob=(x,y,r,c,s)=>`<g><g fill="${c}" stroke="${s}" stroke-width="5"><circle cx="${x-r*.62}" cy="${y+r*.18}" r="${r*.62}"/><circle cx="${x+r*.62}" cy="${y+r*.2}" r="${r*.6}"/><circle cx="${x-r*.28}" cy="${y-r*.42}" r="${r*.62}"/><circle cx="${x+r*.36}" cy="${y-r*.36}" r="${r*.58}"/></g><circle cx="${x}" cy="${y}" r="${r*.78}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.45}" r="${r*.36}" fill="#fff" opacity=".16"/></g>`;
-const tree=(x,y,h,r,c,s,t)=>`<g class="sway"><path d="M${x-h*.055} ${y}Q${x-h*.02} ${y-h*.5} ${x-h*.03} ${y-h}h${h*.06}Q${x+h*.02} ${y-h*.5} ${x+h*.07} ${y}z" fill="${t}"/>${blob(x,y-h,r,c,s)}</g>`;
-const grass=(x,y,k,c)=>`<path class="sway" d="M${x} ${y}q${-14*k} ${-30*k} ${-26*k} ${-38*k}q${20*k} ${6*k} ${28*k} ${26*k}q0 ${-34*k} ${8*k} ${-52*k}q${8*k} ${24*k} ${6*k} ${50*k}q${12*k} ${-20*k} ${28*k} ${-24*k}q${-18*k} ${16*k} ${-24*k} ${38*k}z" fill="${c}"/>`;
-const bloom=(x,y,c)=>`<g class="sway"><path d="M${x} ${y}v-34" stroke="#7d9c72" stroke-width="5"/>${[0,72,144,216,288].map(a=>`<circle cx="${x}" cy="${y-47}" r="8.5" fill="${c}" transform="rotate(${a} ${x} ${y-36})"/>`).join('')}<circle cx="${x}" cy="${y-36}" r="6" fill="#e9c877"/></g>`;
-const weed=(x,y,h,c)=>`<path class="sway" d="M${x-13} ${y}C${x-50} ${y-h*.3} ${x+34} ${y-h*.55} ${x-4} ${y-h}C${x+62} ${y-h*.6} ${x-14} ${y-h*.34} ${x+17} ${y}z" fill="${c}"/>`;
-const coral=(x,y,k,c)=>`<g fill="none" stroke="${c}" stroke-linecap="round" stroke-width="${20*k}"><path d="M${x} ${y}V${y-120*k}M${x} ${y-40*k}Q${x-52*k} ${y-46*k} ${x-52*k} ${y-104*k}M${x} ${y-62*k}Q${x+48*k} ${y-68*k} ${x+46*k} ${y-132*k}M${x-52*k} ${y-72*k}q${-26*k} ${-6*k} ${-28*k} ${-34*k}"/></g>`;
-const bub=(x,y,r)=>`<g class="rise"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.2}" fill="#fff"/></g>`;
-const map=(a,f)=>a.map(v=>f(...v)).join('');
-const SCENERY={none:()=>'',
-forest:()=>`<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#d6e8ea"/><stop offset=".75" stop-color="#f6efdc"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#b7cfa3"/><stop offset="1" stop-color="#93b384"/></linearGradient></defs><rect width="1600" height="900" fill="url(#a)"/><circle cx="1240" cy="150" r="66" fill="#fbf0c9"/>
-${map([[60,150],[210,190],[370,140],[540,180],[700,150],[880,190],[1050,145],[1220,185],[1390,150],[1550,180]],(x,h)=>tree(x,640,h+130,105,'#cfdfcd','#c3d6c2','#c7cfbd'))}
-<path d="M0 610Q400 540 820 606T1600 580V900H0z" fill="#c3d8b4"/>
-${map([[90,390,165],[470,330,120],[1130,320,125],[1500,400,175]],(x,h,r)=>tree(x,720,h,r,'#9dbd92','#87a97e','#a58a70'))}
-<path d="M0 700Q420 630 840 690T1600 672V900H0z" fill="url(#b)"/><path d="M690 900Q800 800 720 756T800 682Q850 720 850 762T980 900z" fill="#e9dcbb"/>
-${map([[1420,800,72],[1530,830,86],[20,850,74]],(x,y,r)=>blob(x,y,r,'#7fa377','#6d9167'))}
-${map([[330,740,1],[600,770,1.1],[1080,760,1],[1290,860,1.4],[560,880,1.3],[60,760,1]],(x,y,k)=>grass(x,y,k,'#7a9e70'))}
-${map([[640,850,'#e6b3b8'],[500,790,'#f4ead2'],[1130,860,'#c7b7dc'],[1210,800,'#e6b3b8'],[1050,880,'#f4ead2'],[380,880,'#c7b7dc']],bloom)}`,
-sea:()=>`<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#cfeaec"/><stop offset="1" stop-color="#83b9c8"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#efe0bd"/><stop offset="1" stop-color="#dcc698"/></linearGradient></defs><rect width="1600" height="900" fill="url(#a)"/>
-<g fill="#fff" opacity=".2"><path d="M180 0h130L560 900H230z"/><path d="M640 0h80l210 900H700z"/><path d="M1080 0h170l270 900h-330z"/></g>
-<path d="M0 560Q90 430 200 470T380 600Q470 520 560 560T760 690V800H0zM900 700Q1010 540 1130 590T1290 520Q1400 380 1500 440T1600 420V760H900z" fill="#8fbccb"/>
-<path d="M0 690Q60 560 150 600T300 740V800H0zM1240 760Q1330 610 1430 630T1600 560V800H1240z" fill="#7aa9bb"/>
-${map([[80,790,330],[140,800,230],[1480,800,380],[1545,810,290],[590,770,170]],(x,y,h)=>weed(x,y,h,'#7fae98'))}
-<path d="M0 760Q380 700 800 748T1600 730V900H0z" fill="url(#b)"/>
-<g fill="none" stroke="#cdb584" stroke-width="5" stroke-linecap="round"><path d="M480 830q50-16 100 0t100 0M960 870q50-16 100 0t100 0M700 790q40-12 80 0"/></g>
-${coral(1370,830,1.15,'#dca79c')}${coral(620,800,.62,'#c5b3d6')}${coral(30,870,.9,'#dca79c')}
-${map([[1290,850,190],[1240,860,120]],(x,y,h)=>weed(x,y,h,'#6f9f89'))}
-<path d="M1010 838a42 42 0 0 1 84 0q-42 22-84 0z" fill="#f5e4d8" stroke="#cfae9b" stroke-width="4"/><path d="M1052 797v48M1032 803l12 43M1072 803l-12 43" stroke="#cfae9b" stroke-width="4"/>
-<ellipse cx="1520" cy="858" rx="70" ry="38" fill="#a5b7bb"/><ellipse cx="1500" cy="846" rx="34" ry="13" fill="#bccbce"/>
-${map([[600,430,17],[636,370,10],[585,330,7],[1530,300,15],[1495,240,9],[60,420,13],[850,650,12],[720,560,8]],bub)}`};
-
 function clothes(w,p){const {x,y,r,d}=POSE[p],k=d/104;let s='';
  if(w==='mask')s=`<path d="M-60-36H60Q92-36 92-4T58 34Q32 36 20 14 0-4-20 14-32 36-58 34-92 28-92-4T-60-36z" fill="#d9f1f5" fill-opacity=".34" stroke="#4d87a0" stroke-width="11" stroke-linejoin="round"/><path d="M-70-12q6-12 22-13M42-12q6-12 22-13" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>`;
  if(w==='leaves'){for(let i=-4;i<=4;i++){const a=i*17,X=i*19,Y=-50+i*i*1.7;s+=`<path d="M0 0Q-15-15 0-34 15-15 0 0z" transform="translate(${X} ${Y+6}) rotate(${a+(i%2?26:-20)})" fill="${i%2?'#86aa76':'#6f9665'}" stroke="#587d51" stroke-width="2.5"/>`}
   for(const [i,c] of[[-3,'#e6b3b8'],[0,'#f4ead2'],[3,'#e6b3b8']]){const X=i*19,Y=-52+i*i*1.7;s+=`<g transform="translate(${X} ${Y})">${[0,72,144,216,288].map(a=>`<circle cy="-8" r="7" fill="${c}" stroke="#c99a9b" stroke-width="1" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#dcb75f"/></g>`}}
  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`}
 
-const art={};for(const p in POSE)for(const k of ['','-scarf','-bag']){const i=art[p+k]=new Image();i.onload=()=>paint();i.src=`art/${p}${k}.webp`}
+const art={};for(const p in POSE)for(const k of ['','-scarf','-bag']){const i=art[p+k]=new Image();i.src=`art/${p}${k}.webp`}
+/* As in the app: Nunu appears only when picture, scarf and backpack are all there. */
+let dressed=false;Promise.allSettled(Object.values(art).map(i=>i.decode())).then(()=>{dressed=true;$('nunu').style.visibility='';paint()});
 /* The picture, then its scarf and backpack again as gray layers tinted with the chosen colour. */
 function paint(){const p=pose(),c=$('body'),base=art[p];if(!c||!base.complete||!base.naturalWidth)return;c.width=POSE[p].w;c.height=480;const g=c.getContext('2d');g.drawImage(base,0,0);
  for(const [k,col] of [['-scarf',SCARF[st.scarf][1]],['-bag',BAG[st.bag][1]]]){const i=art[p+k];if(!col||!i.complete||!i.naturalWidth)continue;const t=document.createElement('canvas');t.width=c.width;t.height=480;const q=t.getContext('2d');q.drawImage(i,0,0);q.globalCompositeOperation='multiply';q.fillStyle=col;q.fillRect(0,0,t.width,480);q.globalCompositeOperation='destination-in';q.drawImage(i,0,0);g.drawImage(t,0,0)}}
 const pose=()=>({none:'think',ok:'clap',re:'thumb'}[st.result]);
-const st={scene:'forest',wears:'leaves',scarf:'mustard',bag:'green',phone:false,pick:null,result:'none'};let timer;
+const st={scene:'forest',wears:'leaves',scarf:'mustard',bag:'green',screen:'full',ask:'count',move:'on',pick:null,result:'none'};let timer;
 const seg=(id,label,opts,cur)=>`<fieldset><legend>${label}</legend><div class="seg">${Object.entries(opts).map(([k,v])=>`<button id="${id}-${k}" data-g="${id}" data-v="${k}" aria-pressed="${k===String(cur)}">${v}</button>`).join('')}</div></fieldset>`;
 const dots=(id,label,o,cur)=>`<fieldset><legend>${label}</legend><div class="dots">${Object.entries(o).map(([k,v])=>`<button id="${id}-${k}" data-g="${id}" data-v="${k}" aria-label="${label}: ${v[0]}" title="${v[0]}" aria-pressed="${k===cur}" style="background:${v[2]||v[1]}"></button>`).join('')}</div></fieldset>`;
-function tools(){const f=document.activeElement?.id;$('tools').innerHTML=seg('scene','Scene',Object.fromEntries(Object.entries(SCENES).map(([k,s])=>[k,s.name])),st.scene)+seg('wears','Nunu wears',WEARS,st.wears)+dots('scarf','Scarf',SCARF,st.scarf)+dots('bag','Backpack',BAG,st.bag)+seg('phone','Screen',{false:'Full size',true:'Phone'},st.phone);if(f)$(f)?.focus()}
-function scene(){const s=SCENES[st.scene];$('cheer').innerHTML=CHEER[s.cheer]();$('scenery').innerHTML=SCENERY[s.scenery]();
+function tools(){const f=document.activeElement?.id;$('tools').innerHTML=seg('scene','Scene',Object.fromEntries(Object.entries(SCENES).map(([k,s])=>[k,s.name])),st.scene)+seg('wears','Nunu wears',WEARS,st.wears)+dots('scarf','Scarf',SCARF,st.scarf)+dots('bag','Backpack',BAG,st.bag)+seg('screen','Screen',{full:'Full size',phone:'Phone',sideways:'Phone, sideways'},st.screen)+seg('ask','Question',{count:'Counting',match:'Matching (layout only)'},st.ask)+seg('move','Movement',{on:'On',off:'Off'},st.move);if(f)$(f)?.focus()}
+function scene(){const s=SCENES[st.scene];$('cheer').innerHTML=CHEER[s.cheer]();$('scenery').hidden=!s.background;if(s.background)$('scenery').src=s.background;
  $('friends').innerHTML=s.friends.map(f=>`<div class="friend ${f.wide?'wide':''}" style="left:${f.x}cqw;top:${f.y}%;width:${f.w}cqw;${f.phone?`--px:${f.phone[0]}%;--pb:${f.phone[1]}%;--pw:${f.phone[2]}px`:''}"><div class="m-${f.move}"><img src="art/${f.art}.webp" alt="" style="transform:rotate(${f.turn||0}deg) scaleX(${f.flip?-1:1})"></div></div>`).join('')}
 function lesson(){const p=pose(),P=POSE[p],r=st.result;
- $('stage').className='stage '+st.scene;document.body.classList.toggle('phone',st.phone);
+ $('nunu').style.visibility=dressed?'':'hidden';$('stage').className='stage '+st.scene;document.body.className=(st.screen==='full'?'':'phone ')+(st.screen==='sideways'?'sideways ':'')+(st.move==='off'?'still':'');
+ const counting=st.ask==='count';$('panel').classList.toggle('counting',counting);$('ask').textContent=counting?'How many flowers?':'Match the word to the picture';$('count').hidden=$('ans').hidden=!counting;$('match').hidden=counting;
  $('nunu').innerHTML=`<svg viewBox="0 0 ${P.w} 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="${P.w/2}" cy="466" rx="112" ry="15" fill="#2f3437" opacity="${st.scene==='none'?0:.16}"/></svg><canvas id="body"></canvas><svg viewBox="0 0 ${P.w} 480" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Nunu">${clothes(st.wears,p)}</svg>`;paint();
  const f=document.activeElement?.id;
  $('ans').innerHTML=[6,7,8].map(n=>`<button id="n${n}" data-n="${n}" aria-pressed="${st.pick===n}" ${r==='ok'?'disabled':''} class="${st.pick===n?(r==='none'?'sel':r):''}">${n}</button>`).join('');if(f)$(f)?.focus();
@@ -160,9 +142,10 @@ function lesson(){const p=pose(),P=POSE[p],r=st.result;
  $('go').textContent=r==='ok'?'Play again':'Check';$('go').disabled=r==='re'||(r==='none'&&st.pick===null)}
 function reset(){st.pick=null;st.result='none';clearTimeout(timer);lesson()}
 $('count').innerHTML='<span>🌸</span>'.repeat(7);
+$('match').innerHTML=['bird','fish','ladybug'].map(n=>`<div>${n}</div>`).join('')+['fish','ladybug','bird'].map(n=>`<div class="to"><img src="art/${n}.webp" alt="${n}"><span class="slot"></span></div>`).join('');
 $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {g,v}=b.dataset;
- if(g==='scene'){st.scene=v;for(const k of ['wears','scarf','bag'])st[k]=SCENES[v][k]}if(['wears','scarf','bag'].includes(g))st[g]=v;if(g==='phone')st.phone=v==='true';
- tools();if(g==='scene')scene();const h=$('stage').classList.contains('happy');g==='scene'?reset():lesson();if(h&&g!=='scene')$('stage').classList.add('happy')});
+ if(g==='scene'){st.scene=v;for(const k of ['wears','scarf','bag'])st[k]=SCENES[v][k]}if(['wears','scarf','bag'].includes(g))st[g]=v;if(g==='screen')st.screen=v;if(g==='move')st.move=v;if(g==='ask'){st.ask=v;st.pick=null;st.result='none'}
+ tools();if(g==='scene')scene();const h=$('stage').classList.contains('happy');g==='scene'?reset():lesson();if(h&&g!=='scene'&&g!=='ask')$('stage').classList.add('happy')});
 $('ans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pick=+b.dataset.n;st.result='none';lesson()});
 $('go').addEventListener('click',()=>{if(st.result==='ok')return reset();st.result=st.pick===7?'ok':'re';lesson();
  if(st.result==='ok'){$('stage').classList.add('happy');timer=setTimeout(()=>$('stage').classList.remove('happy'),4400)}});

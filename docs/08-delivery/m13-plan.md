@@ -77,7 +77,9 @@ Seven exist: wave, point, clap, think, thumb, sleep, stand. Ten are new. The fac
 | `CHEER` petals, bubbles, crossing fish; movements `jump`, `hopfar`, `swim`, `crawl` | `SceneCheer`, `index.css`, same timing | M13-06 |
 | Scene, outfit and screen switches | The Studio's scene editor | M15 |
 
-**Three things differ from the prototype:**
+**The prototype was updated to the finished app on 2026-12-24** (backgrounds, movement, phone held sideways). It takes the backgrounds from `content/scenes/`, so the final art appears in it by itself.
+
+**Three things differ from the first prototype:**
 1. Trees and seaweed do not sway: a painted background is one picture. Nunu, the friends, petals, bubbles and crossing fish still move. If it feels too little in the M13-06 check, swaying plants are added as separate pictures.
 2. The prototype shows one short counting question. Real lessons can need more height, so the card may grow and Nunu shrink.
 3. The crossing fish is named in the scene's data, so other scenes can use a bird or a comet.

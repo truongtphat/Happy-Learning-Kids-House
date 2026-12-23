@@ -29,6 +29,7 @@ The approved art replaces the drawings, and all ten poses are used.
 5. New sections in the mascot doc (pictures, prompts, tool, **Good**, **Fix in v2**); prompt log.
 6. Show the user every pose with every outfit, and both scenes at phone, iPad and desktop size. **The user approves.**
 7. Run gate commands 1–6 of M13-TA again.
+8. Delete `docs/02-brand/scene-prototype/` and its links.
 
 Art may arrive in parts: poses without a picture keep their fallback, and this card stays open or the rest moves to M15, as the user prefers.
 
