@@ -11,7 +11,7 @@ related:
 
 # M12 plan: my paths and adult supervision
 
-**Approved by the user on 2026-12-23, with its texts. Building is on hold until the user says to start:** M12-01 and M12-03 are `blocked` for that reason only; set them to `todo` then. This is phase A of the [proposal](../01-product/custom-learning-paths-spec.md).
+**Approved by the user on 2026-12-23, with its texts. Building started the same day.** This is phase A of the [proposal](../01-product/custom-learning-paths-spec.md).
 
 ## Goal
 A parent puts our lessons in an order that suits their child, and sees correctly how much time the child spends and what they finish.

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-03 Kids refactor: one path screen for islands and paths"
-status: blocked
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -17,8 +17,6 @@ owns: [apps/kids/src/features/island/]
 ---
 
 # M12-03 Kids refactor: one path screen for islands and paths
-
-> **On hold:** the plan is approved, but the user has not asked to start building. Then set this card to `todo`.
 
 ## Goal
 The picture, header, stones and bottom bar of the island can show any list of lessons. **Nothing changes for the child.**

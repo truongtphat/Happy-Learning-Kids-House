@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-01 API: play time per device and days played offline"
-status: blocked
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -19,8 +19,6 @@ owns: [api/src/DreamyLearn.Api/Features/Sync/, api/src/DreamyLearn.Api/Features/
 ---
 
 # M12-01 API: play time per device and days played offline
-
-> **On hold:** the plan is approved, but the user has not asked to start building. Then set this card to `todo`.
 
 ## Goal
 The adult sees the real time in the app: devices are added up, and days played offline arrive later.
