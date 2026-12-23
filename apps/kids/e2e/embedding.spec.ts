@@ -5,6 +5,8 @@ import { type BrowserContext, expect, test } from '@playwright/test';
 import { STUDIO_ORIGIN } from '../playwright.config';
 
 const OTHER_ORIGIN = 'http://localhost:4175';
+const EMBEDDED_PATHS = ['/preview', '/', '/map'] as const;
+type EmbeddedPath = (typeof EMBEDDED_PATHS)[number];
 
 test.skip(({ viewport }) => viewport?.width !== 1366, 'Headers are the same on every screen size.');
 
@@ -33,14 +35,19 @@ test('only the Studio can embed the preview, and nobody the rest', async ({ cont
 function serveSiteWithFrame(origin: string): Promise<Server> {
   const server = createServer((request, response) => {
     response.setHeader('Content-Type', 'text/html');
-    response.end(`<iframe src="http://localhost:4173${request.url}"></iframe>`);
+    const path = EMBEDDED_PATHS.find((candidate) => candidate === request.url);
+    response.end(path ? `<iframe src="http://localhost:4173${path}"></iframe>` : '');
   });
   return new Promise((resolve) => {
     server.listen(Number(new URL(origin).port), 'localhost', () => resolve(server));
   });
 }
 
-async function canEmbed(context: BrowserContext, origin: string, path: string): Promise<boolean> {
+async function canEmbed(
+  context: BrowserContext,
+  origin: string,
+  path: EmbeddedPath,
+): Promise<boolean> {
   const page = await context.newPage();
   await page.goto(`${origin}${path}`);
   await page.waitForLoadState('networkidle');
