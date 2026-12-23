@@ -1,10 +1,12 @@
 import { ScreenFrame } from '@dreamylearn/ui';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { LessonRun } from '../lesson-player/LessonRun';
-import { usePreviewLesson } from './use-preview-lesson';
+import { usePictureUrls } from './use-picture-urls';
+import { isEmbedded, type PreviewState, usePreviewLesson } from './use-preview-lesson';
 
-// Plays a lesson sent from the admin editor. Progress is never written here.
+// Plays a lesson sent from the Studio's editor. Progress is never written here.
 export function PreviewScreen() {
   const { t } = useTranslation();
   const preview = usePreviewLesson();
@@ -34,13 +36,36 @@ export function PreviewScreen() {
     );
   }
 
-  const { pack } = preview;
+  return <PreviewRun key={preview.receivedAt} preview={preview} />;
+}
+
+type PreviewRunProps = { preview: Extract<PreviewState, { status: 'ready' }> };
+
+function PreviewRun({ preview }: PreviewRunProps) {
+  const { t, i18n } = useTranslation();
+  const { pack, startAt, language, pictures } = preview;
+  const fileUrls = usePictureUrls(pictures);
+  const [round, setRound] = useState(0);
+
+  // Not `changeLanguage` from shared/i18n: that would save the choice on this device.
+  useEffect(() => {
+    if (language) void i18n.changeLanguage(language);
+  }, [i18n, language]);
+
+  const lessonRef = useMemo(
+    () => ({ lessonId: pack.lessonId, version: 1, title: pack.objective }),
+    [pack],
+  );
+
+  if (!fileUrls) return null;
   return (
     <LessonRun
-      key={pack.lessonId}
-      lessonRef={{ lessonId: pack.lessonId, version: 1, title: pack.objective }}
+      key={`${pack.lessonId}-${round}`}
+      lessonRef={lessonRef}
       pack={pack}
-      onExit={() => window.close()}
+      startAt={startAt}
+      fileUrls={fileUrls}
+      onExit={() => (isEmbedded() ? setRound((current) => current + 1) : window.close())}
       persistProgress={false}
       banner={
         <p role="note" className="bg-surface-muted p-2 text-center text-lg text-ink-soft">

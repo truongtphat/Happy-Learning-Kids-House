@@ -1,3 +1,4 @@
+import type { LessonPack } from '@dreamylearn/lesson-schema';
 import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -9,16 +10,32 @@ import { recordCompletion, recordEvent } from '../progress';
 import { PreviewScreen } from './PreviewScreen';
 import { usePreviewLesson } from './use-preview-lesson';
 
-vi.mock('./use-preview-lesson', () => ({ usePreviewLesson: vi.fn() }));
+vi.mock('./use-preview-lesson', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./use-preview-lesson')>()),
+  usePreviewLesson: vi.fn(),
+}));
 vi.mock('../progress', () => ({
   recordEvent: vi.fn(async () => ({})),
   recordCompletion: vi.fn(async () => ({})),
 }));
 
+const NO_PICTURES = {};
+
 const pack = buildLessonPack({
   lessonId: 'lang-letters-01',
   activities: [SAMPLE_ACTIVITIES['tap-choice']],
 });
+
+function ready(lesson: LessonPack, extra: { startAt?: number; language?: 'en' | 'vi' } = {}) {
+  return {
+    status: 'ready' as const,
+    receivedAt: 1,
+    pack: lesson,
+    startAt: 0,
+    pictures: NO_PICTURES,
+    ...extra,
+  };
+}
 
 function renderPreview() {
   const router = createMemoryRouter([{ path: '/preview', element: <PreviewScreen /> }], {
@@ -37,20 +54,32 @@ describe('PreviewScreen', () => {
   });
 
   it('shows the preview banner for a valid lesson', async () => {
-    vi.mocked(usePreviewLesson).mockReturnValue({ status: 'ready', pack });
+    vi.mocked(usePreviewLesson).mockReturnValue(ready(pack));
     renderPreview();
     expect(screen.getByRole('note')).toHaveTextContent('Preview, nothing is saved');
     expect(await screen.findByRole('heading', { name: 'Which one is B?' })).toBeInTheDocument();
   });
 
   it('writes no progress while previewing', async () => {
-    vi.mocked(usePreviewLesson).mockReturnValue({ status: 'ready', pack });
+    vi.mocked(usePreviewLesson).mockReturnValue(ready(pack));
     renderPreview();
     await screen.findByRole('heading', { name: 'Which one is B?' });
     await userEvent.click(screen.getByRole('button', { name: 'B' }));
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(recordEvent).not.toHaveBeenCalled();
     expect(recordCompletion).not.toHaveBeenCalled();
+  });
+
+  it('starts at the chosen activity, in the chosen language, without saving the language', async () => {
+    const activities = [SAMPLE_ACTIVITIES['tap-choice'], SAMPLE_ACTIVITIES.sequence];
+    vi.mocked(usePreviewLesson).mockReturnValue(
+      ready(buildLessonPack({ activities }), { startAt: 1, language: 'vi' }),
+    );
+    renderPreview();
+    expect(
+      await screen.findByRole('heading', { name: 'Xếp các số theo thứ tự' }),
+    ).toBeInTheDocument();
+    expect(localStorage.getItem('dreamylearn.language')).toBeNull();
   });
 
   it('lists validation errors and renders no lesson', () => {

@@ -1,0 +1,40 @@
+import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { getMediaFile, listMedia, type MediaAsset } from '../media/media-api';
+import { createPictureLoader, pictureNames } from './preview-pictures';
+
+vi.mock('../media/media-api', () => ({ getMediaFile: vi.fn(), listMedia: vi.fn() }));
+
+const lesson = buildLessonPack({ activities: [SAMPLE_ACTIVITIES['listen-and-pick']] });
+const cat = { id: 'cat-id', kind: 'image', r2Key: 'media/image/cat.png' } as MediaAsset;
+
+describe('preview pictures', () => {
+  beforeEach(() => {
+    vi.mocked(listMedia)
+      .mockReset()
+      .mockResolvedValue({ ok: true, data: [cat] });
+    vi.mocked(getMediaFile)
+      .mockReset()
+      .mockResolvedValue({ ok: true, data: new Blob(['cat']) });
+  });
+
+  it('finds every picture of a lesson once', () => {
+    expect(pictureNames(lesson)).toEqual(['dog.png', 'cat.png', 'fish.png']);
+    expect(pictureNames({})).toEqual([]);
+  });
+
+  it('loads only pictures from the library, and each one once', async () => {
+    const load = createPictureLoader();
+    expect(Object.keys(await load(lesson))).toEqual(['cat.png']);
+    expect(Object.keys(await load(lesson))).toEqual(['cat.png']);
+    expect(getMediaFile).toHaveBeenCalledExactlyOnceWith('cat-id');
+  });
+
+  it('leaves out a picture that fails, and tries it again', async () => {
+    vi.mocked(getMediaFile).mockResolvedValueOnce({ ok: false, errorKey: 'errors.offline' });
+    const load = createPictureLoader();
+    expect(await load(lesson)).toEqual({});
+    expect(Object.keys(await load(lesson))).toEqual(['cat.png']);
+  });
+});

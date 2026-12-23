@@ -1,12 +1,16 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({
+import { previewHeaders } from './tooling/preview-headers.ts';
+
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    previewHeaders(loadEnv(mode, process.cwd(), 'VITE_').VITE_ADMIN_ORIGIN),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
@@ -23,7 +27,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2}'],
-        navigateFallbackDenylist: [/^\/art\//, /^\/packs\//],
+        // The saved start page forbids embedding, so /preview must always come from the network.
+        navigateFallbackDenylist: [/^\/art\//, /^\/packs\//, /^\/preview$/],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/art/'),
@@ -43,6 +48,6 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'tooling/**/*.test.ts'],
   },
-});
+}));

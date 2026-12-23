@@ -37,6 +37,8 @@ interface LessonEditorProps {
   actions?: ReactNode;
   /** Messages under the bar. */
   messages?: ReactNode;
+  /** Third column on wide screens; gets the id of the chosen activity. */
+  renderPreview?: (activityId: string | undefined) => ReactNode;
 }
 
 function isPlainObject(value: unknown): value is LessonDraft {
@@ -55,6 +57,7 @@ export function LessonEditor({
   heading,
   actions,
   messages,
+  renderPreview,
 }: LessonEditorProps) {
   const { t } = useTranslation();
   const checks = useValidationIssues(draft);
@@ -184,7 +187,9 @@ export function LessonEditor({
           </label>
         </>
       ) : (
-        <div className="grid items-start gap-5 min-[1200px]:grid-cols-[13rem_minmax(0,1fr)]">
+        <div
+          className={`grid items-start gap-5 ${renderPreview ? 'min-[1200px]:grid-cols-[13rem_minmax(0,1fr)_21rem]' : 'min-[1200px]:grid-cols-[13rem_minmax(0,1fr)]'}`}
+        >
           <div className="min-[1200px]:sticky min-[1200px]:top-4 min-[1200px]:max-h-[calc(100dvh-2rem)] min-[1200px]:overflow-y-auto">
             <ActivityOutline
               activities={activities}
@@ -218,6 +223,11 @@ export function LessonEditor({
               )}
             </div>
           </div>
+          {renderPreview ? (
+            <div className="min-[1200px]:sticky min-[1200px]:top-4">
+              {renderPreview(activity?.id)}
+            </div>
+          ) : null}
         </div>
       )}
     </div>

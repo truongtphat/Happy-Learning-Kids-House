@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-TA Gate: Studio"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md

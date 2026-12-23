@@ -4,10 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 
 import { Notice } from '../../shared/ui/Notice';
+import { useWideScreen } from '../../shared/ui/use-wide-screen';
 import type { LessonDraft } from '../editor/draft-ops';
 import { LessonEditor } from '../editor/LessonEditor';
 import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
+import { LivePreview } from '../preview/LivePreview';
 import { openPreview } from '../preview/open-preview';
+import { createPictureLoader } from '../preview/preview-pictures';
 import { useSession } from '../session/session';
 import {
   availableActions,
@@ -117,6 +120,10 @@ function VersionBody({
   const [errorKey, setErrorKey] = useState<string>();
   const [doneKey, setDoneKey] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [loadPictures] = useState(createPictureLoader);
+  const isWideScreen = useWideScreen();
+  const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
+  const showsLivePreview = isWideScreen && kidsOrigin !== '';
   const hasUnsavedChanges = JSON.stringify(draft) !== savedJson;
   useUnsavedChangesGuard(hasUnsavedChanges);
 
@@ -132,7 +139,6 @@ function VersionBody({
   const isLatest = lesson?.versions.every((other) => Number(other.version) <= versionNumber);
   const canStartDraft =
     canCreateDraft(role) && isLatest && (status === 'published' || status === 'archived');
-  const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
 
   async function run(
     call: () => Promise<{ ok: true } | { ok: false; errorKey: string }>,
@@ -225,15 +231,17 @@ function VersionBody({
         }
         actions={
           <>
-            <Button
-              size="compact"
-              variant="secondary"
-              icon={<Icon name="play" size={20} />}
-              disabled={!kidsOrigin}
-              onClick={() => openPreview(kidsOrigin, draft)}
-            >
-              {t('lessons.previewButton')}
-            </Button>
+            {showsLivePreview ? null : (
+              <Button
+                size="compact"
+                variant="secondary"
+                icon={<Icon name="play" size={20} />}
+                disabled={!kidsOrigin}
+                onClick={() => openPreview(kidsOrigin, draft, loadPictures(draft))}
+              >
+                {t('lessons.previewButton')}
+              </Button>
+            )}
             {canStartDraft ? (
               <Button
                 size="compact"
@@ -257,11 +265,23 @@ function VersionBody({
             ))}
           </>
         }
+        renderPreview={
+          showsLivePreview
+            ? (activityId) => (
+                <LivePreview
+                  kidsOrigin={kidsOrigin}
+                  content={draft}
+                  activityId={activityId}
+                  loadPictures={loadPictures}
+                />
+              )
+            : undefined
+        }
         messages={
           <>
             {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
             {doneKey ? <Notice tone="success">{t(doneKey)}</Notice> : null}
-            {status === 'in_review' && actions.length > 0 ? (
+            {status === 'in_review' && actions.length > 0 && showsLivePreview ? (
               <p>{t('editor.review.intro')}</p>
             ) : null}
             {status === 'draft' && version.reviewNote ? (
