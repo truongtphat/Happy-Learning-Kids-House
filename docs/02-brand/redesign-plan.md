@@ -12,9 +12,9 @@ related:
 
 # Redesign plan: kids app and Studio
 
-**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 (PR #34) and M9 (PR #35) are done; M10 is next.
+**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 (PR #34) and M9 (PR #35) are done; M10 is built and waits for the user's try-out.
 
-**Prototype:** open [redesign-prototype/index.html](redesign-prototype/index.html) in a browser (no server; run `pnpm install` once for the fonts). It switches between the kids app, the Studio, screen sizes and pictures of today's screens. All 26 lessons can be played in EN and VI.
+**Prototype:** removed when M10 was built; it stays in the git history (`git show 21e5ae3:docs/02-brand/redesign-prototype/index.html`).
 
 ## 1. What is wrong today
 Seen in the running app on 2026-12-22 (iPad 1180×820, phone 390×844, Studio 1366×768).
@@ -93,4 +93,3 @@ M8 comes first because children spend most of their time in lessons, and the cut
 - Uploading, the new-voice form, sign-in and the parent and access screens (except parent progress) are not drawn.
 - The Nunu cutouts were made automatically from character sheet v2 and have slightly rough edges; M8-01 makes clean ones.
 - New Vietnamese wording is a draft: `TODO(review-vi)`.
-- `redesign-prototype/data.js` is generated from the real lessons by `build-data.mjs`. Delete the prototype folder when M10 is done.

@@ -28,3 +28,8 @@ Close M10 and the redesign.
 4. Update `status.md`; pull request to `main`.
 
 ## Report
+
+2026-12-23, open: waiting for step 1 (the user's try-out).
+- README: new editor picture and a new recording from draft to published.
+- Skills updated: `run-local` (author account, own database name, faster start), `i18n-check` (Studio too). `run-local` has no phone access yet: it listens on this computer only.
+- Prototype deleted, redesign plan updated.

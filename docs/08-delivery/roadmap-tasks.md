@@ -243,7 +243,7 @@ All cards are written and approved by the user (2026-12-22); building starts aft
 | M9-08 | Milestone review, then plan M10 | 6 | M9-07 | M | [card](tasks/m9/m9-08-milestone-review.md) |
 
 ## M10: Redesign: Studio
-**Waits for the user's approval; no card starts before it.** The editor may show the kids app's `/preview` page, for the Studio's address only ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). M10-06 and M10-07 were added while planning: the API could not send stored pictures back, and the live preview needs its own security work. Out of scope: AI drafts and speech with a real provider, R2 storage, new activity types.
+Approved and built 2026-12-23. The editor may show the kids app's `/preview` page, for the Studio's address only ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). M10-06 and M10-07 were added while planning: the API could not send stored pictures back, and the live preview needs its own security work. Out of scope: AI drafts and speech with a real provider, R2 storage, new activity types.
 
 | ID | Task | W | Depends on | Model | Card |
 |---|---|---|---|---|---|

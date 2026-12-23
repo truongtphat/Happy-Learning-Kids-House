@@ -12,6 +12,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![Parent dashboard: finished lessons, stars, minutes of the week and skills](docs/readme-media/parent-dashboard.webp)
 
+![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
+
 - **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
 - **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
@@ -19,7 +21,7 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
 - **Opened by an adult, for as long as they choose.** A child never signs in. A parent opens the app for a day, a week, a month or until a date, on their own device or on the child's with a QR code; afterwards Nunu kindly waits for the grown-up, and progress is kept. Without an account, two sample lessons are open.
 - **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, shown at the end of a lesson even offline, with no streaks or rankings.
-- **Admin CMS.** Staff sign in to author lessons, review and preview them in the real player, manage media and voices, and publish immutable versioned lesson packs.
+- **Studio for authors.** Home shows what needs doing. The editor shows one activity at a time with English and Vietnamese side by side, says in plain sentences what is still missing, and plays the lesson live next to the form, exactly as a child sees it. A second person reviews and publishes; every published version is kept. Pictures and voices have their own libraries.
 
 ## See it work
 
@@ -41,9 +43,9 @@ Key moments from the running app, with made-up families and seed lessons.
 
 ![Family journey on a phone: adding a child, a lesson, the island map, stickers, Vietnamese and the parent dashboard](docs/readme-media/family-journey-phone.gif)
 
-**Admin studio.** Staff draft a new version of a lesson, edit both languages, preview it in the real player, then review and publish it.
+**The Studio.** An author drafts a new version, sees every change in the live preview and what is missing, and sends it; a second person publishes it.
 
-![Admin studio: lesson list, editing a draft in two languages, preview in the player, approval and publishing](docs/readme-media/admin-studio.gif)
+![The Studio: finding a lesson, editing it in two languages with a live preview, fixing a missing text, review and publishing](docs/readme-media/admin-studio.gif)
 
 ## AI factor
 
