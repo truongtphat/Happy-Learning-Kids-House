@@ -63,6 +63,7 @@ Note facts, not opinions. One line per event, with a timestamp.
 7. What confused or frustrated your child?
 8. What would make you use it every week?
 9. Anything that felt unsuitable for a child?
+10. Did you make a path? Why, or why not?
 
 ### Vietnamese version
 <!-- TODO(review-vi): draft, needs a native review before the first family gets it. -->
@@ -76,6 +77,7 @@ Trả lời câu 1–5 theo thang điểm: 1 = hoàn toàn không đồng ý, 5 
 7. Điều gì làm con bối rối hoặc khó chịu?
 8. Điều gì sẽ khiến gia đình dùng ứng dụng hằng tuần?
 9. Có điều gì anh/chị thấy không phù hợp với trẻ em không?
+10. Anh/chị có tạo lộ trình học không? Vì sao có, hoặc vì sao không?
 
 Free-text answers stay in the pilot notes, not in the app database.
 

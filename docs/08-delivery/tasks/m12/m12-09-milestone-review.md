@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-09 Milestone review"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -29,3 +29,10 @@ Close M12.
 5. Update `status.md`; pull request to `main`.
 
 ## Report
+
+Agent part done 2026-12-23. Open: step 1 and the pull request.
+
+- README: new recording `learning-path.gif` (373 KB), new dashboard picture, highlights updated.
+- Pilot plan: question 10 in both languages; the Vietnamese form is still to be reviewed by the user.
+- Texts beyond the approved list: "Leave" / "Thoát", the pilot question, and the added words in the privacy notice.
+- "Log out" with an unsaved path does not ask first.

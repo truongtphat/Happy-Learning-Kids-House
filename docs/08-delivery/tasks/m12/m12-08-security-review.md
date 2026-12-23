@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-08 Security and privacy review"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -31,3 +31,11 @@ Close M12 without an open finding above low.
 6. A new row in the security log.
 
 ## Report
+
+Done 2026-12-23. **Pass**, no open finding. 4/4 scanners clean, no new dependency.
+
+1. Another parent gets 404, staff 403, and a linked device without a sign-in 401 on all five calls (`PathTests`). Every query is limited to the signed-in parent.
+2. The path name is only shown as text by React; there is no HTML sink in the change. The API refuses links in it.
+3. The device number is made per child and device, is in no log and no usage total, is in the download, and goes with the child or the account.
+4. Time and paths are shown only to the adult and the child. No goals, rankings or comparisons.
+5. The notice names paths and time per device, EN and VI (`TODO(review-vi)`, like the rest of it). The user adds the same two points to the lawyer's brief.

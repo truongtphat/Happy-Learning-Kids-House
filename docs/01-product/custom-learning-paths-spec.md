@@ -14,7 +14,7 @@ related:
 
 # Custom learning paths and lesson maker (proposal)
 
-**Phase A is approved as [M12](../08-delivery/m12-plan.md), not built yet. Phases B to F are not decided.** This proposes how parents, and later teachers, could build their own learning paths and lessons, with AI help and shared content. Nothing here is built or planned into cards until the [choices](#choices-to-make) are made and logged.
+**Phase A is approved as [M12](../08-delivery/m12-plan.md) and built on 2026-12-23. Phases B to F are not decided.** This proposes how parents, and later teachers, could build their own learning paths and lessons, with AI help and shared content. Nothing else here is built or planned into cards until the [choices](#choices-to-make) are made and logged.
 
 ## The idea in short
 An adult builds a **path** for a child: an ordered list of lessons. At first the lessons are ours; later the adult can make their own, by hand or with AI, and later still share them. The child sees one more path on the map, and plays it as any other lesson, also offline.

@@ -12,7 +12,7 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![Language Island with the Tiếng Việt path chosen: lessons for letters and rhymes](docs/readme-media/tieng-viet-path.webp)
 
-![Parent dashboard: finished lessons, stars, minutes of the week and skills](docs/readme-media/parent-dashboard.webp)
+![Parent dashboard: finished lessons, stars, minutes per day and week, the learning path and skills](docs/readme-media/parent-dashboard.webp)
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
@@ -22,7 +22,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 - **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math and Tiếng Việt) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
 - **Opened by an adult, for as long as they choose.** A child never signs in. A parent opens the app for a day, a week, a month or until a date, on their own device or on the child's with a QR code; afterwards Nunu kindly waits for the grown-up, and progress is kept. Without an account, two sample lessons are open.
-- **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, shown at the end of a lesson even offline, with no streaks or rankings.
+- **Paths made by the adult.** A parent picks lessons from any subject, puts them in order and gives the path to a child, who finds it at the little boat on the map. It also works offline.
+- **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day and over four weeks, added up over all devices, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, shown at the end of a lesson even offline, with no streaks or rankings.
 - **Studio for authors.** Home shows what needs doing. The editor shows one activity at a time with English and Vietnamese side by side, says in plain sentences what is still missing, and plays the lesson live next to the form, exactly as a child sees it. A second person reviews and publishes; every published version is kept. Pictures and voices have their own libraries.
 
 ## See it work
@@ -36,6 +37,10 @@ Key moments from the running app, with made-up families and seed lessons.
 **Parent and child on separate devices.** The parent opens the child's tablet with a one-time code, sees the stars arrive, ends access and opens it again.
 
 ![Parent's phone next to the child's tablet: opening the tablet with a code, playing a lesson, stars reaching the parent, ending access and opening it again](docs/readme-media/two-devices.gif)
+
+**A path from the parent.** The parent chooses and orders three lessons, the child finds them at the boat and plays the first one, and the parent sees "1 of 3 lessons".
+
+![Making a learning path, giving it to a child, the boat on the child's map, the path, the end of a lesson and the parent's progress page](docs/readme-media/learning-path.gif)
 
 **One family on one device.** Sign up, add a child, play a Language and a Math lesson, earn stickers, switch to Vietnamese and check progress.
 
