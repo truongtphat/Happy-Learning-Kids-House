@@ -42,6 +42,9 @@ function readLiveLessonIds(): string[] {
 }
 
 test.describe('every catalog lesson', () => {
+  // The lessons do not depend on each other; one at a time takes several minutes.
+  test.describe.configure({ mode: 'parallel' });
+
   for (const lessonId of readLiveLessonIds()) {
     for (const language of LANGUAGES) {
       test(`${lessonId} completes in ${language}`, async ({ page }, testInfo) => {

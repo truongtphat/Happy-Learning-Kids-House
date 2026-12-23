@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-place-01",
+  "island": "math",
+  "level": 4,
+  "objective": {
+    "en": "Say where a thing is",
+    "vi": "Nói được vị trí của đồ vật"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-GEO-PLACE"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture shows the ball on the table?",
+        "vi": "Hình nào có bóng ở trên bàn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "ball on the table",
+            "vi": "bóng ở trên bàn"
+          },
+          "hideLabel": true,
+          "image": "fig-place-above.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "ball under the table",
+            "vi": "bóng ở dưới bàn"
+          },
+          "hideLabel": true,
+          "image": "fig-place-below.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "The ball is left of the box. Which picture?",
+        "vi": "Bóng ở bên trái hộp. Đó là hình nào?"
+      },
+      "hint": {
+        "en": "Hold up your left hand to check.",
+        "vi": "Con giơ tay trái lên để kiểm tra nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "ball on the right",
+            "vi": "bóng ở bên phải"
+          },
+          "hideLabel": true,
+          "image": "fig-place-right.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "ball on the left",
+            "vi": "bóng ở bên trái"
+          },
+          "hideLabel": true,
+          "image": "fig-place-left.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "The ball is between two boxes. Which picture?",
+        "vi": "Bóng ở giữa hai hộp. Đó là hình nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "ball on the left",
+            "vi": "bóng ở bên trái"
+          },
+          "hideLabel": true,
+          "image": "fig-place-left.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "ball on the right",
+            "vi": "bóng ở bên phải"
+          },
+          "hideLabel": true,
+          "image": "fig-place-right.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "ball in the middle",
+            "vi": "bóng ở giữa"
+          },
+          "hideLabel": true,
+          "image": "fig-place-between.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "The ball is behind the box. Which picture?",
+        "vi": "Bóng ở phía sau hộp. Đó là hình nào?"
+      },
+      "hint": {
+        "en": "The box hides a part of the ball.",
+        "vi": "Chiếc hộp che mất một phần quả bóng."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "ball behind",
+            "vi": "bóng ở phía sau"
+          },
+          "hideLabel": true,
+          "image": "fig-place-behind.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "ball in front",
+            "vi": "bóng ở phía trước"
+          },
+          "hideLabel": true,
+          "image": "fig-place-front.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ đúng"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "ball on the table",
+              "vi": "bóng ở trên bàn"
+            },
+            "hideLabel": true,
+            "image": "fig-place-above.webp"
+          },
+          "target": {
+            "label": {
+              "en": "on",
+              "vi": "trên"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "ball under the table",
+              "vi": "bóng ở dưới bàn"
+            },
+            "hideLabel": true,
+            "image": "fig-place-below.webp"
+          },
+          "target": {
+            "label": {
+              "en": "under",
+              "vi": "dưới"
+            }
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "ball in the middle",
+              "vi": "bóng ở giữa"
+            },
+            "hideLabel": true,
+            "image": "fig-place-between.webp"
+          },
+          "target": {
+            "label": {
+              "en": "between",
+              "vi": "giữa"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

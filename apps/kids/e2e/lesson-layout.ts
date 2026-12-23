@@ -28,6 +28,9 @@ export async function expectFitsEveryScreen(page: Page, where: string): Promise<
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
   await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
   const problems: string[] = [];
+  for (const image of document.images) {
+    if (image.naturalWidth === 0) problems.push(`picture ${image.src} does not show`);
+  }
   const area = document.querySelector('[data-activity-area]')!;
   if (area.scrollHeight > area.clientHeight + 1)
     problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);

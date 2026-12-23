@@ -34,6 +34,7 @@ export function ChoiceGrid({
   stateLabels,
 }: ChoiceGridProps) {
   const large = hasLargeLabels(choices, language);
+  const pictureSize = choices.length === 2 ? 'xl' : 'lg';
   return (
     <div className={`grid gap-3 md:gap-5 ${gridColumns(choices, language)}`}>
       {choices.map((choice) => {
@@ -47,7 +48,9 @@ export function ChoiceGrid({
             label={itemName(choice, language)}
             labelHidden={choice.hideLabel}
             icon={
-              hasPicture ? <ItemPicture item={choice} assetUrl={assetUrl} size="lg" /> : undefined
+              hasPicture ? (
+                <ItemPicture item={choice} assetUrl={assetUrl} size={pictureSize} />
+              ) : undefined
             }
             state={tileState(isSelected, result)}
             stateLabel={result === 'correct' ? stateLabels.correct : stateLabels.retry}

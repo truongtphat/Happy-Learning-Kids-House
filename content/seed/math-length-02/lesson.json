@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-length-02",
+  "island": "math",
+  "level": 6,
+  "objective": {
+    "en": "Read a length in centimetres",
+    "vi": "Đọc độ dài theo xăng-ti-mét"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-LENGTH-CM"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which pencil is 5 cm long?",
+        "vi": "Bút chì nào dài 5 cm?"
+      },
+      "hint": {
+        "en": "Read the number under the tip.",
+        "vi": "Con đọc số ở dưới đầu nhọn nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "pencil of 5 centimetres",
+            "vi": "bút chì dài 5 xăng-ti-mét"
+          },
+          "hideLabel": true,
+          "image": "fig-ruler-5.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "pencil of 3 centimetres",
+            "vi": "bút chì dài 3 xăng-ti-mét"
+          },
+          "hideLabel": true,
+          "image": "fig-ruler-3.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which pencil is 4 cm long?",
+        "vi": "Bút chì nào dài 4 cm?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "pencil of 6 centimetres",
+            "vi": "bút chì dài 6 xăng-ti-mét"
+          },
+          "hideLabel": true,
+          "image": "fig-ruler-6.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "pencil of 4 centimetres",
+            "vi": "bút chì dài 4 xăng-ti-mét"
+          },
+          "hideLabel": true,
+          "image": "fig-ruler-4.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is longer: 6 cm or 9 cm?",
+        "vi": "Độ dài nào dài hơn: 6 cm hay 9 cm?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "6 cm"
+        },
+        {
+          "id": "c2",
+          "label": "9 cm",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 3 cm + 4 cm?",
+        "vi": "3 cm + 4 cm bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "Add the numbers and keep the cm.",
+        "vi": "Con cộng các số rồi giữ lại cm nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "1 cm"
+        },
+        {
+          "id": "c2",
+          "label": "8 cm"
+        },
+        {
+          "id": "c3",
+          "label": "7 cm",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "A string is 10 cm. Cut 2 cm. What is left?",
+        "vi": "Sợi dây dài 10 cm. Cắt đi 2 cm. Còn lại bao nhiêu?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "8 cm",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "12 cm"
+        },
+        {
+          "id": "c3",
+          "label": "9 cm"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

@@ -347,6 +347,19 @@
     "GDPT-M1-NUM-COMPARE-10": "So sánh các số trong phạm vi 10",
     "GDPT-M1-NUM-ORDER-10": "Sắp xếp thứ tự các số trong phạm vi 10",
     "GDPT-M1-ADD-10": "Phép cộng trong phạm vi 10",
-    "GDPT-M1-SUB-10": "Phép trừ trong phạm vi 10"
+    "GDPT-M1-SUB-10": "Phép trừ trong phạm vi 10",
+    "GDPT-M1-NUM-PAIRS-10": "Tách và gộp các số trong phạm vi 10",
+    "GDPT-M1-GEO-FLAT": "Hình tròn, hình vuông, hình tam giác, hình chữ nhật",
+    "GDPT-M1-GEO-SOLID": "Khối lập phương, khối hộp chữ nhật",
+    "GDPT-M1-GEO-PLACE": "Vị trí: trên, dưới, trái, phải, trước, sau, giữa",
+    "GDPT-M1-NUM-100": "Đếm, đọc, viết các số đến 100; chục và đơn vị",
+    "GDPT-M1-NUM-COMPARE-100": "So sánh các số trong phạm vi 100",
+    "GDPT-M1-NUM-ORDER-100": "Sắp xếp thứ tự các số trong phạm vi 100",
+    "GDPT-M1-LENGTH": "So sánh độ dài: dài hơn, ngắn hơn",
+    "GDPT-M1-LENGTH-CM": "Đo độ dài theo xăng-ti-mét",
+    "GDPT-M1-ADD-100": "Phép cộng không nhớ trong phạm vi 100",
+    "GDPT-M1-SUB-100": "Phép trừ không nhớ trong phạm vi 100",
+    "GDPT-M1-TIME-CLOCK": "Xem giờ đúng trên đồng hồ",
+    "GDPT-M1-TIME-WEEK": "Các ngày trong tuần, xem lịch"
   }
 }

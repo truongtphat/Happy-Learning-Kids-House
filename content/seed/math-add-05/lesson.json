@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-add-05",
+  "island": "math",
+  "level": 7,
+  "objective": {
+    "en": "Add two-digit numbers, no carrying",
+    "vi": "Cộng hai số có hai chữ số, không nhớ"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-ADD-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 30 + 20?",
+        "vi": "30 + 20 bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "3 tens and 2 tens.",
+        "vi": "3 chục và 2 chục."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "32"
+        },
+        {
+          "id": "c2",
+          "label": "50",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "10"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 24 + 13?",
+        "vi": "24 + 13 bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "Add the ones, then the tens.",
+        "vi": "Con cộng số đơn vị, rồi cộng số chục nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "37",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "36"
+        },
+        {
+          "id": "c3",
+          "label": "47"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 45 + 32?",
+        "vi": "45 + 32 bằng bao nhiêu?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "73"
+        },
+        {
+          "id": "c2",
+          "label": "67"
+        },
+        {
+          "id": "c3",
+          "label": "77",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each sum to its answer",
+        "vi": "Nối mỗi phép cộng với kết quả"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "11 + 22"
+          },
+          "target": {
+            "label": "33"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "50 + 14"
+          },
+          "target": {
+            "label": "64"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "36 + 41"
+          },
+          "target": {
+            "label": "77"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "32 red fish and 16 blue fish. How many fish?",
+        "vi": "Có 32 cá đỏ và 16 cá xanh. Có tất cả bao nhiêu con cá?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "46"
+        },
+        {
+          "id": "c2",
+          "label": "48",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "16"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

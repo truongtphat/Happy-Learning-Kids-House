@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-hundred-03",
+  "island": "math",
+  "level": 5,
+  "objective": {
+    "en": "Find numbers in order up to 100",
+    "vi": "Tìm thứ tự các số đến 100"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-ORDER-100"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number comes just after 29?",
+        "vi": "Số nào đứng ngay sau số 29?"
+      },
+      "hint": {
+        "en": "Count on: 27, 28, 29 …",
+        "vi": "Con đếm tiếp: 27, 28, 29 …"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "28"
+        },
+        {
+          "id": "c2",
+          "label": "30",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "39"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order",
+        "vi": "Xếp các số theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "45"
+        },
+        {
+          "id": "s2",
+          "label": "46"
+        },
+        {
+          "id": "s3",
+          "label": "47"
+        },
+        {
+          "id": "s4",
+          "label": "48"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is missing: 60, 61, __, 63?",
+        "vi": "Số nào còn thiếu: 60, 61, __, 63?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "62",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "64"
+        },
+        {
+          "id": "c3",
+          "label": "72"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Start with the smallest number",
+        "vi": "Xếp từ số bé nhất đến số lớn nhất"
+      },
+      "hint": {
+        "en": "Look at the tens.",
+        "vi": "Con nhìn số chục nhé."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "19"
+        },
+        {
+          "id": "s2",
+          "label": "34"
+        },
+        {
+          "id": "s3",
+          "label": "56"
+        },
+        {
+          "id": "s4",
+          "label": "78"
+        },
+        {
+          "id": "s5",
+          "label": "91"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number comes just after 99?",
+        "vi": "Số nào đứng ngay sau số 99?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "98"
+        },
+        {
+          "id": "c2",
+          "label": "90"
+        },
+        {
+          "id": "c3",
+          "label": "100",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

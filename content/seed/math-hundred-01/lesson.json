@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-hundred-01",
+  "island": "math",
+  "level": 5,
+  "objective": {
+    "en": "See the tens and the ones in a number",
+    "vi": "Nhận ra số chục và số đơn vị"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture shows 23?",
+        "vi": "Hình nào là số 23?"
+      },
+      "hint": {
+        "en": "Count the bars first, then the single blocks.",
+        "vi": "Con đếm các thanh trước, rồi đếm từng ô nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "blocks for 32",
+            "vi": "khối của số 32"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-32.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "blocks for 23",
+            "vi": "khối của số 23"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-23.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "4 tens and 5 ones make which number?",
+        "vi": "4 chục và 5 đơn vị là số nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "45",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "54"
+        },
+        {
+          "id": "c3",
+          "label": "9"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "How many tens are in 67?",
+        "vi": "Số 67 có mấy chục?"
+      },
+      "hint": {
+        "en": "Look at the first digit.",
+        "vi": "Con nhìn chữ số đứng đầu nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "7"
+        },
+        {
+          "id": "c2",
+          "label": "13"
+        },
+        {
+          "id": "c3",
+          "label": "6",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to its blocks",
+        "vi": "Nối mỗi số với các khối"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "25"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 25",
+              "vi": "khối của số 25"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-25.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "52"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 52",
+              "vi": "khối của số 52"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-52.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "31"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 31",
+              "vi": "khối của số 31"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-31.webp"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match the number to its tens and ones",
+        "vi": "Nối mỗi số với số chục và số đơn vị"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "74"
+          },
+          "target": {
+            "label": {
+              "en": "7 tens 4 ones",
+              "vi": "7 chục 4 đơn vị"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "47"
+          },
+          "target": {
+            "label": {
+              "en": "4 tens 7 ones",
+              "vi": "4 chục 7 đơn vị"
+            }
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "70"
+          },
+          "target": {
+            "label": {
+              "en": "7 tens 0 ones",
+              "vi": "7 chục 0 đơn vị"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

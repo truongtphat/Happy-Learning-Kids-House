@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-pairs-01",
+  "island": "math",
+  "level": 1,
+  "objective": {
+    "en": "Split a number into two parts",
+    "vi": "Tách một số thành hai phần"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-PAIRS-10"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture shows 2 and 3?",
+        "vi": "Hình nào có 2 và 3?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "1 fish and 4 fish",
+            "vi": "1 con cá và 4 con cá"
+          },
+          "hideLabel": true,
+          "symbol": "🐟 🐟🐟🐟🐟"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "2 fish and 3 fish",
+            "vi": "2 con cá và 3 con cá"
+          },
+          "hideLabel": true,
+          "symbol": "🐟🐟 🐟🐟🐟",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "5 is 4 and how many?",
+        "vi": "5 gồm 4 và mấy?"
+      },
+      "hint": {
+        "en": "Hold up 5 fingers. Fold down 4.",
+        "vi": "Con giơ 5 ngón tay rồi gập 4 ngón nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "1",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "2"
+        },
+        {
+          "id": "c3",
+          "label": "3"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to its two parts",
+        "vi": "Nối mỗi số với hai phần của nó"
+      },
+      "hint": {
+        "en": "Put the two parts together and count.",
+        "vi": "Con gộp hai phần lại rồi đếm nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "4"
+          },
+          "target": {
+            "label": {
+              "en": "1 and 3",
+              "vi": "1 và 3"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "6"
+          },
+          "target": {
+            "label": {
+              "en": "2 and 4",
+              "vi": "2 và 4"
+            }
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "7"
+          },
+          "target": {
+            "label": {
+              "en": "5 and 2",
+              "vi": "5 và 2"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "8 is 5 and how many?",
+        "vi": "8 gồm 5 và mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "2"
+        },
+        {
+          "id": "c2",
+          "label": "4"
+        },
+        {
+          "id": "c3",
+          "label": "3",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which two parts make 10?",
+        "vi": "Hai phần nào gộp lại được 10?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "5 and 4",
+            "vi": "5 và 4"
+          }
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "6 and 4",
+            "vi": "6 và 4"
+          },
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "7 and 2",
+            "vi": "7 và 2"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

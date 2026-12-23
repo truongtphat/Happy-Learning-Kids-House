@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-clock-01",
+  "island": "math",
+  "level": 8,
+  "objective": {
+    "en": "Read o'clock times",
+    "vi": "Đọc giờ đúng trên đồng hồ"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-TIME-CLOCK"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which clock says 3 o'clock?",
+        "vi": "Đồng hồ nào chỉ 3 giờ?"
+      },
+      "hint": {
+        "en": "The short hand points to the hour.",
+        "vi": "Kim ngắn chỉ giờ."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "clock at 9",
+            "vi": "đồng hồ chỉ 9 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-9.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "clock at 3",
+            "vi": "đồng hồ chỉ 3 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-3.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which clock says 7 o'clock?",
+        "vi": "Đồng hồ nào chỉ 7 giờ?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "clock at 7",
+            "vi": "đồng hồ chỉ 7 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-7.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "clock at 5",
+            "vi": "đồng hồ chỉ 5 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-5.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "clock at 12",
+            "vi": "đồng hồ chỉ 12 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-12.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each clock to its time",
+        "vi": "Nối mỗi đồng hồ với giờ đúng"
+      },
+      "hint": {
+        "en": "Look at the short hand.",
+        "vi": "Con nhìn kim ngắn nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "clock at 2",
+              "vi": "đồng hồ chỉ 2 giờ"
+            },
+            "hideLabel": true,
+            "image": "fig-clock-2.webp"
+          },
+          "target": {
+            "label": {
+              "en": "2 o'clock",
+              "vi": "2 giờ"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "clock at 6",
+              "vi": "đồng hồ chỉ 6 giờ"
+            },
+            "hideLabel": true,
+            "image": "fig-clock-6.webp"
+          },
+          "target": {
+            "label": {
+              "en": "6 o'clock",
+              "vi": "6 giờ"
+            }
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "clock at 10",
+              "vi": "đồng hồ chỉ 10 giờ"
+            },
+            "hideLabel": true,
+            "image": "fig-clock-10.webp"
+          },
+          "target": {
+            "label": {
+              "en": "10 o'clock",
+              "vi": "10 giờ"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the morning times in order",
+        "vi": "Xếp giờ buổi sáng từ sớm đến muộn"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "clock at 6",
+            "vi": "đồng hồ chỉ 6 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-6.webp"
+        },
+        {
+          "id": "s2",
+          "label": {
+            "en": "clock at 8",
+            "vi": "đồng hồ chỉ 8 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-8.webp"
+        },
+        {
+          "id": "s3",
+          "label": {
+            "en": "clock at 11",
+            "vi": "đồng hồ chỉ 11 giờ"
+          },
+          "hideLabel": true,
+          "image": "fig-clock-11.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "It is 4 o'clock. What time is it in one hour?",
+        "vi": "Bây giờ là 4 giờ. Một giờ nữa là mấy giờ?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "3 o'clock",
+            "vi": "3 giờ"
+          }
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "6 o'clock",
+            "vi": "6 giờ"
+          }
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "5 o'clock",
+            "vi": "5 giờ"
+          },
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

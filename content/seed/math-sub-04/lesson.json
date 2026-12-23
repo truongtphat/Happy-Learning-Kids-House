@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-sub-04",
+  "island": "math",
+  "level": 7,
+  "objective": {
+    "en": "Take away two-digit numbers, no borrowing",
+    "vi": "Trừ hai số có hai chữ số, không nhớ"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-SUB-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 50 − 30?",
+        "vi": "50 − 30 bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "5 tens take away 3 tens.",
+        "vi": "5 chục bớt 3 chục."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "20",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "80"
+        },
+        {
+          "id": "c3",
+          "label": "47"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 48 − 25?",
+        "vi": "48 − 25 bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "Take away the ones, then the tens.",
+        "vi": "Con trừ số đơn vị, rồi trừ số chục nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "73"
+        },
+        {
+          "id": "c2",
+          "label": "22"
+        },
+        {
+          "id": "c3",
+          "label": "23",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 67 − 41?",
+        "vi": "67 − 41 bằng bao nhiêu?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "27"
+        },
+        {
+          "id": "c2",
+          "label": "26",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "36"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each one to its answer",
+        "vi": "Nối mỗi phép trừ với kết quả"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "59 − 26"
+          },
+          "target": {
+            "label": "33"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "84 − 54"
+          },
+          "target": {
+            "label": "30"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "96 − 11"
+          },
+          "target": {
+            "label": "85"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "35 children. 12 go home. How many stay?",
+        "vi": "Có 35 bạn. 12 bạn về nhà. Còn lại bao nhiêu bạn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "23",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "47"
+        },
+        {
+          "id": "c3",
+          "label": "22"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

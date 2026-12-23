@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-shapes-01",
+  "island": "math",
+  "level": 4,
+  "objective": {
+    "en": "Name circle, square, triangle and rectangle",
+    "vi": "Gọi tên hình tròn, hình vuông, hình tam giác, hình chữ nhật"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-GEO-FLAT"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is a circle?",
+        "vi": "Đâu là hình tròn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "square",
+            "vi": "hình vuông"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-square.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "circle",
+            "vi": "hình tròn"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-circle.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is a triangle?",
+        "vi": "Đâu là hình tam giác?"
+      },
+      "hint": {
+        "en": "It has three corners.",
+        "vi": "Hình này có ba góc."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "triangle",
+            "vi": "hình tam giác"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-triangle.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "circle",
+            "vi": "hình tròn"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-circle.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "rectangle",
+            "vi": "hình chữ nhật"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-rectangle.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each shape to its name",
+        "vi": "Nối mỗi hình với tên của nó"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "circle",
+              "vi": "hình tròn"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-circle.webp"
+          },
+          "target": {
+            "label": {
+              "en": "circle",
+              "vi": "hình tròn"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "square",
+              "vi": "hình vuông"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-square.webp"
+          },
+          "target": {
+            "label": {
+              "en": "square",
+              "vi": "hình vuông"
+            }
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "triangle",
+              "vi": "hình tam giác"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-triangle.webp"
+          },
+          "target": {
+            "label": {
+              "en": "triangle",
+              "vi": "hình tam giác"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is a rectangle?",
+        "vi": "Đâu là hình chữ nhật?"
+      },
+      "hint": {
+        "en": "It has two long sides and two short sides.",
+        "vi": "Hình này có hai cạnh dài và hai cạnh ngắn."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "square",
+            "vi": "hình vuông"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-square.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "triangle",
+            "vi": "hình tam giác"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-triangle.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "rectangle",
+            "vi": "hình chữ nhật"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-rectangle.webp",
+          "correct": true
+        },
+        {
+          "id": "c4",
+          "label": {
+            "en": "circle",
+            "vi": "hình tròn"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-circle.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "This square is turned. Which one is it?",
+        "vi": "Hình vuông xoay nghiêng. Đó là hình nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "turned triangle",
+            "vi": "hình tam giác xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-triangle-turned.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "turned square",
+            "vi": "hình vuông xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-square-turned.webp",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "turned rectangle",
+            "vi": "hình chữ nhật xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-rectangle-turned.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

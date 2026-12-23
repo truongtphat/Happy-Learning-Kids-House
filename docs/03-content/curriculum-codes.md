@@ -2,7 +2,7 @@
 category: content
 title: "Curriculum tag codes"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-23
 related:
   - 03-content/curriculum.md
   - 04-architecture/data-model.md
@@ -11,7 +11,7 @@ related:
 
 # Curriculum tag codes
 
-Codes for the `curriculum_tag.code` column (framework `vn-gdpt-2018` or `cambridge-yle`), covering only Level 1 Language and Math. See [curriculum](curriculum.md) for the decision.
+Codes for the `curriculum_tag.code` column (framework `vn-gdpt-2018` or `cambridge-yle`), covering the Language and Math lessons. See [curriculum](curriculum.md) for the decision.
 
 **Neither framework publishes short lesson codes.** Both are written as topics, so the codes below are **project codes**: stable, readable ids that point at an official topic. Never rename a code once a lesson uses it.
 
@@ -52,6 +52,19 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | `GDPT-M1-NUM-ORDER-10` | Put numbers up to 10 in order | Sắp xếp thứ tự các số trong phạm vi 10 | Comparing (optional) | unverified |
 | `GDPT-M1-ADD-10` | Addition within 10 | Phép cộng trong phạm vi 10 | Simple addition | unverified |
 | `GDPT-M1-SUB-10` | Subtraction within 10 (take away) | Phép trừ trong phạm vi 10 | Taking away | unverified |
+| `GDPT-M1-NUM-PAIRS-10` | Split numbers up to 10 into two parts | Tách và gộp các số trong phạm vi 10 | Number pairs | unverified |
+| `GDPT-M1-GEO-FLAT` | Flat shapes: circle, square, triangle, rectangle | Hình tròn, hình vuông, hình tam giác, hình chữ nhật | Shapes | unverified |
+| `GDPT-M1-GEO-SOLID` | Solid shapes: cube and rectangular box | Khối lập phương, khối hộp chữ nhật | Shapes | unverified |
+| `GDPT-M1-GEO-PLACE` | Positions: on, under, left, right, in front, behind, between | Vị trí: trên, dưới, trái, phải, trước, sau, giữa | Places | unverified |
+| `GDPT-M1-NUM-100` | Count, read and write numbers up to 100; tens and ones | Đếm, đọc, viết các số đến 100; chục và đơn vị | Numbers to 100 | unverified |
+| `GDPT-M1-NUM-COMPARE-100` | Compare numbers up to 100 | So sánh các số trong phạm vi 100 | Numbers to 100 | unverified |
+| `GDPT-M1-NUM-ORDER-100` | Put numbers up to 100 in order | Sắp xếp thứ tự các số trong phạm vi 100 | Numbers to 100 | unverified |
+| `GDPT-M1-LENGTH` | Compare lengths: longer, shorter | So sánh độ dài: dài hơn, ngắn hơn | Length | unverified |
+| `GDPT-M1-LENGTH-CM` | Measure in centimetres | Đo độ dài theo xăng-ti-mét | Length | unverified |
+| `GDPT-M1-ADD-100` | Addition within 100, no carrying | Phép cộng không nhớ trong phạm vi 100 | Adding to 100 | unverified |
+| `GDPT-M1-SUB-100` | Subtraction within 100, no borrowing | Phép trừ không nhớ trong phạm vi 100 | Taking away to 100 | unverified |
+| `GDPT-M1-TIME-CLOCK` | Read o'clock times | Xem giờ đúng trên đồng hồ | Clock | unverified |
+| `GDPT-M1-TIME-WEEK` | Days of the week and the calendar | Các ngày trong tuần, xem lịch | Calendar | unverified |
 
 ## Coverage of Level 1 topics
 

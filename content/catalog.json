@@ -212,6 +212,22 @@
                 "en": "Bigger and smaller",
                 "vi": "Lớn hơn và bé hơn"
               }
+            },
+            {
+              "lessonId": "math-zero-01",
+              "version": 1,
+              "title": {
+                "en": "Zero",
+                "vi": "Số 0"
+              }
+            },
+            {
+              "lessonId": "math-pairs-01",
+              "version": 1,
+              "title": {
+                "en": "Number pairs",
+                "vi": "Mấy và mấy"
+              }
             }
           ]
         },
@@ -269,6 +285,212 @@
               "title": {
                 "en": "Take away within 10",
                 "vi": "Bớt trong phạm vi 10"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l4",
+          "title": {
+            "en": "Shapes and places",
+            "vi": "Hình và vị trí"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-shapes-01",
+              "version": 1,
+              "title": {
+                "en": "Flat shapes",
+                "vi": "Hình phẳng"
+              }
+            },
+            {
+              "lessonId": "math-shapes-02",
+              "version": 1,
+              "title": {
+                "en": "Shapes put together",
+                "vi": "Ghép hình"
+              }
+            },
+            {
+              "lessonId": "math-solids-01",
+              "version": 1,
+              "title": {
+                "en": "Cubes and boxes",
+                "vi": "Khối lập phương, khối hộp"
+              }
+            },
+            {
+              "lessonId": "math-place-01",
+              "version": 1,
+              "title": {
+                "en": "Where is it?",
+                "vi": "Ở đâu nhỉ?"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l5",
+          "title": {
+            "en": "Numbers to 100",
+            "vi": "Các số đến 100"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-tens-01",
+              "version": 1,
+              "title": {
+                "en": "Tens",
+                "vi": "Các số tròn chục"
+              }
+            },
+            {
+              "lessonId": "math-tens-02",
+              "version": 1,
+              "title": {
+                "en": "11 to 20",
+                "vi": "Từ 11 đến 20"
+              }
+            },
+            {
+              "lessonId": "math-hundred-01",
+              "version": 1,
+              "title": {
+                "en": "Tens and ones",
+                "vi": "Chục và đơn vị"
+              }
+            },
+            {
+              "lessonId": "math-hundred-02",
+              "version": 1,
+              "title": {
+                "en": "Compare to 100",
+                "vi": "So sánh đến 100"
+              }
+            },
+            {
+              "lessonId": "math-hundred-03",
+              "version": 1,
+              "title": {
+                "en": "In order to 100",
+                "vi": "Thứ tự đến 100"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l6",
+          "title": {
+            "en": "Length",
+            "vi": "Độ dài"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-length-01",
+              "version": 1,
+              "title": {
+                "en": "Longer and shorter",
+                "vi": "Dài hơn, ngắn hơn"
+              }
+            },
+            {
+              "lessonId": "math-length-02",
+              "version": 1,
+              "title": {
+                "en": "Centimetres",
+                "vi": "Xăng-ti-mét"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l7",
+          "title": {
+            "en": "Adding and taking away to 100",
+            "vi": "Cộng, trừ đến 100"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-add-04",
+              "version": 1,
+              "title": {
+                "en": "Add ones",
+                "vi": "Cộng số có một chữ số"
+              }
+            },
+            {
+              "lessonId": "math-add-05",
+              "version": 1,
+              "title": {
+                "en": "Add tens and ones",
+                "vi": "Cộng số có hai chữ số"
+              }
+            },
+            {
+              "lessonId": "math-sub-03",
+              "version": 1,
+              "title": {
+                "en": "Take away ones",
+                "vi": "Trừ số có một chữ số"
+              }
+            },
+            {
+              "lessonId": "math-sub-04",
+              "version": 1,
+              "title": {
+                "en": "Take away tens and ones",
+                "vi": "Trừ số có hai chữ số"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l8",
+          "title": {
+            "en": "Clock and calendar",
+            "vi": "Giờ và lịch"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-clock-01",
+              "version": 1,
+              "title": {
+                "en": "O'clock",
+                "vi": "Xem giờ đúng"
+              }
+            },
+            {
+              "lessonId": "math-days-01",
+              "version": 1,
+              "title": {
+                "en": "Days of the week",
+                "vi": "Các ngày trong tuần"
+              }
+            }
+          ]
+        },
+        {
+          "id": "math-l9",
+          "title": {
+            "en": "Review",
+            "vi": "Ôn tập"
+          },
+          "lessons": [
+            {
+              "lessonId": "math-review-01",
+              "version": 1,
+              "title": {
+                "en": "Numbers to 10",
+                "vi": "Ôn các số đến 10"
+              }
+            },
+            {
+              "lessonId": "math-review-02",
+              "version": 1,
+              "title": {
+                "en": "The whole year",
+                "vi": "Ôn tập cuối năm"
               }
             }
           ]

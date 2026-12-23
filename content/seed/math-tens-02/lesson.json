@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-tens-02",
+  "island": "math",
+  "level": 5,
+  "objective": {
+    "en": "Read and order numbers from 11 to 20",
+    "vi": "Đọc và sắp xếp các số từ 11 đến 20"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture shows 12?",
+        "vi": "Hình nào là số 12?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "blocks for 15",
+            "vi": "khối của số 15"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-15.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "blocks for 12",
+            "vi": "khối của số 12"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-12.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 10 and 4 more?",
+        "vi": "10 thêm 4 là số nào?"
+      },
+      "hint": {
+        "en": "One bar of ten, then count on.",
+        "vi": "Một chục rồi đếm tiếp nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "14",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "40"
+        },
+        {
+          "id": "c3",
+          "label": "5"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to its blocks",
+        "vi": "Nối mỗi số với các khối"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "11"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 11",
+              "vi": "khối của số 11"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-11.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "16"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 16",
+              "vi": "khối của số 16"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-16.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "18"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 18",
+              "vi": "khối của số 18"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-18.webp"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the numbers in order",
+        "vi": "Xếp các số theo thứ tự"
+      },
+      "hint": {
+        "en": "Start with the smallest number.",
+        "vi": "Con bắt đầu từ số bé nhất nhé."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "13"
+        },
+        {
+          "id": "s2",
+          "label": "14"
+        },
+        {
+          "id": "s3",
+          "label": "15"
+        },
+        {
+          "id": "s4",
+          "label": "16"
+        },
+        {
+          "id": "s5",
+          "label": "17"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number comes just before 20?",
+        "vi": "Số nào đứng ngay trước số 20?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "18"
+        },
+        {
+          "id": "c2",
+          "label": "21"
+        },
+        {
+          "id": "c3",
+          "label": "19",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}
