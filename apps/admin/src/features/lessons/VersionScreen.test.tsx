@@ -147,6 +147,21 @@ describe('VersionScreen', () => {
     expect(await screen.findByText(/Add a hint/)).toBeInTheDocument();
   });
 
+  it('opens a new draft with its own content, not that of the version before', async () => {
+    givenSession('author', 'published', STAFF_ID);
+    vi.mocked(getVersion).mockImplementation(async (_lessonId, number) => {
+      const content = buildLessonPack({ objective: { en: `Text of version ${number}` } });
+      const status = number === 2 ? 'published' : 'draft';
+      return { ok: true, data: version(status, STAFF_ID, content) as never };
+    });
+    vi.mocked(createDraft).mockResolvedValue({ ok: true, data: { version: 3 } as never });
+    renderScreen();
+    await userEvent.click(await screen.findByRole('button', { name: 'New draft' }));
+
+    expect(await screen.findByDisplayValue('Text of version 3')).toBeEnabled();
+    expect(screen.queryByDisplayValue('Text of version 2')).not.toBeInTheDocument();
+  });
+
   it('starts a new draft from the latest published version only', async () => {
     givenSession('author', 'published', STAFF_ID, buildLessonPack());
     vi.mocked(createDraft).mockResolvedValue({ ok: true, data: { version: 3 } as never });

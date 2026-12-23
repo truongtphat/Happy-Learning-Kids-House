@@ -56,10 +56,22 @@ const ACTION_LABEL_KEYS: Record<LessonAction, string> = {
 
 export function VersionScreen() {
   const { lessonId = '', version = '' } = useParams();
+  // Starts over for each version: "New draft" stays on this route, and must not show the old content.
+  return (
+    <LoadedVersion
+      key={`${lessonId}/${version}`}
+      lessonId={lessonId}
+      versionNumber={Number(version)}
+    />
+  );
+}
+
+type LoadedVersionProps = { lessonId: string; versionNumber: number };
+
+function LoadedVersion({ lessonId, versionNumber }: LoadedVersionProps) {
   const { t } = useTranslation();
   const session = useSession();
   const role = session.status === 'signedIn' ? session.role : '';
-  const versionNumber = Number(version);
   const [versionState, reloadVersion] = useVersion(lessonId, versionNumber);
   const [staffState] = useCurrentStaffId();
   const [lessonState, reloadLesson] = useLesson(lessonId);
@@ -76,7 +88,6 @@ export function VersionScreen() {
 
   return (
     <VersionBody
-      key={versionNumber}
       lessonId={lessonId}
       versionNumber={versionNumber}
       version={versionState.data}

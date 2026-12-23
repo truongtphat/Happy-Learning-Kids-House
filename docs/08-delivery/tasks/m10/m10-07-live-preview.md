@@ -51,7 +51,7 @@ While editing, the author plays the lesson exactly as a child sees it. Approved 
 
 Done 2026-12-23.
 - Checked in Chromium with both apps built and served with their generated `_headers`, with the kids service worker already installed: the preview plays, follows typing, activity and language, shows pictures from the library, and keeps the focus in the form. It saves no progress and not the language either. Another site can embed neither `/preview` nor `/`; the Studio can embed only `/preview`.
-- The headers for Cloudflare are written at build time by `tooling/preview-headers.ts` and `tooling/studio-headers.ts`. **For the deployment (M7-05):** build the kids app with `VITE_ADMIN_ORIGIN` and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`, otherwise the preview and the API stay closed.
+- The headers for Cloudflare are written at build time by `tooling/kids-headers.ts` and `tooling/studio-headers.ts`. **For the deployment (M7-05):** build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN` and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`, otherwise the preview and the API stay closed.
 - Besides `owns`: `LessonRun` and `createSession` got `startAt` and `fileUrls` (optional, used by the preview only).
 - The live preview is shown from 1200 px; below that the "Preview" button opens it in a new tab, now also with library pictures.
 - Kids initial JS 132.67 kB of 150.

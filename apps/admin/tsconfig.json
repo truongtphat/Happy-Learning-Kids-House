@@ -4,5 +4,5 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "tooling", "vite.config.ts", "vitest.setup.ts"]
+  "include": ["src", "e2e-stack", "tooling", "vite.config.ts", "vitest.setup.ts"]
 }

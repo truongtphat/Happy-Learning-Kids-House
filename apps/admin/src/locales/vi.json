@@ -1,9 +1,4 @@
 {
-  "dashboard": {
-    "title": "DreamyLearn Studio",
-    "empty": "Chưa có bài học. Công cụ soạn bài sẽ có ở giai đoạn sau.",
-    "switchLanguage": "English"
-  },
   "nav": {
     "title": "DreamyLearn Studio",
     "lessons": "Bài học",
@@ -57,7 +52,6 @@
     "invalidJson": "Nội dung không phải JSON hợp lệ. Hãy sửa rồi lưu lại.",
     "columns": {
       "title": "Tiêu đề",
-      "level": "Cấp độ",
       "published": "Đã xuất bản",
       "latest": "Mới nhất"
     },
@@ -143,9 +137,7 @@
       "sequence": "Sắp xếp theo thứ tự"
     },
     "choice": {
-      "heading": "Lựa chọn",
       "choiceNumber": "Lựa chọn {{number}}",
-      "idLabel": "Mã: {{id}}",
       "labelField": "Nội dung lựa chọn {{number}}",
       "sameInBoth": "Giống nhau ở cả hai ngôn ngữ",
       "translated": "Dịch riêng",
@@ -173,15 +165,9 @@
       "choicesHelp": "Dùng từ 2 đến 4 số, từ 0 đến 20.",
       "missingCount": "Các lựa chọn phải có {{count}}."
     },
-    "validation": {
-      "title": "Kiểm tra",
-      "ok": "Không có lỗi nào.",
-      "goTo": "Đến hoạt động {{number}}"
-    },
     "pairs": {
       "heading": "Các cặp",
       "pairNumber": "Cặp {{number}}",
-      "idLabel": "Mã: {{id}}",
       "itemLabel": "Nội dung cặp {{number}}",
       "targetLabel": "Đích của cặp {{number}}",
       "symbol": "Biểu tượng (không bắt buộc)",
@@ -194,7 +180,6 @@
       "heading": "Thứ tự đúng",
       "help": "Người chơi sẽ thấy các mục bị xáo trộn. Hãy sắp xếp đúng thứ tự từ đầu đến cuối tại đây.",
       "position": "Vị trí {{number}}",
-      "idLabel": "Mã: {{id}}",
       "itemLabel": "Nội dung mục {{number}}",
       "moveUp": "Đưa mục {{number}} lên",
       "moveDown": "Đưa mục {{number}} xuống",
@@ -298,17 +283,9 @@
       "image": "Ảnh",
       "audio": "Âm thanh"
     },
-    "columns": {
-      "kind": "Loại",
-      "size": "Dung lượng",
-      "key": "Khóa lưu trữ"
-    },
     "upload": {
       "title": "Tải tệp lên",
-      "kind": "Loại",
       "locale": "Ngôn ngữ",
-      "file": "Tệp",
-      "limit": "Dung lượng tối đa: {{limit}}.",
       "submit": "Tải lên",
       "submitting": "Đang tải lên…",
       "drop": "Thả hình ảnh hoặc âm thanh vào đây",
