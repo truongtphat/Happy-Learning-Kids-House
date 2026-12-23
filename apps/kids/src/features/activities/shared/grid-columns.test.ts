@@ -25,6 +25,7 @@ describe('gridColumns', () => {
 
   it('puts three long words below each other on a narrow screen', () => {
     expect(gridColumns(choices('Thursday', 'Sunday', 'Saturday'), 'en')).toMatch(/^grid-cols-1 /);
+    expect(gridColumns(choices('Monday', 'Tuesday', 'Sunday'), 'en')).toMatch(/^grid-cols-1 /);
   });
 
   it('counts the longest word, not the phrase', () => {

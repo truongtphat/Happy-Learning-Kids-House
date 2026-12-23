@@ -8,8 +8,8 @@ const SCREENS = [
   { width: 1366, height: 768 },
 ];
 const MIN_TARGET_PX = 56;
-// Devices draw the same font slightly wider or narrower; a word that only just fits must fail here.
-const WIDER_FONT_SPACING = '0.02em';
+// Some systems round every letter up to whole pixels; a word that only just fits must fail here.
+const WIDER_FONT_SPACING = '0.04em';
 
 /** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
 export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {

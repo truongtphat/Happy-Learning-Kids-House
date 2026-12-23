@@ -9,7 +9,7 @@ const STACKED = 'grid-cols-1 @min-[33rem]:grid-cols-3';
 const LONG_LABEL_LENGTH = 9;
 // The longest word that stays on one line in a quarter or a third of the smallest phone.
 const QUARTER_WORD_LENGTH = 4;
-const THIRD_WORD_LENGTH = 7;
+const THIRD_WORD_LENGTH = 6;
 
 /** One row, except pictures and words that would not fit in it on a narrow activity area. */
 export function gridColumns(choices: Choice[], language: Language): string {

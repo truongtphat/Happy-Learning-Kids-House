@@ -34,7 +34,7 @@ const STATE_MARKS = {
 
 const TEXT_SIZES = {
   normal: 'text-[clamp(1.25rem,4cqw,1.875rem)]',
-  medium: 'text-[clamp(1.625rem,min(7cqw,12cqh),3.5rem)]',
+  medium: 'text-[clamp(1.5rem,min(6.4cqw,12cqh),3.5rem)]',
   large: 'text-[clamp(2.375rem,min(10cqw,16cqh),4.5rem)]',
 } as const;
 
