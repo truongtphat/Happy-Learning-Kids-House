@@ -1,6 +1,6 @@
 ---
 category: delivery
-title: "Roadmap task breakdown (M0–M10)"
+title: "Roadmap task breakdown (M0–M11)"
 status: living
 updated: 2026-12-23
 related:

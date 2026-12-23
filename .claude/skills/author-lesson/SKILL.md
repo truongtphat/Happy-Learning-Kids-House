@@ -14,3 +14,5 @@ Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson cont
    A lesson in a level with `contentLanguage` carries the same `contentLanguage` (Tiếng Việt: `"vi"`).
 4. Add the lesson to `content/catalog.json` (island, level, order, version).
 5. Validate: `pnpm --filter @dreamylearn/content validate`, then `pnpm --filter @dreamylearn/content build-packs` (writes the git-ignored `apps/kids/public/packs/`). The validator also enforces the pack size budget and rejects orphan seed folders. `pnpm --filter @dreamylearn/content test` checks the content rules (prompt length, kind words, hints, correct sums, unique names).
+
+**Long words:** prefer answers of at most six letters when three or more stand in a row. Play a new lesson with `pnpm --filter kids e2e all-lessons --project=desktop --grep <lesson-id>`: it fails when a word breaks in the middle on a small phone.

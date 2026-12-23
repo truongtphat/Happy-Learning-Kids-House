@@ -10,14 +10,16 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![A lesson: Nunu asks which one is the cat, and three pictures to choose from](docs/readme-media/lesson-player.webp)
 
+![Language Island with the Tiếng Việt path chosen: lessons for letters and rhymes](docs/readme-media/tieng-viet-path.webp)
+
 ![Parent dashboard: finished lessons, stars, minutes of the week and skills](docs/readme-media/parent-dashboard.webp)
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
-- **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 26 seed lessons (letters, first words, sounds, counting, comparing, adding and taking away) with 38 original watercolor pictures; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
-- **English and Vietnamese.** English is the default; every lesson and screen is bilingual.
+- **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 83 lessons, most of them for grade 1 (letters, words, sounds, numbers to 100, shapes, measuring, clocks and days), with original watercolor pictures and exactly drawn shapes, rulers and clocks; short lessons (≤ 5 minutes) with five reusable activity types: listen and pick, tap a choice, drag and match, count objects, and put in order. Nunu asks each question and reacts, all answers fit on the screen, and the next lesson is one tap away.
+- **English and Vietnamese.** English is the default; every screen is bilingual. Language Island has two paths: English, and Tiếng Việt with 24 reading lessons from the first letters to short texts.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.
-- **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
+- **Aligned to real curricula.** Lessons are tagged to Vietnam GDPT 2018 (Math and Tiếng Việt) and Cambridge Pre A1 Starters (English) so parents can see progress per skill.
 - **Calm and safe for children.** No ads, no trackers, no external links in the kids area, no streak pressure or leaderboards; a parent gate protects the parent area.
 - **Opened by an adult, for as long as they choose.** A child never signs in. A parent opens the app for a day, a week, a month or until a date, on their own device or on the child's with a QR code; afterwards Nunu kindly waits for the grown-up, and progress is kept. Without an account, two sample lessons are open.
 - **Parent area.** Accounts with kid profiles (no child email), a PIN to switch profiles and progress sync. A progress dashboard shows minutes played per day, lessons, stars and skills by curriculum; settings cover the app language, a daily play time limit (a calm "see you tomorrow" screen, never mid-activity), downloading all family data and deleting the account. Children earn four milestone stickers, shown at the end of a lesson even offline, with no streaks or rankings.
