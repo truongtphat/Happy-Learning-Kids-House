@@ -76,6 +76,7 @@ describe('useCelebration', () => {
     const { result, rerender } = renderCelebration();
     expect(result.current).toBe(false);
     rerender({ isCorrect: true, id: 'a1' });
+    act(() => vi.advanceTimersToNextFrame());
     expect(result.current).toBe(true);
     act(() => vi.advanceTimersByTime(CELEBRATION_MS));
     expect(result.current).toBe(false);

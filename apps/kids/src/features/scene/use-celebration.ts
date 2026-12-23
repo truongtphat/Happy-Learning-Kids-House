@@ -5,13 +5,19 @@ export const CELEBRATION_MS = 4400;
 
 /** True from a right answer until the movements end, and false at once on Next. */
 export function useCelebration(isCorrect: boolean, activityId: string | undefined): boolean {
-  const [finishedId, setFinishedId] = useState<string>();
+  const [celebratedId, setCelebratedId] = useState<string>();
 
   useEffect(() => {
     if (!isCorrect) return;
-    const timer = setTimeout(() => setFinishedId(activityId), CELEBRATION_MS);
-    return () => clearTimeout(timer);
+    // One frame after the answer itself, so a slow tablet shows the reaction to the tap first.
+    const start = requestAnimationFrame(() => setCelebratedId(activityId));
+    const end = setTimeout(() => setCelebratedId(undefined), CELEBRATION_MS);
+    return () => {
+      cancelAnimationFrame(start);
+      clearTimeout(end);
+      setCelebratedId(undefined);
+    };
   }, [isCorrect, activityId]);
 
-  return isCorrect && finishedId !== activityId;
+  return isCorrect && activityId !== undefined && celebratedId === activityId;
 }

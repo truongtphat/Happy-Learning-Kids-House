@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 import type { Activity, ItemLabel, LessonPack } from '@dreamylearn/lesson-schema';
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 function labelText(label: ItemLabel, language: 'en' | 'vi'): string {
   return typeof label === 'string' ? label : (label[language] ?? label.en);
@@ -48,4 +48,20 @@ export async function solveActivity(
   await beforeCheck();
   await button(language === 'vi' ? 'Kiểm tra' : 'Check').click();
   await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
+}
+
+/** Answers right and stops there, before Next. */
+export async function answerRight(
+  page: Page,
+  lessonId: string,
+  beforeCheck: () => Promise<void> = async () => undefined,
+): Promise<void> {
+  const stop = new Error('answered');
+  const answered = solveActivity(page, readSeedLesson(lessonId).activities[0]!, 'en', async () => {
+    await beforeCheck();
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
+    throw stop;
+  });
+  await expect(answered).rejects.toBe(stop);
 }

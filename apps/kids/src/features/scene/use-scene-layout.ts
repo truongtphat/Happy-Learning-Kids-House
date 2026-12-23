@@ -9,6 +9,8 @@ export type SceneLayoutRefs = {
   card: RefObject<HTMLElement | null>;
 };
 
+const isFriend = (node: Node) => node instanceof HTMLElement && node.dataset.friend !== undefined;
+
 /**
  * The card has priority: it takes the height the lesson needs and Nunu gets the rest.
  * Activities scale with their container, so its height is set first and the card is drawn around
@@ -51,7 +53,9 @@ export function useSceneLayout({ playArea, card }: SceneLayoutRefs, activityId: 
     observer.observe(play);
     observer.observe(content);
     // The friends arrive after the first question is already shown.
-    const arrival = new MutationObserver(arrange);
+    const arrival = new MutationObserver((changes) => {
+      if (changes.some(({ addedNodes }) => [...addedNodes].some(isFriend))) arrange();
+    });
     arrival.observe(play, { childList: true });
     return () => {
       observer.disconnect();

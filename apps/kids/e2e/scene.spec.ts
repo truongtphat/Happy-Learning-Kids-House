@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { openForChild } from './open-child';
-import { readSeedLesson, solveActivity } from './solve';
+import { answerRight, readSeedLesson, solveActivity } from './solve';
 
 const FOREST_LESSON = 'lang-letters-01';
 const SEA_LESSON = 'math-count-01';
@@ -21,17 +21,6 @@ async function openLesson(page: Page, lessonId: string): Promise<void> {
   await openForChild(page);
   await page.goto(`/lesson/${lessonId}`);
   await expect(page.locator('[data-activity-area] button').first()).toBeVisible();
-}
-
-/** Answers right and stops there, before Next. */
-async function answerRight(page: Page, lessonId: string): Promise<void> {
-  const stop = new Error('answered');
-  const answered = solveActivity(page, readSeedLesson(lessonId).activities[0]!, 'en', async () => {
-    await page.getByRole('button', { name: 'Check', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
-    throw stop;
-  });
-  await expect(answered).rejects.toBe(stop);
 }
 
 async function isShown(page: Page, sceneId: string): Promise<boolean> {
