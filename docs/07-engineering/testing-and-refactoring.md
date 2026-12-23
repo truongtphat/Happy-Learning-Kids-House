@@ -2,7 +2,7 @@
 category: engineering
 title: "Testing & safe refactoring"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 07-engineering/coding-standards.md
   - 04-architecture/overview.md
@@ -42,6 +42,7 @@ At the end of a feature the user reviews recordings instead of reading logs; at 
 | What | Command | Needs |
 |---|---|---|
 | Kids journeys (offline, lessons, language) | `pnpm --filter kids e2e:review` | nothing (builds and previews the app) |
+| Slow demos for the user (from M13: lessons in both scenes, EN and VI, computer and phone); videos in `demo-results/` | `pnpm --filter kids e2e:demo` | nothing (builds and previews the app) |
 | Parent area journey (gate, sign-up, child, progress, settings) | `pnpm --filter kids e2e:stack` | local stack running ([run-local](../../.claude/skills/run-local/SKILL.md)) |
 | Admin journey (staff sign-in, lessons, new draft, voices, media) | `pnpm --filter admin e2e:stack` | local stack running; `STAFF_EMAIL` and `STAFF_PASSWORD` of a staff account (`create-staff`) |
 

@@ -22,6 +22,7 @@ export async function solveActivity(
   beforeCheck: () => Promise<void> = async () => undefined,
   /** The language of the answers, when the lesson teaches a fixed one. */
   answerLanguage: 'en' | 'vi' = language,
+  beforeNext: () => Promise<void> = async () => undefined,
 ): Promise<void> {
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   switch (activity.type) {
@@ -47,6 +48,7 @@ export async function solveActivity(
   }
   await beforeCheck();
   await button(language === 'vi' ? 'Kiểm tra' : 'Check').click();
+  await beforeNext();
   await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
 }
 

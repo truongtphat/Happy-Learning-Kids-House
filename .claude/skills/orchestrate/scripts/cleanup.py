@@ -3,7 +3,7 @@
 Removes only things that are safe to lose:
   - agent worktrees whose branch is merged into HEAD and that have no uncommitted changes
   - merged temporary branches: worktree-agent-*, tmp/*
-  - build and test artifacts: coverage/, playwright-report/, test-results/, TestResults/, dev-dist/, *.log
+  - build and test artifacts: coverage/, playwright-report/, test-results/, demo-results/, TestResults/, dev-dist/, *.log
 Never touches: node_modules, .local, .env, source files, unmerged branches, dirty worktrees, docs,
 or worktrees whose branch has no commits of its own (they may belong to a just-started agent).
 Run it only when no sub-agents are running (milestone review).
@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 ROOT = Path(__file__).resolve().parents[4]
 TEMP_BRANCH_PREFIXES = ("worktree-agent-", "tmp/")
 AGENT_WORKTREES = ROOT / ".claude" / "worktrees"
-ARTIFACT_DIRS = {"coverage", "playwright-report", "test-results", "TestResults", "dev-dist"}
+ARTIFACT_DIRS = {"coverage", "playwright-report", "test-results", "demo-results", "TestResults", "dev-dist"}
 SKIP_DIRS = {"node_modules", ".git", ".claude", ".local"}  # .local: the user's own files (browser profile, art sources)
 
 
