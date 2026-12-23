@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "forest",
+  "name": {
+    "en": "Forest",
+    "vi": "Khu rừng"
+  },
+  "background": "background.webp",
+  "outfit": {
+    "head": "leaf-crown",
+    "scarf": "mustard",
+    "backpack": "green"
+  },
+  "friends": [
+    {
+      "id": "bird",
+      "image": "bird.webp",
+      "place": {
+        "x": 29,
+        "bottom": 13.7,
+        "width": 8.5
+      },
+      "phonePlace": {
+        "x": 64,
+        "bottom": 5,
+        "width": 21.5
+      },
+      "move": "hop"
+    },
+    {
+      "id": "ladybug",
+      "image": "ladybug.webp",
+      "place": {
+        "x": 3,
+        "bottom": 3.9,
+        "width": 4.4
+      },
+      "phonePlace": {
+        "x": 47,
+        "bottom": 3,
+        "width": 10.8
+      },
+      "turn": 62,
+      "move": "crawl"
+    }
+  ],
+  "cheer": {
+    "kind": "petals"
+  }
+}

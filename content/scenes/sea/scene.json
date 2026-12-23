@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "sea",
+  "name": {
+    "en": "Underwater",
+    "vi": "Dưới biển"
+  },
+  "background": "background.webp",
+  "outfit": {
+    "head": "diving-mask",
+    "scarf": "coral",
+    "backpack": "blue"
+  },
+  "friends": [
+    {
+      "id": "fish",
+      "image": "fish.webp",
+      "place": {
+        "x": 27,
+        "bottom": 58.2,
+        "width": 10
+      },
+      "phonePlace": {
+        "x": 60,
+        "bottom": 11,
+        "width": 27.7
+      },
+      "move": "swim"
+    },
+    {
+      "id": "small-fish",
+      "image": "fish.webp",
+      "place": {
+        "x": 3,
+        "bottom": 60.6,
+        "width": 5.5
+      },
+      "flip": true,
+      "move": "swim"
+    }
+  ],
+  "cheer": {
+    "kind": "bubbles",
+    "crossing": "fish.webp"
+  }
+}

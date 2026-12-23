@@ -21,7 +21,7 @@ export class PackLoadError extends Error {
   }
 }
 
-async function loadJson(url: string, strategy: FetchStrategy): Promise<unknown> {
+export async function loadJson(url: string, strategy: FetchStrategy): Promise<unknown> {
   let response: Response;
   try {
     response = await cachedFetch(url, strategy);

@@ -2,12 +2,20 @@ import {
   type Catalog,
   type LessonRef,
   nextLessons,
+  sceneForLesson,
   selectPackFiles,
 } from '@dreamylearn/lesson-schema';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { preferredVoice, resolveAudio, VOICES } from '../audio';
-import { browserConnection, loadManifest, prefetchFiles, shouldPrefetch } from '../packs';
+import {
+  browserConnection,
+  loadManifest,
+  prefetchFiles,
+  prefetchScene,
+  sceneFileUrl,
+  shouldPrefetch,
+} from '../packs';
 
 const PREFETCH_COUNT = 2;
 
@@ -37,4 +45,16 @@ export async function prefetchLessons(
       // best effort: a failed prefetch only means the lesson loads online later
     }
   }
+}
+
+/** Each scene once, however many of the lessons share it. */
+export async function prefetchScenes(catalog: Catalog, lessons: LessonRef[]): Promise<void> {
+  if (!shouldPrefetch(browserConnection())) return;
+  const scenes = new Map(
+    lessons.flatMap(({ lessonId }) => {
+      const ref = sceneForLesson(catalog, lessonId);
+      return ref ? [[sceneFileUrl(ref, ''), ref] as const] : [];
+    }),
+  );
+  for (const ref of scenes.values()) await prefetchScene(ref);
 }

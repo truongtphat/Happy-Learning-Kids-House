@@ -8,9 +8,11 @@ import {
   validateLessonPack,
 } from '@dreamylearn/lesson-schema';
 
+import { catalogScenes, writeScene } from './scenes';
+
 const IMAGE_EXTENSIONS = new Set(['.webp', '.avif', '.png', '.jpg', '.jpeg']);
 
-export type BuildResult = { lessons: number; files: number };
+export type BuildResult = { lessons: number; scenes: number; files: number };
 
 type LessonRef = { lessonId: string; version: number };
 
@@ -34,8 +36,10 @@ export function buildPacks(contentDir: string, outDir: string): BuildResult {
       }
     }
   }
+  const scenes = catalogScenes(catalogResult.value);
+  for (const ref of scenes) files += writeScene(contentDir, outDir, ref);
   writeFileSync(join(outDir, 'catalog.json'), JSON.stringify(catalogResult.value));
-  return { lessons, files: files + 1 };
+  return { lessons, scenes: scenes.length, files: files + 1 };
 }
 
 function readJson(path: string): unknown {

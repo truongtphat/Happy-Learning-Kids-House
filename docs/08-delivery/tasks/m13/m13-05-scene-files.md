@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-05 Scene files: build, load, keep offline"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md
@@ -69,3 +69,8 @@ export async function loadScene(ref: SceneRef): Promise<Scene | undefined>   // 
 As M13-03, plus `pnpm --filter @dreamylearn/content validate` → no error.
 
 ## Report
+Built 2026-12-23. Content 393 and kids 539 tests pass; forest 60 KB, sea 30 KB.
+
+- Trees and seaweed are in the still background; only the rising bubbles were left out, because without its trees the forest would be empty.
+- A catalog that names two versions of one scene is refused: one folder holds one version.
+- **Added:** a service worker rule that answers pictures under `/packs/` from the cache the app fills. Before, saved lesson pictures were not looked up there, so scenes would not have shown offline.

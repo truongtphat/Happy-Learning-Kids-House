@@ -18,7 +18,10 @@ vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'op
 vi.mock('../progress', () => ({
   useLessonProgress: () => ({ ready: true, progress: progress.current }),
 }));
-vi.mock('../island/prefetch-next', () => ({ prefetchLessons: vi.fn(async () => undefined) }));
+vi.mock('../island/prefetch-next', () => ({
+  prefetchLessons: vi.fn(async () => undefined),
+  prefetchScenes: vi.fn(async () => undefined),
+}));
 vi.mock('./path-store', async (original) => ({
   ...(await original<typeof import('./path-store')>()),
   getActivePath: vi.fn(),

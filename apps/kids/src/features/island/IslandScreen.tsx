@@ -22,7 +22,7 @@ import { choosePath, pathLanguage } from './choose-path';
 import { PATH_PARAMETER } from './island-address';
 import { PathScreen } from './PathScreen';
 import { PathSwitch } from './PathSwitch';
-import { lessonsToPrefetch, prefetchLessons } from './prefetch-next';
+import { lessonsToPrefetch, prefetchLessons, prefetchScenes } from './prefetch-next';
 
 export function IslandScreen() {
   const { t, i18n } = useTranslation();
@@ -50,7 +50,10 @@ export function IslandScreen() {
 
   useEffect(() => {
     if (!catalogValue || !next) return;
-    void prefetchLessons(lessonsToPrefetch(catalogValue, next), taughtLanguage, uiLanguage);
+    const upcoming = lessonsToPrefetch(catalogValue, next);
+    void prefetchLessons(upcoming, taughtLanguage, uiLanguage).then(() =>
+      prefetchScenes(catalogValue, upcoming),
+    );
   }, [catalogValue, next, taughtLanguage, uiLanguage]);
 
   const backTopBar = (

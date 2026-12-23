@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-04 Nunu's wardrobe: scarf, backpack and head items"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md
@@ -88,3 +88,9 @@ export function tintLayer(layer: CanvasImageSource, color: string, width: number
 As M13-03. By eye: every pose × every color on a light and a dark background, no fringe.
 
 ## Report
+Built 2026-12-23. Kids 539 and image-pipeline 17 tests pass.
+
+- `think`, `clap` and `thumb` use the prototype's layers; `wave`, `point` and `stand` are new, made with `pnpm --filter @dreamylearn/image-pipeline nunu-layers <artDir> <pose>`. The script reproduces the prototype's layers (96–97 % overlap).
+- "Brightness > 95" of the scarf recipe means the strongest channel, not the weighted gray; otherwise dark folds are missed.
+- `nunu-outlines.json` stores pixels of the pose instead of the `x / 3 + 20` form, so new outlines can be read off a grid.
+- The pose is an `img` with the tinted layers on a canvas over it. A missing layer or code file therefore always leaves the undressed Nunu.
