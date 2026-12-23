@@ -12,8 +12,24 @@ vi.mock('../../media/media-api', async (importOriginal) => ({
 }));
 
 const IMAGE_ASSETS: MediaAsset[] = [
-  { id: '1', kind: 'image', bytes: 10, durationMs: null, r2Key: 'cat-1.webp' },
-  { id: '2', kind: 'image', bytes: 20, durationMs: null, r2Key: 'dog-2.png' },
+  {
+    id: '1',
+    kind: 'image',
+    bytes: 10,
+    durationMs: null,
+    name: null,
+    locale: null,
+    r2Key: 'cat-1.webp',
+  },
+  {
+    id: '2',
+    kind: 'image',
+    bytes: 20,
+    durationMs: null,
+    name: null,
+    locale: null,
+    r2Key: 'dog-2.png',
+  },
 ];
 
 function renderField(overrides: Partial<ImagePathFieldProps> = {}) {

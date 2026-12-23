@@ -2,7 +2,7 @@ using DreamyLearn.Api.Data.Entities;
 
 namespace DreamyLearn.Api.Features.Media;
 
-public sealed record MediaUploadRequest(string? Kind, string? Locale, string? VoiceId);
+public sealed record MediaUploadRequest(string? Kind, string? Locale, string? VoiceId, string? Name = null);
 
 public sealed record MediaListQuery(string? Kind, string? Locale);
 
@@ -12,6 +12,7 @@ public static class MediaRequestValidator
     public const string InvalidKind = "invalid_kind";
     public const string InvalidLocale = "invalid_locale";
     public const string InvalidVoiceId = "invalid_voice_id";
+    public const string InvalidName = "invalid_name";
     public const string FileTooLarge = "file_too_large";
 
     public const long MaxImageBytes = 2 * 1024 * 1024;
@@ -42,6 +43,11 @@ public static class MediaRequestValidator
         if (request.VoiceId is not null && !Guid.TryParse(request.VoiceId, out _))
         {
             errors.Add(InvalidVoiceId);
+        }
+
+        if (request.Name is not null && (request.Name.Length > MediaAsset.MaxNameLength || request.Name.Any(char.IsControl)))
+        {
+            errors.Add(InvalidName);
         }
 
         return errors;

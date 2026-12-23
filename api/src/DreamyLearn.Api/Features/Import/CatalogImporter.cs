@@ -13,13 +13,16 @@ public static class CatalogImporter
 {
     public const string Command = "import-catalog";
 
-    private static readonly Dictionary<string, string> _islandColors = new()
+    private sealed record IslandLook(string Color, string En, string Vi);
+
+    // Same names as the kids app shows (`islands` in its locale files).
+    private static readonly Dictionary<string, IslandLook> _islandLooks = new()
     {
-        ["language"] = "#7FA6C4",
-        ["math"] = "#D2B26E",
-        ["science"] = "#8FB48D",
-        ["logic"] = "#A99CC8",
-        ["stories"] = "#CF9E91",
+        ["language"] = new("#7FA6C4", "Language", "Ngôn ngữ"),
+        ["math"] = new("#D2B26E", "Math", "Toán"),
+        ["science"] = new("#8FB48D", "Science", "Khoa học"),
+        ["logic"] = new("#A99CC8", "Logic", "Tư duy"),
+        ["stories"] = new("#CF9E91", "Stories", "Truyện"),
     };
 
     private const string FallbackColor = "#7FA6C4";
@@ -82,18 +85,19 @@ public static class CatalogImporter
     {
         var island = await db.Islands.FirstOrDefaultAsync(existing => existing.Slug == source.Id, cancellationToken);
         var status = source.Status == "live" ? IslandStatus.Live : IslandStatus.ComingSoon;
-        var color = _islandColors.GetValueOrDefault(source.Id, FallbackColor);
-        var nameJson = JsonSerializer.Serialize(new { en = source.Id, vi = source.Id });
+        var look = _islandLooks.GetValueOrDefault(source.Id) ?? new IslandLook(FallbackColor, source.Id, source.Id);
+        var nameJson = JsonSerializer.Serialize(new { en = look.En, vi = look.Vi });
 
         if (island is null)
         {
-            island = new Island { Id = Guid.NewGuid(), Slug = source.Id, Sort = sort, Color = color, NameJson = nameJson, Status = status };
+            island = new Island { Id = Guid.NewGuid(), Slug = source.Id, Sort = sort, Color = look.Color, NameJson = nameJson, Status = status };
             db.Islands.Add(island);
         }
         else
         {
             island.Sort = sort;
-            island.Color = color;
+            island.Color = look.Color;
+            island.NameJson = nameJson;
             island.Status = status;
         }
 

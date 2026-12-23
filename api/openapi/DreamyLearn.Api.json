@@ -2592,6 +2592,67 @@
         }
       }
     },
+    "/staff/media/{mediaId}/content": {
+      "get": {
+        "tags": [
+          "Staff Media"
+        ],
+        "operationId": "GetStaffMediaContent",
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stream"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/staff/lessons/{lessonId}/versions/{version}/tts/plan": {
       "get": {
         "tags": [
@@ -4012,7 +4073,9 @@
           "kind",
           "bytes",
           "durationMs",
-          "r2Key"
+          "r2Key",
+          "name",
+          "locale"
         ],
         "type": "object",
         "properties": {
@@ -4042,6 +4105,18 @@
           },
           "r2Key": {
             "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "locale": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -4431,6 +4506,10 @@
             "type": "string"
           }
         }
+      },
+      "Stream": {
+        "type": "string",
+        "format": "binary"
       },
       "SummaryResponse": {
         "required": [

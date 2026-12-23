@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-06 API: pictures have names and can be read"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -47,3 +47,8 @@ The Studio can show stored pictures. **Today the API can store a file but not se
 - `dotnet build api/DreamyLearn.slnx`, `dotnet format --verify-no-changes`, `pnpm typecheck` → exit 0
 
 ## Report
+
+Done 2026-12-23. Migration `AddMediaName` (one optional column). 52 media, import and pack tests, build and format pass.
+- Importing again also replaces a picture that was changed in `content/art/`; it never adds a second row.
+- Island names now match the kids app ("Language", "Ngôn ngữ").
+- **Found:** the editor saves an uploaded picture's full storage path, but a pack only accepts the bare file name, so such a lesson could not be published. Fixed in M10-04.

@@ -20,6 +20,12 @@ public sealed class LocalMediaStorage : IMediaStorage
         await content.CopyToAsync(file, cancellationToken);
     }
 
+    public Task<Stream?> OpenReadAsync(string key, CancellationToken cancellationToken)
+    {
+        var path = ResolvePath(key);
+        return Task.FromResult<Stream?>(File.Exists(path) ? File.OpenRead(path) : null);
+    }
+
     public Task DeleteAsync(string key, CancellationToken cancellationToken)
     {
         var path = ResolvePath(key);

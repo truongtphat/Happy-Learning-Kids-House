@@ -11,7 +11,7 @@ public static class MediaTestFiles
 
     public static byte[] Html() => Encoding.UTF8.GetBytes("<html><script>alert(1)</script></html>");
 
-    public static MultipartFormDataContent Upload(string kind, byte[] bytes, string fileName = "upload.bin", string? locale = null)
+    public static MultipartFormDataContent Upload(string kind, byte[] bytes, string fileName = "upload.bin", string? locale = null, string? name = null)
     {
         var form = new MultipartFormDataContent
         {
@@ -21,6 +21,11 @@ public static class MediaTestFiles
         if (locale is not null)
         {
             form.Add(new StringContent(locale), "locale");
+        }
+
+        if (name is not null)
+        {
+            form.Add(new StringContent(name), "name");
         }
 
         return form;

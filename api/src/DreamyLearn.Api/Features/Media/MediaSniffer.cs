@@ -16,6 +16,17 @@ public static class MediaSniffer
     private static readonly SniffedMedia _mp3 = new(MediaKind.Audio, "mp3", "audio/mpeg");
     private static readonly SniffedMedia _mp4Audio = new(MediaKind.Audio, "m4a", "audio/mp4");
 
+    private static readonly SniffedMedia _opus = new(MediaKind.Audio, "opus", "audio/ogg");
+
+    private static readonly SniffedMedia[] _storedTypes = [_png, _jpeg, _webP, _ogg, _mp3, _mp4Audio, _opus];
+
+    // For files we stored ourselves: the extension was chosen from the bytes at upload.
+    public static string? ContentTypeOf(MediaKind kind, string key)
+    {
+        var extension = Path.GetExtension(key).TrimStart('.');
+        return _storedTypes.FirstOrDefault(type => type.Kind == kind && type.Extension == extension)?.ContentType;
+    }
+
     public static SniffedMedia? Detect(ReadOnlySpan<byte> header)
     {
         if (HasAt(header, 0, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]))
