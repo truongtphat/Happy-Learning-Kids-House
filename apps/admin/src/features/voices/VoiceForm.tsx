@@ -2,6 +2,9 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { languageName } from '../../shared/i18n/language-name';
+import { INPUT_CLASSES } from '../../shared/ui/input-classes';
+import { Notice } from '../../shared/ui/Notice';
 import { toVoiceRequest, validateVoiceForm, type VoiceFormValues } from './voice-form-rules';
 import { createVoice, updateVoice, type Voice } from './voices-api';
 
@@ -24,7 +27,7 @@ function initialValues(voice?: Voice): VoiceFormValues {
 }
 
 export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [values, setValues] = useState<VoiceFormValues>(() => initialValues(voice));
   const [errorKey, setErrorKey] = useState<string>();
   const [issueKey, setIssueKey] = useState<string>();
@@ -53,13 +56,13 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
   return (
     <form
       aria-label={voice ? t('voices.form.editTitle') : t('voices.form.newTitle')}
-      className="flex flex-col gap-4 rounded-md border border-border p-4"
+      className="flex flex-col gap-4"
       onSubmit={(event) => void submit(event)}
     >
       <label className="flex flex-col gap-1">
         {t('voices.fields.name')}
         <input
-          className="rounded-md border border-border p-2"
+          className={INPUT_CLASSES}
           value={values.name}
           onChange={(event) => update('name', event.target.value)}
         />
@@ -67,13 +70,13 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
       <label className="flex flex-col gap-1">
         {t('voices.fields.locale')}
         <select
-          className="rounded-md border border-border p-2"
+          className={INPUT_CLASSES}
           value={values.locale}
           onChange={(event) => update('locale', event.target.value)}
         >
           {LOCALES.map((locale) => (
             <option key={locale} value={locale}>
-              {locale}
+              {languageName(locale, i18n.language)}
             </option>
           ))}
         </select>
@@ -81,7 +84,7 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
       <label className="flex flex-col gap-1">
         {t('voices.fields.kind')}
         <select
-          className="rounded-md border border-border p-2"
+          className={INPUT_CLASSES}
           value={values.kind}
           onChange={(event) => update('kind', event.target.value === 'tts' ? 'tts' : 'human')}
         >
@@ -93,7 +96,7 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
         <label htmlFor="voice-provider-voice">{t('voices.fields.providerVoice')}</label>
         <input
           id="voice-provider-voice"
-          className="rounded-md border border-border p-2"
+          className={INPUT_CLASSES}
           value={values.ttsProviderVoice}
           onChange={(event) => update('ttsProviderVoice', event.target.value)}
           disabled={values.kind === 'human'}
@@ -108,28 +111,20 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
       <label className="flex flex-col gap-1">
         {t('voices.fields.accent')}
         <input
-          className="rounded-md border border-border p-2"
+          className={INPUT_CLASSES}
           value={values.accent}
           onChange={(event) => update('accent', event.target.value)}
         />
       </label>
 
-      {issueKey ? (
-        <p role="alert" className="text-retry">
-          {t(issueKey)}
-        </p>
-      ) : null}
-      {errorKey ? (
-        <p role="alert" className="text-retry">
-          {t(errorKey)}
-        </p>
-      ) : null}
+      {issueKey ? <Notice tone="error">{t(issueKey)}</Notice> : null}
+      {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
 
-      <div className="flex gap-2">
-        <Button type="submit" disabled={saving}>
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button size="compact" type="submit" disabled={saving}>
           {saving ? t('voices.saving') : t('voices.save')}
         </Button>
-        <Button type="button" variant="secondary" onClick={onCancel}>
+        <Button size="compact" variant="secondary" onClick={onCancel}>
           {t('voices.cancel')}
         </Button>
       </div>

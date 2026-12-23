@@ -1,6 +1,7 @@
 import '../../shared/i18n/i18n';
 
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '../session/session';
@@ -52,5 +53,27 @@ describe('VoiceListScreen', () => {
     expect(await screen.findByRole('button', { name: 'Edit Mia' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Deactivate Mia' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'New voice' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Listen: Mia' })).not.toBeInTheDocument();
+  });
+
+  it('edits in a dialog that can be cancelled', async () => {
+    signInAs('admin');
+    render(<VoiceListScreen />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit Mia' }));
+    expect(screen.getByRole('dialog', { name: 'Edit voice' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Name')).toHaveValue('Mia');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('offers to listen when the voice has a sample', async () => {
+    signInAs('author');
+    const sampleUrl = 'https://media.example.test/mia.mp3';
+    vi.mocked(listVoices).mockResolvedValue({ ok: true, data: [{ ...VOICE, sampleUrl }] });
+    render(<VoiceListScreen />);
+
+    expect(await screen.findByRole('button', { name: 'Listen: Mia' })).toBeInTheDocument();
   });
 });

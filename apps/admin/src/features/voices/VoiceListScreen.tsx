@@ -1,10 +1,13 @@
-import { Button } from '@dreamylearn/ui';
+import { Button, ToolIcon } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Dialog } from '../../shared/ui/Dialog';
+import { Notice } from '../../shared/ui/Notice';
 import { useSession } from '../session/session';
 import { VoiceForm } from './VoiceForm';
 import { deactivateVoice, listVoices, type Voice } from './voices-api';
+import { VoiceTable } from './VoiceTable';
 
 type Loadable =
   | { status: 'loading' }
@@ -49,97 +52,47 @@ export function VoiceListScreen() {
     else setActionErrorKey(result.errorKey);
   }
 
-  if (state.status === 'loading') return <p role="status">{t('voices.loading')}</p>;
-  if (state.status === 'failed')
-    return (
-      <p role="alert" className="text-retry">
-        {t(state.errorKey)}
-      </p>
-    );
-
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="font-heading text-3xl">{t('voices.title')}</h1>
+    <div className="mx-auto flex max-w-6xl flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-heading text-2xl font-semibold">{t('voices.title')}</h1>
+        {canEdit && state.status === 'ready' ? (
+          <Button
+            size="compact"
+            icon={<ToolIcon name="plus" size={20} />}
+            onClick={() => setEditing({ mode: 'new' })}
+          >
+            {t('voices.newVoice')}
+          </Button>
+        ) : null}
+      </div>
       {canEdit ? null : <p className="text-ink-soft">{t('voices.readOnlyNote')}</p>}
-      {canEdit && editing.mode === 'closed' ? (
-        <div>
-          <Button onClick={() => setEditing({ mode: 'new' })}>{t('voices.newVoice')}</Button>
-        </div>
+      {state.status === 'loading' ? <p role="status">{t('voices.loading')}</p> : null}
+      {state.status === 'failed' ? <Notice tone="error">{t(state.errorKey)}</Notice> : null}
+      {actionErrorKey ? <Notice tone="error">{t(actionErrorKey)}</Notice> : null}
+      {state.status === 'ready' && state.voices.length === 0 ? (
+        <p className="text-ink-soft">{t('voices.empty')}</p>
       ) : null}
-      {canEdit && editing.mode !== 'closed' ? (
-        <VoiceForm
-          voice={editing.mode === 'edit' ? editing.voice : undefined}
-          onSaved={reload}
-          onCancel={() => setEditing({ mode: 'closed' })}
+      {state.status === 'ready' && state.voices.length > 0 ? (
+        <VoiceTable
+          voices={state.voices}
+          canEdit={canEdit}
+          onEdit={(voice) => setEditing({ mode: 'edit', voice })}
+          onDeactivate={(voice) => void deactivate(voice)}
         />
       ) : null}
-      {actionErrorKey ? (
-        <p role="alert" className="text-retry">
-          {t(actionErrorKey)}
-        </p>
+      {canEdit && editing.mode !== 'closed' ? (
+        <Dialog
+          title={t(editing.mode === 'new' ? 'voices.form.newTitle' : 'voices.form.editTitle')}
+          onClose={() => setEditing({ mode: 'closed' })}
+        >
+          <VoiceForm
+            voice={editing.mode === 'edit' ? editing.voice : undefined}
+            onSaved={reload}
+            onCancel={() => setEditing({ mode: 'closed' })}
+          />
+        </Dialog>
       ) : null}
-
-      {state.voices.length === 0 ? (
-        <p className="text-ink-soft">{t('voices.empty')}</p>
-      ) : (
-        <table className="w-full border-collapse text-left text-base">
-          <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className="p-2">
-                {t('voices.columns.name')}
-              </th>
-              <th scope="col" className="p-2">
-                {t('voices.columns.locale')}
-              </th>
-              <th scope="col" className="p-2">
-                {t('voices.columns.kind')}
-              </th>
-              <th scope="col" className="p-2">
-                {t('voices.columns.accent')}
-              </th>
-              <th scope="col" className="p-2">
-                {t('voices.columns.status')}
-              </th>
-              {canEdit ? (
-                <th scope="col" className="p-2">
-                  {t('voices.columns.actions')}
-                </th>
-              ) : null}
-            </tr>
-          </thead>
-          <tbody>
-            {state.voices.map((voice) => (
-              <tr key={voice.id} className="border-b border-border">
-                <td className="p-2">{voice.name}</td>
-                <td className="p-2">{voice.locale}</td>
-                <td className="p-2">{t(`voices.kinds.${voice.kind}`)}</td>
-                <td className="p-2">{voice.accent ?? ''}</td>
-                <td className="p-2">{voice.active ? t('voices.active') : t('voices.inactive')}</td>
-                {canEdit ? (
-                  <td className="flex gap-2 p-2">
-                    <Button
-                      variant="secondary"
-                      aria-label={t('voices.editNamed', { name: voice.name })}
-                      onClick={() => setEditing({ mode: 'edit', voice })}
-                    >
-                      {t('voices.edit')}
-                    </Button>
-                    {voice.active ? (
-                      <Button
-                        variant="ghost"
-                        aria-label={t('voices.deactivateNamed', { name: voice.name })}
-                        onClick={() => void deactivate(voice)}
-                      >
-                        {t('voices.deactivate')}
-                      </Button>
-                    ) : null}
-                  </td>
-                ) : null}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </section>
+    </div>
   );
 }

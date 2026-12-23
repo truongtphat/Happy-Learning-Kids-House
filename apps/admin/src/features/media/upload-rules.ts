@@ -22,6 +22,12 @@ const ACCEPTED_TYPES: Record<MediaKind, readonly string[]> = {
 
 export const MEDIA_ACCEPT = [...ACCEPTED_TYPES.image, ...ACCEPTED_TYPES.audio].join(',');
 
+export function kindOfFile(file: Pick<UploadCandidate, 'type'>): MediaKind | undefined {
+  if (ACCEPTED_TYPES.image.includes(file.type)) return 'image';
+  if (ACCEPTED_TYPES.audio.includes(file.type)) return 'audio';
+  return undefined;
+}
+
 export function checkUploadFile(file: UploadCandidate, kind: MediaKind): UploadProblem | undefined {
   if (file.size === 0) return 'missing_file';
   if (!ACCEPTED_TYPES[kind].includes(file.type)) return 'unsupported_media';

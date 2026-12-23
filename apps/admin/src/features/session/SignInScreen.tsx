@@ -3,11 +3,10 @@ import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
+import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import { Notice } from '../../shared/ui/Notice';
 import { Panel } from '../../shared/ui/Panel';
 import { login } from './session';
-
-const INPUT_CLASSES = 'min-h-11 rounded-xl border border-ink-soft bg-card px-3';
 
 export function SignInScreen() {
   const { t } = useTranslation();

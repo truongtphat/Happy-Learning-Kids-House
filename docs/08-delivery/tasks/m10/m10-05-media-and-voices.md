@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-05 Media library and voices"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -44,3 +44,10 @@ Pictures are chosen by looking at them, and voices by listening.
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
+
+Done 2026-12-23, before M10-04, because the editor shows pictures with `MediaPicture` from this card.
+- The kind comes from the file, and only sound asks for a language. Files that are too large or of another type are refused as soon as they are chosen; a failed upload stays in the list to try again.
+- "Its own progress" is a text per file ("Uploading…"): `fetch` does not report how much was sent.
+- Languages are shown by name ("Vietnamese") instead of by code.
+- New `ListenButton` in `shared/ui`. The voices' samples come from their own address, so the Studio's security headers (M10-07) must allow sound from https addresses.
+- Existing tests: only the lookup of the file field changed ("File" is now "Choose files"). 176 Studio tests pass. Checked in the browser with the 39 pictures.

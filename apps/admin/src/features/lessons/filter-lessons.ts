@@ -1,3 +1,4 @@
+import { toSearchText } from '../../shared/search-text';
 import type { LessonListItem } from './lessons-api';
 
 export const STATUS_FILTERS = ['all', 'draft', 'in_review', 'published', 'archived'] as const;
@@ -10,11 +11,6 @@ export type LessonGroup = Pick<
 
 export function toStatusFilter(value: string | null): StatusFilter {
   return STATUS_FILTERS.find((filter) => filter === value) ?? 'all';
-}
-
-/** "Đếm đến ba" and "dem den ba" become the same text. */
-export function toSearchText(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd');
 }
 
 export function searchLessons(lessons: LessonListItem[], query: string): LessonListItem[] {

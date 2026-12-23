@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-04 Editor: one activity at a time"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
