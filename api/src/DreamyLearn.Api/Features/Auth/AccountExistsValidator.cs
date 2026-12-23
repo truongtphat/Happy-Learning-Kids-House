@@ -8,26 +8,47 @@ namespace DreamyLearn.Api.Features.Auth;
 
 public static class AccountExistsValidator
 {
-    // A signed token outlives its account (for example after deletion); reject it once the row is gone.
+    private const string AccountGone = "The account no longer exists.";
+
+    // A signed token outlives its account and its role: reject it once the row is gone, and take the role from the database.
     public static async Task ValidateAsync(TokenValidatedContext context)
     {
         var principal = context.Principal ?? new ClaimsPrincipal();
         var db = context.HttpContext.RequestServices.GetRequiredService<DreamyLearnDbContext>();
         var cancellationToken = context.HttpContext.RequestAborted;
+        var kind = principal.FindFirst(AccountClaims.Account)?.Value;
 
-        var exists = principal.FindFirst(AccountClaims.Account)?.Value switch
+        if (kind == AccountClaims.ValueOf(AccountKind.Staff))
         {
-            var kind when kind == AccountClaims.ValueOf(AccountKind.Parent) =>
-                await ParentExistsAsync(principal.GetParentId(), db, cancellationToken),
-            var kind when kind == AccountClaims.ValueOf(AccountKind.Staff) =>
-                await db.StaffUsers.AnyAsync(staff => staff.Id == principal.GetStaffId(), cancellationToken),
-            _ => false,
-        };
-
-        if (!exists)
-        {
-            context.Fail("The account no longer exists.");
+            await UseStoredRoleAsync(context, principal, db, cancellationToken);
+            return;
         }
+
+        if (kind != AccountClaims.ValueOf(AccountKind.Parent)
+            || !await ParentExistsAsync(principal.GetParentId(), db, cancellationToken))
+        {
+            context.Fail(AccountGone);
+        }
+    }
+
+    private static async Task UseStoredRoleAsync(
+        TokenValidatedContext context,
+        ClaimsPrincipal principal,
+        DreamyLearnDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var staffId = principal.GetStaffId();
+        var role = await db.StaffUsers
+            .Where(staff => staff.Id == staffId)
+            .Select(staff => (StaffRole?)staff.Role)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (role is null)
+        {
+            context.Fail(AccountGone);
+            return;
+        }
+
+        principal.ReplaceStaffRole(role.Value);
     }
 
     private static Task<bool> ParentExistsAsync(Guid parentId, DreamyLearnDbContext db, CancellationToken cancellationToken) =>

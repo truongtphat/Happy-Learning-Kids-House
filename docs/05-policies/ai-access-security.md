@@ -2,7 +2,7 @@
 category: policies
 title: "AI access: security and anti-cheating plan"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 05-policies/security.md
   - 01-product/ai-access-spec.md
@@ -27,7 +27,7 @@ related:
 - **Ends quickly.** Pausing, disconnecting and the main switch work at the next call.
 
 ## Found while checking today's code
-From reading the code on 2026-12-23; not yet shown with a test. M16-15 first writes a failing test for each, then fixes it.
+Found by reading the code on 2026-12-23. **Fixed on 2026-12-24 with [M16-15](../08-delivery/tasks/m16/m16-15-close-gaps.md)**, each after a test that failed before, except lesson content, which M16-02 checks on the server.
 
 | Found | Effect | Weight |
 |---|---|---|

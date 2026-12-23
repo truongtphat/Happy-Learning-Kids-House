@@ -19,6 +19,9 @@ public static class ClaimsPrincipalExtensions
     public static Guid GetParentId(this ClaimsPrincipal principal) =>
         GetSubjectId(principal, AccountKind.Parent, "The access token has no parent id.");
 
+    public static Guid? FindParentId(this ClaimsPrincipal principal) =>
+        principal.FindFirst(AccountClaims.Account)?.Value == AccountClaims.ValueOf(AccountKind.Parent) ? principal.GetParentId() : null;
+
     public static Guid GetStaffId(this ClaimsPrincipal principal) =>
         GetSubjectId(principal, AccountKind.Staff, "The access token has no staff id.");
 
@@ -31,6 +34,19 @@ public static class ClaimsPrincipalExtensions
 
     public static StaffRole GetStaffRole(this ClaimsPrincipal principal) =>
         principal.FindStaffRole() ?? throw new UnauthorizedAccessException("The access token has no staff role.");
+
+    public static void ReplaceStaffRole(this ClaimsPrincipal principal, StaffRole role)
+    {
+        foreach (var identity in principal.Identities)
+        {
+            foreach (var claim in identity.FindAll(claim => claim.Type is ClaimTypes.Role or AccountClaims.Role).ToList())
+            {
+                identity.RemoveClaim(claim);
+            }
+        }
+
+        principal.Identities.First().AddClaim(new Claim(AccountClaims.Role, AccountClaims.ValueOf(role)));
+    }
 
     private static Guid GetSubjectId(ClaimsPrincipal principal, AccountKind kind, string missingSubjectMessage)
     {

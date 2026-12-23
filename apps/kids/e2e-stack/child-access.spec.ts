@@ -22,6 +22,9 @@ test("an adult opens the child's own device, ends access and renews it with the 
     await solveActivity(child, activity);
   }
   await expect(child.getByRole('heading', { name: 'You did it!' })).toBeVisible();
+  // Leaves like a child does: reloading at this moment would stop the save halfway.
+  await child.getByRole('button', { name: 'Back to the island' }).click();
+  await expect(child.getByRole('button', { name: /Letters A to E.*3 stars/ })).toBeVisible();
   await child.goto('/map');
   await expect(child.getByRole('button', { name: 'Language, 3 stars' })).toBeVisible();
 

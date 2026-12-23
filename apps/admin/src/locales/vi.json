@@ -75,7 +75,7 @@
       "invalidContent": "Nội dung phải là một đối tượng JSON.",
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
-      "versionConflict": "Có người vừa tạo phiên bản cùng lúc. Hãy tải lại và thử lần nữa."
+      "versionConflict": "Có người vừa sửa bài học này cùng lúc. Hãy tải lại và thử lần nữa."
     },
     "search": "Tìm bài học",
     "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác."

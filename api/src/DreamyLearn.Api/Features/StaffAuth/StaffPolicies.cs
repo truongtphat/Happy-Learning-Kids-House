@@ -19,7 +19,8 @@ public static class StaffPolicies
 
     public static bool Allows(StaffRole role, string policy) => policy switch
     {
-        StaffOnly => true,
+        // Named one by one, so a new role gets nothing until someone decides it.
+        StaffOnly => role is StaffRole.Admin or StaffRole.Author or StaffRole.Reviewer,
         StaffAdmin => role == StaffRole.Admin,
         StaffAuthor => role is StaffRole.Admin or StaffRole.Author,
         StaffReviewer => role is StaffRole.Admin or StaffRole.Reviewer,

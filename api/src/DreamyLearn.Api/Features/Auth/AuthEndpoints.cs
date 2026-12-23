@@ -108,7 +108,8 @@ public static class AuthEndpoints
         PasswordHasher<ParentAccount> passwordHasher,
         TokenService tokenService,
         IOptions<AuthOptions> authOptions,
-        HttpResponse response,
+        SignInLimiter signInLimiter,
+        HttpContext httpContext,
         CancellationToken cancellationToken)
     {
         var errors = AuthRequestValidator.ValidateLogin(request);
@@ -118,6 +119,15 @@ public static class AuthEndpoints
         }
 
         var email = AuthRequestValidator.NormalizeEmail(request.Email);
+        var now = DateTimeOffset.UtcNow;
+        var cookie = httpContext.Request.Cookies[RefreshCookieName];
+        var cookieHash = string.IsNullOrEmpty(cookie) ? null : tokenService.HashRefreshToken(cookie);
+        var limitKey = await SignInLimiter.KeyAsync(db, AccountKind.Parent, email, cookieHash, now, cancellationToken);
+        if (signInLimiter.WaitBeforeTry(limitKey, now) is { } wait)
+        {
+            return SignInLimiter.TooManyTries(httpContext.Response, wait);
+        }
+
         var parent = await db.ParentAccounts.FirstOrDefaultAsync(account => account.Email == email, cancellationToken);
         if (parent is null)
         {
@@ -136,8 +146,8 @@ public static class AuthEndpoints
             parent.PasswordHash = passwordHasher.HashPassword(parent, request.Password!);
         }
 
-        var now = DateTimeOffset.UtcNow;
-        var session = IssueSession(db, tokenService, authOptions.Value, response, parent.Id, Guid.NewGuid(), now);
+        signInLimiter.Succeeded(limitKey);
+        var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, parent.Id, Guid.NewGuid(), now);
         await db.SaveChangesAsync(cancellationToken);
 
         return TypedResults.Ok(session);
@@ -156,30 +166,14 @@ public static class AuthEndpoints
             return InvalidCredentials();
         }
 
-        var hash = tokenService.HashRefreshToken(presentedToken);
-        var stored = await db.RefreshTokens.FirstOrDefaultAsync(token => token.TokenHash == hash && token.AccountKind == AccountKind.Parent, cancellationToken);
-        if (stored is null)
-        {
-            return InvalidCredentials();
-        }
-
-        var now = DateTimeOffset.UtcNow;
-        switch (RefreshTokenRules.Evaluate(stored, now))
-        {
-            case RefreshTokenState.Valid:
-                stored.UsedAt = now;
-                var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, stored.ParentId, stored.FamilyId, now);
-                await db.SaveChangesAsync(cancellationToken);
-                return TypedResults.Ok(session);
-
-            case RefreshTokenState.Reused:
-                // A reused token means it was copied: revoke the whole family.
-                await RevokeFamilyAsync(db, stored.FamilyId, now, cancellationToken);
-                return InvalidCredentials();
-
-            default:
-                return InvalidCredentials();
-        }
+        return await RefreshRotation.RotateAsync(
+            db,
+            tokenService.HashRefreshToken(presentedToken),
+            AccountKind.Parent,
+            authOptions.Value.RefreshReuseGrace,
+            (stored, now) => Task.FromResult<AuthResponse?>(
+                IssueSession(db, tokenService, authOptions.Value, httpContext.Response, stored.ParentId, stored.FamilyId, now)),
+            cancellationToken);
     }
 
     private static async Task<IResult> Logout(
@@ -195,7 +189,7 @@ public static class AuthEndpoints
             var stored = await db.RefreshTokens.FirstOrDefaultAsync(token => token.TokenHash == hash, cancellationToken);
             if (stored is not null)
             {
-                await RevokeFamilyAsync(db, stored.FamilyId, DateTimeOffset.UtcNow, cancellationToken);
+                await RefreshRotation.RevokeFamilyAsync(db, stored.FamilyId, DateTimeOffset.UtcNow, cancellationToken);
             }
         }
 
@@ -230,15 +224,6 @@ public static class AuthEndpoints
             tokenService.CreateAccessToken(parentId, now),
             options.AccessTokenMinutes * 60);
     }
-
-    private static Task<int> RevokeFamilyAsync(
-        DreamyLearnDbContext db,
-        Guid familyId,
-        DateTimeOffset now,
-        CancellationToken cancellationToken) =>
-        db.RefreshTokens
-            .Where(token => token.FamilyId == familyId && token.RevokedAt == null)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(token => token.RevokedAt, (DateTimeOffset?)now), cancellationToken);
 
     private static CookieOptions RefreshCookieOptions(DateTimeOffset expires) => new()
     {

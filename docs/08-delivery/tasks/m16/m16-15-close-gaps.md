@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-15 API: close the gaps in today's code"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 related:
   - 08-delivery/m16-plan.md
   - 05-policies/ai-access-security.md
@@ -47,3 +47,23 @@ A3, C4 (role), and the matrix for today's addresses; both tabs; save against pub
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built on 2026-12-24.** Each new test ran against the old code first.
+
+| Step | Shown on the old code | Now |
+|---|---|---|
+| 1 Refresh tokens | Several of 50 calls at once got a new token, parents and staff | `RefreshRotation`: one database step, one place for both; ending a session also catches a refresh that is still running |
+| 2 Save against publish | A save that began before "send to review" overwrote the text under review | `LessonVersion.RowVersion` (`xmin`); the later one gets 409 |
+| 3 Role | A demoted admin kept admin rights | Role read from the database at each call |
+| 4 Sign-in limit | 50 guesses from 50 addresses were all checked | `SignInLimiter`, in memory because the API is one process |
+| 5 `StaffOnly` | by reading only | names its three roles |
+
+Found by the address table and fixed: a staff token on `/children/{id}/pin/verify` caused an error (500) in the rate limiter instead of "refused".
+
+**Results:** 458 API tests pass (26 of them new attack tests), no warnings, format clean, generated client unchanged. Two real tabs: `apps/kids/e2e-stack/two-tabs.spec.ts`, computer and phone.
+
+**Deviations:**
+- The card wanted both a 10 second grace and the old tests unchanged, but two of those replay a token at once and expect the session to end. The grace is therefore a setting (`Jwt:RefreshReuseGraceSeconds`, 10); the shared test setup uses 0, the new tests 10. No old test was changed.
+- Kids app and Studio try once more when another tab was first (`refresh_superseded`); otherwise the second tab would show the sign-in page. In the kids app, calls at the same moment now share one refresh.
+- The 50 rounds of saving while publishing also passed on the old code: the moment is too short to hit by chance. The test that holds a save open shows the problem.
+- There is no "state" of a staff account yet; M16-01 adds it and must read it at the same place.
+- The migration `AddLessonVersionRowMark` changes no table; PostgreSQL has `xmin` already.

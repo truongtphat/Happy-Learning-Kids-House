@@ -235,7 +235,14 @@ public static class LessonEndpoints
         }
 
         stored.ContentJson = request.Content.GetRawText();
-        await db.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return await ChangedMeanwhileAsync(db, stored.Id, cancellationToken);
+        }
 
         return TypedResults.Ok(LessonResponseMapper.ToVersionResponse(stored));
     }
@@ -284,34 +291,53 @@ public static class LessonEndpoints
             stored.ReviewNote = request.Note;
         }
 
-        if (target == LessonVersionStatus.Published)
+        try
         {
-            var lesson = await db.Lessons.FirstAsync(candidate => candidate.Id == lessonId, cancellationToken);
-            stored.ReviewerId = staffId;
-            stored.PublishedAt = DateTimeOffset.UtcNow;
-            lesson.CurrentPublishedVersion = stored.Version;
-            await LessonCurriculumSync.SyncAsync(db, lesson.Id, stored.ContentJson, cancellationToken);
-
-            try
+            if (target == LessonVersionStatus.Published)
             {
+                var lesson = await db.Lessons.FirstAsync(candidate => candidate.Id == lessonId, cancellationToken);
+                stored.ReviewerId = staffId;
+                stored.PublishedAt = DateTimeOffset.UtcNow;
+                lesson.CurrentPublishedVersion = stored.Version;
+                await LessonCurriculumSync.SyncAsync(db, lesson.Id, stored.ContentJson, cancellationToken);
                 await publication.PublishAsync(lesson, stored, cancellationToken);
             }
-            catch (PackBuildException exception)
+            else if (target == LessonVersionStatus.Archived)
             {
-                return PackBuildProblem(exception);
+                var lesson = await db.Lessons.FirstAsync(candidate => candidate.Id == lessonId, cancellationToken);
+                await publication.ArchiveAsync(lesson, stored, cancellationToken);
+            }
+            else
+            {
+                await db.SaveChangesAsync(cancellationToken);
             }
         }
-        else if (target == LessonVersionStatus.Archived)
+        catch (PackBuildException exception)
         {
-            var lesson = await db.Lessons.FirstAsync(candidate => candidate.Id == lessonId, cancellationToken);
-            await publication.ArchiveAsync(lesson, stored, cancellationToken);
+            return PackBuildProblem(exception);
         }
-        else
+        catch (DbUpdateConcurrencyException)
         {
-            await db.SaveChangesAsync(cancellationToken);
+            return VersionConflict();
         }
 
         return TypedResults.Ok(LessonResponseMapper.ToSummary(stored));
+    }
+
+    private static ProblemHttpResult VersionConflict() =>
+        Problem(StatusCodes.Status409Conflict, "This version was changed a moment ago.", [VersionConflictCode]);
+
+    private static async Task<ProblemHttpResult> ChangedMeanwhileAsync(
+        DreamyLearnDbContext db,
+        Guid versionId,
+        CancellationToken cancellationToken)
+    {
+        var isDraft = await db.LessonVersions.AnyAsync(
+            version => version.Id == versionId && version.Status == LessonVersionStatus.Draft,
+            cancellationToken);
+        return isDraft
+            ? VersionConflict()
+            : Problem(StatusCodes.Status409Conflict, "Only draft versions can be edited.", [NotDraftCode]);
     }
 
     private static Task<LessonVersion?> FindVersionAsync(
