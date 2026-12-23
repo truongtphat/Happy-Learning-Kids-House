@@ -49,6 +49,13 @@ const chosen = () =>
     .getAllByRole('listitem')
     .map((item) => item.dataset.lesson);
 
+/** Pasted at once: typing letter by letter is slow in this large form. */
+async function enter(field: HTMLElement, text: string) {
+  await userEvent.clear(field);
+  await userEvent.click(field);
+  await userEvent.paste(text);
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(savePathInput).mockResolvedValue({ ok: true, data: PATH });
@@ -57,11 +64,10 @@ beforeEach(() => {
 describe('PathEditor', () => {
   it('saves a new path in the order it was put together', async () => {
     renderEditor();
-    await userEvent.type(screen.getByLabelText(/^Name/), ' Weekend ');
-    await userEvent.type(screen.getByRole('searchbox'), 'dem');
+    await enter(screen.getByLabelText(/^Name/), ' Weekend ');
+    await enter(screen.getByRole('searchbox'), 'dem');
     await userEvent.click(button('Add: Count to 5'));
-    await userEvent.clear(screen.getByRole('searchbox'));
-    await userEvent.type(screen.getByRole('searchbox'), 'letters');
+    await enter(screen.getByRole('searchbox'), 'letters');
     await userEvent.click(button('Add: Letters A to E'));
     await userEvent.click(button('Move up: Letters A to E'));
     await userEvent.click(button('Save'));

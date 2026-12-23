@@ -1,16 +1,18 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
+import { expectNoViolations } from './axe';
 import { openForChild } from './open-child';
 
 const LANGUAGE_STORAGE_KEY = 'dreamylearn.language';
 const LANGUAGES = ['en', 'vi'] as const;
+const MY_PATH = { title: 'Weekend', lessonIds: ['math-count-01', 'lang-letters-01'] };
 type Visitor = 'child' | 'noAccount' | 'passEnded';
 
 const SCREENS: { name: string; path: string; visitor?: Visitor }[] = [
   { name: 'welcome', path: '/' },
   { name: 'map', path: '/map' },
   { name: 'island', path: '/island/language' },
+  { name: 'my path', path: '/path' },
   { name: 'lesson', path: '/lesson/lang-letters-01' },
   { name: 'rewards', path: '/rewards' },
   { name: 'time-up', path: '/time-up' },
@@ -29,7 +31,7 @@ for (const language of LANGUAGES) {
         language,
       ] as const);
       const { path, visitor = 'child' } = screen;
-      if (visitor === 'child') await openForChild(page);
+      if (visitor === 'child') await openForChild(page, { path: MY_PATH });
       if (visitor === 'passEnded') await openForChild(page, { daysLeft: -1, pinHash: 'any' });
       if (visitor === 'noAccount') await page.goto('/');
       await page.goto(path);
@@ -52,17 +54,6 @@ for (const language of LANGUAGES) {
     await expect(page.getByRole('dialog')).toBeVisible({ timeout: 15_000 });
     await expectNoViolations(page);
   });
-}
-
-async function expectNoViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(
-    results.violations.flatMap((violation) =>
-      violation.nodes.map((node) => `${violation.id}: ${node.target.join(' ')}`),
-    ),
-  ).toEqual([]);
 }
 
 function savePlayedMinutes(minutes: number): void {

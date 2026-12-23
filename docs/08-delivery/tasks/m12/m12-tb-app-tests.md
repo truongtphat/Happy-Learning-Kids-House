@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-TB Gate: paths and supervision in the app"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -40,3 +40,21 @@ Prove the whole way, from the parent's idea to the child's lesson and back to th
 | 8 | `ux-review` skill on every new or changed screen | checklist clean |
 
 ## Report
+
+**ALL PASS**, 2026-12-23.
+
+| # | Result |
+|---|---|
+| 1 | PASS: 428 API tests |
+| 2 | PASS: 522 kids tests, 707 in the other packages |
+| 3 | PASS: 333 kids and 234 Studio keys, EN and VI match, none unused |
+| 4 | PASS: 135.99 KB of 150 KB |
+| 5 | PASS after one test fix, see below. Run in three parts: 305 passed, 1 failed; the fixed test then passed 50 of 50 |
+| 6 | PASS alone: first visit within 3 s, repeat visit within 1 s |
+| 7 | PASS: 10 of 10 on desktop and phone, against a production build |
+| 8 | PASS: looked at 375, 820 and 1366 px and a phone held sideways; no overflow, one primary action, targets and gaps measured by `world.spec.ts` |
+
+- The failure in 5 was in the new boat test: after Back it pressed Tab before the boat was read from the device. It now waits for the boat. The whole suite was not run again after this change to one test.
+- Two first runs failed from too many processes at once (sign-up on an API that had just started; 5-second limits of two unit tests). Both passed with less load, and the slow one of them that was new is lighter now.
+- Axe for the Paths tab, the editor and Progress is in `e2e-stack/parent-a11y.spec.ts` instead of `a11y.spec.ts`, because those screens need a signed-in parent.
+- `child-access.spec.ts` wrote the old key for play time; its helpers are now shared in `e2e-stack/child-device.ts`.

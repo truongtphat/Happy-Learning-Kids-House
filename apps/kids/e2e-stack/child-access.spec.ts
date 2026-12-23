@@ -1,10 +1,10 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { readSeedLesson, solveActivity } from '../e2e/solve';
+import { linkDevice, openPass, playMinutes, setTimeLimit, syncOnReturn } from './child-device';
 import { signUpWithChild } from './sign-up';
 
 const PIN = '493817';
-const SYNC_PENDING = 'sync-pending';
 
 test("an adult opens the child's own device, ends access and renews it with the PIN", async ({
   page: parent,
@@ -14,22 +14,8 @@ test("an adult opens the child's own device, ends access and renews it with the 
   const password = await signUpWithChild(parent);
   await setPin(parent, password);
 
-  await parent.getByRole('tab', { name: 'Children' }).click();
-  await parent.getByRole('button', { name: 'Open for Mai' }).click();
-  await parent.getByLabel('Your account password').fill(password);
-  await parent.getByRole('button', { name: 'Open', exact: true }).click();
-  await expect(parent.getByText(/^Open until/)).toBeVisible();
-  await parent.getByRole('button', { name: 'Other devices' }).click();
-  await parent.getByRole('button', { name: 'Add a device' }).click();
-  await expect(parent.getByRole('img', { name: /QR code/ })).toBeVisible();
-  const code = await parent.getByText(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/).innerText();
-
-  const childContext = await browser.newContext({ baseURL });
-  const child = await childContext.newPage();
-  await child.goto(`/open#${code.replace('-', '')}`);
-  await expect(child).toHaveURL('/open');
-  await child.getByRole('button', { name: 'Open', exact: true }).click();
-  await expect(child.getByRole('heading', { name: 'Your world' })).toBeVisible();
+  await openPass(parent, password);
+  const child = await linkDevice(parent, browser, baseURL);
 
   await child.goto('/lesson/lang-letters-01');
   for (const activity of readSeedLesson('lang-letters-01').activities) {
@@ -40,7 +26,7 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await expect(child.getByRole('button', { name: 'Language, 3 stars' })).toBeVisible();
 
   await setTimeLimit(parent, '15');
-  await playForToday(child, 15);
+  await playMinutes(child, 15);
   await syncOnReturn(child);
   await child.goto('/map');
   await expect(child.getByRole('heading', { name: 'See you tomorrow!' })).toBeVisible();
@@ -81,7 +67,7 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await syncOnReturn(child);
   await child.goto('/map');
   await expect(child.getByRole('heading', { name: 'Try a lesson' })).toBeVisible();
-  await childContext.close();
+  await child.context().close();
 });
 
 async function setPin(page: Page, password: string): Promise<void> {
@@ -93,49 +79,4 @@ async function setPin(page: Page, password: string): Promise<void> {
     .fill(password);
   await page.getByRole('button', { name: 'Save PIN' }).click();
   await expect(page.getByText(/^PIN saved/)).toBeVisible();
-}
-
-async function setTimeLimit(page: Page, minutes: string): Promise<void> {
-  await page.getByRole('tab', { name: 'Settings' }).click();
-  const saved = page.waitForResponse('**/time-limit');
-  await page.getByLabel('Daily play time').selectOption(minutes);
-  await saved;
-  await expect(page.getByText('Saved.')).toBeVisible();
-}
-
-// Pretends the child has already played this long, as the play counter stores it.
-async function playForToday(page: Page, minutes: number): Promise<void> {
-  await page.evaluate((played) => {
-    const key = Object.keys(localStorage).find((name) => name.startsWith('dreamylearn.dailyPlay.'));
-    const childId = Object.keys(localStorage)
-      .find((name) => name.startsWith('dreamylearn.timeLimit.'))!
-      .split('.')
-      .pop();
-    const date = new Intl.DateTimeFormat('en-CA').format(new Date());
-    localStorage.setItem(
-      key ?? `dreamylearn.dailyPlay.${childId}`,
-      JSON.stringify({ date, seconds: played * 60 }),
-    );
-  }, minutes);
-}
-
-async function syncOnReturn(page: Page): Promise<void> {
-  await untilSyncSaved(page, () => page.reload());
-}
-
-// The app writes or removes the time limit last, so once the marker is gone the reply is saved.
-async function untilSyncSaved(page: Page, action: () => Promise<unknown>): Promise<void> {
-  const limitKey = await page.evaluate((marker) => {
-    const key = Object.keys(localStorage).find((name) =>
-      name.startsWith('dreamylearn.timeLimit.'),
-    )!;
-    localStorage.setItem(key, marker);
-    return key;
-  }, SYNC_PENDING);
-  const synced = page.waitForResponse('**/device/sync');
-  await action();
-  await synced;
-  await expect
-    .poll(() => page.evaluate((key) => localStorage.getItem(key), limitKey))
-    .not.toBe(SYNC_PENDING);
 }
