@@ -13,7 +13,8 @@ function setVisibility(value: 'visible' | 'hidden') {
 
 describe('BreakReminder', () => {
   beforeEach(() => {
-    vi.useFakeTimers();
+    // Play time is counted per day, so the test must not run across midnight.
+    vi.useFakeTimers({ now: new Date(2026, 11, 23, 12, 0) });
     localStorage.clear();
     setVisibility('visible');
   });

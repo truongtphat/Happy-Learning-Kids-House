@@ -23,6 +23,12 @@ describe('gridColumns', () => {
     ).toMatch(narrow);
   });
 
+  it('gives long words two rows on the card of a scene', () => {
+    expect(gridColumns(choices('plane', 'robot', 'question', 'sun'), 'en')).toBe(
+      'grid-cols-2 @min-[54rem]:grid-cols-4',
+    );
+  });
+
   it('puts three long words below each other on a narrow screen', () => {
     expect(gridColumns(choices('Thursday', 'Sunday', 'Saturday'), 'en')).toMatch(/^grid-cols-1 /);
     expect(gridColumns(choices('Monday', 'Tuesday', 'Sunday'), 'en')).toMatch(/^grid-cols-1 /);

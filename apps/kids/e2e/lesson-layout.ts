@@ -20,6 +20,7 @@ export async function expectFitsEveryScreen(page: Page, where: string): Promise<
   await setLetterSpacing(page, WIDER_FONT_SPACING);
   for (const screen of SCREENS) {
     await page.setViewportSize(screen);
+    await page.evaluate(untilPainted);
     const found = await page.evaluate(findLayoutProblems, MIN_TARGET_PX);
     problems.push(
       ...found.map((problem) => `${where} ${screen.width}x${screen.height}: ${problem}`),
@@ -36,10 +37,18 @@ async function setLetterSpacing(page: Page, spacing: string): Promise<void> {
   }, spacing);
 }
 
+// The lesson arranges itself while the browser draws; two frames later the screen is what a child sees.
+async function untilPainted(): Promise<void> {
+  for (let frame = 0; frame < 2; frame++)
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
-  await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
+  // A fixed list: the scene's pictures may join while the others are still loading.
+  const images = [...document.images];
+  await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
   const problems: string[] = [];
-  for (const image of document.images) {
+  for (const image of images) {
     if (image.naturalWidth === 0) problems.push(`picture ${image.src} does not show`);
   }
   const area = document.querySelector('[data-activity-area]')!;

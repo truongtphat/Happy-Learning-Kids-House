@@ -82,9 +82,9 @@
 }
 @utility scene-nunu {
   position: absolute;
-  bottom: 4%;
+  bottom: 2%;
   left: 1rem;
-  height: min(var(--nunu-room, 9rem) - 4cqh - 0.5rem, var(--nunu-max));
+  height: min(var(--nunu-room, 9rem) - 2cqh - 0.25rem, var(--nunu-max));
   aspect-ratio: 316 / 480;
   @variant nunu-beside {
     bottom: 7%;
