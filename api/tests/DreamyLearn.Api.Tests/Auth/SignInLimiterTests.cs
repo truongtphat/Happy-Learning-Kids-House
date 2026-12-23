@@ -25,6 +25,19 @@ public sealed class SignInLimiterTests
         }
     }
 
+    // Calls at once read the clock before they reach the limiter, so they can arrive in another order.
+    [Fact]
+    public void TriesThatArriveOutOfOrderStillGetFiveFreeMisses()
+    {
+        var limiter = new SignInLimiter();
+        for (var miss = 0; miss < 5; miss++)
+        {
+            Assert.Null(limiter.WaitBeforeTry(Key, _start.AddMilliseconds(-miss)));
+        }
+
+        Assert.NotNull(limiter.WaitBeforeTry(Key, _start.AddMilliseconds(-5)));
+    }
+
     [Fact]
     public void ARefusedTryDoesNotMakeTheWaitLonger()
     {

@@ -49,7 +49,7 @@ public sealed class SignInLimiter
         lock (_lock)
         {
             var known = _misses.GetValueOrDefault(key);
-            if (known is not null && now < known.BlockedUntil)
+            if (known is { Count: >= FreeMisses } && now < known.BlockedUntil)
             {
                 return known.BlockedUntil - now;
             }
