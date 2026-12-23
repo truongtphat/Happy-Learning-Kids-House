@@ -9,7 +9,7 @@ public sealed class AccountExportBuilderTests
     private const string PasswordHashValue = "AQAAAAEAACcQAAAAEXAMPLEPASSWORDHASH==";
     private const string GrownUpPinHashValue = "pbkdf2-sha256$600000$EXAMPLESALT==$EXAMPLEHASH==";
     private const string PicturePinHashValue = "AQAAAAEAACcQAAAAEXAMPLEPINHASH==";
-    private static readonly AccountExportRows _noRows = new([], [], [], [], [], [], []);
+    private static readonly AccountExportRows _noRows = new([], [], [], [], [], [], [], []);
     private static readonly DateTimeOffset _now = new(2026, 12, 18, 9, 0, 0, TimeSpan.Zero);
 
     [Fact]

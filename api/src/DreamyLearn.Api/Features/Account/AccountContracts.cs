@@ -9,7 +9,17 @@ public sealed record AccountExport(
     DateTimeOffset ExportedAt,
     ExportedAccount Account,
     IReadOnlyList<ExportedSession> Sessions,
-    IReadOnlyList<ExportedChild> Children);
+    IReadOnlyList<ExportedChild> Children,
+    IReadOnlyList<ExportedPath> Paths);
+
+public sealed record ExportedPath(
+    string Title,
+    IReadOnlyList<string> LessonIds,
+    IReadOnlyList<ExportedPathChild> GivenTo,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset UpdatedAt);
+
+public sealed record ExportedPathChild(Guid ChildId, DateTimeOffset GivenAt);
 
 public sealed record ExportedAccount(string Email, string UiLocale, DateTimeOffset ConsentAt, string ConsentVersion, bool HasGrownUpPin, DateTimeOffset CreatedAt);
 
@@ -69,4 +79,5 @@ public sealed record AccountExportRows(
     IReadOnlyList<LearningEventRow> LearningEvents,
     IReadOnlyList<SessionRow> Sessions,
     IReadOnlyList<AccessPass> AccessPasses,
-    IReadOnlyList<DeviceLink> Devices);
+    IReadOnlyList<DeviceLink> Devices,
+    IReadOnlyList<ExportedPath> Paths);

@@ -4,6 +4,8 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Rewards;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -133,7 +135,7 @@ public static class SyncEndpoints
         List<RejectedEvent> rejected,
         CancellationToken cancellationToken)
     {
-        var lessonIdsBySlug = await LoadLessonIdsBySlugAsync(db, validEvents, cancellationToken);
+        var lessonIdsBySlug = await LessonSlugs.LoadLessonIdsBySlugAsync(db, validEvents.Select(syncEvent => syncEvent.LessonId), cancellationToken);
         var resolvable = new List<SyncEvent>();
         foreach (var syncEvent in validEvents)
         {
@@ -176,29 +178,6 @@ public static class SyncEndpoints
     {
         await RewardGranter.GrantAsync(db, childId, now, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
-    }
-
-    private static async Task<Dictionary<string, Guid>> LoadLessonIdsBySlugAsync(
-        DreamyLearnDbContext db,
-        IReadOnlyList<SyncEvent> events,
-        CancellationToken cancellationToken)
-    {
-        var slugs = events.Select(syncEvent => syncEvent.LessonId).Distinct().ToList();
-        if (slugs.Count == 0)
-        {
-            return [];
-        }
-
-        // PostgreSQL has no min(uuid), so the lowest id per slug is picked in memory.
-        var matches = await db.Lessons
-            .AsNoTracking()
-            .Where(lesson => slugs.Contains(lesson.Slug))
-            .Select(lesson => new { lesson.Slug, lesson.Id })
-            .ToListAsync(cancellationToken);
-
-        return matches
-            .GroupBy(match => match.Slug)
-            .ToDictionary(group => group.Key, group => group.Min(match => match.Id));
     }
 
     private static async Task<List<SyncEvent>> SelectNewEventsAsync(
@@ -342,7 +321,8 @@ public static class SyncEndpoints
             rewards,
             rejected,
             await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken),
-            await PlayTimeStore.ReadElsewhereAsync(db, childId, request.PlayTime, now, cancellationToken));
+            await PlayTimeStore.ReadElsewhereAsync(db, childId, request.PlayTime, now, cancellationToken),
+            await ChildPathReader.ReadDtoAsync(db, childId, cancellationToken));
     }
 
     private static DateTimeOffset? ParseCursor(string? since)

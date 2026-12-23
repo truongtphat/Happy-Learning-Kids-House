@@ -1,4 +1,5 @@
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Sync;
 
 namespace DreamyLearn.Api.Features.Summary;
@@ -30,6 +31,11 @@ public static class SummaryBuilder
                 secondsByDay.GetValueOrDefault(day)))
             .ToList();
     }
+
+    public static PathProgressDto? Path(ChildPath? path, IReadOnlySet<Guid> completedLessonIds) =>
+        path is null
+            ? null
+            : new PathProgressDto(path.Title, path.Lessons.Count(lesson => completedLessonIds.Contains(lesson.Id)), path.Lessons.Count);
 
     public static IReadOnlyList<SkillDto> Skills(
         IEnumerable<(Guid LessonId, string Framework, string Code)> publishedLessonTags,

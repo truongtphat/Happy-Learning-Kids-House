@@ -3,6 +3,7 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
+using DreamyLearn.Api.Features.Paths;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
@@ -100,11 +101,32 @@ public static class AccountEndpoints
             DateTimeOffset.UtcNow,
             parent,
             children,
-            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions, accessPasses, devices));
+            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions, accessPasses, devices, await ReadPathsAsync(db, parentId, cancellationToken)));
 
         response.Headers["Content-Disposition"] = "attachment; filename=\"dreamylearn-export.json\"";
         response.Headers["Cache-Control"] = "no-store";
         return TypedResults.Ok(export);
+    }
+
+    private static async Task<List<ExportedPath>> ReadPathsAsync(DreamyLearnDbContext db, Guid parentId, CancellationToken cancellationToken)
+    {
+        var paths = await db.LearningPaths
+            .AsNoTracking()
+            .Where(path => path.ParentId == parentId)
+            .OrderBy(path => path.CreatedAt)
+            .ToListAsync(cancellationToken);
+        var pathIds = paths.Select(path => path.Id).ToList();
+        var lessons = await PathRows.LessonsAsync(db, pathIds, cancellationToken);
+        var children = await PathRows.ChildrenAsync(db, pathIds, cancellationToken);
+
+        return paths
+            .Select(path => new ExportedPath(
+                path.Title,
+                lessons[path.Id].ToList(),
+                children[path.Id].Select(given => new ExportedPathChild(given.ChildId, given.GivenAt)).ToList(),
+                path.CreatedAt,
+                path.UpdatedAt))
+            .ToList();
     }
 
     private static async Task<IResult> DeleteAccount(

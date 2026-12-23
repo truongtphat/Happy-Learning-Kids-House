@@ -13,6 +13,7 @@ public sealed class ModelTests
         "media_asset", "voice", "curriculum_tag", "lesson_curriculum", "progress_event", "lesson_progress",
         "reward", "child_reward", "refresh_token", "child_play_day", "metric_counter",
         "access_pass", "device_link", "device_link_code",
+        "learning_path", "learning_path_item", "learning_path_child",
     ];
 
     private static readonly DreamyLearnDbContext _context = new(

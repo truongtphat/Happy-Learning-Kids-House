@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-02 API: learning paths"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -66,3 +66,9 @@ As M12-01.
 Several paths per child, second guardians, teachers, sharing.
 
 ## Report
+
+Done 2026-12-23. 13 new integration tests and 15 validator cases; build without warnings.
+
+- `GET /paths` keeps lessons that are no longer published, so the editor can take them out with a note. The child's devices and the progress count leave them out.
+- Saving a path locks it first, so two saves at the same moment cannot mix their lessons.
+- The path texts of `error-codes.ts` come with the screens that use them (M12-06); no text exists yet.

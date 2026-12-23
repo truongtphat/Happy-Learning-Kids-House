@@ -54,7 +54,7 @@ The daily limit answers "how long today" and opens again tomorrow. The pass answ
 
 ### Security rules
 - A link code is random, works once, expires after 10 minutes, is stored only as a hash and is rate limited. In the QR link it sits after `#`, so it never reaches server logs.
-- A linked device gets its own credential in an `HttpOnly` cookie, stored hashed, that can do only two things: read its own child's name, avatar and pass, and sync that child's progress. It cannot open the parent area, export, delete or see siblings.
+- A linked device gets its own credential in an `HttpOnly` cookie, stored hashed, that can do only two things: read its own child's name, avatar, pass and learning path, and sync that child's progress and play time. It cannot open the parent area, export, delete or see siblings.
 - The grown-up PIN is stored only as a slow hash. After 5 wrong tries the app waits 5 minutes. Someone with technical skill and the device could still break a 6-digit PIN, so it can only renew a pass, nothing else. The device checks the PIN, not the server: the adult's protection is that every such renewal lasts at most 7 days and is shown to them.
 - Passes, links and their times are part of the account download and are deleted with the child.
 

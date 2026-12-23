@@ -34,7 +34,7 @@ public static class AccountExportBuilder
                 DevicesFor(child.Id, rows.Devices)))
             .ToList();
 
-        return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren);
+        return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren, rows.Paths);
     }
 
     // Each token refresh adds a row to the same family, so one family is one sign-in.

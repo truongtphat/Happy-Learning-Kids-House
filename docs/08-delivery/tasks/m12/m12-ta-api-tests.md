@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-TA Gate: play time and paths API"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -33,3 +33,12 @@ Docker is running; no local API is running.
 | 4 | `pnpm --filter @dreamylearn/api-client test` | all pass |
 
 ## Report
+
+Run 2026-12-23: **ALL PASS**.
+
+| # | Result |
+|---|---|
+| 1 | 428 pass: 138 integration, 290 unit. Run with `-c Release`, because a local API that was already running locks the Debug build |
+| 2 | A database at `AddLevelContentLanguage` with 10 play days (1045 seconds): after both migrations 10 rows, 1045 seconds, all with the empty source id. A second source for an old day adds up |
+| 3 | No change after generating again (built with `-c Release` for the same reason) |
+| 4 | 4 pass |

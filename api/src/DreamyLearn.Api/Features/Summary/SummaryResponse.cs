@@ -4,7 +4,10 @@ public sealed record SummaryResponse(
     SummaryTotals Totals,
     IReadOnlyList<PlayDayDto> PlayDays,
     IReadOnlyList<SkillDto> Skills,
-    IReadOnlyList<RecentLessonDto> Recent);
+    IReadOnlyList<RecentLessonDto> Recent,
+    PathProgressDto? Path);
+
+public sealed record PathProgressDto(string Title, int LessonsCompleted, int LessonsTotal);
 
 public sealed record SummaryTotals(int LessonsCompleted, int Stars, int Attempts);
 

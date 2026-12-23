@@ -38,6 +38,11 @@ reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
 child_play_day    (child_id, day, source_id, seconds, updated_at)   -- source_id: random number per child and device
 
+-- Learning paths: published lessons a parent put in order
+learning_path      (id, parent_id, title, created_at, updated_at)
+learning_path_item (path_id, position, lesson_id)
+learning_path_child (child_id, path_id, given_at)   -- key child_id: one path per child at a time
+
 -- Access and linked devices
 access_pass       (id, child_id, created_at, ends_at, ended_at?, renewed_on_device)
 device_link       (id, child_id, token_hash, device_kind: phone|tablet|desktop, linked_at, last_seen_at)
@@ -53,6 +58,7 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 - Merge rules: `best_stars` is the max and never decreases; `completed_at` is the earliest completion and is never undone; `attempts` counts new completions.
 - Play time comes as `playTime`: the device's `sourceId`, its own date, and seconds for up to 31 days, so days played offline arrive later. Per child, day and source the larger number is kept; sources are added up. An impossible day is skipped and never fails the sync.
 - `playedElsewhere` returns today's time on the child's other devices, for the daily limit.
+- `path` is the child's whole learning path (`id`, `title`, `lessonIds`) or `null`. Lessons that are no longer published are left out.
 - Rows are returned when `updated_at >= since` (inclusive), so clients merge idempotently.
 
 ## Child data

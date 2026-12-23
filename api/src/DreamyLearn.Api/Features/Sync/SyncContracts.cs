@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Features.Access;
+using DreamyLearn.Api.Features.Paths;
 
 namespace DreamyLearn.Api.Features.Sync;
 
@@ -30,7 +31,8 @@ public sealed record SyncResponse(
     IReadOnlyList<ChildRewardDto> Rewards,
     IReadOnlyList<RejectedEvent> Rejected,
     ChildAccess Access,
-    PlayedElsewhere PlayedElsewhere);
+    PlayedElsewhere PlayedElsewhere,
+    ChildPathDto? Path);
 
 // Time on the child's other devices on the caller's own date.
 public sealed record PlayedElsewhere(string Date, int Seconds);
