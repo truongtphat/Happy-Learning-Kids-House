@@ -85,7 +85,7 @@ In the milestone review card, after the security review:
 3. **Give them to the user:** the full path of each video, one line on what it shows, the test results, and what is still open.
 4. **Wait for the user's approval.** Then merge. Requested changes are made, tested and recorded again.
 
-Videos stay in the git-ignored `demo-results/` (`pnpm --filter kids e2e:demo`) and `test-results/`, which the next test run empties; only the short README recording is committed. Clean up after the approval, because cleanup deletes the videos.
+Videos stay in the git-ignored `demo-results/` (`pnpm --filter kids e2e:demo`) and `test-results/`, which the next run empties, so copy them to `demo-results/` in the repo root before running again; only the short README recording is committed. Clean up after the approval, because cleanup deletes the videos.
 
 ## Temporary files and milestone cleanup
 - **Where temp files go:** throwaway scripts, outputs and notes go in the agent's scratchpad or OS temp folder, never in the repo. Test-gate scratch (e.g. `tmp/*` branches, broken-copy folders) is deleted by the gate itself.

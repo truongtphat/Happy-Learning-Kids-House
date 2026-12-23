@@ -29,7 +29,7 @@ export default function DressedNunu({ pose, label, outfit, className = '' }: Dre
   return (
     <span
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
-      className={`relative block shrink-0 ${className}`}
+      className={`relative block shrink-0 ${dressed.ready ? '' : 'opacity-0'} ${className}`}
       style={{ aspectRatio: `${width} / ${height}` }}
     >
       <img src={poseUrl(dressed.pose)} alt="" decoding="sync" className={LAYER_CLASSES} />

@@ -5,7 +5,7 @@ import baseConfig from './playwright.config';
 const PHONE = { width: 390, height: 844 };
 const COMPUTER = { width: 1280, height: 720 };
 
-// Slow recordings for the user to watch: `pnpm --filter kids e2e:demo`, videos in demo-results/, which other runs leave alone.
+// Slow recordings for the user to watch: `pnpm --filter kids e2e:demo`, videos in demo-results/, emptied by each run.
 export default defineConfig({
   ...baseConfig,
   testDir: './e2e-demo',

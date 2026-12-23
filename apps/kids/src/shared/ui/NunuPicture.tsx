@@ -21,7 +21,9 @@ export function NunuPicture(props: NunuPictureProps) {
   const { pose, outfit } = props;
   if (!outfit || !NUNU_POSES[pose].eyes) return <UndressedNunu {...props} />;
   return (
-    <Suspense fallback={<UndressedNunu {...props} />}>
+    <Suspense
+      fallback={<UndressedNunu {...props} className={`opacity-0 ${props.className ?? ''}`} />}
+    >
       <DressedNunu {...props} outfit={outfit} />
     </Suspense>
   );

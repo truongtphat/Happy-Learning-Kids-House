@@ -302,7 +302,7 @@ describe('LessonPlayerScreen', () => {
       expect(document.querySelector('[data-cheer]')).toBeNull();
       await userEvent.click(screen.getByRole('button', { name: 'B' }));
       await userEvent.click(screen.getByRole('button', { name: 'Check' }));
-      expect(document.querySelector('[data-cheer]')).not.toBeNull();
+      await waitFor(() => expect(document.querySelector('[data-cheer]')).not.toBeNull());
       expect(await screen.findByRole('img', { name: 'Nunu is happy' })).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Next' }));
       expect(document.querySelector('[data-cheer]')).toBeNull();
