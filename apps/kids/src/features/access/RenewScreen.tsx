@@ -1,9 +1,11 @@
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { toLocalDate } from '../../shared/date/local-date';
+import { ADULT_CODE_INPUT } from '../../shared/ui/adult-input';
+import { PanelScreen } from '../../shared/ui/PanelScreen';
 import { getActiveChildId } from '../progress/active-child';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
 import { MAX_RENEWAL_DAYS, type PassChoice, passEnd, PIN_LENGTH } from './access-state';
@@ -55,20 +57,13 @@ export function RenewScreen() {
   }
 
   return (
-    <ScreenFrame
-      topBar={
-        <TopBar
-          title={t('renew.title')}
-          backLabel={t('nav.back')}
-          onBack={() => navigate('/waiting')}
-        />
-      }
+    <PanelScreen
+      title={t('renew.title')}
+      backLabel={t('nav.back')}
+      onBack={() => navigate('/waiting')}
     >
       {target?.pinHash ? (
-        <form
-          onSubmit={(event) => void submit(event)}
-          className="mx-auto flex w-full max-w-md flex-col gap-5"
-        >
+        <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-5">
           <PassLengthPicker
             lengths={['today', 'week', 'date']}
             maxDays={MAX_RENEWAL_DAYS}
@@ -82,7 +77,7 @@ export function RenewScreen() {
               inputMode="numeric"
               autoComplete="off"
               maxLength={PIN_LENGTH}
-              className="min-h-14 rounded-md border border-border px-3 text-2xl"
+              className={ADULT_CODE_INPUT}
               value={pin}
               onChange={(event) => setPin(event.target.value.replace(/\D/g, ''))}
             />
@@ -98,7 +93,9 @@ export function RenewScreen() {
         </form>
       ) : null}
       {target ? (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3">
+        <div
+          className={`flex flex-col gap-3 ${target.pinHash ? 'border-t border-border pt-5' : ''}`}
+        >
           <p className="text-lg">{t(target.pinHash ? 'renew.longer' : 'renew.noPin')}</p>
           <Button
             variant={target.pinHash ? 'secondary' : 'primary'}
@@ -108,7 +105,7 @@ export function RenewScreen() {
           </Button>
         </div>
       ) : null}
-    </ScreenFrame>
+    </PanelScreen>
   );
 }
 

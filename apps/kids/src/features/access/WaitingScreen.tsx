@@ -1,9 +1,9 @@
-import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { NunuPicture } from '../../shared/ui/NunuPicture';
+import { QuietScreen } from '../../shared/ui/QuietScreen';
 import { getAccessState } from './access-store';
 
 const CHECK_EVERY_MS = 60_000;
@@ -41,15 +41,15 @@ export function WaitingScreen() {
   }, [navigate]);
 
   return (
-    <ScreenFrame topBar={<TopBar />}>
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-        <NunuPicture pose="stand" label={t('waiting.nunuLabel')} className="h-48 w-auto" />
-        <h2 className="font-heading text-3xl">{t('waiting.title')}</h2>
-        <p className="text-xl">{t('waiting.message')}</p>
-        <Button size="lg" icon={<Icon name="adult" />} onClick={() => navigate('/renew')}>
-          {t('waiting.grownUp')}
-        </Button>
-      </div>
-    </ScreenFrame>
+    <QuietScreen
+      pose="stand"
+      nunuLabel={t('waiting.nunuLabel')}
+      title={t('waiting.title')}
+      message={t('waiting.message')}
+    >
+      <Button size="lg" icon={<Icon name="adult" />} onClick={() => navigate('/renew')}>
+        {t('waiting.grownUp')}
+      </Button>
+    </QuietScreen>
   );
 }

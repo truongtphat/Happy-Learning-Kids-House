@@ -6,14 +6,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
 import { countMetric } from '../metrics';
-import { recordCompletion, recordEvent } from '../progress';
+import { recordEvent } from '../progress';
+import { completeLesson } from '../rewards';
 import { isTimeUpNow } from '../time-limit';
 import { LessonRun } from './LessonRun';
 
 vi.mock('../progress', () => ({
   getAllLessonProgress: vi.fn(async () => []),
   recordEvent: vi.fn(async () => ({})),
-  recordCompletion: vi.fn(async () => ({})),
+}));
+
+vi.mock('../rewards', async (original) => ({
+  ...(await original<typeof import('../rewards')>()),
+  completeLesson: vi.fn(async () => []),
 }));
 
 vi.mock('../metrics', () => ({ countMetric: vi.fn() }));
@@ -79,7 +84,7 @@ describe('LessonRun progress recording', () => {
     renderRun(false);
     await answerAndCheck();
     expect(recordEvent).not.toHaveBeenCalled();
-    expect(recordCompletion).not.toHaveBeenCalled();
+    expect(completeLesson).not.toHaveBeenCalled();
     expect(countMetric).not.toHaveBeenCalled();
   });
 
@@ -102,6 +107,31 @@ describe('LessonRun progress recording', () => {
     );
   });
 
+  it('shows the new sticker at the end of the lesson', async () => {
+    vi.mocked(completeLesson).mockResolvedValueOnce(['first-lesson']);
+    renderRun();
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByText('New sticker!')).toBeInTheDocument();
+  });
+
+  it('ends without a sticker when saving fails', async () => {
+    vi.mocked(completeLesson).mockRejectedValueOnce(new Error('no storage'));
+    renderRun();
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeInTheDocument();
+    expect(screen.queryByText('New sticker!')).not.toBeInTheDocument();
+  });
+
+  it('gives no sticker in a sample lesson', async () => {
+    renderRun(false);
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByRole('heading', { name: 'You did it!' })).toBeInTheDocument();
+    expect(completeLesson).not.toHaveBeenCalled();
+  });
+
   it('goesToTimeUpScreenOnNextWhenTimeIsUp', async () => {
     vi.mocked(isTimeUpNow).mockResolvedValue(true);
     const twoActivityPack = buildLessonPack({
@@ -122,6 +152,6 @@ describe('LessonRun progress recording', () => {
     renderRun(true);
     await answerAndCheck();
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await vi.waitFor(() => expect(recordCompletion).toHaveBeenCalled());
+    await vi.waitFor(() => expect(completeLesson).toHaveBeenCalled());
   });
 });

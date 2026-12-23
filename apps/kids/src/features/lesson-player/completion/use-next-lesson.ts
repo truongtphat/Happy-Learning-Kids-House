@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
+import { chooseNextLesson } from '../../next-lesson';
 import { loadCatalog } from '../../packs';
 import { getAllLessonProgress } from '../../progress';
-import { chooseNextLesson } from './choose-next-lesson';
 
 /** Worked out while the lesson is played, so the end screen never has to wait for it. */
 export function useNextLesson(

@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `main` (M9 merged in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -32,7 +32,7 @@ related:
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
-| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 is built on `milestone/m8`, gate and security review passed; the milestone review (M8-09) waits for the user |
+| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 cards are next |
 
 ## Next steps (in order)
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
@@ -41,14 +41,21 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- **M8-09:** confirm that two lessons play well on a real phone or tablet, and merge the M8 pull request. Then M9 starts with M9-01.
-- [Redesign](../02-brand/redesign-plan.md), needed before M10: may the Studio show the kids app's `/preview` page inside the editor (needed for M10)?
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M9 closed): the user approved M9 and the Studio preview (choice 5); PR #35 goes to `main`. Next for the agent: write the M10 cards on `milestone/m10` and get them approved.
+- 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts and merge.
+- 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.
+- 2026-12-22: M9-05 done: the parent area in the new look; all M9 build cards are done. Next: gate M9-TA (needs Docker for the stack e2e; also remove `dashboard.tries`).
+- 2026-12-22 (M9-06): waiting, break, time up, sample lessons, open and renew have the new look. Only M9-05 (parent area) is left to build in M9; it can use `PanelScreen` and `ADULT_INPUT` from `shared/ui`. Then gate M9-TA.
+- 2026-12-22 (M9-04): stickers are shown at the lesson end and in the new album. The child's side of M9 is built; next M9-05 (parent area) and M9-06 (access, break, time up), then gate M9-TA.
+- 2026-12-22 (M9-03): the island path is built. Next M9-04 (stickers), M9-05 (parent area) and M9-06 (access, break, time up), then gate M9-TA.
+- 2026-12-22 (M9-02): the world map is built: islands are tapped on the picture, Nunu stands on the current one and a bottom bar offers the next lesson (`features/next-lesson`, for M9-03 too). Next M9-03 (island path), M9-05 and M9-06; M9-04 per its card.
+- 2026-12-22 (M9 started): M8 is merged (PR #34). M9-01 (welcome) is built on `milestone/m9`; next M9-02 (map), then M9-05 and M9-06.
 - 2026-12-22 (M8 review, agent part): README lesson recording, a fix for uneven answer sizes, a safer `cleanup.py` and all M9 cards are done ([M8-09](tasks/m8/m8-09-milestone-review.md)). The user approved the texts and the M9 plan.
 - 2026-12-22 (M8 built): the new lesson screen, five activities and lesson end are done; M8-TA and M8-08 passed (reports in the cards). In lesson content, a space inside a `symbol` now starts a new line of the group.
 - 2026-12-22 (redesign): the user approved the [prototype](../02-brand/redesign-prototype/index.html) and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M9-03 Island path with stones"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -45,4 +45,11 @@ Lessons are stones on a winding path instead of rows in a list.
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. Lessons are stones on a winding path; the next one is blue with Nunu beside it, finished ones are golden.
+
+- **Checked in the browser** on both islands in EN and VI at 375×667, 390×844, 820×1180, 1180×820, 1366×768, 667×375 and 1920×1080: stones ≥ 12 px apart, titles ≤ 3 lines, nothing scrolls sideways, the next stone is in view when the screen opens. Afterwards only the line breaks of the titles were balanced and a space was added for screen readers.
+- **Tests:** unit 386, e2e journeys, access and axe 87. Axe found that the number and title read as one word; fixed. Kids JS 132.3 kB, first visit on simulated 3G 2.3 s.
+- **Columns:** 4 from 640 px, 3 on phones and on phones held sideways, 2 below 360 px (`use-path-columns.ts`). Phones held sideways also show the art beside the path (new `beside` variant in `index.css`).
+- **Prefetching** is the same; the next lesson is now only worked out once the progress is loaded.
+- **Outside `owns`:** `index.css`, and an empty `scrollIntoView` in `vitest.setup.ts` (jsdom has none).
+- **For M9-TA:** the size and gap checks were a temporary script and belong in `world.spec.ts`.

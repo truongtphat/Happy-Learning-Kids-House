@@ -27,6 +27,27 @@ describe('CompletionView', () => {
     expect(onNextLesson).toHaveBeenCalledTimes(1);
   });
 
+  it('shows no sticker when none was earned', () => {
+    render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} />);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('shows two new stickers together', () => {
+    render(
+      <CompletionView
+        stars={3}
+        maxStars={3}
+        newStickers={['first-lesson', 'three-stars']}
+        onBack={vi.fn()}
+      />,
+    );
+    expect(screen.getAllByText('New sticker!')).toHaveLength(1);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'First lesson',
+      'Three stars',
+    ]);
+  });
+
   it('speaks Vietnamese', async () => {
     await i18n.changeLanguage('vi');
     render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} />);

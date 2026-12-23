@@ -1,10 +1,11 @@
 import { Button, Icon } from '@dreamylearn/ui';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { NunuPicture } from '../../shared/ui/NunuPicture';
+import { QuietCard } from '../../shared/ui/QuietCard';
 import { BREAK_PAUSE_SECONDS } from './play-time';
 import { useBreakReminder } from './use-break-reminder';
+import { useKeepFocusInside } from './use-keep-focus-inside';
 
 function BreakCountdown({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
@@ -38,25 +39,34 @@ function BreakCountdown({ onDone }: { onDone: () => void }) {
 }
 
 export function BreakReminder() {
-  const { t } = useTranslation();
   const { breakDue, finishBreak } = useBreakReminder();
+  return breakDue ? <BreakDialog onDone={finishBreak} /> : null;
+}
 
-  if (!breakDue) return null;
+function BreakDialog({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation();
+  const dialog = useRef<HTMLDivElement>(null);
+  useKeepFocusInside(dialog);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-paper/95 p-6">
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-paper/85 p-4">
       <div
+        ref={dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby="break-title"
-        className="flex max-w-lg flex-col items-center gap-6 rounded-[var(--radius-card)] bg-card p-8 text-center shadow-soft"
+        tabIndex={-1}
+        className="flex w-full justify-center outline-none"
       >
-        <NunuPicture pose="sleep" label={t('break.nunuLabel')} className="h-36 w-auto" />
-        <h2 id="break-title" className="font-heading text-3xl">
-          {t('break.title')}
-        </h2>
-        <p className="text-xl">{t('break.message')}</p>
-        <BreakCountdown onDone={finishBreak} />
+        <QuietCard
+          pose="sleep"
+          nunuLabel={t('break.nunuLabel')}
+          title={t('break.title')}
+          titleId="break-title"
+          message={t('break.message')}
+        >
+          <BreakCountdown onDone={onDone} />
+        </QuietCard>
       </div>
     </div>
   );

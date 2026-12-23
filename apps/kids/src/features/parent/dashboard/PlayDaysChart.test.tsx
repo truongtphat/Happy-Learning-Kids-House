@@ -20,4 +20,14 @@ describe('PlayDaysChart', () => {
     expect(items).toHaveLength(7);
     expect(screen.getByText('10 min')).toBeInTheDocument();
   });
+
+  it('showsNoBarForADayOfZeroMinutes', () => {
+    const { container } = render(
+      <PlayDaysChart days={DAYS.map((day) => ({ ...day, seconds: day.seconds && 20 }))} />,
+    );
+    const heights = [...container.querySelectorAll<HTMLElement>('[style]')].map(
+      ({ style }) => style.height,
+    );
+    expect(heights).toEqual(Array(7).fill('0%'));
+  });
 });

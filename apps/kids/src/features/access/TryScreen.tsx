@@ -46,28 +46,43 @@ export function TryScreen() {
           </Button>
         </div>
       ) : null}
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         {demoLessons.map(({ island, lesson }) => (
           <li key={lesson.lessonId}>
             <button
               type="button"
-              className="flex min-h-24 w-full items-center gap-4 rounded-[var(--radius-card)] border-2 border-border bg-card p-4 text-left focus-visible:outline-4 focus-visible:outline-primary"
+              className="flex w-full flex-col overflow-hidden rounded-[32px] border-2 border-border bg-card text-left shadow-soft transition-transform active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:active:scale-100"
               onClick={() => navigate(`/lesson/${lesson.lessonId}`)}
             >
               <ArtImage
                 art={ISLAND_ART[island]}
                 alt=""
-                sizes="64px"
-                className="h-16 w-12 rounded object-cover"
+                sizes="(min-width: 640px) 50vw, 100vw"
+                priority
+                className="h-[clamp(7rem,19dvh,9rem)] w-full object-cover object-[center_62%] sm:h-[clamp(9rem,38dvh,24rem)]"
               />
-              <span className="font-heading text-2xl">{localize(lesson.title, language)}</span>
+              <span className="flex w-full items-center gap-4 px-5 py-3 sm:py-4">
+                <span className="flex-1">
+                  <span className="block text-xl leading-snug text-ink-soft">
+                    {t(`islands.${island}`)}
+                  </span>{' '}
+                  <span className="block font-heading text-2xl font-semibold leading-tight">
+                    {localize(lesson.title, language)}
+                  </span>
+                </span>
+                <Icon name="play" size={36} className="text-primary" />
+              </span>
             </button>
           </li>
         ))}
       </ul>
-      <div className="flex flex-col items-center gap-4 text-center">
+      <div className="flex flex-col items-center gap-3 text-center">
         <p className="text-xl">{t('try.more')}</p>
-        <Button variant="secondary" onClick={() => navigate('/parent')}>
+        <Button
+          variant="secondary"
+          icon={<Icon name="adult" />}
+          onClick={() => navigate('/parent')}
+        >
           {t('welcome.parentArea')}
         </Button>
       </div>

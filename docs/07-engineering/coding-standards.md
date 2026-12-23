@@ -2,7 +2,7 @@
 category: engineering
 title: "Coding standards"
 status: decided
-updated: 2026-12-17
+updated: 2026-12-22
 related:
   - 07-engineering/testing-and-refactoring.md
   - 04-architecture/tech-stack.md
@@ -62,7 +62,7 @@ api/DreamyLearn.Api/
 Features import each other only through their `index.ts` (frontend) or public service interface (backend), never deep internals.
 
 ## 3. Frontend (React + TypeScript)
-- **Components:** function components, typed props (`type IslandCardProps = {...}`), one component per file, ideally < ~150 lines. Split when larger.
+- **Components:** function components, typed props (`type IslandMarkerProps = {...}`), one component per file, ideally < ~150 lines. Split when larger.
 - **Presentational vs. logic:** components in `packages/ui` take props and render, with no data fetching. Data and side effects live in hooks (`useLessonPack`, `useSyncQueue`).
 - **Composition over configuration:** prefer `children` and small composable parts over components with many boolean flags.
 - **Activity templates** share one contract (`ActivityProps<TActivity>`), so the lesson player can render any template the same way.
@@ -84,7 +84,7 @@ Features import each other only through their `index.ts` (frontend) or public se
 | Thing | TypeScript | C# |
 |---|---|---|
 | Files | Components `PascalCase.tsx`; others `kebab-case.ts` | `PascalCase.cs` |
-| Components / classes / types | `IslandCard`, `LessonPack` | `LessonService`, `SyncRequest` |
+| Components / classes / types | `IslandMarker`, `LessonPack` | `LessonService`, `SyncRequest` |
 | Functions / methods | `camelCase` verb: `calculateStars`, `resolveVoice` | `PascalCase` verb: `CalculateStars`, `ResolveVoiceAsync` |
 | Variables | `camelCase` noun: `completedLessons` | `camelCase` locals, `_camelCase` private fields |
 | Booleans | `is/has/can/should`: `isLocked`, `hasHumanVoice` | `IsLocked`, `HasHumanVoice` |

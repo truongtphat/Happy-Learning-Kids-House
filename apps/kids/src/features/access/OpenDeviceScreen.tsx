@@ -1,8 +1,10 @@
-import { Button, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
+import { ADULT_CODE_INPUT } from '../../shared/ui/adult-input';
+import { PanelScreen } from '../../shared/ui/PanelScreen';
 import { linkDevice } from './link-device';
 
 /** Opens this device for one child with the code from the adult's device. */
@@ -35,15 +37,8 @@ export function OpenDeviceScreen() {
   }
 
   return (
-    <ScreenFrame
-      topBar={
-        <TopBar title={t('open.title')} backLabel={t('nav.back')} onBack={() => navigate('/')} />
-      }
-    >
-      <form
-        onSubmit={(event) => void submit(event)}
-        className="mx-auto flex w-full max-w-md flex-col gap-5"
-      >
+    <PanelScreen title={t('open.title')} backLabel={t('nav.back')} onBack={() => navigate('/')}>
+      <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-5">
         <p className="text-lg">{t('open.message')}</p>
         <label className="flex flex-col gap-2 text-lg">
           {t('open.code')}
@@ -51,7 +46,7 @@ export function OpenDeviceScreen() {
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            className="min-h-14 rounded-md border border-border px-3 text-2xl"
+            className={ADULT_CODE_INPUT}
             value={code}
             onChange={(event) => setCode(event.target.value)}
           />
@@ -65,6 +60,6 @@ export function OpenDeviceScreen() {
           {t('open.submit')}
         </Button>
       </form>
-    </ScreenFrame>
+    </PanelScreen>
   );
 }

@@ -71,7 +71,7 @@ export function ProfilePicker() {
       }
     >
       {pinChild ? (
-        <div className="flex flex-col gap-4">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
           <PicturePin
             key={pinAttempt}
             title={t('pin.enterTitle')}
@@ -83,13 +83,16 @@ export function ProfilePicker() {
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="mx-auto grid w-full max-w-3xl grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
           {children.map((child) => (
             <ChoiceTile
+              fill
               key={child.id}
               label={child.nickname}
               icon={
-                <span className="text-5xl">{AVATAR_EMOJI[child.avatarId as AvatarId] ?? '🙂'}</span>
+                <span className="text-6xl leading-tight md:text-8xl">
+                  {AVATAR_EMOJI[child.avatarId as AvatarId] ?? '🙂'}
+                </span>
               }
               state={child.id === activeChildId ? 'selected' : 'idle'}
               onSelect={() => pick(child)}

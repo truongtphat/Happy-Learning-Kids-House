@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M9-04 Sticker album, and a new sticker at the lesson end"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -49,4 +49,9 @@ Today only the server gives stickers, so a child sees them after the next sync. 
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. A new sticker appears at the lesson end, also offline; the album shows Nunu stickers and pale shadows with what is still missing.
+
+- **How:** `complete-lesson.ts` reads the progress before saving the lesson and compares it with the progress after it. The album joins the device's rules with the server's list. Nothing extra is stored, so `run-sync.ts` did not need a change.
+- **Checked in the browser** in EN and VI by playing a first lesson with 3 stars (two stickers at once): the lesson end fits without scrolling at 375×667, 390×844, 820×1180, 1180×820 and 1366×768. On a phone held sideways (667×375) it scrolls 93 px. The album scrolls down on phones.
+- **Tests:** unit 405, e2e journeys, access and axe 87, server sticker rules 4. Kids JS 132.4 kB, first visit on simulated 3G 2.45 s.
+- **Outside `owns`:** `LessonRun.tsx` with its test, `index.css` (white sticker edge), a comment in `RewardRulesTests.cs`, the rewards section of the M6 spec.

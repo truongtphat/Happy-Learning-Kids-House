@@ -1,12 +1,12 @@
 import { type CatalogIsland, islandLessons } from '@dreamylearn/lesson-schema';
-import { Button } from '@dreamylearn/ui';
-import { useTranslation } from 'react-i18next';
+import { useLayoutEffect, useRef } from 'react';
 
 import type { Language } from '../../shared/i18n/i18n';
 import { localize } from '../../shared/i18n/localize';
-import { NunuPicture } from '../../shared/ui/NunuPicture';
-import { StarRow } from '../lesson-player/completion/StarRow';
 import type { LessonProgress } from '../progress';
+import { LessonStone } from './LessonStone';
+import { COLUMN_WIDTH, pathLine, pathRows, pathSpot, ROW_HEIGHT, stoneDrop } from './path-line';
+import { usePathColumns } from './use-path-columns';
 
 export type LessonPathProps = {
   island: CatalogIsland;
@@ -16,54 +16,83 @@ export type LessonPathProps = {
   onOpen: (lessonId: string) => void;
 };
 
-const MAX_STARS = 3;
-
 export function LessonPath({ island, progress, nextLessonId, language, onOpen }: LessonPathProps) {
-  const { t } = useTranslation();
+  const columns = usePathColumns();
+  const nextStone = useRef<HTMLLIElement>(null);
   const numbers = new Map(
     islandLessons(island).map((lesson, index) => [lesson.lessonId, index + 1]),
   );
 
+  useLayoutEffect(() => {
+    nextStone.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [nextLessonId]);
+
   return (
-    <div className="flex flex-col gap-6">
-      {island.levels.map((level) => (
-        <section key={level.id} className="flex flex-col gap-3">
-          <h2 className="font-heading text-2xl">{localize(level.title, language)}</h2>
-          <ol className="flex flex-col gap-3">
-            {level.lessons.map((lesson) => {
-              const isNext = lesson.lessonId === nextLessonId;
-              const title = localize(lesson.title, language);
-              const stars = progress[lesson.lessonId]?.bestStars ?? 0;
-              return (
-                <li key={lesson.lessonId}>
-                  {isNext ? (
-                    <p className="flex items-center gap-2 text-lg text-primary">
-                      <NunuPicture
-                        pose="point"
-                        label={t('lesson.nunuLabel')}
-                        className="h-14 w-auto"
+    <div className="flex flex-col gap-3">
+      {island.levels.map((level) => {
+        const count = level.lessons.length;
+        const rows = pathRows(count, columns);
+        return (
+          <section key={level.id}>
+            <h2 className="px-2 pb-3 font-heading text-[1.6rem] font-semibold leading-tight">
+              {localize(level.title, language)}
+            </h2>
+            <div className="relative">
+              <svg
+                aria-hidden="true"
+                viewBox={`0 0 ${columns * COLUMN_WIDTH} ${rows * ROW_HEIGHT}`}
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 h-full w-full text-island-math"
+              >
+                <path
+                  d={pathLine(count, columns)}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                  strokeDasharray="1 20"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              <ol
+                className="relative grid"
+                style={{
+                  gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                  gridAutoRows: ROW_HEIGHT,
+                }}
+              >
+                {level.lessons.map((lesson, index) => {
+                  const { lessonId } = lesson;
+                  const { row, column } = pathSpot(index, columns);
+                  const isNext = lessonId === nextLessonId;
+                  return (
+                    <li
+                      key={lessonId}
+                      ref={isNext ? nextStone : undefined}
+                      className="px-1.5"
+                      style={{
+                        gridRow: row + 1,
+                        gridColumn: column + 1,
+                        paddingTop: stoneDrop(index),
+                      }}
+                    >
+                      <LessonStone
+                        number={numbers.get(lessonId) ?? index + 1}
+                        title={localize(lesson.title, language)}
+                        stars={progress[lessonId]?.bestStars ?? 0}
+                        finished={Boolean(progress[lessonId]?.completedAt)}
+                        isNext={isNext}
+                        nunuSide={column === 0 ? 'right' : 'left'}
+                        onOpen={() => onOpen(lessonId)}
                       />
-                      {t('island.youAreHere')}
-                    </p>
-                  ) : null}
-                  <Button
-                    variant="secondary"
-                    className={`w-full justify-start ${isNext ? 'bg-primary-soft text-ink!' : ''}`}
-                    aria-label={`${numbers.get(lesson.lessonId)}. ${t('island.lessonLabel', { title, count: stars })}`}
-                    onClick={() => onOpen(lesson.lessonId)}
-                  >
-                    <span>{numbers.get(lesson.lessonId)}.</span>
-                    <span className="flex-1 text-left">{title}</span>
-                    <span className="[&_span]:text-2xl">
-                      <StarRow stars={stars} max={MAX_STARS} label="" />
-                    </span>
-                  </Button>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -46,6 +46,33 @@ describe('BreakReminder', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('keeps Tab inside the break and gives the focus back after it', () => {
+    render(
+      <>
+        <button type="button">Behind</button>
+        <BreakReminder />
+      </>,
+    );
+    const behind = screen.getByRole('button', { name: 'Behind' });
+    behind.focus();
+    act(() => vi.advanceTimersByTime(15 * MINUTE_MS));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveFocus();
+    // fireEvent returns false when the browser's own move of the focus was stopped.
+    expect(fireEvent.keyDown(dialog, { key: 'Tab' })).toBe(false);
+    expect(dialog).toHaveFocus();
+
+    act(() => vi.advanceTimersByTime(20 * 1000));
+    const continueButton = screen.getByRole('button', { name: 'Keep playing' });
+    // A tap next to the card takes the focus away; Tab brings it back into the break.
+    act(() => continueButton.blur());
+    expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(false);
+    expect(continueButton).toHaveFocus();
+
+    fireEvent.click(continueButton);
+    expect(behind).toHaveFocus();
+  });
+
   it('does not count hidden time', () => {
     setVisibility('hidden');
     render(<BreakReminder />);

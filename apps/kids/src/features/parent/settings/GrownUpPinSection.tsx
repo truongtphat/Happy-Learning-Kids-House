@@ -2,8 +2,11 @@ import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ADULT_INPUT } from '../../../shared/ui/adult-input';
 import { PIN_LENGTH } from '../../access/access-state';
 import { getGrownUpPin, setGrownUpPin } from '../access/access-api';
+import { Field } from '../shared/Field';
+import { Panel } from '../shared/Panel';
 
 export function GrownUpPinSection() {
   const { t } = useTranslation();
@@ -38,34 +41,29 @@ export function GrownUpPinSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="grown-up-pin-title">
-      <h3 id="grown-up-pin-title" className="font-heading text-xl">
-        {t('grownUpPin.title')}
-      </h3>
+    <Panel title={t('grownUpPin.title')} titleId="grown-up-pin-title" region>
       <p className="text-ink-soft">{t('grownUpPin.help')}</p>
       <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-2">
-          {t(isSet ? 'grownUpPin.new' : 'grownUpPin.choose')}
+        <Field label={t(isSet ? 'grownUpPin.new' : 'grownUpPin.choose')}>
           <input
             type="password"
             inputMode="numeric"
             autoComplete="off"
             maxLength={PIN_LENGTH}
-            className="min-h-11 rounded-md border border-border px-3"
+            className={ADULT_INPUT}
             value={pin}
             onChange={(event) => setPin(event.target.value.replace(/\D/g, ''))}
           />
-        </label>
-        <label className="flex flex-col gap-2">
-          {t('grownUpPin.password')}
+        </Field>
+        <Field label={t('grownUpPin.password')}>
           <input
             type="password"
             autoComplete="current-password"
-            className="min-h-11 rounded-md border border-border px-3"
+            className={ADULT_INPUT}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-        </label>
+        </Field>
         {errorKey ? (
           <p role="alert" className="text-retry">
             {t(errorKey)}
@@ -73,6 +71,7 @@ export function GrownUpPinSection() {
         ) : null}
         {saved ? <p role="status">{t('grownUpPin.saved')}</p> : null}
         <Button
+          size="sm"
           type="submit"
           variant="secondary"
           disabled={saving || pin.length < PIN_LENGTH || password === ''}
@@ -80,6 +79,6 @@ export function GrownUpPinSection() {
           {t('grownUpPin.save')}
         </Button>
       </form>
-    </section>
+    </Panel>
   );
 }

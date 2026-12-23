@@ -2,6 +2,7 @@ using DreamyLearn.Api.Features.Rewards;
 
 namespace DreamyLearn.Api.Tests.Rewards;
 
+// The kids app has the same rules and cases (reward-rules.test.ts): change both together.
 public sealed class RewardRulesTests
 {
     [Fact]

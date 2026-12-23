@@ -2,6 +2,13 @@
 @import '@dreamylearn/ui/theme.css';
 @source '../../../packages/ui/src';
 
+/* Room for two columns: wide windows, and phones held sideways. */
+@custom-variant beside {
+  @media (min-width: 900px), (min-width: 40rem) and (max-height: 30rem) {
+    @slot;
+  }
+}
+
 #root {
   min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
@@ -26,6 +33,12 @@
   40% {
     transform: translateY(-1.25rem);
   }
+}
+/* The white paper edge of a sticker, all around the figure. */
+@utility sticker-edge {
+  filter: drop-shadow(2px 0 0 var(--color-card)) drop-shadow(-2px 0 0 var(--color-card))
+    drop-shadow(0 2px 0 var(--color-card)) drop-shadow(0 -2px 0 var(--color-card))
+    drop-shadow(0 4px 5px rgb(47 52 55 / 0.28));
 }
 @utility animate-hop {
   animation: hop 300ms ease-out;

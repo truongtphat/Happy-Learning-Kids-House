@@ -16,11 +16,13 @@
   },
   "map": {
     "title": "Your world",
-    "artLabel": "Map of the islands",
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars",
     "comingSoon": "Coming soon!",
-    "loadError": "We couldn't open the map. Let's try again."
+    "loadError": "We couldn't open the map. Let's try again.",
+    "nextUp": "Next",
+    "soonMessage": "Nunu is still building this island!",
+    "stickers": "Stickers"
   },
   "islands": {
     "language": "Language",
@@ -74,7 +76,8 @@
     "stars_other": "{{count}} of {{max}} stars",
     "continue": "Back to the island",
     "nunuLabel": "Nunu is clapping",
-    "nextLesson": "Next lesson"
+    "nextLesson": "Next lesson",
+    "newSticker": "New sticker!"
   },
   "break": {
     "title": "Let's rest our eyes!",
@@ -200,7 +203,6 @@
     "minutes": "{{count}} min",
     "lessons": "Lessons finished",
     "stars": "Stars earned",
-    "tries": "Tries",
     "skills": "Skills",
     "skillProgress": "{{done}} of {{total}} lessons",
     "skillsEmpty": "Skills show up here after the first lessons.",
@@ -210,18 +212,18 @@
   },
   "rewards": {
     "title": "My stickers",
-    "open": "My stickers",
     "empty": "Finish a lesson to earn your first sticker!",
     "earned": "Earned",
-    "locked": "Keep playing to earn this one.",
-    "syncNote": "New stickers show up after the app syncs.",
     "totalStars": "Stars so far: {{count}}",
     "names": {
       "first-lesson": "First lesson",
       "five-lessons": "Five lessons",
       "ten-lessons": "Ten lessons",
       "three-stars": "Three stars"
-    }
+    },
+    "toGo_one": "{{count}} more to go",
+    "toGo_other": "{{count}} more to go",
+    "toGoStars": "Get 3 stars in one lesson"
   },
   "timeUp": {
     "title": "See you tomorrow!",

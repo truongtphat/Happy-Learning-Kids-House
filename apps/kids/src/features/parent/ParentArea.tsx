@@ -8,6 +8,7 @@ import { chooseChild } from './choose-child';
 import { ParentGate } from './ParentGate';
 import { ParentTabs } from './ParentTabs';
 import { restore, useSession } from './session';
+import { Panel } from './shared/Panel';
 import { signOut } from './sign-out';
 
 export function ParentArea() {
@@ -46,7 +47,12 @@ export function ParentArea() {
           onBack={() => navigate('/')}
           end={
             signedIn ? (
-              <Button variant="ghost" onClick={() => void leave(false)} disabled={signingOut}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => void leave(false)}
+                disabled={signingOut}
+              >
                 {t('account.logout')}
               </Button>
             ) : undefined
@@ -55,11 +61,18 @@ export function ParentArea() {
       }
     >
       {signedIn && unsavedProgress ? (
-        <div role="alert" className="mb-6 flex flex-col gap-3 rounded-md bg-surface-muted p-4">
+        <div role="alert" className="flex flex-col gap-3 rounded-3xl bg-retry-soft p-5 text-lg">
           <p>{t('account.unsavedProgress')}</p>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => setUnsavedProgress(false)}>{t('account.staySignedIn')}</Button>
-            <Button variant="ghost" onClick={() => void leave(true)} disabled={signingOut}>
+            <Button size="sm" onClick={() => setUnsavedProgress(false)}>
+              {t('account.staySignedIn')}
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => void leave(true)}
+              disabled={signingOut}
+            >
               {t('account.logoutAnyway')}
             </Button>
           </div>
@@ -73,12 +86,14 @@ export function ParentArea() {
         />
       ) : null}
       {session.status === 'signedOut' ? (
-        <div className="flex flex-col gap-6">
+        <Panel className="m-auto w-full max-w-md text-lg">
           <AuthScreen />
-          <Button variant="ghost" onClick={() => navigate('/open')}>
-            {t('open.haveCode')}
-          </Button>
-        </div>
+          <div className="flex flex-col border-t border-border pt-4">
+            <Button size="sm" variant="ghost" onClick={() => navigate('/open')}>
+              {t('open.haveCode')}
+            </Button>
+          </div>
+        </Panel>
       ) : null}
     </ScreenFrame>
   );

@@ -20,7 +20,7 @@ What M6 builds and the rules the cards follow. Decisions of 2026-12-18 are in th
 - It is first-party, aggregate and per child: no new personal data. It is included in the export and removed with the account.
 
 ## Rewards: star milestones and stickers
-Four original stickers, earned automatically during `/sync`, never taken back, no streaks or leaderboards.
+Four original stickers, shown by the app as soon as a lesson earns them (also offline) and recorded by the server during `/sync`, never taken back, no streaks or leaderboards.
 
 | Slug | Earned when |
 |---|---|
@@ -29,7 +29,7 @@ Four original stickers, earned automatically during `/sync`, never taken back, n
 | `ten-lessons` | 10 completed lessons |
 | `three-stars` | any lesson has 3 best stars |
 
-Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.webp`) and `child_reward`. The sticker pictures will be Nunu poses (M9-04, instead of the dropped M6-14); until they exist the page shows a star.
+Rows go to `reward` (seeded by a migration, names `{en, vi}`, `image` = `<slug>.webp`) and `child_reward`. The sticker pictures are Nunu poses (`features/rewards/rewards.ts` in the kids app). The app and the server have the same rules (`reward-rules.ts`, `RewardRules.cs`): change both together.
 
 ## Parent dashboard
 `GET /children/{id}/summary` (own children only):

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M9-05 Parent area in the new look"
-status: todo
+status: done
 updated: 2026-12-22
 related:
   - 02-brand/redesign-plan.md
@@ -46,4 +46,10 @@ Grown-ups find minutes, lessons and access at a glance. **Only the look changes:
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
-_Filled in when the card is done._
+Done 2026-12-22. Gate and sign-in are one centered panel; children, progress and settings are panels in two columns from 900 px; "who is playing" and the secret pictures use large tiles.
+
+- **Behavior:** sign-in, passes, consent and data are unchanged. Progress now also reads the child's pass (`GET /children/{id}/pass`, already used on the Children tab) and changes the end date in place with the same password form. "Tries" became the minutes of the last 7 days.
+- **Shared:** `parent/shared/` has `Panel`, `PanelColumns`, `Field` and `TabList`. `Button` has a new size `sm` (48 px) for grown-ups only. `ADULT_INPUT` is now 48 px; `ADULT_CODE_INPUT` keeps the large look for codes and PINs.
+- **Checked in the browser** with a simulated API, EN and VI, at 375×667, 820×1180, 1180×820 and 1366×768: nine screens, no sideways scroll, no cut button text, targets ≥ 44 px (child screens ≥ 56 px), text ≥ 16 px, axe clean. The privacy link shows on sign-up when `VITE_PRIVACY_URL` is set.
+- **Tests:** unit 410, e2e journeys, access and axe 87, performance 3. Kids JS 132.7 kB. The assertion on the tries number changed to "not shown".
+- **For M9-TA:** `dashboard.tries` is no longer used and can be removed. The stack e2e (needs Docker) was not run; it is the only test of these screens against the real API.

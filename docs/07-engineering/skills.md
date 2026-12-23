@@ -2,7 +2,7 @@
 category: engineering
 title: "Project skills (AI agent workflows)"
 status: living
-updated: 2026-12-17
+updated: 2026-12-23
 related:
   - 07-engineering/coding-standards.md
   - 07-engineering/testing-and-refactoring.md
@@ -46,6 +46,7 @@ related:
 |---|---|---|---|
 | `ui-component` | Add a reusable component to `packages/ui` with tokens, i18n and tests | M2 | – |
 | `release` | Deploy Pages/R2/API through Tunnel, plus a smoke test | M3 | Deploy + smoke scripts |
+| `readme-media` | Record the app for the README: key moments in the browser tests, joined into short GIFs with sharp (done by hand after M7, M8 and M9) | now | Recording test + GIF script |
 
 ## Review notes
 

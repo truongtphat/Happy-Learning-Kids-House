@@ -1,95 +1,73 @@
-import { Button, Icon, IslandCard, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { Button, Icon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { ISLAND_ART, WORLD_MAP_ART } from '../../shared/ui/art';
-import { ArtImage } from '../../shared/ui/ArtImage';
+import { localize } from '../../shared/i18n/localize';
 import { useAccessGuard } from '../access';
+import { NextLessonBar } from '../next-lesson';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
-import { islandStars } from './island-stars';
+import { findCurrentIsland } from './current-island';
+import { WorldMap } from './WorldMap';
 
 export function WorldMapScreen() {
   useAccessGuard();
   useTimeUpRedirect();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const catalog = useCatalog();
-  const { progress } = useLessonProgress();
+  const { progress, ready } = useLessonProgress();
+  const islands = catalog.status === 'ready' ? catalog.value : undefined;
+  // Only with the progress, so Nunu never stands on one island first and then jumps to another.
+  const current = islands && ready ? findCurrentIsland(islands, progress) : undefined;
+  const totalStars = Object.values(progress).reduce((sum, { bestStars }) => sum + bestStars, 0);
 
   return (
-    <ScreenFrame
-      topBar={
-        <TopBar
-          title={t('map.title')}
-          end={
-            <Button
-              variant="ghost"
-              icon={<Icon name="star" className="text-reward" />}
-              onClick={() => navigate('/rewards')}
-            >
-              {t('rewards.open')}
-            </Button>
-          }
+    <div className="relative flex h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col bg-primary-soft">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-between gap-3 p-4 max-sm:[&>button]:px-4 [&>button]:pointer-events-auto">
+        <Button variant="secondary" icon={<Icon name="back" />} onClick={() => navigate('/')}>
+          {t('nav.back')}
+        </Button>
+        <Button
+          variant="secondary"
+          aria-label={`${t('map.stickers')}, ${t('map.stars', { count: totalStars })}`}
+          onClick={() => navigate('/rewards')}
+        >
+          {/* On a phone held sideways the words would cover an island. */}
+          <span className="[@media(max-height:30rem)]:hidden">{t('map.stickers')}</span>{' '}
+          <Icon name="star" className="text-reward" />
+          {totalStars}
+        </Button>
+      </header>
+      <main className="relative min-h-0 flex-1">
+        <h1 className="sr-only">{t('map.title')}</h1>
+        <WorldMap
+          catalog={islands}
+          progress={progress}
+          currentIslandId={current?.island.id}
+          onOpen={(islandId) => navigate(`/island/${islandId}`)}
         />
-      }
-    >
-      <ArtImage
-        art={WORLD_MAP_ART}
-        alt={t('map.artLabel')}
-        sizes="(min-width: 1200px) 1136px, 100vw"
-        priority
-        className="h-auto w-full rounded-[var(--radius-card)]"
-      />
-      {catalog.status === 'error' ? (
-        <>
-          <p className="text-center text-xl">{t('map.loadError')}</p>
-          <div className="flex justify-center">
-            <Button variant="secondary" icon={<Icon name="again" />} onClick={catalog.reload}>
+        {catalog.status === 'error' ? (
+          <div className="absolute inset-x-4 top-1/2 mx-auto flex max-w-md -translate-y-1/2 flex-col items-center gap-4 rounded-[36px] bg-card p-6 text-center shadow-soft">
+            <p className="text-xl">{t('map.loadError')}</p>
+            <Button size="lg" icon={<Icon name="again" />} onClick={catalog.reload}>
               {t('common.retry')}
             </Button>
           </div>
-        </>
-      ) : null}
-      {catalog.status === 'ready' ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {catalog.value.islands.map((island) => {
-            const name = t(`islands.${island.id}`);
-            const art = (
-              <ArtImage
-                art={ISLAND_ART[island.id]}
-                alt=""
-                sizes="64px"
-                className="h-16 w-12 rounded object-cover"
-              />
-            );
-            const stars = islandStars(island, progress);
-            return (
-              <li key={island.id}>
-                {island.status === 'live' ? (
-                  <IslandCard
-                    island={island.id}
-                    name={name}
-                    art={art}
-                    stars={stars}
-                    starsLabel={t('map.stars', { count: stars })}
-                    onOpen={() => navigate(`/island/${island.id}`)}
-                  />
-                ) : (
-                  <IslandCard
-                    island={island.id}
-                    name={name}
-                    art={art}
-                    comingSoon
-                    comingSoonLabel={t('map.comingSoon')}
-                  />
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-    </ScreenFrame>
+        ) : null}
+      </main>
+      {/* Reaches over the map, which then shows behind the round corners. The height is kept free
+          from the start, so the map does not change its size when the bar arrives. */}
+      <div className="relative z-10 -mt-6 min-h-27 short:min-h-22">
+        {current ? (
+          <NextLessonBar
+            islandName={t(`islands.${current.island.id}`)}
+            lessonTitle={localize(current.nextLesson.title, i18n.language === 'vi' ? 'vi' : 'en')}
+            onPlay={() => navigate(`/lesson/${current.nextLesson.lessonId}`)}
+          />
+        ) : null}
+      </div>
+    </div>
   );
 }

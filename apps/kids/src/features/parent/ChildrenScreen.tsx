@@ -16,6 +16,7 @@ import {
   setChildPin,
 } from './children-api';
 import { PicturePin } from './PicturePin';
+import { Panel } from './shared/Panel';
 
 type ChildrenMode =
   | { kind: 'list' }
@@ -67,90 +68,123 @@ export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
 
   if (mode.kind === 'add' || mode.kind === 'edit') {
     return (
-      <section className="flex flex-col gap-4">
-        <h2 className="font-heading text-2xl">
-          {mode.kind === 'add' ? t('children.add') : t('children.edit')}
-        </h2>
+      <Panel
+        title={mode.kind === 'add' ? t('children.add') : t('children.edit')}
+        className="w-full max-w-xl"
+      >
         <ChildForm
           child={mode.kind === 'edit' ? mode.child : undefined}
           onSaved={() => void reload()}
           onCancel={() => setMode({ kind: 'list' })}
         />
-      </section>
+      </Panel>
     );
   }
 
   if (mode.kind === 'setPin') {
     return (
-      <PicturePin
-        title={t('pin.setTitle')}
-        onConfirm={(pictures: PictureId[]) => {
-          void setChildPin(mode.child.id, pictures).then(() => reload());
-        }}
-      />
+      <div className="max-w-3xl">
+        <PicturePin
+          title={t('pin.setTitle')}
+          onConfirm={(pictures: PictureId[]) => {
+            void setChildPin(mode.child.id, pictures).then(() => reload());
+          }}
+        />
+      </div>
     );
   }
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="font-heading text-2xl md:text-3xl">{t('children.title')}</h2>
+      <h2 className="font-heading text-2xl font-semibold md:text-3xl">{t('children.title')}</h2>
       {loadError ? (
         <p role="alert" className="text-retry">
           {t(loadError)}
         </p>
       ) : null}
-      {children && children.length === 0 ? <p className="text-lg">{t('children.empty')}</p> : null}
-      <ul className="flex flex-col gap-4">
+      {children && children.length === 0 ? <p>{t('children.empty')}</p> : null}
+      <ul className="grid items-start gap-5 min-[900px]:grid-cols-2">
         {(children ?? []).map((child) => (
-          <li key={child.id} className="flex flex-col gap-3 rounded-lg border border-border p-4">
-            <p className="text-xl">
-              <span aria-hidden="true">{AVATAR_EMOJI[child.avatarId as AvatarId] ?? '🙂'}</span>{' '}
-              {child.nickname}
-              {child.id === activeChildId ? (
-                <span className="ml-2 text-base text-ink-soft">{t('children.active')}</span>
-              ) : null}
-            </p>
-            <ChildAccess child={child} onPlay={() => onPlay(child.id)} />
-            <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" onClick={() => setMode({ kind: 'edit', child })}>
-                {t('children.edit')}
-              </Button>
-              {child.hasPin ? (
-                <Button
-                  variant="secondary"
-                  onClick={() => void clearChildPin(child.id).then(reload)}
+          <li key={child.id}>
+            <Panel>
+              <div className="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="grid size-16 shrink-0 place-items-center rounded-full bg-primary-soft text-4xl leading-none"
                 >
-                  {t('children.removePin')}
-                </Button>
-              ) : (
-                <Button variant="secondary" onClick={() => setMode({ kind: 'setPin', child })}>
-                  {t('children.setPin')}
-                </Button>
-              )}
-              <Button variant="ghost" onClick={() => setMode({ kind: 'confirmDelete', child })}>
-                {t('children.delete')}
-              </Button>
-            </div>
-            {mode.kind === 'confirmDelete' && mode.child.id === child.id ? (
-              <div className="flex flex-col gap-2 rounded-md bg-surface-muted p-3">
-                <p>{t('children.deleteConfirm', { nickname: child.nickname })}</p>
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" onClick={() => void removeChild(child.id)}>
-                    {t('children.deleteYes')}
-                  </Button>
-                  <Button variant="ghost" onClick={() => setMode({ kind: 'list' })}>
-                    {t('children.cancel')}
-                  </Button>
+                  {AVATAR_EMOJI[child.avatarId as AvatarId] ?? '🙂'}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="break-words font-heading text-2xl font-semibold leading-tight">
+                    {child.nickname}
+                  </h3>
+                  {child.id === activeChildId ? (
+                    <p className="text-base text-ink-soft">{t('children.active')}</p>
+                  ) : null}
                 </div>
               </div>
-            ) : null}
+              <ChildAccess child={child} onPlay={() => onPlay(child.id)} />
+              <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                <Button size="sm" variant="ghost" onClick={() => setMode({ kind: 'edit', child })}>
+                  {t('children.edit')}
+                </Button>
+                {child.hasPin ? (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => void clearChildPin(child.id).then(reload)}
+                  >
+                    {t('children.removePin')}
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setMode({ kind: 'setPin', child })}
+                  >
+                    {t('children.setPin')}
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setMode({ kind: 'confirmDelete', child })}
+                >
+                  {t('children.delete')}
+                </Button>
+              </div>
+              {mode.kind === 'confirmDelete' && mode.child.id === child.id ? (
+                <div className="flex flex-col gap-3 rounded-2xl bg-surface-muted p-4">
+                  <p>{t('children.deleteConfirm', { nickname: child.nickname })}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => void removeChild(child.id)}
+                    >
+                      {t('children.deleteYes')}
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setMode({ kind: 'list' })}>
+                      {t('children.cancel')}
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+            </Panel>
           </li>
         ))}
       </ul>
       {children && children.length >= MAX_CHILDREN ? (
-        <p className="text-lg">{t('children.limit')}</p>
+        <p>{t('children.limit')}</p>
       ) : (
-        <Button onClick={() => setMode({ kind: 'add' })}>{t('children.add')}</Button>
+        <Button
+          size="sm"
+          variant={children?.length ? 'secondary' : 'primary'}
+          className="self-start"
+          onClick={() => setMode({ kind: 'add' })}
+        >
+          {t('children.add')}
+        </Button>
       )}
     </section>
   );

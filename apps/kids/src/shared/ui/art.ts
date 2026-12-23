@@ -1,4 +1,4 @@
-import type { IslandId } from '@dreamylearn/ui';
+import type { IslandId } from '@dreamylearn/lesson-schema';
 
 export type ArtAsset = { name: string; width: number; height: number };
 

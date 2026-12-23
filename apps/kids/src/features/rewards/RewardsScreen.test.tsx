@@ -1,30 +1,36 @@
 import 'fake-indexeddb/auto';
 import '../../shared/i18n/i18n';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
-import { LOCAL_CHILD_ID } from '../progress/progress-types';
+import { type LessonProgress, LOCAL_CHILD_ID } from '../progress/progress-types';
 import { saveEarnedRewards } from './reward-store';
 import { RewardsScreen } from './RewardsScreen';
 
 vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
-vi.mock('../progress', () => ({
-  useLessonProgress: () => ({
-    ready: true,
-    progress: {
-      'lang-letters-01': {
-        childId: 'local-child',
-        lessonId: 'lang-letters-01',
-        bestStars: 2,
+let progress: Record<string, LessonProgress> = {};
+vi.mock('../progress', () => ({ useLessonProgress: () => ({ ready: true, progress }) }));
+
+const finished = (count: number, bestStars: number): Record<string, LessonProgress> =>
+  Object.fromEntries(
+    Array.from({ length: count }, (_, index) => [
+      `lesson-${index}`,
+      {
+        childId: LOCAL_CHILD_ID,
+        lessonId: `lesson-${index}`,
+        bestStars,
         attempts: 1,
+        completedAt: '2026-12-22T10:00:00Z',
       },
-    },
-  }),
-}));
+    ]),
+  );
+
+const textsOf = (items: HTMLElement[]) =>
+  items.map((item) => [...item.querySelectorAll('p')].map((text) => text.textContent));
 
 function renderRewards() {
   const router = createMemoryRouter([{ path: '/rewards', element: <RewardsScreen /> }], {
@@ -39,37 +45,41 @@ beforeEach(async () => {
 });
 
 describe('RewardsScreen', () => {
-  it('showsEarnedAndLockedStickers', async () => {
-    await saveEarnedRewards(LOCAL_CHILD_ID, [{ rewardSlug: 'first-lesson' }]);
+  it('shows earned stickers at once and what the others still need', async () => {
+    progress = finished(3, 2);
     renderRewards();
 
-    expect(await screen.findByText('Earned')).toBeInTheDocument();
-    expect(screen.getAllByText('Keep playing to earn this one.')).toHaveLength(3);
+    expect(textsOf(await screen.findAllByRole('listitem'))).toEqual([
+      ['First lesson', 'Earned'],
+      ['Three stars', 'Get 3 stars in one lesson'],
+      ['Five lessons', '2 more to go'],
+      ['Ten lessons', '7 more to go'],
+    ]);
+    expect(screen.getByText('Stars so far: 6')).toBeInTheDocument();
   });
 
-  it('showsEmptyMessageWithoutRewards', async () => {
+  it('keeps a sticker the server gave, also without the progress for it', async () => {
+    progress = {};
+    await saveEarnedRewards(LOCAL_CHILD_ID, [{ rewardSlug: 'three-stars' }]);
+    renderRewards();
+
+    expect(await screen.findAllByText('Earned')).toHaveLength(1);
+  });
+
+  it('shows the whole album when everything is earned', async () => {
+    progress = finished(10, 3);
+    renderRewards();
+
+    expect(await screen.findAllByText('Earned')).toHaveLength(4);
+    expect(screen.queryByText(/more to go/)).not.toBeInTheDocument();
+  });
+
+  it('invites to the first lesson when there is none yet', async () => {
+    progress = {};
     renderRewards();
 
     expect(
       await screen.findByText('Finish a lesson to earn your first sticker!'),
     ).toBeInTheDocument();
   });
-
-  it('fallsBackToAStarWhenThePictureIsMissing', async () => {
-    const { container } = renderRewards();
-    const picture = await waitForPicture(container);
-
-    fireEvent.error(picture);
-
-    expect(await screen.findByText('⭐')).toBeInTheDocument();
-  });
 });
-
-async function waitForPicture(container: HTMLElement): Promise<HTMLImageElement> {
-  const picture = await vi.waitFor(() => {
-    const image = container.querySelector('img');
-    if (!image) throw new Error('no sticker picture yet');
-    return image;
-  });
-  return picture;
-}
