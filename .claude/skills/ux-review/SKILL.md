@@ -9,7 +9,7 @@ Rules: `docs/02-brand/ux-ui-guidelines.md` (§8 is the checklist) and `docs/02-b
 
 ## When building UI
 - Use only palette tokens from `packages/ui` (`paper`, `card`, `ink`, `primary`, `reward`, `success`, `retry`, island markers); never raw hex values.
-- One `primary` action per screen, at the bottom; one way back, always top-left (Back, or Map on an island). Background art only on welcome, map, island and lesson end.
+- One `primary` action per screen, at the bottom; one way back, always top-left (Back, or Map on an island). Background art only on welcome, map, island and lesson end, and as a calm scene around the plain lesson card: still while the child thinks, about 4 s of movement after a right answer, off with reduced motion.
 - Child targets ≥ 56 px (choices ≥ 96 px); body text ≥ 20 px; icon + short label + audio.
 - Build tablet-first, then check phone and desktop widths and both orientations.
 

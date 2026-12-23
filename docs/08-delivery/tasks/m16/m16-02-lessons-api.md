@@ -1,0 +1,63 @@
+---
+category: delivery
+title: "M16-02 API: new lessons and levels, full content checks"
+status: todo
+updated: 2026-12-23
+related:
+  - 08-delivery/m16-plan.md
+  - 08-delivery/roadmap-tasks.md
+id: M16-02
+milestone: M16
+feature: M16-FA
+type: build
+wave: 6
+depends_on: [M16-14]
+model: main
+owns: [api/, packages/api-client/, docs/04-architecture/data-model.md, packages/lesson-schema/]
+---
+
+# M16-02 API: new lessons and levels, full content checks
+
+## Goal
+Lessons can be created through the API, and the server finds every problem the Studio finds.
+
+## Files
+| File | Change |
+|---|---|
+| `Features/Lessons/LessonDraftService.cs` | create, start a version, save, send to review; taken out of `LessonEndpoints.cs` without changing behavior (`safe-refactor` skill, first commit) |
+| `Features/Lessons/LessonContentRules.cs` | the rules of `lessonPackSchema` |
+| `Features/Lessons/LessonTransitions.cs` | made with AI → only an admin publishes |
+| `Features/Lessons/LevelService.cs`, `LevelEndpoints.cs` | create and order levels |
+| `lesson-schema/src/testing/lessons/*.json` | good and bad examples, read by both languages |
+| migration `AddMadeWith` | `lesson_version.made_with` |
+
+| Method and address | Who |
+|---|---|
+| `POST /staff/lessons` `{ levelId, slug, title, content? }` | admin, author |
+| `POST /staff/levels`, `PUT /staff/islands/{id}/levels/order` | admin |
+
+## Rules
+- Each problem has a stable code, a path (`activities.2.choices`) and a short English text.
+- Drafts may be saved with problems; **sending to review needs none**. This is new for the Studio too: it already refuses in the browser, now the server does as well.
+- Beyond the format: links, `<`, email addresses and phone numbers are refused; both languages present; every picture exists; at least one curriculum goal that we know.
+- **Publish what was seen:** the Studio sends the hash of the content it showed; the server compares it inside the publishing step, else 409 `changed_since`. This holds for every lesson, not only AI-made ones.
+- `made_with` is inherited by later versions. Whether an admin is needed depends on the mark **or** the author's role.
+- Strict JSON: double and unknown fields, depth over 16 and invisible or direction characters are refused; the checked form is saved.
+- Slug: lowercase, digits, hyphens, unique in the **whole** app, because progress finds lessons by it. Reserved names as in M13-03.
+- New lessons go to the end of their level, new levels to the end of their island: the importer knows levels by their position.
+- Every one of the 83 published lessons must pass; if one fails, the rule is wrong or the lesson is fixed with the user's approval.
+
+## Tests to write
+| Test file | Asserts |
+|---|---|
+| `Lessons/LessonContentRulesTests.cs`, `lesson-pack.test.ts` | the same examples give the same answer in both |
+| `Lessons/LessonTransitionsTests.cs` | AI-made: reviewer refused, admin allowed |
+| `Integration/LessonCreateTests.cs` | create, double slug, roles, position |
+| `content` test | all seed lessons pass the server's rules |
+
+**Attack tests of this card:** D2, D3, D5, D6, D7, D8, D9, D10 ([list](../../../05-policies/ai-access-security.md#attack-list)). The card is done only when they pass.
+
+## Static checks
+`dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
+
+## Report

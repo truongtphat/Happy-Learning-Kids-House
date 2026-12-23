@@ -1,6 +1,6 @@
 ---
 category: delivery
-title: "Roadmap task breakdown (M0–M11)"
+title: "Roadmap task breakdown (M0–M17)"
 status: living
 updated: 2026-12-23
 related:
@@ -287,3 +287,104 @@ Approved 2026-12-23, **on hold until the user says to start** ([plan](m12-plan.m
 | M12-TB | Gate: paths and supervision in the app | 8 | M12-05…M12-07 | M | [card](tasks/m12/m12-tb-app-tests.md) |
 | M12-08 | Security and privacy review | 9 | M12-TB | M | [card](tasks/m12/m12-08-security-review.md) |
 | M12-09 | Milestone review | 10 | M12-08 | M | [card](tasks/m12/m12-09-milestone-review.md) |
+
+## M13: Lively lessons
+**Approved 2026-12-23** ([plan](m13-plan.md)). Scenes and more Nunu in lessons. Out of scope: the editor (M15) and AI (M16).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M13-00 | Approve the plan and the rule changes | 1 | – | U | [card](tasks/m13/m13-00-approve-plan.md) |
+| M13-01 | Art: ten new Nunu poses | 2 | M13-00 | U | [card](tasks/m13/m13-01-nunu-poses.md) |
+| M13-02 | Art: two backgrounds, four friends | 2 | M13-00 | U | [card](tasks/m13/m13-02-scene-art.md) |
+| M13-03 | Scene format in the lesson schema | 2 | M13-00 | M | [card](tasks/m13/m13-03-scene-schema.md) |
+| M13-04 | Nunu's wardrobe: scarf, backpack, head items | 3 | M13-03 | M | [card](tasks/m13/m13-04-nunu-wardrobe.md) |
+| M13-05 | Scene files: build, load, keep offline | 3 | M13-03 | M | [card](tasks/m13/m13-05-scene-files.md) |
+| M13-06 | Kids: the scene on the lesson screen | 4 | M13-04, M13-05 | M | [card](tasks/m13/m13-06-lesson-scene.md) |
+| M13-07 | Kids: the right pose at the right moment | 5 | M13-06 | M | [card](tasks/m13/m13-07-nunu-acting.md) |
+| M13-TA | Gate: scenes and Nunu in lessons | 6 | M13-03…M13-07 | M | [card](tasks/m13/m13-ta-tests.md) |
+| M13-08 | Final pictures in place | 7 | M13-01, M13-02, M13-TA | M | [card](tasks/m13/m13-08-final-art.md) |
+| M13-09 | Security review | 8 | M13-08 | M | [card](tasks/m13/m13-09-security-review.md) |
+| M13-10 | Milestone review | 9 | M13-09 | M | [card](tasks/m13/m13-10-milestone-review.md) |
+
+## M14: Art corner and learning record
+**Approved 2026-12-23; starts after M13** ([plan](m14-plan.md)).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M14-00 | Approve the M14 plan | 1 | M13-10 | U | [card](tasks/m14/m14-00-approve-plan.md) |
+| M14-01 | Art: coloring pictures and the art raft | 2 | M14-00 | U | [card](tasks/m14/m14-01-coloring-pictures.md) |
+| M14-02 | Shared format and the first five pictures | 2 | M14-00 | M | [card](tasks/m14/m14-02-art-format.md) |
+| M14-03 | Drawing engine | 2 | M14-00 | M | [card](tasks/m14/m14-03-drawing-engine.md) |
+| M14-04 | API: learning record for lessons and the Art corner | 2 | M14-00 | M | [card](tasks/m14/m14-04-record-api.md) |
+| M14-05 | API: coloring pictures and crayons | 3 | M14-02, M14-04 | M | [card](tasks/m14/m14-05-pictures-api.md) |
+| M14-06 | Kids: drawings on the device | 3 | M14-02, M14-03 | M | [card](tasks/m14/m14-06-drawings-store.md) |
+| M14-07 | Kids: record lessons and Art corner time | 3 | M14-04 | M | [card](tasks/m14/m14-07-record-app.md) |
+| M14-08 | Kids: drawing screen | 4 | M14-06, M14-07 | M | [card](tasks/m14/m14-08-drawing-screen.md) |
+| M14-10 | Parent area: lesson record, Art corner, sign-out warning | 4 | M14-06, M14-07 | M | [card](tasks/m14/m14-10-parent-record.md) |
+| M14-TA | Gate: API for record, pictures and crayons | 4 | M14-04, M14-05 | M | [card](tasks/m14/m14-ta-api-tests.md) |
+| M14-09 | Kids: Art corner on the map, gallery, limits | 5 | M14-07, M14-08 | M | [card](tasks/m14/m14-09-map-gallery.md) |
+| M14-11 | Studio: pictures and crayons | 5 | M14-05, M14-08 | M | [card](tasks/m14/m14-11-studio.md) |
+| M14-TB | Gate: Art corner and learning record from end to end | 6 | M14-TA, M14-07, M14-08, M14-09, M14-10, M14-11 | M | [card](tasks/m14/m14-tb-app-tests.md) |
+| M14-12 | Security and privacy review | 7 | M14-TB | M | [card](tasks/m14/m14-12-security-privacy-review.md) |
+| M14-13 | Milestone review | 8 | M14-01, M14-12 | M | [card](tasks/m14/m14-13-milestone-review.md) |
+
+## M15: Scene maker in the Studio
+**Approved 2026-12-23; starts after M14** ([plan](m15-plan.md), [design](../01-product/scene-maker-spec.md)).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M15-00 | Approve the M15 plan | 1 | M14-13 | U | [card](tasks/m15/m15-00-approve-plan.md) |
+| M15-01 | Art: four themes | 2 | M15-00 | U | [card](tasks/m15/m15-01-theme-art.md) |
+| M15-02 | API: scenes, drafts and versions | 2 | M15-00 | M | [card](tasks/m15/m15-02-scenes-api.md) |
+| M15-03 | Kids: scene preview for the editor | 2 | M15-00 | M | [card](tasks/m15/m15-03-scene-preview.md) |
+| M15-04 | New clothes and celebrations | 3 | M15-02, M15-03 | M | [card](tasks/m15/m15-04-clothes-cheers.md) |
+| M15-05 | API: where scenes are used, catalog and import | 3 | M15-02 | M | [card](tasks/m15/m15-05-scene-use-api.md) |
+| M15-06 | Studio: scenes page | 3 | M15-02 | M | [card](tasks/m15/m15-06-scenes-page.md) |
+| M15-07 | Studio: editor logic | 4 | M15-06 | M | [card](tasks/m15/m15-07-editor-logic.md) |
+| M15-10 | Studio: scene of an island or lesson, Nunu's pose | 4 | M15-05, M15-06 | M | [card](tasks/m15/m15-10-choose-scenes.md) |
+| M15-TA | Gate: scenes API | 4 | M15-02, M15-05 | M | [card](tasks/m15/m15-ta-api-tests.md) |
+| M15-08 | Studio: editor canvas | 5 | M15-03, M15-04, M15-07 | M | [card](tasks/m15/m15-08-editor-canvas.md) |
+| M15-09 | Studio: pictures, movement, celebration, outfit | 6 | M15-08 | M | [card](tasks/m15/m15-09-editor-panels.md) |
+| M15-11 | Studio: checks and publishing | 7 | M15-09 | M | [card](tasks/m15/m15-11-checks-publish.md) |
+| M15-TB | Gate: from an empty scene to the child's lesson | 8 | M15-TA, M15-04, M15-10, M15-11 | M | [card](tasks/m15/m15-tb-studio-tests.md) |
+| M15-12 | Templates with the final art | 9 | M15-01, M15-TB | M | [card](tasks/m15/m15-12-templates.md) |
+| M15-13 | Security review | 10 | M15-12 | M | [card](tasks/m15/m15-13-security-review.md) |
+| M15-14 | Milestone review | 11 | M15-13 | M | [card](tasks/m15/m15-14-milestone-review.md) |
+
+## M16: AI access (MCP)
+**Approved 2026-12-23; starts after M15** ([plan](m16-plan.md), [spec](../01-product/ai-access-spec.md)). Claude, Codex and other AI tools design content as drafts; only the user publishes.
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M16-00 | Approve the M16 plan | 1 | M15-14 | U | [card](tasks/m16/m16-00-approve-plan.md) |
+| M16-15 | API: close the gaps in today's code (built with M13) | 2 | M13-00 | M | [card](tasks/m16/m16-15-close-gaps.md) |
+| M16-01 | API: accounts, requests and guests | 3 | M16-00, M16-15 | M | [card](tasks/m16/m16-01-access-api.md) |
+| M16-16 | Second step for the admin sign-in | 4 | M16-01 | M | [card](tasks/m16/m16-16-admin-second-step.md) |
+| M16-14 | API: sign-in for AI tools | 5 | M16-16 | M | [card](tasks/m16/m16-14-ai-sign-in.md) |
+| M16-02 | API: new lessons and levels, full content checks | 6 | M16-14 | M | [card](tasks/m16/m16-02-lessons-api.md) |
+| M16-07 | Studio: accounts, guests and connecting | 6 | M16-14 | M | [card](tasks/m16/m16-07-studio-access.md) |
+| M16-03 | API: proposals | 7 | M16-02 | M | [card](tasks/m16/m16-03-proposals-api.md) |
+| M16-04 | API: MCP server and usage metrics | 8 | M16-03 | M | [card](tasks/m16/m16-04-mcp-server.md) |
+| M16-08 | Studio: inbox | 8 | M16-03, M16-07 | M | [card](tasks/m16/m16-08-studio-inbox.md) |
+| M16-05 | MCP tools: lessons and curriculum | 9 | M16-04 | M | [card](tasks/m16/m16-05-lesson-tools.md) |
+| M16-06 | MCP tools: pictures, Art corner, scenes, ideas | 9 | M16-04 | M | [card](tasks/m16/m16-06-design-tools.md) |
+| M16-09 | Studio: usage metrics | 9 | M16-04, M16-07 | M | [card](tasks/m16/m16-09-studio-usage.md) |
+| M16-10 | Guides for the AI | 9 | M16-04 | M | [card](tasks/m16/m16-10-ai-guides.md) |
+| M16-TA | Gate: from an AI tool to the child's lesson | 10 | M16-05, M16-06, M16-08, M16-09, M16-10 | M | [card](tasks/m16/m16-ta-tests.md) |
+| M16-TS | Gate: attack tests | 11 | M16-TA | M | [card](tasks/m16/m16-ts-attack-gate.md) |
+| M16-11 | Design with Claude and Codex | 12 | M16-TS | U | [card](tasks/m16/m16-11-real-tools.md) |
+| M16-12 | Security review | 13 | M16-11 | M | [card](tasks/m16/m16-12-security-review.md) |
+| M16-13 | Milestone review | 14 | M16-12 | M | [card](tasks/m16/m16-13-milestone-review.md) |
+
+## M17: AI inside the Studio
+Rows only ([outline](../01-product/ai-access-spec.md#later-ai-inside-the-studio)). Blocked until an AI provider is chosen ([open question 7](../01-product/open-questions.md)).
+
+| ID | Task | W | Depends on | Model |
+|---|---|---|---|---|
+| M17-00 | Choose the provider and a monthly limit; approve the full plan and cards | 1 | M16-13 | U |
+| M17-01 | API: AI assistant that uses the MCP tools' services; cost limit and usage | 2 | M17-00 | M |
+| M17-02 | Studio: "Design with AI" in the lesson editor (replaces today's unfinished drafting code) | 3 | M17-01 | M |
+| M17-03 | Studio: the same in the scene editor and the Art corner | 4 | M17-02 | M |
+| M17-TA | Gate: good, wrong and unsafe answers; limit reached | 5 | M17-03 | M |
+| M17-04 | Security review: key, costs, instructions hidden in text | 6 | M17-TA | M |
+| M17-05 | Milestone review | 7 | M17-04 | M |
