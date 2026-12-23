@@ -22,27 +22,24 @@ export function DragMatchForm({ activity, readOnly, onChange }: DragMatchFormPro
 
   return (
     <div className="flex flex-col gap-4">
-      <h4 className="font-heading text-lg">{t('editor.pairs.heading')}</h4>
+      <h3 className="font-heading text-lg font-semibold">{t('editor.pairs.heading')}</h3>
       {pairs.map((pair, index) => {
         const number = index + 1;
         return (
           <fieldset
             key={pair.id}
-            className="flex flex-col gap-3 rounded-md border border-border p-3"
+            className="flex flex-col gap-3 rounded-2xl border border-border p-4"
           >
-            <legend className="px-1 text-base font-semibold">
-              {t('editor.pairs.pairNumber', { number })}
-            </legend>
-            <span className="text-sm text-ink-soft">
-              {t('editor.pairs.idLabel', { id: pair.id })}
-            </span>
+            <legend className="px-1 font-bold">{t('editor.pairs.pairNumber', { number })}</legend>
             <ItemFields
+              field={`pairs.${index}.item.label`}
               label={t('editor.pairs.itemLabel', { number })}
               value={pair.item}
               readOnly={readOnly}
               onChange={(item) => updatePair(pair.id, { item })}
             />
             <ItemFields
+              field={`pairs.${index}.target.label`}
               label={t('editor.pairs.targetLabel', { number })}
               value={pair.target}
               readOnly={readOnly}
@@ -51,6 +48,7 @@ export function DragMatchForm({ activity, readOnly, onChange }: DragMatchFormPro
             {readOnly ? null : (
               <div>
                 <Button
+                  size="compact"
                   variant="ghost"
                   disabled={pairs.length <= MIN_PAIRS}
                   onClick={() => onChange({ pairs: removePair(pairs, pair.id) })}
@@ -65,13 +63,14 @@ export function DragMatchForm({ activity, readOnly, onChange }: DragMatchFormPro
       {readOnly ? null : (
         <div className="flex flex-wrap items-center gap-3">
           <Button
+            size="compact"
             variant="secondary"
             disabled={pairs.length >= MAX_PAIRS}
             onClick={() => onChange({ pairs: addPair(pairs) })}
           >
             {t('editor.pairs.add')}
           </Button>
-          <span className="text-sm text-ink-soft">{t('editor.pairs.limitHelp')}</span>
+          <span className="text-ink-soft">{t('editor.pairs.limitHelp')}</span>
         </div>
       )}
     </div>

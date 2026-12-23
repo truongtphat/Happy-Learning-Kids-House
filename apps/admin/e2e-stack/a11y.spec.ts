@@ -1,0 +1,73 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+
+import { REVIEWER, signIn } from './sign-in';
+
+const LANGUAGE_STORAGE_KEY = 'dreamylearn.language';
+const SIZES = [
+  { width: 1366, height: 768 },
+  { width: 1180, height: 820 },
+  { width: 375, height: 667 },
+];
+
+test.skip(({ viewport }) => viewport?.width !== 1366, 'This test sets every screen size itself.');
+
+for (const language of ['en', 'vi'] as const) {
+  test(`every Studio screen has no WCAG A/AA violations in ${language}`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.goto('/sign-in');
+    await setLanguage(page, language);
+    await checkEverySize(page, 'sign-in');
+
+    await setLanguage(page, 'en');
+    await signIn(page, REVIEWER);
+    await setLanguage(page, language);
+    await checkEverySize(page, 'home');
+
+    for (const [name, path] of [
+      ['media', '/media'],
+      ['voices', '/voices'],
+      ['lessons', '/lessons'],
+    ] as const) {
+      await page.goto(path);
+      await checkEverySize(page, name);
+    }
+
+    await page.locator('tbody a').nth(4).click();
+    await expect(page.locator('ol button').first()).toBeVisible();
+    await checkEverySize(page, 'editor, lesson details');
+    await page.locator('ol button').nth(1).click();
+    await page.locator('details summary').first().click();
+    await checkEverySize(page, 'editor, activity');
+    await page.goto(new URL('..', `${page.url()}/`).pathname.replace(/\/versions\/$/, ''));
+    await checkEverySize(page, 'versions');
+  });
+}
+
+async function setLanguage(page: Page, language: string): Promise<void> {
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+    LANGUAGE_STORAGE_KEY,
+    language,
+  ] as const);
+  await page.reload();
+}
+
+async function checkEverySize(page: Page, screen: string): Promise<void> {
+  await expect(page.locator('h1').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  for (const size of SIZES) {
+    await page.setViewportSize(size);
+    const place = `${screen} at ${size.width}×${size.height}`;
+    // The lesson preview is the kids app; its own tests cover it.
+    const results = await new AxeBuilder({ page })
+      .exclude('iframe')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    const found = results.violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`);
+    expect(found, place).toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, `${place} scrolls sideways`).toBeLessThanOrEqual(0);
+  }
+}

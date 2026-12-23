@@ -62,11 +62,37 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
     }
 
     [Fact]
+    public async Task IslandsGetTheirRealNamesAlsoWhenImportedEarlier()
+    {
+        var catalog = new CatalogFile([new CatalogFileIsland("logic", "coming-soon", null)]);
+        await ImportAsync(catalog);
+        await SetIslandNameAsync("logic", """{"en":"logic","vi":"logic"}""");
+
+        await ImportAsync(catalog);
+
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        var island = await db.Islands.AsNoTracking().SingleAsync(candidate => candidate.Slug == "logic", TestContext.Current.CancellationToken);
+        using var name = JsonDocument.Parse(island.NameJson);
+        Assert.Equal("Logic", name.RootElement.GetProperty("en").GetString());
+        Assert.Equal("Tư duy", name.RootElement.GetProperty("vi").GetString());
+    }
+
+    [Fact]
     public void RejectsALessonIdUsedTwice()
     {
         var catalog = BuildCatalog("dup-lesson", "dup-lesson");
 
         Assert.Throws<InvalidOperationException>(() => CatalogImporter.EnsureLessonSlugsAreUnique(catalog));
+    }
+
+    private async Task SetIslandNameAsync(string slug, string nameJson)
+    {
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        await db.Islands
+            .Where(island => island.Slug == slug)
+            .ExecuteUpdateAsync(update => update.SetProperty(island => island.NameJson, nameJson), TestContext.Current.CancellationToken);
     }
 
     private async Task ImportAsync(CatalogFile catalog, string lessonJson = "{}")

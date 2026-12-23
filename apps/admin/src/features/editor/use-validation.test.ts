@@ -3,14 +3,15 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { type LessonDraft } from './draft-ops';
-import { parseIssue, useValidationIssues } from './use-validation';
+import { parseIssue } from './schema-issue';
+import { useValidationIssues } from './use-validation';
 
 describe('useValidationIssues', () => {
   it('reports errors with their paths for an empty draft', () => {
     const { result } = renderHook(() => useValidationIssues({}, 0));
 
     expect(result.current.length).toBeGreaterThan(0);
-    expect(result.current.map((issue) => issue.path)).toContain('objective');
+    expect(result.current.map((issue) => issue.path)).toContain('objective.en');
   });
 
   it('reports no errors for a valid pack once the draft settles', async () => {

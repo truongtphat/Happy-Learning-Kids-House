@@ -41,14 +41,15 @@ export function ListenAndPickForm({ activity, readOnly, onChange }: ListenAndPic
         onChange={(choices) => onChange({ choices })}
       />
       <LocalizedTextField
+        field="targetCaption"
         label={t('editor.choice.targetCaption')}
         value={activity.targetCaption}
         readOnly={readOnly}
         onChange={(targetCaption) => onChange({ targetCaption })}
       />
-      <section className="flex flex-col gap-2 text-base">
+      <section className="flex flex-col gap-2">
         <p>{t('editor.choice.audioLater')}</p>
-        <h4 className="font-semibold">{t('editor.choice.audioFiles')}</h4>
+        <h3 className="font-bold">{t('editor.choice.audioFiles')}</h3>
         {audioFiles.length === 0 ? (
           <p className="text-ink-soft">{t('editor.choice.noAudioFiles')}</p>
         ) : (

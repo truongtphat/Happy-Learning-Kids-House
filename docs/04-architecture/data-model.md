@@ -2,7 +2,7 @@
 category: architecture
 title: "Data model"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 04-architecture/overview.md
   - 05-policies/child-safety-and-privacy.md
@@ -25,7 +25,7 @@ lesson            (id, level_id, slug, sort, title jsonb {en,vi}, current_publis
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
-media_asset       (id, r2_key, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
+media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
 curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)
 lesson_curriculum (lesson_id, curriculum_tag_id)

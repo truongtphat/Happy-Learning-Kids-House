@@ -34,6 +34,11 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Start' })).toHaveFocus();
   });
 
+  it('has a compact size for the Studio', () => {
+    render(<Button size="compact">Save</Button>);
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('min-h-11', 'text-base');
+  });
+
   it('has a child-sized tap target', () => {
     const { rerender } = render(<Button size="md">Start</Button>);
     expect(screen.getByRole('button', { name: 'Start' })).toHaveClass('min-h-14');

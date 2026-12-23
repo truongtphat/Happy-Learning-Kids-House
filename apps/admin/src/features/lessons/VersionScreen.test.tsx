@@ -1,18 +1,27 @@
 import '../../shared/i18n/i18n';
 
 import { buildLessonPack } from '@dreamylearn/lesson-schema/testing';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '../session/session';
-import { getCurrentStaffId, getVersion, saveContent, transitionVersion } from './lessons-api';
+import {
+  createDraft,
+  getCurrentStaffId,
+  getLesson,
+  getVersion,
+  saveContent,
+  transitionVersion,
+} from './lessons-api';
 import { VersionScreen } from './VersionScreen';
 
 vi.mock('../session/session', () => ({ useSession: vi.fn() }));
 vi.mock('./lessons-api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./lessons-api')>()),
+  createDraft: vi.fn(),
+  getLesson: vi.fn(),
   getVersion: vi.fn(),
   getCurrentStaffId: vi.fn(),
   saveContent: vi.fn(),
@@ -49,6 +58,13 @@ function givenSession(
 ) {
   vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role });
   vi.mocked(getCurrentStaffId).mockResolvedValue({ ok: true, data: STAFF_ID });
+  vi.mocked(getLesson).mockResolvedValue({
+    ok: true,
+    data: {
+      title: { en: 'Counting', vi: 'Đếm' },
+      versions: [{ version: 1 }, { version: 2 }],
+    } as never,
+  });
   vi.mocked(getVersion).mockResolvedValue({
     ok: true,
     data: version(status, authorId, content) as never,
@@ -86,18 +102,85 @@ describe('VersionScreen', () => {
     vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
     renderScreen();
 
-    const requestChanges = await screen.findByRole('button', { name: 'Request changes' });
-    expect(requestChanges).toBeDisabled();
+    await userEvent.click(await screen.findByRole('button', { name: 'Request changes' }));
+    const send = screen.getByRole('button', { name: 'Send' });
+    expect(send).toBeDisabled();
 
     await userEvent.type(screen.getByLabelText(/Note for the author/), 'Add a hint');
-    expect(requestChanges).toBeEnabled();
-    await userEvent.click(requestChanges);
+    expect(send).toBeEnabled();
+    await userEvent.click(send);
 
     expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'draft', 'Add a hint');
+    expect(await screen.findByText('Sent back to the author')).toBeInTheDocument();
+  });
+
+  it('asks before publishing', async () => {
+    givenSession('reviewer', 'in_review', 'other-author');
+    vi.mocked(transitionVersion).mockResolvedValue({ ok: true, data: {} as never });
+    renderScreen();
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Approve and publish' }));
+    expect(transitionVersion).not.toHaveBeenCalled();
+    const dialog = screen.getByRole('dialog', { name: 'Publish this lesson?' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Approve and publish' }));
+
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'published', undefined);
+  });
+
+  it('shows a reviewer the lesson, read-only', async () => {
+    givenSession('reviewer', 'in_review', 'other-author', buildLessonPack());
+    renderScreen();
+
+    expect(await screen.findByLabelText('Objective (English)')).toBeDisabled();
+    expect(await screen.findByRole('heading', { name: 'Counting' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Advanced JSON' })).not.toBeInTheDocument();
+  });
+
+  it('shows the author what the reviewer asked for', async () => {
+    givenSession('author', 'draft', STAFF_ID, buildLessonPack());
+    vi.mocked(getVersion).mockResolvedValue({
+      ok: true,
+      data: { ...version('draft', STAFF_ID, buildLessonPack()), reviewNote: 'Add a hint' } as never,
+    });
+    renderScreen();
+
+    expect(await screen.findByText(/Add a hint/)).toBeInTheDocument();
+  });
+
+  it('opens a new draft with its own content, not that of the version before', async () => {
+    givenSession('author', 'published', STAFF_ID);
+    vi.mocked(getVersion).mockImplementation(async (_lessonId, number) => {
+      const content = buildLessonPack({ objective: { en: `Text of version ${number}` } });
+      const status = number === 2 ? 'published' : 'draft';
+      return { ok: true, data: version(status, STAFF_ID, content) as never };
+    });
+    vi.mocked(createDraft).mockResolvedValue({ ok: true, data: { version: 3 } as never });
+    renderScreen();
+    await userEvent.click(await screen.findByRole('button', { name: 'New draft' }));
+
+    expect(await screen.findByDisplayValue('Text of version 3')).toBeEnabled();
+    expect(screen.queryByDisplayValue('Text of version 2')).not.toBeInTheDocument();
+  });
+
+  it('starts a new draft from the latest published version only', async () => {
+    givenSession('author', 'published', STAFF_ID, buildLessonPack());
+    vi.mocked(createDraft).mockResolvedValue({ ok: true, data: { version: 3 } as never });
+    const { unmount } = renderScreen();
+    await userEvent.click(await screen.findByRole('button', { name: 'New draft' }));
+    expect(createDraft).toHaveBeenCalledWith('lesson-1');
+    unmount();
+
+    vi.mocked(getLesson).mockResolvedValue({
+      ok: true,
+      data: { title: { en: 'Counting', vi: 'Đếm' }, versions: [{ version: 3 }] } as never,
+    });
+    renderScreen();
+    await screen.findByRole('heading', { name: 'Counting' });
+    expect(screen.queryByRole('button', { name: 'New draft' })).not.toBeInTheDocument();
   });
 
   it('blocks saving content that is not valid JSON', async () => {
-    givenSession('author', 'draft', STAFF_ID);
+    givenSession('admin', 'draft', STAFF_ID);
     renderScreen();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Advanced JSON' }));

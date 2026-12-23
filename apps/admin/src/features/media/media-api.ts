@@ -16,7 +16,9 @@ export interface MediaFilters {
 export interface MediaUpload {
   file: File;
   kind: MediaKind;
-  locale: string;
+  name: string;
+  /** Only sound has a language. */
+  locale?: string;
 }
 
 export type MediaApiResult<T> = { ok: true; data: T } | { ok: false; errorKey: string };
@@ -37,11 +39,27 @@ export function listMedia(filters: MediaFilters): Promise<MediaApiResult<MediaAs
   );
 }
 
+// Files need the access token, so an <img> or <audio> cannot load them by address.
+export function getMediaFile(mediaId: string): Promise<MediaApiResult<Blob>> {
+  return settle<Blob>(async () => {
+    const result = await getApiClient().GET('/staff/media/{mediaId}/content', {
+      params: { path: { mediaId } },
+      parseAs: 'blob',
+    });
+    return {
+      data: result.data as Blob | undefined,
+      error: result.error,
+      response: result.response,
+    };
+  });
+}
+
 // The generated client has no request body for this route, so the multipart form is passed through as-is.
 export function uploadMedia(upload: MediaUpload): Promise<MediaApiResult<MediaAsset>> {
   const body = new FormData();
   body.append('kind', upload.kind);
-  body.append('locale', upload.locale);
+  body.append('name', upload.name);
+  if (upload.locale) body.append('locale', upload.locale);
   body.append('file', upload.file);
   return settle(() => getApiClient().POST('/staff/media', { body: body as never }));
 }

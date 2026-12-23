@@ -65,4 +65,21 @@ describe('staff session', () => {
     expect(call).toHaveBeenCalledTimes(2);
     expect(result.response.status).toBe(200);
   });
+
+  it('aLostConnectionKeepsASignedInSession', async () => {
+    client.POST.mockResolvedValueOnce(reply(200, { accessToken: 'secret', expiresInSeconds: 900 }));
+    client.GET.mockResolvedValueOnce(reply(200, { id: 'staff-1', role: 'author' }));
+    await login('staff@example.com', 'a-long-password');
+
+    client.POST.mockResolvedValueOnce({ response: Response.error() });
+    await restore();
+
+    expect(getSessionState()).toEqual({ status: 'signedIn', role: 'author' });
+  });
+
+  it('aLostConnectionOnLoadShowsSignIn', async () => {
+    client.POST.mockResolvedValueOnce({ response: Response.error() });
+    await restore();
+    expect(getSessionState()).toEqual({ status: 'signedOut' });
+  });
 });

@@ -76,12 +76,12 @@ public static class LessonEndpoints
 
     private static async Task<IResult> ListLessons(DreamyLearnDbContext db, CancellationToken cancellationToken)
     {
-        var lessons = await db.Lessons
-            .AsNoTracking()
-            .OrderBy(lesson => lesson.Slug)
-            .ThenBy(lesson => lesson.Id)
-            .Take(MaxListedLessons)
-            .Select(lesson => new
+        var orderedLessons =
+            from lesson in db.Lessons.AsNoTracking()
+            join level in db.Levels on lesson.LevelId equals level.Id
+            join island in db.Islands on level.IslandId equals island.Id
+            orderby island.Sort, island.Slug, level.Sort, level.Id, lesson.Sort, lesson.Slug
+            select new
             {
                 lesson.Id,
                 lesson.Slug,
@@ -90,10 +90,16 @@ public static class LessonEndpoints
                 lesson.CurrentPublishedVersion,
                 Latest = lesson.Versions
                     .OrderByDescending(version => version.Version)
-                    .Select(version => new { version.Version, version.Status })
+                    .Select(version => new { version.Version, version.Status, version.AuthorId })
                     .FirstOrDefault(),
-            })
-            .ToListAsync(cancellationToken);
+                IslandSlug = island.Slug,
+                IslandNameJson = island.NameJson,
+                LevelTitleJson = level.TitleJson,
+                IslandSort = island.Sort,
+                LevelSort = level.Sort,
+                LessonSort = lesson.Sort,
+            };
+        var lessons = await orderedLessons.Take(MaxListedLessons).ToListAsync(cancellationToken);
 
         var responses = lessons
             .Select(lesson => new LessonListItemResponse(
@@ -103,7 +109,14 @@ public static class LessonEndpoints
                 LessonResponseMapper.ParseTitle(lesson.TitleJson, lesson.Id),
                 lesson.CurrentPublishedVersion,
                 lesson.Latest?.Version,
-                lesson.Latest is null ? null : LessonVersionStatusNames.ToWireName(lesson.Latest.Status)))
+                lesson.Latest is null ? null : LessonVersionStatusNames.ToWireName(lesson.Latest.Status),
+                lesson.Latest?.AuthorId,
+                lesson.IslandSlug,
+                LessonResponseMapper.ParseTitle(lesson.IslandNameJson, lesson.Id),
+                LessonResponseMapper.ParseTitle(lesson.LevelTitleJson, lesson.Id),
+                lesson.IslandSort,
+                lesson.LevelSort,
+                lesson.LessonSort))
             .ToList();
 
         return TypedResults.Ok(responses);

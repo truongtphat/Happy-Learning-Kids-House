@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data;
+using DreamyLearn.Api.Features.Media;
 
 namespace DreamyLearn.Api.Features.Import;
 
@@ -18,8 +19,13 @@ public static class ImportCommand
             catalog,
             lessonId => File.ReadAllText(Path.Combine(contentDirectory, "seed", lessonId, "lesson.json")),
             CancellationToken.None);
+        var pictures = await ArtImporter.ImportAsync(
+            db,
+            scope.ServiceProvider.GetRequiredService<IMediaStorage>(),
+            Path.Combine(contentDirectory, "art"),
+            CancellationToken.None);
 
-        Console.WriteLine($"Imported {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons.");
+        Console.WriteLine($"Imported {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons, {pictures} pictures.");
         return 0;
     }
 }

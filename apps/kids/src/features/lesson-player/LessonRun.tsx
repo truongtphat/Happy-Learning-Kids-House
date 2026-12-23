@@ -41,6 +41,10 @@ export type LessonRunProps = LoadedLesson & {
   /** Without it the lesson end only offers the way back (demo and preview). */
   onNextLesson?: (lessonId: string) => void;
   persistProgress?: boolean;
+  /** Index of the first activity to play (preview). */
+  startAt?: number;
+  /** Addresses for files that are not in the lesson pack (preview). */
+  fileUrls?: Readonly<Record<string, string>>;
   banner?: ReactNode;
 };
 
@@ -50,22 +54,31 @@ export function LessonRun({
   onExit,
   onNextLesson,
   persistProgress = true,
+  startAt = 0,
+  fileUrls,
   banner,
 }: LessonRunProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const uiLanguage: Language = i18n.language === 'vi' ? 'vi' : 'en';
   const content = contentLanguage(pack.island, uiLanguage);
-  const assetUrl = useCallback((file: string) => packFileUrl(lessonRef, file), [lessonRef]);
+  const assetUrl = useCallback(
+    (file: string) => fileUrls?.[file] ?? packFileUrl(lessonRef, file),
+    [lessonRef, fileUrls],
+  );
   const { play: playAudio } = useAudio(assetUrl);
 
   const session = useMemo(
     () =>
-      createSession(pack.activities, (index) => {
-        const activity = pack.activities[index];
-        return activity ? (getTemplate(activity.type)?.emptyAnswer(activity) ?? null) : null;
-      }),
-    [pack],
+      createSession(
+        pack.activities,
+        (index) => {
+          const activity = pack.activities[index];
+          return activity ? (getTemplate(activity.type)?.emptyAnswer(activity) ?? null) : null;
+        },
+        startAt,
+      ),
+    [pack, startAt],
   );
   const [state, dispatch] = useReducer(session.reduce, session.initial);
   const activity = pack.activities[state.activityIndex];

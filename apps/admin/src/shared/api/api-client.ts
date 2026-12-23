@@ -4,9 +4,18 @@ import { getAccessToken } from '../../features/session/session-token';
 
 let client: ApiClient | undefined;
 
-// Without VITE_API_URL every call fails as a network error, so the admin shows a message instead of crashing.
-function unconfiguredFetch(): Promise<Response> {
-  return Promise.reject(new TypeError('VITE_API_URL is not set'));
+// A lost connection becomes a response with status 0, so screens show a message instead of waiting forever.
+async function fetchOrOffline(request: Request): Promise<Response> {
+  try {
+    return await fetch(request);
+  } catch {
+    return Response.error();
+  }
+}
+
+// Without VITE_API_URL every call counts as a lost connection.
+async function unconfiguredFetch(): Promise<Response> {
+  return Response.error();
 }
 
 export function getApiClient(): ApiClient {
@@ -14,7 +23,7 @@ export function getApiClient(): ApiClient {
   client ??= createApiClient({
     baseUrl,
     getAccessToken,
-    fetch: baseUrl ? undefined : unconfiguredFetch,
+    fetch: baseUrl ? fetchOrOffline : unconfiguredFetch,
   });
   return client;
 }

@@ -19,14 +19,15 @@ export type SessionAction =
 export function createSession(
   activities: { id: string }[],
   emptyAnswerFor: (index: number) => unknown,
+  startAt = 0,
 ): { initial: SessionState; reduce: (state: SessionState, action: SessionAction) => SessionState } {
   const initial: SessionState = {
-    activityIndex: 0,
-    answer: activities.length > 0 ? emptyAnswerFor(0) : null,
+    activityIndex: startAt,
+    answer: startAt < activities.length ? emptyAnswerFor(startAt) : null,
     result: 'none',
     attempts: 0,
     outcomes: [],
-    finished: activities.length === 0,
+    finished: startAt >= activities.length,
   };
 
   function advance(state: SessionState, outcome: ActivityOutcome): SessionState {

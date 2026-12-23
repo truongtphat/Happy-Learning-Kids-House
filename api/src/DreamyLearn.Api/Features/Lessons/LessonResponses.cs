@@ -11,7 +11,14 @@ public sealed record LessonListItemResponse(
     LocalizedTextResponse Title,
     int? CurrentPublishedVersion,
     int? LatestVersion,
-    string? LatestStatus);
+    string? LatestStatus,
+    Guid? LatestAuthorId,
+    string IslandSlug,
+    LocalizedTextResponse IslandName,
+    LocalizedTextResponse LevelTitle,
+    int IslandSort,
+    int LevelSort,
+    int LessonSort);
 
 public sealed record LessonDetailResponse(
     Guid Id,
@@ -64,11 +71,11 @@ public static class LessonResponseMapper
         try
         {
             return JsonSerializer.Deserialize<LocalizedTextResponse>(titleJson, _jsonOptions)
-                ?? throw new InvalidOperationException($"Title of lesson {lessonId} is empty.");
+                ?? throw new InvalidOperationException($"A title or name for lesson {lessonId} is empty.");
         }
         catch (JsonException exception)
         {
-            throw new InvalidOperationException($"Title of lesson {lessonId} is not valid JSON.", exception);
+            throw new InvalidOperationException($"A title or name for lesson {lessonId} is not valid JSON.", exception);
         }
     }
 }

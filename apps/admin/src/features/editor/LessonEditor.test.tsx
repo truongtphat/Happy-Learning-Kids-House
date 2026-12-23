@@ -1,8 +1,9 @@
 import '../../shared/i18n/i18n';
 
-import { buildLessonPack } from '@dreamylearn/lesson-schema/testing';
-import { render, screen } from '@testing-library/react';
+import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type LessonDraft } from './draft-ops';
@@ -23,6 +24,29 @@ function renderEditor(overrides: { draft?: LessonDraft; readOnly?: boolean } = {
   );
   return { onChange };
 }
+
+function LiveEditor({ initial }: { initial: LessonDraft }) {
+  const [draft, setDraft] = useState(initial);
+  return (
+    <LessonEditor
+      draft={draft}
+      onChange={setDraft}
+      onSave={vi.fn()}
+      onSubmitForReview={vi.fn()}
+      hasUnsavedChanges={false}
+      busy={false}
+      readOnly={false}
+    />
+  );
+}
+
+const THREE_ACTIVITIES = buildLessonPack({
+  activities: [
+    SAMPLE_ACTIVITIES['tap-choice'],
+    SAMPLE_ACTIVITIES['count-objects'],
+    SAMPLE_ACTIVITIES.sequence,
+  ],
+});
 
 describe('LessonEditor', () => {
   it('adds an activity of the chosen type', async () => {
@@ -59,5 +83,65 @@ describe('LessonEditor', () => {
     expect(screen.getByLabelText('Objective (English)')).toBeDisabled();
     expect(screen.queryByRole('button', { name: 'Save draft' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Submit for review' })).not.toBeInTheDocument();
+  });
+
+  it('shows one activity at a time', async () => {
+    render(<LiveEditor initial={THREE_ACTIVITIES} />);
+    expect(screen.getByLabelText('Objective (English)')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /How many apples\?/ }));
+
+    expect(screen.getByLabelText('Prompt (English)')).toHaveValue('How many apples?');
+    expect(screen.queryByLabelText('Objective (English)')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { current: 'step' })).toHaveTextContent('How many apples?');
+  });
+
+  it('opens the field of a check, also inside the folded part', async () => {
+    const count = SAMPLE_ACTIVITIES['count-objects'];
+    const feedback = { ...count.feedback, retry: { en: 'Try again' } };
+    const activities = [SAMPLE_ACTIVITIES['tap-choice'], { ...count, feedback }];
+    render(<LiveEditor initial={buildLessonPack({ activities })} />);
+    expect(screen.getByRole('button', { name: 'Submit for review' })).toBeDisabled();
+
+    const check = screen.getByRole('button', {
+      name: 'Activity 2 · Feedback to try again: Vietnamese is missing',
+    });
+    await userEvent.click(check);
+
+    const field = screen.getByLabelText('Feedback to try again (Vietnamese)');
+    expect(field).toHaveFocus();
+    expect(field.closest('details')).toHaveAttribute('open');
+
+    await userEvent.type(field, 'Thử lại nhé');
+    await waitFor(() => expect(check).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Submit for review' })).toBeEnabled();
+  });
+
+  it('selects a neighbor when the chosen activity is removed', async () => {
+    render(<LiveEditor initial={THREE_ACTIVITIES} />);
+
+    async function removeCurrent() {
+      await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
+      const dialog = screen.getByRole('dialog', { name: 'Remove this activity?' });
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Remove' }));
+    }
+
+    await userEvent.click(screen.getByRole('button', { name: /How many apples\?/ }));
+    await removeCurrent();
+    expect(screen.getByLabelText('Prompt (English)')).toHaveValue('Put the numbers in order');
+    await removeCurrent();
+    expect(screen.getByLabelText('Prompt (English)')).toHaveValue('Which one is B?');
+    await removeCurrent();
+    expect(screen.getByLabelText('Objective (English)')).toBeInTheDocument();
+  });
+
+  it('opens a new activity and keeps it open while it moves', async () => {
+    render(<LiveEditor initial={THREE_ACTIVITIES} />);
+    await userEvent.selectOptions(screen.getByLabelText('Activity type'), 'drag-match');
+    await userEvent.click(screen.getByRole('button', { name: 'Add activity' }));
+    expect(screen.getByRole('heading', { name: 'Activity 4 · Match the pairs' })).toBeVisible();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Move up' }));
+    expect(screen.getByRole('heading', { name: 'Activity 3 · Match the pairs' })).toBeVisible();
   });
 });

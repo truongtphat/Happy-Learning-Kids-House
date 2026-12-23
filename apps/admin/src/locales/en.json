@@ -1,18 +1,13 @@
 {
-  "dashboard": {
-    "title": "DreamyLearn Studio",
-    "empty": "No lessons yet. Lesson tools arrive in a later milestone.",
-    "switchLanguage": "Tiếng Việt"
-  },
   "nav": {
     "title": "DreamyLearn Studio",
     "lessons": "Lessons",
-    "dashboard": "Dashboard",
     "signOut": "Sign out",
     "switchLanguage": "Tiếng Việt",
     "loading": "Loading…",
     "voices": "Voices",
-    "media": "Media library"
+    "media": "Media library",
+    "home": "Home"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -57,7 +52,6 @@
     "invalidJson": "The content is not valid JSON. Fix it and save again.",
     "columns": {
       "title": "Title",
-      "level": "Level",
       "published": "Published",
       "latest": "Latest"
     },
@@ -82,7 +76,9 @@
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
       "versionConflict": "Someone else created a version at the same time. Reload and try again."
-    }
+    },
+    "search": "Find a lesson",
+    "noMatch": "No lesson matches. Try another word or status."
   },
   "editor": {
     "image": {
@@ -141,9 +137,7 @@
       "sequence": "Put in order"
     },
     "choice": {
-      "heading": "Choices",
       "choiceNumber": "Choice {{number}}",
-      "idLabel": "ID: {{id}}",
       "labelField": "Choice {{number}} text",
       "sameInBoth": "Same in both languages",
       "translated": "Translated",
@@ -171,15 +165,9 @@
       "choicesHelp": "Use 2 to 4 numbers from 0 to 20.",
       "missingCount": "The choices must include {{count}}."
     },
-    "validation": {
-      "title": "Checks",
-      "ok": "No problems found.",
-      "goTo": "Go to activity {{number}}"
-    },
     "pairs": {
       "heading": "Pairs",
       "pairNumber": "Pair {{number}}",
-      "idLabel": "ID: {{id}}",
       "itemLabel": "Pair {{number}} item",
       "targetLabel": "Pair {{number}} target",
       "symbol": "Symbol (optional)",
@@ -192,13 +180,47 @@
       "heading": "Correct order",
       "help": "Players see these items shuffled. Put them in the correct order here, first to last.",
       "position": "Position {{number}}",
-      "idLabel": "ID: {{id}}",
       "itemLabel": "Item {{number}} text",
       "moveUp": "Move item {{number}} up",
       "moveDown": "Move item {{number}} down",
       "remove": "Remove item {{number}}",
       "add": "Add item",
       "limitHelp": "Use 3 to 5 items."
+    },
+    "state": {
+      "ready": "Ready for review",
+      "problems_one": "{{count}} thing to fix",
+      "problems_other": "{{count}} things to fix",
+      "saved": "Saved",
+      "unsaved": "Unsaved changes"
+    },
+    "preview": {
+      "title": "Live preview",
+      "language": "Playing in",
+      "again": "Play again",
+      "failed": "The preview could not be opened."
+    },
+    "checks": {
+      "viMissing": "{{field}}: Vietnamese is missing",
+      "enMissing": "{{field}}: English is missing",
+      "missingCount": "The answers must include {{count}}",
+      "oneCorrect": "Pick one correct answer"
+    },
+    "sections": {
+      "feedback": "Hint and feedback",
+      "answers": "Answers"
+    },
+    "done": {
+      "saved": "Draft saved",
+      "sent": "Sent for review",
+      "published": "Published",
+      "sentBack": "Sent back to the author"
+    },
+    "review": {
+      "publishTitle": "Publish this lesson?",
+      "publishText": "Children get it the next time their device is online.",
+      "noteTitle": "What should the author change?",
+      "intro": "You are reviewing. Play it on the right, then decide."
     }
   },
   "voices": {
@@ -261,19 +283,33 @@
       "image": "Image",
       "audio": "Audio"
     },
-    "columns": {
-      "kind": "Kind",
-      "size": "Size",
-      "key": "Storage key"
-    },
     "upload": {
       "title": "Upload media",
-      "kind": "Kind",
       "locale": "Language",
-      "file": "File",
-      "limit": "Maximum size: {{limit}}.",
       "submit": "Upload",
-      "submitting": "Uploading…"
-    }
+      "submitting": "Uploading…",
+      "drop": "Drop pictures or audio here",
+      "choose": "Choose files",
+      "name": "Picture name"
+    },
+    "search": "Find a picture"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "send": "Send",
+    "review": "Review",
+    "continue": "Continue",
+    "open": "Open",
+    "edit": "Edit",
+    "all": "All",
+    "listen": "Listen",
+    "clearFilters": "Clear filters"
+  },
+  "home": {
+    "title": "What needs you",
+    "waiting": "Waiting for your review",
+    "drafts": "Drafts to finish",
+    "coverage": "Live lessons by island",
+    "nothing": "Nothing is waiting for you."
   }
 }

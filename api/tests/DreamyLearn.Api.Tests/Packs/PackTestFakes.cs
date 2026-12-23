@@ -15,6 +15,9 @@ public sealed class RecordingMediaStorage : IMediaStorage
         Saved[key] = buffer.ToArray();
     }
 
+    public Task<Stream?> OpenReadAsync(string key, CancellationToken cancellationToken) =>
+        Task.FromResult<Stream?>(Saved.TryGetValue(key, out var content) ? new MemoryStream(content) : null);
+
     public Task DeleteAsync(string key, CancellationToken cancellationToken)
     {
         Saved.TryRemove(key, out _);

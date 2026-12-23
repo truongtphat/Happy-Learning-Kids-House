@@ -196,6 +196,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.ToTable("media_asset");
             entity.HasKey(asset => asset.Id);
             entity.Property(asset => asset.Kind).HasConversion<string>();
+            entity.Property(asset => asset.Name).HasMaxLength(MediaAsset.MaxNameLength);
             entity.HasOne<Voice>()
                 .WithMany()
                 .HasForeignKey(asset => asset.VoiceId)

@@ -7,12 +7,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Media;
 
-public sealed record MediaAssetResponse(Guid Id, string Kind, long Bytes, int? DurationMs, string R2Key);
+public sealed record MediaAssetResponse(
+    Guid Id,
+    string Kind,
+    long Bytes,
+    int? DurationMs,
+    string R2Key,
+    string? Name,
+    string? Locale);
 
 public static class MediaEndpoints
 {
     private const string UnsupportedMediaCode = "unsupported_media";
     private const string VoiceNotFoundCode = "voice_not_found";
+    private const string NotFoundCode = "not_found";
+    private const string PrivateCache = "private, max-age=3600";
     private const string FormFileName = "file";
 
     public static IEndpointRouteBuilder MapMediaEndpoints(this IEndpointRouteBuilder endpoints)
@@ -35,6 +44,12 @@ public static class MediaEndpoints
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
+        group.MapGet("/{mediaId:guid}/content", GetMediaContent)
+            .WithName("GetStaffMediaContent")
+            .Produces<Stream>(StatusCodes.Status200OK, "application/octet-stream")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         return endpoints;
     }
@@ -58,7 +73,7 @@ public static class MediaEndpoints
         }
 
         var form = await request.ReadFormAsync(cancellationToken);
-        var fields = new MediaUploadRequest(FormValue(form, "kind"), FormValue(form, "locale"), FormValue(form, "voiceId"));
+        var fields = new MediaUploadRequest(FormValue(form, "kind"), FormValue(form, "locale"), FormValue(form, "voiceId"), FormValue(form, "name")?.Trim());
         var file = form.Files.GetFile(FormFileName);
         var errors = MediaRequestValidator.ValidateUpload(fields, file is not null);
         if (errors.Count > 0 || file is null)
@@ -94,6 +109,7 @@ public static class MediaEndpoints
         {
             Id = assetId,
             R2Key = CreateStorageKey(kind, assetId, sniffed.Extension),
+            Name = string.IsNullOrEmpty(fields.Name) ? null : fields.Name,
             Kind = kind,
             Locale = fields.Locale,
             VoiceId = voiceId,
@@ -151,6 +167,26 @@ public static class MediaEndpoints
         return TypedResults.Ok(listed.Select(ToResponse).ToList());
     }
 
+    private static async Task<IResult> GetMediaContent(
+        Guid mediaId,
+        HttpResponse response,
+        DreamyLearnDbContext db,
+        IMediaStorage storage,
+        CancellationToken cancellationToken)
+    {
+        var asset = await db.MediaAssets.AsNoTracking().FirstOrDefaultAsync(candidate => candidate.Id == mediaId, cancellationToken);
+        var contentType = asset is null ? null : MediaSniffer.ContentTypeOf(asset.Kind, asset.R2Key);
+        var content = asset is null || contentType is null ? null : await storage.OpenReadAsync(asset.R2Key, cancellationToken);
+        if (content is null)
+        {
+            return Problem(StatusCodes.Status404NotFound, "Media not found.", NotFoundCode);
+        }
+
+        response.Headers.ContentDisposition = "inline";
+        response.Headers.CacheControl = PrivateCache;
+        return TypedResults.Stream(content, contentType);
+    }
+
     private static async Task<SniffedMedia?> SniffAsync(IFormFile file, CancellationToken cancellationToken)
     {
         await using var stream = file.OpenReadStream();
@@ -169,7 +205,7 @@ public static class MediaEndpoints
     }
 
     private static MediaAssetResponse ToResponse(MediaAsset asset) =>
-        new(asset.Id, MediaRequestValidator.ToWireName(asset.Kind), asset.Bytes, asset.DurationMs, asset.R2Key);
+        new(asset.Id, MediaRequestValidator.ToWireName(asset.Kind), asset.Bytes, asset.DurationMs, asset.R2Key, asset.Name, asset.Locale);
 
     private static ProblemHttpResult InvalidRequest(IReadOnlyList<string> errors) =>
         TypedResults.Problem(

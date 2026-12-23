@@ -2,11 +2,15 @@ export type { BottomBarProps, BottomBarTone } from './components/BottomBar/Botto
 export { BottomBar } from './components/BottomBar/BottomBar';
 export type { ButtonProps } from './components/Button/Button';
 export { Button } from './components/Button/Button';
+export { buttonClasses } from './components/Button/button-classes';
 export type { ChoiceTileProps, ChoiceTileState } from './components/ChoiceTile/ChoiceTile';
 export { ChoiceTile } from './components/ChoiceTile/ChoiceTile';
 export type { IconProps } from './components/Icon/Icon';
 export { Icon } from './components/Icon/Icon';
 export type { IconName } from './components/Icon/icon-paths';
+export type { ToolIconName } from './components/Icon/tool-icon-paths';
+export type { ToolIconProps } from './components/Icon/ToolIcon';
+export { ToolIcon } from './components/Icon/ToolIcon';
 export type { ProgressStepsProps } from './components/ProgressSteps/ProgressSteps';
 export { ProgressSteps } from './components/ProgressSteps/ProgressSteps';
 export type { ScreenFrameProps } from './components/ScreenFrame/ScreenFrame';

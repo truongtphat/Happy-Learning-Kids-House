@@ -32,9 +32,10 @@ related:
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
-| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 cards are next |
+| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 built 2026-12-23 on `milestone/m10`, waits for the user's try-out and merge |
 
 ## Next steps (in order)
+0. **User:** try the Studio on a computer ([M10-09](tasks/m10/m10-09-milestone-review.md)) and merge the M10 pull request.
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
 2. **User:** send the lawyer brief.
 3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
@@ -47,6 +48,9 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M10 built): the Studio has its new look, one activity at a time, plain checks and a live preview; gate M10-TA passes completely and the security review has no open finding above low. **For the deployment (M3-11): build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN`, and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`.** Without them the security headers block the API and the preview. Waiting for the user: try-out and merge (M10-09).
+- 2026-12-23 (M10 approved): the user approved the M10 plan and its new Vietnamese texts. M10-01 and M10-02 are started.
+- 2026-12-23 (M10 planned): M9 is merged (PR #35). All M10 cards are on `milestone/m10`.
 - 2026-12-23 (M9 closed): the user approved M9 and the Studio preview (choice 5); PR #35 goes to `main`. Next for the agent: write the M10 cards on `milestone/m10` and get them approved.
 - 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts and merge.
 - 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.
@@ -58,7 +62,7 @@ related:
 - 2026-12-22 (M9 started): M8 is merged (PR #34). M9-01 (welcome) is built on `milestone/m9`; next M9-02 (map), then M9-05 and M9-06.
 - 2026-12-22 (M8 review, agent part): README lesson recording, a fix for uneven answer sizes, a safer `cleanup.py` and all M9 cards are done ([M8-09](tasks/m8/m8-09-milestone-review.md)). The user approved the texts and the M9 plan.
 - 2026-12-22 (M8 built): the new lesson screen, five activities and lesson end are done; M8-TA and M8-08 passed (reports in the cards). In lesson content, a space inside a `symbol` now starts a new line of the group.
-- 2026-12-22 (redesign): the user approved the [prototype](../02-brand/redesign-prototype/index.html) and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.
+- 2026-12-22 (redesign): the user approved the prototype and rule changes 1–4. M8 cards are written, M9 and M10 are planned as rows. The guidelines already describe the new design, so the current screens differ from them until M8 and M9 are built. Sticker art (M6-14) is dropped.
 - 2026-12-22 (map stars, renewal): choosing a child now starts a sync at once (before, nothing did), the map and islands refresh when it brings progress, and a PIN renewal made during a running sync is sent right after it. M7-01: the plan was already approved; its Vietnamese parent form is now drafted.
 - 2026-12-22 (child-access test): `e2e-stack/child-access.spec.ts` sometimes failed because it left the page before the app had saved the sync reply; it now waits for the save.
 - 2026-12-22 (Gemini art tool): `gemini-art` was run against the live site and fixed on `fix/gemini-art` (sign-in check, upload item, stuck tabs, reading the picture, `--out`). `--attach` now uses the Chrome that is already open. Proven live in one uninterrupted run (`ear`, review folder only). The prompt now says the attached picture is a style reference only; the art clean-up also removes specks, copes with an uneven white background and no longer crops tall or wide pictures. Sending the same prompt and reference twice returned an identical picture once (cause unconfirmed): change the prompt to get a new one. The `question` picture was replaced with the result. Still open: check Google's terms before relying on it for published art.

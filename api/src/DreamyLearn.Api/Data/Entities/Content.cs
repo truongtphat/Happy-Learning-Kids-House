@@ -48,8 +48,11 @@ public sealed class LessonVersion
 
 public sealed class MediaAsset
 {
+    public const int MaxNameLength = 80;
+
     public required Guid Id { get; set; }
     public required string R2Key { get; set; }
+    public string? Name { get; set; }
     public required MediaKind Kind { get; set; }
     public string? Locale { get; set; }
     public Guid? VoiceId { get; set; }

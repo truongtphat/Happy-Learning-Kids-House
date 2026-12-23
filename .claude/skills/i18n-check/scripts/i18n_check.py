@@ -1,9 +1,9 @@
-"""Compare EN/VI locale keys and list keys the kids app never references. Prints only problems."""
+"""Compare EN/VI locale keys and list keys an app never references (kids and Studio). Prints only problems."""
 import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-APP = ROOT / "apps" / "kids"
+APPS = ("kids", "admin")
 PLURAL = re.compile(r"_(zero|one|two|few|many|other)$")
 
 
@@ -16,17 +16,18 @@ def flatten(node, prefix=""):
             yield PLURAL.sub("", path)
 
 
-def keys(lang):
-    data = json.loads((APP / "src" / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
+def keys(app, lang):
+    data = json.loads((app / "src" / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
     return set(flatten(data))
 
 
-def main():
-    en, vi = keys("en"), keys("vi")
+def check(name):
+    app = ROOT / "apps" / name
+    en, vi = keys(app, "en"), keys(app, "vi")
     problems = [f"missing in vi: {k}" for k in sorted(en - vi)] + [f"missing in en: {k}" for k in sorted(vi - en)]
     source = "\n".join(
         p.read_text(encoding="utf-8")
-        for p in (APP / "src").rglob("*")
+        for p in (app / "src").rglob("*")
         if p.suffix in {".ts", ".tsx"} and ".test." not in p.name
     )
     for key in sorted(en):
@@ -37,11 +38,11 @@ def main():
         if not used:
             problems.append(f"possibly unused: {key}")
     if problems:
-        print("\n".join(problems))
+        print("\n".join(f"{name}: {problem}" for problem in problems))
         return 1
-    print(f"OK: {len(en)} keys, EN and VI match, all referenced")
+    print(f"{name} OK: {len(en)} keys, EN and VI match, all referenced")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(max([check(app) for app in APPS]))

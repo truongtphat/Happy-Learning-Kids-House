@@ -547,6 +547,11 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("locale");
 
+                    b.Property<string>("Name")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
                     b.Property<string>("R2Key")
                         .IsRequired()
                         .HasColumnType("text")

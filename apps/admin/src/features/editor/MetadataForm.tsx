@@ -2,6 +2,7 @@ import type { CurriculumTag } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
+import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import {
   type LessonDraft,
   setCurriculumTags,
@@ -42,24 +43,26 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
 
   return (
     <section aria-labelledby="editor-metadata-heading" className="flex flex-col gap-4">
-      <h2 id="editor-metadata-heading" className="font-heading text-2xl">
+      <h2 id="editor-metadata-heading" className="font-heading text-xl font-semibold">
         {t('editor.metadata.title')}
       </h2>
 
       <LocalizedTextField
+        field="objective"
         label={t('editor.fields.objective')}
         value={draft.objective}
         readOnly={readOnly}
         onChange={(objective) => onChange(setObjective(draft, objective))}
       />
 
-      <label className="flex flex-col gap-1 text-base">
+      <label className="flex max-w-40 flex-col gap-1">
         {t('editor.fields.minutes')}
         <input
           type="number"
           min={1}
           max={15}
-          className="max-w-40 rounded-md border border-border p-2 text-base"
+          data-field="estimatedMinutes"
+          className={INPUT_CLASSES}
           value={draft.estimatedMinutes ?? ''}
           disabled={readOnly}
           onChange={(event) =>
@@ -71,10 +74,10 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
       </label>
 
       <div className="flex flex-wrap gap-4">
-        <label className="flex flex-col gap-1 text-base">
+        <label className="flex max-w-40 flex-col gap-1">
           {t('editor.fields.stars')}
           <select
-            className="rounded-md border border-border p-2 text-base"
+            className={INPUT_CLASSES}
             value={draft.rewards?.stars ?? 1}
             disabled={readOnly}
             onChange={(event) => onChange(setRewards(draft, { stars: Number(event.target.value) }))}
@@ -86,12 +89,12 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-base">
+        <label className="flex max-w-40 flex-col gap-1">
           {t('editor.fields.xp')}
           <input
             type="number"
             min={0}
-            className="max-w-40 rounded-md border border-border p-2 text-base"
+            className={INPUT_CLASSES}
             value={draft.rewards?.xp ?? 0}
             disabled={readOnly}
             onChange={(event) => onChange(setRewards(draft, { xp: Number(event.target.value) }))}
@@ -100,13 +103,13 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
       </div>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="text-base font-semibold">{t('editor.fields.curriculum')}</legend>
+        <legend className="font-bold">{t('editor.fields.curriculum')}</legend>
         {curriculum.map((tag, index) => (
           <div key={index} className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 text-base">
+            <label className="flex flex-1 basis-48 flex-col gap-1">
               {t('editor.fields.framework')}
               <select
-                className="rounded-md border border-border p-2 text-base"
+                className={INPUT_CLASSES}
                 value={tag.framework}
                 disabled={readOnly}
                 onChange={(event) =>
@@ -122,18 +125,19 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
                 ))}
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-base">
+            <label className="flex flex-1 basis-48 flex-col gap-1">
               {t('editor.fields.code')}
               <input
                 type="text"
-                className="rounded-md border border-border p-2 text-base"
+                data-field={`curriculum.${index}.code`}
+                className={INPUT_CLASSES}
                 value={tag.code}
                 disabled={readOnly}
                 onChange={(event) => updateTag(index, { code: event.target.value })}
               />
             </label>
             {readOnly ? null : (
-              <Button variant="ghost" onClick={() => removeTag(index)}>
+              <Button size="compact" variant="ghost" onClick={() => removeTag(index)}>
                 {t('editor.fields.removeTag')}
               </Button>
             )}
@@ -142,6 +146,7 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
         {readOnly ? null : (
           <div>
             <Button
+              size="compact"
               variant="secondary"
               onClick={() =>
                 onChange(

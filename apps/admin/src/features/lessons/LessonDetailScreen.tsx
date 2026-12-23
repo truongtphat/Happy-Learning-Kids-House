@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
+import { Notice } from '../../shared/ui/Notice';
 import { useSession } from '../session/session';
 import { canCreateDraft } from './lesson-actions';
 import { useLesson } from './lesson-hooks';
@@ -21,12 +22,7 @@ export function LessonDetailScreen() {
   const [creating, setCreating] = useState(false);
 
   if (state.status === 'loading') return <p role="status">{t('lessons.loading')}</p>;
-  if (state.status === 'failed')
-    return (
-      <p role="alert" className="text-retry">
-        {t(state.errorKey)}
-      </p>
-    );
+  if (state.status === 'failed') return <Notice tone="error">{t(state.errorKey)}</Notice>;
 
   const lesson = state.data;
 
@@ -40,26 +36,24 @@ export function LessonDetailScreen() {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <Link className="underline" to="/lessons">
+    <section className="mx-auto flex max-w-6xl flex-col items-start gap-4">
+      <Link className="inline-flex min-h-11 items-center underline" to="/lessons">
         {t('lessons.backToList')}
       </Link>
-      <h1 className="font-heading text-3xl">{pickTitle(lesson.title, i18n.language)}</h1>
+      <h1 className="font-heading text-2xl font-semibold">
+        {pickTitle(lesson.title, i18n.language)}
+      </h1>
       <p className="text-ink-soft">
         {t('lessons.publishedVersion')}:{' '}
         {lesson.currentPublishedVersion ?? t('lessons.notPublished')}
       </p>
 
       {canCreateDraft(role) ? (
-        <Button onClick={() => void startDraft()} disabled={creating}>
+        <Button size="compact" onClick={() => void startDraft()} disabled={creating}>
           {t('lessons.newDraft')}
         </Button>
       ) : null}
-      {errorKey ? (
-        <p role="alert" className="text-retry">
-          {t(errorKey)}
-        </p>
-      ) : null}
+      {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
 
       {lesson.versions.length === 0 ? (
         <p className="text-ink-soft">{t('lessons.noVersions')}</p>
@@ -67,7 +61,10 @@ export function LessonDetailScreen() {
         <ul className="flex flex-col gap-3">
           {lesson.versions.map((version) => (
             <li key={version.version} className="flex flex-wrap items-center gap-4">
-              <Link className="underline" to={`/lessons/${lessonId}/versions/${version.version}`}>
+              <Link
+                className="inline-flex min-h-11 items-center underline"
+                to={`/lessons/${lessonId}/versions/${version.version}`}
+              >
                 {t('lessons.versionLabel', { version: version.version })}
               </Link>
               <StatusBadge status={version.status} />

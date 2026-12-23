@@ -13,6 +13,7 @@ vi.mock('./media-api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./media-api')>()),
   listMedia: vi.fn(),
   uploadMedia: vi.fn(),
+  getMediaFile: vi.fn(() => new Promise(() => undefined)),
 }));
 
 describe('MediaLibraryScreen', () => {
@@ -43,6 +44,49 @@ describe('MediaLibraryScreen', () => {
     await waitFor(() =>
       expect(listMedia).toHaveBeenLastCalledWith({ kind: undefined, locale: 'vi' }),
     );
+  });
+
+  it('shows pictures and sounds by name and searches without accents', async () => {
+    const asset = { bytes: 2048, durationMs: null };
+    vi.mocked(listMedia).mockResolvedValue({
+      ok: true,
+      data: [
+        {
+          ...asset,
+          id: '1',
+          kind: 'image',
+          r2Key: 'media/image/1.png',
+          name: 'Quả táo',
+          locale: null,
+        },
+        {
+          ...asset,
+          id: '2',
+          kind: 'image',
+          r2Key: 'media/image/cat.webp',
+          name: null,
+          locale: null,
+        },
+        {
+          ...asset,
+          id: '3',
+          kind: 'audio',
+          r2Key: 'media/audio/3.mp3',
+          name: 'Hello',
+          locale: 'en',
+        },
+      ],
+    });
+    render(<MediaLibraryScreen />);
+
+    expect(await screen.findByText('Quả táo')).toBeInTheDocument();
+    expect(screen.getByText('cat.webp')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Listen: Hello' })).toBeInTheDocument();
+
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a picture' }), 'qua tao');
+    expect(screen.getByText('Quả táo')).toBeInTheDocument();
+    expect(screen.queryByText('cat.webp')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hello')).not.toBeInTheDocument();
   });
 
   it('shows the empty state when there is no media', async () => {

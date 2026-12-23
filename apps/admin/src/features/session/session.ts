@@ -43,11 +43,16 @@ function signOutLocally() {
   setState({ status: 'signedOut' });
 }
 
+// A lost connection says nothing about the session, and signing out would drop unsaved edits.
+function keepsSession(response: Response | undefined): boolean {
+  return state.status === 'signedIn' && response?.status === 0;
+}
+
 // The server is the authority on roles; the client only shows what /staff/me reports.
 async function loadRole(): Promise<SessionResult> {
   const { data, error, response } = await getApiClient().GET('/staff/me');
   if (!data) {
-    signOutLocally();
+    if (!keepsSession(response)) signOutLocally();
     return failure(response?.status ?? 0, error);
   }
   setState({ status: 'signedIn', role: data.role });
@@ -72,8 +77,11 @@ export async function logout(): Promise<void> {
 }
 
 async function refreshSession(): Promise<void> {
-  const { data } = await getApiClient().POST('/staff/refresh');
-  if (!data) return signOutLocally();
+  const { data, response } = await getApiClient().POST('/staff/refresh');
+  if (!data) {
+    if (!keepsSession(response)) signOutLocally();
+    return;
+  }
   setAccessToken(data.accessToken);
   await loadRole();
 }
