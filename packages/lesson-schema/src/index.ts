@@ -59,12 +59,31 @@ export {
   type PackManifest,
   packManifestSchema,
 } from './pack-manifest';
+export {
+  BACKPACK_COLORS,
+  type Cheer,
+  CHEER_KINDS,
+  FRIEND_MOVES,
+  HEAD_ITEMS,
+  MAX_FRIENDS,
+  type Outfit,
+  SCARF_COLORS,
+  type Scene,
+  type SceneFriend,
+  sceneImages,
+  type ScenePlace,
+  type SceneRef,
+  sceneRefSchema,
+  sceneSchema,
+} from './scene';
+export { sceneForLesson } from './scene-for-lesson';
 export { packBytes, type PickVoice, selectPackFiles } from './select-pack-files';
 export {
   validateCatalog,
   type Validated,
   validateLessonPack,
   validateManifest,
+  validateScene,
   type ValidationResult,
 } from './validate';
 export { type Voice, voiceSchema } from './voice';

@@ -98,6 +98,20 @@ describe('catalog', () => {
     expect(result.ok === false && result.errors.join('\n')).toContain('duplicate lesson');
   });
 
+  it('accepts scenes on an island and on a lesson', () => {
+    const catalog = buildCatalog();
+    catalog.islands[0]!.scene = { sceneId: 'forest', version: 1 };
+    catalog.islands[0]!.levels[0]!.lessons[0]!.scene = { sceneId: 'farm', version: 2 };
+    expect(validateCatalog(catalog)).toEqual({ ok: true, value: catalog });
+  });
+
+  it('refuses a lesson named like a folder of the packs', () => {
+    const catalog = buildCatalog();
+    catalog.islands[0]!.levels[0]!.lessons[0]!.lessonId = 'scenes';
+    const result = validateCatalog(catalog);
+    expect(result.ok === false && result.errors.join('\n')).toContain('reserved name');
+  });
+
   it('coming-soon islands may be empty', () => {
     const science = buildCatalog().islands.find((island) => island.id === 'science');
     expect(science?.levels).toEqual([]);

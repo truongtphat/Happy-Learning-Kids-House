@@ -6,7 +6,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./testing": "./src/testing/build-lesson-pack.ts",
-    "./lesson-pack.schema.json": "./dist/lesson-pack.schema.json"
+    "./testing/scene": "./src/testing/build-scene.ts",
+    "./lesson-pack.schema.json": "./dist/lesson-pack.schema.json",
+    "./scene.schema.json": "./dist/scene.schema.json"
   },
   "scripts": {
     "build": "tsx scripts/emit-json-schema.ts",

@@ -9,6 +9,7 @@ import { tapChoiceSchema } from './activities/tap-choice';
 import { contentLanguageSchema } from './content-language';
 import { curriculumTagSchema } from './curriculum';
 import { localizedTextSchema } from './localized-text';
+import { lessonIdSchema } from './reserved-ids';
 
 export const activitySchema = z.discriminatedUnion('type', [
   listenAndPickSchema,
@@ -27,7 +28,7 @@ export type IslandId = z.infer<typeof islandIdSchema>;
 export const lessonPackSchema = z
   .object({
     schemaVersion: z.literal(1),
-    lessonId: z.string().min(1),
+    lessonId: lessonIdSchema,
     island: islandIdSchema,
     level: z.number().int().min(1),
     contentLanguage: contentLanguageSchema.optional(),

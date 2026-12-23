@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-03 Scene format in the lesson schema"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md
@@ -83,3 +83,4 @@ export function sceneForLesson(catalog: Catalog, lessonId: string): SceneRef | u
 `pnpm lint`, `pnpm format:check`, `pnpm typecheck` → exit 0.
 
 ## Report
+Built 2026-12-23. 75 tests of the package pass. `sceneImages(scene)` was added: it lists every picture once, for M13-05. Reserved names sit in `src/reserved-ids.ts` and hold for lesson ids too. The JSON Schema of lessons did not get stricter or looser.
