@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-09 Milestone review"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -30,7 +30,7 @@ Close M12.
 
 ## Report
 
-Agent part done 2026-12-23. Open: step 1 and the pull request.
+Done 2026-12-23. The user was shown the new texts, had no changes and asked for the merge (PR #51). Whether they tried the path themselves was not reported.
 
 - README: new recording `learning-path.gif` (373 KB), new dashboard picture, highlights updated.
 - Pilot plan: question 10 in both languages; the Vietnamese form is still to be reviewed by the user.
