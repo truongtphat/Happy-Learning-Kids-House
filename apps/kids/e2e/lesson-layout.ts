@@ -8,12 +8,15 @@ const SCREENS = [
   { width: 1366, height: 768 },
 ];
 const MIN_TARGET_PX = 56;
+// Devices draw the same font slightly wider or narrower; a word that only just fits must fail here.
+const WIDER_FONT_SPACING = '0.02em';
 
 /** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
 export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {
   await expect(page.locator('[data-activity-area] button').first()).toBeVisible();
   const original = page.viewportSize();
   const problems: string[] = [];
+  await setLetterSpacing(page, WIDER_FONT_SPACING);
   for (const screen of SCREENS) {
     await page.setViewportSize(screen);
     const found = await page.evaluate(findLayoutProblems, MIN_TARGET_PX);
@@ -21,8 +24,15 @@ export async function expectFitsEveryScreen(page: Page, where: string): Promise<
       ...found.map((problem) => `${where} ${screen.width}x${screen.height}: ${problem}`),
     );
   }
+  await setLetterSpacing(page, '');
   if (original) await page.setViewportSize(original);
   expect(problems).toEqual([]);
+}
+
+async function setLetterSpacing(page: Page, spacing: string): Promise<void> {
+  await page.evaluate((value) => {
+    document.body.style.letterSpacing = value;
+  }, spacing);
 }
 
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
