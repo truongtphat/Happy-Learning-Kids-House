@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M13-10 Milestone review"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 related:
   - 08-delivery/m13-plan.md
   - 08-delivery/roadmap-tasks.md

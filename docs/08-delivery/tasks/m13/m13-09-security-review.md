@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-09 Security review"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m13-plan.md

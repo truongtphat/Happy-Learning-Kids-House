@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M13-TA Gate: scenes and Nunu in lessons"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 related:
   - 08-delivery/m13-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -40,3 +40,24 @@ Prove that every lesson still works and fits, now with a scene.
 | 8 | `ux-review` skill on lessons with both scenes, EN and VI | checklist clean |
 
 ## Report
+**All pass on 2026-12-24, on the final code.**
+
+| # | Result |
+|---|---|
+| 1 | Kids 572, content 393, Studio 210, schema 75, ui 49, image pipeline 17, landing 5, client 4: all pass |
+| 2 | 83 lessons and 2 scenes valid |
+| 3 | 136.4 of 150 KB |
+| 4 | 333 pass, 0 fail. 414 skipped by design: those tests run once, on the desktop project, and world and lesson layout check every size themselves |
+| 5 | First visit 2.3–2.8 s, repeat visit under 0.1 s, a lesson with a scene on 3G under 1 s |
+| 6 | Longest task 58–75 ms in both scenes (10 more runs: at most 96 ms) |
+| 7 | Kids 14 of 14 (computer and phone), Studio 6 of 6 (accessibility runs once by design) |
+| 8 | Both scenes, EN and VI, four sizes: no text under 20 px, no small target, nothing cut off |
+
+**Found by the gate and fixed**
+- Long words broke over two lines; Nunu was only 69 px high on the smallest phone.
+- The celebration held up the answer on slow devices; it now starts one frame later.
+- The scarf changed color while the child was thinking, because the clothes arrived in steps. Nunu now appears once dressed.
+- A hill in the sea was cut off straight, visible on phones.
+- Tests that failed by chance or by time of day: break reminder (every evening from 23:45), child access, celebration.
+
+**Known, not new:** on a phone held sideways some activities still scroll (27 of 68 looked at, 33 before M13).
