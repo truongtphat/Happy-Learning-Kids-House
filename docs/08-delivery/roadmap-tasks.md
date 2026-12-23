@@ -243,13 +243,18 @@ All cards are written and approved by the user (2026-12-22); building starts aft
 | M9-08 | Milestone review, then plan M10 | 6 | M9-07 | M | [card](tasks/m9/m9-08-milestone-review.md) |
 
 ## M10: Redesign: Studio
-The editor may show the kids app's `/preview` page, for the Studio's address only ([choice 5](../02-brand/redesign-plan.md#4-rule-changes), approved 2026-12-23). Cards are written at the M9 milestone review.
+**Waits for the user's approval; no card starts before it.** The editor may show the kids app's `/preview` page, for the Studio's address only ([choice 5](../02-brand/redesign-plan.md#4-rule-changes)). M10-06 and M10-07 were added while planning: the API could not send stored pictures back, and the live preview needs its own security work. Out of scope: AI drafts and speech with a real provider, R2 storage, new activity types.
 
-| ID | Task | W | Depends on | Model |
-|---|---|---|---|---|
-| M10-01 | API: island and level names in the staff lesson list; new `api-client` | 1 | M9-08 | M |
-| M10-02 | Studio frame: side menu, icons, compact components, fonts | 1 | M9-08 | M |
-| M10-03 | Home and lesson list | 2 | M10-01, M10-02 | M |
-| M10-04 | Editor: activity list, one activity at a time, checks, live preview | 3 | M10-03 | M |
-| M10-05 | Media library and voices | 3 | M10-02 | M |
-| M10-TA | Gate, then security review and milestone review | 4 | M10-03…M10-05 | M |
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M10-01 | API: names and author in the staff lesson list | 1 | M9-08 | M | [card](tasks/m10/m10-01-lesson-list-api.md) |
+| M10-02 | Studio frame, small components and all new texts | 1 | M9-08 | M | [card](tasks/m10/m10-02-studio-frame.md) |
+| M10-03 | Home and lesson list | 2 | M10-01, M10-02 | M | [card](tasks/m10/m10-03-home-and-lessons.md) |
+| M10-06 | API: pictures have names and can be read | 2 | M10-01 | M | [card](tasks/m10/m10-06-media-files-api.md) |
+| M10-04 | Editor: one activity at a time | 3 | M10-03 | M | [card](tasks/m10/m10-04-editor.md) |
+| M10-05 | Media library and voices | 3 | M10-02, M10-06 | M | [card](tasks/m10/m10-05-media-and-voices.md) |
+| M10-07 | Live preview inside the editor | 4 | M10-04, M10-05 | M | [card](tasks/m10/m10-07-live-preview.md) |
+| M10-TA | Gate: Studio | 5 | M10-03…M10-07 | M | [card](tasks/m10/m10-ta-studio-tests.md) |
+| M10-08 | Security review | 6 | M10-TA | M | [card](tasks/m10/m10-08-security-review.md) |
+| M10-09 | Milestone review: redesign finished | 7 | M10-08 | M | [card](tasks/m10/m10-09-milestone-review.md) |
+

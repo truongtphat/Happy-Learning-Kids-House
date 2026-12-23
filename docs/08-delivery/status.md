@@ -32,7 +32,7 @@ related:
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
-| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 cards are next |
+| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 cards are written and wait for approval |
 
 ## Next steps (in order)
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
@@ -41,12 +41,14 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- **M10 plan and its new Vietnamese texts:** approve the [cards](roadmap-tasks.md#m10-redesign-studio) before building starts.
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M10 planned): M9 is merged (PR #35). All M10 cards are on `milestone/m10` and wait for approval; `tasks.py ready` lists M10-01 and M10-02, but do not start them before it.
 - 2026-12-23 (M9 closed): the user approved M9 and the Studio preview (choice 5); PR #35 goes to `main`. Next for the agent: write the M10 cards on `milestone/m10` and get them approved.
 - 2026-12-23 (M9-08, open): README recordings, cleanup and the pull request for M9 are ready. Waiting for the user: try the new screens on a real device, approve the texts and merge.
 - 2026-12-23 (M9-TA, M9-07): the gate passes completely, also against the real API, and the security review has no findings. Next M9-08: README recordings, then the user tries the new screens on a real device.

@@ -82,7 +82,7 @@ M8 comes first because children spend most of their time in lessons, and the cut
 ## 6. Technical notes
 - **Kids JS budget:** 150 KB; the last recorded size is 130 KB. The design needs no new library. Each Nunu pose is about 30 KB and must be cached for offline use.
 - **First load:** on simulated 3G it already takes 2.7–3.0 s of the allowed 3 s. The new welcome screen must show its text and Start button first and load the map picture and Nunu after that.
-- **API:** the staff lesson list returns only the level's internal id, so the Studio needs the island and level names added to it, then a new `packages/api-client`.
+- **API:** the staff lesson list returns only the level's internal id, so the Studio needs the island and level names added to it, then a new `packages/api-client`. It also cannot send stored pictures back or name them (M10-06).
 - **Live preview:** the Studio already previews lessons through the kids app's `/preview` page. Show that page inside the editor instead of copying the player. Today `apps/kids/public/_headers` blocks this (`frame-ancestors 'none'`), so `/preview` alone would have to allow the Studio's address.
 - **Tap to count** is new behavior in the counting activity, not a new activity type.
 - **Existing tests** that look for today's layout will need updating with each phase, not weakening.
