@@ -17,14 +17,36 @@ const POSES = {
   stand: { width: 278, height: 480, eyes: { x: 138, y: 142, tilt: 0, distance: 112 } },
 } as const satisfies Record<string, NunuPoseInfo>;
 
-export type NunuPose = keyof typeof POSES;
-export const NUNU_POSES: Readonly<Record<NunuPose, NunuPoseInfo>> = POSES;
+export type DrawnPose = keyof typeof POSES;
+export const NUNU_POSES: Readonly<Record<DrawnPose, NunuPoseInfo>> = POSES;
 
-export function poseUrl(pose: NunuPose): string {
+/** Poses whose picture may still be missing, and what Nunu does until then. Add it to POSES once drawn. */
+const FALLBACKS = {
+  listen: 'think',
+  look: 'think',
+  count: 'think',
+  carry: 'think',
+  arrange: 'think',
+  jump: 'clap',
+  dance: 'clap',
+  proud: 'clap',
+  heart: 'thumb',
+  idea: 'thumb',
+} as const satisfies Record<string, DrawnPose>;
+
+export type NunuPose = DrawnPose | keyof typeof FALLBACKS;
+
+export const isDrawn = (pose: NunuPose): pose is DrawnPose => pose in POSES;
+
+export function drawnPose(pose: NunuPose): DrawnPose {
+  return isDrawn(pose) ? pose : FALLBACKS[pose];
+}
+
+export function poseUrl(pose: DrawnPose): string {
   return `/art/nunu/${pose}-v1.webp`;
 }
 
-/** Fetches poses ahead, so Nunu can react at once and also offline. */
-export function preloadNunu(poses: readonly NunuPose[]): void {
-  for (const pose of poses) new Image().src = poseUrl(pose);
+/** Fetches pictures ahead, so Nunu can react at once and also offline. */
+export function preloadPictures(urls: readonly string[]): void {
+  for (const url of urls) new Image().src = url;
 }

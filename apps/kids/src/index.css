@@ -46,3 +46,189 @@
 @utility animate-star-pop {
   animation: star-pop 400ms ease-out both;
 }
+
+/* A lesson in its scene. Wide: Nunu beside the card. Otherwise: the card on top, Nunu below it. */
+@custom-variant nunu-beside {
+  @media (min-width: 1024px), (min-width: 40rem) and (max-height: 30rem) {
+    @slot;
+  }
+}
+/* Phones held sideways: every pixel of height goes to the card. */
+@custom-variant sideways-phone (@media (min-width: 40rem) and (max-height: 30rem));
+
+@utility scene-play-area {
+  container-type: size;
+  --nunu-beside: 0;
+  --nunu-max: 200px;
+  @variant sm {
+    --nunu-max: 340px;
+  }
+  @variant nunu-beside {
+    --nunu-beside: 1;
+  }
+}
+@utility scene-card {
+  position: absolute;
+  inset: 0 0.625rem var(--nunu-strip, 9rem);
+  @variant nunu-beside {
+    inset: 0.25rem 7cqw 0.75rem 39cqw;
+    max-width: 820px;
+    transform: translateY(var(--card-shift, 0));
+  }
+  @variant sideways-phone {
+    inset: 0 1.5cqw 0.25rem 17cqw;
+    max-width: none;
+  }
+}
+@utility scene-nunu {
+  position: absolute;
+  bottom: 4%;
+  left: 1rem;
+  height: min(var(--nunu-room, 9rem) - 4cqh - 0.5rem, var(--nunu-max));
+  aspect-ratio: 316 / 480;
+  @variant nunu-beside {
+    bottom: 7%;
+    left: 9cqw;
+    height: min(87cqh, 33cqw);
+  }
+  @variant sideways-phone {
+    left: 1.5cqw;
+    height: min(70cqh, 21cqw);
+  }
+}
+@utility scene-friend {
+  pointer-events: none;
+  position: absolute;
+  bottom: var(--phone-bottom);
+  left: var(--phone-x);
+  width: var(--phone-width);
+  @variant nunu-beside {
+    bottom: var(--wide-bottom);
+    left: var(--wide-x);
+    width: var(--wide-width);
+  }
+}
+@utility scene-friend-wide-only {
+  display: none;
+  @variant nunu-beside {
+    display: block;
+  }
+}
+
+/* After a right answer, about 4 s. Only position, rotation and opacity move. */
+@keyframes scene-jump {
+  15% {
+    transform: scale(1.05, 0.93);
+  }
+  50% {
+    transform: translateY(-15%) scale(0.98, 1.03) rotate(-3deg);
+  }
+  85% {
+    transform: scale(1.04, 0.95);
+  }
+}
+@keyframes friend-hop {
+  10% {
+    transform: translate(-15%, -60%);
+  }
+  20% {
+    transform: translate(-30%, 0);
+  }
+  30% {
+    transform: translate(-45%, -70%);
+  }
+  40% {
+    transform: translate(-60%, 0);
+  }
+  60% {
+    transform: translate(-20%, -190%) rotate(-12deg);
+  }
+  80% {
+    transform: translate(10%, -120%) rotate(8deg);
+  }
+}
+@keyframes friend-swim {
+  25% {
+    transform: translate(-90%, -50%) rotate(-10deg);
+  }
+  50% {
+    transform: translate(20%, 70%) rotate(12deg);
+  }
+  75% {
+    transform: translate(70%, -60%) rotate(-12deg);
+  }
+}
+@keyframes friend-crawl {
+  50% {
+    transform: translate(330%, -40%) rotate(10deg);
+  }
+}
+@keyframes cheer-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10cqh);
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(5cqw, 36cqh) rotate(170deg);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-2cqw, 84cqh) rotate(330deg);
+  }
+}
+@keyframes cheer-rise {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2cqw, -78cqh);
+  }
+}
+@keyframes cheer-cross {
+  0% {
+    opacity: 1;
+    transform: translateX(-20cqw);
+  }
+  50% {
+    transform: translate(50cqw, -5cqh);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(115cqw, 2cqh);
+  }
+}
+@utility animate-scene-jump {
+  animation: scene-jump 800ms ease-in-out 4;
+}
+@utility animate-friend-hop {
+  animation: friend-hop 4s ease-in-out;
+}
+@utility animate-friend-swim {
+  animation: friend-swim 4s ease-in-out;
+}
+@utility animate-friend-crawl {
+  animation: friend-crawl 4s ease-in-out;
+}
+@utility animate-cheer-fall {
+  animation: cheer-fall 3s ease-in both;
+}
+@utility animate-cheer-rise {
+  animation: cheer-rise 2.6s ease-out both;
+}
+@utility animate-cheer-cross {
+  animation: cheer-cross 3.2s ease-in-out both;
+}

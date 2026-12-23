@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-06 The scene on the lesson screen"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md
@@ -85,3 +85,10 @@ export function useCelebration(isCorrect: boolean, activityId: string): boolean 
 As M13-03, plus `pnpm --filter kids build` and `size` → ≤ 150 KB. `ux-review` skill at 375, 820, 1366 px and a phone held sideways.
 
 ## Report
+Built 2026-12-23. First-screen code 136.35 KB (+0.36 KB).
+
+- **Layout:** `use-scene-layout.ts` measures the lesson before the first paint: the card takes the height it needs, Nunu gets the rest, and a friend the card would cover is hidden.
+- **Changed from the start values:** Nunu may be 340 px high on an upright tablet (200 px looked tiny beside the friends). On a phone held sideways Nunu is smaller and the card wider.
+- The shadow stays on the ground while Nunu jumps.
+- **Known limit, not new:** long activities scroll on a phone held sideways. In a sample of 68 activities the plain screen scrolled in 33 and the scene in 27.
+- The user check "lively enough without swaying plants?" moves to the demos of M13-10, because the user asked not to be stopped for small points.

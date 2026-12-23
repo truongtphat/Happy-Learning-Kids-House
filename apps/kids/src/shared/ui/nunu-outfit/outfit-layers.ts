@@ -1,6 +1,6 @@
 import type { Outfit } from '@dreamylearn/lesson-schema';
 
-import { type NunuPose, poseUrl } from '../nunu';
+import { type DrawnPose, poseUrl } from '../nunu';
 
 /** null: the color of the picture itself, so nothing is drawn over it. */
 const SCARF_TINTS: Record<Outfit['scarf'], string | null> = {
@@ -20,7 +20,7 @@ const BACKPACK_TINTS: Record<Outfit['backpack'], string | null> = {
 
 export type OutfitLayer = { url: string; color: string };
 
-export function outfitLayers(pose: NunuPose, outfit: Outfit): OutfitLayer[] {
+export function outfitLayers(pose: DrawnPose, outfit: Outfit): OutfitLayer[] {
   const parts = [
     { name: 'scarf', color: SCARF_TINTS[outfit.scarf] },
     { name: 'backpack', color: BACKPACK_TINTS[outfit.backpack] },
@@ -31,6 +31,6 @@ export function outfitLayers(pose: NunuPose, outfit: Outfit): OutfitLayer[] {
 }
 
 /** Everything a dressed pose downloads. */
-export function dressedPoseUrls(pose: NunuPose, outfit: Outfit): string[] {
+export function dressedPoseUrls(pose: DrawnPose, outfit: Outfit): string[] {
   return [poseUrl(pose), ...outfitLayers(pose, outfit).map(({ url }) => url)];
 }

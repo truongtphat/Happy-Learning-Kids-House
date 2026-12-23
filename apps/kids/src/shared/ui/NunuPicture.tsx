@@ -1,10 +1,10 @@
 import type { Outfit } from '@dreamylearn/lesson-schema';
 import { lazy, Suspense } from 'react';
 
-import { NUNU_POSES, type NunuPose, poseUrl } from './nunu';
+import { type DrawnPose, NUNU_POSES, poseUrl } from './nunu';
 
 export type NunuPictureProps = {
-  pose: NunuPose;
+  pose: DrawnPose;
   /** '' when a text next to it already says the same. */
   label: string;
   /** Scarf and backpack colors and a head item; only for poses that can wear one. */

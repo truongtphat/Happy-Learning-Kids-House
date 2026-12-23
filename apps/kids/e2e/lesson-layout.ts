@@ -46,6 +46,13 @@ async function findLayoutProblems(minTarget: number): Promise<string[]> {
   if (area.scrollHeight > area.clientHeight + 1)
     problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);
   if (area.scrollWidth > area.clientWidth + 1) problems.push('wider than the screen');
+  const card = document.querySelector('[data-lesson-card] > :first-child')?.getBoundingClientRect();
+  const nunu = document.querySelector('[data-nunu]')?.getBoundingClientRect();
+  if (card && nunu) {
+    if (nunu.right > card.left + 1 && nunu.top < card.bottom - 1)
+      problems.push('Nunu is on the card');
+    if (nunu.height < 80) problems.push(`Nunu is only ${Math.round(nunu.height)} px high`);
+  }
   if (document.documentElement.scrollHeight > window.innerHeight + 1) problems.push('page scrolls');
   for (const label of area.querySelectorAll('span')) {
     const text = label.firstChild;

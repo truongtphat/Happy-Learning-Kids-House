@@ -1,15 +1,15 @@
 import type { Outfit } from '@dreamylearn/lesson-schema';
 import { useEffect, useState } from 'react';
 
-import { type NunuPose, poseUrl } from '../nunu';
+import { type DrawnPose, poseUrl } from '../nunu';
 import { loadPicture } from './load-picture';
 import { outfitLayers } from './outfit-layers';
 
 export type PaintedLayer = { picture: HTMLImageElement; color: string };
-export type DressedPose = { pose: NunuPose; layers: readonly PaintedLayer[] };
+export type DressedPose = { pose: DrawnPose; layers: readonly PaintedLayer[] };
 
 /** The latest pose whose pictures have all settled, so Nunu, scarf and backpack change together. */
-export function useDressedPose(pose: NunuPose, outfit: Outfit): DressedPose {
+export function useDressedPose(pose: DrawnPose, outfit: Outfit): DressedPose {
   const [dressed, setDressed] = useState<DressedPose>({ pose, layers: [] });
 
   useEffect(() => {

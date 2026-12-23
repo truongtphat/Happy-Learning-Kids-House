@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-TA Gate: scenes and Nunu in lessons"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md

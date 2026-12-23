@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M13-07 The right pose at the right moment"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m13-plan.md
@@ -63,3 +63,4 @@ const takeTurns = (poses: readonly NunuPose[], turn: number) => { /* skip unavai
 As M13-06.
 
 ## Report
+Built 2026-12-23. A pose counts as available once it has an entry in `POSES` (`shared/ui/nunu.ts`), instead of a separate `available` mark, so the two can never disagree. Until the art arrives lessons show think, clap and thumb, now dressed.

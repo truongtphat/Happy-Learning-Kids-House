@@ -12,6 +12,13 @@ configure({ asyncUtilTimeout: 5000 });
 Element.prototype.scrollTo = () => undefined;
 Element.prototype.scrollIntoView = () => undefined;
 
+// jsdom has no layout, so nothing ever changes its size.
+globalThis.ResizeObserver = class {
+  observe = () => undefined;
+  unobserve = () => undefined;
+  disconnect = () => undefined;
+};
+
 // i18n is a singleton: reset it with storage so tests don't leak language state.
 beforeEach(async () => {
   localStorage.clear();
