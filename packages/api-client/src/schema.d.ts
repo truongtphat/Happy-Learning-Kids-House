@@ -869,6 +869,17 @@ export interface components {
             /** Format: int32 */
             latestVersion: null | number | string;
             latestStatus: null | string;
+            /** Format: uuid */
+            latestAuthorId: null | string;
+            islandSlug: string;
+            islandName: components["schemas"]["LocalizedTextResponse"];
+            levelTitle: components["schemas"]["LocalizedTextResponse"];
+            /** Format: int32 */
+            islandSort: number | string;
+            /** Format: int32 */
+            levelSort: number | string;
+            /** Format: int32 */
+            lessonSort: number | string;
         };
         LessonProgressDto: {
             lessonId: string;

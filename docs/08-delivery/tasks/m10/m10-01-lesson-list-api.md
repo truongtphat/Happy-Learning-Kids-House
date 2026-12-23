@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-01 API: names and author in the staff lesson list"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -39,3 +39,5 @@ No migration. `latestAuthorId` is needed because an author may not review their 
 - `dotnet build api/DreamyLearn.slnx`, `dotnet format --verify-no-changes`, `pnpm typecheck` → exit 0
 
 ## Report
+
+Done 2026-12-23. The list is ordered by island, level and lesson, and returns names and the latest author. New `LessonListTests` (order, names, author); the parent refusal was already covered by `LessonAuthorizationTests`. All 51 lesson tests, build and format pass. The Studio's list test got the new fields.

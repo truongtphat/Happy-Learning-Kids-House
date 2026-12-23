@@ -3641,7 +3641,14 @@
           "title",
           "currentPublishedVersion",
           "latestVersion",
-          "latestStatus"
+          "latestStatus",
+          "latestAuthorId",
+          "islandSlug",
+          "islandName",
+          "levelTitle",
+          "islandSort",
+          "levelSort",
+          "lessonSort"
         ],
         "type": "object",
         "properties": {
@@ -3682,6 +3689,46 @@
               "null",
               "string"
             ]
+          },
+          "latestAuthorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "islandSlug": {
+            "type": "string"
+          },
+          "islandName": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "levelTitle": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "islandSort": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "levelSort": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lessonSort": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },

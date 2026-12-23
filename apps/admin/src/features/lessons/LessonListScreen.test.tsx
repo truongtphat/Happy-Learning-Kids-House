@@ -20,6 +20,13 @@ const LESSON = {
   currentPublishedVersion: 2,
   latestVersion: 3,
   latestStatus: 'in_review',
+  latestAuthorId: 'staff-1',
+  islandSlug: 'math',
+  islandName: { en: 'Math Island', vi: 'Đảo Toán' },
+  levelTitle: { en: 'Counting', vi: 'Đếm số' },
+  islandSort: 2,
+  levelSort: 1,
+  lessonSort: 1,
 };
 
 function renderScreen() {
