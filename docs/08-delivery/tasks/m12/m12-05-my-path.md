@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-05 Kids: My path on the map, its screen and lessons"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -57,3 +57,9 @@ As M12-04, plus `pnpm --filter kids build` and `size` → ≤ 150 KB. Check by e
 New art, stickers for paths, downloading a whole path.
 
 ## Report
+
+Done 2026-12-23. Initial JS 135.75 KB of 150 KB. Checked by eye at 375, 820 and 1366 px and on a phone held sideways, EN and VI.
+
+- The label at the boat has no star count and stays on one line: with it, the Vietnamese name covered the whole boat and ran into Language on a phone held sideways. The button's spoken name and the path screen have the stars.
+- The finished line stands where "Next" was.
+- `openForChild` of the end-to-end tests can give a path.

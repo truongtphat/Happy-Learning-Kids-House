@@ -8,7 +8,7 @@ const LOCAL_STORAGE_PREFIXES = [
   // Written before play time was kept per day.
   'dreamylearn.dailyPlay.',
 ];
-const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:', 'access:', 'renewals:'];
+const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:', 'access:', 'renewals:', 'path:'];
 
 const LINKED_CHILD_KEY = 'linkedChildId';
 

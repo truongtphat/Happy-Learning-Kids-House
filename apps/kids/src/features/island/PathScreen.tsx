@@ -19,6 +19,8 @@ export type PathScreenProps = {
   levels: Level[] | undefined;
   progress: Record<string, LessonProgress>;
   next: LessonRef | undefined;
+  /** Takes the place of the next lesson when there is nothing left to play. */
+  finishedMessage?: string;
   language: Language;
   pathSwitch?: ReactNode;
   onBack: () => void;
@@ -32,6 +34,7 @@ export function PathScreen({
   levels,
   progress,
   next,
+  finishedMessage,
   language,
   pathSwitch,
   onBack,
@@ -87,6 +90,14 @@ export function PathScreen({
               lessonTitle={localize(next.title, language)}
               onPlay={() => onOpen(next.lessonId)}
             />
+          ) : null}
+          {!next && finishedMessage ? (
+            <footer className="flex min-h-27 items-center justify-center gap-4 rounded-t-[24px] bg-card px-5 py-3 shadow-soft short:min-h-22 short:py-2">
+              <Icon name="star" size={36} className="shrink-0 text-reward" />
+              <p className="text-balance font-heading text-2xl font-semibold leading-tight">
+                {finishedMessage}
+              </p>
+            </footer>
           ) : null}
         </div>
       </div>

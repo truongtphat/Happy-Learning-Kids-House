@@ -40,6 +40,8 @@ export type LessonRunProps = LoadedLesson & {
   onExit: () => void;
   /** Without it the lesson end only offers the way back (demo and preview). */
   onNextLesson?: (lessonId: string) => void;
+  /** Opened from the child's path: Next and the way back stay in it. */
+  fromPath?: boolean;
   persistProgress?: boolean;
   /** Index of the first activity to play (preview). */
   startAt?: number;
@@ -53,6 +55,7 @@ export function LessonRun({
   pack,
   onExit,
   onNextLesson,
+  fromPath = false,
   persistProgress = true,
   startAt = 0,
   fileUrls,
@@ -87,7 +90,10 @@ export function LessonRun({
     () => scoreLesson(state.outcomes, pack.rewards),
     [state.outcomes, pack.rewards],
   );
-  const nextLessonId = useNextLesson(pack.island, pack.lessonId, onNextLesson !== undefined);
+  const nextLessonId = useNextLesson(pack.island, pack.lessonId, {
+    enabled: onNextLesson !== undefined,
+    inPath: fromPath,
+  });
   const [askingToLeave, setAskingToLeave] = useState(false);
   const [newStickers, setNewStickers] = useState<readonly RewardSlug[]>([]);
   const completionSaved = useRef(false);
@@ -141,6 +147,7 @@ export function LessonRun({
         stars={score.stars}
         maxStars={pack.rewards.stars}
         newStickers={newStickers}
+        backLabel={fromPath ? t('completion.continuePath') : t('completion.continue')}
         onBack={onExit}
         onNextLesson={onNextLesson && nextLessonId ? () => onNextLesson(nextLessonId) : undefined}
       />

@@ -53,6 +53,7 @@ describe('clearAccountLocalData', () => {
       { key: 'syncCursor:child-1', value: 'x' },
       { key: 'syncOwner:child-1', value: 'parent-1' },
       { key: 'rewards:child-1', value: '["first-lesson"]' },
+      { key: 'path:child-1', value: 'null' },
       { key: 'activeChildId', value: 'child-1' },
     ]);
     localStorage.setItem('dreamylearn.dailyPlay.child-1', '{}');

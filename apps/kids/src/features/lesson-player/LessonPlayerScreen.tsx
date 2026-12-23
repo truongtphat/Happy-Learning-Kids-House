@@ -1,9 +1,10 @@
 import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { DEMO_LESSON_IDS, useAccessGuard } from '../access';
 import { islandAddress } from '../island/island-address';
+import { isFromPath, lessonInPathAddress, PATH_ADDRESS } from '../my-path';
 import { useLoad } from '../packs';
 import { useTimeUpRedirect } from '../time-limit';
 import { LessonRun } from './LessonRun';
@@ -18,6 +19,8 @@ export function LessonPlayerScreen() {
 function LessonPlayer({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [parameters] = useSearchParams();
+  const fromPath = isFromPath(parameters);
   useTimeUpRedirect();
   const access = useAccessGuard({ allowDemo: DEMO_LESSON_IDS.includes(lessonId) });
   const lesson = useLoad(lessonId, loadLessonById);
@@ -53,9 +56,18 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       {...lesson.value}
       persistProgress={access === 'open'}
       onNextLesson={
-        access === 'open' ? (nextId) => navigate(`/lesson/${nextId}`, { replace: true }) : undefined
+        access === 'open'
+          ? (nextId) =>
+              navigate(fromPath ? lessonInPathAddress(nextId) : `/lesson/${nextId}`, {
+                replace: true,
+              })
+          : undefined
       }
-      onExit={() => navigate(access === 'demo' ? '/try' : islandAddress(lesson.value.pack))}
+      fromPath={fromPath}
+      onExit={() => {
+        if (access === 'demo') navigate('/try');
+        else navigate(fromPath ? PATH_ADDRESS : islandAddress(lesson.value.pack));
+      }}
     />
   );
 }

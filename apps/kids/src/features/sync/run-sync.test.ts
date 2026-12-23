@@ -10,6 +10,7 @@ import {
   setLinkedChildId,
 } from '../access/access-store';
 import { countPlaySeconds, loadPlayDays } from '../daily-play/daily-play-storage';
+import { getActivePath } from '../my-path';
 import { setAccessToken } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
@@ -308,6 +309,19 @@ describe('runSync', () => {
     await runSync(deps(client));
 
     expect(await getEarnedRewards(CHILD)).toContain('first-lesson');
+  });
+
+  it('keeps the path from the adult, and drops it when it was taken away', async () => {
+    const path = { id: 'path-1', title: 'Weekend', lessonIds: ['lang-letters-01'] };
+    const { client } = stubClient([
+      { status: 200, body: { ...emptyResponse(), path } },
+      { status: 200, body: emptyResponse() },
+    ]);
+
+    await runSync(deps(client));
+    expect(await getActivePath()).toEqual({ title: 'Weekend', lessonIds: ['lang-letters-01'] });
+    await runSync(deps(client));
+    expect(await getActivePath()).toBeUndefined();
   });
 
   describe('play time', () => {

@@ -33,6 +33,13 @@ export const appRoutes: RouteObject[] = [
     },
   },
   {
+    path: '/path',
+    lazy: async () => {
+      const { MyPathScreen } = await import('../features/my-path/MyPathScreen');
+      return { Component: MyPathScreen };
+    },
+  },
+  {
     path: '/lesson/:lessonId',
     lazy: async () => {
       const { LessonPlayerScreen } = await import('../features/lesson-player');

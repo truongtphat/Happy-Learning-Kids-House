@@ -4,6 +4,14 @@ import { useNavigate } from 'react-router';
 
 import { localize } from '../../shared/i18n/localize';
 import { useAccessGuard } from '../access';
+import {
+  lessonInPathAddress,
+  PATH_ADDRESS,
+  pathLessons,
+  pathStars,
+  unfinishedInPath,
+  useActivePath,
+} from '../my-path';
 import { NextLessonBar } from '../next-lesson';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
@@ -16,11 +24,18 @@ export function WorldMapScreen() {
   useTimeUpRedirect();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const language = i18n.language === 'vi' ? 'vi' : 'en';
   const catalog = useCatalog();
   const { progress, ready } = useLessonProgress();
   const islands = catalog.status === 'ready' ? catalog.value : undefined;
-  // Only with the progress, so Nunu never stands on one island first and then jumps to another.
-  const current = islands && ready ? findCurrentIsland(islands, progress) : undefined;
+  const { path, ready: pathReady } = useActivePath();
+  const myLessons = islands && path ? pathLessons(islands, path.lessonIds) : [];
+  // Only with the progress and the path, so Nunu never stands in one place first and then jumps.
+  const settled = ready && pathReady;
+  // The adult chose the path, so it comes before the islands until it is finished.
+  const nextInPath = settled ? unfinishedInPath(myLessons, progress)[0]?.lesson : undefined;
+  const current =
+    islands && settled && !nextInPath ? findCurrentIsland(islands, progress) : undefined;
   const totalStars = Object.values(progress).reduce((sum, { bestStars }) => sum + bestStars, 0);
 
   return (
@@ -45,7 +60,9 @@ export function WorldMapScreen() {
         <WorldMap
           catalog={islands}
           progress={progress}
-          currentIslandId={current?.island.id}
+          myPathStars={myLessons.length > 0 ? pathStars(myLessons, progress) : undefined}
+          currentPlaceId={nextInPath ? 'path' : current?.island.id}
+          onOpenPath={() => navigate(PATH_ADDRESS)}
           onOpen={(islandId) => navigate(`/island/${islandId}`)}
         />
         {catalog.status === 'error' ? (
@@ -60,10 +77,17 @@ export function WorldMapScreen() {
       {/* Reaches over the map, which then shows behind the round corners. The height is kept free
           from the start, so the map does not change its size when the bar arrives. */}
       <div className="relative z-10 -mt-6 min-h-27 short:min-h-22">
+        {nextInPath ? (
+          <NextLessonBar
+            placeName={t('map.myPath')}
+            lessonTitle={localize(nextInPath.title, language)}
+            onPlay={() => navigate(lessonInPathAddress(nextInPath.lessonId))}
+          />
+        ) : null}
         {current ? (
           <NextLessonBar
-            islandName={t(`islands.${current.island.id}`)}
-            lessonTitle={localize(current.nextLesson.title, i18n.language === 'vi' ? 'vi' : 'en')}
+            placeName={t(`islands.${current.island.id}`)}
+            lessonTitle={localize(current.nextLesson.title, language)}
             onPlay={() => navigate(`/lesson/${current.nextLesson.lessonId}`)}
           />
         ) : null}

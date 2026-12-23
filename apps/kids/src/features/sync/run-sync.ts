@@ -5,6 +5,7 @@ import { readProblemCodes } from '../../shared/api/problem';
 import { toLocalDate } from '../../shared/date/local-date';
 import { applyServerAccess, getLinkedChildId, getPendingRenewals } from '../access/access-store';
 import { loadPlayDays, removeSentDays } from '../daily-play';
+import { savePath } from '../my-path';
 import { getSessionState, restore } from '../parent/session';
 import { getAccessToken, getAccountId } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
@@ -111,6 +112,7 @@ async function syncActiveChild(deps: SyncDeps): Promise<SyncOutcome> {
     removeSentDays(childId, playDays.days, today);
     const { date, seconds } = result.data.playedElsewhere;
     savePlayedElsewhere(childId, { date, seconds: Number(seconds) });
+    await savePath(childId, result.data.path);
     await applyServerAccess(childId, result.data.access, renewals);
     since = result.data.cursor;
     if (isPull) return 'synced';
