@@ -11,19 +11,26 @@ import { IslandScreen } from './IslandScreen';
 import { prefetchLessons } from './prefetch-next';
 
 vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
-vi.mock('../progress', () => ({
-  useLessonProgress: () => ({
-    ready: true,
+const { progress } = vi.hoisted(() => {
+  const finished = (lessonId: string, bestStars: number) => ({
+    childId: 'local-child',
+    lessonId,
+    bestStars,
+    completedAt: '2026-12-01T00:00:00Z',
+    attempts: 1,
+  });
+  return {
     progress: {
-      'lang-letters-01': {
-        childId: 'local-child',
-        lessonId: 'lang-letters-01',
-        bestStars: 2,
-        completedAt: '2026-12-01T00:00:00Z',
-        attempts: 1,
-      },
+      finished,
+      current: { 'lang-letters-01': finished('lang-letters-01', 2) } as Record<
+        string,
+        ReturnType<typeof finished>
+      >,
     },
-  }),
+  };
+});
+vi.mock('../progress', () => ({
+  useLessonProgress: () => ({ ready: true, progress: progress.current }),
 }));
 
 vi.mock('./prefetch-next', async (original) => ({
@@ -148,6 +155,16 @@ describe('IslandScreen', () => {
         'en',
       ),
     );
+  });
+
+  it('starts again at the first lesson when all are finished', async () => {
+    const before = progress.current;
+    progress.current = { ...before, 'lang-letters-02': progress.finished('lang-letters-02', 3) };
+    renderIsland('/island/language');
+    expect(
+      await screen.findByRole('button', { name: '1. Letters A to E, 2 of 3 stars. You are here' }),
+    ).toBeVisible();
+    progress.current = before;
   });
 
   it('coming soon islands send you back', async () => {

@@ -1,4 +1,4 @@
-import { type CatalogIsland, islandLessons } from '@dreamylearn/lesson-schema';
+import type { Level } from '@dreamylearn/lesson-schema';
 import { useLayoutEffect, useRef } from 'react';
 
 import type { Language } from '../../shared/i18n/i18n';
@@ -9,18 +9,18 @@ import { COLUMN_WIDTH, pathLine, pathRows, pathSpot, ROW_HEIGHT, stoneDrop } fro
 import { usePathColumns } from './use-path-columns';
 
 export type LessonPathProps = {
-  island: CatalogIsland;
+  levels: Level[];
   progress: Record<string, LessonProgress>;
   nextLessonId: string | undefined;
   language: Language;
   onOpen: (lessonId: string) => void;
 };
 
-export function LessonPath({ island, progress, nextLessonId, language, onOpen }: LessonPathProps) {
+export function LessonPath({ levels, progress, nextLessonId, language, onOpen }: LessonPathProps) {
   const columns = usePathColumns();
   const nextStone = useRef<HTMLLIElement>(null);
   const numbers = new Map(
-    islandLessons(island).map((lesson, index) => [lesson.lessonId, index + 1]),
+    levels.flatMap((level) => level.lessons).map((lesson, index) => [lesson.lessonId, index + 1]),
   );
 
   useLayoutEffect(() => {
@@ -29,7 +29,7 @@ export function LessonPath({ island, progress, nextLessonId, language, onOpen }:
 
   return (
     <div className="flex flex-col gap-3">
-      {island.levels.map((level) => {
+      {levels.map((level) => {
         const count = level.lessons.length;
         const rows = pathRows(count, columns);
         return (

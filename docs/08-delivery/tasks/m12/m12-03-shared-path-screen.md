@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-03 Kids refactor: one path screen for islands and paths"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -43,3 +43,5 @@ Follow the `safe-refactor` skill: existing tests stay as they are and pass befor
 Any new behavior or text.
 
 ## Report
+
+Done 2026-12-23. `PathScreen` draws, `IslandScreen` loads and decides. All 434 existing kids tests passed unchanged; one case added (all lessons finished). `PathScreen` takes `levels` as undefined while it is not yet known which path to show.
