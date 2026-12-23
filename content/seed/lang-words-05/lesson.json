@@ -195,13 +195,13 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "miệng",
-          "id": "c1",
-          "correct": true
+          "label": "mắt",
+          "id": "c1"
         },
         {
-          "label": "mắt",
-          "id": "c2"
+          "label": "miệng",
+          "id": "c2",
+          "correct": true
         }
       ]
     },

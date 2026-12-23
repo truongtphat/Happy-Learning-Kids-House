@@ -347,6 +347,19 @@
     "GDPT-M1-NUM-COMPARE-10": "Compare numbers up to 10: more, fewer, equal (>, <, =)",
     "GDPT-M1-NUM-ORDER-10": "Put numbers up to 10 in order",
     "GDPT-M1-ADD-10": "Addition within 10",
-    "GDPT-M1-SUB-10": "Subtraction within 10 (take away)"
+    "GDPT-M1-SUB-10": "Subtraction within 10 (take away)",
+    "GDPT-M1-NUM-PAIRS-10": "Split numbers up to 10 into two parts",
+    "GDPT-M1-GEO-FLAT": "Flat shapes: circle, square, triangle, rectangle",
+    "GDPT-M1-GEO-SOLID": "Solid shapes: cube and rectangular box",
+    "GDPT-M1-GEO-PLACE": "Positions: on, under, left, right, in front, behind, between",
+    "GDPT-M1-NUM-100": "Count, read and write numbers up to 100; tens and ones",
+    "GDPT-M1-NUM-COMPARE-100": "Compare numbers up to 100",
+    "GDPT-M1-NUM-ORDER-100": "Put numbers up to 100 in order",
+    "GDPT-M1-LENGTH": "Compare lengths: longer, shorter",
+    "GDPT-M1-LENGTH-CM": "Measure in centimetres",
+    "GDPT-M1-ADD-100": "Addition within 100, no carrying",
+    "GDPT-M1-SUB-100": "Subtraction within 100, no borrowing",
+    "GDPT-M1-TIME-CLOCK": "Read o'clock times",
+    "GDPT-M1-TIME-WEEK": "Days of the week and the calendar"
   }
 }

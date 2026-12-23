@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-tens-01",
+  "island": "math",
+  "level": 5,
+  "objective": {
+    "en": "Count in tens to 100",
+    "vi": "Đếm theo chục đến 100"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "One bar has 10 blocks. Which picture shows 20?",
+        "vi": "Một thanh có 10 ô. Hình nào là số 20?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "blocks for 20",
+            "vi": "khối của số 20"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-20.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "blocks for 30",
+            "vi": "khối của số 30"
+          },
+          "hideLabel": true,
+          "image": "fig-blocks-30.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "How many are 3 tens?",
+        "vi": "3 chục là bao nhiêu?"
+      },
+      "hint": {
+        "en": "Count in tens: 10, 20 …",
+        "vi": "Con đếm theo chục: 10, 20 …"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "13"
+        },
+        {
+          "id": "c2",
+          "label": "30",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "3"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each number to its bars",
+        "vi": "Nối mỗi số với các thanh"
+      },
+      "hint": {
+        "en": "Every bar is one ten.",
+        "vi": "Mỗi thanh là một chục."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "10"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 10",
+              "vi": "khối của số 10"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-10.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "40"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 40",
+              "vi": "khối của số 40"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-40.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "60"
+          },
+          "target": {
+            "label": {
+              "en": "blocks for 60",
+              "vi": "khối của số 60"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-60.webp"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Count in tens",
+        "vi": "Đếm theo chục"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "10"
+        },
+        {
+          "id": "s2",
+          "label": "20"
+        },
+        {
+          "id": "s3",
+          "label": "30"
+        },
+        {
+          "id": "s4",
+          "label": "40"
+        },
+        {
+          "id": "s5",
+          "label": "50"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number comes after 90, counting in tens?",
+        "vi": "Đếm theo chục, sau 90 là số nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "80"
+        },
+        {
+          "id": "c2",
+          "label": "91"
+        },
+        {
+          "id": "c3",
+          "label": "100",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

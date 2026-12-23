@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-shapes-02",
+  "island": "math",
+  "level": 4,
+  "objective": {
+    "en": "See the shapes inside a picture",
+    "vi": "Nhận ra các hình trong một bức tranh"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-GEO-FLAT"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture has a circle in it?",
+        "vi": "Hình nào có hình tròn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "a house",
+            "vi": "ngôi nhà"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-house.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "an ice cream",
+            "vi": "cây kem"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-ice-cream.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture has a triangle in it?",
+        "vi": "Hình nào có hình tam giác?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "a house",
+            "vi": "ngôi nhà"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-house.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "two squares",
+            "vi": "hai hình vuông"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-two-squares.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Two triangles make which picture?",
+        "vi": "Hai hình tam giác ghép thành hình nào?"
+      },
+      "hint": {
+        "en": "Look for the line from corner to corner.",
+        "vi": "Con tìm đường kẻ nối hai góc nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "two squares side by side",
+            "vi": "hai hình vuông cạnh nhau"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-two-squares.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "an ice cream",
+            "vi": "cây kem"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-ice-cream.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "a square from two triangles",
+            "vi": "hình vuông ghép từ hai hình tam giác"
+          },
+          "hideLabel": true,
+          "image": "fig-joined-two-triangles.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each thing to its shape",
+        "vi": "Nối mỗi đồ vật với hình của nó"
+      },
+      "hint": {
+        "en": "Trace the edge with your finger.",
+        "vi": "Con lấy ngón tay vẽ theo viền nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "biscuit",
+              "vi": "bánh quy"
+            },
+            "symbol": "🍪"
+          },
+          "target": {
+            "label": {
+              "en": "circle",
+              "vi": "hình tròn"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-circle.webp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "door",
+              "vi": "cánh cửa"
+            },
+            "symbol": "🚪"
+          },
+          "target": {
+            "label": {
+              "en": "rectangle",
+              "vi": "hình chữ nhật"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-rectangle.webp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "tent",
+              "vi": "cái lều"
+            },
+            "symbol": "⛺"
+          },
+          "target": {
+            "label": {
+              "en": "triangle",
+              "vi": "hình tam giác"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-triangle.webp"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

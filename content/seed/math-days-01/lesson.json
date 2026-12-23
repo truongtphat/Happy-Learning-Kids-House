@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-days-01",
+  "island": "math",
+  "level": 8,
+  "objective": {
+    "en": "Name the days of the week in order",
+    "vi": "Kể các ngày trong tuần theo thứ tự"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-TIME-WEEK"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "How many days are in one week?",
+        "vi": "Một tuần có mấy ngày?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "5"
+        },
+        {
+          "id": "c2",
+          "label": "7",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "10"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which day comes after Monday?",
+        "vi": "Sau Thứ Hai là ngày nào?"
+      },
+      "hint": {
+        "en": "Say the days in order from Monday.",
+        "vi": "Con đọc các ngày lần lượt từ Thứ Hai nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "Tuesday",
+            "vi": "Thứ Ba"
+          },
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "Friday",
+            "vi": "Thứ Sáu"
+          }
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "Sunday",
+            "vi": "Chủ nhật"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the days in order",
+        "vi": "Xếp các ngày theo thứ tự"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "Wednesday",
+            "vi": "Thứ Tư"
+          }
+        },
+        {
+          "id": "s2",
+          "label": {
+            "en": "Thursday",
+            "vi": "Thứ Năm"
+          }
+        },
+        {
+          "id": "s3",
+          "label": {
+            "en": "Friday",
+            "vi": "Thứ Sáu"
+          }
+        },
+        {
+          "id": "s4",
+          "label": {
+            "en": "Saturday",
+            "vi": "Thứ Bảy"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Today is Friday. Which day is tomorrow?",
+        "vi": "Hôm nay là Thứ Sáu. Ngày mai là ngày nào?"
+      },
+      "hint": {
+        "en": "Tomorrow is the next day.",
+        "vi": "Ngày mai là ngày tiếp theo."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "Thursday",
+            "vi": "Thứ Năm"
+          }
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "Sunday",
+            "vi": "Chủ nhật"
+          }
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "Saturday",
+            "vi": "Thứ Bảy"
+          },
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Today is the 14th. What date was yesterday?",
+        "vi": "Hôm nay là ngày 14. Hôm qua là ngày mấy?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "13",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "15"
+        },
+        {
+          "id": "c3",
+          "label": "12"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-length-01",
+  "island": "math",
+  "level": 6,
+  "objective": {
+    "en": "Compare how long things are",
+    "vi": "So sánh độ dài của đồ vật"
+  },
+  "estimatedMinutes": 3,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-LENGTH"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which pencil is longer?",
+        "vi": "Bút chì nào dài hơn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "short pencil",
+            "vi": "bút chì ngắn"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-4.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "long pencil",
+            "vi": "bút chì dài"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-9.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which pencil is shorter?",
+        "vi": "Bút chì nào ngắn hơn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "first pencil",
+            "vi": "bút chì thứ nhất"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-5.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "second pencil",
+            "vi": "bút chì thứ hai"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-8.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which pencil is the longest?",
+        "vi": "Bút chì nào dài nhất?"
+      },
+      "hint": {
+        "en": "They all start at the same place. Look at the tips.",
+        "vi": "Các bút bắt đầu cùng một chỗ. Con nhìn đầu nhọn nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "first pencil",
+            "vi": "bút chì thứ nhất"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-6.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "second pencil",
+            "vi": "bút chì thứ hai"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-10.webp",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "third pencil",
+            "vi": "bút chì thứ ba"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-3.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Start with the shortest pencil",
+        "vi": "Xếp từ bút chì ngắn nhất đến dài nhất"
+      },
+      "hint": {
+        "en": "First find the shortest one.",
+        "vi": "Trước tiên, con tìm bút ngắn nhất nhé."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "tiny pencil",
+            "vi": "bút chì rất ngắn"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-3.webp"
+        },
+        {
+          "id": "s2",
+          "label": {
+            "en": "short pencil",
+            "vi": "bút chì ngắn"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-5.webp"
+        },
+        {
+          "id": "s3",
+          "label": {
+            "en": "long pencil",
+            "vi": "bút chì dài"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-7.webp"
+        },
+        {
+          "id": "s4",
+          "label": {
+            "en": "very long pencil",
+            "vi": "bút chì rất dài"
+          },
+          "hideLabel": true,
+          "image": "fig-pencil-10.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

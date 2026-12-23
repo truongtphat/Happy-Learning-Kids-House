@@ -191,13 +191,13 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "màu vàng",
-          "id": "c1",
-          "correct": true
+          "label": "màu đỏ",
+          "id": "c1"
         },
         {
-          "label": "màu đỏ",
-          "id": "c2"
+          "label": "màu vàng",
+          "id": "c2",
+          "correct": true
         }
       ]
     },
@@ -224,23 +224,23 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "yellow",
-          "symbol": "🟡",
-          "id": "c1",
-          "correct": true,
-          "image": "yellow.webp"
-        },
-        {
           "label": "blue",
           "symbol": "🔵",
-          "id": "c2",
+          "id": "c1",
           "image": "blue.webp"
         },
         {
           "label": "green",
           "symbol": "🟢",
-          "id": "c3",
+          "id": "c2",
           "image": "green.webp"
+        },
+        {
+          "label": "yellow",
+          "symbol": "🟡",
+          "id": "c3",
+          "correct": true,
+          "image": "yellow.webp"
         },
         {
           "label": "red",

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-hundred-02",
+  "island": "math",
+  "level": 5,
+  "objective": {
+    "en": "Compare two numbers up to 100",
+    "vi": "So sánh hai số trong phạm vi 100"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-COMPARE-100"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is bigger: 30 or 50?",
+        "vi": "Số nào lớn hơn: 30 hay 50?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "30"
+        },
+        {
+          "id": "c2",
+          "label": "50",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is bigger: 42 or 24?",
+        "vi": "Số nào lớn hơn: 42 hay 24?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "42",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "24"
+        }
+      ],
+      "hint": {
+        "en": "Compare the tens first.",
+        "vi": "Con so sánh số chục trước nhé."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 36 __ 39",
+        "vi": "Dấu nào đúng: 36 __ 39"
+      },
+      "hint": {
+        "en": "The tens are the same. Now look at the ones.",
+        "vi": "Số chục bằng nhau. Con nhìn số đơn vị nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">"
+        },
+        {
+          "id": "c2",
+          "label": "<",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "="
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 81 __ 18",
+        "vi": "Dấu nào đúng: 81 __ 18"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "<"
+        },
+        {
+          "id": "c3",
+          "label": "="
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which number is the biggest?",
+        "vi": "Số nào lớn nhất?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "58"
+        },
+        {
+          "id": "c2",
+          "label": "79"
+        },
+        {
+          "id": "c3",
+          "label": "85",
+          "correct": true
+        },
+        {
+          "id": "c4",
+          "label": "67"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

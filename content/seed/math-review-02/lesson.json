@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "math-review-02",
+  "island": "math",
+  "level": 9,
+  "objective": {
+    "en": "Review numbers to 100, shapes, length and time",
+    "vi": "Ôn các số đến 100, hình, độ dài và giờ"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-100"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-NUM-COMPARE-100"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-ADD-100"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-SUB-100"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-GEO-FLAT"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-LENGTH-CM"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "math",
+      "grade": 1,
+      "code": "GDPT-M1-TIME-CLOCK"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is a triangle?",
+        "vi": "Đâu là hình tam giác?"
+      },
+      "hint": {
+        "en": "Count the corners.",
+        "vi": "Con đếm số góc nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "turned rectangle",
+            "vi": "hình chữ nhật xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-rectangle-turned.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "turned square",
+            "vi": "hình vuông xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-square-turned.webp"
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "turned triangle",
+            "vi": "hình tam giác xoay nghiêng"
+          },
+          "hideLabel": true,
+          "image": "fig-shape-triangle-turned.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which sign fits: 63 __ 36",
+        "vi": "Dấu nào đúng: 63 __ 36"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": ">",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "<"
+        },
+        {
+          "id": "c3",
+          "label": "="
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its answer",
+        "vi": "Nối mỗi hình với câu trả lời"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "clock at 8",
+              "vi": "đồng hồ chỉ 8 giờ"
+            },
+            "hideLabel": true,
+            "image": "fig-clock-8.webp"
+          },
+          "target": {
+            "label": {
+              "en": "8 o'clock",
+              "vi": "8 giờ"
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "blocks for 30",
+              "vi": "khối của số 30"
+            },
+            "hideLabel": true,
+            "image": "fig-blocks-30.webp"
+          },
+          "target": {
+            "label": "30"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "circle",
+              "vi": "hình tròn"
+            },
+            "hideLabel": true,
+            "image": "fig-shape-circle.webp"
+          },
+          "target": {
+            "label": {
+              "en": "circle",
+              "vi": "hình tròn"
+            }
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 43 + 25?",
+        "vi": "43 + 25 bằng bao nhiêu?"
+      },
+      "hint": {
+        "en": "Add the ones, then the tens.",
+        "vi": "Con cộng số đơn vị, rồi cộng số chục nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "68",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "86"
+        },
+        {
+          "id": "c3",
+          "label": "63"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What is 79 − 34?",
+        "vi": "79 − 34 bằng bao nhiêu?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "54"
+        },
+        {
+          "id": "c2",
+          "label": "45",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "35"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a6",
+      "type": "sequence",
+      "prompt": {
+        "en": "Start with the smallest number",
+        "vi": "Xếp từ số bé nhất đến số lớn nhất"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "8"
+        },
+        {
+          "id": "s2",
+          "label": "27"
+        },
+        {
+          "id": "s3",
+          "label": "50"
+        },
+        {
+          "id": "s4",
+          "label": "72"
+        },
+        {
+          "id": "s5",
+          "label": "96"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 30
+  }
+}

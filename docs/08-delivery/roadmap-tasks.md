@@ -258,3 +258,15 @@ Approved and built 2026-12-23. The editor may show the kids app's `/preview` pag
 | M10-08 | Security review | 6 | M10-TA | M | [card](tasks/m10/m10-08-security-review.md) |
 | M10-09 | Milestone review: redesign finished | 7 | M10-08 | M | [card](tasks/m10/m10-09-milestone-review.md) |
 
+## M11: Grade 1 content
+Approved 2026-12-23. 57 lessons for the 2026–2027 school year ([outline](../03-content/grade-1-outline.md)); one pull request per subject. Out of scope: voices, new art, a sixth island, new activity types.
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M11-01 | Math: 21 lessons and drawn pictures | 1 | M10-09 | M | [card](tasks/m11/m11-01-math.md) |
+| M11-02 | Tiếng Việt: second path on Language Island, 24 lessons | 2 | M11-01 | M | [card](tasks/m11/m11-02-tieng-viet.md) |
+| M11-03 | English: 12 lessons | 3 | M11-02 | M | [card](tasks/m11/m11-03-english.md) |
+| M11-TA | Gate: grade 1 content | 4 | M11-01…M11-03 | M | [card](tasks/m11/m11-ta-grade1-tests.md) |
+| M11-04 | Security review | 5 | M11-TA | M | [card](tasks/m11/m11-04-security-review.md) |
+| M11-05 | Milestone review | 6 | M11-04 | M | [card](tasks/m11/m11-05-milestone-review.md) |
+
