@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+
+import { type Catalog, findIsland, islandLessons } from '@dreamylearn/lesson-schema';
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import en from '../src/locales/en.json' with { type: 'json' };
@@ -14,7 +17,9 @@ const SIZES = [
 const LOCALES = { en, vi };
 const LIVE_ISLANDS = ['language', 'math'] as const;
 const ISLAND_COUNT = 5;
-const LESSONS_PER_ISLAND = 13;
+const CATALOG = JSON.parse(
+  readFileSync(new URL('../../../content/catalog.json', import.meta.url), 'utf8'),
+) as Catalog;
 const MIN_TARGET = 56;
 const MIN_GAP = 12;
 
@@ -69,15 +74,16 @@ for (const [language, texts] of Object.entries(LOCALES)) {
 
       test('lessons can be reached by touch and keyboard', async ({ page }) => {
         for (const island of LIVE_ISLANDS) {
+          const lessonCount = islandLessons(findIsland(CATALOG, island)!).length;
           await page.goto(`/island/${island}`);
           const stones = page.getByRole('main').getByRole('listitem').getByRole('button');
-          await expect(stones).toHaveCount(LESSONS_PER_ISLAND);
+          await expect(stones).toHaveCount(lessonCount);
           await expectRoomForFingers(stones);
           await expectBarVisible(page, texts.island.play);
           await expectNoSidewaysScroll(page);
 
           await stones.first().focus();
-          for (let index = 1; index < LESSONS_PER_ISLAND; index++) {
+          for (let index = 1; index < lessonCount; index++) {
             await page.keyboard.press('Tab');
             await expect(stones.nth(index)).toBeFocused();
             await expect(stones.nth(index)).toBeInViewport({ ratio: 0.95 });

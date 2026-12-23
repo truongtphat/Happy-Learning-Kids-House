@@ -107,29 +107,22 @@
         {
           "id": "s1",
           "label": {
-            "en": "Wednesday",
-            "vi": "Thứ Tư"
-          }
-        },
-        {
-          "id": "s2",
-          "label": {
-            "en": "Thursday",
-            "vi": "Thứ Năm"
-          }
-        },
-        {
-          "id": "s3",
-          "label": {
             "en": "Friday",
             "vi": "Thứ Sáu"
           }
         },
         {
-          "id": "s4",
+          "id": "s2",
           "label": {
             "en": "Saturday",
             "vi": "Thứ Bảy"
+          }
+        },
+        {
+          "id": "s3",
+          "label": {
+            "en": "Sunday",
+            "vi": "Chủ nhật"
           }
         }
       ],
