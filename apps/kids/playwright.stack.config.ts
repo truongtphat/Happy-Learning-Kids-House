@@ -9,6 +9,8 @@ export default defineConfig({
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
   use: {
     baseURL: process.env.KIDS_URL ?? 'http://localhost:5173',
+    // The phone address of the run-local skill has a throwaway certificate.
+    ignoreHTTPSErrors: true,
     channel: process.env.PLAYWRIGHT_CHANNEL,
     video: { mode: 'on', size: { width: 1280, height: 720 } },
     trace: 'on',
