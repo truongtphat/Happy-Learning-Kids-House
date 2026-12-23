@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-06 API: pictures have names and can be read"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -29,6 +29,7 @@ The Studio can show stored pictures. **Today the API can store a file but not se
 | `GET /staff/media` | Also returns `name` and `locale` (the language column has been missing since M4) |
 | `GET /staff/media/{id}/content` | Sends the file to signed-in staff. Content type from our own kind and extension list, `nosniff`, `Content-Disposition: inline`, private cache. 404 when the row or the file is missing |
 | `import-catalog` | Also registers the 39 pictures of `content/art/` under their names, once. The lessons already use these file names, so publishing a lesson stops failing with `missing_media` |
+| `import-catalog`, island names | Stores the real island names in both languages instead of the ids, also for islands imported earlier (found in M10-03) |
 | `packages/api-client` | `pnpm api:generate` |
 
 ## Rules

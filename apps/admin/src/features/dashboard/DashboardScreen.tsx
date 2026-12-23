@@ -1,21 +1,124 @@
-import { Button } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
-import { changeLanguage } from '../../shared/i18n/i18n';
+import { LinkButton } from '../../shared/ui/LinkButton';
+import { Notice } from '../../shared/ui/Notice';
+import { Panel } from '../../shared/ui/Panel';
+import { type LessonsForStaff, useLessonsForStaff } from '../lessons/lesson-hooks';
+import { latestVersionPath } from '../lessons/lesson-next-step';
+import { pickTitle } from '../lessons/lesson-title';
+import type { LessonListItem } from '../lessons/lessons-api';
+import { useSession } from '../session/session';
+import {
+  coverageByIsland,
+  draftsToFinish,
+  type IslandCoverage,
+  lessonsToReview,
+} from './home-tasks';
 
 export function DashboardScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const [state] = useLessonsForStaff();
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col items-start justify-center gap-6 p-6">
-      <h1 className="font-heading text-3xl">{t('dashboard.title')}</h1>
-      <p className="text-xl text-ink-soft">{t('dashboard.empty')}</p>
-      <Button
-        variant="secondary"
-        onClick={() => changeLanguage(i18n.language === 'en' ? 'vi' : 'en')}
-      >
-        {t('dashboard.switchLanguage')}
-      </Button>
-    </main>
+    <div className="mx-auto flex max-w-6xl flex-col gap-5">
+      <h1 className="font-heading text-2xl font-semibold">{t('home.title')}</h1>
+      {state.status === 'loading' ? <p role="status">{t('lessons.loading')}</p> : null}
+      {state.status === 'failed' ? <Notice tone="error">{t(state.errorKey)}</Notice> : null}
+      {state.status === 'ready' ? <HomePanels {...state.data} /> : null}
+    </div>
+  );
+}
+
+function HomePanels({ lessons, staffId }: LessonsForStaff) {
+  const { t } = useTranslation();
+  const session = useSession();
+  const viewer = { role: session.status === 'signedIn' ? session.role : '', staffId };
+  const toReview = lessonsToReview(lessons, viewer);
+  const drafts = draftsToFinish(lessons, viewer);
+  const islands = coverageByIsland(lessons);
+
+  return (
+    <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
+      <div className="flex flex-col gap-5">
+        {toReview.length > 0 ? (
+          <Panel title={`${t('home.waiting')} (${toReview.length})`}>
+            <TaskList lessons={toReview} actionLabel={t('common.review')} primary />
+          </Panel>
+        ) : null}
+        {drafts.length > 0 ? (
+          <Panel title={`${t('home.drafts')} (${drafts.length})`}>
+            <TaskList lessons={drafts} actionLabel={t('common.continue')} />
+          </Panel>
+        ) : null}
+        {toReview.length + drafts.length === 0 ? (
+          <Panel>
+            <p>{t('home.nothing')}</p>
+          </Panel>
+        ) : null}
+      </div>
+      {islands.length > 0 ? (
+        <Panel title={t('home.coverage')}>
+          <ul className="flex flex-col gap-4">
+            {islands.map((island) => (
+              <CoverageRow key={island.slug} island={island} />
+            ))}
+          </ul>
+        </Panel>
+      ) : null}
+    </div>
+  );
+}
+
+type TaskListProps = { lessons: LessonListItem[]; actionLabel: string; primary?: boolean };
+
+function TaskList({ lessons, actionLabel, primary = false }: TaskListProps) {
+  const { i18n } = useTranslation();
+  return (
+    <ul>
+      {lessons.map((lesson) => {
+        const title = pickTitle(lesson.title, i18n.language);
+        return (
+          <li
+            key={lesson.id}
+            className="flex items-center gap-4 border-t border-border py-3 last:pb-0"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="font-bold">{title}</p>
+              <p className="text-ink-soft">
+                {pickTitle(lesson.islandName, i18n.language)} ·{' '}
+                {pickTitle(lesson.levelTitle, i18n.language)}
+              </p>
+            </div>
+            <LinkButton
+              variant={primary ? 'primary' : 'secondary'}
+              to={latestVersionPath(lesson)}
+              aria-label={`${actionLabel}: ${title}`}
+            >
+              {actionLabel}
+            </LinkButton>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function CoverageRow({ island }: { island: IslandCoverage }) {
+  const { i18n } = useTranslation();
+  return (
+    <li>
+      <p className="mb-1 flex justify-between gap-4">
+        <span className="font-bold">{pickTitle(island.name, i18n.language)}</span>
+        <span>
+          {island.live} / {island.total}
+        </span>
+      </p>
+      <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-surface-muted">
+        <div
+          className="h-full bg-primary"
+          style={{ width: `${(island.live / island.total) * 100}%` }}
+        />
+      </div>
+    </li>
   );
 }

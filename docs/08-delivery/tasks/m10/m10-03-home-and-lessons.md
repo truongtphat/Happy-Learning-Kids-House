@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-03 Home and lesson list"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -43,3 +43,10 @@ The Studio opens on what needs doing, and any lesson is found in seconds. Today 
 - `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0
 
 ## Report
+
+Done 2026-12-23.
+- `lesson-next-step.ts` decides Continue, Review or Open for both Home and the list, from the same rules as the editor's buttons.
+- Search needs every typed word, in any order, in the EN or VI title. The status counts follow the search.
+- A lesson without any version opens its version list, because there is nothing else to open.
+- Checked in the browser with the 26 real lessons at 1366×768, 820×1180 and 375×667, EN and VI: no sideways scrolling. 162 Studio tests pass.
+- **Found:** `import-catalog` stores island ids ("language") as island names. Fixed in M10-06, which owns the importer.
