@@ -87,7 +87,8 @@ public static class AccountExportBuilder
         rows
             .Where(row => row.ChildId == childId)
             .OrderBy(row => row.Day)
-            .Select(row => new ExportedPlayDay(row.Day, row.Seconds))
+            .ThenBy(row => row.SourceId)
+            .Select(row => new ExportedPlayDay(row.Day, row.SourceId, row.Seconds))
             .ToList();
 
     private static List<ExportedReward> RewardsFor(Guid childId, IReadOnlyList<ChildRewardRow> rows) =>

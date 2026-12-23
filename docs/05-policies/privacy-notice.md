@@ -2,7 +2,7 @@
 category: policies
 title: "Privacy notice, sign-up consent and legal checklist"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 05-policies/child-safety-and-privacy.md
   - 05-policies/security.md
@@ -24,6 +24,7 @@ The notice describes only what the app really does today. If the data model chan
 | Three secret pictures (stored only as a hash), optional | Child | Let a child open their own profile | Parent |
 | Each lesson start, answer (right or wrong, which try) and finish, with its time | Child | Work out progress and stickers | The app, while the child plays |
 | Completed lessons, best stars, tries, daily play seconds, earned stickers | Child | Save progress, show the parent dashboard, give stickers | The app, while the child plays |
+| A random number per child and device | Child | Add up the play time of several devices | The app |
 | Until when a child may play, when that was changed, and whether it was renewed on the child's device | Child | Let the adult decide how long the child plays | Parent |
 | Daily play time limit | Child | Let the adult limit play per day | Parent |
 | Linked devices: kind (phone, tablet, computer), when linked and last used, and a token hash with its device cookie (HttpOnly, strictly necessary) | Child | Let the child play on their own device without signing in | The server |

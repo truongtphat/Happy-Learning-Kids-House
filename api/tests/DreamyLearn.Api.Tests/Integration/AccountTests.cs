@@ -97,7 +97,7 @@ public sealed class AccountTests(PostgresApiFactory factory)
         var today = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         using var playDayResponse = await parent.PostAsJsonAsync(
             "/sync",
-            new { childId = child.Id, since = (string?)null, events = Array.Empty<object>(), playDay = new { date = today, seconds = 300 } },
+            new { childId = child.Id, since = (string?)null, events = Array.Empty<object>(), playTime = new { sourceId = Guid.NewGuid(), today, days = new[] { new { date = today, seconds = 300 } } } },
             TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, playDayResponse.StatusCode);
 

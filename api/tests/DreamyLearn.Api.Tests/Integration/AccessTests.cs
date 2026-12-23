@@ -152,6 +152,25 @@ public sealed class AccessTests(PostgresApiFactory factory)
     }
 
     [Fact]
+    public async Task ALinkedDeviceLearnsWhatItsChildPlayedElsewhere()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        var sibling = await ApiTestClient.CreateChildAsync(parent, "Leo");
+        using var device = await ApiTestClient.LinkDeviceAsync(factory, parent, child.Id);
+        var today = PlayDayRules.Format(DateOnly.FromDateTime(DateTime.UtcNow));
+        object Body(Guid childId, int seconds) =>
+            new { childId, playTime = new PlayTime(Guid.NewGuid(), today, [new PlayDay(today, seconds)]) };
+        using var ownSync = await parent.PostAsJsonAsync("/sync", Body(child.Id, 600), Token);
+        using var siblingSync = await parent.PostAsJsonAsync("/sync", Body(sibling.Id, 999), Token);
+
+        using var response = await device.PostAsJsonAsync("/device/sync", Body(child.Id, 60), Token);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(new PlayedElsewhere(today, 600), (await ApiTestClient.ReadAsync<SyncResponse>(response)).PlayedElsewhere);
+    }
+
+    [Fact]
     public async Task TellsADisconnectedDeviceApartFromAnUnknownOne()
     {
         using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());

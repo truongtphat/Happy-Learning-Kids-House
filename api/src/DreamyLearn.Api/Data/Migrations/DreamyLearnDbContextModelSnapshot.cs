@@ -67,6 +67,10 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("date")
                         .HasColumnName("day");
 
+                    b.Property<Guid>("SourceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("source_id");
+
                     b.Property<int>("Seconds")
                         .HasColumnType("integer")
                         .HasColumnName("seconds");
@@ -75,7 +79,7 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
-                    b.HasKey("ChildId", "Day")
+                    b.HasKey("ChildId", "Day", "SourceId")
                         .HasName("pk_child_play_day");
 
                     b.ToTable("child_play_day", (string)null);

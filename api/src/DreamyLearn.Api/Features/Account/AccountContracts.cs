@@ -40,7 +40,7 @@ public sealed record ExportedDevice(string DeviceKind, DateTimeOffset LinkedAt, 
 
 public sealed record ExportedLessonProgress(string LessonId, int BestStars, DateTimeOffset? CompletedAt, int Attempts);
 
-public sealed record ExportedPlayDay(DateOnly Date, int Seconds);
+public sealed record ExportedPlayDay(DateOnly Date, Guid SourceId, int Seconds);
 
 public sealed record ExportedReward(string Slug, DateTimeOffset EarnedAt);
 

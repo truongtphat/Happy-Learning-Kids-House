@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-01 API: play time per device and days played offline"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -71,3 +71,10 @@ public sealed record PlayedElsewhere(string Date, int Seconds); // the child's o
 Deleting old days; live "online now" status; IP addresses, device names or models.
 
 ## Report
+
+Done 2026-12-23. All API tests pass (125 integration, 274 unit), no build warnings, formatting clean.
+
+- `invalid_play_day` no longer exists as an error code; the app never used it.
+- A day sent twice in one request counts once, with the larger number.
+- `data-model.md` did not list `child_play_day` at all, and showed the access tables under "anonymous totals"; both fixed.
+- The app's sync code does not compile against the new client until M12-04.

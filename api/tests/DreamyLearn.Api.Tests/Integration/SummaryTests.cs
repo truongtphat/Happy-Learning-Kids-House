@@ -47,14 +47,14 @@ public sealed class SummaryTests(PostgresApiFactory factory)
         var localToday = DateTimeOffset.UtcNow.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         using var sync = await parent.PostAsJsonAsync(
             "/sync",
-            new { childId = child.Id, events = Array.Empty<object>(), playDay = new { date = localToday, seconds = 300 } },
+            new { childId = child.Id, events = Array.Empty<object>(), playTime = new { sourceId = Guid.NewGuid(), today = localToday, days = new[] { new { date = localToday, seconds = 300 } } } },
             TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, sync.StatusCode);
 
         using var response = await parent.GetAsync($"/children/{child.Id}/summary?today={localToday}", TestContext.Current.CancellationToken);
 
         var playDays = (await ApiTestClient.ReadAsync<SummaryResponse>(response)).PlayDays;
-        Assert.Equal(7, playDays.Count);
+        Assert.Equal(28, playDays.Count);
         Assert.Equal(new PlayDayDto(localToday, 300), playDays[^1]);
     }
 

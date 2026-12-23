@@ -3579,6 +3579,7 @@
       "ExportedPlayDay": {
         "required": [
           "date",
+          "sourceId",
           "seconds"
         ],
         "type": "object",
@@ -3586,6 +3587,10 @@
           "date": {
             "type": "string",
             "format": "date"
+          },
+          "sourceId": {
+            "type": "string",
+            "format": "uuid"
           },
           "seconds": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -4270,6 +4275,55 @@
           }
         }
       },
+      "PlayedElsewhere": {
+        "required": [
+          "date",
+          "seconds"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PlayTime": {
+        "required": [
+          "sourceId",
+          "today",
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "today": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "days": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PlayDay"
+            }
+          }
+        }
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -4662,13 +4716,13 @@
               "$ref": "#/components/schemas/SyncEvent"
             }
           },
-          "playDay": {
+          "playTime": {
             "oneOf": [
               {
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/PlayDay"
+                "$ref": "#/components/schemas/PlayTime"
               }
             ]
           },
@@ -4689,7 +4743,8 @@
           "lessonProgress",
           "rewards",
           "rejected",
-          "access"
+          "access",
+          "playedElsewhere"
         ],
         "type": "object",
         "properties": {
@@ -4716,6 +4771,9 @@
           },
           "access": {
             "$ref": "#/components/schemas/ChildAccess"
+          },
+          "playedElsewhere": {
+            "$ref": "#/components/schemas/PlayedElsewhere"
           }
         }
       },

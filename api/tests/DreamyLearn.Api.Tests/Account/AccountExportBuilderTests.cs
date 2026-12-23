@@ -40,10 +40,11 @@ public sealed class AccountExportBuilderTests
             new LessonProgressRow(leo.Id, "counting-1", 1, null, 1),
             new LessonProgressRow(leo.Id, "counting-2", 2, _now, 4),
         };
+        var tablet = Guid.NewGuid();
         var playDays = new[]
         {
-            new ChildPlayDay { ChildId = mia.Id, Day = new DateOnly(2026, 12, 18), Seconds = 420, UpdatedAt = _now },
-            new ChildPlayDay { ChildId = leo.Id, Day = new DateOnly(2026, 12, 17), Seconds = 90, UpdatedAt = _now },
+            new ChildPlayDay { ChildId = mia.Id, Day = new DateOnly(2026, 12, 18), SourceId = tablet, Seconds = 420, UpdatedAt = _now },
+            new ChildPlayDay { ChildId = leo.Id, Day = new DateOnly(2026, 12, 17), SourceId = Guid.NewGuid(), Seconds = 90, UpdatedAt = _now },
         };
         var rewards = new[]
         {
@@ -58,7 +59,7 @@ public sealed class AccountExportBuilderTests
         var leoExport = export.Children.Single(child => child.Id == leo.Id);
         Assert.Equal(["counting-1"], miaExport.LessonProgress.Select(progress => progress.LessonId));
         Assert.Equal(["counting-1", "counting-2"], leoExport.LessonProgress.Select(progress => progress.LessonId));
-        Assert.Equal(420, miaExport.PlayDays.Single().Seconds);
+        Assert.Equal(new ExportedPlayDay(new DateOnly(2026, 12, 18), tablet, 420), miaExport.PlayDays.Single());
         Assert.Equal(90, leoExport.PlayDays.Single().Seconds);
         Assert.Equal(["first-lesson"], miaExport.Rewards.Select(reward => reward.Slug));
         Assert.Equal(["five-lessons"], leoExport.Rewards.Select(reward => reward.Slug));

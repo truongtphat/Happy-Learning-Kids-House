@@ -72,13 +72,9 @@ public static class SyncEndpoints
             return Problem(StatusCodes.Status400BadRequest, "Too many events.", TooManyEvents);
         }
 
-        if (request.PlayDay is not null)
+        if (request.PlayTime?.Days?.Count > PlayDayRules.MaxDaysPerRequest)
         {
-            var playDayReason = PlayDayRules.Validate(request.PlayDay, DateTimeOffset.UtcNow);
-            if (playDayReason is not null)
-            {
-                return Problem(StatusCodes.Status400BadRequest, "Invalid play day.", playDayReason);
-            }
+            return Problem(StatusCodes.Status400BadRequest, "Too many play days.", PlayDayRules.TooManyPlayDays);
         }
 
         var since = ParseCursor(request.Since);
@@ -109,7 +105,7 @@ public static class SyncEndpoints
             try
             {
                 await StoreAndMergeAsync(db, request.ChildId, validEvents, now, rejected, cancellationToken);
-                await UpsertPlayDayAsync(db, request.ChildId, request.PlayDay, now, cancellationToken);
+                await PlayTimeStore.SaveAsync(db, request.ChildId, request.PlayTime, now, cancellationToken);
                 await GrantRewardsAsync(db, request.ChildId, now, cancellationToken);
                 await ChildAccessReader.SaveRenewalsAsync(db, request.ChildId, renewals, now, cancellationToken);
                 break;
@@ -126,7 +122,7 @@ public static class SyncEndpoints
             }
         }
 
-        return TypedResults.Ok(await BuildResponseAsync(db, request.ChildId, since, now, rejected, cancellationToken));
+        return TypedResults.Ok(await BuildResponseAsync(db, request, since, now, rejected, cancellationToken));
     }
 
     private static async Task StoreAndMergeAsync(
@@ -169,42 +165,6 @@ public static class SyncEndpoints
         }
 
         await MergeIntoLessonProgressAsync(db, childId, newEvents, lessonIdsBySlug, now, cancellationToken);
-        await db.SaveChangesAsync(cancellationToken);
-    }
-
-    private static async Task UpsertPlayDayAsync(
-        DreamyLearnDbContext db,
-        Guid childId,
-        PlayDay? playDay,
-        DateTimeOffset now,
-        CancellationToken cancellationToken)
-    {
-        if (playDay is null)
-        {
-            return;
-        }
-
-        var day = PlayDayRules.ParseDay(playDay.Date)!.Value;
-        var row = await db.ChildPlayDays.FirstOrDefaultAsync(
-            entry => entry.ChildId == childId && entry.Day == day,
-            cancellationToken);
-
-        if (row is null)
-        {
-            db.ChildPlayDays.Add(new ChildPlayDay
-            {
-                ChildId = childId,
-                Day = day,
-                Seconds = playDay.Seconds,
-                UpdatedAt = now,
-            });
-        }
-        else
-        {
-            row.Seconds = PlayDayRules.Merge(row.Seconds, playDay.Seconds);
-            row.UpdatedAt = now;
-        }
-
         await db.SaveChangesAsync(cancellationToken);
     }
 
@@ -336,12 +296,13 @@ public static class SyncEndpoints
 
     private static async Task<SyncResponse> BuildResponseAsync(
         DreamyLearnDbContext db,
-        Guid childId,
+        SyncRequest request,
         DateTimeOffset? since,
         DateTimeOffset now,
         List<RejectedEvent> rejected,
         CancellationToken cancellationToken)
     {
+        var childId = request.ChildId;
         var progressRows = await db.LessonProgresses
             .AsNoTracking()
             .Where(progress => progress.ChildId == childId && (since == null || progress.UpdatedAt >= since))
@@ -380,7 +341,8 @@ public static class SyncEndpoints
                 .ToList(),
             rewards,
             rejected,
-            await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken));
+            await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken),
+            await PlayTimeStore.ReadElsewhereAsync(db, childId, request.PlayTime, now, cancellationToken));
     }
 
     private static DateTimeOffset? ParseCursor(string? since)

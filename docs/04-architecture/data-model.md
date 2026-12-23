@@ -36,11 +36,14 @@ progress_event    (id uuid [client-generated → idempotent], child_id, lesson_i
 lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts, updated_at)   -- derived / upserted
 reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
+child_play_day    (child_id, day, source_id, seconds, updated_at)   -- source_id: random number per child and device
 
--- Anonymous usage totals: never linked to an account, child or device; rows older than 400 days are deleted
+-- Access and linked devices
 access_pass       (id, child_id, created_at, ends_at, ended_at?, renewed_on_device)
 device_link       (id, child_id, token_hash, device_kind: phone|tablet|desktop, linked_at, last_seen_at)
 device_link_code  (id, child_id, code_hash, expires_at)
+
+-- Anonymous usage totals: never linked to an account, child or device; rows older than 400 days are deleted
 metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 ```
 
@@ -48,6 +51,8 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 - `POST /sync` stores a batch of `progress_event`s for one child, merges them into `lesson_progress`, and returns that child's `lesson_progress` and `child_reward` rows changed since a `since` cursor.
 - Each event is stored once by its UUID. A retried event is skipped silently; an id that belongs to another child is rejected.
 - Merge rules: `best_stars` is the max and never decreases; `completed_at` is the earliest completion and is never undone; `attempts` counts new completions.
+- Play time comes as `playTime`: the device's `sourceId`, its own date, and seconds for up to 31 days, so days played offline arrive later. Per child, day and source the larger number is kept; sources are added up. An impossible day is skipped and never fails the sync.
+- `playedElsewhere` returns today's time on the child's other devices, for the daily limit.
 - Rows are returned when `updated_at >= since` (inclusive), so clients merge idempotently.
 
 ## Child data

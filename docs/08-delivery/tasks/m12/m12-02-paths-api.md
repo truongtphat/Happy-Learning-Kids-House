@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-02 API: learning paths"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md

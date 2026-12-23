@@ -840,6 +840,8 @@ export interface components {
         ExportedPlayDay: {
             /** Format: date */
             date: string;
+            /** Format: uuid */
+            sourceId: string;
             /** Format: int32 */
             seconds: number | string;
         };
@@ -1009,6 +1011,17 @@ export interface components {
             /** Format: int32 */
             seconds: number | string;
         };
+        PlayedElsewhere: {
+            date: string;
+            /** Format: int32 */
+            seconds: number | string;
+        };
+        PlayTime: {
+            /** Format: uuid */
+            sourceId: string;
+            today: null | string;
+            days: null | components["schemas"]["PlayDay"][];
+        };
         ProblemDetails: {
             type?: null | string;
             title?: null | string;
@@ -1097,7 +1110,7 @@ export interface components {
             childId: string;
             since: null | string;
             events: null | components["schemas"]["SyncEvent"][];
-            playDay?: null | components["schemas"]["PlayDay"];
+            playTime?: null | components["schemas"]["PlayTime"];
             renewals?: null | components["schemas"]["DeviceRenewal"][];
         };
         SyncResponse: {
@@ -1106,6 +1119,7 @@ export interface components {
             rewards: components["schemas"]["ChildRewardDto"][];
             rejected: components["schemas"]["RejectedEvent"][];
             access: components["schemas"]["ChildAccess"];
+            playedElsewhere: components["schemas"]["PlayedElsewhere"];
         };
         TtsFailureResponse: {
             key: string;

@@ -294,7 +294,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         modelBuilder.Entity<ChildPlayDay>(entity =>
         {
             entity.ToTable("child_play_day");
-            entity.HasKey(playDay => new { playDay.ChildId, playDay.Day });
+            entity.HasKey(playDay => new { playDay.ChildId, playDay.Day, playDay.SourceId });
             entity.HasOne<ChildProfile>()
                 .WithMany()
                 .HasForeignKey(playDay => playDay.ChildId)
