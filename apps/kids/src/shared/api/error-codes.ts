@@ -1,4 +1,4 @@
-export type ErrorNamespace = 'account' | 'children' | 'access';
+export type ErrorNamespace = 'account' | 'children' | 'access' | 'paths';
 
 const ACCOUNT_CODES = [
   'invalid_email',
@@ -26,6 +26,10 @@ const ACCESS_CODES = [
   'invalid_link_code',
   'device_limit',
 ];
+const PATH_ERROR_KEYS: Record<string, string> = {
+  invalid_path_title: 'paths.errors.invalid_path_title',
+  path_limit: 'paths.limit',
+};
 const WRONG_PASSWORD = 'invalid_credentials';
 
 const NETWORK_STATUS = 0;
@@ -41,6 +45,8 @@ export function describeApiError(
   if (status === TOO_MANY_REQUESTS) return 'account.errors.tooMany';
 
   const code = errors?.[0];
+  // Whatever else went wrong, the adult can only try again.
+  if (namespace === 'paths') return (code && PATH_ERROR_KEYS[code]) || 'paths.errors.save';
   if (code === undefined) return 'account.errors.generic';
   if (namespace === 'access' && code === WRONG_PASSWORD) return 'access.errors.wrongPassword';
   if (ACCESS_CODES.includes(code)) return `access.errors.${code}`;

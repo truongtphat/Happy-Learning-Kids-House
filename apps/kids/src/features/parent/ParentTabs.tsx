@@ -9,13 +9,19 @@ import { TabList } from './shared/TabList';
 const DashboardScreen = lazy(() =>
   import('./dashboard/DashboardScreen').then((module) => ({ default: module.DashboardScreen })),
 );
+const PathsScreen = lazy(() =>
+  import('./paths/PathsScreen').then((module) => ({ default: module.PathsScreen })),
+);
+const UnsavedQuestion = lazy(() =>
+  import('./paths/UnsavedQuestion').then((module) => ({ default: module.UnsavedQuestion })),
+);
 const SettingsScreen = lazy(() =>
   import('./settings/SettingsScreen').then((module) => ({ default: module.SettingsScreen })),
 );
 
-type ParentTab = 'children' | 'progress' | 'settings';
+type ParentTab = 'children' | 'paths' | 'progress' | 'settings';
 
-const PARENT_TABS: ParentTab[] = ['children', 'progress', 'settings'];
+const PARENT_TABS: ParentTab[] = ['children', 'paths', 'progress', 'settings'];
 
 type ParentTabsProps = {
   onPlay: (childId: string) => void;
@@ -27,6 +33,9 @@ export function ParentTabs({ onPlay, onAccountDeleted }: ParentTabsProps) {
   const [tab, setTab] = useState<ParentTab>('children');
   const [children, setChildren] = useState<ChildProfile[]>([]);
   const [selectedId, setSelectedId] = useState<string>();
+  const [unsavedPath, setUnsavedPath] = useState(false);
+  // Set while the adult is asked whether to leave an unsaved path for this tab.
+  const [askedTab, setAskedTab] = useState<ParentTab>();
 
   useEffect(() => {
     let active = true;
@@ -50,11 +59,17 @@ export function ParentTabs({ onPlay, onAccountDeleted }: ParentTabsProps) {
       <TabList
         tabs={PARENT_TABS.map((id) => ({ id, label: t(`parentTabs.${id}`) }))}
         selected={tab}
-        onSelect={setTab}
+        onSelect={(next) => (unsavedPath && next !== tab ? setAskedTab(next) : setTab(next))}
       />
 
       <div role="tabpanel" className="flex flex-col gap-5">
         {tab === 'children' ? <ChildrenScreen onPlay={onPlay} /> : null}
+
+        {tab === 'paths' ? (
+          <Suspense fallback={<p>{t('account.loading')}</p>}>
+            <PathsScreen children={children} onUnsavedChange={setUnsavedPath} />
+          </Suspense>
+        ) : null}
 
         {tab === 'progress' ? (
           children.length === 0 ? (
@@ -78,6 +93,18 @@ export function ParentTabs({ onPlay, onAccountDeleted }: ParentTabsProps) {
           </Suspense>
         ) : null}
       </div>
+
+      {askedTab ? (
+        <Suspense>
+          <UnsavedQuestion
+            onStay={() => setAskedTab(undefined)}
+            onLeave={() => {
+              setTab(askedTab);
+              setAskedTab(undefined);
+            }}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

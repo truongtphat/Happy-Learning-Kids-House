@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-06 Parent area: make and give paths"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -56,3 +56,9 @@ As M12-05.
 Minutes per lesson and curriculum filters (the catalog has neither), ready-made paths, copying a path.
 
 ## Report
+
+Done 2026-12-23. 106 parent-area tests pass. Looked at with a mocked API at 375, 820 and 1366 px in Vietnamese and 375 px in English.
+
+- The question box of the lesson player is now the shared `ModalDialog`, also used for "Leave without saving?". Changing the tab, Cancel and the browser's Back ask; "Log out" does not.
+- One text more than planned: "Leave" / "Thoát".
+- On a phone the buttons of a chosen lesson stand under its name, because the names were squeezed next to them.
