@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `main` (M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -33,11 +33,10 @@ related:
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 | M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
-| M12 My paths and adult supervision | 🚧 built 2026-12-23, gate and security review passed; waiting for the user's try-out and the merge ([plan](m12-plan.md)) |
+| M12 My paths and adult supervision | ✅ done 2026-12-23 ([plan](m12-plan.md)); PR #51 |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)
-0. **User:** try M12 (make a path, give it to a child, play a lesson from it), confirm the texts, then the pull request from `milestone/m12` to `main` ([M12-09](tasks/m12/m12-09-milestone-review.md)).
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
 2. **User:** send the lawyer brief, with two points added: learning paths, and play time per device with a random device number.
 3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
@@ -50,6 +49,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M12 closed): PR #51 is merged with all GitHub checks green. No build card is open; the next steps are the user's (above).
 - 2026-12-23 (M12 built): paths, play time over all devices and four weeks of time are done; M12-TB and M12-08 passed. An existing database needs the migrations `AddPlayDaySource` and `AddLearningPaths`. Offline end-to-end tests of the stack need a production build of the kids app (`KIDS_URL`), not the dev server.
 - 2026-12-23 (M12 started): the user gave the word. M12-01 and M12-03 are started on `milestone/m12`.
 - 2026-12-23 (M12 planned): custom learning paths, phase A, and correct play time over all devices. New rule: children learn under adult supervision, and data about them serves only that and their development. Planning found that time played offline is lost when the date changes; fixed in M12-01 and M12-04.
