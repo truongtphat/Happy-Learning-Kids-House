@@ -32,3 +32,4 @@ Close M13.
 8. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+**The user approved the M13 results on 2026-12-24.** Test results: [gate report](m13-ta-tests.md#report). Open: merge, delete the prototype folder, cleanup, and the final pictures (M13-08).
