@@ -12,7 +12,7 @@ related:
 
 # Redesign plan: kids app and Studio
 
-**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 is done (PR #34); M9 is being built.
+**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 (PR #34) and M9 (PR #35) are done; M10 is next.
 
 **Prototype:** open [redesign-prototype/index.html](redesign-prototype/index.html) in a browser (no server; run `pnpm install` once for the fonts). It switches between the kids app, the Studio, screen sizes and pictures of today's screens. All 26 lessons can be played in EN and VI.
 
