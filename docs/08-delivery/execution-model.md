@@ -2,7 +2,7 @@
 category: delivery
 title: "Execution model (orchestrator + Haiku sub-agents)"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 08-delivery/status.md
   - 08-delivery/roadmap-tasks.md
@@ -74,7 +74,18 @@ todo ──► in-progress ──► review ──► done
 
 ## Commits and merges
 - Sub-agent commit: `task(M0-03): add lesson-schema v1 with validator`.
-- The orchestrator merges reviewed branches into `milestone/mN`. When the milestone is complete: PR `milestone/mN → main`.
+- The orchestrator merges reviewed branches into `milestone/mN`. When the milestone is complete and the user has approved its [demos](#end-to-end-run-and-demos-for-the-user): PR `milestone/mN → main`.
+
+## End-to-end run and demos for the user
+**Rule:** every milestone ends with a full end-to-end test run and recorded demos, which the user reviews before the milestone is merged to `main`. **Why:** the user judges the result by seeing it work, not by reading logs, and problems between features only show when everything runs together.
+
+In the milestone review card, after the security review:
+1. **Run every end-to-end suite of the apps**, on the final code of the milestone branch: `pnpm --filter kids e2e`, `pnpm --filter kids e2e:stack` and `pnpm --filter admin e2e:stack`. All must pass. A gate that passed earlier does not replace this run. A suite that cannot run is reported to the user with the reason, never skipped silently.
+2. **Record demos** of everything new a person can see, on a computer and a phone, in English and Vietnamese where the text differs ([how to record](../07-engineering/testing-and-refactoring.md#1c-video-review-of-e2e-runs)). Seed data only, no real names.
+3. **Give them to the user:** the full path of each video, one line on what it shows, the test results, and what is still open.
+4. **Wait for the user's approval.** Then merge. Requested changes are made, tested and recorded again.
+
+Videos stay in the git-ignored `test-results/`; only the short README recording is committed. Clean up after the approval, because cleanup deletes the videos.
 
 ## Temporary files and milestone cleanup
 - **Where temp files go:** throwaway scripts, outputs and notes go in the agent's scratchpad or OS temp folder, never in the repo. Test-gate scratch (e.g. `tmp/*` branches, broken-copy folders) is deleted by the gate itself.

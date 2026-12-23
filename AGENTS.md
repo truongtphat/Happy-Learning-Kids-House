@@ -48,6 +48,7 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - After any API change: regenerate `packages/api-client` from OpenAPI.
 - Update the docs when a decision changes, and say so in the commit message.
 - Temp files go in your scratchpad, not the repo; merged worktrees, temp branches and build/test artifacts are removed at every milestone end ([execution model](docs/08-delivery/execution-model.md)).
+- **Every milestone ends with a full end-to-end run and recorded demos**, which the user reviews before the merge to `main` ([rule](docs/08-delivery/execution-model.md#end-to-end-run-and-demos-for-the-user)).
 - **New or changed rule from the user** → follow the `project-rules` skill (topic doc + one line here + decision log + update affected skills, cards and checks).
 
 ## Documentation rules

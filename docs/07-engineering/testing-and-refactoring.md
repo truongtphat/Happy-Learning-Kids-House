@@ -2,7 +2,7 @@
 category: engineering
 title: "Testing & safe refactoring"
 status: decided
-updated: 2026-12-21
+updated: 2026-12-23
 related:
   - 07-engineering/coding-standards.md
   - 04-architecture/overview.md
@@ -37,7 +37,7 @@ related:
 - **Refactors:** run the affected tests before you start and after you finish (the refactor is the feature).
 
 ## 1c. Video review of e2e runs
-At the end of a feature the user reviews recordings instead of reading logs. Every run below records a video and a trace per test (desktop and phone) into git-ignored `test-results/`, plus an HTML report in `playwright-report/`. Open it with `pnpm --filter <app> e2e:report`.
+At the end of a feature the user reviews recordings instead of reading logs; at the end of a milestone this is [required before the merge](../08-delivery/execution-model.md#end-to-end-run-and-demos-for-the-user). Every run below records a video and a trace per test (desktop and phone) into git-ignored `test-results/`, plus an HTML report in `playwright-report/`. Open it with `pnpm --filter <app> e2e:report`.
 
 | What | Command | Needs |
 |---|---|---|

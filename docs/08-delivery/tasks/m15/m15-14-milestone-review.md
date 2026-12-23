@@ -26,8 +26,9 @@ Close M15.
 2. README pass with a recording of the editor.
 3. Short guide `docs/03-content/making-scenes.md`: sizes, prompts, places, checks.
 4. Skills and project-rules check; the scene steps in `brand-art` point to the Studio.
-5. Cleanup. Data model and format docs match the code.
-6. Check the [M16 plan](../../m16-plan.md) against the code, and update it before it starts.
-7. Update `status.md`; pull request to `main`.
+5. **Full end-to-end run and demos** of everything new, then stop for the user's review ([rule](../../execution-model.md#end-to-end-run-and-demos-for-the-user)).
+6. Cleanup. Data model and format docs match the code.
+7. Check the [M16 plan](../../m16-plan.md) against the code, and update it before it starts.
+8. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report

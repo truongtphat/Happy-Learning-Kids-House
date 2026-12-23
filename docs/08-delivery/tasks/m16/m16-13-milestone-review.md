@@ -25,8 +25,9 @@ Close M16.
 1. README: "Design lessons with your own AI", with a recording.
 2. `docs/03-content/designing-with-ai.md`: connect, good requests, review, disconnect a tool, guests.
 3. Skills and project-rules check: `author-lesson` may use the tools instead of files; decide which is the main way.
-4. Cleanup; data model, tech stack and content workflow match the code.
-5. Decide with the user when M17 (AI inside the Studio) starts.
-6. Update `status.md`; pull request to `main`.
+4. **Full end-to-end run and demos** of everything new, then stop for the user's review ([rule](../../execution-model.md#end-to-end-run-and-demos-for-the-user)).
+5. Cleanup; data model, tech stack and content workflow match the code.
+6. Decide with the user when M17 (AI inside the Studio) starts.
+7. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
