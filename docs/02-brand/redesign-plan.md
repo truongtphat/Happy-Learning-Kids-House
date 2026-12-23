@@ -1,7 +1,7 @@
 ---
 category: brand
 title: "Redesign plan: kids app and Studio"
-status: in-progress
+status: decided
 updated: 2026-12-23
 related:
   - 02-brand/ux-ui-guidelines.md
@@ -12,7 +12,7 @@ related:
 
 # Redesign plan: kids app and Studio
 
-**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 (PR #34) and M9 (PR #35) are done; M10 is built and waits for the user's try-out.
+**Status: approved by the user on 2026-12-22** (the look, and choices 1–4 in §4). Choice 5 was approved on 2026-12-23. M8 (PR #34) and M9 (PR #35) are done; so is M10 (PR #45). The redesign is finished.
 
 **Prototype:** removed when M10 was built; it stays in the git history (`git show 21e5ae3:docs/02-brand/redesign-prototype/index.html`).
 

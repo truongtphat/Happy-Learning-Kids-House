@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (M9 merged in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `main` (M10 merged in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -32,10 +32,9 @@ related:
 | M5 Content | ✅ done 2026-12-18 (17 cards; 26 lessons polished, 38 pictures, text reviewed, packs built, security review passed). Going live waits for M3-10/M3-11 |
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
-| M8–M10 Redesign | 📋 approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 built 2026-12-23 on `milestone/m10`, waits for the user's try-out and merge |
+| M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
 
 ## Next steps (in order)
-0. **User:** try the Studio on a computer ([M10-09](tasks/m10/m10-09-milestone-review.md)) and merge the M10 pull request.
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
 2. **User:** send the lawyer brief.
 3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
@@ -48,6 +47,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M10 closed): PR #45 is merged and the redesign (M8–M10) is finished. No build card is open; the next steps are the user's (above). Possible agent work meanwhile: phone access for `run-local`.
 - 2026-12-23 (M10 built): the Studio has its new look, one activity at a time, plain checks and a live preview; gate M10-TA passes completely and the security review has no open finding above low. **For the deployment (M3-11): build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN`, and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`.** Without them the security headers block the API and the preview. Waiting for the user: try-out and merge (M10-09).
 - 2026-12-23 (M10 approved): the user approved the M10 plan and its new Vietnamese texts. M10-01 and M10-02 are started.
 - 2026-12-23 (M10 planned): M9 is merged (PR #35). All M10 cards are on `milestone/m10`.
