@@ -27,6 +27,8 @@ public sealed class ChildPlayDay
 {
     public required Guid ChildId { get; set; }
     public required DateOnly Day { get; set; }
+    // A random number per child and device, so time on several devices can be added up.
+    public required Guid SourceId { get; set; }
     public required int Seconds { get; set; }
     public required DateTimeOffset UpdatedAt { get; set; }
 }

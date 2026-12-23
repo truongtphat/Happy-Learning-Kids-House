@@ -11,6 +11,7 @@ export type CompletionViewProps = {
   stars: number;
   maxStars: number;
   newStickers?: readonly RewardSlug[];
+  backLabel: string;
   onBack: () => void;
   onNextLesson?: () => void;
 };
@@ -19,6 +20,7 @@ export function CompletionView({
   stars,
   maxStars,
   newStickers = [],
+  backLabel,
   onBack,
   onNextLesson,
 }: CompletionViewProps) {
@@ -59,7 +61,7 @@ export function CompletionView({
             className="flex-1"
             onClick={onBack}
           >
-            {t('completion.continue')}
+            {backLabel}
           </Button>
           {onNextLesson ? (
             <Button

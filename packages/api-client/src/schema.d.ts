@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/children/{id}/path": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["GivePath"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sync": {
         parameters: {
             query?: never;
@@ -548,6 +564,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/paths": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ListPaths"];
+        put?: never;
+        post: operations["CreatePath"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/paths/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["UpdatePath"];
+        post?: never;
+        delete: operations["DeletePath"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/account/export": {
         parameters: {
             query?: never;
@@ -660,6 +708,7 @@ export interface components {
             account: components["schemas"]["ExportedAccount"];
             sessions: components["schemas"]["ExportedSession"][];
             children: components["schemas"]["ExportedChild"][];
+            paths: components["schemas"]["ExportedPath"][];
         };
         AuthResponse: {
             accessToken: string;
@@ -696,6 +745,12 @@ export interface components {
             grownUpPinHash: null | string;
             /** Format: int32 */
             dailyLimitMinutes: number | string;
+        };
+        ChildPathDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            lessonIds: string[];
         };
         ChildResponse: {
             /** Format: uuid */
@@ -837,9 +892,26 @@ export interface components {
             /** Format: int32 */
             attempts: number | string;
         };
+        ExportedPath: {
+            title: string;
+            lessonIds: string[];
+            givenTo: components["schemas"]["ExportedPathChild"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        ExportedPathChild: {
+            /** Format: uuid */
+            childId: string;
+            /** Format: date-time */
+            givenAt: string;
+        };
         ExportedPlayDay: {
             /** Format: date */
             date: string;
+            /** Format: uuid */
+            sourceId: string;
             /** Format: int32 */
             seconds: number | string;
         };
@@ -855,6 +927,10 @@ export interface components {
             lastUsedAt: string;
             /** Format: date-time */
             expiresAt: string;
+        };
+        GivePathRequest: {
+            /** Format: uuid */
+            pathId: null | string;
         };
         GrownUpPinResponse: {
             isSet: boolean;
@@ -999,6 +1075,26 @@ export interface components {
             /** Format: int64 */
             totalBytes: number | string;
         };
+        PathProgressDto: {
+            title: string;
+            /** Format: int32 */
+            lessonsCompleted: number | string;
+            /** Format: int32 */
+            lessonsTotal: number | string;
+        };
+        PathRequest: {
+            title: null | string;
+            lessonIds: null | string[];
+        };
+        PathResponse: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            lessonIds: string[];
+            childIds: string[];
+            /** Format: date-time */
+            updatedAt: string;
+        };
         PlayDay: {
             date: null | string;
             /** Format: int32 */
@@ -1008,6 +1104,17 @@ export interface components {
             date: string;
             /** Format: int32 */
             seconds: number | string;
+        };
+        PlayedElsewhere: {
+            date: string;
+            /** Format: int32 */
+            seconds: number | string;
+        };
+        PlayTime: {
+            /** Format: uuid */
+            sourceId: string;
+            today: null | string;
+            days: null | components["schemas"]["PlayDay"][];
         };
         ProblemDetails: {
             type?: null | string;
@@ -1071,6 +1178,7 @@ export interface components {
             playDays: components["schemas"]["PlayDayDto"][];
             skills: components["schemas"]["SkillDto"][];
             recent: components["schemas"]["RecentLessonDto"][];
+            path: null | components["schemas"]["PathProgressDto"];
         };
         SummaryTotals: {
             /** Format: int32 */
@@ -1097,7 +1205,7 @@ export interface components {
             childId: string;
             since: null | string;
             events: null | components["schemas"]["SyncEvent"][];
-            playDay?: null | components["schemas"]["PlayDay"];
+            playTime?: null | components["schemas"]["PlayTime"];
             renewals?: null | components["schemas"]["DeviceRenewal"][];
         };
         SyncResponse: {
@@ -1106,6 +1214,8 @@ export interface components {
             rewards: components["schemas"]["ChildRewardDto"][];
             rejected: components["schemas"]["RejectedEvent"][];
             access: components["schemas"]["ChildAccess"];
+            playedElsewhere: components["schemas"]["PlayedElsewhere"];
+            path: null | components["schemas"]["ChildPathDto"];
         };
         TtsFailureResponse: {
             key: string;
@@ -1207,6 +1317,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CatalogResponse"];
+                };
+            };
+        };
+    };
+    GivePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GivePathRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -3140,6 +3292,177 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ListPaths: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PathResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreatePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PathRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PathResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    UpdatePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PathRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PathResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    DeletePath: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

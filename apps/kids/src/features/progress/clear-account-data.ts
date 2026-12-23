@@ -1,8 +1,14 @@
 import { getActiveChildId, setActiveChildId } from './active-child';
 import { LOCAL_CHILD_ID } from './progress-types';
 
-const LOCAL_STORAGE_PREFIXES = ['dreamylearn.dailyPlay.', 'dreamylearn.timeLimit.'];
-const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:', 'access:', 'renewals:'];
+const LOCAL_STORAGE_PREFIXES = [
+  'dreamylearn.playDays.',
+  'dreamylearn.playedElsewhere.',
+  'dreamylearn.timeLimit.',
+  // Written before play time was kept per day.
+  'dreamylearn.dailyPlay.',
+];
+const SETTING_PREFIXES = ['syncCursor:', 'syncOwner:', 'rewards:', 'access:', 'renewals:', 'path:'];
 
 const LINKED_CHILD_KEY = 'linkedChildId';
 

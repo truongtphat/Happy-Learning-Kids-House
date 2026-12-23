@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Sync;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -85,6 +86,7 @@ public static class SummaryEndpoints
             recentRows
                 .Where(row => recentSlugs.ContainsKey(row.LessonId))
                 .Select(row => new RecentLessonDto(recentSlugs[row.LessonId], row.BestStars, row.CompletedAt!.Value))
-                .ToList()));
+                .ToList(),
+            SummaryBuilder.Path(await ChildPathReader.ReadAsync(db, id, cancellationToken), completedLessonIds)));
     }
 }

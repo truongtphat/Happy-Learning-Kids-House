@@ -19,3 +19,11 @@ export function weekdayLabel(isoDate: string, language: string): string {
     new Date(`${isoDate}T00:00:00Z`),
   );
 }
+
+export function dateRangeLabel(from: string, to: string, language: string): string {
+  return new Intl.DateTimeFormat(language, {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).formatRange(new Date(`${from}T00:00:00Z`), new Date(`${to}T00:00:00Z`));
+}

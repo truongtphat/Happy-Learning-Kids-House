@@ -1,31 +1,48 @@
 import type { Catalog, IslandId } from '@dreamylearn/lesson-schema';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type CSSProperties,
+  type FocusEvent,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { WORLD_MAP_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { NunuPicture } from '../../shared/ui/NunuPicture';
 import type { LessonProgress } from '../progress';
-import { ISLAND_PLACES } from './island-places';
+import { MAP_PLACES, type MapPlaceId } from './island-places';
 import { islandStars } from './island-stars';
 import { IslandMarker } from './IslandMarker';
 
 export type WorldMapProps = {
   catalog?: Catalog;
   progress: Record<string, LessonProgress>;
-  currentIslandId?: IslandId;
+  /** The stars of the child's own path; left out when they have none. */
+  myPathStars?: number;
+  currentPlaceId?: MapPlaceId;
   onOpen: (islandId: IslandId) => void;
+  onOpenPath: () => void;
 };
 
-export function WorldMap({ catalog, progress, currentIslandId, onOpen }: WorldMapProps) {
+export function WorldMap({
+  catalog,
+  progress,
+  myPathStars,
+  currentPlaceId,
+  onOpen,
+  onOpenPath,
+}: WorldMapProps) {
   const { t } = useTranslation();
   const scroller = useRef<HTMLDivElement>(null);
   const [soonIslandId, setSoonIslandId] = useState<IslandId>();
-  const soonPlace = soonIslandId ? ISLAND_PLACES[soonIslandId] : undefined;
+  const soonPlace = soonIslandId ? MAP_PLACES[soonIslandId] : undefined;
 
   useLayoutEffect(() => {
-    if (currentIslandId) centerOn(scroller.current, currentIslandId, 'instant');
-  }, [currentIslandId]);
+    if (currentPlaceId) centerOn(scroller.current, currentPlaceId, 'instant');
+  }, [currentPlaceId]);
 
   useEffect(() => {
     if (!soonIslandId) return;
@@ -41,6 +58,11 @@ export function WorldMap({ catalog, progress, currentIslandId, onOpen }: WorldMa
       document.removeEventListener('keydown', closeOnEscape);
     };
   }, [soonIslandId]);
+
+  // By keyboard: browsers leave a place that is already partly visible cut off.
+  const showOnFocus = (event: FocusEvent<HTMLElement>, id: MapPlaceId) => {
+    if (event.target.matches(':focus-visible')) centerOn(scroller.current, id, 'instant');
+  };
 
   const showSoon = (islandId: IslandId) => {
     setSoonIslandId(islandId);
@@ -64,12 +86,12 @@ export function WorldMap({ catalog, progress, currentIslandId, onOpen }: WorldMa
           className="h-full w-full max-w-none"
         />
         {/* Before the islands, so their labels stay readable on very small maps. */}
-        {currentIslandId ? (
+        {currentPlaceId ? (
           <div
             className="pointer-events-none absolute w-[7.5%]"
             style={{
-              left: `${ISLAND_PLACES[currentIslandId].nunu.left}%`,
-              top: `${ISLAND_PLACES[currentIslandId].nunu.top}%`,
+              left: `${MAP_PLACES[currentPlaceId].nunu.left}%`,
+              top: `${MAP_PLACES[currentPlaceId].nunu.top}%`,
             }}
           >
             <NunuPicture pose="point" label="" className="h-auto w-full" />
@@ -77,29 +99,35 @@ export function WorldMap({ catalog, progress, currentIslandId, onOpen }: WorldMa
         ) : null}
         {catalog ? (
           <ul>
+            {myPathStars !== undefined ? (
+              <li
+                className="absolute"
+                style={placeStyle('path')}
+                onFocus={(event) => showOnFocus(event, 'path')}
+              >
+                <IslandMarker
+                  name={t('map.myPath')}
+                  stars={myPathStars}
+                  current={currentPlaceId === 'path'}
+                  compact
+                  onPress={onOpenPath}
+                />
+              </li>
+            ) : null}
             {catalog.islands.map((island) => {
               const { id } = island;
-              const { left, top, width, height } = ISLAND_PLACES[id];
               const live = island.status === 'live';
               return (
                 <li
                   key={id}
-                  // By keyboard: browsers leave an island that is already partly visible cut off.
-                  onFocus={({ target }) => {
-                    if (target.matches(':focus-visible')) centerOn(scroller.current, id, 'instant');
-                  }}
                   className="absolute"
-                  style={{
-                    left: `${left}%`,
-                    top: `${top}%`,
-                    width: `${width}%`,
-                    height: `${height}%`,
-                  }}
+                  style={placeStyle(id)}
+                  onFocus={(event) => showOnFocus(event, id)}
                 >
                   <IslandMarker
                     name={t(`islands.${id}`)}
                     stars={live ? islandStars(island, progress) : undefined}
-                    current={id === currentIslandId}
+                    current={id === currentPlaceId}
                     onPress={() => (live ? onOpen(id) : showSoon(id))}
                   />
                 </li>
@@ -136,9 +164,14 @@ export function WorldMap({ catalog, progress, currentIslandId, onOpen }: WorldMa
   );
 }
 
-function centerOn(scroller: HTMLElement | null, islandId: IslandId, behavior: ScrollBehavior) {
+function placeStyle(id: MapPlaceId): CSSProperties {
+  const { left, top, width, height } = MAP_PLACES[id];
+  return { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` };
+}
+
+function centerOn(scroller: HTMLElement | null, placeId: MapPlaceId, behavior: ScrollBehavior) {
   if (!scroller) return;
-  const { left, width } = ISLAND_PLACES[islandId];
+  const { left, width } = MAP_PLACES[placeId];
   const middle = (scroller.scrollWidth * (left + width / 2)) / 100;
   scroller.scrollTo({ left: middle - scroller.clientWidth / 2, behavior });
 }

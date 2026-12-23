@@ -9,13 +9,15 @@ import {
   renewOnDevice,
   setLinkedChildId,
 } from '../access/access-store';
-import { saveDailyPlay } from '../daily-play/daily-play-storage';
+import { countPlaySeconds, loadPlayDays } from '../daily-play/daily-play-storage';
+import { getActivePath } from '../my-path';
 import { setAccessToken } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
 import { recordEvent } from '../progress/progress-store';
 import { LOCAL_CHILD_ID } from '../progress/progress-types';
 import { getEarnedRewards } from '../rewards/reward-store';
+import { secondsPlayedElsewhere } from '../time-limit/played-elsewhere';
 import { runSync, runSyncAfterCurrent, type SyncDeps } from './run-sync';
 
 const CHILD = '22222222-2222-4222-8222-222222222222';
@@ -44,7 +46,8 @@ function emptyResponse(cursor = 'cursor-1', rejected: { id: string; reason: stri
     grownUpPinHash: null,
     dailyLimitMinutes: 0,
   };
-  return { cursor, lessonProgress: [], rewards: [], rejected, access };
+  const playedElsewhere = { date: '2026-12-17', seconds: 0 };
+  return { cursor, lessonProgress: [], rewards: [], rejected, access, playedElsewhere, path: null };
 }
 
 const tokenFor = (accountId: string) => `h.${btoa(JSON.stringify({ sub: accountId }))}.s`;
@@ -65,6 +68,7 @@ beforeEach(async () => {
   await progressDatabase.progressEvents.clear();
   await progressDatabase.lessonProgress.clear();
   await progressDatabase.settings.clear();
+  localStorage.clear();
   setAccessToken('access-token');
   await setActiveChildId(CHILD);
   vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
@@ -307,15 +311,74 @@ describe('runSync', () => {
     expect(await getEarnedRewards(CHILD)).toContain('first-lesson');
   });
 
-  it('sendsTodaysPlayDay', async () => {
-    saveDailyPlay(CHILD, { date: '2026-12-17', seconds: 90 });
-    const { client, POST } = stubClient([{ status: 200, body: emptyResponse() }]);
+  it('keeps the path from the adult, and drops it when it was taken away', async () => {
+    const path = { id: 'path-1', title: 'Weekend', lessonIds: ['lang-letters-01'] };
+    const { client } = stubClient([
+      { status: 200, body: { ...emptyResponse(), path } },
+      { status: 200, body: emptyResponse() },
+    ]);
 
     await runSync(deps(client));
+    expect(await getActivePath()).toEqual({ title: 'Weekend', lessonIds: ['lang-letters-01'] });
+    await runSync(deps(client));
+    expect(await getActivePath()).toBeUndefined();
+  });
 
-    expect(POST.mock.calls[0]?.[1].body).toHaveProperty('playDay', {
-      date: '2026-12-17',
-      seconds: 90,
+  describe('play time', () => {
+    const dayBefore = new Date('2026-12-16T10:00:00.000Z');
+    const thisDay = new Date('2026-12-17T10:00:00.000Z');
+    const sentPlayTime = (POST: ReturnType<typeof stubClient>['POST'], call = 0) =>
+      (POST.mock.calls[call]?.[1].body as { playTime?: unknown }).playTime;
+
+    beforeEach(() => {
+      countPlaySeconds(CHILD, 600, dayBefore);
+      countPlaySeconds(CHILD, 90, thisDay);
+    });
+
+    it('sends days played offline, then keeps only today', async () => {
+      const { sourceId } = loadPlayDays(CHILD);
+      const { client, POST } = stubClient([]);
+
+      await runSync(deps(client));
+      await runSync(deps(client));
+
+      const today = { date: '2026-12-17', seconds: 90 };
+      expect(sentPlayTime(POST)).toEqual({
+        sourceId,
+        today: '2026-12-17',
+        days: [{ date: '2026-12-16', seconds: 600 }, today],
+      });
+      expect(sentPlayTime(POST, 1)).toEqual({ sourceId, today: '2026-12-17', days: [today] });
+    });
+
+    it('sends them from a linked device too', async () => {
+      setAccessToken(undefined);
+      await setLinkedChildId(CHILD);
+      const { client, POST } = stubClient([]);
+
+      await runSync(deps(client));
+
+      expect(POST.mock.calls[0]?.[0]).toBe('/device/sync');
+      expect(loadPlayDays(CHILD).days).toEqual([{ date: '2026-12-17', seconds: 90 }]);
+    });
+
+    it('keeps every day when the sync fails', async () => {
+      const { client } = stubClient([{ status: 500 }]);
+
+      expect(await runSync(deps(client))).toBe('retryLater');
+
+      expect(loadPlayDays(CHILD).days).toHaveLength(2);
+    });
+
+    it('stores what was played on other devices', async () => {
+      const playedElsewhere = { date: '2026-12-17', seconds: 900 };
+      const { client } = stubClient([
+        { status: 200, body: { ...emptyResponse(), playedElsewhere } },
+      ]);
+
+      await runSync(deps(client));
+
+      expect(secondsPlayedElsewhere(CHILD, thisDay)).toBe(900);
     });
   });
 });

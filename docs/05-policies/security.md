@@ -63,7 +63,7 @@ The review covers:
 1. **Automated:** run all scanners (`.claude/skills/security-review/scripts/security_scan.py`) and resolve the findings.
 2. **Secrets:** scan the full git history; check that `.env.example` contains only placeholders.
 3. **Changes this milestone:** review new endpoints, auth and authorization, input handling, uploads, headers and dependencies against §2 and the matching **OWASP ASVS Level 1** items.
-4. **Child data:** any new data collected? Is it still minimal, consented and deletable?
+4. **Child data:** any new data collected? Is it still minimal, consented, deletable and used only for [supervision and the child's development](child-safety-and-privacy.md#adult-supervision-and-online-time)?
 5. **Report:** findings with severity (critical / high / medium / low), each fixed or turned into a task card. Logged in [security reviews](#security-review-log).
 
 ## Security review log
@@ -82,3 +82,4 @@ The review covers:
 | M9 | 2026-12-23 | Pass: 4/4 scanners clean; new look only: gate, sign-in, passes, PIN and consent text unchanged; stickers shown early are display only; no new dependency, stored data, API or CSP change ([M9-07](../08-delivery/tasks/m9/m9-07-security-review.md)) | – |
 | M10 | 2026-12-23 | Pass: 4/4 scanners clean; only the Studio can embed `/preview` (tested with real sites), reading media is staff only and by id, the Studio got its own strict headers (closes the M4 finding), and the kids policy now allows its API ([M10-08](../08-delivery/tasks/m10/m10-08-security-review.md)) | 1 low, accepted: missing Vietnamese is blocked in the Studio, not by the API |
 | M11 | 2026-12-23 | Pass: 4/4 scanners clean; one new catalog field, no new endpoint, package or child data; no links or markup in the 83 lessons ([M11-04](../08-delivery/tasks/m11/m11-04-security-review.md)) | none |
+| M12 | 2026-12-23 | Pass: 4/4 scanners clean; every path call checked with another parent, staff and a linked device; path names are plain text; the random device number is per child, not logged, in the download and deleted with the child; no new dependency ([M12-08](../08-delivery/tasks/m12/m12-08-security-review.md)) | none |

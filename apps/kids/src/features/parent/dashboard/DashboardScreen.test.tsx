@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import i18n from '../../../shared/i18n/i18n';
 import { getPass } from '../access/access-api';
 import type { ChildProfile } from '../children-api';
 import { DashboardScreen } from './DashboardScreen';
@@ -40,10 +41,11 @@ const CHILD = { id: 'child-1', nickname: 'Mia' } as ChildProfile;
 
 const FULL_SUMMARY = {
   totals: { lessonsCompleted: 12, stars: 30, attempts: 41 },
-  playDays: [
-    { date: '2026-12-19', seconds: 630 },
-    { date: '2026-12-20', seconds: 630 },
-  ],
+  playDays: Array.from({ length: 28 }, (_, index) => ({
+    date: `2026-12-${String(index + 1).padStart(2, '0')}`,
+    seconds: index === 5 ? 3000 : index >= 26 ? 630 : 0,
+  })),
+  path: { title: 'Weekend', lessonsCompleted: 4, lessonsTotal: 10 },
   skills: [{ framework: 'MATH', code: 'A1', lessonsCompleted: 1, lessonsTotal: 2 }],
   recent: [{ lessonId: 'lesson-count-to-5', stars: 3, completedAt: '2026-12-20T08:00:00Z' }],
 };
@@ -51,6 +53,7 @@ const FULL_SUMMARY = {
 const EMPTY_SUMMARY = {
   totals: { lessonsCompleted: 0, stars: 0, attempts: 0 },
   playDays: [],
+  path: null,
   skills: [],
   recent: [],
 };
@@ -58,6 +61,8 @@ const EMPTY_SUMMARY = {
 const mockedGetChildSummary = vi.mocked(getChildSummary);
 
 describe('DashboardScreen', () => {
+  afterEach(() => i18n.changeLanguage('en'));
+
   beforeEach(() => {
     mockedGetChildSummary.mockReset();
     vi.mocked(getPass).mockResolvedValue({
@@ -83,6 +88,45 @@ describe('DashboardScreen', () => {
 
     // 2 x 10.5 minutes: rounded only once, at the end.
     expect((await screen.findByText('Last 7 days')).parentElement).toHaveTextContent('21 min');
+  });
+
+  it('chartsOnlyTheLastSevenDays', async () => {
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    const chart = await screen.findByRole('list', { name: 'Minutes played each day' });
+    expect(within(chart).getAllByRole('listitem')).toHaveLength(7);
+  });
+
+  it('listsFourWeeksAndThePath', async () => {
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(await screen.findByText('21 min · 2 days')).toBeInTheDocument();
+    expect(screen.getByText('50 min · 1 day')).toBeInTheDocument();
+    expect(screen.getByText('Weekend')).toBeInTheDocument();
+    expect(screen.getByText('4 of 10 lessons')).toBeInTheDocument();
+  });
+
+  it('leavesThePathOutWhenThereIsNone', async () => {
+    mockedGetChildSummary.mockResolvedValue({
+      ok: true,
+      data: { ...FULL_SUMMARY, path: null },
+    } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(await screen.findByText('Last 4 weeks')).toBeInTheDocument();
+    expect(screen.queryByText('Learning paths')).toBeNull();
+  });
+
+  it('speaksVietnamese', async () => {
+    await i18n.changeLanguage('vi');
+    mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
+    render(<DashboardScreen child={CHILD} />);
+
+    expect(await screen.findByText('4 tuần gần đây')).toBeInTheDocument();
+    expect(screen.getByText('21 phút · 2 ngày')).toBeInTheDocument();
+    expect(screen.getByText('4 trên 10 bài')).toBeInTheDocument();
   });
 
   it('showsUntilWhenTheChildMayPlayAndLetsTheParentChangeIt', async () => {

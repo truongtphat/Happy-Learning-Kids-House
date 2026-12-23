@@ -3,17 +3,22 @@ import { expect, type Page, type Route } from '@playwright/test';
 const CHILD_ID = 'e2e-child';
 const DAY_MS = 86_400_000;
 
-type ChildOptions = { daysLeft?: number; pinHash?: string };
+type ChildPath = { title: string; lessonIds: string[] };
+type ChildOptions = { daysLeft?: number; pinHash?: string; path?: ChildPath };
 
 /** Makes this browser a child's own device, as after opening it with a code from an adult. */
-export async function openForChild(page: Page, { daysLeft = 30, pinHash }: ChildOptions = {}) {
+export async function openForChild(
+  page: Page,
+  { daysLeft = 30, pinHash, path }: ChildOptions = {},
+) {
   const endsAt = new Date(Date.now() + daysLeft * DAY_MS).toISOString();
-  await page.context().route('**/device/sync', (route) => answerSync(route, endsAt, pinHash));
+  await page.context().route('**/device/sync', (route) => answerSync(route, endsAt, pinHash, path));
   await page.goto('/');
   const settings = {
     activeChildId: CHILD_ID,
     linkedChildId: CHILD_ID,
     [`access:${CHILD_ID}`]: JSON.stringify({ endsAt, pinHash }),
+    [`path:${CHILD_ID}`]: JSON.stringify(path ?? null),
   };
   await expect(() => page.evaluate(saveSettings, settings)).toPass({ timeout: 10_000 });
 }
@@ -39,7 +44,7 @@ function saveSettings(settings: Record<string, string>): Promise<void> {
   });
 }
 
-function answerSync(route: Route, endsAt: string, pinHash?: string) {
+function answerSync(route: Route, endsAt: string, pinHash?: string, path?: ChildPath) {
   const now = new Date().toISOString();
   return route.fulfill({
     status: 200,
@@ -54,6 +59,8 @@ function answerSync(route: Route, endsAt: string, pinHash?: string) {
       rewards: [],
       rejected: [],
       access: { endsAt, serverTime: now, grownUpPinHash: pinHash ?? null, dailyLimitMinutes: 0 },
+      playedElsewhere: { date: now.slice(0, 10), seconds: 0 },
+      path: path ? { id: 'e2e-path', ...path } : null,
     }),
   });
 }

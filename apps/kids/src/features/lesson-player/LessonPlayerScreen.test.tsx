@@ -10,10 +10,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
 import { getAccessState } from '../access/access-store';
+import { getActivePath } from '../my-path/path-store';
 import { recordCompletion, recordEvent } from '../progress';
 import { LessonPlayerScreen } from './LessonPlayerScreen';
 
 vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
+vi.mock('../my-path/path-store', () => ({ getActivePath: vi.fn(async () => undefined) }));
 vi.mock('../progress', () => ({
   getAllLessonProgress: vi.fn(async () => []),
   recordEvent: vi.fn(async () => ({})),
@@ -40,6 +42,7 @@ function renderPlayer(lessonPath = '/lesson/lang-letters-01') {
     [
       { path: '/lesson/:lessonId', element: <LessonPlayerScreen /> },
       { path: '/island/:islandId', element: <p>island page</p> },
+      { path: '/path', element: <p>path page</p> },
       { path: '/map', element: <p>map page</p> },
       { path: '/try', element: <p>try page</p> },
       { path: '/waiting', element: <p>waiting page</p> },
@@ -47,6 +50,17 @@ function renderPlayer(lessonPath = '/lesson/lang-letters-01') {
     { initialEntries: [lessonPath] },
   );
   render(<RouterProvider router={router} />);
+  return router;
+}
+
+async function playToTheEnd() {
+  await screen.findByRole('heading', { name: 'Which one is B?' });
+  await userEvent.click(screen.getByRole('button', { name: 'B' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+  await userEvent.click(screen.getByRole('button', { name: '3' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }));
 }
 
 describe('LessonPlayerScreen', () => {
@@ -211,6 +225,52 @@ describe('LessonPlayerScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Back to the island' }));
     expect(screen.getByText('island page')).toBeInTheDocument();
+  });
+
+  describe('from the path of an adult', () => {
+    const fromPath = '/lesson/lang-letters-01?from=path';
+
+    it('goes on with the next lesson of the path, also on another island', async () => {
+      vi.mocked(getActivePath).mockResolvedValueOnce({
+        title: 'Weekend',
+        lessonIds: ['lang-letters-01', 'math-count-01', 'lang-letters-02'],
+      });
+      const router = renderPlayer(fromPath);
+      await playToTheEnd();
+      await userEvent.click(await screen.findByRole('button', { name: 'Next lesson' }));
+      expect(router.state.location).toMatchObject({
+        pathname: '/lesson/math-count-01',
+        search: '?from=path',
+      });
+    });
+
+    it('never leaves the path after its last lesson', async () => {
+      vi.mocked(getActivePath).mockResolvedValueOnce({
+        title: 'Weekend',
+        lessonIds: ['lang-letters-01'],
+      });
+      renderPlayer(fromPath);
+      await playToTheEnd();
+      const back = await screen.findByRole('button', { name: 'Back to my path' });
+      expect(screen.queryByRole('button', { name: 'Next lesson' })).toBeNull();
+      await userEvent.click(back);
+      expect(screen.getByText('path page')).toBeInTheDocument();
+    });
+
+    it('can be finished when the path was just taken away', async () => {
+      renderPlayer(fromPath);
+      await playToTheEnd();
+      expect(await screen.findByText('You did it!')).toBeInTheDocument();
+      expect(recordCompletion).toHaveBeenCalledOnce();
+    });
+
+    it('Back leaves to the path', async () => {
+      renderPlayer(fromPath);
+      await screen.findByRole('heading', { name: 'Which one is B?' });
+      await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Leave' }));
+      expect(screen.getByText('path page')).toBeInTheDocument();
+    });
   });
 
   it('speaks Vietnamese', async () => {

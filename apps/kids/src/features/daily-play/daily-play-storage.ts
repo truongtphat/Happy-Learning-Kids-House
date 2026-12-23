@@ -1,20 +1,42 @@
 import { toLocalDate } from '../../shared/date/local-date';
-import { type DailyPlay, dailyPlayKey, readDailyPlay } from './daily-play';
+import {
+  addPlaySeconds,
+  dropSentDays,
+  type PlayDay,
+  type PlayDays,
+  readPlayDays,
+  secondsOn,
+} from './play-days';
 
-export function loadDailyPlay(childId: string, now: Date = new Date()): DailyPlay {
+export const playDaysKey = (childId: string) => `dreamylearn.playDays.${childId}`;
+
+export function loadPlayDays(childId: string): PlayDays {
   let raw: string | null;
   try {
-    raw = localStorage.getItem(dailyPlayKey(childId));
+    raw = localStorage.getItem(playDaysKey(childId));
   } catch {
     raw = null;
   }
-  return readDailyPlay(raw, toLocalDate(now));
+  return readPlayDays(raw);
 }
 
-export function saveDailyPlay(childId: string, value: DailyPlay): void {
+export function secondsPlayedToday(childId: string, now: Date = new Date()): number {
+  return secondsOn(loadPlayDays(childId), toLocalDate(now));
+}
+
+export function countPlaySeconds(childId: string, seconds: number, now: Date = new Date()): void {
+  savePlayDays(childId, addPlaySeconds(loadPlayDays(childId), toLocalDate(now), seconds));
+}
+
+export function removeSentDays(childId: string, sent: PlayDay[], today: string): void {
+  if (sent.length === 0) return;
+  savePlayDays(childId, dropSentDays(loadPlayDays(childId), sent, today));
+}
+
+function savePlayDays(childId: string, value: PlayDays): void {
   try {
-    localStorage.setItem(dailyPlayKey(childId), JSON.stringify(value));
+    localStorage.setItem(playDaysKey(childId), JSON.stringify(value));
   } catch {
-    // Storage unavailable (private mode): the day's seconds are not kept.
+    // Storage unavailable (private mode): the seconds are not kept.
   }
 }

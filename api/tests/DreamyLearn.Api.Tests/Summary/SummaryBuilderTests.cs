@@ -7,12 +7,12 @@ public sealed class SummaryBuilderTests
     private static readonly DateOnly _today = new(2026, 12, 18);
 
     [Fact]
-    public void PlayDaysAlwaysSevenEntriesOldestFirst()
+    public void PlayDaysAlwaysFourWeeksOldestFirst()
     {
         var playDays = SummaryBuilder.PlayDays([], _today);
 
-        Assert.Equal(7, playDays.Count);
-        Assert.Equal("2026-12-12", playDays[0].Date);
+        Assert.Equal(28, playDays.Count);
+        Assert.Equal("2026-11-21", playDays[0].Date);
         Assert.Equal("2026-12-18", playDays[^1].Date);
     }
 
@@ -26,9 +26,19 @@ public sealed class SummaryBuilderTests
     }
 
     [Fact]
+    public void PlayDaysAddUpTheDevicesOfADay()
+    {
+        var day = new DateOnly(2026, 12, 15);
+
+        var playDays = SummaryBuilder.PlayDays([(day, 240), (day, 600)], _today);
+
+        Assert.Equal(840, playDays.Single(entry => entry.Date == "2026-12-15").Seconds);
+    }
+
+    [Fact]
     public void PlayDaysIgnoresRowsOutsideTheWindow()
     {
-        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 12, 10), 600)], _today);
+        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 11, 20), 600)], _today);
 
         Assert.All(playDays, day => Assert.Equal(0, day.Seconds));
     }

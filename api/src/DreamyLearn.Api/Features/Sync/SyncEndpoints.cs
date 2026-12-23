@@ -4,6 +4,8 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Rewards;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -72,13 +74,9 @@ public static class SyncEndpoints
             return Problem(StatusCodes.Status400BadRequest, "Too many events.", TooManyEvents);
         }
 
-        if (request.PlayDay is not null)
+        if (request.PlayTime?.Days?.Count > PlayDayRules.MaxDaysPerRequest)
         {
-            var playDayReason = PlayDayRules.Validate(request.PlayDay, DateTimeOffset.UtcNow);
-            if (playDayReason is not null)
-            {
-                return Problem(StatusCodes.Status400BadRequest, "Invalid play day.", playDayReason);
-            }
+            return Problem(StatusCodes.Status400BadRequest, "Too many play days.", PlayDayRules.TooManyPlayDays);
         }
 
         var since = ParseCursor(request.Since);
@@ -109,7 +107,7 @@ public static class SyncEndpoints
             try
             {
                 await StoreAndMergeAsync(db, request.ChildId, validEvents, now, rejected, cancellationToken);
-                await UpsertPlayDayAsync(db, request.ChildId, request.PlayDay, now, cancellationToken);
+                await PlayTimeStore.SaveAsync(db, request.ChildId, request.PlayTime, now, cancellationToken);
                 await GrantRewardsAsync(db, request.ChildId, now, cancellationToken);
                 await ChildAccessReader.SaveRenewalsAsync(db, request.ChildId, renewals, now, cancellationToken);
                 break;
@@ -126,7 +124,7 @@ public static class SyncEndpoints
             }
         }
 
-        return TypedResults.Ok(await BuildResponseAsync(db, request.ChildId, since, now, rejected, cancellationToken));
+        return TypedResults.Ok(await BuildResponseAsync(db, request, since, now, rejected, cancellationToken));
     }
 
     private static async Task StoreAndMergeAsync(
@@ -137,7 +135,7 @@ public static class SyncEndpoints
         List<RejectedEvent> rejected,
         CancellationToken cancellationToken)
     {
-        var lessonIdsBySlug = await LoadLessonIdsBySlugAsync(db, validEvents, cancellationToken);
+        var lessonIdsBySlug = await LessonSlugs.LoadLessonIdsBySlugAsync(db, validEvents.Select(syncEvent => syncEvent.LessonId), cancellationToken);
         var resolvable = new List<SyncEvent>();
         foreach (var syncEvent in validEvents)
         {
@@ -172,42 +170,6 @@ public static class SyncEndpoints
         await db.SaveChangesAsync(cancellationToken);
     }
 
-    private static async Task UpsertPlayDayAsync(
-        DreamyLearnDbContext db,
-        Guid childId,
-        PlayDay? playDay,
-        DateTimeOffset now,
-        CancellationToken cancellationToken)
-    {
-        if (playDay is null)
-        {
-            return;
-        }
-
-        var day = PlayDayRules.ParseDay(playDay.Date)!.Value;
-        var row = await db.ChildPlayDays.FirstOrDefaultAsync(
-            entry => entry.ChildId == childId && entry.Day == day,
-            cancellationToken);
-
-        if (row is null)
-        {
-            db.ChildPlayDays.Add(new ChildPlayDay
-            {
-                ChildId = childId,
-                Day = day,
-                Seconds = playDay.Seconds,
-                UpdatedAt = now,
-            });
-        }
-        else
-        {
-            row.Seconds = PlayDayRules.Merge(row.Seconds, playDay.Seconds);
-            row.UpdatedAt = now;
-        }
-
-        await db.SaveChangesAsync(cancellationToken);
-    }
-
     private static async Task GrantRewardsAsync(
         DreamyLearnDbContext db,
         Guid childId,
@@ -216,29 +178,6 @@ public static class SyncEndpoints
     {
         await RewardGranter.GrantAsync(db, childId, now, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
-    }
-
-    private static async Task<Dictionary<string, Guid>> LoadLessonIdsBySlugAsync(
-        DreamyLearnDbContext db,
-        IReadOnlyList<SyncEvent> events,
-        CancellationToken cancellationToken)
-    {
-        var slugs = events.Select(syncEvent => syncEvent.LessonId).Distinct().ToList();
-        if (slugs.Count == 0)
-        {
-            return [];
-        }
-
-        // PostgreSQL has no min(uuid), so the lowest id per slug is picked in memory.
-        var matches = await db.Lessons
-            .AsNoTracking()
-            .Where(lesson => slugs.Contains(lesson.Slug))
-            .Select(lesson => new { lesson.Slug, lesson.Id })
-            .ToListAsync(cancellationToken);
-
-        return matches
-            .GroupBy(match => match.Slug)
-            .ToDictionary(group => group.Key, group => group.Min(match => match.Id));
     }
 
     private static async Task<List<SyncEvent>> SelectNewEventsAsync(
@@ -336,12 +275,13 @@ public static class SyncEndpoints
 
     private static async Task<SyncResponse> BuildResponseAsync(
         DreamyLearnDbContext db,
-        Guid childId,
+        SyncRequest request,
         DateTimeOffset? since,
         DateTimeOffset now,
         List<RejectedEvent> rejected,
         CancellationToken cancellationToken)
     {
+        var childId = request.ChildId;
         var progressRows = await db.LessonProgresses
             .AsNoTracking()
             .Where(progress => progress.ChildId == childId && (since == null || progress.UpdatedAt >= since))
@@ -380,7 +320,9 @@ public static class SyncEndpoints
                 .ToList(),
             rewards,
             rejected,
-            await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken));
+            await ChildAccessReader.ReadAsync(db, childId, now, cancellationToken),
+            await PlayTimeStore.ReadElsewhereAsync(db, childId, request.PlayTime, now, cancellationToken),
+            await ChildPathReader.ReadDtoAsync(db, childId, cancellationToken));
     }
 
     private static DateTimeOffset? ParseCursor(string? since)

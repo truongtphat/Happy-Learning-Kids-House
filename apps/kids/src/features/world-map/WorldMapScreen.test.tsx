@@ -3,13 +3,18 @@ import '../../shared/i18n/i18n';
 import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createMemoryRouter, RouterProvider, useParams } from 'react-router';
+import { createMemoryRouter, RouterProvider, useLocation, useParams } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
+import { getActivePath } from '../my-path/path-store';
 import { WorldMapScreen } from './WorldMapScreen';
 
 vi.mock('../access/access-store', () => ({ getAccessState: vi.fn(async () => 'open') }));
+vi.mock('../my-path/path-store', async (original) => ({
+  ...(await original<typeof import('../my-path/path-store')>()),
+  getActivePath: vi.fn(async () => undefined),
+}));
 vi.mock('../progress', () => ({
   useLessonProgress: () => ({
     ready: true,
@@ -26,7 +31,7 @@ vi.mock('../progress', () => ({
 }));
 
 function LessonPage() {
-  return <p>lesson {useParams().lessonId}</p>;
+  return <p>{`lesson ${useParams().lessonId}${useLocation().search}`}</p>;
 }
 
 function renderMap() {
@@ -35,6 +40,7 @@ function renderMap() {
       { path: '/map', element: <WorldMapScreen /> },
       { path: '/island/:islandId', element: <p>island page</p> },
       { path: '/lesson/:lessonId', element: <LessonPage /> },
+      { path: '/path', element: <p>path page</p> },
       { path: '/', element: <p>welcome page</p> },
       { path: '/rewards', element: <p>rewards page</p> },
     ],
@@ -108,6 +114,45 @@ describe('WorldMapScreen', () => {
     expect(screen.getByText('Letters F to J')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
     expect(await screen.findByText('lesson lang-letters-02')).toBeInTheDocument();
+  });
+
+  describe('with a path from an adult', () => {
+    const givePath = (...lessonIds: string[]) =>
+      vi.mocked(getActivePath).mockResolvedValue({ title: 'Weekend', lessonIds });
+
+    afterEach(() => {
+      vi.mocked(getActivePath).mockResolvedValue(undefined);
+    });
+
+    it('offers the path before the islands', async () => {
+      givePath('lang-letters-01', 'math-count-01');
+      renderMap();
+      expect(await screen.findByText('Next · My path')).toBeInTheDocument();
+      expect(screen.getByText('Count to 5')).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+      expect(await screen.findByText('lesson math-count-01?from=path')).toBeInTheDocument();
+    });
+
+    it('opens the path at the boat', async () => {
+      givePath('lang-letters-01', 'math-count-01');
+      renderMap();
+      await userEvent.click(await screen.findByRole('button', { name: 'My path, 2 stars' }));
+      expect(await screen.findByText('path page')).toBeInTheDocument();
+    });
+
+    it('offers the islands again when the path is finished', async () => {
+      givePath('lang-letters-01');
+      renderMap();
+      expect(await screen.findByText('Next · Language')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'My path, 2 stars' })).toBeInTheDocument();
+    });
+
+    it('has no boat to tap when none of the lessons exist any more', async () => {
+      givePath('gone');
+      renderMap();
+      expect(await screen.findByText('Next · Language')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /^My path/ })).toBeNull();
+    });
   });
 
   it('goes back to the welcome screen', async () => {

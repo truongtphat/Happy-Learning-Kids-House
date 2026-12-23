@@ -1,20 +1,53 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { toLocalDate } from '../../shared/date/local-date';
-import { loadDailyPlay, saveDailyPlay } from './daily-play-storage';
+import {
+  countPlaySeconds,
+  loadPlayDays,
+  removeSentDays,
+  secondsPlayedToday,
+} from './daily-play-storage';
 
-const NOW = new Date('2026-12-17T10:00:00.000Z');
+const SATURDAY = new Date(2026, 11, 19, 10);
+const SUNDAY = new Date(2026, 11, 20, 10);
 
 beforeEach(() => {
   localStorage.clear();
 });
 
-describe('daily play storage', () => {
-  it('savesAndLoadsPerChild', () => {
-    saveDailyPlay('child-1', { date: toLocalDate(NOW), seconds: 30 });
-    saveDailyPlay('child-2', { date: toLocalDate(NOW), seconds: 90 });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
-    expect(loadDailyPlay('child-1', NOW).seconds).toBe(30);
-    expect(loadDailyPlay('child-2', NOW).seconds).toBe(90);
+describe('daily play storage', () => {
+  it('counts per child, each with its own source', () => {
+    countPlaySeconds('child-1', 30, SUNDAY);
+    countPlaySeconds('child-2', 90, SUNDAY);
+
+    expect(secondsPlayedToday('child-1', SUNDAY)).toBe(30);
+    expect(secondsPlayedToday('child-2', SUNDAY)).toBe(90);
+    expect(loadPlayDays('child-1').sourceId).not.toBe(loadPlayDays('child-2').sourceId);
+  });
+
+  it('keeps one source while days come and go', () => {
+    countPlaySeconds('child-1', 30, SATURDAY);
+    const { sourceId, days } = loadPlayDays('child-1');
+    countPlaySeconds('child-1', 10, SUNDAY);
+    removeSentDays('child-1', days, '2026-12-20');
+
+    expect(loadPlayDays('child-1')).toEqual({
+      sourceId,
+      days: [{ date: '2026-12-20', seconds: 10 }],
+    });
+  });
+
+  it('counts nothing when storage is unavailable', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    countPlaySeconds('child-1', 30, SUNDAY);
+    expect(secondsPlayedToday('child-1', SUNDAY)).toBe(0);
   });
 });

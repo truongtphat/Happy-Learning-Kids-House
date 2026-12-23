@@ -1,15 +1,14 @@
-import { islandIdSchema } from '@dreamylearn/lesson-schema';
 import { describe, expect, it } from 'vitest';
 
-import { ISLAND_PLACES } from './island-places';
+import { MAP_PLACES, type MapPlaceId } from './island-places';
 
 // The map on a 375 x 667 phone, the smallest size it is made for.
 const MAP = { width: 1008, height: 567 };
 const MIN_GAP = 12;
 const MIN_TARGET = 56;
 
-const areas = islandIdSchema.options.map((id) => {
-  const place = ISLAND_PLACES[id];
+const areas = (Object.keys(MAP_PLACES) as MapPlaceId[]).map((id) => {
+  const place = MAP_PLACES[id];
   const left = (place.left / 100) * MAP.width;
   const top = (place.top / 100) * MAP.height;
   return {
@@ -21,8 +20,8 @@ const areas = islandIdSchema.options.map((id) => {
   };
 });
 
-describe('ISLAND_PLACES', () => {
-  it('has a large enough area on the picture for every island', () => {
+describe('MAP_PLACES', () => {
+  it('has a large enough area on the picture for every place', () => {
     for (const area of areas) {
       expect(area.right - area.left, area.id).toBeGreaterThanOrEqual(MIN_TARGET);
       expect(area.bottom - area.top, area.id).toBeGreaterThanOrEqual(MIN_TARGET);

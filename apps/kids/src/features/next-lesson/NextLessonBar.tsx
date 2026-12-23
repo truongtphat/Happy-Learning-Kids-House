@@ -3,18 +3,18 @@ import { useTranslation } from 'react-i18next';
 
 export type NextLessonBarProps = {
   lessonTitle: string;
-  /** Left out where the screen already says which island it is. */
-  islandName?: string;
+  /** Left out where the screen already says where it is. */
+  placeName?: string;
   onPlay: () => void;
 };
 
-export function NextLessonBar({ lessonTitle, islandName, onPlay }: NextLessonBarProps) {
+export function NextLessonBar({ lessonTitle, placeName, onPlay }: NextLessonBarProps) {
   const { t } = useTranslation();
   return (
     <footer className="flex min-h-27 items-center justify-center gap-4 rounded-t-[24px] bg-card px-5 py-3 shadow-soft sm:gap-12 short:min-h-22 short:py-2">
       <div className="min-w-0 flex-1 sm:flex-none">
         <p className="text-xl leading-snug text-ink-soft">
-          {islandName ? `${t('map.nextUp')} · ${islandName}` : t('map.nextUp')}
+          {placeName ? `${t('map.nextUp')} · ${placeName}` : t('map.nextUp')}
         </p>
         <p className="break-words font-heading text-2xl font-semibold leading-tight md:text-[1.75rem]">
           {lessonTitle}

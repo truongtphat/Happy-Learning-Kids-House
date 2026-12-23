@@ -25,6 +25,9 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<AccessPass> AccessPasses => Set<AccessPass>();
     public DbSet<DeviceLink> DeviceLinks => Set<DeviceLink>();
     public DbSet<DeviceLinkCode> DeviceLinkCodes => Set<DeviceLinkCode>();
+    public DbSet<LearningPath> LearningPaths => Set<LearningPath>();
+    public DbSet<LearningPathItem> LearningPathItems => Set<LearningPathItem>();
+    public DbSet<LearningPathChild> LearningPathChildren => Set<LearningPathChild>();
     public DbSet<MetricCounter> MetricCounters => Set<MetricCounter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -32,8 +35,54 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureAccounts(modelBuilder);
         ConfigureContent(modelBuilder);
         ConfigureProgress(modelBuilder);
+        ConfigurePaths(modelBuilder);
         ConfigureAccess(modelBuilder);
         ConfigureMetrics(modelBuilder);
+    }
+
+    private static void ConfigurePaths(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<LearningPath>(entity =>
+        {
+            entity.ToTable("learning_path");
+            entity.HasKey(path => path.Id);
+            entity.Property(path => path.Id).ValueGeneratedNever();
+            entity.Property(path => path.Title).HasMaxLength(40);
+            entity.HasOne<ParentAccount>()
+                .WithMany()
+                .HasForeignKey(path => path.ParentId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasMany(path => path.Items)
+                .WithOne()
+                .HasForeignKey(item => item.PathId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<LearningPathItem>(entity =>
+        {
+            entity.ToTable("learning_path_item");
+            entity.HasKey(item => new { item.PathId, item.Position });
+            entity.HasIndex(item => new { item.PathId, item.LessonId }).IsUnique();
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(item => item.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // The key is the child alone: a child has one path at a time.
+        modelBuilder.Entity<LearningPathChild>(entity =>
+        {
+            entity.ToTable("learning_path_child");
+            entity.HasKey(given => given.ChildId);
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(given => given.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<LearningPath>()
+                .WithMany()
+                .HasForeignKey(given => given.PathId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 
     private static void ConfigureAccess(ModelBuilder modelBuilder)
@@ -294,7 +343,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         modelBuilder.Entity<ChildPlayDay>(entity =>
         {
             entity.ToTable("child_play_day");
-            entity.HasKey(playDay => new { playDay.ChildId, playDay.Day });
+            entity.HasKey(playDay => new { playDay.ChildId, playDay.Day, playDay.SourceId });
             entity.HasOne<ChildProfile>()
                 .WithMany()
                 .HasForeignKey(playDay => playDay.ChildId)

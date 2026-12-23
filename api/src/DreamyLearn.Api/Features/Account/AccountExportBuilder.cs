@@ -34,7 +34,7 @@ public static class AccountExportBuilder
                 DevicesFor(child.Id, rows.Devices)))
             .ToList();
 
-        return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren);
+        return new AccountExport(exportedAt, account, SessionsFrom(rows.Sessions), exportedChildren, rows.Paths);
     }
 
     // Each token refresh adds a row to the same family, so one family is one sign-in.
@@ -87,7 +87,8 @@ public static class AccountExportBuilder
         rows
             .Where(row => row.ChildId == childId)
             .OrderBy(row => row.Day)
-            .Select(row => new ExportedPlayDay(row.Day, row.Seconds))
+            .ThenBy(row => row.SourceId)
+            .Select(row => new ExportedPlayDay(row.Day, row.SourceId, row.Seconds))
             .ToList();
 
     private static List<ExportedReward> RewardsFor(Guid childId, IReadOnlyList<ChildRewardRow> rows) =>

@@ -1,12 +1,12 @@
-using System.Globalization;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Paths;
+using DreamyLearn.Api.Features.Sync;
 
 namespace DreamyLearn.Api.Features.Summary;
 
 public static class SummaryBuilder
 {
-    public const int PlayDayWindowDays = 7;
-    private const string DayFormat = "yyyy-MM-dd";
+    public const int PlayDayWindowDays = 28;
 
     public static SummaryTotals Totals(IEnumerable<LessonProgress> progressRows)
     {
@@ -21,16 +21,21 @@ public static class SummaryBuilder
     {
         var secondsByDay = rows
             .GroupBy(row => row.Day)
-            .ToDictionary(group => group.Key, group => group.Max(row => row.Seconds));
+            .ToDictionary(group => group.Key, group => PlayDayRules.DayTotal(group.Select(row => row.Seconds)));
         var firstDay = today.AddDays(-(PlayDayWindowDays - 1));
 
         return Enumerable.Range(0, PlayDayWindowDays)
             .Select(offset => firstDay.AddDays(offset))
             .Select(day => new PlayDayDto(
-                day.ToString(DayFormat, CultureInfo.InvariantCulture),
+                PlayDayRules.Format(day),
                 secondsByDay.GetValueOrDefault(day)))
             .ToList();
     }
+
+    public static PathProgressDto? Path(ChildPath? path, IReadOnlySet<Guid> completedLessonIds) =>
+        path is null
+            ? null
+            : new PathProgressDto(path.Title, path.Lessons.Count(lesson => completedLessonIds.Contains(lesson.Id)), path.Lessons.Count);
 
     public static IReadOnlyList<SkillDto> Skills(
         IEnumerable<(Guid LessonId, string Framework, string Code)> publishedLessonTags,

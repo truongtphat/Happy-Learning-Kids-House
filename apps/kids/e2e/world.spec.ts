@@ -17,6 +17,10 @@ const SIZES = [
 const LOCALES = { en, vi };
 const LIVE_ISLANDS = ['language', 'math'] as const;
 const ISLAND_COUNT = 5;
+const MY_PATH = {
+  title: 'Weekend',
+  lessonIds: ['math-count-01', 'lang-letters-01', 'math-count-02'],
+};
 const CATALOG = JSON.parse(
   readFileSync(new URL('../../../content/catalog.json', import.meta.url), 'utf8'),
 ) as Catalog;
@@ -100,13 +104,47 @@ for (const [language, texts] of Object.entries(LOCALES)) {
         }
       });
     });
+
+    test(`${language} at ${size.width}×${size.height}: my path by touch and keyboard`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(size);
+      await page.addInitScript(
+        (value) => localStorage.setItem('dreamylearn.language', value),
+        language,
+      );
+      await openForChild(page, { path: MY_PATH });
+      const places = await openMap(page, ISLAND_COUNT + 1);
+      await expectRoomForFingers(places);
+      await expectBarVisible(page, texts.island.play);
+      await expectNoSidewaysScroll(page);
+
+      const boat = page.getByRole('button', { name: `${texts.map.myPath}, ` });
+      await boat.tap();
+      await expect(page).toHaveURL('/path');
+      const stones = page.getByRole('main').getByRole('listitem').getByRole('button');
+      await expect(stones).toHaveCount(MY_PATH.lessonIds.length);
+      await expectRoomForFingers(stones);
+      await expectBarVisible(page, texts.island.play);
+      await expectNoSidewaysScroll(page);
+
+      await page.goBack();
+      // Read from the device, so it can come just after the islands.
+      await expect(boat).toBeVisible();
+      await page.getByRole('button', { name: texts.map.stickers }).focus();
+      await page.keyboard.press('Tab');
+      await expect(boat).toBeFocused();
+      await expect(boat).toBeInViewport({ ratio: 0.95 });
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL('/path');
+    });
   }
 }
 
-async function openMap(page: Page): Promise<Locator> {
+async function openMap(page: Page, placeCount = ISLAND_COUNT): Promise<Locator> {
   await page.goto('/map');
   const islands = page.getByRole('main').getByRole('listitem').getByRole('button');
-  await expect(islands).toHaveCount(ISLAND_COUNT);
+  await expect(islands).toHaveCount(placeCount);
   return islands;
 }
 

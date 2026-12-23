@@ -6,38 +6,57 @@ public sealed class PlayDayRulesTests
 {
     private static readonly DateTimeOffset _now = new(2026, 12, 18, 12, 0, 0, TimeSpan.Zero);
 
-    [Fact]
-    public void AcceptsTodayAndYesterday()
+    [Theory]
+    [InlineData("2026-12-19")]
+    [InlineData("2026-12-18")]
+    [InlineData("2025-11-13")]
+    public void KeepsPossibleDays(string date)
     {
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2026-12-18", 600), _now));
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2026-12-17", 600), _now));
+        Assert.Equal(600, Assert.Single(PlayDayRules.ValidDays([new PlayDay(date, 600)], _now)).Value);
     }
 
     [Theory]
     [InlineData("2026-1-5")]
     [InlineData("")]
     [InlineData(null)]
-    public void RejectsBadDateFormat(string? date)
+    [InlineData("2026-12-20")]
+    [InlineData("2025-11-12")]
+    public void SkipsImpossibleDates(string? date)
     {
-        Assert.Equal(PlayDayRules.InvalidPlayDay, PlayDayRules.Validate(new PlayDay(date, 600), _now));
+        Assert.Empty(PlayDayRules.ValidDays([new PlayDay(date, 600)], _now));
+    }
+
+    [Theory]
+    [InlineData(-1, false)]
+    [InlineData(0, true)]
+    [InlineData(86400, true)]
+    [InlineData(86401, false)]
+    public void KeepsOnlyPossibleSeconds(int seconds, bool kept)
+    {
+        Assert.Equal(kept, PlayDayRules.ValidDays([new PlayDay("2026-12-18", seconds)], _now).Count == 1);
     }
 
     [Fact]
-    public void RejectsFarFutureAndTooOld()
+    public void ABadDayDoesNotRemoveTheGoodOnes()
     {
-        Assert.Equal(PlayDayRules.InvalidPlayDay, PlayDayRules.Validate(new PlayDay("2026-12-20", 600), _now));
-        Assert.Equal(PlayDayRules.InvalidPlayDay, PlayDayRules.Validate(new PlayDay("2025-11-12", 600), _now));
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2026-12-19", 600), _now));
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2025-11-13", 600), _now));
+        var days = PlayDayRules.ValidDays([null, new PlayDay("2030-01-01", 60), new PlayDay("2026-12-17", 120)], _now);
+
+        Assert.Equal([new KeyValuePair<DateOnly, int>(new DateOnly(2026, 12, 17), 120)], days);
     }
 
     [Fact]
-    public void RejectsOutOfRangeSeconds()
+    public void ADaySentTwiceCountsOnce()
     {
-        Assert.Equal(PlayDayRules.InvalidPlayDay, PlayDayRules.Validate(new PlayDay("2026-12-18", -1), _now));
-        Assert.Equal(PlayDayRules.InvalidPlayDay, PlayDayRules.Validate(new PlayDay("2026-12-18", 86401), _now));
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2026-12-18", 0), _now));
-        Assert.Null(PlayDayRules.Validate(new PlayDay("2026-12-18", 86400), _now));
+        var days = PlayDayRules.ValidDays([new PlayDay("2026-12-18", 300), new PlayDay("2026-12-18", 200)], _now);
+
+        Assert.Equal(300, Assert.Single(days).Value);
+    }
+
+    [Fact]
+    public void DayTotalAddsSourcesUpToOneDay()
+    {
+        Assert.Equal(900, PlayDayRules.DayTotal([600, 300]));
+        Assert.Equal(86400, PlayDayRules.DayTotal([80000, 80000]));
     }
 
     [Fact]

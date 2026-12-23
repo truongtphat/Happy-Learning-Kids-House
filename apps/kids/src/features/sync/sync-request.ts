@@ -5,6 +5,7 @@ import type { ProgressEvent } from '../progress/progress-types';
 
 export type SyncEvent = components['schemas']['SyncEvent'];
 export type SyncRequest = components['schemas']['SyncRequest'];
+export type PlayTime = components['schemas']['PlayTime'];
 
 export function toSyncEvent(event: ProgressEvent): SyncEvent {
   return {
@@ -22,14 +23,14 @@ export function buildSyncRequest(
   childId: string,
   since: string | null,
   events: ProgressEvent[],
-  playDay?: SyncRequest['playDay'],
+  playTime: PlayTime,
   renewals: PendingRenewal[] = [],
 ): SyncRequest {
   return {
     childId,
     since,
     events: events.map(toSyncEvent),
-    ...(playDay ? { playDay } : {}),
+    playTime,
     ...(renewals.length > 0 ? { renewals } : {}),
   };
 }

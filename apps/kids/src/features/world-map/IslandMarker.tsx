@@ -6,10 +6,18 @@ export type IslandMarkerProps = {
   /** Left out for an island that is not open yet. */
   stars?: number;
   current?: boolean;
+  /** One short line: for a place too small for its name and stars. The name is still read with the stars. */
+  compact?: boolean;
   onPress: () => void;
 };
 
-export function IslandMarker({ name, stars, current = false, onPress }: IslandMarkerProps) {
+export function IslandMarker({
+  name,
+  stars,
+  current = false,
+  compact = false,
+  onPress,
+}: IslandMarkerProps) {
   const { t } = useTranslation();
   const live = stars !== undefined;
   const detail = live ? t('map.stars', { count: stars }) : t('map.comingSoon');
@@ -21,14 +29,14 @@ export function IslandMarker({ name, stars, current = false, onPress }: IslandMa
       className="group flex h-full w-full touch-manipulation items-end justify-center rounded-[36px] focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary"
     >
       <span
-        className={`flex min-h-14 max-w-full flex-wrap items-center justify-center gap-x-2 rounded-[22px] border-2 bg-card px-3 py-1 font-heading font-semibold leading-tight shadow-soft transition-transform group-active:scale-95 motion-reduce:transition-none motion-reduce:group-active:scale-100 md:px-5 ${
+        className={`flex min-h-14 items-center justify-center gap-x-2 rounded-[22px] border-2 bg-card px-3 py-1 font-heading font-semibold leading-tight shadow-soft transition-transform group-active:scale-95 motion-reduce:transition-none motion-reduce:group-active:scale-100 md:px-5 ${
           live ? 'text-xl md:text-2xl' : 'text-xl text-ink-soft'
-        } ${current ? 'border-primary' : 'border-transparent'}`}
+        } ${compact ? 'shrink-0 whitespace-nowrap short:text-xl' : 'max-w-full flex-wrap'} ${current ? 'border-primary' : 'border-transparent'}`}
       >
         {live ? null : <Icon name="sprout" className="text-success" />}
         {/* The space keeps the visible text "Math 3", which the label must contain (WCAG 2.5.3). */}
         <span>{name}</span>{' '}
-        {live ? (
+        {live && !compact ? (
           <span className="flex items-center gap-1">
             <Icon name="star" className="text-reward" />
             {stars}

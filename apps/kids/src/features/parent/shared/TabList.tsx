@@ -13,7 +13,7 @@ export function TabList<Tab extends string>({ tabs, selected, onSelect }: TabLis
           type="button"
           role="tab"
           aria-selected={selected === id}
-          className={`min-h-12 flex-1 rounded-xl border-2 px-2 font-heading text-lg font-semibold leading-tight focus-visible:outline-3 focus-visible:outline-primary ${
+          className={`min-h-12 flex-1 rounded-xl border-2 px-1 font-heading text-lg font-semibold leading-tight sm:px-2 focus-visible:outline-3 focus-visible:outline-primary ${
             selected === id ? 'border-primary bg-card text-ink' : 'border-transparent text-ink-soft'
           }`}
           onClick={() => onSelect(id)}

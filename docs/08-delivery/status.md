@@ -33,11 +33,13 @@ related:
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 | M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
+| M12 My paths and adult supervision | 🚧 built 2026-12-23, gate and security review passed; waiting for the user's try-out and the merge ([plan](m12-plan.md)) |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)
+0. **User:** try M12 (make a path, give it to a child, play a lesson from it), confirm the texts, then the pull request from `milestone/m12` to `main` ([M12-09](tasks/m12/m12-09-milestone-review.md)).
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
-2. **User:** send the lawyer brief.
+2. **User:** send the lawyer brief, with two points added: learning paths, and play time per device with a random device number.
 3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
@@ -48,6 +50,9 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M12 built): paths, play time over all devices and four weeks of time are done; M12-TB and M12-08 passed. An existing database needs the migrations `AddPlayDaySource` and `AddLearningPaths`. Offline end-to-end tests of the stack need a production build of the kids app (`KIDS_URL`), not the dev server.
+- 2026-12-23 (M12 started): the user gave the word. M12-01 and M12-03 are started on `milestone/m12`.
+- 2026-12-23 (M12 planned): custom learning paths, phase A, and correct play time over all devices. New rule: children learn under adult supervision, and data about them serves only that and their development. Planning found that time played offline is lost when the date changes; fixed in M12-01 and M12-04.
 - 2026-12-23 (M11 closed): 57 grade 1 lessons are built and their Vietnamese is approved ([outline](../03-content/grade-1-outline.md)); 83 lessons in total. PR #48 and #49 are merged; gate, security review and milestone review passed. The new lessons have no recordings yet (needs the speech account). A database made before needs the migration `AddLevelContentLanguage` and a new catalog import. New levels go at the end of an island, because the importer recognises a level by its position.
 - 2026-12-23 (M10 closed): PR #45 is merged and the redesign (M8–M10) is finished. No build card is open; the next steps are the user's (above). Possible agent work meanwhile: phone access for `run-local`.
 - 2026-12-23 (M10 built): the Studio has its new look, one activity at a time, plain checks and a live preview; gate M10-TA passes completely and the security review has no open finding above low. **For the deployment (M3-11): build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN`, and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`.** Without them the security headers block the API and the preview. Waiting for the user: try-out and merge (M10-09).

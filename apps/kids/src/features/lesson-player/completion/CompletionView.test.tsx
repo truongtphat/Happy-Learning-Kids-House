@@ -7,14 +7,18 @@ import { CompletionView } from './CompletionView';
 
 describe('CompletionView', () => {
   it('celebrates the finished lesson', () => {
-    render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} />);
+    render(
+      <CompletionView backLabel="Back to the island" stars={3} maxStars={3} onBack={vi.fn()} />,
+    );
     expect(screen.getByRole('heading', { name: 'You did it!' })).toBeInTheDocument();
     expect(screen.getByText('3 of 3 stars')).toBeInTheDocument();
   });
 
   it('goes back to the island', async () => {
     const onBack = vi.fn();
-    render(<CompletionView stars={3} maxStars={3} onBack={onBack} />);
+    render(
+      <CompletionView backLabel="Back to the island" stars={3} maxStars={3} onBack={onBack} />,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Back to the island' }));
     expect(onBack).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: 'Next lesson' })).toBeNull();
@@ -22,19 +26,30 @@ describe('CompletionView', () => {
 
   it('opens the next lesson when there is one', async () => {
     const onNextLesson = vi.fn();
-    render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} onNextLesson={onNextLesson} />);
+    render(
+      <CompletionView
+        backLabel="Back to the island"
+        stars={3}
+        maxStars={3}
+        onBack={vi.fn()}
+        onNextLesson={onNextLesson}
+      />,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Next lesson' }));
     expect(onNextLesson).toHaveBeenCalledTimes(1);
   });
 
   it('shows no sticker when none was earned', () => {
-    render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} />);
+    render(
+      <CompletionView backLabel="Back to the island" stars={3} maxStars={3} onBack={vi.fn()} />,
+    );
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('shows two new stickers together', () => {
     render(
       <CompletionView
+        backLabel="Back to the island"
         stars={3}
         maxStars={3}
         newStickers={['first-lesson', 'three-stars']}
@@ -50,7 +65,9 @@ describe('CompletionView', () => {
 
   it('speaks Vietnamese', async () => {
     await i18n.changeLanguage('vi');
-    render(<CompletionView stars={3} maxStars={3} onBack={vi.fn()} />);
+    render(
+      <CompletionView backLabel="Back to the island" stars={3} maxStars={3} onBack={vi.fn()} />,
+    );
     expect(screen.getByRole('heading', { name: 'Con làm được rồi!' })).toBeInTheDocument();
     await i18n.changeLanguage('en');
   });

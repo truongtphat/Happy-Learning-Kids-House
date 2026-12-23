@@ -19,6 +19,12 @@ vi.mock('./dashboard/DashboardScreen', () => ({
   },
 }));
 
+vi.mock('./paths/PathsScreen', () => ({
+  PathsScreen: ({ onUnsavedChange }: { onUnsavedChange: (unsaved: boolean) => void }) => (
+    <button onClick={() => onUnsavedChange(true)}>change a path</button>
+  ),
+}));
+
 const settingsSpy = vi.fn();
 vi.mock('./settings/SettingsScreen', () => ({
   SettingsScreen: (props: { child?: { id: string }; onAccountDeleted: () => void }) => {
@@ -80,6 +86,20 @@ describe('ParentTabs', () => {
 
     expect(await screen.findByText('Add a child first to see this page.')).toBeInTheDocument();
     expect(within(screen.getByRole('tabpanel')).queryByRole('combobox')).toBeNull();
+  });
+
+  it('asksBeforeLeavingAnUnsavedPath', async () => {
+    const user = renderTabs();
+    await user.click(screen.getByRole('tab', { name: 'Paths' }));
+    await user.click(await screen.findByRole('button', { name: 'change a path' }));
+
+    await user.click(screen.getByRole('tab', { name: 'Children' }));
+    await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('tab', { name: 'Paths' })).toHaveAttribute('aria-selected', 'true');
+
+    await user.click(screen.getByRole('tab', { name: 'Children' }));
+    await user.click(await screen.findByRole('button', { name: 'Leave' }));
+    expect(await screen.findByText('children-screen')).toBeInTheDocument();
   });
 
   it('settingsPassesTheAccountDeletedCallback', async () => {
