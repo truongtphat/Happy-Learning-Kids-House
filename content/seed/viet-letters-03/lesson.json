@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "viet-letters-03",
+  "island": "language",
+  "level": 4,
+  "contentLanguage": "vi",
+  "objective": {
+    "en": "Read ô, ơ, d, đ with nặng and ngã",
+    "vi": "Đọc ô, ơ, d, đ với dấu nặng và dấu ngã"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-LETTERS"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-TONES"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match capital and small letters",
+        "vi": "Nối chữ hoa với chữ thường"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "D"
+          },
+          "target": {
+            "label": "d"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "Đ"
+          },
+          "target": {
+            "label": "đ"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "Ô"
+          },
+          "target": {
+            "label": "ô"
+          }
+        },
+        {
+          "id": "p4",
+          "item": {
+            "label": "Ơ"
+          },
+          "target": {
+            "label": "ơ"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture's name starts with đ?",
+        "vi": "Tên hình nào bắt đầu bằng đ?"
+      },
+      "hint": {
+        "en": "The letter đ has a small line across.",
+        "vi": "Chữ đ có một nét ngang nhỏ."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "goat",
+            "vi": "dê"
+          },
+          "hideLabel": true,
+          "symbol": "🐐",
+          "image": "goat.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "stone",
+            "vi": "đá"
+          },
+          "hideLabel": true,
+          "symbol": "🪨",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với tiếng đúng"
+      },
+      "hint": {
+        "en": "Read the words aloud first.",
+        "vi": "Con đọc to các tiếng trước nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "flag",
+              "vi": "cờ"
+            },
+            "hideLabel": true,
+            "symbol": "🚩"
+          },
+          "target": {
+            "label": "cờ"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "avocado",
+              "vi": "bơ"
+            },
+            "hideLabel": true,
+            "symbol": "🥑"
+          },
+          "target": {
+            "label": "bơ"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "goat",
+              "vi": "dê"
+            },
+            "hideLabel": true,
+            "symbol": "🐐",
+            "image": "goat.webp"
+          },
+          "target": {
+            "label": "dê"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which mark is in \"bộ\"?",
+        "vi": "Tiếng \"bộ\" có dấu gì?"
+      },
+      "hint": {
+        "en": "It is a dot under the letter.",
+        "vi": "Dấu này là một chấm ở dưới chữ."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "nặng",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "ngã"
+        },
+        {
+          "id": "c3",
+          "label": "sắc"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Put \"đ\" and \"ô\" together with the ngã mark.",
+        "vi": "Ghép \"đ\" với \"ô\", thêm dấu ngã, được tiếng nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "đỗ",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "đố"
+        },
+        {
+          "id": "c3",
+          "label": "đồ"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

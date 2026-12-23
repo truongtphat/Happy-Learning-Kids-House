@@ -53,7 +53,8 @@ public static class CatalogMapper
         return new CatalogLevelResponse(
             level.Id.ToString("N"),
             ParseLocalizedText(level.TitleJson, level.Id),
-            lessons);
+            lessons,
+            level.ContentLanguage);
     }
 
     private static LocalizedTextResponse ParseLocalizedText(string json, Guid entityId)

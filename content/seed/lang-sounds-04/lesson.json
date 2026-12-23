@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-sounds-04",
+  "island": "language",
+  "level": 3,
+  "objective": {
+    "en": "Hear the first sound of a word",
+    "vi": "Nghe âm đầu của một từ"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-ALPHABET"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture starts with P?",
+        "vi": "Hình nào bắt đầu bằng P?"
+      },
+      "hint": {
+        "en": "Say each word slowly.",
+        "vi": "Con đọc chậm từng từ nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "nose",
+          "hideLabel": true,
+          "symbol": "👃",
+          "image": "nose.webp"
+        },
+        {
+          "id": "c2",
+          "label": "pear",
+          "hideLabel": true,
+          "symbol": "🍐",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its first letter",
+        "vi": "Nối mỗi hình với chữ cái đầu tiên"
+      },
+      "hint": {
+        "en": "Say each word slowly.",
+        "vi": "Con đọc chậm từng từ nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "nose",
+            "hideLabel": true,
+            "symbol": "👃",
+            "image": "nose.webp"
+          },
+          "target": {
+            "label": "n"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "orange",
+            "hideLabel": true,
+            "symbol": "🍊"
+          },
+          "target": {
+            "label": "o"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "plane",
+            "hideLabel": true,
+            "symbol": "✈️",
+            "image": "plane.webp"
+          },
+          "target": {
+            "label": "p"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture starts with N?",
+        "vi": "Hình nào bắt đầu bằng N?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "nose",
+          "hideLabel": true,
+          "symbol": "👃",
+          "image": "nose.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "pencil",
+          "hideLabel": true,
+          "symbol": "✏️"
+        },
+        {
+          "id": "c3",
+          "label": "orange",
+          "hideLabel": true,
+          "symbol": "🍊"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which word starts with the letter q?",
+        "vi": "Từ nào bắt đầu bằng chữ q?"
+      },
+      "hint": {
+        "en": "Look at the first letter of each word.",
+        "vi": "Con nhìn chữ cái đầu của mỗi từ nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "pencil"
+        },
+        {
+          "id": "c2",
+          "label": "orange"
+        },
+        {
+          "id": "c3",
+          "label": "question",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 20
+  }
+}

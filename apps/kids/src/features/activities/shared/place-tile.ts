@@ -1,6 +1,6 @@
 /** Shared look of the items and places in matching and ordering. */
 export const TILE_CLASSES =
-  'relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-3 p-1 text-center font-heading leading-tight text-ink md:rounded-3xl md:p-3 ' +
+  'relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-3 px-0.5 py-1 text-center font-heading leading-tight text-ink md:rounded-3xl md:p-3 ' +
   'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
 // One row on every size: the columns keep their place, so nothing jumps while a child works.

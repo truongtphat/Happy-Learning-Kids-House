@@ -125,6 +125,8 @@ public static class CatalogImporter
             level.TitleJson = source.Title.GetRawText();
         }
 
+        level.ContentLanguage = source.ContentLanguage;
+
         return level;
     }
 

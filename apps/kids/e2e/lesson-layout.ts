@@ -8,12 +8,16 @@ const SCREENS = [
   { width: 1366, height: 768 },
 ];
 const MIN_TARGET_PX = 56;
+// Linux rounds every letter up to whole pixels. The extra spacing makes a word that only just fits
+// fail on every system; elsewhere it is larger, to stand in for that rounding.
+const WIDER_FONT_SPACING = process.platform === 'linux' ? '0.04em' : '0.07em';
 
 /** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
 export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {
   await expect(page.locator('[data-activity-area] button').first()).toBeVisible();
   const original = page.viewportSize();
   const problems: string[] = [];
+  await setLetterSpacing(page, WIDER_FONT_SPACING);
   for (const screen of SCREENS) {
     await page.setViewportSize(screen);
     const found = await page.evaluate(findLayoutProblems, MIN_TARGET_PX);
@@ -21,8 +25,15 @@ export async function expectFitsEveryScreen(page: Page, where: string): Promise<
       ...found.map((problem) => `${where} ${screen.width}x${screen.height}: ${problem}`),
     );
   }
+  await setLetterSpacing(page, '');
   if (original) await page.setViewportSize(original);
   expect(problems).toEqual([]);
+}
+
+async function setLetterSpacing(page: Page, spacing: string): Promise<void> {
+  await page.evaluate((value) => {
+    document.body.style.letterSpacing = value;
+  }, spacing);
 }
 
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
@@ -36,6 +47,15 @@ async function findLayoutProblems(minTarget: number): Promise<string[]> {
     problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);
   if (area.scrollWidth > area.clientWidth + 1) problems.push('wider than the screen');
   if (document.documentElement.scrollHeight > window.innerHeight + 1) problems.push('page scrolls');
+  for (const label of area.querySelectorAll('span')) {
+    const text = label.firstChild;
+    if (text?.nodeType !== Node.TEXT_NODE || !/^[\p{L}\p{N}]+$/u.test(text.textContent ?? ''))
+      continue;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const lines = new Set([...range.getClientRects()].map((line) => Math.round(line.top)));
+    if (lines.size > 1) problems.push(`"${text.textContent}" is broken over ${lines.size} lines`);
+  }
   for (const button of document.querySelectorAll<HTMLElement>('main button')) {
     const name = button.getAttribute('aria-label') ?? button.textContent;
     const box = button.getBoundingClientRect();

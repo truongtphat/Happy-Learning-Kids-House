@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-13",
+  "island": "language",
+  "level": 7,
+  "objective": {
+    "en": "Know more food words",
+    "vi": "Biết thêm từ về đồ ăn"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-FOOD-DRINK"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the cake?",
+        "vi": "Đâu là \"cake\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "rice",
+          "hideLabel": true,
+          "symbol": "🍚"
+        },
+        {
+          "id": "c2",
+          "label": "cake",
+          "hideLabel": true,
+          "symbol": "🍰",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one do we drink?",
+        "vi": "Mình uống thứ nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "juice",
+          "symbol": "🧃",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "egg",
+          "symbol": "🥚",
+          "image": "egg.webp"
+        },
+        {
+          "id": "c3",
+          "label": "carrot",
+          "symbol": "🥕"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ tiếng Anh"
+      },
+      "hint": {
+        "en": "Say each word slowly.",
+        "vi": "Con đọc chậm từng từ nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "egg",
+            "hideLabel": true,
+            "symbol": "🥚",
+            "image": "egg.webp"
+          },
+          "target": {
+            "label": "egg"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "rice",
+            "hideLabel": true,
+            "symbol": "🍚"
+          },
+          "target": {
+            "label": "rice"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "banana",
+            "hideLabel": true,
+            "symbol": "🍌",
+            "image": "banana.webp"
+          },
+          "target": {
+            "label": "banana"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the carrot?",
+        "vi": "Đâu là \"carrot\"?"
+      },
+      "hint": {
+        "en": "It is long and orange.",
+        "vi": "Nó dài và có màu cam."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "apple",
+          "hideLabel": true,
+          "symbol": "🍎",
+          "image": "apple.webp"
+        },
+        {
+          "id": "c2",
+          "label": "cake",
+          "hideLabel": true,
+          "symbol": "🍰"
+        },
+        {
+          "id": "c3",
+          "label": "carrot",
+          "hideLabel": true,
+          "symbol": "🥕",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order",
+        "vi": "Xếp các từ thành câu tiếng Anh"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "I"
+        },
+        {
+          "id": "s2",
+          "label": "like"
+        },
+        {
+          "id": "s3",
+          "label": "apples"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

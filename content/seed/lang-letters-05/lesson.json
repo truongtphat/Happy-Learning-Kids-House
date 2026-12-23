@@ -115,10 +115,9 @@
           "image": "zebra.webp"
         },
         {
-          "label": "watermelon",
-          "symbol": "🍉",
-          "id": "c3",
-          "image": "watermelon.webp"
+          "label": "water",
+          "symbol": "💧",
+          "id": "c3"
         }
       ]
     },

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
 
@@ -28,6 +29,22 @@ public sealed class CatalogMapperTests
             [earlierLevel.Id.ToString("N"), laterLevel.Id.ToString("N")],
             response.Islands[1].Levels.Select(level => level.Id));
         Assert.Equal(["early", "late"], response.Islands[1].Levels[1].Lessons.Select(lesson => lesson.LessonId));
+    }
+
+    [Fact]
+    public void NamesTheTaughtLanguageOnlyForLevelsThatHaveOne()
+    {
+        var island = CreateIsland("language", sort: 1);
+        var english = CreateLevel(sort: 1, lessonSlug: "english");
+        var vietnamese = CreateLevel(sort: 2, lessonSlug: "vietnamese");
+        vietnamese.ContentLanguage = "vi";
+        island.Levels.Add(english);
+        island.Levels.Add(vietnamese);
+
+        var levels = CatalogMapper.ToResponse([island]).Islands[0].Levels;
+
+        Assert.Equal("vi", levels[1].ContentLanguage);
+        Assert.DoesNotContain("contentLanguage", JsonSerializer.Serialize(levels[0], JsonSerializerOptions.Web), StringComparison.Ordinal);
     }
 
     [Fact]

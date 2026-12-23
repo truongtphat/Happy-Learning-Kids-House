@@ -47,7 +47,8 @@ describe('resolveAudio', () => {
 
 describe('contentLanguage', () => {
   it('language island content is English', () => {
-    expect(contentLanguage('language', 'vi')).toBe('en');
-    expect(contentLanguage('math', 'vi')).toBe('vi');
+    expect(contentLanguage('language', 'vi', undefined)).toBe('en');
+    expect(contentLanguage('math', 'vi', undefined)).toBe('vi');
+    expect(contentLanguage('language', 'en', 'vi')).toBe('vi');
   });
 });

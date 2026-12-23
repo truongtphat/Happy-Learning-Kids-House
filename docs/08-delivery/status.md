@@ -33,6 +33,7 @@ related:
 | M6 Parent area + polish | ✅ merged to `main` 2026-12-21 (gates M6-TA, M6-TB, axe e2e, code-level security review, review follow-ups, cleanup). Still yours: real-device a11y/perf pass, privacy notice details + lawyer, Vietnamese review |
 | M7 Pilot | 🚧 M7-01 pilot plan approved 2026-12-21 ([plan](pilot-plan.md)). M7-02 usage metrics done 2026-12-22; M7-06 privacy gaps and child access ([spec](../01-product/child-access-spec.md)) done 2026-12-22; M7-03 needs the deployed app and real families |
 | M8–M10 Redesign | ✅ done; approved 2026-12-22 ([plan](../02-brand/redesign-plan.md)); M8 merged 2026-12-22 (PR #34); M9 done 2026-12-23 (PR #35); M10 done 2026-12-23 (PR #45) |
+| M11 Grade 1 content | 🚧 57 lessons built 2026-12-23 ([outline](../03-content/grade-1-outline.md)); gate and reviews left |
 
 ## Next steps (in order)
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
@@ -47,6 +48,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-23 (M11 built): 57 grade 1 lessons are built and their Vietnamese is approved ([outline](../03-content/grade-1-outline.md)); 83 lessons in total. Two pull requests: math, then Tiếng Việt and English. Left: gate M11-TA (the stack e2e with Docker), security review, milestone review. New levels go at the end of an island, because the importer recognises a level by its position.
 - 2026-12-23 (M10 closed): PR #45 is merged and the redesign (M8–M10) is finished. No build card is open; the next steps are the user's (above). Possible agent work meanwhile: phone access for `run-local`.
 - 2026-12-23 (M10 built): the Studio has its new look, one activity at a time, plain checks and a live preview; gate M10-TA passes completely and the security review has no open finding above low. **For the deployment (M3-11): build the kids app with `VITE_API_URL` and `VITE_ADMIN_ORIGIN`, and the Studio with `VITE_API_URL` and `VITE_KIDS_ORIGIN`.** Without them the security headers block the API and the preview. Waiting for the user: try-out and merge (M10-09).
 - 2026-12-23 (M10 approved): the user approved the M10 plan and its new Vietnamese texts. M10-01 and M10-02 are started.

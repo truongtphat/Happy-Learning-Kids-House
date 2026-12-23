@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "viet-read-03",
+  "island": "language",
+  "level": 6,
+  "contentLanguage": "vi",
+  "objective": {
+    "en": "Understand two short sentences",
+    "vi": "Hiểu hai câu ngắn"
+  },
+  "estimatedMinutes": 5,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-READ"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "\"Trời mưa. Nam mặc áo mưa.\" How is the weather?",
+        "vi": "\"Trời mưa. Nam mặc áo mưa.\" Trời thế nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "mưa",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "nắng"
+        },
+        {
+          "id": "c3",
+          "label": "có tuyết"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "\"Trời mưa. Nam mặc áo mưa.\" What does Nam wear?",
+        "vi": "\"Trời mưa. Nam mặc áo mưa.\" Nam mặc gì?"
+      },
+      "hint": {
+        "en": "Read the second sentence again.",
+        "vi": "Con đọc lại câu thứ hai nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "áo len"
+        },
+        {
+          "id": "c2",
+          "label": "áo dài"
+        },
+        {
+          "id": "c3",
+          "label": "áo mưa",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "\"Mai có một chú mèo. Nó thích ngủ.\" What sleeps?",
+        "vi": "\"Mai có một chú mèo. Nó thích ngủ.\" Ai thích ngủ?"
+      },
+      "hint": {
+        "en": "\"Nó\" stands for the pet.",
+        "vi": "\"Nó\" là con vật của Mai."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Mai"
+        },
+        {
+          "id": "c2",
+          "label": "chú mèo",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "mẹ"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the story in order",
+        "vi": "Xếp câu chuyện theo thứ tự"
+      },
+      "hint": {
+        "en": "What comes first: seed or flower?",
+        "vi": "Có hạt trước hay có hoa trước nhỉ?"
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "Bé gieo hạt."
+        },
+        {
+          "id": "s2",
+          "label": "Hạt nảy mầm."
+        },
+        {
+          "id": "s3",
+          "label": "Cây nở hoa."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "A friend helps you. What do you say?",
+        "vi": "Bạn giúp con. Con nói gì?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Cảm ơn bạn!",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "Tạm biệt!"
+        },
+        {
+          "id": "c3",
+          "label": "Chúc ngủ ngon!"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

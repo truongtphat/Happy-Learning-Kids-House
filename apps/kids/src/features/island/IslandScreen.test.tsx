@@ -98,13 +98,53 @@ describe('IslandScreen', () => {
     expect(await screen.findByText('lesson page')).toBeVisible();
   });
 
+  it('shows one path at a time and stays on the chosen one', async () => {
+    const catalog = buildCatalog();
+    catalog.islands[0]!.levels.push({
+      id: 'viet-l1',
+      contentLanguage: 'vi',
+      title: { en: 'Letters and marks', vi: 'Chữ cái và dấu thanh' },
+      lessons: [
+        { lessonId: 'viet-letters-01', version: 1, title: { en: 'a, b, c', vi: 'a, b, c' } },
+      ],
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => respondWith(catalog)),
+    );
+    renderIsland('/island/language');
+    const vietnamese = await screen.findByRole('button', { name: 'Tiếng Việt', pressed: false });
+    expect(screen.queryByRole('heading', { name: 'Letters and marks' })).toBeNull();
+
+    await userEvent.click(vietnamese);
+
+    expect(screen.getByRole('button', { name: 'Tiếng Việt', pressed: true })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: 'Letters' })).toBeNull();
+    expect(
+      screen.getByRole('button', { name: '1. a, b, c, 0 of 3 stars. You are here' }),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(prefetchLessons).toHaveBeenLastCalledWith(
+        [expect.objectContaining({ lessonId: 'viet-letters-01' })],
+        'vi',
+        'en',
+      ),
+    );
+  });
+
+  it('has no switch on an island with one path', async () => {
+    renderIsland('/island/language');
+    await screen.findByRole('heading', { name: 'Letters' });
+    expect(screen.queryByRole('group', { name: 'What do you want to learn?' })).toBeNull();
+  });
+
   it('prefetches from the next lesson', async () => {
     renderIsland('/island/language');
     await screen.findByRole('heading', { name: 'Language' });
     await waitFor(() =>
       expect(prefetchLessons).toHaveBeenCalledWith(
         [expect.objectContaining({ lessonId: 'lang-letters-02' })],
-        'language',
+        'en',
         'en',
       ),
     );

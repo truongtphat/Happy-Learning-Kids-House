@@ -3,23 +3,28 @@ import {
   findIsland,
   firstUnfinishedLesson,
   islandLessons,
+  islandPaths,
   type LessonRef,
 } from '@dreamylearn/lesson-schema';
 import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { localize } from '../../shared/i18n/localize';
 import { ISLAND_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { useAccessGuard } from '../access';
+import { contentLanguage } from '../audio';
 import { NextLessonBar } from '../next-lesson';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
 import { islandStars } from '../world-map/island-stars';
+import { choosePath, pathLanguage } from './choose-path';
+import { PATH_PARAMETER } from './island-address';
 import { LessonPath } from './LessonPath';
+import { PathSwitch } from './PathSwitch';
 import { lessonsToPrefetch, prefetchLessons } from './prefetch-next';
 
 export function IslandScreen() {
@@ -35,18 +40,21 @@ export function IslandScreen() {
   const catalogValue: Catalog | undefined = catalog.status === 'ready' ? catalog.value : undefined;
   const island = catalogValue ? findIsland(catalogValue, islandId ?? '') : undefined;
   const liveIsland = island?.status === 'live' ? island : undefined;
+  const paths = liveIsland ? islandPaths(liveIsland) : [];
+  const [parameters, setParameters] = useSearchParams();
+  const path = choosePath(paths, parameters.get(PATH_PARAMETER), progress);
+  const taughtLanguage = contentLanguage(islandId ?? '', uiLanguage, path?.contentLanguage);
   // Only with the progress, so Nunu never stands on one stone first and then jumps to another.
   const next: LessonRef | undefined =
-    liveIsland && progressReady
-      ? (firstUnfinishedLesson(liveIsland, (lessonId) =>
-          Boolean(progress[lessonId]?.completedAt),
-        ) ?? islandLessons(liveIsland)[0])
+    path && progressReady
+      ? (firstUnfinishedLesson(path, (lessonId) => Boolean(progress[lessonId]?.completedAt)) ??
+        islandLessons(path)[0])
       : undefined;
 
   useEffect(() => {
-    if (!catalogValue || !liveIsland || !next) return;
-    void prefetchLessons(lessonsToPrefetch(catalogValue, next), liveIsland.id, uiLanguage);
-  }, [catalogValue, liveIsland, next, uiLanguage]);
+    if (!catalogValue || !next) return;
+    void prefetchLessons(lessonsToPrefetch(catalogValue, next), taughtLanguage, uiLanguage);
+  }, [catalogValue, next, taughtLanguage, uiLanguage]);
 
   const backTopBar = (
     <TopBar backLabel={t('nav.map')} backIcon="map" onBack={() => navigate('/map')} />
@@ -56,7 +64,7 @@ export function IslandScreen() {
     return <ScreenFrame topBar={backTopBar}>{null}</ScreenFrame>;
   }
 
-  if (!liveIsland) {
+  if (!liveIsland || !path) {
     return (
       <ScreenFrame topBar={backTopBar}>
         <p className="text-xl md:text-2xl">{t('island.notFound')}</p>
@@ -101,13 +109,25 @@ export function IslandScreen() {
               <span className="sr-only">{t('map.stars', { count: stars })}</span>
             </p>
           </header>
-          <LessonPath
-            island={liveIsland}
-            progress={progress}
-            nextLessonId={next?.lessonId}
-            language={uiLanguage}
-            onOpen={(lessonId) => navigate(`/lesson/${lessonId}`)}
-          />
+          {paths.length > 1 && progressReady ? (
+            <PathSwitch
+              languages={paths.map(pathLanguage)}
+              current={pathLanguage(path)}
+              onChange={(language) =>
+                setParameters({ [PATH_PARAMETER]: language }, { replace: true })
+              }
+            />
+          ) : null}
+          {/* With two paths the progress decides which one; showing the other first would jump. */}
+          {paths.length === 1 || progressReady ? (
+            <LessonPath
+              island={path}
+              progress={progress}
+              nextLessonId={next?.lessonId}
+              language={uiLanguage}
+              onOpen={(lessonId) => navigate(`/lesson/${lessonId}`)}
+            />
+          ) : null}
         </main>
         {/* The height is kept free from the start, so the path does not move when the bar arrives. */}
         <div className="relative min-h-27 short:min-h-22">

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
 import { DEMO_LESSON_IDS, useAccessGuard } from '../access';
+import { islandAddress } from '../island/island-address';
 import { useLoad } from '../packs';
 import { useTimeUpRedirect } from '../time-limit';
 import { LessonRun } from './LessonRun';
@@ -54,7 +55,7 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
       onNextLesson={
         access === 'open' ? (nextId) => navigate(`/lesson/${nextId}`, { replace: true }) : undefined
       }
-      onExit={() => navigate(access === 'demo' ? '/try' : `/island/${lesson.value.pack.island}`)}
+      onExit={() => navigate(access === 'demo' ? '/try' : islandAddress(lesson.value.pack))}
     />
   );
 }

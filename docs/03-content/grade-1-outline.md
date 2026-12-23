@@ -1,7 +1,7 @@
 ---
 category: content
 title: "Grade 1 lesson outline (2026–2027)"
-status: in-progress
+status: living
 updated: 2026-12-23
 related:
   - 03-content/curriculum.md
@@ -12,7 +12,7 @@ related:
 
 # Grade 1 lesson outline (2026–2027)
 
-57 lessons on top of the 26 of the [MVP outline](mvp-lesson-outline.md), so a first grader finds the topics of the school year: 21 Math, 24 Tiếng Việt, 12 English. The [content rules](mvp-lesson-outline.md#content-rules) apply to all of them.
+57 lessons on top of the 26 of the [MVP outline](mvp-lesson-outline.md), so a first grader finds the topics of the school year: 21 Math, 24 Tiếng Việt, 12 English. Built and read by the user on 2026-12-23. The [content rules](mvp-lesson-outline.md#content-rules) apply to all of them.
 
 ## Basis
 - For 2026–2027 all schools are reported to use one set of books, *Kết nối tri thức với cuộc sống* (Decision 3588/QĐ-BGDĐT, 26/12/2025), with *Global Success* for English. We found no change to the grade 1 content. The decision and the programme were not read in the original; the topic lists come from a teaching site ([Toán](https://vietjack.com/giao-an/giao-an-toan-lop-1-ket-noi.jsp), [Tiếng Việt](https://vietjack.com/giao-an/giao-an-tieng-viet-lop-1-ket-noi.jsp), [Tiếng Anh](https://vietjack.com/tieng-anh-1-kn/index.jsp)).

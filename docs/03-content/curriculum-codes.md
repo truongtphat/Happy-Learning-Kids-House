@@ -37,6 +37,12 @@ Subject `language`, level `pre-a1-starters`. Topics are the thematic groups in t
 | `YLE-STA-FAMILY-FRIENDS` | Starters topic: Family and friends (mum, dad, sister, brother, …) | Chủ đề gia đình và bạn bè | First words | verified |
 | `YLE-STA-BODY-FACE` | Starters topic: The body and the face (arm, ear, eye, head, …) | Chủ đề cơ thể và khuôn mặt | First words (optional) | verified |
 | `YLE-STA-FOOD-DRINK` | Starters topic: Food and drink (apple, banana, bread, milk, …) | Chủ đề đồ ăn thức uống | First words (optional) | verified |
+| `YLE-STA-SCHOOL` | Starters topic: School (book, pen, ruler, …) | Chủ đề trường học | Grade 1 words | verified |
+| `YLE-STA-TOYS` | Starters topic: Toys (ball, doll, robot, …) | Chủ đề đồ chơi | Grade 1 words | verified |
+| `YLE-STA-HOME` | Starters topic: The home (bed, door, clock, …) | Chủ đề ngôi nhà | Grade 1 words | verified |
+| `YLE-STA-WORLD` | Starters topic: The world around us (tree, flower, sun, …) | Chủ đề thế giới quanh ta | Grade 1 words | verified |
+| `YLE-STA-SPORTS` | Starters topic: Sports and leisure (run, swim, sing, …) | Chủ đề thể thao và giải trí | Grade 1 words | verified |
+| `YLE-STA-TRANSPORT` | Starters topic: Transport (bus, train, plane, …) | Chủ đề phương tiện đi lại | Grade 1 words | verified |
 
 Letter **sounds** have no Starters entry of their own (the list covers words and letters, not phonics). Sound lessons carry `YLE-STA-ALPHABET` only.
 
@@ -65,6 +71,19 @@ Subject `math`, level `grade-1`. Strands confirmed from the programme: "Số, Đ
 | `GDPT-M1-SUB-100` | Subtraction within 100, no borrowing | Phép trừ không nhớ trong phạm vi 100 | Taking away to 100 | unverified |
 | `GDPT-M1-TIME-CLOCK` | Read o'clock times | Xem giờ đúng trên đồng hồ | Clock | unverified |
 | `GDPT-M1-TIME-WEEK` | Days of the week and the calendar | Các ngày trong tuần, xem lịch | Calendar | unverified |
+
+## Vietnam GDPT 2018 Tiếng Việt, grade 1 (`vn-gdpt-2018`)
+
+Subject `vietnamese` (part of the programme "Ngữ văn"), grade 1. Topics seen in summaries of Circular 32/2018 and in teaching plans; the original text was not read.
+
+| Code | Description (EN) | Mô tả (VI) | Use | Status |
+|---|---|---|---|---|
+| `GDPT-V1-LETTERS` | Read the letters and sounds, also ch, gh, ngh and similar | Đọc chữ cái và âm, cả ch, gh, ngh … | Letters | unverified |
+| `GDPT-V1-TONES` | Read the five tone marks | Đọc các dấu thanh | Letters | unverified |
+| `GDPT-V1-RHYMES` | Read rhymes (vần), such as an, ôm, uyên | Đọc các vần, như an, ôm, uyên | Rhymes | unverified |
+| `GDPT-V1-WORDS` | Read words and match them to pictures | Đọc từ và nối với hình | Rhymes, reading | unverified |
+| `GDPT-V1-SPELLING` | Spelling: c or k, g or gh, ng or ngh; capital letters | Chính tả: c/k, g/gh, ng/ngh; viết hoa | Spelling | unverified |
+| `GDPT-V1-READ` | Read and understand sentences and short texts | Đọc hiểu câu và đoạn ngắn | Reading | unverified |
 
 ## Coverage of Level 1 topics
 

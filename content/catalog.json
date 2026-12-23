@@ -133,6 +133,333 @@
                 "en": "Sounds e, f, g, h",
                 "vi": "Âm e, f, g, h"
               }
+            },
+            {
+              "lessonId": "lang-sounds-03",
+              "version": 1,
+              "title": {
+                "en": "Sounds i, j, k, l, m",
+                "vi": "Âm i, j, k, l, m"
+              }
+            },
+            {
+              "lessonId": "lang-sounds-04",
+              "version": 1,
+              "title": {
+                "en": "Sounds n, o, p, q",
+                "vi": "Âm n, o, p, q"
+              }
+            },
+            {
+              "lessonId": "lang-sounds-05",
+              "version": 1,
+              "title": {
+                "en": "Sounds r, s, t, u, v",
+                "vi": "Âm r, s, t, u, v"
+              }
+            },
+            {
+              "lessonId": "lang-sounds-06",
+              "version": 1,
+              "title": {
+                "en": "Sounds w, x, y, z",
+                "vi": "Âm w, x, y, z"
+              }
+            }
+          ]
+        },
+        {
+          "id": "viet-l1",
+          "contentLanguage": "vi",
+          "title": {
+            "en": "Letters and marks",
+            "vi": "Chữ cái và dấu thanh"
+          },
+          "lessons": [
+            {
+              "lessonId": "viet-letters-01",
+              "version": 1,
+              "title": {
+                "en": "a, b, c",
+                "vi": "a, b, c"
+              }
+            },
+            {
+              "lessonId": "viet-letters-02",
+              "version": 1,
+              "title": {
+                "en": "e, ê, o",
+                "vi": "e, ê, o"
+              }
+            },
+            {
+              "lessonId": "viet-letters-03",
+              "version": 1,
+              "title": {
+                "en": "ô, ơ, d, đ",
+                "vi": "ô, ơ, d, đ"
+              }
+            },
+            {
+              "lessonId": "viet-letters-04",
+              "version": 1,
+              "title": {
+                "en": "i, k, h, l, u, ư",
+                "vi": "i, k, h, l, u, ư"
+              }
+            },
+            {
+              "lessonId": "viet-letters-05",
+              "version": 1,
+              "title": {
+                "en": "ch, kh, m, n",
+                "vi": "ch, kh, m, n"
+              }
+            },
+            {
+              "lessonId": "viet-letters-06",
+              "version": 1,
+              "title": {
+                "en": "g, gi, gh, nh, ng, ngh",
+                "vi": "g, gi, gh, nh, ng, ngh"
+              }
+            },
+            {
+              "lessonId": "viet-letters-07",
+              "version": 1,
+              "title": {
+                "en": "r, s, t, tr, th",
+                "vi": "r, s, t, tr, th"
+              }
+            },
+            {
+              "lessonId": "viet-letters-08",
+              "version": 1,
+              "title": {
+                "en": "ph, qu, v, x, y",
+                "vi": "ph, qu, v, x, y"
+              }
+            }
+          ]
+        },
+        {
+          "id": "viet-l2",
+          "contentLanguage": "vi",
+          "title": {
+            "en": "Rhymes",
+            "vi": "Vần"
+          },
+          "lessons": [
+            {
+              "lessonId": "viet-rhymes-01",
+              "version": 1,
+              "title": {
+                "en": "ia, ua, ưa",
+                "vi": "ia, ua, ưa"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-02",
+              "version": 1,
+              "title": {
+                "en": "an, ăn, ân, on, ôn, ơn",
+                "vi": "an, ăn, ân, on, ôn, ơn"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-03",
+              "version": 1,
+              "title": {
+                "en": "en, ên, in, un, am, ăm, âm",
+                "vi": "en, ên, in, un, am, ăm, âm"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-04",
+              "version": 1,
+              "title": {
+                "en": "om, ôm, ơm, em, êm, im, um",
+                "vi": "om, ôm, ơm, em, êm, im, um"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-05",
+              "version": 1,
+              "title": {
+                "en": "ai, ay, ây, oi, ôi, ơi, ui, ưi",
+                "vi": "ai, ay, ây, oi, ôi, ơi, ui, ưi"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-06",
+              "version": 1,
+              "title": {
+                "en": "ao, eo, au, âu, êu, iu, ưu",
+                "vi": "ao, eo, au, âu, êu, iu, ưu"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-07",
+              "version": 1,
+              "title": {
+                "en": "ac, ăc, âc, oc, ôc, uc, ưc",
+                "vi": "ac, ăc, âc, oc, ôc, uc, ưc"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-08",
+              "version": 1,
+              "title": {
+                "en": "at, ăt, ât, ot, ôt, ơt, et, êt, it, ut, ưt",
+                "vi": "at, ăt, ât, ot, ôt, ơt, et, êt, it, ut, ưt"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-09",
+              "version": 1,
+              "title": {
+                "en": "ap, ăp, âp, op, ôp, ơp, ep, êp, ip, up",
+                "vi": "ap, ăp, âp, op, ôp, ơp, ep, êp, ip, up"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-10",
+              "version": 1,
+              "title": {
+                "en": "anh, inh, ach, êch, ang, ong, ung …",
+                "vi": "anh, inh, ach, êch, ang, ong, ung …"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-11",
+              "version": 1,
+              "title": {
+                "en": "iê, uô, ươ",
+                "vi": "iê, uô, ươ"
+              }
+            },
+            {
+              "lessonId": "viet-rhymes-12",
+              "version": 1,
+              "title": {
+                "en": "oa, oai, uy, uyên, uyêt …",
+                "vi": "oa, oai, uy, uyên, uyêt …"
+              }
+            }
+          ]
+        },
+        {
+          "id": "viet-l3",
+          "contentLanguage": "vi",
+          "title": {
+            "en": "Spelling and reading",
+            "vi": "Chính tả và đọc"
+          },
+          "lessons": [
+            {
+              "lessonId": "viet-spelling-01",
+              "version": 1,
+              "title": {
+                "en": "c or k, g or gh, ng or ngh",
+                "vi": "c hay k, g hay gh, ng hay ngh"
+              }
+            },
+            {
+              "lessonId": "viet-read-01",
+              "version": 1,
+              "title": {
+                "en": "Read words",
+                "vi": "Đọc từ"
+              }
+            },
+            {
+              "lessonId": "viet-read-02",
+              "version": 1,
+              "title": {
+                "en": "Read sentences",
+                "vi": "Đọc câu"
+              }
+            },
+            {
+              "lessonId": "viet-read-03",
+              "version": 1,
+              "title": {
+                "en": "Read a short story",
+                "vi": "Đọc đoạn ngắn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lang-l4",
+          "title": {
+            "en": "More words",
+            "vi": "Thêm từ mới"
+          },
+          "lessons": [
+            {
+              "lessonId": "lang-words-07",
+              "version": 1,
+              "title": {
+                "en": "In the classroom",
+                "vi": "Trong lớp học"
+              }
+            },
+            {
+              "lessonId": "lang-words-08",
+              "version": 1,
+              "title": {
+                "en": "Toys",
+                "vi": "Đồ chơi"
+              }
+            },
+            {
+              "lessonId": "lang-words-09",
+              "version": 1,
+              "title": {
+                "en": "My bedroom",
+                "vi": "Phòng ngủ của con"
+              }
+            },
+            {
+              "lessonId": "lang-words-10",
+              "version": 1,
+              "title": {
+                "en": "In the garden",
+                "vi": "Trong vườn"
+              }
+            },
+            {
+              "lessonId": "lang-words-11",
+              "version": 1,
+              "title": {
+                "en": "In the park",
+                "vi": "Trong công viên"
+              }
+            },
+            {
+              "lessonId": "lang-words-12",
+              "version": 1,
+              "title": {
+                "en": "At the zoo",
+                "vi": "Ở sở thú"
+              }
+            },
+            {
+              "lessonId": "lang-words-13",
+              "version": 1,
+              "title": {
+                "en": "On the table",
+                "vi": "Trên bàn ăn"
+              }
+            },
+            {
+              "lessonId": "lang-words-14",
+              "version": 1,
+              "title": {
+                "en": "On the street",
+                "vi": "Trên đường phố"
+              }
             }
           ]
         }

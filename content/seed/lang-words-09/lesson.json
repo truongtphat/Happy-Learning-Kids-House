@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-09",
+  "island": "language",
+  "level": 7,
+  "objective": {
+    "en": "Know some words for the home",
+    "vi": "Biết một số từ về ngôi nhà"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-HOME"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the bed?",
+        "vi": "Đâu là \"bed\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "door",
+          "hideLabel": true,
+          "symbol": "🚪"
+        },
+        {
+          "id": "c2",
+          "label": "bed",
+          "hideLabel": true,
+          "symbol": "🛏️",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the clock?",
+        "vi": "Đâu là \"clock\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "clock",
+          "hideLabel": true,
+          "symbol": "⏰",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "lamp",
+          "hideLabel": true,
+          "symbol": "💡",
+          "image": "lamp.webp"
+        },
+        {
+          "id": "c3",
+          "label": "window",
+          "hideLabel": true,
+          "symbol": "🪟",
+          "image": "window.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ tiếng Anh"
+      },
+      "hint": {
+        "en": "Say each word slowly.",
+        "vi": "Con đọc chậm từng từ nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "lamp",
+            "hideLabel": true,
+            "symbol": "💡",
+            "image": "lamp.webp"
+          },
+          "target": {
+            "label": "lamp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "door",
+            "hideLabel": true,
+            "symbol": "🚪"
+          },
+          "target": {
+            "label": "door"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "mirror",
+            "hideLabel": true,
+            "symbol": "🪞"
+          },
+          "target": {
+            "label": "mirror"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one shows \"The ball is under the table\"?",
+        "vi": "Hình nào là \"The ball is under the table\"?"
+      },
+      "hint": {
+        "en": "\"Under\" means below.",
+        "vi": "\"Under\" nghĩa là ở dưới."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "ball on the table",
+            "vi": "ball on the table"
+          },
+          "hideLabel": true,
+          "image": "fig-place-above.webp"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "ball under the table",
+            "vi": "ball under the table"
+          },
+          "hideLabel": true,
+          "image": "fig-place-below.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order",
+        "vi": "Xếp các từ thành câu tiếng Anh"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "The"
+        },
+        {
+          "id": "s2",
+          "label": "lamp"
+        },
+        {
+          "id": "s3",
+          "label": "is"
+        },
+        {
+          "id": "s4",
+          "label": "on"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

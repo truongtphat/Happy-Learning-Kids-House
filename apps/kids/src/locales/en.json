@@ -32,6 +32,11 @@
     "stories": "Stories"
   },
   "island": {
+    "paths": "What do you want to learn?",
+    "path": {
+      "en": "English",
+      "vi": "Tiếng Việt"
+    },
     "notFound": "Let's go back and pick an island.",
     "play": "Play",
     "youAreHere": "You are here",
@@ -360,6 +365,18 @@
     "GDPT-M1-ADD-100": "Addition within 100, no carrying",
     "GDPT-M1-SUB-100": "Subtraction within 100, no borrowing",
     "GDPT-M1-TIME-CLOCK": "Read o'clock times",
-    "GDPT-M1-TIME-WEEK": "Days of the week and the calendar"
+    "GDPT-M1-TIME-WEEK": "Days of the week and the calendar",
+    "GDPT-V1-LETTERS": "Read the letters and sounds, also ch, gh, ngh and similar",
+    "GDPT-V1-TONES": "Read the five tone marks",
+    "GDPT-V1-RHYMES": "Read rhymes (vần), such as an, ôm, uyên",
+    "GDPT-V1-WORDS": "Read words and match them to pictures",
+    "GDPT-V1-SPELLING": "Spelling: c or k, g or gh, ng or ngh; capital letters",
+    "GDPT-V1-READ": "Read and understand sentences and short texts",
+    "YLE-STA-SCHOOL": "Starters topic: School (book, pen, ruler, …)",
+    "YLE-STA-TOYS": "Starters topic: Toys (ball, doll, robot, …)",
+    "YLE-STA-HOME": "Starters topic: The home (bed, door, clock, …)",
+    "YLE-STA-WORLD": "Starters topic: The world around us (tree, flower, sun, …)",
+    "YLE-STA-SPORTS": "Starters topic: Sports and leisure (run, swim, sing, …)",
+    "YLE-STA-TRANSPORT": "Starters topic: Transport (bus, train, plane, …)"
   }
 }

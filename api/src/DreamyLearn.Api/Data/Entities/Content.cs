@@ -17,6 +17,9 @@ public sealed class Level
     public required Guid IslandId { get; set; }
     public required int Sort { get; set; }
     public required string TitleJson { get; set; }
+
+    // Set when the level teaches in one fixed language; levels with the same language form a path.
+    public string? ContentLanguage { get; set; }
     public List<Lesson> Lessons { get; } = [];
 }
 

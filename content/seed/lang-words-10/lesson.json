@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-10",
+  "island": "language",
+  "level": 7,
+  "objective": {
+    "en": "Know some garden words",
+    "vi": "Biết một số từ về khu vườn"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-WORLD"
+    },
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-ANIMALS"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the flower?",
+        "vi": "Đâu là \"flower\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "tree",
+          "hideLabel": true,
+          "symbol": "🌳"
+        },
+        {
+          "id": "c2",
+          "label": "flower",
+          "hideLabel": true,
+          "symbol": "🌸",
+          "image": "flower.webp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the bee?",
+        "vi": "Đâu là \"bee\"?"
+      },
+      "hint": {
+        "en": "It is small and it can fly.",
+        "vi": "Con vật này nhỏ và biết bay."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "frog",
+          "hideLabel": true,
+          "symbol": "🐸"
+        },
+        {
+          "id": "c2",
+          "label": "bird",
+          "hideLabel": true,
+          "symbol": "🐦",
+          "image": "bird.webp"
+        },
+        {
+          "id": "c3",
+          "label": "bee",
+          "hideLabel": true,
+          "symbol": "🐝",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ tiếng Anh"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "tree",
+            "hideLabel": true,
+            "symbol": "🌳"
+          },
+          "target": {
+            "label": "tree"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "bird",
+            "hideLabel": true,
+            "symbol": "🐦",
+            "image": "bird.webp"
+          },
+          "target": {
+            "label": "bird"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "sun",
+            "hideLabel": true,
+            "symbol": "☀️",
+            "image": "sun.webp"
+          },
+          "target": {
+            "label": "sun"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is green and jumps?",
+        "vi": "Con nào màu xanh và biết nhảy?"
+      },
+      "hint": {
+        "en": "It lives near water.",
+        "vi": "Con vật này sống gần nước."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "frog",
+          "symbol": "🐸",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "duck",
+          "symbol": "🦆"
+        },
+        {
+          "id": "c3",
+          "label": "bee",
+          "symbol": "🐝"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order",
+        "vi": "Xếp các từ thành câu tiếng Anh"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "I"
+        },
+        {
+          "id": "s2",
+          "label": "can"
+        },
+        {
+          "id": "s3",
+          "label": "see"
+        },
+        {
+          "id": "s4",
+          "label": "a"
+        },
+        {
+          "id": "s5",
+          "label": "bird"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

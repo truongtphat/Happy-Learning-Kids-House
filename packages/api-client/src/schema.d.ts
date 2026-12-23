@@ -681,6 +681,7 @@ export interface components {
             id: string;
             title: components["schemas"]["LocalizedTextResponse"];
             lessons: components["schemas"]["CatalogLessonResponse"][];
+            contentLanguage?: null | string;
         };
         CatalogResponse: {
             /** Format: int32 */

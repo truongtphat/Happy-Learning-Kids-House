@@ -154,6 +154,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         {
             entity.ToTable("level");
             entity.HasKey(level => level.Id);
+            entity.Property(level => level.ContentLanguage).HasMaxLength(2);
             entity.Property(level => level.TitleJson).HasColumnType("jsonb");
             entity.HasMany(level => level.Lessons)
                 .WithOne()

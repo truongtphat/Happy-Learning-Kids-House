@@ -20,20 +20,23 @@ export async function solveActivity(
   activity: Activity,
   language: 'en' | 'vi' = 'en',
   beforeCheck: () => Promise<void> = async () => undefined,
+  /** The language of the answers, when the lesson teaches a fixed one. */
+  answerLanguage: 'en' | 'vi' = language,
 ): Promise<void> {
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   switch (activity.type) {
     case 'tap-choice':
     case 'listen-and-pick': {
       const correct = activity.choices.find((choice) => choice.correct);
-      await button(labelText(correct!.label, language)).click();
+      await button(labelText(correct!.label, answerLanguage)).click();
       break;
     }
     case 'count-objects':
       await button(String(activity.count)).click();
       break;
     case 'sequence':
-      for (const item of activity.items) await button(labelText(item.label, language)).click();
+      for (const item of activity.items)
+        await button(labelText(item.label, answerLanguage)).click();
       break;
     case 'drag-match':
       for (const pair of activity.pairs) {

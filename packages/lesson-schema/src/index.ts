@@ -30,10 +30,14 @@ export {
   findLesson,
   firstUnfinishedLesson,
   islandLessons,
+  type IslandPath,
+  islandPaths,
   type LessonLocation,
   liveIslandIds,
   nextLessons,
+  pathOfLesson,
 } from './catalog-queries';
+export type { ContentLanguage } from './content-language';
 export { type CurriculumTag, curriculumTagSchema } from './curriculum';
 export { type Item, type ItemLabel, itemLabelSchema, itemSchema } from './item';
 export {

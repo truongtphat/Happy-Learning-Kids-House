@@ -32,6 +32,22 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
     }
 
     [Fact]
+    public async Task ImportingStoresTheLanguageALevelTeaches()
+    {
+        var catalog = BuildCatalog("taught-lesson");
+        var island = catalog.Islands[0];
+        var level = island.Levels![0] with { ContentLanguage = "vi" };
+        catalog = new CatalogFile([island with { Id = "taught-island", Levels = [level] }]);
+
+        await ImportAsync(catalog);
+
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        var stored = await db.Islands.Include(candidate => candidate.Levels).SingleAsync(candidate => candidate.Slug == "taught-island", TestContext.Current.CancellationToken);
+        Assert.Equal("vi", Assert.Single(stored.Levels).ContentLanguage);
+    }
+
+    [Fact]
     public async Task ImportingCreatesOneTagPerCodeAndLinksEachLessonOnce()
     {
         var catalog = BuildCatalog("tag-lesson-a", "tag-lesson-b");

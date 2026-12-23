@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-08",
+  "island": "language",
+  "level": 7,
+  "objective": {
+    "en": "Know some toy words",
+    "vi": "Biết một số từ về đồ chơi"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-TOYS"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the robot?",
+        "vi": "Đâu là \"robot\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "robot",
+          "hideLabel": true,
+          "symbol": "🤖",
+          "image": "robot.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "doll",
+          "hideLabel": true,
+          "symbol": "🪆"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the teddy?",
+        "vi": "Đâu là \"teddy\"?"
+      },
+      "hint": {
+        "en": "It is soft and brown.",
+        "vi": "Nó mềm và có màu nâu."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "car",
+          "hideLabel": true,
+          "symbol": "🚗"
+        },
+        {
+          "id": "c2",
+          "label": "balloon",
+          "hideLabel": true,
+          "symbol": "🎈",
+          "image": "balloon.webp"
+        },
+        {
+          "id": "c3",
+          "label": "teddy",
+          "hideLabel": true,
+          "symbol": "🧸",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ tiếng Anh"
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "ball",
+            "hideLabel": true,
+            "symbol": "⚽",
+            "image": "ball.webp"
+          },
+          "target": {
+            "label": "ball"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "car",
+            "hideLabel": true,
+            "symbol": "🚗"
+          },
+          "target": {
+            "label": "car"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "kite",
+            "hideLabel": true,
+            "symbol": "🪁",
+            "image": "kite.webp"
+          },
+          "target": {
+            "label": "kite"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "count-objects",
+      "prompt": {
+        "en": "How many balls can you see?",
+        "vi": "Con thấy mấy quả bóng?"
+      },
+      "hint": {
+        "en": "Point at each one and count.",
+        "vi": "Con chỉ từng quả rồi đếm nhé."
+      },
+      "object": {
+        "label": "ball",
+        "hideLabel": true,
+        "symbol": "⚽",
+        "image": "ball.webp"
+      },
+      "count": 6,
+      "choices": [5, 6, 7],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order",
+        "vi": "Xếp các từ thành câu tiếng Anh"
+      },
+      "hint": {
+        "en": "The sentence starts with \"I\".",
+        "vi": "Câu bắt đầu bằng \"I\"."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "I"
+        },
+        {
+          "id": "s2",
+          "label": "have"
+        },
+        {
+          "id": "s3",
+          "label": "a"
+        },
+        {
+          "id": "s4",
+          "label": "doll"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}
