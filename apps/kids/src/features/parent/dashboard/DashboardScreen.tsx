@@ -9,7 +9,10 @@ import type { ChildProfile } from '../children-api';
 import { Panel } from '../shared/Panel';
 import { PanelColumns } from '../shared/PanelColumns';
 import { lessonTitles } from './lesson-titles';
+import { PathProgress } from './PathProgress';
+import { lastWeek } from './play-weeks';
 import { PlayDaysChart } from './PlayDaysChart';
+import { PlayWeeks } from './PlayWeeks';
 import { SkillList } from './SkillList';
 import { type ChildSummary, getChildSummary } from './summary-api';
 import { totalMinutes } from './summary-format';
@@ -62,7 +65,8 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
   }
 
   const { summary } = state;
-  const weekMinutes = totalMinutes(summary.playDays);
+  const chartDays = lastWeek(summary.playDays);
+  const weekMinutes = totalMinutes(chartDays);
   const totalCards = [
     { label: t('dashboard.lessons'), value: summary.totals.lessonsCompleted },
     { label: t('dashboard.stars'), value: summary.totals.stars },
@@ -91,7 +95,10 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
               </dl>
             </Panel>
             <Panel title={t('dashboard.chartLabel')}>
-              <PlayDaysChart days={summary.playDays} />
+              <PlayDaysChart days={chartDays} />
+            </Panel>
+            <Panel title={t('dashboard.last4Weeks')}>
+              <PlayWeeks days={summary.playDays} />
             </Panel>
             <Panel>
               <AccessSummary key={child.id} child={child} />
@@ -100,6 +107,11 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
         }
         right={
           <>
+            {summary.path ? (
+              <Panel title={t('paths.title')}>
+                <PathProgress path={summary.path} />
+              </Panel>
+            ) : null}
             <Panel title={t('dashboard.skills')}>
               <SkillList skills={summary.skills} />
             </Panel>

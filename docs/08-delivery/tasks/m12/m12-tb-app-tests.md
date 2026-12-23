@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-TB Gate: paths and supervision in the app"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md

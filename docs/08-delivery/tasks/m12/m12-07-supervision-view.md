@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M12-07 Parent area: four weeks of time and path progress"
-status: todo
+status: done
 updated: 2026-12-23
 related:
   - 08-delivery/m12-plan.md
@@ -47,3 +47,7 @@ The adult sees at a glance how much and what the child learns, so they can help.
 As M12-05.
 
 ## Report
+
+Done 2026-12-23. 23 dashboard tests pass. Looked at at 375, 820 and 1366 px in Vietnamese and 375 px in English.
+
+- The newest week is on top. The panels reuse "Learning paths" and "4 of 10 lessons" from the texts already there.
