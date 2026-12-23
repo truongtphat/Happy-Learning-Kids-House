@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M10-02 Studio frame, small components and all new texts"
-status: todo
+status: in-progress
 updated: 2026-12-23
 related:
   - 02-brand/redesign-plan.md
@@ -31,7 +31,7 @@ The Studio looks like a finished tool: side menu, icons, right fonts, compact co
 | Sign-in | One centered panel; behavior unchanged |
 | `en.json`, `vi.json` | **All new M10 texts are added here**, so no other M10 card edits these files |
 
-## New texts (Vietnamese waits for the user's approval)
+## New texts (Vietnamese approved by the user on 2026-12-23)
 | English | Vietnamese |
 |---|---|
 | Home | Trang chính |
