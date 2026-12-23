@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { itemName } from '../shared/item-name';
 import { ItemFace } from '../shared/ItemFace';
-import { hasLargeLabels } from '../shared/large-labels';
+import { labelSize } from '../shared/label-size';
 import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
 import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
@@ -46,11 +46,11 @@ export function DragMatchView({
     [activity],
   );
 
-  const largeItems = hasLargeLabels(
+  const itemTextSize = labelSize(
     activity.pairs.map((pair) => pair.item),
     contentLanguage,
   );
-  const largeTargets = hasLargeLabels(
+  const targetTextSize = labelSize(
     activity.pairs.map((pair) => pair.target),
     contentLanguage,
   );
@@ -139,7 +139,7 @@ export function DragMatchView({
                 item={pair.item}
                 language={contentLanguage}
                 assetUrl={assetUrl}
-                large={largeItems}
+                textSize={itemTextSize}
               />
             </button>
           );
@@ -177,7 +177,7 @@ export function DragMatchView({
                   item={pair.target}
                   language={contentLanguage}
                   assetUrl={assetUrl}
-                  large={largeTargets}
+                  textSize={targetTextSize}
                 />
               </span>
               <span
@@ -191,7 +191,7 @@ export function DragMatchView({
                     language={contentLanguage}
                     assetUrl={assetUrl}
                     size="sm"
-                    large={largeItems}
+                    textSize={itemTextSize}
                   />
                 ) : null}
                 <PlaceMarkBadge mark={mark} />

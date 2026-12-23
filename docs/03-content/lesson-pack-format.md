@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -52,6 +52,8 @@ A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `p
   "rewards": { "stars": 3, "xp": 20 }
 }
 ```
+
+`contentLanguage` (`"en"` or `"vi"`, optional) names the language a lesson teaches in, the same as its level in `catalog.json`; see the [bilingual model](bilingual-model.md).
 
 - Audio is keyed by **voice id** from the [voice catalog](audio-and-voices.md), so the player can apply the user's choice and fallback order.
 - The pack manifest lists files per language and voice, so a device downloads **only the variants it needs**.

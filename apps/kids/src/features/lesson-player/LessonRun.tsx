@@ -61,7 +61,7 @@ export function LessonRun({
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const uiLanguage: Language = i18n.language === 'vi' ? 'vi' : 'en';
-  const content = contentLanguage(pack.island, uiLanguage);
+  const content = contentLanguage(pack.island, uiLanguage, pack.contentLanguage);
   const assetUrl = useCallback(
     (file: string) => fileUrls?.[file] ?? packFileUrl(lessonRef, file),
     [lessonRef, fileUrls],

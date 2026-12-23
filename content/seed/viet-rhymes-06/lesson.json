@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "viet-rhymes-06",
+  "island": "language",
+  "level": 5,
+  "contentLanguage": "vi",
+  "objective": {
+    "en": "Read words with ao, eo, au, âu, êu, iu, ưu",
+    "vi": "Đọc tiếng có ao, eo, au, âu, êu, iu, ưu"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-RHYMES"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-WORDS"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture's name has the rhyme \"eo\"?",
+        "vi": "Tên hình nào có vần \"eo\"?"
+      },
+      "hint": {
+        "en": "Say each name slowly.",
+        "vi": "Con đọc chậm tên từng hình nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "cat",
+            "vi": "mèo"
+          },
+          "hideLabel": true,
+          "symbol": "🐱",
+          "image": "cat.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "bear",
+            "vi": "gấu"
+          },
+          "hideLabel": true,
+          "symbol": "🐻"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với tiếng đúng"
+      },
+      "hint": {
+        "en": "Read the words aloud first.",
+        "vi": "Con đọc to các tiếng trước nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "star",
+              "vi": "sao"
+            },
+            "hideLabel": true,
+            "symbol": "⭐",
+            "image": "star.webp"
+          },
+          "target": {
+            "label": "sao"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "vegetables",
+              "vi": "rau"
+            },
+            "hideLabel": true,
+            "symbol": "🥬"
+          },
+          "target": {
+            "label": "rau"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "tent",
+              "vi": "lều"
+            },
+            "hideLabel": true,
+            "symbol": "⛺"
+          },
+          "target": {
+            "label": "lều"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture's name has the rhyme \"ưu\"?",
+        "vi": "Tên hình nào có vần \"ưu\"?"
+      },
+      "hint": {
+        "en": "Say each name slowly.",
+        "vi": "Con đọc chậm tên từng hình nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "buffalo",
+            "vi": "trâu"
+          },
+          "hideLabel": true,
+          "symbol": "🐃"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "sheep",
+            "vi": "cừu"
+          },
+          "hideLabel": true,
+          "symbol": "🐑",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "en": "cat",
+            "vi": "mèo"
+          },
+          "hideLabel": true,
+          "symbol": "🐱",
+          "image": "cat.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Put \"c\" and \"âu\" together with the huyền mark.",
+        "vi": "Ghép \"c\" với \"âu\", thêm dấu huyền, được tiếng nào?"
+      },
+      "hint": {
+        "en": "Read each word slowly.",
+        "vi": "Con đọc chậm từng tiếng nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "cau"
+        },
+        {
+          "id": "c2",
+          "label": "cấu"
+        },
+        {
+          "id": "c3",
+          "label": "cầu",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với tiếng đúng"
+      },
+      "hint": {
+        "en": "Read the words aloud first.",
+        "vi": "Con đọc to các tiếng trước nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "bear",
+              "vi": "gấu"
+            },
+            "hideLabel": true,
+            "symbol": "🐻"
+          },
+          "target": {
+            "label": "gấu"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "candy",
+              "vi": "kẹo"
+            },
+            "hideLabel": true,
+            "symbol": "🍬"
+          },
+          "target": {
+            "label": "kẹo"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "sheep",
+              "vi": "cừu"
+            },
+            "hideLabel": true,
+            "symbol": "🐑"
+          },
+          "target": {
+            "label": "cừu"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

@@ -75,10 +75,11 @@ test.describe('every catalog lesson', () => {
         await openForChild(page);
         await page.goto(`/lesson/${lessonId}`);
 
-        for (const activity of readSeedLesson(lessonId).activities) {
+        const { activities, contentLanguage } = readSeedLesson(lessonId);
+        for (const activity of activities) {
           const checkLayout = () => expectFitsEveryScreen(page, `${lessonId} ${activity.id}`);
           await checkLayout();
-          await solveActivity(page, activity, language, checkLayout);
+          await solveActivity(page, activity, language, checkLayout, contentLanguage);
         }
 
         await expect(

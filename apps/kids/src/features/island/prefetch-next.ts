@@ -6,7 +6,7 @@ import {
 } from '@dreamylearn/lesson-schema';
 
 import type { Language } from '../../shared/i18n/i18n';
-import { contentLanguage, preferredVoice, resolveAudio, VOICES } from '../audio';
+import { preferredVoice, resolveAudio, VOICES } from '../audio';
 import { browserConnection, loadManifest, prefetchFiles, shouldPrefetch } from '../packs';
 
 const PREFETCH_COUNT = 2;
@@ -24,11 +24,11 @@ export function pickVoice(language: Language, voiceIds: string[]): string | unde
 
 export async function prefetchLessons(
   refs: LessonRef[],
-  island: string,
+  taughtLanguage: Language,
   uiLanguage: Language,
 ): Promise<void> {
   if (!shouldPrefetch(browserConnection())) return;
-  const languages = [...new Set([contentLanguage(island, uiLanguage), uiLanguage])];
+  const languages = [...new Set([taughtLanguage, uiLanguage])];
   for (const ref of refs) {
     try {
       const manifest = await loadManifest(ref);

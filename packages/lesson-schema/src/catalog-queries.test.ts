@@ -5,6 +5,7 @@ import {
   findLesson,
   firstUnfinishedLesson,
   islandLessons,
+  islandPaths,
   liveIslandIds,
   nextLessons,
 } from './catalog-queries';
@@ -53,5 +54,35 @@ describe('catalog queries', () => {
 
   it('lists live islands', () => {
     expect(liveIslandIds(buildCatalog())).toEqual(['language', 'math']);
+  });
+});
+
+describe('islandPaths', () => {
+  const catalog = buildCatalog();
+  const level = (id: string, lessonIds: string[], contentLanguage?: 'vi') => ({
+    id,
+    title: { en: id, vi: id },
+    ...(contentLanguage ? { contentLanguage } : {}),
+    lessons: lessonIds.map((lessonId) => ({ lessonId, version: 1, title: { en: 'x', vi: 'x' } })),
+  });
+  const island = catalog.islands[0]!;
+  island.levels = [
+    level('e1', ['en-1']),
+    level('v1', ['vi-1', 'vi-2'], 'vi'),
+    level('e2', ['en-2']),
+  ];
+
+  it('groups the levels by the language they teach', () => {
+    expect(islandPaths(island).map((path) => path.levels.map(({ id }) => id))).toEqual([
+      ['e1', 'e2'],
+      ['v1'],
+    ]);
+  });
+
+  it('goes on in the same path, over levels of the other one', () => {
+    const after = (lessonId: string) => nextLessons(catalog, lessonId, 2).map((l) => l.lessonId);
+    expect(after('en-1')).toEqual(['en-2']);
+    expect(after('vi-1')).toEqual(['vi-2']);
+    expect(after('vi-2')).toEqual([]);
   });
 });

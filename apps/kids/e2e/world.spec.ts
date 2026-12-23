@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { type Catalog, findIsland, islandLessons } from '@dreamylearn/lesson-schema';
+import { type Catalog, findIsland, islandLessons, islandPaths } from '@dreamylearn/lesson-schema';
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import en from '../src/locales/en.json' with { type: 'json' };
@@ -73,9 +73,11 @@ for (const [language, texts] of Object.entries(LOCALES)) {
       });
 
       test('lessons can be reached by touch and keyboard', async ({ page }) => {
-        for (const island of LIVE_ISLANDS) {
-          const lessonCount = islandLessons(findIsland(CATALOG, island)!).length;
-          await page.goto(`/island/${island}`);
+        const paths = LIVE_ISLANDS.flatMap((id) => islandPaths(findIsland(CATALOG, id)!));
+        for (const path of paths) {
+          const address = `/island/${path.id}?path=${path.contentLanguage ?? 'en'}`;
+          const lessonCount = islandLessons(path).length;
+          await page.goto(address);
           const stones = page.getByRole('main').getByRole('listitem').getByRole('button');
           await expect(stones).toHaveCount(lessonCount);
           await expectRoomForFingers(stones);
@@ -92,7 +94,7 @@ for (const [language, texts] of Object.entries(LOCALES)) {
           await page.keyboard.press('Enter');
           await expect(page).toHaveURL(/\/lesson\//);
 
-          await page.goto(`/island/${island}`);
+          await page.goto(address);
           await stones.last().tap();
           await expect(page).toHaveURL(/\/lesson\//);
         }

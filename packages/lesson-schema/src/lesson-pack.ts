@@ -6,6 +6,7 @@ import { dragMatchSchema } from './activities/drag-match';
 import { listenAndPickSchema } from './activities/listen-and-pick';
 import { sequenceSchema } from './activities/sequence';
 import { tapChoiceSchema } from './activities/tap-choice';
+import { contentLanguageSchema } from './content-language';
 import { curriculumTagSchema } from './curriculum';
 import { localizedTextSchema } from './localized-text';
 
@@ -29,6 +30,7 @@ export const lessonPackSchema = z
     lessonId: z.string().min(1),
     island: islandIdSchema,
     level: z.number().int().min(1),
+    contentLanguage: contentLanguageSchema.optional(),
     objective: localizedTextSchema,
     estimatedMinutes: z.number().int().min(1).max(15),
     curriculum: z.array(curriculumTagSchema),

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "viet-rhymes-09",
+  "island": "language",
+  "level": 5,
+  "contentLanguage": "vi",
+  "objective": {
+    "en": "Read words with rhymes that end in p",
+    "vi": "Đọc tiếng có vần kết thúc bằng p"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-RHYMES"
+    },
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-WORDS"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which picture's name has the rhyme \"ep\"?",
+        "vi": "Tên hình nào có vần \"ep\"?"
+      },
+      "hint": {
+        "en": "Say each name slowly.",
+        "vi": "Con đọc chậm tên từng hình nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": {
+            "en": "box",
+            "vi": "hộp"
+          },
+          "hideLabel": true,
+          "symbol": "📦"
+        },
+        {
+          "id": "c2",
+          "label": {
+            "en": "sandal",
+            "vi": "dép"
+          },
+          "hideLabel": true,
+          "symbol": "🩴",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với tiếng đúng"
+      },
+      "hint": {
+        "en": "Read the words aloud first.",
+        "vi": "Con đọc to các tiếng trước nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": {
+              "en": "school bag",
+              "vi": "cặp"
+            },
+            "hideLabel": true,
+            "symbol": "🎒"
+          },
+          "target": {
+            "label": "cặp"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": {
+              "en": "box",
+              "vi": "hộp"
+            },
+            "hideLabel": true,
+            "symbol": "📦"
+          },
+          "target": {
+            "label": "hộp"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": {
+              "en": "cup",
+              "vi": "cúp"
+            },
+            "hideLabel": true,
+            "symbol": "🏆"
+          },
+          "target": {
+            "label": "cúp"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Put \"l\" and \"ơp\" together with the sắc mark.",
+        "vi": "Ghép \"l\" với \"ơp\", thêm dấu sắc, được tiếng nào?"
+      },
+      "hint": {
+        "en": "Read each word slowly.",
+        "vi": "Con đọc chậm từng tiếng nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "lớp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "lợp"
+        },
+        {
+          "id": "c3",
+          "label": "lốp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which word has the rhyme \"êp\"?",
+        "vi": "Tiếng nào có vần \"êp\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "kẹp"
+        },
+        {
+          "id": "c2",
+          "label": "kịp"
+        },
+        {
+          "id": "c3",
+          "label": "bếp",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "It has two wheels. What is it?",
+        "vi": "Xe gì có hai bánh, con dùng chân để đi?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "xe đạp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "xe lửa"
+        },
+        {
+          "id": "c3",
+          "label": "ô tô"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

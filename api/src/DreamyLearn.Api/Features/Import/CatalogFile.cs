@@ -14,7 +14,8 @@ public sealed record CatalogFileIsland(
 public sealed record CatalogFileLevel(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("title")] JsonElement Title,
-    [property: JsonPropertyName("lessons")] IReadOnlyList<CatalogFileLesson> Lessons);
+    [property: JsonPropertyName("lessons")] IReadOnlyList<CatalogFileLesson> Lessons,
+    [property: JsonPropertyName("contentLanguage")] string? ContentLanguage = null);
 
 public sealed record CatalogFileLesson(
     [property: JsonPropertyName("lessonId")] string LessonId,

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { contentLanguageSchema } from './content-language';
 import { islandIdSchema } from './lesson-pack';
 import { localizedTextSchema } from './localized-text';
 
@@ -10,6 +11,7 @@ export const lessonRefSchema = z.object({
 });
 export const levelSchema = z.object({
   id: z.string().min(1),
+  contentLanguage: contentLanguageSchema.optional(),
   title: localizedTextSchema,
   lessons: z.array(lessonRefSchema).min(1),
 });

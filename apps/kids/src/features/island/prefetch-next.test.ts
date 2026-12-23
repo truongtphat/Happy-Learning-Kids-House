@@ -34,7 +34,7 @@ describe('prefetch-next', () => {
   });
 
   it('downloads only the needed files', async () => {
-    await prefetchLessons([ref('lang-letters-01')], 'language', 'vi');
+    await prefetchLessons([ref('lang-letters-01')], 'en', 'vi');
 
     const paths = (vi.mocked(prefetchFiles).mock.calls[0]?.[1] ?? []).map((file) => file.path);
     expect(paths).toEqual(
@@ -51,7 +51,7 @@ describe('prefetch-next', () => {
   it('skips on a slow connection', async () => {
     vi.mocked(browserConnection).mockReturnValueOnce({ saveData: true });
 
-    await prefetchLessons([ref('lang-letters-01')], 'language', 'en');
+    await prefetchLessons([ref('lang-letters-01')], 'en', 'en');
 
     expect(loadManifest).not.toHaveBeenCalled();
   });
@@ -59,8 +59,6 @@ describe('prefetch-next', () => {
   it("a failing manifest doesn't throw", async () => {
     vi.mocked(loadManifest).mockRejectedValueOnce(new Error('offline'));
 
-    await expect(
-      prefetchLessons([ref('lang-letters-01')], 'language', 'en'),
-    ).resolves.toBeUndefined();
+    await expect(prefetchLessons([ref('lang-letters-01')], 'en', 'en')).resolves.toBeUndefined();
   });
 });

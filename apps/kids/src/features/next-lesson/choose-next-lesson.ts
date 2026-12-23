@@ -4,9 +4,10 @@ import {
   firstUnfinishedLesson,
   type LessonRef,
   nextLessons,
+  pathOfLesson,
 } from '@dreamylearn/lesson-schema';
 
-/** The first other unfinished lesson of the island; when all are finished, the one after this. */
+/** The first other unfinished lesson of the same path; when all are finished, the one after this. */
 export function chooseNextLesson(
   catalog: Catalog,
   islandId: string,
@@ -15,9 +16,10 @@ export function chooseNextLesson(
 ): LessonRef | undefined {
   const island = findIsland(catalog, islandId);
   if (island?.status !== 'live') return undefined;
+  const path = pathOfLesson(island, currentLessonId) ?? island;
   return (
     firstUnfinishedLesson(
-      island,
+      path,
       (lessonId) => lessonId === currentLessonId || isCompleted(lessonId),
     ) ?? nextLessons(catalog, currentLessonId, 1)[0]
   );

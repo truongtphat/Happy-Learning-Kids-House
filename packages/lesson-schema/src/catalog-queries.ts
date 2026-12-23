@@ -1,4 +1,5 @@
 import type { Catalog, CatalogIsland, LessonRef, Level } from './catalog';
+import type { ContentLanguage } from './content-language';
 import type { IslandId } from './lesson-pack';
 
 export type LessonLocation = { island: CatalogIsland; level: Level; lesson: LessonRef };
@@ -22,11 +23,30 @@ export function findLesson(catalog: Catalog, lessonId: string): LessonLocation |
   return undefined;
 }
 
-/** The lessons after `lessonId` on the same island, at most `count` (for prefetch). */
+export type IslandPath = CatalogIsland & { contentLanguage: ContentLanguage | undefined };
+
+/** Levels that teach in the same language form one path, such as "English" and "Tiếng Việt". */
+export function islandPaths(island: CatalogIsland): IslandPath[] {
+  const languages = [...new Set(island.levels.map((level) => level.contentLanguage))];
+  return languages.map((contentLanguage) => ({
+    ...island,
+    contentLanguage,
+    levels: island.levels.filter((level) => level.contentLanguage === contentLanguage),
+  }));
+}
+
+export function pathOfLesson(island: CatalogIsland, lessonId: string): IslandPath | undefined {
+  return islandPaths(island).find((path) =>
+    islandLessons(path).some((lesson) => lesson.lessonId === lessonId),
+  );
+}
+
+/** The lessons after `lessonId` on the same path, at most `count` (for prefetch). */
 export function nextLessons(catalog: Catalog, lessonId: string, count: number): LessonRef[] {
   const location = findLesson(catalog, lessonId);
   if (!location) return [];
-  const lessons = islandLessons(location.island);
+  const path = pathOfLesson(location.island, lessonId);
+  const lessons = path ? islandLessons(path) : [];
   const index = lessons.findIndex((lesson) => lesson.lessonId === lessonId);
   return lessons.slice(index + 1, index + 1 + count);
 }

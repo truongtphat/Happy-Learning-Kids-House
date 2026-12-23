@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M11-01 Math for grade 1"
-status: in-progress
+status: done
 updated: 2026-12-23
 related:
   - 03-content/grade-1-outline.md
@@ -30,8 +30,8 @@ The 21 math lessons of the [outline](../../../03-content/grade-1-outline.md), pl
 Content tests and validation pass; every new lesson plays to the end in EN and VI on five screen sizes; the user has read the Vietnamese.
 
 ## Report
-Built 2026-12-23: 21 lessons (103 activities), 71 drawn pictures, 13 codes. Every activity was also looked at on a phone size.
+Built 2026-12-23: 21 lessons (104 activities), 71 drawn pictures, 13 codes. Every activity was also looked at on a phone size.
 - Found by looking, fixed: "100" broke into two lines in a row of five; ruler numbers and blocks were too small. Pictures are now larger in all lessons where there is room.
 - Found by the new rules test, fixed: in `lang-words-02` and `lang-words-05` the correct answer was always first.
 - The lesson browser test now also fails when a picture does not show, and its lessons may run at the same time (`--workers=3` on this computer; more is not faster and causes time-outs).
-- Open: the user reads the Vietnamese texts.
+- Vietnamese texts read and approved by the user, 2026-12-23.

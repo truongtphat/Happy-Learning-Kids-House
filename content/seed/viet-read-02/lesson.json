@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "viet-read-02",
+  "island": "language",
+  "level": 6,
+  "contentLanguage": "vi",
+  "objective": {
+    "en": "Read and build short sentences",
+    "vi": "Đọc và ghép câu ngắn"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "vn-gdpt-2018",
+      "subject": "vietnamese",
+      "grade": 1,
+      "code": "GDPT-V1-READ"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order to make a sentence",
+        "vi": "Xếp các từ thành câu"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "Bé"
+        },
+        {
+          "id": "s2",
+          "label": "vẽ"
+        },
+        {
+          "id": "s3",
+          "label": "ngôi nhà"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "\"Mẹ nấu cơm.\" Who cooks?",
+        "vi": "\"Mẹ nấu cơm.\" Ai nấu cơm?"
+      },
+      "hint": {
+        "en": "Read the first word again.",
+        "vi": "Con đọc lại từ đầu câu nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "bé"
+        },
+        {
+          "id": "c2",
+          "label": "mẹ",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "bà"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order to make a sentence",
+        "vi": "Xếp các từ thành câu"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "Chim"
+        },
+        {
+          "id": "s2",
+          "label": "hót"
+        },
+        {
+          "id": "s3",
+          "label": "trên"
+        },
+        {
+          "id": "s4",
+          "label": "cành cây"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "\"Bà cho gà ăn.\" What eats?",
+        "vi": "\"Bà cho gà ăn.\" Con gì ăn?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "gà",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "chó"
+        },
+        {
+          "id": "c3",
+          "label": "cá"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which mark ends a question?",
+        "vi": "Câu hỏi kết thúc bằng dấu nào?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "dấu chấm"
+        },
+        {
+          "id": "c2",
+          "label": "dấu phẩy"
+        },
+        {
+          "id": "c3",
+          "label": "dấu hỏi",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

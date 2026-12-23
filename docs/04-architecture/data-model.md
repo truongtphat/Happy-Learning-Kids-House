@@ -20,7 +20,7 @@ staff_user        (id, email, password_hash, role: admin|author|reviewer)
 
 -- Content structure
 island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon)
-level             (id, island_id, sort, title jsonb)
+level             (id, island_id, sort, title jsonb, content_language: en|vi|null)
 lesson            (id, level_id, slug, sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,

@@ -2959,6 +2959,12 @@
             "items": {
               "$ref": "#/components/schemas/CatalogLessonResponse"
             }
+          },
+          "contentLanguage": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

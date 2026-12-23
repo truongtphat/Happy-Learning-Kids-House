@@ -20,7 +20,12 @@ function loadJson(file: string, problems: string[]): unknown {
   }
 }
 
-function checkLesson(lessonId: string, catalogIsland: string, problems: string[]): void {
+function checkLesson(
+  lessonId: string,
+  catalogIsland: string,
+  levelLanguage: string | undefined,
+  problems: string[],
+): void {
   const file = join(SEED_DIR, lessonId, 'lesson.json');
   if (!existsSync(file)) {
     problems.push(`✗ ${lessonId}: missing seed/${lessonId}/lesson.json`);
@@ -43,6 +48,11 @@ function checkLesson(lessonId: string, catalogIsland: string, problems: string[]
   }
   if (pack.island !== catalogIsland) {
     problems.push(`✗ ${lessonId}: island is "${pack.island}", catalog says "${catalogIsland}"`);
+  }
+  if (pack.contentLanguage !== levelLanguage) {
+    problems.push(
+      `✗ ${lessonId}: contentLanguage is "${pack.contentLanguage}", its level says "${levelLanguage}"`,
+    );
   }
   if (pack.estimatedMinutes > MAX_ESTIMATED_MINUTES) {
     problems.push(
@@ -68,11 +78,15 @@ if (catalogResult && !catalogResult.ok) {
 if (catalogResult?.ok) {
   const catalogLessons = catalogResult.value.islands.flatMap((island) =>
     island.levels.flatMap((level) =>
-      level.lessons.map((lesson) => ({ lessonId: lesson.lessonId, island: island.id })),
+      level.lessons.map((lesson) => ({
+        lessonId: lesson.lessonId,
+        island: island.id,
+        language: level.contentLanguage,
+      })),
     ),
   );
   for (const lesson of catalogLessons) {
-    checkLesson(lesson.lessonId, lesson.island, problems);
+    checkLesson(lesson.lessonId, lesson.island, lesson.language, problems);
   }
 
   const catalogIds = new Set(catalogLessons.map((lesson) => lesson.lessonId));

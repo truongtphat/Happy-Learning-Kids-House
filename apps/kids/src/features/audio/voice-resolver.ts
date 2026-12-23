@@ -27,7 +27,11 @@ export function resolveAudio(
   return pick(sameAccent) ?? pick(available[0]);
 }
 
-/** Language Island teaches English, so its target content is always English (bilingual model). */
-export function contentLanguage(island: string, uiLanguage: Language): Language {
-  return island === 'language' ? 'en' : uiLanguage;
+/** What is taught stays in its own language: a Tiếng Việt level names it, Language Island is English. */
+export function contentLanguage(
+  island: string,
+  uiLanguage: Language,
+  taught: Language | undefined,
+): Language {
+  return taught ?? (island === 'language' ? 'en' : uiLanguage);
 }

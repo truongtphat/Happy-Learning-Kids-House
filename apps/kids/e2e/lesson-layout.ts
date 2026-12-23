@@ -36,6 +36,15 @@ async function findLayoutProblems(minTarget: number): Promise<string[]> {
     problems.push(`scrolls ${area.scrollHeight - area.clientHeight} px`);
   if (area.scrollWidth > area.clientWidth + 1) problems.push('wider than the screen');
   if (document.documentElement.scrollHeight > window.innerHeight + 1) problems.push('page scrolls');
+  for (const label of area.querySelectorAll('span')) {
+    const text = label.firstChild;
+    if (text?.nodeType !== Node.TEXT_NODE || !/^[\p{L}\p{N}]+$/u.test(text.textContent ?? ''))
+      continue;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const lines = new Set([...range.getClientRects()].map((line) => Math.round(line.top)));
+    if (lines.size > 1) problems.push(`"${text.textContent}" is broken over ${lines.size} lines`);
+  }
   for (const button of document.querySelectorAll<HTMLElement>('main button')) {
     const name = button.getAttribute('aria-label') ?? button.textContent;
     const box = button.getBoundingClientRect();

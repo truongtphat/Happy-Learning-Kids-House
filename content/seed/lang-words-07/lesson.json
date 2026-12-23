@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "lang-words-07",
+  "island": "language",
+  "level": 7,
+  "objective": {
+    "en": "Know some classroom words",
+    "vi": "Biết một số từ về lớp học"
+  },
+  "estimatedMinutes": 4,
+  "curriculum": [
+    {
+      "framework": "cambridge-yle",
+      "level": "pre-a1-starters",
+      "code": "YLE-STA-SCHOOL"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a1",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the book?",
+        "vi": "Đâu là \"book\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "chair",
+          "hideLabel": true,
+          "symbol": "🪑"
+        },
+        {
+          "id": "c2",
+          "label": "book",
+          "hideLabel": true,
+          "symbol": "📕",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Super!",
+          "vi": "Tuyệt vời!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "Which one is the ruler?",
+        "vi": "Đâu là \"ruler\"?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "ruler",
+          "hideLabel": true,
+          "symbol": "📏",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "bag",
+          "hideLabel": true,
+          "symbol": "🎒"
+        },
+        {
+          "id": "c3",
+          "label": "pen",
+          "hideLabel": true,
+          "symbol": "🖊️"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a3",
+      "type": "drag-match",
+      "prompt": {
+        "en": "Match each picture to its word",
+        "vi": "Nối mỗi hình với từ tiếng Anh"
+      },
+      "hint": {
+        "en": "Say each word slowly.",
+        "vi": "Con đọc chậm từng từ nhé."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "item": {
+            "label": "pencil",
+            "hideLabel": true,
+            "symbol": "✏️"
+          },
+          "target": {
+            "label": "pencil"
+          }
+        },
+        {
+          "id": "p2",
+          "item": {
+            "label": "bag",
+            "hideLabel": true,
+            "symbol": "🎒"
+          },
+          "target": {
+            "label": "bag"
+          }
+        },
+        {
+          "id": "p3",
+          "item": {
+            "label": "chair",
+            "hideLabel": true,
+            "symbol": "🪑"
+          },
+          "target": {
+            "label": "chair"
+          }
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "type": "tap-choice",
+      "prompt": {
+        "en": "What do you write with?",
+        "vi": "Con dùng gì để viết?"
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "book",
+          "symbol": "📕"
+        },
+        {
+          "id": "c2",
+          "label": "chair",
+          "symbol": "🪑"
+        },
+        {
+          "id": "c3",
+          "label": "pen",
+          "symbol": "🖊️",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Yes, that's it!",
+          "vi": "Đúng rồi!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "type": "sequence",
+      "prompt": {
+        "en": "Put the words in order",
+        "vi": "Xếp các từ thành câu tiếng Anh"
+      },
+      "hint": {
+        "en": "The first word has a capital letter.",
+        "vi": "Từ đầu câu viết hoa chữ cái đầu."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "label": "This"
+        },
+        {
+          "id": "s2",
+          "label": "is"
+        },
+        {
+          "id": "s3",
+          "label": "my"
+        },
+        {
+          "id": "s4",
+          "label": "book"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "stars": 3,
+    "xp": 25
+  }
+}

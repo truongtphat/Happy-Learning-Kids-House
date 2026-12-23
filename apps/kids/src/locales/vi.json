@@ -32,6 +32,11 @@
     "stories": "Truyện"
   },
   "island": {
+    "paths": "Con muốn học gì?",
+    "path": {
+      "en": "English",
+      "vi": "Tiếng Việt"
+    },
     "notFound": "Mình quay lại chọn đảo nhé.",
     "play": "Chơi",
     "youAreHere": "Con đang ở đây",
@@ -360,6 +365,18 @@
     "GDPT-M1-ADD-100": "Phép cộng không nhớ trong phạm vi 100",
     "GDPT-M1-SUB-100": "Phép trừ không nhớ trong phạm vi 100",
     "GDPT-M1-TIME-CLOCK": "Xem giờ đúng trên đồng hồ",
-    "GDPT-M1-TIME-WEEK": "Các ngày trong tuần, xem lịch"
+    "GDPT-M1-TIME-WEEK": "Các ngày trong tuần, xem lịch",
+    "GDPT-V1-LETTERS": "Đọc chữ cái và âm, cả ch, gh, ngh …",
+    "GDPT-V1-TONES": "Đọc các dấu thanh",
+    "GDPT-V1-RHYMES": "Đọc các vần, như an, ôm, uyên",
+    "GDPT-V1-WORDS": "Đọc từ và nối với hình",
+    "GDPT-V1-SPELLING": "Chính tả: c/k, g/gh, ng/ngh; viết hoa",
+    "GDPT-V1-READ": "Đọc hiểu câu và đoạn ngắn",
+    "YLE-STA-SCHOOL": "Chủ đề trường học",
+    "YLE-STA-TOYS": "Chủ đề đồ chơi",
+    "YLE-STA-HOME": "Chủ đề ngôi nhà",
+    "YLE-STA-WORLD": "Chủ đề thế giới quanh ta",
+    "YLE-STA-SPORTS": "Chủ đề thể thao và giải trí",
+    "YLE-STA-TRANSPORT": "Chủ đề phương tiện đi lại"
   }
 }

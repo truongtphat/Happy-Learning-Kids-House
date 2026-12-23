@@ -501,6 +501,11 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<string>("ContentLanguage")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("content_language");
+
                     b.Property<Guid>("IslandId")
                         .HasColumnType("uuid")
                         .HasColumnName("island_id");
