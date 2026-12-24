@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-00 Approve the M14 plan"
-status: todo
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md

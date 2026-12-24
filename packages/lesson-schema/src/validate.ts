@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { type ArtCorner, artCornerSchema } from './art-corner';
 import { type Catalog, catalogSchema } from './catalog';
 import { type LessonPack, lessonPackSchema } from './lesson-pack';
 import { type PackManifest, packManifestSchema } from './pack-manifest';
@@ -24,3 +25,5 @@ export const validateManifest = (data: unknown): Validated<PackManifest> =>
 export const validateCatalog = (data: unknown): Validated<Catalog> =>
   validateWith(catalogSchema, data);
 export const validateScene = (data: unknown): Validated<Scene> => validateWith(sceneSchema, data);
+export const validateArtCorner = (data: unknown): Validated<ArtCorner> =>
+  validateWith(artCornerSchema, data);
