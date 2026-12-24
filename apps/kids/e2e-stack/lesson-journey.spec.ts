@@ -62,9 +62,14 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
   test.skip(!MEDIA_ROOT, 'Set Media__LocalRoot (written by the run-local start script).');
   const lessons = newLessons(`${testInfo.project.name} ${Date.now() % 100_000}`);
   const viewport = parent.viewportSize();
+  // Playwright records only its own page by itself; the other three people are asked for.
+  const seen = {
+    viewport,
+    recordVideo: { dir: testInfo.outputPath('people'), size: viewport ?? undefined },
+  };
 
-  const author = await (await browser.newContext({ baseURL: STUDIO, viewport })).newPage();
-  const reviewer = await (await browser.newContext({ baseURL: STUDIO, viewport })).newPage();
+  const author = await (await browser.newContext({ baseURL: STUDIO, ...seen })).newPage();
+  const reviewer = await (await browser.newContext({ baseURL: STUDIO, ...seen })).newPage();
   for (const page of [author, reviewer]) page.setDefaultTimeout(20_000);
   await signIn(author, AUTHOR);
   await signIn(reviewer, REVIEWER);
@@ -82,7 +87,7 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
   await servePublishedPacks(parent);
   const password = await signUpWithChild(parent);
   await openPass(parent, password);
-  const child = await linkDevice(parent, browser, baseURL);
+  const child = await linkDevice(parent, browser, baseURL, seen);
   child.setDefaultTimeout(20_000);
   const network = await servePublishedPacks(child);
 

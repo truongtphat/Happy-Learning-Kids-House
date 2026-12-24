@@ -42,9 +42,13 @@ At the end of a feature the user reviews recordings instead of reading logs; at 
 | What | Command | Needs |
 |---|---|---|
 | Kids journeys (offline, lessons, language) | `pnpm --filter kids e2e:review` | nothing (builds and previews the app) |
-| Slow demos for the user (from M13: lessons in both scenes, EN and VI, computer and phone); videos in `demo-results/` | `pnpm --filter kids e2e:demo` | nothing (builds and previews the app) |
+| Slow demos for the user (from M13: lessons in both scenes, EN and VI, a language lesson for a child with another language, computer and phone); videos in `demo-results/` | `pnpm --filter kids e2e:demo` | nothing (builds and previews the app) |
 | Parent area journey (gate, sign-up, child, progress, settings) | `pnpm --filter kids e2e:stack` | local stack running ([run-local](../../.claude/skills/run-local/SKILL.md)) |
 | Admin journey (staff sign-in, lessons, new draft, voices, media) | `pnpm --filter admin e2e:stack` | local stack running; `STAFF_EMAIL` and `STAFF_PASSWORD` of a staff account (`create-staff`) |
+
+The journey of a new lesson (`apps/kids/e2e-stack/lesson-journey.spec.ts`) needs both apps of the stack and records author, reviewer, child and parent separately. `SLOW_MO=350` makes stack recordings slow enough to watch.
+
+**The smoothness of the celebration** (`e2e/perf.spec.ts`) is measured in milliseconds, so other tests at the same moment disturb it. If it fails in the full run, repeat it alone: `pnpm --filter kids exec playwright test perf --project=desktop --workers=1 --repeat-each=8`. All eight must pass; one failure alone counts as a real problem.
 
 Specs for the stack live in `apps/<app>/e2e-stack/`; they create their own data (parent e-mail is unique per run, admin drafts a new lesson version). Add a journey for every user-visible feature so it appears in the recordings. Set `PLAYWRIGHT_CHANNEL=msedge` to use the installed Edge instead of Playwright's Chromium.
 

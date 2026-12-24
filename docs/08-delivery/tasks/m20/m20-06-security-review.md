@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-06 Security review"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -30,3 +30,10 @@ Close M20 without an open finding above low.
 6. A new row in the security log.
 
 ## Report
+
+Done 2026-12-24. No open finding ([security log](../../../05-policies/security.md)).
+1. `EndpointMatrixTests` and `LessonCreateTests`: reviewer and parent get 403, a child's device and nobody 401. A new lesson always gets a free name; the unique key decides when two people are equally fast.
+2. `ADraftThatNoLongerFitsIsNeitherSentNorPublished` proves the check on both ways, also when the level changed after saving.
+3. One line, at most 80 characters, no `<`; both apps show titles as text.
+4. Only sessions expired for more than a day are deleted. Used but unexpired ones stay.
+5. No new field, no new event.

@@ -47,6 +47,7 @@ Note facts, not opinions. One line per event, with a timestamp.
 | Navigation | Can they get from map to island to lesson and back? Do they get lost? |
 | Activities | Which of the five templates cause hesitation, mis-taps, or repeated failures? |
 | Scenes | Does the child look at the question or at the scenery? Do they wait for the celebration to end, or tap Next? |
+| Language lessons | Does the child understand the question? It is in the language being taught, without a translation. Do the pictures help, or does an adult explain it? |
 | Audio | Do they tap to hear it? Missing or unclear voice? |
 | Reading | Do they read the text or rely on audio and pictures? |
 | Emotion | Smiles, frustration, boredom, asking to stop. Any copy that feels like shame. |

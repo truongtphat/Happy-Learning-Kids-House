@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-07 Milestone review"
-status: todo
+status: in-progress
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -32,3 +32,5 @@ Close M20.
 8. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+
+Steps 1 to 6 done on 2026-12-24. Demos in `demo-results/m20/` (not in git): author, reviewer and child of a new lesson, a Vietnamese child in an English lesson, an English child in a Tiếng Việt lesson, each on computer and phone. M21 and M16-02 still fit. **Waiting for the user's review**, then pull request and cleanup.

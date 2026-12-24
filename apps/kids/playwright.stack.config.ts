@@ -14,6 +14,8 @@ export default defineConfig({
     channel: process.env.PLAYWRIGHT_CHANNEL,
     video: { mode: 'on', size: { width: 1280, height: 720 } },
     trace: 'on',
+    // Slower for recordings that a person watches, for example 350.
+    launchOptions: { slowMo: Number(process.env.SLOW_MO ?? 0) },
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1366, height: 768 } } },

@@ -58,7 +58,7 @@ Close [findings 1 to 6](../../../04-architecture/database-design.md#findings-202
 
 ## Report
 
-Done 2026-12-24. All 491 API tests pass; no change in `packages/api-client`.
+Done 2026-12-24. All 490 API tests pass; no change in `packages/api-client`.
 - Keys as planned in the migration `AddDatabaseGuards`. Double goals are merged, double lesson names stop it with a list.
 - Measured with 100,000 sessions and 5,000 lessons on PostgreSQL 18: ending a session 63 → 0.12 ms, account download and deletion 75 → 0.09 ms, lesson names 0.36 → 0.06 ms ([findings](../../../04-architecture/database-design.md#findings-2026-12-24)).
 - `QueryPlanTests` runs the real requests, takes the queries the API sent and asks PostgreSQL for their plan. Proven: without the `family_id` index it fails.
