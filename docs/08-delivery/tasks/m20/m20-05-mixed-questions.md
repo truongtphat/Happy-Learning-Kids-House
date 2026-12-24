@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-05 Content: the four mixed questions"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -44,3 +44,8 @@ All pictures exist in these lessons already.
 `pnpm --filter @dreamylearn/content validate`, `test`, `build-packs` · `pnpm --filter kids e2e all-lessons` for the four lessons.
 
 ## Report
+
+Done 2026-12-24. The four questions are replaced as in the table, with pictures from the same lessons; version 2 in the catalog.
+- New hints, because "Look at the picture" no longer fits: "Think of a garden.", "She has grey hair.", "It is in a glass.", "It has teeth." (Vietnamese `TODO(review-vi)`, not shown to children).
+- New content rule for all 83 lessons: no English lesson shows Vietnamese letters or asks for Vietnamese, no Tiếng Việt lesson asks for English.
+- 477 content tests pass, 83 lessons valid, the four lessons played in both languages in the browser.

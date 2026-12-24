@@ -171,12 +171,12 @@
     {
       "id": "a4",
       "prompt": {
-        "en": "What is this in Vietnamese: yellow?",
-        "vi": "Từ yellow nghĩa là gì?"
+        "en": "What colour is grass?",
+        "vi": "Cỏ có màu gì?"
       },
       "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
+        "en": "Think of a garden.",
+        "vi": "Con nghĩ đến khu vườn nhé."
       },
       "feedback": {
         "correct": {
@@ -191,13 +191,17 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "màu đỏ",
-          "id": "c1"
+          "id": "c1",
+          "label": "red",
+          "symbol": "🔴",
+          "image": "red.webp"
         },
         {
-          "label": "màu vàng",
           "id": "c2",
-          "correct": true
+          "label": "green",
+          "correct": true,
+          "symbol": "🟢",
+          "image": "green.webp"
         }
       ]
     },

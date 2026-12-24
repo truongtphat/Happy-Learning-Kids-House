@@ -175,12 +175,12 @@
     {
       "id": "a4",
       "prompt": {
-        "en": "What is this in Vietnamese: grandma?",
-        "vi": "Từ grandma nghĩa là gì?"
+        "en": "Who is mum's mum?",
+        "vi": "Ai là mẹ của mẹ?"
       },
       "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
+        "en": "She has grey hair.",
+        "vi": "Bà có mái tóc bạc."
       },
       "feedback": {
         "correct": {
@@ -195,13 +195,17 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "bà",
           "id": "c1",
-          "correct": true
+          "label": "grandma",
+          "correct": true,
+          "symbol": "👵",
+          "image": "grandma.webp"
         },
         {
-          "label": "mẹ",
-          "id": "c2"
+          "id": "c2",
+          "label": "baby",
+          "symbol": "👶",
+          "image": "baby.webp"
         }
       ]
     },

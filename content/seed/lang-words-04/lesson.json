@@ -175,12 +175,12 @@
     {
       "id": "a4",
       "prompt": {
-        "en": "What is this in Vietnamese: bread?",
-        "vi": "Từ bread nghĩa là gì?"
+        "en": "Which one do we drink?",
+        "vi": "Mình uống thứ nào?"
       },
       "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
+        "en": "It is in a glass.",
+        "vi": "Nó ở trong cốc."
       },
       "feedback": {
         "correct": {
@@ -195,13 +195,17 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "bánh mì",
           "id": "c1",
-          "correct": true
+          "label": "milk",
+          "correct": true,
+          "symbol": "🥛",
+          "image": "milk.webp"
         },
         {
-          "label": "quả táo",
-          "id": "c2"
+          "id": "c2",
+          "label": "bread",
+          "symbol": "🍞",
+          "image": "bread.webp"
         }
       ]
     }
