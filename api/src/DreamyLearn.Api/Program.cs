@@ -154,6 +154,7 @@ app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapStaffAuthEndpoints();
 app.MapLessonEndpoints();
+app.MapLevelEndpoints();
 app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapAccessEndpoints();

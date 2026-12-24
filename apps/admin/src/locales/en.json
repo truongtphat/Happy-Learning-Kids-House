@@ -75,10 +75,24 @@
       "invalidContent": "The content must be a JSON object.",
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
-      "versionConflict": "Someone else changed this lesson at the same time. Reload and try again."
+      "versionConflict": "Someone else changed this lesson at the same time. Reload and try again.",
+      "placeMismatch": "The lesson no longer matches its level. Its place and language cannot be changed.",
+      "invalidTitle": "Write a title in both languages: one line, up to 80 characters, without \"<\"."
     },
     "search": "Find a lesson",
-    "noMatch": "No lesson matches. Try another word or status."
+    "noMatch": "No lesson matches. Try another word or status.",
+    "teaches": "Teaches",
+    "onlyFirst": "The list shows the first {{count}} lessons only."
+  },
+  "newLesson": {
+    "title": "New lesson",
+    "teaches": "What does this lesson teach?",
+    "subject": "A subject, such as Math",
+    "subjectHelp": "Everything is in the child's own language.",
+    "language": "A language",
+    "languageHelp": "Questions and answers are in that language.",
+    "level": "Level",
+    "create": "Create the draft"
   },
   "editor": {
     "image": {
@@ -196,7 +210,7 @@
     },
     "preview": {
       "title": "Live preview",
-      "language": "Playing in",
+      "childLanguage": "Child's language",
       "again": "Play again",
       "failed": "The preview could not be opened."
     },

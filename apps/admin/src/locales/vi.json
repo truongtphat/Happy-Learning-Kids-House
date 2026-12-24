@@ -75,10 +75,24 @@
       "invalidContent": "Nội dung phải là một đối tượng JSON.",
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
-      "versionConflict": "Có người vừa sửa bài học này cùng lúc. Hãy tải lại và thử lần nữa."
+      "versionConflict": "Có người vừa sửa bài học này cùng lúc. Hãy tải lại và thử lần nữa.",
+      "placeMismatch": "Bài học không còn khớp với cấp độ. Không thể đổi vị trí và ngôn ngữ của bài học.",
+      "invalidTitle": "Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có \"<\"."
     },
     "search": "Tìm bài học",
-    "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác."
+    "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác.",
+    "teaches": "Dạy",
+    "onlyFirst": "Danh sách chỉ hiện {{count}} bài học đầu tiên."
+  },
+  "newLesson": {
+    "title": "Bài học mới",
+    "teaches": "Bài học này dạy gì?",
+    "subject": "Một môn học, ví dụ Toán",
+    "subjectHelp": "Mọi nội dung đều bằng ngôn ngữ của bé.",
+    "language": "Một ngôn ngữ",
+    "languageHelp": "Câu hỏi và câu trả lời đều bằng ngôn ngữ đó.",
+    "level": "Cấp độ",
+    "create": "Tạo bản nháp"
   },
   "editor": {
     "image": {
@@ -196,7 +210,7 @@
     },
     "preview": {
       "title": "Xem thử trực tiếp",
-      "language": "Ngôn ngữ xem thử",
+      "childLanguage": "Ngôn ngữ của bé",
       "again": "Chơi lại",
       "failed": "Chưa mở được phần xem thử."
     },

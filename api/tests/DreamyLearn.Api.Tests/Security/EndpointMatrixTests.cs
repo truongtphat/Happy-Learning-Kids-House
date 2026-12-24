@@ -71,6 +71,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
 
         ["GET /staff/me"] = Callers.Staff,
         ["GET /staff/lessons"] = Callers.Staff,
+        ["GET /staff/levels"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/pack-check"] = Callers.Staff,
@@ -79,6 +80,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["GET /staff/media"] = Callers.Staff,
         ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff,
         ["GET /staff/voices"] = Callers.Staff,
+        ["POST /staff/lessons"] = Callers.Author | Callers.Admin,
         ["POST /staff/lessons/draft"] = Callers.Author | Callers.Admin,
         ["POST /staff/lessons/{lessonId:guid}/versions"] = Callers.Author | Callers.Admin,
         ["PUT /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Author | Callers.Admin,

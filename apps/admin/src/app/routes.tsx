@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 import { DashboardScreen } from '../features/dashboard/DashboardScreen';
 import { LessonDetailScreen } from '../features/lessons/LessonDetailScreen';
 import { LessonListScreen } from '../features/lessons/LessonListScreen';
+import { NewLessonScreen } from '../features/lessons/NewLessonScreen';
 import { VersionScreen } from '../features/lessons/VersionScreen';
 import { MediaLibraryScreen } from '../features/media/MediaLibraryScreen';
 import { SignInScreen } from '../features/session/SignInScreen';
@@ -23,6 +24,7 @@ export const appRoutes: RouteObject[] = [
     children: [
       { index: true, element: <DashboardScreen /> },
       { path: 'lessons', element: <LessonListScreen /> },
+      { path: 'lessons/new', element: <NewLessonScreen /> },
       { path: 'lessons/:lessonId', element: <LessonDetailScreen /> },
       { path: 'lessons/:lessonId/versions/:version', element: <VersionScreen /> },
       { path: 'voices', element: <VoiceListScreen /> },

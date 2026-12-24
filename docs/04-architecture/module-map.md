@@ -62,7 +62,7 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `dashboard` | What needs doing |
 | `editor` | Edit a lesson |
-| `lessons` | List, versions, review and publishing |
+| `lessons` | List, new lesson, versions, review and publishing |
 | `media` | Pictures and recordings |
 | `preview` | The kids app inside the editor |
 | `session` | Staff sign-in |
@@ -82,7 +82,7 @@ Apps never import each other. Packages never import an app.
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
 | `Import` | `import-catalog`: repository → database |
-| `Lessons` | Versions, status changes |
+| `Lessons` | New lessons, versions, status changes, the list of levels |
 | `Media` | Upload and storage |
 | `Metrics` | Anonymous totals |
 | `Packs` | Builds packs and the catalog |

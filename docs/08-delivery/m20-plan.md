@@ -56,6 +56,14 @@ Approved by the user on 2026-12-24 with the plan.
 | Studio | `lessons.teaches` | Teaches | Dạy |
 | Studio | `editor.preview.childLanguage` | Child's language | Ngôn ngữ của bé |
 
+**Added while building, please check at the review:**
+
+| Where | Key | English | Tiếng Việt |
+|---|---|---|---|
+| Studio | `lessons.onlyFirst` | The list shows the first 1000 lessons only. | Danh sách chỉ hiện 1000 bài học đầu tiên. |
+| Studio | `lessons.errors.placeMismatch` | The lesson no longer matches its level. Its place and language cannot be changed. | Bài học không còn khớp với cấp độ. Không thể đổi vị trí và ngôn ngữ của bài học. |
+| Studio | `lessons.errors.invalidTitle` | Write a title in both languages: one line, up to 80 characters, without "<". | Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có "<". |
+
 **Four questions** are replaced, because they ask for a translation and so need two languages ([M20-05](tasks/m20/m20-05-mixed-questions.md)).
 
 ## Out of scope

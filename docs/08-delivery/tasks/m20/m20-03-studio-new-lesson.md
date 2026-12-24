@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-03 Studio: new lesson with its language"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -54,3 +54,9 @@ An author creates a lesson and says what it teaches.
 `pnpm --filter admin test`, `build` · `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24.
+- The language stands in the heading of each level, not in every row: all lessons of a level teach the same.
+- Only languages that have a level are offered.
+- The rule "Language Island without a language teaches English" existed in the kids app only. It is now `taughtLanguage` in `packages/language`, used by both apps.
+- Three texts are new and not in the approved list ([plan](../../m20-plan.md#new-texts)).

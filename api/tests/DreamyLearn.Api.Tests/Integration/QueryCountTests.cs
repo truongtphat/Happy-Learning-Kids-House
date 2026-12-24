@@ -1,8 +1,11 @@
 using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
+using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Sync;
+using DreamyLearn.Api.Tests.StaffAuth;
 
 namespace DreamyLearn.Api.Tests.Integration;
 
@@ -23,6 +26,18 @@ public sealed class QueryCountTests(FilledDatabase database)
 
         Assert.InRange(forOne, 1, MostQueriesPerSync);
         Assert.Equal(forOne, forMany);
+    }
+
+    [Fact]
+    public async Task ALongLessonListIsCutOffAndSaysSo()
+    {
+        var staff = await StaffTestAccounts.SeedAsync(database.Factory, StaffRole.Author);
+        using var client = await StaffTestAccounts.SignInAsync(database.App, staff);
+
+        var list = (await client.GetFromJsonAsync<LessonListResponse>("/staff/lessons", Token))!;
+
+        Assert.Equal(1_000, list.Lessons.Count);
+        Assert.True(list.HasMore);
     }
 
     private async Task<int> QueriesOfOneSyncAsync(int events)

@@ -31,6 +31,13 @@ related:
 - **No help button in the child's language** (user, 2026-12-24). Questions in language lessons must therefore be short and simple, with pictures that explain them; an adult can help.
 - No lesson asks for a translation, because that needs two languages.
 
+## Who decides the language
+The **level** does. Whoever creates a lesson says what it teaches and gets only the levels that fit. The copy in the lesson content exists for the player, and the server refuses a draft, a review or a publication where it differs.
+
+- A level without a language teaches English on Language Island and a subject elsewhere (`taughtLanguage` in `packages/language`, used by both apps).
+- An unfinished draft may leave out `lessonId`, `island` or `level`. A missing language already means "none", so it must be right from the start.
+- The language of an existing lesson cannot be changed; children's progress belongs to it.
+
 ## Vietnamese wording
 - Speaking to the child: "con", never "em". Speaking to an adult about their child: "bé"; to the adult: "bạn".
 - Avatar: "ảnh đại diện".

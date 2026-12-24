@@ -1,4 +1,5 @@
 import type { components } from '@dreamylearn/api-client';
+import type { LocalizedText } from '@dreamylearn/language';
 
 import { getApiClient } from '../../shared/api/api-client';
 import { describeApiError } from '../../shared/api/error-codes';
@@ -7,6 +8,8 @@ import { withSession } from '../session/session';
 import type { LessonStatus } from './lesson-actions';
 
 export type LessonListItem = components['schemas']['LessonListItemResponse'];
+export type LessonList = components['schemas']['LessonListResponse'];
+export type StaffLevel = components['schemas']['StaffLevelResponse'];
 export type LessonDetail = components['schemas']['LessonDetailResponse'];
 export type LessonVersionSummary = components['schemas']['LessonVersionSummaryResponse'];
 export type LessonVersion = components['schemas']['LessonVersionResponse'];
@@ -26,6 +29,8 @@ const LESSON_ERROR_KEYS: Record<string, string> = {
   not_found: 'lessons.errors.notFound',
   not_version_author: 'lessons.errors.notVersionAuthor',
   version_conflict: 'lessons.errors.versionConflict',
+  lesson_place_mismatch: 'lessons.errors.placeMismatch',
+  invalid_title: 'lessons.errors.invalidTitle',
 };
 
 function errorKeyFor(status: number, error: unknown): string {
@@ -40,8 +45,23 @@ async function settle<T>(call: () => Promise<ApiCall<T>>): Promise<ApiResult<T>>
   return { ok: false, errorKey: errorKeyFor(response.status, error) };
 }
 
-export function listLessons(): Promise<ApiResult<LessonListItem[]>> {
+export function listLessons(): Promise<ApiResult<LessonList>> {
   return settle(() => getApiClient().GET('/staff/lessons'));
+}
+
+export function listLevels(): Promise<ApiResult<StaffLevel[]>> {
+  return settle(() => getApiClient().GET('/staff/levels'));
+}
+
+export function createLesson(
+  levelId: string,
+  title: LocalizedText,
+): Promise<ApiResult<LessonDetail>> {
+  return settle(() =>
+    getApiClient().POST('/staff/lessons', {
+      body: { levelId, title: { en: title.en, vi: title.vi ?? null } },
+    }),
+  );
 }
 
 export function getLesson(lessonId: string): Promise<ApiResult<LessonDetail>> {

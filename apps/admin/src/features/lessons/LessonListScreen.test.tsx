@@ -37,7 +37,10 @@ describe('LessonListScreen', () => {
   });
 
   it('shows both titles, the place, the published version, the status and one action', async () => {
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem()] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem()], hasMore: false },
+    });
     renderScreen();
 
     expect(await screen.findByRole('link', { name: 'Review: Counting to ten' })).toHaveAttribute(
@@ -52,7 +55,10 @@ describe('LessonListScreen', () => {
 
   it('puts the Vietnamese title first when the Studio is in Vietnamese', async () => {
     await i18n.changeLanguage('vi');
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem()] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem()], hasMore: false },
+    });
     renderScreen();
 
     expect(await screen.findByText('Đếm đến mười')).not.toHaveAttribute('lang');
@@ -61,7 +67,10 @@ describe('LessonListScreen', () => {
 
   it('opens a lesson without versions on its version list', async () => {
     const untouched = lessonListItem({ latestVersion: null, latestStatus: null });
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [untouched] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [untouched], hasMore: false },
+    });
     renderScreen();
 
     expect(await screen.findByRole('link', { name: 'Open: Counting to ten' })).toHaveAttribute(
@@ -76,7 +85,10 @@ describe('LessonListScreen', () => {
       title: { en: 'First letters', vi: 'Chữ cái' },
       latestStatus: 'draft',
     });
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem(), letters] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem(), letters], hasMore: false },
+    });
     renderScreen();
 
     await userEvent.type(
@@ -91,7 +103,10 @@ describe('LessonListScreen', () => {
   });
 
   it('starts from the address and can clear a search without results', async () => {
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem()] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem()], hasMore: false },
+    });
     renderScreen('/lessons?q=zebra&status=draft');
 
     expect(await screen.findByText(/^No lesson matches/)).toBeInTheDocument();
@@ -101,8 +116,55 @@ describe('LessonListScreen', () => {
     expect(screen.getByTestId('address')).toBeEmptyDOMElement();
   });
 
+  it('filters by what a lesson teaches and names the language of a level', async () => {
+    const letters = lessonListItem({
+      id: 'letters',
+      levelId: 'level-2',
+      title: { en: 'First letters', vi: 'Chữ cái' },
+      islandSlug: 'language',
+      contentLanguage: 'vi',
+    });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem(), letters], hasMore: false },
+    });
+    renderScreen();
+
+    expect(await screen.findByText('Teaches: Vietnamese')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Vietnamese' }));
+    expect(screen.queryByText('Counting to ten')).not.toBeInTheDocument();
+    expect(screen.getByTestId('address')).toHaveTextContent('?teaches=vi');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Math Island' }));
+    expect(screen.getByText('Counting to ten')).toBeInTheDocument();
+    expect(screen.queryByText('First letters')).not.toBeInTheDocument();
+  });
+
+  it('says when the list is cut off', async () => {
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem()], hasMore: true },
+    });
+    renderScreen();
+
+    expect(await screen.findByText('The list shows the first 1 lessons only.')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['author', true],
+    ['admin', true],
+    ['reviewer', false],
+  ])('offers a new lesson to %s: %s', async (role, offered) => {
+    vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role });
+    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: { lessons: [], hasMore: false } });
+    renderScreen();
+    await screen.findByText('No lessons yet.');
+
+    expect(screen.queryAllByRole('link', { name: 'New lesson' })).toHaveLength(offered ? 1 : 0);
+  });
+
   it('shows the empty state when there are no lessons', async () => {
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [] });
+    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: { lessons: [], hasMore: false } });
     renderScreen();
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading lessons…');

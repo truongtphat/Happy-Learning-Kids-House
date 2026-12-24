@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { filterByStatus, groupByLevel, searchLessons, toStatusFilter } from './filter-lessons';
+import {
+  filterByStatus,
+  filterByTaught,
+  groupByLevel,
+  searchLessons,
+  taughtBy,
+  toStatusFilter,
+} from './filter-lessons';
 import { lessonListItem } from './lesson-list-item.fixture';
 
 const counting = lessonListItem({ id: 'counting' });
@@ -37,6 +44,18 @@ describe('filterByStatus', () => {
   it('treats an unknown status in the address as "all"', () => {
     expect(toStatusFilter('nonsense')).toBe('all');
     expect(toStatusFilter('draft')).toBe('draft');
+  });
+});
+
+describe('filterByTaught', () => {
+  it('knows English from Language Island and a subject from its island', () => {
+    const words = lessonListItem({ id: 'words', islandSlug: 'language' });
+    const chuCai = lessonListItem({ id: 'chu', islandSlug: 'language', contentLanguage: 'vi' });
+    const all = [counting, words, chuCai];
+
+    expect(all.map(taughtBy)).toEqual(['math', 'en', 'vi']);
+    expect(ids(filterByTaught(all, 'en'))).toEqual(['words']);
+    expect(filterByTaught(all, 'all')).toEqual(all);
   });
 });
 

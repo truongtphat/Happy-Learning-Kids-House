@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-02 API: create a lesson in a level"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -62,3 +62,9 @@ Answer of `POST`: 201 with `LessonDetailResponse`; version 1 is a draft of the c
 `dotnet build api/DreamyLearn.slnx` without warnings · `dotnet format api/DreamyLearn.slnx --verify-no-changes` · `dotnet test api/DreamyLearn.slnx`. `pnpm api:generate`, commit the client. All 83 lessons still save and publish.
 
 ## Report
+
+Done 2026-12-24. Refactoring first, in its own commit (`LessonDraftService`), then the feature.
+- All 83 lessons of the repository fit their level (`EveryLessonInTheRepositoryFitsItsLevel`).
+- `GET /staff/lessons` now answers `{ lessons, hasMore }`, because "there are more" had no place in a plain list.
+- A draft may still leave out `lessonId`, `island` or `level`; a value that is there must be right. The language must always be right ([rule](../../../03-content/bilingual-model.md#who-decides-the-language)).
+- Five authors with the same title at the same moment get five names. After five tries in a row the answer is `version_conflict`.

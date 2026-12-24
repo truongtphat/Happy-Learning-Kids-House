@@ -1,4 +1,4 @@
-import type { Language } from '@dreamylearn/language';
+import { type Language, taughtLanguage } from '@dreamylearn/language';
 
 /** Same shape as the schema's AudioSlot: language → voice id → file name. */
 export type AudioFiles = Partial<Record<Language, Record<string, string>>>;
@@ -33,5 +33,5 @@ export function contentLanguage(
   uiLanguage: Language,
   taught: Language | undefined,
 ): Language {
-  return taught ?? (island === 'language' ? 'en' : uiLanguage);
+  return taughtLanguage(island, taught) ?? uiLanguage;
 }

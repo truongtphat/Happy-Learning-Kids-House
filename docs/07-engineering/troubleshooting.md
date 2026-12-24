@@ -26,6 +26,8 @@ Something does not work: look here first. Codes are what the API returns in `err
 | `missing_media` | A picture or sound of the lesson is not uploaded | The answer lists the files |
 | `pack_too_large` | More than 800 KB | Smaller pictures |
 | `not_draft`, `version_conflict` | Someone changed the version | Load it again |
+| `lesson_place_mismatch` | `lessonId`, `island`, `level` or `contentLanguage` in the content differ from the level of the lesson | Put the old values back; [the level decides](../03-content/bilingual-model.md#who-decides-the-language) |
+| `invalid_title` | A title is missing, longer than 80 characters, has a line break or `<` | Correct the title |
 | `reviewer_is_author` | Nobody publishes their own work, except an admin | Ask another reviewer |
 
 ## Symptoms

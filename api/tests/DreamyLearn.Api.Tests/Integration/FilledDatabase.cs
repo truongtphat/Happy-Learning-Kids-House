@@ -45,7 +45,7 @@ public sealed class FilledDatabase : IAsyncLifetime
     // Many tests run at the same time; filling may take longer than one request may.
     private static readonly TimeSpan _fillTimeout = TimeSpan.FromMinutes(3);
 
-    private readonly PostgresApiFactory _factory = new();
+    public PostgresApiFactory Factory { get; } = new();
 
     public QueryRecorder Recorder { get; } = new();
 
@@ -53,8 +53,8 @@ public sealed class FilledDatabase : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
-        await _factory.InitializeAsync();
-        App = _factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        await Factory.InitializeAsync();
+        App = Factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
             services.ConfigureDbContext<DreamyLearnDbContext>(options => options.AddInterceptors(Recorder))));
         await ApiTestClient.QueryDatabaseAsync(App, db =>
         {
@@ -66,7 +66,7 @@ public sealed class FilledDatabase : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         await App.DisposeAsync();
-        await _factory.DisposeAsync();
+        await Factory.DisposeAsync();
     }
 
     private static string EscapeBraces(string sql) =>

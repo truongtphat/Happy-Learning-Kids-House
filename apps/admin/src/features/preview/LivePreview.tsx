@@ -75,7 +75,7 @@ export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: L
       </h2>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <FilterButtons
-          label={t('editor.preview.language')}
+          label={t('editor.preview.childLanguage')}
           options={LANGUAGES.map((value) => ({ value, label: value.toUpperCase() }))}
           value={language}
           onChange={setLanguage}

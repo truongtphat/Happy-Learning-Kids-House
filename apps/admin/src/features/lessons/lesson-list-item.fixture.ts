@@ -17,6 +17,7 @@ export function lessonListItem(changes: Partial<LessonListItem> = {}): LessonLis
     islandSort: 2,
     levelSort: 1,
     lessonSort: 1,
+    contentLanguage: null,
     ...changes,
   };
 }
