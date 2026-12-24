@@ -140,7 +140,11 @@ public static class CatalogImporter
     {
         var lesson = await db.Lessons
             .Include(existing => existing.Versions)
-            .FirstOrDefaultAsync(existing => existing.LevelId == level.Id && existing.Slug == source.LessonId, cancellationToken);
+            .FirstOrDefaultAsync(existing => existing.Slug == source.LessonId, cancellationToken);
+        if (lesson is not null && lesson.LevelId != level.Id)
+        {
+            throw new InvalidOperationException($"Lesson '{source.LessonId}' already exists in another level; the import never moves a lesson.");
+        }
 
         if (lesson is null)
         {

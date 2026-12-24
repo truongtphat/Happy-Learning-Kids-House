@@ -29,6 +29,7 @@ public static class SummaryEndpoints
         string? today,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
+        LearningGoals learningGoals,
         CancellationToken cancellationToken)
     {
         var parentId = user.GetParentId();
@@ -59,13 +60,7 @@ public static class SummaryEndpoints
             .Select(progress => progress.LessonId)
             .ToHashSet();
 
-        var publishedLessonTags = await (
-            from link in db.LessonCurriculums.AsNoTracking()
-            join lesson in db.Lessons.AsNoTracking() on link.LessonId equals lesson.Id
-            join tag in db.CurriculumTags.AsNoTracking() on link.CurriculumTagId equals tag.Id
-            where lesson.CurrentPublishedVersion != null
-            select new { link.LessonId, tag.Framework, tag.Code })
-            .ToListAsync(cancellationToken);
+        var publishedGoals = await learningGoals.GetAsync(db, cancellationToken);
 
         var recentRows = progressRows
             .Where(progress => progress.CompletedAt is not null)
@@ -81,7 +76,7 @@ public static class SummaryEndpoints
             SummaryBuilder.Totals(progressRows),
             SummaryBuilder.PlayDays(playDayRows.Select(row => (row.Day, row.Seconds)), lastPlayDay),
             SummaryBuilder.Skills(
-                publishedLessonTags.Select(link => (link.LessonId, link.Framework, link.Code)),
+                publishedGoals.Select(goal => (goal.LessonId, goal.Framework, goal.Code)),
                 completedLessonIds),
             recentRows
                 .Where(row => recentSlugs.ContainsKey(row.LessonId))

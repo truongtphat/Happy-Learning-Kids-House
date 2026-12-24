@@ -1,11 +1,12 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Summary;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Packs;
 
 // Publishing and archiving change the database and the pack files together: one transaction, so a failed build leaves the version in review.
-public sealed class LessonPublicationService(DreamyLearnDbContext db, PackBuilder builder, CatalogPublisher catalog)
+public sealed class LessonPublicationService(DreamyLearnDbContext db, PackBuilder builder, CatalogPublisher catalog, LearningGoals goals)
 {
     public async Task PublishAsync(Lesson lesson, LessonVersion version, CancellationToken cancellationToken)
     {
@@ -19,6 +20,7 @@ public sealed class LessonPublicationService(DreamyLearnDbContext db, PackBuilde
         await catalog.PublishAsync(cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
+        goals.Drop();
     }
 
     public async Task ArchiveAsync(Lesson lesson, LessonVersion version, CancellationToken cancellationToken)
@@ -38,6 +40,7 @@ public sealed class LessonPublicationService(DreamyLearnDbContext db, PackBuilde
         }
 
         await transaction.CommitAsync(cancellationToken);
+        goals.Drop();
     }
 
     private Task<int?> PreviousPublishedVersionAsync(Guid lessonId, int archivedVersion, CancellationToken cancellationToken) =>

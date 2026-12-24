@@ -73,7 +73,7 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
-| `Auth` | Parent sign-in, tokens, slowdown of guessing |
+| `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
 | `Curriculum` | Learning goals taken from lesson content |

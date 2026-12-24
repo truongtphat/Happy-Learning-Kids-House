@@ -57,6 +57,8 @@ What the tables really do today, and why.
 | **Unique key, then try again** | Sync, new versions | Safe with two devices; asking first is not | One more round in rare cases |
 | **Cascade for family, restrict for content** | Foreign keys | Deleting an account leaves nothing; a lesson with results cannot vanish | |
 | **Only hashes of secrets** | Tokens, codes, PINs, passwords | A stolen copy of the database opens nothing | A lost one cannot be shown again |
+| **Shared answers kept in memory** | `LearningGoals` | The same for every family, changes only when something is published | After an import up to 5 minutes old; counted per process |
+| **Daily cleanup in small steps** | `ExpiredSessionCleanup` | The table stops growing; 5,000 rows at a time never lock it for long | One day later than possible |
 | **Status as text** | `status`, `kind`, `role` | Readable, new values without a migration | A few bytes; no check in the database yet |
 | **Texts per language as `jsonb`** | `title_json`, `name_json` | Always read together | Changes with M19 ([proposal](../01-product/more-languages-spec.md)) |
 | **One table for two kinds of account** | `refresh_token.parent_id` + `account_kind` | One piece of code for all sessions | Breaks rule 8: no foreign key. Kept, because deleting an account removes its rows in the same transaction. Not to be repeated |
@@ -68,8 +70,8 @@ Take the next step only when a target is missed and measuring shows why:
 ## How it is checked
 | Check | When |
 |---|---|
-| Test: the family queries use an index, with 100,000 rows (planned, M20-01) | Every push |
-| Test: a sync stays under a fixed number of queries (planned, M20-01) | Every push |
+| Test: the family queries use an index, with 100,000 rows (`QueryPlanTests`) | Every push |
+| Test: one sync needs at most 20 queries, the same for 1 and 200 events (`QueryCountTests`) | Every push |
 | New table or query: rules above, in the `api-feature` skill | Every API change |
 | Slowest queries on the server (`pg_stat_statements`) | After going live, at each milestone |
 
@@ -78,15 +80,15 @@ Measured with the real migrations on PostgreSQL 18, on a developer computer, fil
 
 **Good:** key structure and content design hold. The other sync queries that were measured take 0.01 to 0.3 ms.
 
-| # | Finding | Today | Fixed |
+| # | Finding | Before | After |
 |---|---|---|---|
-| 1 | Ending a session searches all sessions (`refresh_token.family_id` has no index) | 63 ms | 0.03 ms |
-| 2 | Data download and account deletion do the same (`parent_id`) | 75 ms | 0.07 ms |
+| 1 | Ending a session searches all sessions (`refresh_token.family_id` has no index) | 63 ms | 0.12 ms |
+| 2 | Data download and account deletion do the same (`parent_id`) | 75 ms | 0.09 ms |
 | 3 | Used and expired sessions are never deleted, so 1 and 2 get slower for good | grows forever | deleted after they expire |
-| 4 | Each sync looks up lessons by their short name without an index, and the name is unique only within a level | 0.36 ms with 5,000 lessons | 0.03 ms, and unique in the whole app |
+| 4 | Each sync looks up lessons by their short name without an index, and the name is unique only within a level | 0.36 ms with 5,000 lessons | 0.06 ms, and unique in the whole app |
 | 5 | The parent page reads the learning goals of all lessons each time | 6.9 ms with 5,000 lessons; little with today's 83 | keep in memory until something is published |
 | 6 | `curriculum_tag` may hold the same goal twice (no unique key on framework and code) | possible | unique key |
 | 7 | One column per language for a child's voice | needs a migration per language | `child_language`, with M19 |
 | 8 | `progress_event` keeps every answer forever: about 250 bytes each with indexes. 10,000 children with 20 events a day make about 18 GB a year | no end | [open question 10](../01-product/open-questions.md) |
 
-**Where they are fixed:** 1 to 6 in [M20-01](../08-delivery/tasks/m20/m20-01-database.md), 7 in M19-01, 8 after the answer.
+**Fixed:** 1 to 6 on 2026-12-24 in [M20-01](../08-delivery/tasks/m20/m20-01-database.md), 7 in M19-01, 8 after the answer.

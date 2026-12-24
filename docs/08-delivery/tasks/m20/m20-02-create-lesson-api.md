@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-02 API: create a lesson in a level"
-status: todo
+status: in-progress
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md

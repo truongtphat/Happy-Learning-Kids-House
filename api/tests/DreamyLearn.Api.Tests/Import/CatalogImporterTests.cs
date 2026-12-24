@@ -102,6 +102,20 @@ public sealed class CatalogImporterTests(PostgresApiFactory factory)
         Assert.Throws<InvalidOperationException>(() => CatalogImporter.EnsureLessonSlugsAreUnique(catalog));
     }
 
+    [Fact]
+    public async Task ALessonOfAnotherLevelStopsTheImportAndNothingMoves()
+    {
+        await ImportAsync(BuildCatalog("settled-lesson"));
+        var island = BuildCatalog("settled-lesson").Islands[0] with { Id = "other-island" };
+
+        var problem = await Assert.ThrowsAsync<InvalidOperationException>(() => ImportAsync(new CatalogFile([island])));
+
+        Assert.Contains("settled-lesson", problem.Message, StringComparison.Ordinal);
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        Assert.False(await db.Islands.AnyAsync(candidate => candidate.Slug == "other-island", TestContext.Current.CancellationToken));
+    }
+
     private async Task SetIslandNameAsync(string slug, string nameJson)
     {
         using var scope = factory.Services.CreateScope();

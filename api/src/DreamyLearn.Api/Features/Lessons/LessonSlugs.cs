@@ -5,7 +5,6 @@ namespace DreamyLearn.Api.Features.Lessons;
 
 public static class LessonSlugs
 {
-    // A slug is unique only inside its level. Progress and paths must pick the same lesson for it: the lowest id.
     public static async Task<Dictionary<string, Guid>> LoadLessonIdsBySlugAsync(
         DreamyLearnDbContext db,
         IEnumerable<string> lessonSlugs,
@@ -17,15 +16,9 @@ public static class LessonSlugs
             return [];
         }
 
-        // PostgreSQL has no min(uuid), so the lowest id per slug is picked in memory.
-        var matches = await db.Lessons
+        return await db.Lessons
             .AsNoTracking()
             .Where(lesson => slugs.Contains(lesson.Slug))
-            .Select(lesson => new { lesson.Slug, lesson.Id })
-            .ToListAsync(cancellationToken);
-
-        return matches
-            .GroupBy(match => match.Slug)
-            .ToDictionary(group => group.Key, group => group.Min(match => match.Id));
+            .ToDictionaryAsync(lesson => lesson.Slug, lesson => lesson.Id, cancellationToken);
     }
 }
