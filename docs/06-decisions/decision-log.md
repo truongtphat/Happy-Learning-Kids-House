@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-24 | API tests run on Microsoft.Testing.Platform (`global.json`); the command is `dotnet test --solution api/DreamyLearn.slnx`. JwtBearer moves to 10.0.16 with `Microsoft.Bcl.Cryptography` pinned to 10.0.16. .NET packages stay on major version 10 | xunit 4 no longer runs with the old test runner. The pinned package has the fix for GHSA-jhxf-6qff-p2jg, which kept JwtBearer on 10.0.3. The stack is .NET 10 | [Tech stack](../04-architecture/tech-stack.md) |
 | 2026-12-23 | **Every milestone ends with a full end-to-end test run and recorded demos, and is merged only after the user has reviewed them** | Rule from the user, given with M13: the result is judged by seeing it work | [Execution model](../08-delivery/execution-model.md#end-to-end-run-and-demos-for-the-user) |
 | 2026-12-23 | **M13 to M16 are approved** and built in this order: lively lessons, Art corner and learning record, scene maker, AI access. The security gaps found in today's code are fixed with M13. No totals over all children are collected | The user approved the full plans | [M13](../08-delivery/m13-plan.md), [M14](../08-delivery/m14-plan.md), [M15](../08-delivery/m15-plan.md), [M16](../08-delivery/m16-plan.md) |
 | 2026-12-23 | **Lesson screens may have a calm scene; a right answer may be celebrated for about 4 seconds; Nunu's outfit belongs to the scene.** The lesson stays on one plain card and nothing moves while the child thinks. Replaces "no background art in lessons", "celebrations up to 2 s" and one fixed outfit per island | The user tried the prototype: calm enough, and lessons felt too plain | [Colors](../02-brand/color-and-eye-comfort.md#rules), [UX](../02-brand/ux-ui-guidelines.md), [Nunu](../02-brand/mascot-nunu.md) |

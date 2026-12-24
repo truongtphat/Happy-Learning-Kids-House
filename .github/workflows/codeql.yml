@@ -17,9 +17,9 @@ jobs:
         language: [javascript-typescript, csharp]
     steps:
       - uses: actions/checkout@v7
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
           # Both languages are analyzed without a build (fast, no restore needed).
           build-mode: none
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
