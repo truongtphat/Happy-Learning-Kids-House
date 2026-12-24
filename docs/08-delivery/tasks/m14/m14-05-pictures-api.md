@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M14-05 API: coloring pictures and crayons"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
@@ -55,3 +55,9 @@ Upload uses the existing `POST /staff/media`.
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+Done 2026-12-25.
+- More codes than planned: `name_too_long`, `invalid_theme`, `invalid_box_id`, `unsupported_picture` (not PNG or WebP), and `version_conflict` (409) when two people save at the same moment.
+- `GET` also returns `published`, the file as children have it.
+- Hidden boxes may be empty or without a name; `publish` and `kit` need one visible box with a color.
+- The file written by the API and the schema of the apps are checked against the same example, `packages/lesson-schema/src/published-art-corner.example.json`.
+- `import-catalog` publishes the first Art corner at once, so children have the same pictures as before.

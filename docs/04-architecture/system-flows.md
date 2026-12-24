@@ -176,10 +176,12 @@ flowchart LR
   check --> packs["build-packs"]
   art["content/art"] --> packs
   scenes["content/scenes"] --> packs
+  coloring["content/art-corner"] --> packs
+  coloring -- "only when empty" --> import
   packs --> site["apps/kids/public/packs<br/>what children play today"]
   seed --> import["import-catalog"]
   art --> import
   import --> db[("PostgreSQL<br/>for the Studio, sync, parent area")]
 ```
 
-Both come from the same files, so lesson names and versions agree. The import can be repeated safely.
+Both come from the same files, so lesson names and versions agree. The import can be repeated safely. The Art corner is filled once; then the Studio owns it and publishes `packs/art-corner/art-corner.json` itself: pictures first, the file last, so a failed copy leaves the old one complete.

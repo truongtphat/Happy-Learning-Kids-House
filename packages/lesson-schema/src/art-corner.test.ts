@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { type ArtCorner, artCornerSchema } from './art-corner';
+import published from './published-art-corner.example.json';
 import { validateArtCorner } from './validate';
 
 const file = new URL('../../../content/art-corner/art-corner.json', import.meta.url);
@@ -20,6 +21,11 @@ describe('art corner', () => {
   it('accepts the shipped file, with every name in both languages', () => {
     expect(validateArtCorner(shipped)).toEqual({ ok: true, value: shipped });
     for (const { name } of [...shipped.pictures, ...shipped.boxes]) expect(name.vi).toBeTruthy();
+  });
+
+  // The API writes the same example in ArtCornerRulesTests.
+  it('accepts what the Studio publishes', () => {
+    expect(validateArtCorner(published)).toEqual({ ok: true, value: published });
   });
 
   it('accepts no pictures, because the blank page is always there', () => {

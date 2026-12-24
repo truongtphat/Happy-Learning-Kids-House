@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data;
+using DreamyLearn.Api.Features.ArtCorner;
 using DreamyLearn.Api.Features.Media;
 
 namespace DreamyLearn.Api.Features.Import;
@@ -25,7 +26,14 @@ public static class ImportCommand
             Path.Combine(contentDirectory, "art"),
             CancellationToken.None);
 
-        Console.WriteLine($"Imported {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons, {pictures} pictures.");
+        var coloringPictures = await ArtCornerImporter.ImportAsync(
+            db,
+            scope.ServiceProvider.GetRequiredService<IMediaStorage>(),
+            scope.ServiceProvider.GetRequiredService<ArtCornerPublisher>(),
+            Path.Combine(contentDirectory, "art-corner"),
+            CancellationToken.None);
+
+        Console.WriteLine($"Imported {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons, {pictures} pictures, {coloringPictures} coloring pictures.");
         return 0;
     }
 }

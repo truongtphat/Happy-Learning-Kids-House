@@ -66,10 +66,11 @@ erDiagram
   lesson ||--o{ lesson_curriculum : teaches
   curriculum_tag ||--o{ lesson_curriculum : "is taught by"
   voice |o--o{ media_asset : speaks
+  media_asset ||--o{ coloring_page : "is the picture of"
   voice |o--o{ child_profile : "is chosen by"
 ```
 
-Without relations: `metric_counter` on purpose, so totals cannot lead to a person. `refresh_token` belongs to a parent **or** a member of staff, so the database cannot check it ([exception](database-design.md#techniques-in-use)).
+Without relations: `art_kit`, the one row of crayons, and `metric_counter` on purpose, so totals cannot lead to a person. `refresh_token` belongs to a parent **or** a member of staff, so the database cannot check it ([exception](database-design.md#techniques-in-use)).
 
 ## Tables
 ```
@@ -90,6 +91,8 @@ lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
+coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
+art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
 curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
 lesson_curriculum (lesson_id, curriculum_tag_id)

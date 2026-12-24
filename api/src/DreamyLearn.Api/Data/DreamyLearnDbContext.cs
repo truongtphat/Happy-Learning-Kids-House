@@ -14,6 +14,8 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<LessonVersion> LessonVersions => Set<LessonVersion>();
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<ColoringPage> ColoringPages => Set<ColoringPage>();
+    public DbSet<ArtKit> ArtKits => Set<ArtKit>();
     public DbSet<Voice> Voices => Set<Voice>();
     public DbSet<CurriculumTag> CurriculumTags => Set<CurriculumTag>();
     public DbSet<LessonCurriculum> LessonCurriculums => Set<LessonCurriculum>();
@@ -39,6 +41,34 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigurePaths(modelBuilder);
         ConfigureAccess(modelBuilder);
         ConfigureMetrics(modelBuilder);
+        ConfigureArtCorner(modelBuilder);
+    }
+
+    private static void ConfigureArtCorner(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<ColoringPage>(entity =>
+        {
+            entity.ToTable("coloring_page");
+            entity.HasKey(page => page.Id);
+            entity.Property(page => page.Id).ValueGeneratedNever();
+            entity.Property(page => page.NameJson).HasColumnType("jsonb");
+            entity.Property(page => page.Theme).HasMaxLength(20);
+            entity.Property(page => page.RowVersion).HasColumnName("xmin").IsRowVersion();
+            entity.HasOne<MediaAsset>()
+                .WithMany()
+                .HasForeignKey(page => page.MediaId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ArtKit>(entity =>
+        {
+            entity.ToTable("art_kit", table => table.HasCheckConstraint("ck_art_kit_only_one", $"id = {ArtKit.OnlyId}"));
+            entity.HasKey(kit => kit.Id);
+            entity.Property(kit => kit.Id).ValueGeneratedNever();
+            entity.Property(kit => kit.BoxesJson).HasColumnType("jsonb");
+            entity.Property(kit => kit.SizesJson).HasColumnType("jsonb");
+            entity.Property(kit => kit.RowVersion).HasColumnName("xmin").IsRowVersion();
+        });
     }
 
     private static void ConfigurePaths(ModelBuilder modelBuilder)
