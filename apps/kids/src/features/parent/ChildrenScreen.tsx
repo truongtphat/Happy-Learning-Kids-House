@@ -1,9 +1,11 @@
 import { Button } from '@dreamylearn/ui';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { DrawingsWarning } from '../../shared/ui/DrawingsWarning';
 import { getActiveChildId } from '../progress/active-child';
 import { clearChildLocalData } from '../progress/clear-account-data';
+import { countDrawings } from '../progress/count-drawings';
 import { ChildAccess } from './access/ChildAccess';
 import { AVATAR_EMOJI, type AvatarId, MAX_CHILDREN, type PictureId } from './avatars';
 import { ChildForm } from './ChildForm';
@@ -26,6 +28,10 @@ type ChildrenMode =
   | { kind: 'setPin'; child: ChildProfile };
 
 type ChildrenScreenProps = { onPlay: (childId: string) => void };
+
+function ChildDrawingsWarning({ childId }: { childId: string }) {
+  return <DrawingsWarning count={useCallback(() => countDrawings({ childId }), [childId])} />;
+}
 
 export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
   const { t } = useTranslation();
@@ -156,6 +162,7 @@ export function ChildrenScreen({ onPlay }: ChildrenScreenProps) {
               {mode.kind === 'confirmDelete' && mode.child.id === child.id ? (
                 <div className="flex flex-col gap-3 rounded-2xl bg-surface-muted p-4">
                   <p>{t('children.deleteConfirm', { nickname: child.nickname })}</p>
+                  <ChildDrawingsWarning childId={child.id} />
                   <div className="flex flex-wrap gap-2">
                     <Button
                       size="sm"

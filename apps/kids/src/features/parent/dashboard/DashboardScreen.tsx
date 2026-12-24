@@ -8,7 +8,9 @@ import { AccessSummary } from '../access/AccessSummary';
 import type { ChildProfile } from '../children-api';
 import { Panel } from '../shared/Panel';
 import { PanelColumns } from '../shared/PanelColumns';
+import { ArtWeek } from './ArtWeek';
 import { lessonTitles } from './lesson-titles';
+import { LessonRecord } from './LessonRecord';
 import { PathProgress } from './PathProgress';
 import { lastWeek } from './play-weeks';
 import { PlayDaysChart } from './PlayDaysChart';
@@ -115,25 +117,10 @@ export function DashboardScreen({ child }: DashboardScreenProps) {
             <Panel title={t('dashboard.skills')}>
               <SkillList skills={summary.skills} />
             </Panel>
-            <Panel title={t('dashboard.recent')}>
-              {summary.recent.length === 0 ? (
-                <p>{t('dashboard.recentEmpty')}</p>
-              ) : (
-                <ul className="flex flex-col divide-y divide-border">
-                  {summary.recent.map((lesson) => (
-                    <li
-                      key={`${lesson.lessonId}-${lesson.completedAt}`}
-                      className="flex justify-between gap-4 py-2"
-                    >
-                      <span>{titles.get(lesson.lessonId) ?? lesson.lessonId}</span>
-                      <span className="shrink-0 text-ink-soft">
-                        {t('dashboard.recentStars', { count: Number(lesson.stars) })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <Panel title={t('record.lessons')}>
+              <LessonRecord key={child.id} childId={child.id} titles={titles} />
             </Panel>
+            <ArtWeek days={summary.playDays} />
           </>
         }
       />

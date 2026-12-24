@@ -3,6 +3,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setLinkedChildId } from '../access/access-store';
+import { buildDrawing } from '../art-corner/testing';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
 import { progressDatabase } from '../progress/db';
 import { recordEvent } from '../progress/progress-store';
@@ -18,9 +19,16 @@ function recordStart() {
   return recordEvent({ lessonId: 'l1', lessonVersion: 1, type: 'started', payload: {} });
 }
 
+async function keepDrawings(childId: string, count: number) {
+  for (let index = 0; index < count; index += 1) {
+    await progressDatabase.drawings.put(buildDrawing({ id: `${childId}-${index}`, childId }));
+  }
+}
+
 beforeEach(async () => {
   await progressDatabase.progressEvents.clear();
   await progressDatabase.settings.clear();
+  await progressDatabase.drawings.clear();
   await setActiveChildId('child-1');
   vi.mocked(runSync).mockReset().mockResolvedValue('retryLater');
   vi.mocked(logout).mockReset().mockResolvedValue(undefined);
@@ -44,7 +52,7 @@ describe('signOut', () => {
   it('keepsEverythingWhenProgressCouldNotBeSaved', async () => {
     await recordStart();
 
-    expect(await signOut()).toBe('unsavedProgress');
+    expect(await signOut()).toEqual({ unsavedProgress: true, drawings: 0 });
 
     expect(await progressDatabase.progressEvents.count()).toBe(1);
     expect(logout).not.toHaveBeenCalled();
@@ -81,5 +89,26 @@ describe('signOut', () => {
   it('finishesWhenTheServerCannotBeReached', async () => {
     vi.mocked(logout).mockRejectedValue(new TypeError('offline'));
     await expect(signOut()).resolves.toBe('signedOut');
+  });
+
+  it('stopsBeforeDrawingsAreLostAndGoesOnAfterYes', async () => {
+    await keepDrawings('child-1', 2);
+    await keepDrawings('child-2', 1);
+
+    expect(await signOut()).toEqual({ unsavedProgress: false, drawings: 3 });
+    expect(await progressDatabase.drawings.count()).toBe(3);
+    expect(logout).not.toHaveBeenCalled();
+
+    expect(await signOut({ discardUnsaved: true })).toBe('signedOut');
+    expect(await progressDatabase.drawings.count()).toBe(0);
+  });
+
+  it('doesNotCountTheDrawingsOfTheLinkedChildBecauseTheyStay', async () => {
+    await setLinkedChildId('child-1');
+    await keepDrawings('child-1', 2);
+
+    expect(await signOut()).toBe('signedOut');
+
+    expect(await progressDatabase.drawings.count()).toBe(2);
   });
 });

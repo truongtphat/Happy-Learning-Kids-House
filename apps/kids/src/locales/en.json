@@ -231,8 +231,6 @@
     "skills": "Skills",
     "skillProgress": "{{done}} of {{total}} lessons",
     "skillsEmpty": "Skills show up here after the first lessons.",
-    "recent": "Latest lessons",
-    "recentEmpty": "No lessons finished yet.",
     "recentStars": "{{count}} of 3 stars",
     "last4Weeks": "Last 4 weeks",
     "days_one": "{{count}} day",
@@ -318,6 +316,8 @@
     "message": "Type the code from your own device. After that, this device is for one child.",
     "code": "Code",
     "submit": "Open",
+    "drawings_one": "If this code is for another child, {{count}} drawing on this device will be deleted. It is not saved anywhere else.",
+    "drawings_other": "If this code is for another child, {{count}} drawings on this device will be deleted. They are not saved anywhere else.",
     "haveCode": "I have a code from another device"
   },
   "access": {
@@ -497,11 +497,13 @@
     "showAll": "Show all",
     "showLess": "Show fewer",
     "art": "Art corner",
-    "artWeek": "Last 7 days: {{minutes}} min, {{drawings}} drawings",
+    "artWeek_one": "Last 7 days: {{minutes}} min, {{count}} drawing",
+    "artWeek_other": "Last 7 days: {{minutes}} min, {{count}} drawings",
     "artNote": "Drawings stay on the device they were made on. We never receive them."
   },
   "signOut": {
-    "drawings": "{{count}} drawings on this device will be deleted. They are not saved anywhere else.",
+    "drawings_one": "{{count}} drawing on this device will be deleted. It is not saved anywhere else.",
+    "drawings_other": "{{count}} drawings on this device will be deleted. They are not saved anywhere else.",
     "deleteDrawings": "Sign out and delete them"
   }
 }
