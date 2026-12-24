@@ -40,7 +40,6 @@ vi.mock('./drawings-store', () => ({
 const desk = {
   paper: { current: document.createElement('div') },
   canvas: { current: document.createElement('canvas') },
-  lines: { current: null },
 };
 
 function open(drawing: Drawing | DrawingStart = START) {

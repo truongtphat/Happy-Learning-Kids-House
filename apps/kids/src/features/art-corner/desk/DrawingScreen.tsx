@@ -47,12 +47,11 @@ export function Desk({ corner, drawing, onBack, isPreview = false }: DeskProps) 
   const language = useLanguage();
   const paper = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const lines = useRef<HTMLImageElement>(null);
   const [choice, setChoice] = useState(() => startChoice(corner));
   const [isNotSaved, setIsNotSaved] = useState(false);
   const warn = useCallback(() => setIsNotSaved(true), []);
   const { engine, hasFailed, tools, save } = useDrawing(
-    { paper, canvas, lines },
+    { paper, canvas },
     drawing,
     warn,
     !isPreview,
@@ -105,7 +104,6 @@ export function Desk({ corner, drawing, onBack, isPreview = false }: DeskProps) 
       <Paper
         paperRef={paper}
         canvasRef={canvas}
-        linesRef={lines}
         label={t('draw.paper', { name })}
         lines={drawing.lines}
         isReady={engine !== null}

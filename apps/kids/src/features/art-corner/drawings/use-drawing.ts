@@ -10,14 +10,13 @@ import { loadTiles } from './drawings-store';
 export type DrawingDesk = {
   paper: RefObject<HTMLDivElement | null>;
   canvas: RefObject<HTMLCanvasElement | null>;
-  lines: RefObject<HTMLImageElement | null>;
 };
 
 const isStored = (drawing: Drawing | DrawingStart): drawing is Drawing => 'createdAt' in drawing;
 
 /** Runs the engine on the desk and keeps the drawing. `drawing` stays the same while it is open. */
 export function useDrawing(
-  { paper, canvas, lines }: DrawingDesk,
+  { paper, canvas }: DrawingDesk,
   drawing: Drawing | DrawingStart,
   onNotSaved: () => void,
   isKept = true,
@@ -40,7 +39,7 @@ export function useDrawing(
     const saving = createDrawingSaver({
       engine: running,
       drawing,
-      makeThumbnail: () => drawThumbnail(paint, lines.current),
+      makeThumbnail: () => drawThumbnail(paint, drawing.lines),
       onWorkedOn: countDrawing,
       onNotSaved: () => warn.current(),
     });
@@ -75,7 +74,7 @@ export function useDrawing(
         if (isOpen) setHasFailed(true);
       }
     }
-  }, [paper, canvas, lines, drawing, isKept]);
+  }, [paper, canvas, drawing, isKept]);
 
   const save = useCallback(async () => saver.current?.saveNow(), []);
 

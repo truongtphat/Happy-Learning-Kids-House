@@ -6,7 +6,6 @@ import { PAPER_COLOR, PAPER_SIZE } from '../engine/paper';
 export type PaperProps = {
   paperRef: DrawingDesk['paper'];
   canvasRef: DrawingDesk['canvas'];
-  linesRef: DrawingDesk['lines'];
   label: string;
   lines: Blob | null;
   isReady: boolean;
@@ -17,16 +16,17 @@ export type PaperProps = {
 
 /** Never renders during a stroke: the engine paints and moves the sheet by itself. */
 export function Paper(props: PaperProps) {
-  const { paperRef, canvasRef, linesRef, label, lines, isReady, crayonSize, zoom } = props;
+  const { paperRef, canvasRef, label, lines, isReady, crayonSize, zoom } = props;
+  const linesImage = useRef<HTMLImageElement>(null);
   const ring = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const image = linesRef.current;
+    const image = linesImage.current;
     if (!lines || !image) return;
     const address = URL.createObjectURL(lines);
     image.src = address;
     return () => URL.revokeObjectURL(address);
-  }, [linesRef, lines]);
+  }, [lines]);
 
   // Fingers and pens are seen where they draw; a mouse arrow does not show how wide the crayon is.
   const followMouse = (event: PointerEvent<HTMLDivElement>): void => {
@@ -61,7 +61,11 @@ export function Paper(props: PaperProps) {
             className="pointer-events-none absolute inset-0 size-full"
           />
           {lines ? (
-            <img ref={linesRef} alt="" className="pointer-events-none absolute inset-0 size-full" />
+            <img
+              ref={linesImage}
+              alt=""
+              className="pointer-events-none absolute inset-0 size-full"
+            />
           ) : null}
         </div>
         <div
