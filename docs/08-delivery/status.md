@@ -36,7 +36,7 @@ related:
 | M12 My paths and adult supervision | ✅ done 2026-12-23 ([plan](m12-plan.md)); PR #51 |
 | M13 Lively lessons | ✅ merged 2026-12-24 (PR #53) with the security fixes of M16-15 ([plan](m13-plan.md)). Open: final pictures (M13-01, M13-02, M13-08) and the cleanup |
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
-| M20 Lessons with a language | 📝 comes after M18, before M14; plan and cards wait for the user's approval ([plan](m20-plan.md)) |
+| M20 Lessons with a language | 🚧 approved 2026-12-24, being built on `milestone/m20` ([plan](m20-plan.md)) |
 | M21 More question formats | 📝 comes after M20, before M14; plan and cards wait for the user's approval ([plan](m21-plan.md)) |
 | M14 Art corner and learning record | 📝 approved 2026-12-23, starts after M21 ([plan](m14-plan.md)) |
 | M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20 plan: lessons with a language"
-status: draft
+status: decided
 updated: 2026-12-24
 related:
   - 01-product/more-languages-spec.md
@@ -14,7 +14,7 @@ related:
 
 # M20 plan: lessons with a language
 
-**The user chose on 2026-12-24 to do this right after M18, before M14. The cards wait for approval ([M20-00](tasks/m20/m20-00-approve-plan.md)); nothing is built.**
+**The user chose on 2026-12-24 to do this right after M18, before M14. Approved on 2026-12-24 without a help button ([M20-00](tasks/m20/m20-00-approve-plan.md)).**
 
 ## Goal
 1. **Questions and answers are in the same language** ([rule](../03-content/bilingual-model.md#questions-and-answers)).
@@ -41,7 +41,7 @@ Try it: [prototype](../02-brand/languages-prototype/index.html), Studio → New 
 | 6–7 | M20-06 security review · M20-07 milestone review |
 
 ## New texts
-To be approved in M20-00. All Vietnamese is `TODO(review-vi)`.
+Approved by the user on 2026-12-24 with the plan.
 
 | Where | Key | English | Tiếng Việt |
 |---|---|---|---|

@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-04 Kids: question and answers in one language"
-status: todo
+status: in-progress
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
