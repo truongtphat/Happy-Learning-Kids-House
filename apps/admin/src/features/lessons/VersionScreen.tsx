@@ -1,3 +1,5 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { Button, Icon, ToolIcon } from '@dreamylearn/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +23,6 @@ import {
 } from './lesson-actions';
 import { useCurrentStaffId, useLesson, useVersion } from './lesson-hooks';
 import { readBackTo } from './lesson-list-address';
-import { pickTitle } from './lesson-title';
 import {
   createDraft,
   isStatus,
@@ -122,7 +123,8 @@ function VersionBody({
   lesson,
   onChanged,
 }: VersionBodyProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [draft, setDraft] = useState<LessonDraft>(() => version.content as LessonDraft);
@@ -227,7 +229,7 @@ function VersionBody({
             </Link>
             <div className="min-w-0">
               <h1 className="font-heading text-xl leading-tight font-semibold">
-                {lesson ? pickTitle(lesson.title, i18n.language) : versionLabel}
+                {lesson ? localize(lesson.title, language) : versionLabel}
               </h1>
               <Link
                 to={`/lessons/${lessonId}`}

@@ -1,8 +1,7 @@
+import { type Language, localize } from '@dreamylearn/language';
 import type { Level } from '@dreamylearn/lesson-schema';
 import { useLayoutEffect, useRef } from 'react';
 
-import type { Language } from '../../shared/i18n/i18n';
-import { localize } from '../../shared/i18n/localize';
 import type { LessonProgress } from '../progress';
 import { LessonStone } from './LessonStone';
 import { COLUMN_WIDTH, pathLine, pathRows, pathSpot, ROW_HEIGHT, stoneDrop } from './path-line';

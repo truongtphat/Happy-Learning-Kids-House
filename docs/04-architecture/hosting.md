@@ -2,15 +2,18 @@
 category: architecture
 title: "Hosting"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-24
 related:
   - 04-architecture/tech-stack.md
+  - 04-architecture/infrastructure.md
   - 01-product/open-questions.md
 ---
 
 # Hosting: Cloudflare-first, cheapest
 
 **Decision:** Cloudflare first, at the lowest possible cost (~€0–5/month for the MVP).
+
+What is really built and what is missing: [infrastructure](infrastructure.md).
 
 ## In plain words
 - The kids app, the CMS, lessons, images and audio are **files**, so Cloudflare can store and deliver them **for free**.

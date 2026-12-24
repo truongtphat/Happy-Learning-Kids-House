@@ -1,3 +1,5 @@
+import { type Language, LANGUAGES } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { validateLessonPack } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { useEffect, useRef, useState } from 'react';
@@ -10,8 +12,6 @@ import type { LoadPictures } from './preview-pictures';
 export const PREVIEW_DELAY_MS = 600;
 const OPEN_LIMIT_MS = 15_000;
 
-type PreviewLanguage = 'en' | 'vi';
-
 type LivePreviewProps = {
   kidsOrigin: string;
   content: unknown;
@@ -22,10 +22,10 @@ type LivePreviewProps = {
 
 /** The kids app inside the editor: it plays the lesson and saves nothing. */
 export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: LivePreviewProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const lastGoodContent = useRef<string>(undefined);
-  const [language, setLanguage] = useState<PreviewLanguage>(i18n.language === 'vi' ? 'vi' : 'en');
+  const [language, setLanguage] = useState<Language>(useLanguage());
   const [readyCount, setReadyCount] = useState(0);
   const [round, setRound] = useState(0);
   const [tookTooLong, setTookTooLong] = useState(false);
@@ -76,10 +76,7 @@ export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: L
       <div className="flex flex-wrap items-center justify-between gap-2">
         <FilterButtons
           label={t('editor.preview.language')}
-          options={[
-            { value: 'en', label: 'EN' },
-            { value: 'vi', label: 'VI' },
-          ]}
+          options={LANGUAGES.map((value) => ({ value, label: value.toUpperCase() }))}
           value={language}
           onChange={setLanguage}
         />

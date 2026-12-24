@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { languageSchema } from './pack-manifest';
+import { languageSchema } from './language';
 
 export const voiceSchema = z.object({
   id: z.string().min(1),

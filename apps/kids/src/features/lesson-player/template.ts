@@ -1,7 +1,6 @@
+import type { Language } from '@dreamylearn/language';
 import type { Activity, ActivityType, AudioSlot } from '@dreamylearn/lesson-schema';
 import type { ComponentType } from 'react';
-
-import type { Language } from '../../shared/i18n/i18n';
 
 export type CheckResult = 'none' | 'correct' | 'retry';
 

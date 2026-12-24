@@ -1,5 +1,7 @@
-import { z } from 'zod';
+import type { Language } from '@dreamylearn/language';
+
+import { languageSchema } from './language';
 
 /** The language a level teaches in; without it the island decides (see the bilingual model). */
-export const contentLanguageSchema = z.enum(['en', 'vi']);
-export type ContentLanguage = z.infer<typeof contentLanguageSchema>;
+export const contentLanguageSchema = languageSchema;
+export type ContentLanguage = Language;

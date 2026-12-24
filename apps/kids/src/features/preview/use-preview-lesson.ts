@@ -1,7 +1,6 @@
+import { isLanguage, type Language } from '@dreamylearn/language';
 import { type LessonPack, validateLessonPack } from '@dreamylearn/lesson-schema';
 import { useEffect, useState } from 'react';
-
-import { type Language, SUPPORTED_LANGUAGES } from '../../shared/i18n/i18n';
 
 export const PREVIEW_LESSON_MESSAGE = 'preview-lesson';
 export const PREVIEW_READY_MESSAGE = 'preview-ready';
@@ -59,7 +58,7 @@ export function readPreviewMessage(
       0,
       pack.activities.findIndex((activity) => activity.id === data.activityId),
     ),
-    language: SUPPORTED_LANGUAGES.find((language) => language === data.language),
+    language: isLanguage(data.language) ? data.language : undefined,
     pictures: readPictures(data.pictures),
   };
 }

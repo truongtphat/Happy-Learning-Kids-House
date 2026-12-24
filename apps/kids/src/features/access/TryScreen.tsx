@@ -1,10 +1,11 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { islandLessons, type LessonRef } from '@dreamylearn/lesson-schema';
 import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { localize } from '../../shared/i18n/localize';
 import { ISLAND_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { useCatalog } from '../packs';
@@ -13,10 +14,10 @@ import { getAccessState } from './access-store';
 
 /** What a visitor without an account can play. Nothing here is saved. */
 export function TryScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const catalog = useCatalog();
-  const language = i18n.language === 'vi' ? 'vi' : 'en';
+  const language = useLanguage();
 
   // The demo must not be a way around a pass that has ended.
   useEffect(() => {

@@ -1,4 +1,5 @@
-import type { Language } from '../../shared/i18n/i18n';
+import type { Language } from '@dreamylearn/language';
+
 import type { VoiceInfo } from './voice-resolver';
 
 // MVP catalog (audio & voices doc): one Vietnamese voice, one voice per English accent.

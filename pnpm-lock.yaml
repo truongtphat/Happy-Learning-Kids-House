@@ -49,6 +49,9 @@ importers:
       '@dreamylearn/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@dreamylearn/language':
+        specifier: workspace:*
+        version: link:../../packages/language
       '@dreamylearn/lesson-schema':
         specifier: workspace:*
         version: link:../../packages/lesson-schema
@@ -125,6 +128,9 @@ importers:
       '@dreamylearn/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@dreamylearn/language':
+        specifier: workspace:*
+        version: link:../../packages/language
       '@dreamylearn/lesson-schema':
         specifier: workspace:*
         version: link:../../packages/lesson-schema
@@ -286,8 +292,47 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
 
+  packages/language:
+    devDependencies:
+      '@testing-library/jest-dom':
+        specifier: ^8.0.0
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
+      i18next:
+        specifier: ^27.2.13
+        version: 27.2.16(typescript@6.0.3)
+      jsdom:
+        specifier: ^31.3.0
+        version: 31.3.0
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-i18next:
+        specifier: ^18.0.3
+        version: 18.0.4(@types/react@19.3.4)(i18next@27.2.16(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
+
   packages/lesson-schema:
     dependencies:
+      '@dreamylearn/language':
+        specifier: workspace:*
+        version: link:../language
       zod:
         specifier: ^4.6.7
         version: 4.6.7

@@ -2,7 +2,7 @@
 category: delivery
 title: "Roadmap task breakdown (M0–M17)"
 status: living
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/execution-model.md
@@ -306,12 +306,62 @@ Approved 2026-12-23, **on hold until the user says to start** ([plan](m12-plan.m
 | M13-09 | Security review | 8 | M13-08 | M | [card](tasks/m13/m13-09-security-review.md) |
 | M13-10 | Milestone review | 9 | M13-09 | M | [card](tasks/m13/m13-10-milestone-review.md) |
 
-## M14: Art corner and learning record
-**Approved 2026-12-23; starts after M13** ([plan](m14-plan.md)).
+## M18: One place for languages
+**Built before M14** (chosen 2026-12-24); approved 2026-12-24 ([plan](m18-plan.md)). Out of scope: adding languages ([M19, proposal](languages-plan.md)).
 
 | ID | Task | W | Depends on | Model | Card |
 |---|---|---|---|---|---|
-| M14-00 | Approve the M14 plan | 1 | M13-10 | U | [card](tasks/m14/m14-00-approve-plan.md) |
+| M18-00 | Approve the plan | 1 | – | U | [card](tasks/m18/m18-00-approve-plan.md) |
+| M18-01 | Tests for today's language behavior | 2 | M18-00 | M | [card](tasks/m18/m18-01-characterization-tests.md) |
+| M18-02 | Shared package for languages | 3 | M18-01 | M | [card](tasks/m18/m18-02-language-package.md) |
+| M18-03 | Kids app uses it | 4 | M18-02 | M | [card](tasks/m18/m18-03-kids-app.md) |
+| M18-04 | Studio uses it | 4 | M18-02 | M | [card](tasks/m18/m18-04-studio.md) |
+| M18-05 | API: one list of languages | 4 | M18-02 | M | [card](tasks/m18/m18-05-api.md) |
+| M18-06 | Guards against new fixed pairs | 5 | M18-03…M18-05 | M | [card](tasks/m18/m18-06-guards.md) |
+| M18-07 | An unknown language no longer breaks a file | 6 | M18-06 | M | [card](tasks/m18/m18-07-unknown-language.md) |
+| M18-TA | Gate: languages | 7 | M18-02…M18-07 | M | [card](tasks/m18/m18-ta-tests.md) |
+| M18-08 | Security review | 8 | M18-TA | M | [card](tasks/m18/m18-08-security-review.md) |
+| M18-09 | Milestone review | 9 | M18-08 | M | [card](tasks/m18/m18-09-milestone-review.md) |
+
+## M20: Lessons with a language
+**Built after M18, before M14** (chosen 2026-12-24); the cards wait for approval ([plan](m20-plan.md)).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M20-00 | Approve the M20 plan | 1 | M18-09 | U | [card](tasks/m20/m20-00-approve-plan.md) |
+| M20-01 | Database: indexes, unique names, cleanup | 2 | M20-00 | M | [card](tasks/m20/m20-01-database.md) |
+| M20-04 | Kids: question and answers in one language | 2 | M20-00 | M | [card](tasks/m20/m20-04-one-language.md) |
+| M20-02 | API: create a lesson in a level | 3 | M20-01 | M | [card](tasks/m20/m20-02-create-lesson-api.md) |
+| M20-05 | Content: the four mixed questions | 3 | M20-04 | M | [card](tasks/m20/m20-05-mixed-questions.md) |
+| M20-03 | Studio: new lesson with its language | 4 | M20-02, M20-04 | M | [card](tasks/m20/m20-03-studio-new-lesson.md) |
+| M20-TA | Gate: lessons with a language | 5 | M20-01, M20-02, M20-03, M20-04, M20-05 | M | [card](tasks/m20/m20-ta-tests.md) |
+| M20-06 | Security review | 6 | M20-TA | M | [card](tasks/m20/m20-06-security-review.md) |
+| M20-07 | Milestone review | 7 | M20-06 | M | [card](tasks/m20/m20-07-milestone-review.md) |
+
+## M21: More question formats
+**Built after M20, before M14** (chosen 2026-12-24); the cards wait for approval ([plan](m21-plan.md)).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M21-00 | Approve the M21 plan | 1 | M20-07 | U | [card](tasks/m21/m21-00-approve-plan.md) |
+| M21-01 | One definition per format | 2 | M21-00 | M | [card](tasks/m21/m21-01-one-definition.md) |
+| M21-02 | Generated list for the API, and older apps | 3 | M21-01 | M | [card](tasks/m21/m21-02-list-and-older-apps.md) |
+| M21-03 | Multiple choice | 4 | M21-02 | M | [card](tasks/m21/m21-03-multi-choice.md) |
+| M21-04 | Sorting into groups | 5 | M21-03 | M | [card](tasks/m21/m21-04-sort-groups.md) |
+| M21-05 | Fill in the blank | 6 | M21-04 | M | [card](tasks/m21/m21-05-fill-blank.md) |
+| M21-06 | Short answer | 7 | M21-05 | M | [card](tasks/m21/m21-06-short-answer.md) |
+| M21-07 | Studio: choose a format | 8 | M21-06 | M | [card](tasks/m21/m21-07-studio-formats.md) |
+| M21-08 | Content: 14 new questions | 8 | M21-06 | M | [card](tasks/m21/m21-08-content.md) |
+| M21-TA | Gate: question formats | 9 | M21-07, M21-08 | M | [card](tasks/m21/m21-ta-tests.md) |
+| M21-09 | Security review | 10 | M21-TA | M | [card](tasks/m21/m21-09-security-review.md) |
+| M21-10 | Milestone review | 11 | M21-09 | M | [card](tasks/m21/m21-10-milestone-review.md) |
+
+## M14: Art corner and learning record
+**Approved 2026-12-23; starts after M21** ([plan](m14-plan.md)).
+
+| ID | Task | W | Depends on | Model | Card |
+|---|---|---|---|---|---|
+| M14-00 | Approve the M14 plan | 1 | M21-10 | U | [card](tasks/m14/m14-00-approve-plan.md) |
 | M14-01 | Art: coloring pictures and the art raft | 2 | M14-00 | U | [card](tasks/m14/m14-01-coloring-pictures.md) |
 | M14-02 | Shared format and the first five pictures | 2 | M14-00 | M | [card](tasks/m14/m14-02-art-format.md) |
 | M14-03 | Drawing engine | 2 | M14-00 | M | [card](tasks/m14/m14-03-drawing-engine.md) |
@@ -361,7 +411,7 @@ Approved 2026-12-23, **on hold until the user says to start** ([plan](m12-plan.m
 | M16-01 | API: accounts, requests and guests | 3 | M16-00, M16-15 | M | [card](tasks/m16/m16-01-access-api.md) |
 | M16-16 | Second step for the admin sign-in | 4 | M16-01 | M | [card](tasks/m16/m16-16-admin-second-step.md) |
 | M16-14 | API: sign-in for AI tools | 5 | M16-16 | M | [card](tasks/m16/m16-14-ai-sign-in.md) |
-| M16-02 | API: new lessons and levels, full content checks | 6 | M16-14 | M | [card](tasks/m16/m16-02-lessons-api.md) |
+| M16-02 | API: new levels, full content checks | 6 | M16-14 | M | [card](tasks/m16/m16-02-lessons-api.md) |
 | M16-07 | Studio: accounts, guests and connecting | 6 | M16-14 | M | [card](tasks/m16/m16-07-studio-access.md) |
 | M16-03 | API: proposals | 7 | M16-02 | M | [card](tasks/m16/m16-03-proposals-api.md) |
 | M16-04 | API: MCP server and usage metrics | 8 | M16-03 | M | [card](tasks/m16/m16-04-mcp-server.md) |

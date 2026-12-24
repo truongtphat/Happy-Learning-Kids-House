@@ -111,6 +111,17 @@ describe('buildPacks', () => {
     expect(() => buildPacks(contentDir, outDir)).toThrow(LESSON_ID);
   });
 
+  it('rejects a level in an unknown language, although the app would only leave it out', () => {
+    const catalog = readJson(join(contentDir, 'catalog.json')) as ReturnType<typeof buildCatalog>;
+    const [level] = catalog.islands[0]?.levels ?? [];
+    writeJson(join(contentDir, 'catalog.json'), {
+      ...catalog,
+      islands: [{ ...catalog.islands[0], levels: [{ ...level, contentLanguage: 'fr' }] }],
+    });
+
+    expect(() => buildPacks(contentDir, outDir)).toThrow('contentLanguage');
+  });
+
   it('rejects unknown files', () => {
     writeFileSync(join(contentDir, 'seed', LESSON_ID, 'notes.txt'), 'hello');
 

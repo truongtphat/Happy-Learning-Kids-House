@@ -1,10 +1,9 @@
-import '../../shared/i18n/i18n';
-
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import i18n from '../../shared/i18n/i18n';
 import { useSession } from '../session/session';
 import { lessonListItem } from './lesson-list-item.fixture';
 import { LessonListScreen } from './LessonListScreen';
@@ -49,6 +48,15 @@ describe('LessonListScreen', () => {
     expect(screen.getByRole('table', { name: 'Math Island · Counting' })).toBeInTheDocument();
     expect(screen.getByText('Version 2')).toBeInTheDocument();
     expect(screen.getByText('In review')).toBeInTheDocument();
+  });
+
+  it('puts the Vietnamese title first when the Studio is in Vietnamese', async () => {
+    await i18n.changeLanguage('vi');
+    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem()] });
+    renderScreen();
+
+    expect(await screen.findByText('Đếm đến mười')).not.toHaveAttribute('lang');
+    expect(screen.getByText('Counting to ten')).toHaveAttribute('lang', 'en');
   });
 
   it('opens a lesson without versions on its version list', async () => {

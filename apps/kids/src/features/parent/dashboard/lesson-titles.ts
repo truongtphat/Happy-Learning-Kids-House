@@ -1,7 +1,5 @@
+import { type Language, localize } from '@dreamylearn/language';
 import { type Catalog, islandLessons } from '@dreamylearn/lesson-schema';
-
-import type { Language } from '../../../shared/i18n/i18n';
-import { localize } from '../../../shared/i18n/localize';
 
 // Lesson id -> title in the reader's language; ids missing from the catalog are left out.
 export function lessonTitles(

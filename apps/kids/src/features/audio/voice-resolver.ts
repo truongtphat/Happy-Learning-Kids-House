@@ -1,4 +1,4 @@
-import type { Language } from '../../shared/i18n/i18n';
+import type { Language } from '@dreamylearn/language';
 
 /** Same shape as the schema's AudioSlot: language → voice id → file name. */
 export type AudioFiles = Partial<Record<Language, Record<string, string>>>;

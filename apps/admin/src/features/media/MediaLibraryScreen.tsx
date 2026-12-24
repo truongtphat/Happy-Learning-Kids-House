@@ -1,3 +1,4 @@
+import { LANGUAGES } from '@dreamylearn/language';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -78,7 +79,7 @@ export function MediaLibraryScreen() {
             onChange={(event) => setLocaleFilter(event.target.value)}
           >
             <option value="">{t('media.filters.all')}</option>
-            {['en', 'vi'].map((locale) => (
+            {LANGUAGES.map((locale) => (
               <option key={locale} value={locale}>
                 {languageName(locale, i18n.language)}
               </option>

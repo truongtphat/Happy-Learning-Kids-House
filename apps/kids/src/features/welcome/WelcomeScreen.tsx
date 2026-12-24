@@ -1,15 +1,17 @@
+import { otherLanguage } from '@dreamylearn/language';
+import { changeLanguage, useLanguage } from '@dreamylearn/language/i18n';
 import { Button, Icon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { changeLanguage } from '../../shared/i18n/i18n';
 import { WORLD_MAP_ART } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { NunuPicture } from '../../shared/ui/NunuPicture';
 import { useAfterFirstPaint } from '../../shared/ui/use-after-first-paint';
 
 export function WelcomeScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const nextLanguage = otherLanguage(useLanguage());
   const navigate = useNavigate();
   const showArt = useAfterFirstPaint();
 
@@ -34,8 +36,8 @@ export function WelcomeScreen() {
         </Button>
         <Button
           variant="secondary"
-          lang={i18n.language === 'en' ? 'vi' : 'en'}
-          onClick={() => changeLanguage(i18n.language === 'en' ? 'vi' : 'en')}
+          lang={nextLanguage}
+          onClick={() => changeLanguage(nextLanguage)}
         >
           {t('welcome.switchLanguage')}
         </Button>

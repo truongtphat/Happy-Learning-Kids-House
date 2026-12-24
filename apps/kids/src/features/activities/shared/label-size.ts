@@ -1,6 +1,6 @@
+import type { Language } from '@dreamylearn/language';
 import type { Item } from '@dreamylearn/lesson-schema';
 
-import type { Language } from '../../../shared/i18n/i18n';
 import { itemName } from './item-name';
 
 export type LabelSize = 'normal' | 'medium' | 'large';

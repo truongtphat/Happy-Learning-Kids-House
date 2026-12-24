@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Question formats mock-up (M21, proposal)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#faf7f2;--card:#fffdf9;--muted:#f1ece3;--line:#ddd5c8;--ink:#2f3437;--soft:#5b6166;--blue:#3a7699;--blue2:#dceaf2;--ok:#4f8a5f;--ok2:#e3f0e5;--re:#b86e45;--re2:#f7e5d9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,b.h{font-family:'Baloo 2',sans-serif;font-weight:600;line-height:1.2;margin:0}p{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}legend{float:left;color:var(--soft);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;background:var(--muted);border-radius:12px;padding:3px}.seg button{border:0;background:none;min-height:40px;padding:0 12px;border-radius:10px;font-size:15px}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+.about{padding:9px 16px;background:var(--muted);font-size:15px}
+.desk{flex:1;display:grid;justify-items:center;align-items:stretch}
+.stage{width:100%;display:flex;flex-direction:column;background:var(--blue2);container-type:inline-size;min-height:560px;font-size:20px}
+.phone{padding:20px;background:var(--muted)}.phone .stage{width:min(375px,100%);min-height:667px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 8px var(--ink)}
+.play{flex:1;display:grid;place-items:center;padding:16px}
+.card{width:min(820px,100%);background:var(--card);border-radius:28px;padding:22px;display:grid;gap:18px;box-shadow:0 6px 20px rgb(47 52 55/.14)}
+h1{font-size:28px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
+.tile{position:relative;min-height:96px;border:3px solid var(--line);border-bottom-width:6px;border-radius:20px;background:var(--card);font:600 22px/1.15 'Baloo 2',sans-serif;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;user-select:none}
+.tile img,.slot img{height:58px;pointer-events:none}.tile.word{min-height:60px;min-width:84px;padding:6px 16px}
+.tile[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}.tile:disabled{cursor:default;color:inherit}.tile.used{opacity:.35}
+.ok{border-color:var(--ok)!important;background:var(--ok2)!important}.re{border-color:var(--re)!important;background:var(--re2)!important}
+.mark{position:absolute;right:-7px;top:-9px;width:28px;height:28px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 17px/1 Nunito}.ok .mark{background:var(--ok)}.re .mark{background:var(--re)}
+.box{position:absolute;left:8px;top:8px;width:24px;height:24px;border:2.5px solid #8b857b;border-radius:7px;background:#fff;display:grid;place-items:center;font:700 17px/1 Nunito;color:#fff}.tile[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.text{font:600 28px/2.7 'Baloo 2',sans-serif;text-align:center}
+.gap{position:relative;display:inline-grid;place-items:center;min-width:92px;height:58px;vertical-align:middle;margin:0 4px;padding:0 14px;border:3px dashed var(--blue);border-radius:16px;background:var(--card);font:600 26px/1 'Baloo 2',sans-serif}.gap.full{border-style:solid;background:var(--blue2)}.gap.one{min-width:62px;padding:0 6px}
+.slot{position:relative;min-height:96px;border:3px dashed var(--blue);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;font:600 22px/1.1 'Baloo 2',sans-serif}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}.group{border:3px dashed var(--blue);border-radius:22px;background:var(--card);padding:10px;min-height:150px;display:flex;flex-direction:column;gap:10px;align-items:center}.group .row{gap:12px 10px}.group>button{border:0;background:none;min-height:56px;width:100%;border-radius:14px;font:600 24px/1.1 'Baloo 2',sans-serif}
+.group .tile{min-height:78px;padding:6px 10px;font-size:19px}.group .tile img{height:40px}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(48px,72px));gap:10px;justify-content:center}.pad .tile{min-height:58px;font-size:26px}
+.type{width:100%;min-height:68px;border:3px solid var(--blue);border-radius:18px;background:#fff;padding:0 18px;font:600 28px 'Baloo 2',sans-serif}
+.pic{height:130px;justify-self:center}
+.bar{min-height:92px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}.bar p{font:600 22px/1.2 'Baloo 2',sans-serif}.bar small{display:block;font:600 18px/1.3 Nunito}
+.kb{margin-left:auto;flex:none;min-height:58px;padding:0 26px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:600 22px 'Baloo 2',sans-serif}.kb:disabled{background:var(--muted);color:var(--soft);cursor:default}
+.sample{background:var(--muted);border-radius:18px;padding:14px 18px}
+.drag{z-index:9;box-shadow:0 10px 24px rgb(47 52 55/.25);pointer-events:none}
+@container (max-width:520px){.grid.many{grid-template-columns:1fr 1fr}.grid.many .tile{min-height:92px}.card{padding:16px;gap:14px}h1{font-size:25px}.text{font-size:24px;line-height:3}.grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.pad{grid-template-columns:repeat(5,minmax(48px,1fr));gap:8px}.tile{font-size:20px}.kb{padding:0 20px}}
+</style></head><body>
+<div class="tools" id="tools"></div><p class="about" id="about"></p><div id="desk" class="desk"><div class="stage"><div class="play"><section class="card" id="card"></section></div><div class="bar" id="bar" role="status"></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),pic=n=>`<img src="../../../content/art/${n}.webp" alt="">`;
+const U={en:{check:'Check',next:'Next',done:'Done',good:'Great job!',again:"Let's try again!",yours:'Your answer',one:'Here is one answer. Yours can be different.',thanks:'Thank you for telling me!',marks:'Almost! Look at the marks above the letters.',more:n=>n===1?'One more to find!':`${n} more to find!`,other:'Look at the marked ones again.',del:'Delete',blank:'Empty place'},
+vi:{check:'Kiểm tra',next:'Tiếp theo',done:'Xong',good:'Giỏi quá!',again:'Mình thử lại nhé!',yours:'Câu trả lời của con',one:'Đây là một câu trả lời. Câu của con có thể khác.',thanks:'Cảm ơn con đã kể nhé!',marks:'Gần đúng rồi! Con xem lại dấu nhé.',more:n=>`Còn ${n} cái nữa!`,other:'Con xem lại cái được đánh dấu nhé.',del:'Xóa',blank:'Chỗ trống'}};
+/* Every question is only data. `kind` names the format; everything else belongs to that format. */
+const Q={
+single:{kind:'choice',en:{ask:'Which one can fly?',items:[['bird','bird',1],['fish','fish'],['cat','cat']]},vi:{ask:'Con nào biết bay?',items:[['con chim','bird',1],['con cá','fish'],['con mèo','cat']]}},
+multi:{kind:'multi',en:{ask:'Tap all the fruits.',items:[['apple','apple',1],['bread','bread'],['banana','banana',1],['egg','egg'],['watermelon','watermelon',1]]},vi:{ask:'Chạm vào tất cả trái cây.',items:[['quả táo','apple',1],['bánh mì','bread'],['quả chuối','banana',1],['quả trứng','egg'],['quả dưa hấu','watermelon',1]]}},
+match:{kind:'match',en:{ask:'Match the word to the picture.',items:[['cat','cat'],['dog','dog'],['goat','goat']]},vi:{ask:'Nối từ với hình.',items:[['mèo','cat'],['chó','dog'],['dê','goat']]}},
+words:{kind:'blank',en:{ask:'Put the words in the right place.',text:'The {bird} can fly. The {fish} can swim.',bank:['fish','lamp','bird']},vi:{ask:'Đặt từ vào đúng chỗ.',text:'{Chim} biết bay. {Cá} biết bơi.',bank:['Cá','Đèn','Chim']}},
+letters:{kind:'blank',en:{ask:'Which letter is missing?',pic:'cat',text:'c{a}t',bank:['o','a','u']},vi:{ask:'Còn thiếu chữ nào?',pic:'cat',text:'m{è}o',bank:['e','è','é']}},
+number:{kind:'number',en:{ask:'How many together?',text:'7 + 5 =',right:'12'},vi:{ask:'Có tất cả bao nhiêu?',text:'7 + 5 =',right:'12'}},
+short:{kind:'short',en:{ask:'What animal is this?',pic:'goat',right:['goat','a goat']},vi:{ask:'Đây là con gì?',pic:'goat',right:['dê','con dê']}},
+open:{kind:'open',en:{ask:'What do you like to do on a sunny day?',sample:'I like to play ball.'},vi:{ask:'Con thích làm gì vào ngày nắng?',sample:'Con thích chơi bóng.'}},
+sort:{kind:'sort',en:{ask:'Put each one in its group.',groups:['Animals','Food'],items:[['cat','cat',0],['bread','bread',1],['egg','egg',1],['bird','bird',0]]},vi:{ask:'Xếp vào đúng nhóm.',groups:['Con vật','Đồ ăn'],items:[['mèo','cat',0],['bánh mì','bread',1],['trứng','egg',1],['chim','bird',0]]}}};
+const MENU={fill:['Fill in the blank',{words:'With words',letters:'With letters',number:'With numbers'}],single:['Single choice',{single:''}],multi:['Multiple choice',{multi:''}],short:['Short answer',{short:'One right answer',open:'Own words'}],match:['Matching',{match:''}],drag:['Drag and drop',{sort:'Into groups'}]};
+const ABOUT={single:'<b>Exists today</b> and stays as it is.',match:'<b>Exists today</b> and stays as it is. Drag, or tap a word and then its picture.',multi:'<b>New.</b> The square shows that several can be chosen. Right ones stay when the child tries again.',words:'<b>New.</b> Drag, or tap a word and then its place. One word is left over.',letters:'<b>New.</b> The same format with letters. Vietnamese marks need no special keyboard.',number:'<b>New.</b> Our own number pad, so the keyboard does not cover the question.',short:'<b>New.</b> Typed on the keyboard. Capital letters and extra spaces do not matter. Try the Vietnamese answer without its mark: “de”.',open:'<b>New, your decision.</b> No right or wrong. The text stays on the device and is not saved.',sort:'<b>New.</b> Putting things in order exists today; groups are new.'};
+let S={q:'words',l:'en',v:'full',a:null,held:null,res:'',n:0};
+const cur=()=>({...Q[S.q],...Q[S.q][S.l]}),gaps=q=>[...q.text.matchAll(/\{(.+?)\}/g)].map(m=>m[1]);
+const empty=q=>({choice:()=>null,multi:()=>[],match:()=>({}),blank:()=>({}),sort:()=>({}),number:()=>'',short:()=>'',open:()=>''}[q.kind]());
+const fold=s=>s.normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''),bare=s=>fold(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+/* The contract of a format: is it complete, is it right, what may help. */
+const RULE={
+choice:q=>({full:S.a!==null,ok:i=>!!q.items[i][2],right:S.a!==null&&!!q.items[S.a][2]}),
+multi:q=>{const good=q.items.filter(i=>i[2]).length,hit=S.a.filter(i=>q.items[i][2]).length,bad=S.a.length-hit;return{full:S.a.length>0,ok:i=>!!q.items[i][2],right:hit===good&&!bad,help:bad?U[S.l].other:U[S.l].more(good-hit)}},
+match:q=>({full:Object.keys(S.a).length===q.items.length,ok:s=>S.a[s]==s,right:q.items.every((_,i)=>S.a[i]==i)}),
+blank:q=>{const g=gaps(q);return{full:Object.keys(S.a).length===g.length,ok:s=>q.bank[S.a[s]]===g[s],right:g.every((w,i)=>q.bank[S.a[i]]===w)}},
+sort:q=>({full:Object.keys(S.a).length===q.items.length,ok:i=>S.a[i]==q.items[i][2],right:q.items.every((x,i)=>S.a[i]==x[2])}),
+number:q=>({full:S.a!=='',right:S.a===q.right}),
+short:q=>({full:fold(S.a)!=='',right:q.right.some(r=>fold(r)===fold(S.a)),help:q.right.some(r=>bare(r)===bare(S.a))?U[S.l].marks:''}),
+open:()=>({full:fold(S.a)!=='',right:true})};
+const mark=(shown,ok)=>shown&&S.res?(ok?(S.res==='ok'?' ok':''):' re'):'',badge=c=>c?`<span class="mark" aria-hidden="true">${c===' ok'?'✓':'↻'}</span>`:'';
+const dis=()=>S.res==='ok'?'disabled':'';
+const tile=(i,label,img,o={})=>`<button class="tile ${o.c||''}" id="t${i}" data-item="${i}" aria-pressed="${!!o.on}" ${dis()}>${o.box?`<span class="box" aria-hidden="true">${o.on?'✓':''}</span>`:''}${img?pic(img):''}<span>${esc(label)}</span>${badge(o.m||'')}</button>`;
+const VIEW={
+choice:q=>`<div class="grid">${q.items.map((x,i)=>{const m=mark(S.a===i,RULE.choice(q).ok(i));return tile(i,x[0],x[1],{on:S.a===i,c:m,m})}).join('')}</div>`,
+multi:q=>`<div class="grid many">${q.items.map((x,i)=>{const on=S.a.includes(i),m=mark(on,!!x[2]);return tile(i,x[0],x[1],{on,c:m,m,box:1})}).join('')}</div>`,
+match:q=>{const used=Object.values(S.a).map(Number),ord=[2,0,1];return`<div class="grid">${q.items.map((x,i)=>tile(i,x[0],'',{on:S.held===i,c:used.includes(i)?'used':''})).join('')}</div><div class="grid">${ord.map(i=>{const h=S.a[i],m=mark(h!==undefined,h==i);return`<button class="slot${m}" id="s${i}" data-slot="${i}" ${dis()} aria-label="${esc(h===undefined?U[S.l].blank:q.items[h][0])}">${pic(q.items[i][1])}<span>${h===undefined?'&nbsp;':esc(q.items[h][0])}</span>${badge(m)}</button>`}).join('')}</div>`},
+blank:q=>{let n=-1;const one=q.bank.every(w=>w.length===1);return`${q.pic?`<img class="pic" src="../../../content/art/${q.pic}.webp" alt="">`:''}<p class="text">${q.text.split(/(\{.+?\})/).map(p=>{if(p[0]!=='{')return esc(p);n++;const h=S.a[n],m=mark(h!==undefined,RULE.blank(q).ok(n));return`<button class="gap${one?' one':''}${h===undefined?'':' full'}${m}" id="s${n}" data-slot="${n}" ${dis()} aria-label="${h===undefined?U[S.l].blank:esc(q.bank[h])}">${h===undefined?'':esc(q.bank[h])}${badge(m)}</button>`}).join('')}</p><div class="row">${q.bank.map((w,i)=>tile(i,w,'',{on:S.held===i,c:'word '+(Object.values(S.a).map(Number).includes(i)?'used':'')})).join('')}</div>`},
+sort:q=>{const t=i=>{const m=mark(S.a[i]!==undefined,RULE.sort(q).ok(i));return tile(i,q.items[i][0],q.items[i][1],{on:S.held===i,c:m,m})},free=q.items.map((_,i)=>i).filter(i=>S.a[i]===undefined);return`<div class="row" style="min-height:${free.length?96:0}px">${free.map(t).join('')}</div><div class="groups">${q.groups.map((g,k)=>`<div class="group" data-slot="${k}"><button id="s${k}" data-slot="${k}" ${dis()}>${esc(g)}</button><div class="row">${q.items.map((_,i)=>i).filter(i=>S.a[i]===k).map(t).join('')}</div></div>`).join('')}</div>`},
+number:q=>{const m=mark(true,RULE.number(q).right);return`<p class="text">${q.text} <span class="gap${S.a?' full':''}${m}" id="num">${esc(S.a)}${badge(m)}</span></p><div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button class="tile" id="d${d}" data-digit="${d}" ${dis()}>${d}</button>`).join('')}</div><div class="row"><button class="tile word" id="del" data-digit="x" ${dis()}>⌫ ${U[S.l].del}</button></div>`},
+short:q=>{const m=mark(true,RULE.short(q).right);return`<img class="pic" src="../../../content/art/${q.pic}.webp" alt=""><input class="type${m}" id="typed" value="${esc(S.a)}" maxlength="40" aria-label="${U[S.l].yours}" placeholder="${U[S.l].yours}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" ${dis()}>`},
+open:q=>`<input class="type" id="typed" value="${esc(S.a)}" maxlength="120" aria-label="${U[S.l].yours}" placeholder="${U[S.l].yours}" autocomplete="off" spellcheck="false" ${dis()}>${S.res?`<div class="sample"><p style="font-size:18px;color:var(--soft)">${U[S.l].one}</p><b class="h">${esc(q.sample)}</b></div>`:''}`};
+function bar(){const q=cur(),u=U[S.l],r=RULE[q.kind](q);$('bar').style.background=S.res==='ok'?'var(--ok2)':S.res?'var(--re2)':'';
+ $('bar').innerHTML=S.res==='ok'?`<p>${q.kind==='open'?u.thanks:u.good}</p><button class="kb" id="next">${u.next}</button>`:S.res?`<p>${u.again}${r.help?`<small>${r.help}</small>`:''}</p>`:`<button class="kb" id="check" ${r.full?'':'disabled'}>${q.kind==='open'?u.done:u.check}</button>`}
+function draw(){const f=document.activeElement?.id,q=cur(),fmt=Object.keys(MENU).find(k=>S.q in MENU[k][1]);
+ const seg=(name,o,on,key)=>`<fieldset><legend>${name}</legend><div class="seg">${Object.entries(o).map(([k,v])=>`<button id="${key}-${k}" data-set="${key}:${k}" aria-pressed="${k===on}">${v}</button>`).join('')}</div></fieldset>`;
+ const ways=MENU[fmt][1];$('tools').innerHTML=seg('Format',Object.fromEntries(Object.entries(MENU).map(([k,v])=>[k,v[0]])),fmt,'f')+(Object.keys(ways).length>1?seg('Way',ways,S.q,'q'):'')+seg('Lesson',{en:'English',vi:'Tiếng Việt'},S.l,'l')+seg('Screen',{full:'Computer',phone:'Phone'},S.v,'v');
+ $('about').innerHTML=ABOUT[S.q];$('desk').className='desk '+S.v;$('card').lang=$('bar').lang=S.l;$('card').innerHTML=`<h1 id="ask">${esc(q.ask)}</h1>${VIEW[q.kind](q)}`;bar();if(f)$(f)?.focus({preventScroll:true})}
+const reset=()=>{S.a=empty(cur());S.held=null;S.res=''},change=()=>{S.res=''};
+function put(item,slot){const q=cur();change();if(q.kind==='sort')S.a[item]=slot;else{for(const k in S.a)if(S.a[k]==item)delete S.a[k];S.a[slot]=item}S.held=null}
+function check(){const r=RULE[cur().kind](cur());if(!r.full)return;S.res=r.right?'ok':'re';draw();$('next')?.focus()}
+let skip=false;
+document.addEventListener('click',e=>{if(skip){skip=false;return}const b=e.target.closest('button,[data-slot]');if(!b||b.disabled)return;const d=b.dataset,q=cur();
+ if(d.set){const[k,v]=d.set.split(':');if(k==='f'){const f=Object.keys(MENU).find(x=>x===v);if(f)S.q=Object.keys(MENU[f][1])[0]}else if(k==='q')S.q=Object.keys(Q).find(x=>x===v)??S.q;else if(k==='l')S.l=v==='vi'?'vi':'en';else S.v=v==='phone'?'phone':'full';if(k!=='v')reset()}
+ else if(b.id==='check')return check();
+ else if(b.id==='next'){const all=Object.values(MENU).flatMap(m=>Object.keys(m[1]));S.q=all[(all.indexOf(S.q)+1)%all.length];reset()}
+ else if(S.res==='ok')return;
+ else if(d.digit){change();S.a=d.digit==='x'?S.a.slice(0,-1):`${Number(S.a+d.digit)||0}`.slice(0,3)}
+ else if(d.item!==undefined){const i=+d.item;if(q.kind==='choice'){change();S.a=i}else if(q.kind==='multi'){change();S.a=S.a.includes(i)?S.a.filter(x=>x!==i):[...S.a,i]}else S.held=S.held===i?null:i}
+ else if(d.slot!==undefined){const s=+d.slot;if(S.held!==null)put(S.held,s);else if(q.kind!=='sort'&&S.a[s]!==undefined){change();delete S.a[s]}else return}
+ else return;draw()});
+document.addEventListener('input',e=>{if(e.target.id!=='typed')return;S.a=e.target.value;change();e.target.classList.remove('re','ok');e.target.parentElement.querySelector('.mark')?.remove();bar()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='typed'){e.preventDefault();check()}});
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-item]');skip=false;if(!t||t.disabled||!['match','blank','sort'].includes(cur().kind))return;const x=e.clientX,y=e.clientY;let far=false;t.setPointerCapture(e.pointerId);
+ const move=m=>{far||=Math.hypot(m.clientX-x,m.clientY-y)>8;if(far){t.classList.add('drag');t.style.transform=`translate(${m.clientX-x}px,${m.clientY-y}px)`}};
+ const up=m=>{t.removeEventListener('pointermove',move);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up);if(!far)return;skip=true;setTimeout(()=>skip=false,60);const s=m.type==='pointerup'&&document.elementFromPoint(m.clientX,m.clientY)?.closest('[data-slot]');if(s)put(+t.dataset.item,+s.dataset.slot);draw()};
+ t.addEventListener('pointermove',move);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
+reset();draw()}</script></body></html>

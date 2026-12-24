@@ -1,3 +1,4 @@
+import { useLanguage } from '@dreamylearn/language/i18n';
 import {
   type Catalog,
   findIsland,
@@ -25,14 +26,14 @@ import { PathSwitch } from './PathSwitch';
 import { lessonsToPrefetch, prefetchLessons, prefetchScenes } from './prefetch-next';
 
 export function IslandScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   useAccessGuard();
   useTimeUpRedirect();
   const navigate = useNavigate();
   const { islandId } = useParams();
   const catalog = useCatalog();
   const { progress, ready: progressReady } = useLessonProgress();
-  const uiLanguage = i18n.language === 'vi' ? 'vi' : 'en';
+  const uiLanguage = useLanguage();
 
   const catalogValue: Catalog | undefined = catalog.status === 'ready' ? catalog.value : undefined;
   const island = catalogValue ? findIsland(catalogValue, islandId ?? '') : undefined;

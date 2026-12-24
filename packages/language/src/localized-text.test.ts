@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { localize } from './localize';
+import { allTexts, localize } from './localized-text';
 
 describe('localize', () => {
   it('keeps plain text as is', () => {
@@ -15,7 +15,15 @@ describe('localize', () => {
     expect(localize({ en: 'cat' }, 'vi')).toBe('cat');
   });
 
-  it('empty for undefined', () => {
+  it('is empty for undefined', () => {
     expect(localize(undefined, 'en')).toBe('');
+  });
+});
+
+describe('allTexts', () => {
+  it('lists every language the text has', () => {
+    expect(allTexts({ en: 'cat', vi: 'con mèo' })).toEqual(['cat', 'con mèo']);
+    expect(allTexts({ en: 'cat' })).toEqual(['cat']);
+    expect(allTexts('B')).toEqual(['B']);
   });
 });

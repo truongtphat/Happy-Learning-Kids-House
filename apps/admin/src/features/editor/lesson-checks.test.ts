@@ -79,6 +79,21 @@ describe('collectChecks', () => {
     expect(checks.map((check) => check.path)).toContain('activities.0.items.2.label.en');
   });
 
+  it('lists English before Vietnamese, and a plain label once', () => {
+    const choices = [
+      { id: 'c1', label: '' },
+      { id: 'c2', label: { en: '', vi: '' }, correct: true },
+    ];
+    const activities = [{ ...tap, prompt: { en: '' }, choices }];
+    expect(summary(buildLessonPack({ activities }))).toEqual([
+      'activities.0.prompt.en editor.checks.enMissing',
+      'activities.0.prompt.vi editor.checks.viMissing',
+      'activities.0.choices.0.label.en editor.checks.enMissing',
+      'activities.0.choices.1.label.en editor.checks.enMissing',
+      'activities.0.choices.1.label.vi editor.checks.viMissing',
+    ]);
+  });
+
   it('survives content that is not a lesson', () => {
     expect(collectChecks({}).length).toBeGreaterThan(0);
     const broken = { activities: [{ id: 'a1', type: 'tap-choice' }] } as unknown as LessonDraft;
