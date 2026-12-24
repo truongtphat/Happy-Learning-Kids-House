@@ -37,7 +37,7 @@ related:
 | M13 Lively lessons | ✅ merged 2026-12-24 (PR #53) with the security fixes of M16-15 ([plan](m13-plan.md)). Open: final pictures (M13-01, M13-02, M13-08) and the cleanup |
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
 | M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
-| M21 More question formats | 📝 comes after M20, before M14; plan and cards wait for the user's approval ([plan](m21-plan.md)) |
+| M21 More question formats | 🚧 approved 2026-12-24, being built on `milestone/m21` ([plan](m21-plan.md)) |
 | M14 Art corner and learning record | 📝 approved 2026-12-23, starts after M21 ([plan](m14-plan.md)) |
 | M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
 | M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
@@ -56,7 +56,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-24 (M20 built): questions and answers in one language, new lessons in the Studio, database indexes. Merged in PR #56 after the user's review. Next: the user approves the M21 plan. **For the user:** three added Studio texts ([plan](m20-plan.md#new-texts)); "Which one is the red?" and "Which one is the mum?" in lang-words-02 and -03 are not good English.
+- 2026-12-24 (M20 built): questions and answers in one language, new lessons in the Studio, database indexes. Merged in PR #56 after the user's review. Next: M21. **For the user:** three added Studio texts ([plan](m20-plan.md#new-texts)); "Which one is the red?" and "Which one is the mum?" in lang-words-02 and -03 are not good English.
 - 2026-12-24 (dependencies): the ten open Dependabot updates (#10, #36 to #44) are handled together on `chore/deps-batch-2`; #39 as 10.0.16 instead of 11. API tests now run with `dotnet test --solution api/DreamyLearn.slnx`; the old form without `--solution` in finished cards no longer works.
 - 2026-12-24 (M18 built): languages live in `packages/language`. Merged in PR #54 after the user's approval. Next: the user approves the M20 plan (M20-00). **Found, not changed:** `<html lang>` is not set when the app starts in a saved Vietnamese, so a screen reader may use an English voice.
 - 2026-12-24 (question formats): the user answered the three questions; M21 is planned with 12 cards. New [lesson journey](../04-architecture/lesson-journey.md): the whole flow from creating to finishing, to be kept up to date. **Found:** an app that was not updated refuses a whole lesson with one unknown question type; solved in M21-02.

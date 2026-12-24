@@ -13,7 +13,7 @@ related:
 
 # More question formats
 
-**Wish of the user (2026-12-24):** fill in the blank, single choice, multiple choice, short answer, matching, drag and drop; and new formats later without large changes to the database or existing features. **Decided** with the [three answers](#choices-made); built as [M21](../08-delivery/m21-plan.md), whose cards wait for approval.
+**Wish of the user (2026-12-24):** fill in the blank, single choice, multiple choice, short answer, matching, drag and drop; and new formats later without large changes to the database or existing features. **Decided** with the [three answers](#choices-made); built as [M21](../08-delivery/m21-plan.md), approved on 2026-12-24.
 
 **Try it:** open the [prototype](../02-brand/question-types-prototype/index.html) in a browser.
 

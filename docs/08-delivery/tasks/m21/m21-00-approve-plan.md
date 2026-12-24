@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-00 Approve the M21 plan"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md

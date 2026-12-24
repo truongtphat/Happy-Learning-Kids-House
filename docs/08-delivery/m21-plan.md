@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21 plan: more question formats"
-status: draft
+status: decided
 updated: 2026-12-24
 related:
   - 01-product/question-types-spec.md
@@ -13,7 +13,7 @@ related:
 
 # M21 plan: more question formats
 
-**The user decided on 2026-12-24:** tiles and number pad are the normal way to answer, the keyboard only for short answers; questions in the child's own words, never saved; built after M20, before M14. **The cards wait for approval ([M21-00](tasks/m21/m21-00-approve-plan.md)); nothing is built.**
+**The user decided on 2026-12-24:** tiles and number pad are the normal way to answer, the keyboard only for short answers; questions in the child's own words, never saved; built after M20, before M14. **Approved on 2026-12-24 ([M21-00](tasks/m21/m21-00-approve-plan.md)).**
 
 ## Goal
 Four new formats, and a system in which the next one is easy: [proposal](../01-product/question-types-spec.md), [prototype](../02-brand/question-types-prototype/index.html).
@@ -48,7 +48,7 @@ The formats follow one after the other because all touch the same lists and text
 **An older app is told when it opens the lesson, not by the catalog.** The catalog is made without reading lesson content, so listing formats there would need a new database column. The lesson file already says it.
 
 ## New texts
-To be approved in M21-00. All Vietnamese is `TODO(review-vi)`.
+Approved by the user on 2026-12-24 with the plan.
 
 | Where | English | Tiếng Việt |
 |---|---|---|
