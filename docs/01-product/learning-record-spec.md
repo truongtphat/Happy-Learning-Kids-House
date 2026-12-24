@@ -2,7 +2,7 @@
 category: product
 title: "Learning record: what is tracked in lessons and the Art corner"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 05-policies/child-safety-and-privacy.md
   - 05-policies/privacy-notice.md
@@ -12,7 +12,7 @@ related:
 
 # Learning record: what is tracked in lessons and the Art corner
 
-**Nothing is built. Part of [M14](../08-delivery/m14-plan.md).** The user asked on 2026-12-23 that use is tracked in each lesson and in the Art corner.
+**Built in [M14](../08-delivery/m14-plan.md) (2026-12-25).** The user asked on 2026-12-23 that use is tracked in each lesson and in the Art corner.
 
 ## Why
 The adult sees today how long a child played per day and the last finished lessons. They cannot see where the time went, which lesson was hard, or that a lesson was started and left. The record answers that. It follows the [supervision rule](../05-policies/child-safety-and-privacy.md#adult-supervision-and-online-time): only for the child's own adults, only to help the child.

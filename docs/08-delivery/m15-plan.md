@@ -2,7 +2,7 @@
 category: delivery
 title: "M15 plan: scene maker in the Studio"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 01-product/scene-maker-spec.md
   - 08-delivery/m13-plan.md
@@ -13,7 +13,7 @@ related:
 
 # M15 plan: scene maker in the Studio
 
-**Approved on 2026-12-23. Nothing is built; it starts after M14.** Written before M13, at the user's wish. M13 settles the scene format, so M15-00 first checks these cards against the real code.
+**Approved on 2026-12-23. Nothing is built; it starts after M14.** Written before M13, at the user's wish. M15-00 checks these cards against the real code; [what M14 left to use](#what-m13-and-m14-left-to-use) is known already.
 
 ## Goal
 You make, change, publish and reuse lesson scenes in the Studio, without code ([design](../01-product/scene-maker-spec.md)). Six templates are ready: forest, underwater, space station, magical garden, farm, dinosaur island.
@@ -35,6 +35,18 @@ The Studio already shows the real kids app inside the lesson editor. The scene e
 | Changes are sent while dragging, at most once per screen frame | The picture follows the hand |
 
 It needs `VITE_KIDS_ORIGIN` and `VITE_ADMIN_ORIGIN`, as the lesson preview does today. Without them the editor says so.
+
+## What M13 and M14 left to use
+Checked on 2026-12-25. No approved point changes; the cards use these parts instead of making new ones.
+
+| Card | Use |
+|---|---|
+| M15-02 | The scene format is the one of the plan: ground position in percent, at most six friends. `scenes`, `art-corner` and `catalog` are already refused as names (`reserved-ids.ts`). `ArtCornerPublisher.cs` shows the order: files first, then the list, then the database |
+| M15-03 | `PreviewScreen.tsx` already chooses by message (`preview-lesson`, `preview-coloring`); `preview-scene` is the third. Limit number and size of pictures as `read-coloring.ts` does |
+| M15-04 | Today: two head items and two celebrations (`scene.ts`). An older app shows a lesson without its scene when the scene has something unknown; nothing to build for that |
+| M15-06 | Calls go through `staff-call.ts`. Menu entries only for admins exist since the Art corner |
+| M15-09 | `FileDrop.tsx` for uploading; `line-picture.ts` shows how to shrink and save as WebP with a second, lower quality. Removing white is different work: `clean-lines.ts` makes lines from a scan |
+| M15-02, M15-05 | A new HTTP method must be allowed for browsers (`CorsSettings.cs`); `BrowsersMayUseEveryMethod` tests it |
 
 ## Order of work
 | Wave | Cards |

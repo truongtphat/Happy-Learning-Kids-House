@@ -2,7 +2,7 @@
 category: product
 title: "Art corner: free drawing and coloring"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 01-product/learning-record-spec.md
@@ -13,7 +13,7 @@ related:
 
 # Art corner: free drawing and coloring
 
-**Nothing is built. Planned as [M14](../08-delivery/m14-plan.md), after M13.** The feel was agreed on 2026-12-23 with the [prototype](../02-brand/art-corner-prototype/index.html).
+**Built in [M14](../08-delivery/m14-plan.md) (2026-12-25), with five first pictures.** The feel was agreed on 2026-12-23 with a prototype, which is no longer needed. Still open: the try on a real tablet, and the final pictures ([M14-01](../08-delivery/tasks/m14/m14-01-coloring-pictures.md)).
 
 ## Goal
 A quiet place to draw and color as on real paper. It is for creativity and hand control, not for a perfect picture.
@@ -23,7 +23,7 @@ A quiet place to draw and color as on real paper. It is for creativity and hand 
 |---|---|
 | Place | An Art corner of its own on the map, always open to a child whose access is open |
 | Freedom | Color goes exactly where the hand goes. No snapping, filling, correcting or stopping at the lines |
-| Crayon | As in the prototype: waxy grain that gets fuller when going over it again |
+| Crayon | Waxy grain that gets fuller when going over it again |
 | Drawings | Kept on the device only, not synced |
 | Blank page | Yes |
 | Colors and sizes | More than 12 colors and 3 sizes, managed in the Studio |

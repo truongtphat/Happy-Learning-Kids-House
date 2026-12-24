@@ -38,24 +38,26 @@ related:
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
 | M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
 | M21 More question formats | ✅ done 2026-12-25 ([plan](m21-plan.md)). Open for the user: typed answers on a real phone and iPad, new texts |
-| M14 Art corner and learning record | 🚧 being built on `milestone/m14` ([plan](m14-plan.md)) |
+| M14 Art corner and learning record | 🚧 built 2026-12-25 on `milestone/m14`, waits for the user's review ([plan](m14-plan.md)) |
 | M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
 | M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)
 1. **User:** open the app on a real phone by scanning the QR code (needs the deployed app or a local network address).
-2. **User:** send the lawyer brief, with two points added: learning paths, and play time per device with a random device number.
+2. **User:** send the lawyer brief. Two points are still missing in it: learning paths, and play time per device with a random device number. Question 13, about time per lesson and in the Art corner, is in.
 3. **User:** M3-10 accounts when ready to deploy; then the orchestrator writes and runs M3-11, then M3-12.
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- **M14:** watch the demos in `demo-results/m14/`, then say whether to merge. Try the crayon on a real tablet and iPad with finger, pen and a resting hand ([M14-13](tasks/m14/m14-13-milestone-review.md)). Final coloring pictures and raft ([M14-01](tasks/m14/m14-01-coloring-pictures.md)).
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-25 (M14 built): Art corner, a record of time and first tries per lesson, and the Studio page for pictures and crayons. Gate and security review pass. An existing database needs the migrations `AddLearningRecord` and `AddArtCorner`. After a pen was used, fingers do not draw until the drawing is opened again: watch this on a real tablet. Next: the user's review, then M15.
 - 2026-12-25 (M21 closed): gate and security review pass. The user said on 2026-12-24 to merge M21 and build M14 without asking in between. **For the user:** try a typed answer on a real phone and iPad, and read the new texts ([M21-10](tasks/m21/m21-10-milestone-review.md)). Next: the M14 cards.
 - 2026-12-24 (M21-07, M21-08): the Studio offers the nine formats as pictures and gives advice; 14 lessons have a new question. A lesson may have four formats, not three (the user). Next: gate M21-TA, with Docker and at most four browsers at a time. **For the user:** the fish instead of the cow in `viet-read-01`, and new texts in the reports of both cards.
 - 2026-12-24 (M21, all four formats built): sorting into groups (M21-04), fill in the blank (M21-05) and short answer (M21-06) work from the Studio to the child, on `milestone/m21`. Next: M21-07 (choose a format in the Studio) and M21-08 (14 new questions). **For the user:** new Studio texts are in the reports of the three cards; try typing an answer on a real phone and iPad before the merge. **Before the gate:** Docker must run, and `pnpm --filter kids exec playwright install chromium` is needed on this computer (or `PLAYWRIGHT_CHANNEL=msedge`).

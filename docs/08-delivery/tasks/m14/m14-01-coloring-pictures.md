@@ -2,7 +2,7 @@
 category: delivery
 title: "M14-01 Art: coloring pictures and the art raft"
 status: todo
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -22,10 +22,10 @@ owns: [docs/02-brand/assets/]
 Ten coloring pictures in one style, and the raft for the map.
 
 ## Steps (you)
-1. Look at the five drawings of the [prototype](../../../02-brand/art-corner-prototype/index.html): keep each or have it drawn again.
+1. Look at the five first pictures, in the app's Art corner or in `content/art-corner/pictures/`: keep each or have it drawn again.
 2. Make the others with the prompt below, one picture at a time. Send them to the agent for the `brand-art` check.
 
-| Have (prototype) | New |
+| Have | New |
 |---|---|
 | Nunu with a bird, under the sea, butterfly garden, rocket, little dinosaur | Farm with a hen and a tractor, forest with a squirrel, castle on a hill, birthday cake, city street with a bus |
 
