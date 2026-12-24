@@ -125,6 +125,7 @@ describe('readPreviewMessage for a coloring picture', () => {
       desk: { drawing: { name: null } },
     });
     expect(read({ lines: 'https://elsewhere.example/a.webp' })?.status).toBe('invalid');
+    expect(read({ lines: new Blob(['x'.repeat(101 * 1024)]) })?.status).toBe('invalid');
     expect(read({ boxes: [{ ...coloring.boxes[0], colors: ['url(x)'] }] })?.status).toBe('invalid');
   });
 

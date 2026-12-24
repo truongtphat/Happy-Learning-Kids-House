@@ -6,11 +6,16 @@ export type ColoringMessage = { name?: unknown; lines?: unknown; boxes?: unknown
 
 export type ColoringPreview = { ok: true; value: OpenDesk } | { ok: false; errors: string[] };
 
+/** The limit of the API for coloring pictures. */
+const MAX_PICTURE_BYTES = 100 * 1024;
+
 /** The picture may still wait for its name, so only the crayons have to be complete. */
 export function readColoring({ name, lines, boxes, sizes }: ColoringMessage): ColoringPreview {
   const corner = validateArtCorner({ schemaVersion: 1, pictures: [], boxes, sizes });
   if (!corner.ok) return { ok: false, errors: corner.errors };
-  if (!(lines instanceof Blob)) return { ok: false, errors: ['lines: must be a picture'] };
+  if (!(lines instanceof Blob) || lines.size > MAX_PICTURE_BYTES) {
+    return { ok: false, errors: ['lines: must be a picture of at most 100 KB'] };
+  }
   return {
     ok: true,
     value: { corner: corner.value, drawing: buildStart(name, lines) },
