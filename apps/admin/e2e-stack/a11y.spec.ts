@@ -27,8 +27,8 @@ for (const language of ['en', 'vi'] as const) {
     for (const [name, path] of [
       ['media', '/media'],
       ['voices', '/voices'],
-      ['lessons', '/lessons'],
       ['new lesson', '/lessons/new'],
+      ['lessons', '/lessons'],
     ] as const) {
       await page.goto(path);
       // Shows every part of the form.

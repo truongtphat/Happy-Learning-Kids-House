@@ -54,7 +54,7 @@ Close [findings 1 to 6](../../../04-architecture/database-design.md#findings-202
 | `SummaryTests` (add) | a newly published lesson counts at once |
 
 ## Checks
-`dotnet build api/DreamyLearn.slnx` without warnings · `dotnet format api/DreamyLearn.slnx --verify-no-changes` · `dotnet test api/DreamyLearn.slnx`. No difference in `packages/api-client`. Measure again as in the findings and add the numbers there.
+`dotnet build api/DreamyLearn.slnx` without warnings · `dotnet format api/DreamyLearn.slnx --verify-no-changes` · `dotnet test --solution api/DreamyLearn.slnx`. No difference in `packages/api-client`. Measure again as in the findings and add the numbers there.
 
 ## Report
 

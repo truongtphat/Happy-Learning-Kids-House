@@ -2,7 +2,7 @@
 category: delivery
 title: "M16-TA Gate: from an AI tool to the child's lesson"
 status: todo
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -31,7 +31,7 @@ Prove the whole way, and that nothing goes around the review.
 ## Test commands
 | # | Command | Pass when |
 |---|---|---|
-| 1 | `dotnet test api/DreamyLearn.slnx` (needs Docker) | all pass |
+| 1 | `dotnet test --solution api/DreamyLearn.slnx` (needs Docker) | all pass |
 | 2 | `pnpm test` | all pass |
 | 3 | Studio and kids `e2e:stack` (need Docker) | all pass |
 | 4 | New migrations on a copy from the end of M15 | nothing lost; old staff keep their rights |

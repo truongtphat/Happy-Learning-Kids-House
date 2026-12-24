@@ -56,6 +56,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-24 (dependencies): the ten open Dependabot updates (#10, #36 to #44) are handled together on `chore/deps-batch-2`; #39 as 10.0.16 instead of 11. API tests now run with `dotnet test --solution api/DreamyLearn.slnx`; the old form without `--solution` in finished cards no longer works.
 - 2026-12-24 (M18 built): languages live in `packages/language`. Merged in PR #54 after the user's approval. Next: the user approves the M20 plan (M20-00). **Found, not changed:** `<html lang>` is not set when the app starts in a saved Vietnamese, so a screen reader may use an English voice.
 - 2026-12-24 (question formats): the user answered the three questions; M21 is planned with 12 cards. New [lesson journey](../04-architecture/lesson-journey.md): the whole flow from creating to finishing, to be kept up to date. **Found:** an app that was not updated refuses a whole lesson with one unknown question type; solved in M21-02.
 - 2026-12-24 (technical documentation rule): new flows, patterns, module map, infrastructure and troubleshooting documents, compared with the code by `check_tech_docs.py`. **Found:** a lesson published in the Studio does not reach the kids app until hosting joins them (M3-11).
