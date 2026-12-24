@@ -46,6 +46,8 @@ What we use, where, which problem it solves, and what it costs. Database techniq
 |---|---|---|---|
 | **Features with a front door** | `features/<name>/index.ts` | Everything depends on everything | Agreed, not enforced by a tool |
 | **One contract for activities** | `ActivityProps`, template list in `features/activities` | The player would need to know each type | A new type must fit the contract |
+| **One list, everything loops over it** | `packages/language`; the API's copy in `Features/Languages` | Adding a language meant searching about 25 places | Two lists, kept equal by a test |
+| **Read tolerantly, write strictly** | `known-languages.ts` in the kids app; building, Studio and API stay strict | One unknown entry closed every island in an older app | Something can be missing without a message to the child |
 | **Load on demand** | `lazy` routes, sync loaded after start | 150 KB budget | A short wait at first use |
 | **Service worker** | `vite-plugin-pwa` | Start without internet | An update shows at the next start |
 | **Small stores without a library** | `useSyncExternalStore` in `session.ts` | State shared by a few screens | Written by hand |

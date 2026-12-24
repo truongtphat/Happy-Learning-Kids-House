@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-08 Security review"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -29,3 +29,10 @@ Close M18 without an open finding above low.
 5. A new row in the security log.
 
 ## Report
+
+Pass, 2026-12-24. 4/4 scanners clean; no findings.
+1. Account, child, media (upload and list) and voice check `SupportedLanguages`; tests refuse `fr` and `VI`.
+2. `keepKnownLevels` and `keepKnownFiles` are called only in `load-pack.ts`, before the validation, and only drop entries.
+3. No HTML sink in the apps or packages; `escapeValue: false` is set once.
+4. No new outside package in the lockfile.
+5. Security log updated.

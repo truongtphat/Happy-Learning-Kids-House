@@ -93,7 +93,7 @@ flowchart TB
 | 2. Write and try | Questions as data, checks while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
 | 3. Review | Someone else reads it. An admin may approve their own | Back to the author with a note | `ReviewDialogs.tsx`, `LessonTransitions.cs` |
 | 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
-| 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |
+| 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog. A level in a language the app does not know is left out | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |
 | 6. Open | Checks the adult's pass and the daily limit, loads the lesson | Not on the device and offline: back to the map | `LessonPlayerScreen.tsx`, `use-access-guard.ts`, `load-lesson.ts` |
 | 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen | `LessonRun.tsx`, `session.ts`, `registry.ts` |
 | 8. Finish | Stars, stickers, offer of the next lesson | – | `scoring.ts`, `complete-lesson.ts`, `CompletionView.tsx` |
