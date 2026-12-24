@@ -1,3 +1,5 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { BottomBar, Button, Icon, ProgressSteps } from '@dreamylearn/ui';
 import {
   type ReactNode,
@@ -11,8 +13,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import type { Language } from '../../shared/i18n/i18n';
-import { localize } from '../../shared/i18n/localize';
 import { drawnPose, poseUrl, preloadPictures } from '../../shared/ui/nunu';
 import { dressedPoseUrls } from '../../shared/ui/nunu-outfit/outfit-layers';
 import { getTemplate } from '../activities/registry';
@@ -67,9 +67,9 @@ export function LessonRun({
   fileUrls,
   banner,
 }: LessonRunProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const uiLanguage: Language = i18n.language === 'vi' ? 'vi' : 'en';
+  const uiLanguage = useLanguage();
   const content = contentLanguage(pack.island, uiLanguage, pack.contentLanguage);
   const assetUrl = useCallback(
     (file: string) => fileUrls?.[file] ?? packFileUrl(lessonRef, file),

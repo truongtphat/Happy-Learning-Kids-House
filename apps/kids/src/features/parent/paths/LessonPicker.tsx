@@ -1,9 +1,9 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { Button } from '@dreamylearn/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { Language } from '../../../shared/i18n/i18n';
-import { localize } from '../../../shared/i18n/localize';
 import { ADULT_INPUT } from '../../../shared/ui/adult-input';
 import { findLessons, type LessonGroup, subjectKeys } from './find-lessons';
 
@@ -16,8 +16,8 @@ type LessonPickerProps = {
 };
 
 export function LessonPicker({ groups, chosenIds, full, onAdd }: LessonPickerProps) {
-  const { t, i18n } = useTranslation();
-  const language: Language = i18n.language === 'vi' ? 'vi' : 'en';
+  const { t } = useTranslation();
+  const language = useLanguage();
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('');
   const found = findLessons(groups, query, subject || undefined);

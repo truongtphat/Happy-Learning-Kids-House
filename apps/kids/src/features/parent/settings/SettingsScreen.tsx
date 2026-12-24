@@ -1,8 +1,9 @@
+import { LANGUAGES, toLanguage } from '@dreamylearn/language';
+import { changeLanguage } from '@dreamylearn/language/i18n';
 import { Button } from '@dreamylearn/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { changeLanguage, type Language, SUPPORTED_LANGUAGES } from '../../../shared/i18n/i18n';
 import { ADULT_INPUT } from '../../../shared/ui/adult-input';
 import { clearAccountLocalData } from '../../progress/clear-account-data';
 import { getTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
@@ -90,9 +91,9 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
                 aria-labelledby="settings-language"
                 className={ADULT_INPUT}
                 value={i18n.language}
-                onChange={(event) => void changeLanguage(event.target.value as Language)}
+                onChange={(event) => void changeLanguage(toLanguage(event.target.value))}
               >
-                {SUPPORTED_LANGUAGES.map((language) => (
+                {LANGUAGES.map((language) => (
                   <option key={language} value={language}>
                     {t(`children.languageNames.${language}`)}
                   </option>

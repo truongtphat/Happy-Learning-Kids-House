@@ -1,3 +1,4 @@
+import { allTexts } from '@dreamylearn/language';
 import {
   type Catalog,
   islandPaths,
@@ -35,7 +36,7 @@ export function subjectKeys(groups: LessonGroup[]): string[] {
   return [...new Set(groups.map(({ subjectKey }) => subjectKey))];
 }
 
-/** Matches the title in both languages, also without marks: "dem" finds "Đếm". */
+/** Matches the title in every language, also without marks: "dem" finds "Đếm". */
 export function findLessons(
   groups: LessonGroup[],
   query: string,
@@ -47,7 +48,7 @@ export function findLessons(
     .map((group) => ({
       ...group,
       lessons: group.lessons.filter(({ title }) =>
-        [title.en, title.vi].some((text) => plain(text ?? '').includes(wanted)),
+        allTexts(title).some((text) => plain(text).includes(wanted)),
       ),
     }))
     .filter(({ lessons }) => lessons.length > 0);

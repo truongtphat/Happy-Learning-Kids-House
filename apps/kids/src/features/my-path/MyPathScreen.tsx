@@ -1,3 +1,4 @@
+import { useLanguage } from '@dreamylearn/language/i18n';
 import type { Catalog } from '@dreamylearn/lesson-schema';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,14 +19,14 @@ import { useActivePath } from './use-active-path';
 const PREFETCH_COUNT = 2;
 
 export function MyPathScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   useAccessGuard();
   useTimeUpRedirect();
   const navigate = useNavigate();
   const catalog = useCatalog();
   const { path, ready: pathReady } = useActivePath();
   const { progress, ready: progressReady } = useLessonProgress();
-  const uiLanguage = i18n.language === 'vi' ? 'vi' : 'en';
+  const uiLanguage = useLanguage();
   const catalogValue: Catalog | undefined = catalog.status === 'ready' ? catalog.value : undefined;
 
   useEffect(() => {
@@ -62,8 +63,8 @@ export function MyPathScreen() {
           ? [
               {
                 id: 'my-path',
-                // The adult typed the name once, so it is the same in both languages.
-                title: { en: path.title, vi: path.title },
+                // The adult typed the name once, so it is the same in every language.
+                title: { en: path.title },
                 lessons: lessons.map(({ lesson }) => lesson),
               },
             ]

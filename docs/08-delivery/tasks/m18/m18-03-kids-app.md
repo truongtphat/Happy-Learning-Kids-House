@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-03 Kids app uses the shared languages"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -43,3 +43,5 @@ No kids screen works out the language by itself.
 - `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24 by the main agent. 576 tests pass; in tests only import paths changed, including the mocked module in `SettingsScreen.test.tsx`. First download 136.46 KB (136.4 before). `localize.test.ts` moved to the package.
