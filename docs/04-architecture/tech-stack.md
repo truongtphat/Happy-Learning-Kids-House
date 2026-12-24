@@ -44,7 +44,7 @@ Everything installed is listed here, and nothing else; `check_tech_docs.py` comp
 | `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Relational`, `Microsoft.EntityFrameworkCore.Design` | Queries and migrations | Typed queries, always with parameters, so no SQL injection |
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | PostgreSQL | `jsonb`, `xmin`, array parameters |
 | `EFCore.NamingConventions` | `snake_case` names | Readable SQL without quotes |
-| `Microsoft.AspNetCore.Authentication.JwtBearer` | Checks access tokens | Part of the platform |
+| `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.Bcl.Cryptography` | Checks access tokens | Part of the platform; the second is pinned only for a security fix |
 | `Microsoft.AspNetCore.OpenApi`, `Microsoft.OpenApi`, `Microsoft.Extensions.ApiDescription.Server` | Describes the API for the client | Written during the build, no running server needed |
 
 **.NET 10 Minimal API** instead of controllers: less code per endpoint, fits [vertical slices](design-patterns.md#api). Password hashing comes from ASP.NET Core Identity, without its tables. **PostgreSQL 18:** strict rules, `jsonb` for lesson content, free, runs anywhere.

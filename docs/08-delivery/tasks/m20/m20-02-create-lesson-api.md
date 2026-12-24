@@ -59,6 +59,6 @@ Answer of `POST`: 201 with `LessonDetailResponse`; version 1 is a draft of the c
 | `Integration` import test (add) | a second import leaves a Studio lesson alone |
 
 ## Checks
-`dotnet build api/DreamyLearn.slnx` without warnings · `dotnet format api/DreamyLearn.slnx --verify-no-changes` · `dotnet test api/DreamyLearn.slnx`. `pnpm api:generate`, commit the client. All 83 lessons still save and publish.
+`dotnet build api/DreamyLearn.slnx` without warnings · `dotnet format api/DreamyLearn.slnx --verify-no-changes` · `dotnet test --solution api/DreamyLearn.slnx`. `pnpm api:generate`, commit the client. All 83 lessons still save and publish.
 
 ## Report

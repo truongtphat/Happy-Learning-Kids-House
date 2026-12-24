@@ -32,7 +32,7 @@ Every format from the Studio to the child's progress, and nothing else changed.
 | 1 | `pnpm install --frozen-lockfile` | exit 0 |
 | 2 | `pnpm lint`, `pnpm format:check`, `pnpm typecheck` | exit 0 |
 | 3 | `pnpm test` | all pass |
-| 4 | `dotnet test api/DreamyLearn.slnx` | all pass |
+| 4 | `dotnet test --solution api/DreamyLearn.slnx` | all pass |
 | 5 | `pnpm --filter @dreamylearn/content validate` | 83 lessons, 2 scenes |
 | 6 | `pnpm --filter kids build`, then `size` | ≤ 138 KB |
 | 7 | `pnpm --filter kids e2e` | all pass, all 83 lessons in both languages |
