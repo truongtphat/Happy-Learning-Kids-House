@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-02 Shared package for languages"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -72,3 +72,4 @@ export function useLanguage(): Language                                  // toLa
 - `pnpm test` · `pnpm --filter @dreamylearn/content validate` → 83 lessons, 2 scenes. `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+Done 2026-12-24 by the main agent. The schema files are byte for byte the same; 83 lessons and 2 scenes valid. The new test for an unknown language also passes on the old schema. Added `lesson-schema/src/language.ts`, so `languageSchema` is written once without `content-language.ts` depending on the manifest.

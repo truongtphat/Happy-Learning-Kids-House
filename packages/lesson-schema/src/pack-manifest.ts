@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
+import { languageSchema } from './language';
+
 // Flat file names only: no folders, no "..", so a manifest can't point outside its pack.
 export const packFilePathSchema = z
   .string()
   .regex(/^[a-z0-9][a-z0-9._-]*$/i, 'must be a flat file name');
-export const languageSchema = z.enum(['en', 'vi']);
 
 export const packFileSchema = z.object({
   path: packFilePathSchema,
@@ -50,6 +51,5 @@ export const packManifestSchema = z
     });
   });
 
-export type Language = z.infer<typeof languageSchema>;
 export type PackFile = z.infer<typeof packFileSchema>;
 export type PackManifest = z.infer<typeof packManifestSchema>;
