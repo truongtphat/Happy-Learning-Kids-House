@@ -7,3 +7,4 @@ export {
   toLanguage,
 } from './languages';
 export { allTexts, localize, type LocalizedText, type TranslatableText } from './localized-text';
+export { taughtLanguage } from './taught-language';

@@ -34,25 +34,20 @@ describe('prefetch-next', () => {
     expect(pickVoice('vi', [])).toBeUndefined();
   });
 
-  it('downloads only the needed files', async () => {
-    await prefetchLessons([ref('lang-letters-01')], 'en', 'vi');
+  it.each([
+    ['en', 'a1-prompt-en-emma.webm'],
+    ['vi', 'a1-prompt-vi-lan.webm'],
+  ] as const)('downloads the sound of a lesson in %s only', async (language, sound) => {
+    await prefetchLessons([ref('lang-letters-01')], language);
 
     const paths = (vi.mocked(prefetchFiles).mock.calls[0]?.[1] ?? []).map((file) => file.path);
-    expect(paths).toEqual(
-      expect.arrayContaining([
-        'lesson.json',
-        'cat.webp',
-        'a1-prompt-en-emma.webm',
-        'a1-prompt-vi-lan.webm',
-      ]),
-    );
-    expect(paths).not.toContain('a1-prompt-en-jack.webm');
+    expect(paths).toEqual(['lesson.json', 'cat.webp', sound]);
   });
 
   it('skips on a slow connection', async () => {
     vi.mocked(browserConnection).mockReturnValueOnce({ saveData: true });
 
-    await prefetchLessons([ref('lang-letters-01')], 'en', 'en');
+    await prefetchLessons([ref('lang-letters-01')], 'en');
 
     expect(loadManifest).not.toHaveBeenCalled();
   });
@@ -60,7 +55,7 @@ describe('prefetch-next', () => {
   it("a failing manifest doesn't throw", async () => {
     vi.mocked(loadManifest).mockRejectedValueOnce(new Error('offline'));
 
-    await expect(prefetchLessons([ref('lang-letters-01')], 'en', 'en')).resolves.toBeUndefined();
+    await expect(prefetchLessons([ref('lang-letters-01')], 'en')).resolves.toBeUndefined();
   });
 
   describe('scenes', () => {

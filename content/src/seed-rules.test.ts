@@ -16,6 +16,7 @@ const SEED_DIR = join(import.meta.dirname, '..', 'seed');
 const MAX_PROMPT_WORDS = 12;
 const UNKIND = /\b(wrong|incorrect|bad|fail|stupid)\b|(^|\s)(sai|tệ|kém|dốt)(?=[\s.,!?]|$)/i;
 const FORBIDDEN = /https?:|www\.|<\w/i;
+const VIETNAMESE_LETTERS = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 const SUM = /(\d+)(?: cm)? ([+−-]) (\d+)/;
 
 const lessons = readdirSync(SEED_DIR).map((lessonId): LessonPack => {
@@ -63,6 +64,25 @@ describe.each(lessons.map((lesson) => [lesson.lessonId, lesson] as const))(
       for (const text of texts(lesson)) {
         expect(text).not.toMatch(UNKIND);
         expect(text).not.toMatch(FORBIDDEN);
+      }
+    });
+
+    it('stays in the language it teaches', () => {
+      if (lesson.island !== 'language') return;
+      const taught = lesson.contentLanguage ?? 'en';
+      for (const { prompt, hint, feedback } of lesson.activities) {
+        for (const text of [prompt, hint, feedback.correct, feedback.retry]) {
+          if (taught === 'vi') expect(text?.vi ?? '').not.toMatch(/tiếng Anh/i);
+          else expect(text?.en ?? '').not.toMatch(/Vietnamese/i);
+        }
+      }
+      if (taught === 'vi') return;
+      for (const activity of lesson.activities) {
+        const shown = [activity.prompt, activity.hint, ...itemsOf(activity).map((i) => i.label)];
+        for (const text of shown) {
+          const english = typeof text === 'string' ? text : (text?.en ?? '');
+          expect(english, activity.id).not.toMatch(VIETNAMESE_LETTERS);
+        }
       }
     });
 

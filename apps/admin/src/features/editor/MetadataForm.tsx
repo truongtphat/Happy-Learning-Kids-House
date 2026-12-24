@@ -1,7 +1,10 @@
+import { taughtLanguage } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import type { CurriculumTag } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
+import { languageName } from '../../shared/i18n/language-name';
 import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import {
   type LessonDraft,
@@ -23,6 +26,8 @@ interface MetadataFormProps {
 
 export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
   const { t } = useTranslation();
+  const interfaceLanguage = useLanguage();
+  const taught = taughtLanguage(draft.island ?? '', draft.contentLanguage);
   const curriculum = draft.curriculum ?? [];
 
   function updateTag(index: number, patch: Partial<CurriculumTag>) {
@@ -46,6 +51,12 @@ export function MetadataForm({ draft, onChange, readOnly }: MetadataFormProps) {
       <h2 id="editor-metadata-heading" className="font-heading text-xl font-semibold">
         {t('editor.metadata.title')}
       </h2>
+
+      {taught ? (
+        <p>
+          {t('lessons.teaches')}: <strong>{languageName(taught, interfaceLanguage)}</strong>
+        </p>
+      ) : null}
 
       <LocalizedTextField
         field="objective"

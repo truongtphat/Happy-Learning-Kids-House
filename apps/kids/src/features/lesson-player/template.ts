@@ -9,7 +9,7 @@ export type ActivityViewProps<TActivity extends Activity, TAnswer> = {
   answer: TAnswer;
   onAnswerChange: (answer: TAnswer) => void;
   result: CheckResult;
-  /** Language of the target content: always English on Language Island. */
+  /** Language of the question and its answers: the one the lesson teaches, else the child's. */
   contentLanguage: Language;
   uiLanguage: Language;
   assetUrl: (file: string) => string;

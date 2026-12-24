@@ -25,7 +25,7 @@ What runs where, which settings it needs, and what is still missing. Choice of h
 | Speech service | Planned | Interface exists; answers 503. [Options](../03-content/text-to-speech-options.md) |
 | Sound encoder to Opus | Planned | Today the sound is passed through unchanged |
 | AI drafts | Planned | Interface exists; answers 503 |
-| Jobs in the background | Not built | Sound and packs are made during the request, at most 50 sounds at once |
+| Jobs in the background | Only the daily deletion of expired sessions, inside the API | Sound and packs are made during the request, at most 50 sounds at once |
 | Backups | Planned, M3-11 | |
 | Email (new password) | Planned | |
 | Logs and alerts | Only container logs and `/health` | To be decided before the pilot |

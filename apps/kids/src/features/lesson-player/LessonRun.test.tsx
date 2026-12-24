@@ -1,5 +1,6 @@
+import type { LessonPack } from '@dreamylearn/lesson-schema';
 import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -153,5 +154,95 @@ describe('LessonRun progress recording', () => {
     await answerAndCheck();
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await vi.waitFor(() => expect(completeLesson).toHaveBeenCalled());
+  });
+});
+
+describe('LessonRun language', () => {
+  const HINT = { en: 'Look for two bumps', vi: 'Tìm chữ có hai bụng' };
+  const SOUND = { en: { 'voice-emma-gb': 'en.webm' }, vi: { 'voice-vi-hoai': 'vi.webm' } };
+  const LESSONS: Record<'English' | 'Tiếng Việt' | 'Math', Partial<LessonPack>> = {
+    English: { island: 'language' },
+    'Tiếng Việt': { island: 'language', contentLanguage: 'vi' },
+    Math: { island: 'math' },
+  };
+  const TEXTS = {
+    en: { question: 'Which one is B?', retry: 'Try again', praise: 'Great job!' },
+    vi: { question: 'Đâu là chữ B?', retry: 'Thử lại nhé', praise: 'Giỏi lắm!' },
+  };
+  const BUTTONS = {
+    en: { check: 'Check', next: 'Next', hint: 'Hint' },
+    vi: { check: 'Kiểm tra', next: 'Tiếp theo', hint: 'Gợi ý' },
+  };
+  const played: string[] = [];
+
+  beforeEach(() => {
+    played.length = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('not found', { status: 404 })),
+    );
+    vi.stubGlobal(
+      'Audio',
+      class {
+        src = '';
+        pause() {}
+        async play() {
+          played.push(this.src.split('/').at(-1)!);
+        }
+      },
+    );
+  });
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+    await i18n.changeLanguage('en');
+  });
+
+  it.each([
+    ['English', 'en', 'en'],
+    ['English', 'vi', 'en'],
+    ['Tiếng Việt', 'en', 'vi'],
+    ['Tiếng Việt', 'vi', 'vi'],
+    ['Math', 'en', 'en'],
+    ['Math', 'vi', 'vi'],
+  ] as const)('%s lesson, child uses %s: all in %s', async (lesson, child, expected) => {
+    await i18n.changeLanguage(child);
+    const texts = TEXTS[expected];
+    const buttons = BUTTONS[child];
+    renderRun(
+      false,
+      buildLessonPack({
+        ...LESSONS[lesson],
+        activities: [{ ...SAMPLE_ACTIVITIES['tap-choice'], hint: HINT, promptAudio: SOUND }],
+      }),
+    );
+
+    const question = await screen.findByRole('heading', { name: texts.question });
+    expect(question).toHaveAttribute('lang', expected);
+    expect(played).toEqual([`${expected}.webm`]);
+
+    for (let wrong = 0; wrong < 2; wrong++) {
+      await userEvent.click(screen.getByRole('button', { name: 'A' }));
+      await userEvent.click(screen.getByRole('button', { name: buttons.check }));
+      expect(within(screen.getByRole('status')).getByText(texts.retry)).toHaveAttribute(
+        'lang',
+        expected,
+      );
+      if (wrong === 0) await userEvent.click(screen.getByRole('button', { name: 'C' }));
+    }
+    expect(within(screen.getByRole('status')).getByText(HINT[expected])).toHaveAttribute(
+      'lang',
+      expected,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(`${buttons.hint}: ${HINT[expected]}`);
+
+    await userEvent.click(screen.getByRole('button', { name: 'B' }));
+    await userEvent.click(screen.getByRole('button', { name: buttons.check }));
+    expect(within(screen.getByRole('status')).getByText(texts.praise)).toHaveAttribute(
+      'lang',
+      expected,
+    );
+    expect(screen.getByRole('button', { name: buttons.next })).toBeVisible();
   });
 });

@@ -73,7 +73,7 @@ describe('PreviewScreen', () => {
   it('starts at the chosen activity, in the chosen language, without saving the language', async () => {
     const activities = [SAMPLE_ACTIVITIES['tap-choice'], SAMPLE_ACTIVITIES.sequence];
     vi.mocked(usePreviewLesson).mockReturnValue(
-      ready(buildLessonPack({ activities }), { startAt: 1, language: 'vi' }),
+      ready(buildLessonPack({ island: 'math', activities }), { startAt: 1, language: 'vi' }),
     );
     renderPreview();
     expect(

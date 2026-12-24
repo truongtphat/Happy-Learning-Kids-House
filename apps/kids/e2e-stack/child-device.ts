@@ -1,4 +1,4 @@
-import { type Browser, expect, type Page } from '@playwright/test';
+import { type Browser, type BrowserContextOptions, expect, type Page } from '@playwright/test';
 
 const SYNC_PENDING = 'sync-pending';
 
@@ -17,12 +17,13 @@ export async function linkDevice(
   parent: Page,
   browser: Browser,
   baseURL: string | undefined,
+  options: BrowserContextOptions = {},
 ): Promise<Page> {
   await parent.getByRole('button', { name: 'Add a device' }).click();
   await expect(parent.getByRole('img', { name: /QR code/ })).toBeVisible();
   const code = await parent.getByText(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/).innerText();
 
-  const child = await (await browser.newContext({ baseURL })).newPage();
+  const child = await (await browser.newContext({ baseURL, ...options })).newPage();
   await child.goto(`/open#${code.replace('-', '')}`);
   await expect(child).toHaveURL('/open');
   await child.getByRole('button', { name: 'Open', exact: true }).click();

@@ -1,8 +1,9 @@
-import { localize, otherLanguage } from '@dreamylearn/language';
+import { localize, otherLanguage, taughtLanguage } from '@dreamylearn/language';
 import { useLanguage } from '@dreamylearn/language/i18n';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
+import { languageName } from '../../shared/i18n/language-name';
 import { LinkButton } from '../../shared/ui/LinkButton';
 import type { LessonGroup } from './filter-lessons';
 import { lessonLinkState } from './lesson-list-address';
@@ -24,7 +25,8 @@ const CELL = 'border-t border-border px-4 py-2 text-left align-middle font-norma
 export function LessonTable({ group, viewer }: { group: LessonGroup; viewer: Viewer }) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const { islandSlug, islandName, levelTitle } = group;
+  const { islandSlug, islandName, levelTitle, contentLanguage } = group;
+  const taught = taughtLanguage(islandSlug, contentLanguage);
   const groupName = `${localize(islandName, language)} · ${localize(levelTitle, language)}`;
 
   return (
@@ -35,6 +37,11 @@ export function LessonTable({ group, viewer }: { group: LessonGroup; viewer: Vie
           className={`size-3 rounded-sm ${ISLAND_MARKS[islandSlug] ?? 'bg-border'}`}
         />
         {groupName}
+        {taught ? (
+          <span className="font-body text-base font-normal text-ink-soft">
+            {t('lessons.teaches')}: {languageName(taught, language)}
+          </span>
+        ) : null}
       </h2>
       <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-card">
         <table

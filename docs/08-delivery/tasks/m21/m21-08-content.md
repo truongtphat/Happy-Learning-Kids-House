@@ -22,7 +22,7 @@ owns: [content/, .claude/skills/author-lesson/]
 Children meet each new format in lessons that exist, without a longer day: one more question in 14 lessons, at most six in each.
 
 ## New questions
-Right answers in **bold**. In language lessons the second column is only the help text. Vietnamese is `TODO(review-vi)`.
+Right answers in **bold**. In language lessons the second column is not shown to children. Vietnamese is `TODO(review-vi)`.
 
 | Lesson | Format | Question | Other language | Answers |
 |---|---|---|---|---|

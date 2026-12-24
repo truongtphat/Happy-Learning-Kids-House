@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-TA Gate: lessons with a language"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -41,3 +41,19 @@ From the form in the Studio to the child's map, in both languages, also offline.
 | 9 | `python .claude/skills/i18n-check/scripts/i18n_check.py` | OK |
 
 ## Report
+
+Done 2026-12-24, with the library updates of PR #55 merged in.
+
+| # | Result |
+|---|---|
+| 1, 2 | exit 0 |
+| 3 | 1,502 pass |
+| 4 | 530 pass |
+| 5 | 83 lessons, 2 scenes |
+| 6 | 136.77 KB |
+| 7 | 348 pass, 428 skipped by design, 1 failed: smoothness of the celebration, 111 ms (limit 100). Alone: 8 of 8 pass. Four test workers disturbed the measurement, as at the M18 gate ([how to repeat it](../../../07-engineering/testing-and-refactoring.md)) |
+| 8 | Kids 16 of 16 with the new `lesson-journey.spec.ts` on computer and phone; Studio 6 pass, 2 skipped by design |
+| 9 | OK |
+
+- The journey plays offline inside the running app. Opening the app again without a network needs the built app and is tested in `e2e/one-language.spec.ts`.
+- The new form is part of the accessibility test: no violations, in both languages.

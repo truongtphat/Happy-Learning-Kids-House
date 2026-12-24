@@ -20,16 +20,23 @@ related:
 - Machine translations must be reviewed by a human before publishing (see [content workflow](content-workflow.md)).
 
 ## Questions and answers
-**Rule from the user (2026-12-24): a question and its answers are always in the same language.** Built with [M20](../08-delivery/m20-plan.md); until then the app still shows questions of language lessons in the child's language.
+**Rule from the user (2026-12-24): a question and its answers are always in the same language.** Built in [M20-04](../08-delivery/tasks/m20/m20-04-one-language.md).
 
-| Lesson | Question, hint, praise and answers | Help button |
-|---|---|---|
-| Teaches a language (English, Tiếng Việt) | In that language | The question in the child's language, only if that is another one |
-| Teaches a subject (Math) | In the child's language | None |
+| Lesson | Question, hint, praise and answers |
+|---|---|
+| Teaches a language (English, Tiếng Việt) | In that language |
+| Teaches a subject (Math) | In the child's language |
 
 - Buttons and menus stay in the child's language.
-- Help is free: no fewer stars, no remark. **Why it exists:** many children of 6 cannot read or understand a question in a language they are only starting to learn.
+- **No help button in the child's language** (user, 2026-12-24). Questions in language lessons must therefore be short and simple, with pictures that explain them; an adult can help.
 - No lesson asks for a translation, because that needs two languages.
+
+## Who decides the language
+The **level** does. Whoever creates a lesson says what it teaches and gets only the levels that fit. The copy in the lesson content exists for the player, and the server refuses a draft, a review or a publication where it differs.
+
+- A level without a language teaches English on Language Island and a subject elsewhere (`taughtLanguage` in `packages/language`, used by both apps).
+- An unfinished draft may leave out `lessonId`, `island` or `level`. A missing language already means "none", so it must be right from the start.
+- The language of an existing lesson cannot be changed; children's progress belongs to it.
 
 ## Vietnamese wording
 - Speaking to the child: "con", never "em". Speaking to an adult about their child: "bé"; to the adult: "bạn".

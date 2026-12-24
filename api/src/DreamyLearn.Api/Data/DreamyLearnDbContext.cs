@@ -155,6 +155,8 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.ToTable("refresh_token");
             entity.HasKey(token => token.Id);
             entity.HasIndex(token => token.TokenHash).IsUnique();
+            entity.HasIndex(token => token.FamilyId);
+            entity.HasIndex(token => token.ParentId);
             entity.Property(token => token.AccountKind).HasConversion<string>().HasDefaultValue(AccountKind.Parent);
         });
 
@@ -216,7 +218,8 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.ToTable("lesson");
             entity.HasKey(lesson => lesson.Id);
             entity.Property(lesson => lesson.Slug).HasMaxLength(100);
-            entity.HasIndex(lesson => new { lesson.LevelId, lesson.Slug }).IsUnique();
+            entity.HasIndex(lesson => lesson.Slug).IsUnique();
+            entity.HasIndex(lesson => lesson.LevelId);
             entity.Property(lesson => lesson.TitleJson).HasColumnType("jsonb");
             entity.HasMany(lesson => lesson.Versions)
                 .WithOne()
@@ -265,6 +268,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         {
             entity.ToTable("curriculum_tag");
             entity.HasKey(tag => tag.Id);
+            entity.HasIndex(tag => new { tag.Framework, tag.Code }).IsUnique();
             entity.Property(tag => tag.DescriptionJson).HasColumnType("jsonb");
         });
 

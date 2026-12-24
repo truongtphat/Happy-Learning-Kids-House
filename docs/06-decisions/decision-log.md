@@ -14,6 +14,8 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-24 | **M20 approved: lessons with a language,** with its new texts and the four replaced questions, without a help button | Approved by the user | [M20 plan](../08-delivery/m20-plan.md) |
+| 2026-12-24 | **No help button in language lessons.** The question is shown only in the language taught. Replaces the help part of "a question and its answers are always in the same language"; that rule stays | Chosen by the user. Questions must be short and explained by pictures | [Bilingual model](../03-content/bilingual-model.md#questions-and-answers) |
 | 2026-12-24 | API tests run on Microsoft.Testing.Platform (`global.json`); the command is `dotnet test --solution api/DreamyLearn.slnx`. JwtBearer moves to 10.0.16 with `Microsoft.Bcl.Cryptography` pinned to 10.0.16. .NET packages stay on major version 10 | xunit 4 no longer runs with the old test runner. The pinned package has the fix for GHSA-jhxf-6qff-p2jg, which kept JwtBearer on 10.0.3. The stack is .NET 10 | [Tech stack](../04-architecture/tech-stack.md) |
 | 2026-12-24 | **M18 approved: one place for languages,** as planned, before M20, M21 and M14 | Approved by the user | [M18 plan](../08-delivery/m18-plan.md) |
 | 2026-12-24 | **The journey of a lesson, from creating to finishing, is one maintained page.** A check guards the files it names, and one automatic test will walk the same steps | Wish of the user: see and keep the whole flow | [Lesson journey](../04-architecture/lesson-journey.md) |

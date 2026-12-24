@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/staff/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ListStaffLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/children/{id}/path": {
         parameters: {
             query?: never;
@@ -269,7 +285,7 @@ export interface paths {
         };
         get: operations["ListStaffLessons"];
         put?: never;
-        post?: never;
+        post: operations["CreateStaffLesson"];
         delete?: never;
         options?: never;
         head?: never;
@@ -786,6 +802,11 @@ export interface components {
             voiceViId: null | string;
             autoVoice: boolean;
         };
+        CreateLessonRequest: {
+            /** Format: uuid */
+            levelId: string;
+            title: null | components["schemas"]["LocalizedTextInput"];
+        };
         DeleteAccountRequest: {
             password: null | string;
         };
@@ -949,6 +970,7 @@ export interface components {
             /** Format: int32 */
             currentPublishedVersion: null | number | string;
             versions: components["schemas"]["LessonVersionSummaryResponse"][];
+            contentLanguage: null | string;
         };
         LessonListItemResponse: {
             /** Format: uuid */
@@ -973,6 +995,11 @@ export interface components {
             levelSort: number | string;
             /** Format: int32 */
             lessonSort: number | string;
+            contentLanguage: null | string;
+        };
+        LessonListResponse: {
+            lessons: components["schemas"]["LessonListItemResponse"][];
+            hasMore: boolean;
         };
         LessonProgressDto: {
             lessonId: string;
@@ -1032,6 +1059,10 @@ export interface components {
             linkedAt: string;
             /** Format: date-time */
             lastSeenAt: string;
+        };
+        LocalizedTextInput: {
+            en: null | string;
+            vi: null | string;
         };
         LocalizedTextResponse: {
             en: string;
@@ -1161,6 +1192,14 @@ export interface components {
             lessonsCompleted: number | string;
             /** Format: int32 */
             lessonsTotal: number | string;
+        };
+        StaffLevelResponse: {
+            /** Format: uuid */
+            id: string;
+            islandSlug: string;
+            islandName: components["schemas"]["LocalizedTextResponse"];
+            title: components["schemas"]["LocalizedTextResponse"];
+            contentLanguage: null | string;
         };
         StaffLoginRequest: {
             email: null | string;
@@ -1317,6 +1356,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CatalogResponse"];
+                };
+            };
+        };
+    };
+    ListStaffLevels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffLevelResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };
@@ -1951,7 +2028,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LessonListItemResponse"][];
+                    "application/json": components["schemas"]["LessonListResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -1965,6 +2042,75 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateStaffLesson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLessonRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonDetailResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

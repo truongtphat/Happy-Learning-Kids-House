@@ -11,6 +11,8 @@ public sealed record CurriculumRef(string Framework, string Subject, string Leve
 // so the parent dashboard can show progress per skill.
 public static class LessonCurriculumSync
 {
+    private const string NoDescription = "{}";
+
     private static readonly Dictionary<string, string> _subjectByFramework = new()
     {
         ["vn-gdpt-2018"] = "math",
@@ -71,31 +73,30 @@ public static class LessonCurriculumSync
         CurriculumRef reference,
         CancellationToken cancellationToken)
     {
-        // Tags added earlier in the same unit of work are not in the database yet.
-        var tag = db.CurriculumTags.Local.FirstOrDefault(candidate => Matches(candidate, reference))
-            ?? await db.CurriculumTags.FirstOrDefaultAsync(
-                candidate => candidate.Framework == reference.Framework && candidate.Code == reference.Code,
-                cancellationToken);
+        var tag = await FindTagAsync(db, reference, cancellationToken);
         if (tag is not null)
         {
             return tag;
         }
 
-        tag = new CurriculumTag
-        {
-            Id = Guid.NewGuid(),
-            Framework = reference.Framework,
-            Subject = reference.Subject,
-            GradeOrLevel = reference.Level,
-            Code = reference.Code,
-            DescriptionJson = "{}",
-        };
-        db.CurriculumTags.Add(tag);
-        return tag;
+        // Two lessons with the same new goal can be published at the same moment; the second finds the first one's.
+        await db.Database.ExecuteSqlAsync(
+            $"""
+            INSERT INTO curriculum_tag (id, framework, subject, grade_or_level, code, description_json)
+            VALUES ({Guid.NewGuid()}, {reference.Framework}, {reference.Subject}, {reference.Level}, {reference.Code}, {NoDescription}::jsonb)
+            ON CONFLICT (framework, code) DO NOTHING
+            """,
+            cancellationToken);
+        return (await FindTagAsync(db, reference, cancellationToken))!;
     }
 
-    private static bool Matches(CurriculumTag tag, CurriculumRef reference) =>
-        tag.Framework == reference.Framework && tag.Code == reference.Code;
+    private static Task<CurriculumTag?> FindTagAsync(
+        DreamyLearnDbContext db,
+        CurriculumRef reference,
+        CancellationToken cancellationToken) =>
+        db.CurriculumTags.FirstOrDefaultAsync(
+            candidate => candidate.Framework == reference.Framework && candidate.Code == reference.Code,
+            cancellationToken);
 
     private static CurriculumRef? ReadRef(JsonElement element)
     {

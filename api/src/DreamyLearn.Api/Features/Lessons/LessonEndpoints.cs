@@ -1,7 +1,9 @@
 using System.Security.Claims;
+using System.Text.Json;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
+using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Curriculum;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Languages;
@@ -14,14 +16,14 @@ namespace DreamyLearn.Api.Features.Lessons;
 
 public static class LessonEndpoints
 {
-    private const int MaxListedLessons = 200;
-    private const string EmptyContentJson = "{}";
+    private const int MaxListedLessons = 1_000;
     private const string NotFoundCode = "not_found";
     private const string InvalidTransitionCode = "invalid_transition";
     private const string ReviewerIsAuthorCode = "reviewer_is_author";
     private const string NotDraftCode = "not_draft";
     private const string NotVersionAuthorCode = "not_version_author";
     private const string VersionConflictCode = "version_conflict";
+    private const string PlaceMismatchCode = "lesson_place_mismatch";
 
     public static IEndpointRouteBuilder MapLessonEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -31,9 +33,18 @@ public static class LessonEndpoints
 
         group.MapGet("", ListLessons)
             .WithName("ListStaffLessons")
-            .Produces<IReadOnlyList<LessonListItemResponse>>(StatusCodes.Status200OK)
+            .Produces<LessonListResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
+        group.MapPost("", CreateLesson)
+            .WithName("CreateStaffLesson")
+            .RequireAuthorization(StaffPolicies.StaffAuthor)
+            .Produces<LessonDetailResponse>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
         group.MapGet("/{lessonId:guid}", GetLesson)
             .WithName("GetStaffLesson")
             .Produces<LessonDetailResponse>(StatusCodes.Status200OK)
@@ -99,10 +110,12 @@ public static class LessonEndpoints
                 IslandSort = island.Sort,
                 LevelSort = level.Sort,
                 LessonSort = lesson.Sort,
+                level.ContentLanguage,
             };
-        var lessons = await orderedLessons.Take(MaxListedLessons).ToListAsync(cancellationToken);
+        var lessons = await orderedLessons.Take(MaxListedLessons + 1).ToListAsync(cancellationToken);
 
         var responses = lessons
+            .Take(MaxListedLessons)
             .Select(lesson => new LessonListItemResponse(
                 lesson.Id,
                 lesson.Slug,
@@ -117,10 +130,11 @@ public static class LessonEndpoints
                 LocalizedTextJson.Parse(lesson.LevelTitleJson, $"lesson {lesson.Id}"),
                 lesson.IslandSort,
                 lesson.LevelSort,
-                lesson.LessonSort))
+                lesson.LessonSort,
+                lesson.ContentLanguage))
             .ToList();
 
-        return TypedResults.Ok(responses);
+        return TypedResults.Ok(new LessonListResponse(responses, HasMore: lessons.Count > MaxListedLessons));
     }
 
     private static async Task<IResult> GetLesson(
@@ -128,13 +142,46 @@ public static class LessonEndpoints
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
     {
-        var lesson = await db.Lessons
-            .AsNoTracking()
-            .FirstOrDefaultAsync(candidate => candidate.Id == lessonId, cancellationToken);
-        if (lesson is null)
+        var detail = await ReadDetailAsync(db, lessonId, cancellationToken);
+        return detail is null ? LessonNotFound() : TypedResults.Ok(detail);
+    }
+
+    private static async Task<IResult> CreateLesson(
+        CreateLessonRequest request,
+        ClaimsPrincipal user,
+        LessonDraftService drafts,
+        DreamyLearnDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var errors = LessonRequestValidator.ValidateTitle(request.Title);
+        if (errors.Count > 0)
         {
-            return LessonNotFound();
+            return InvalidRequest(errors);
         }
+
+        var title = new LocalizedTextResponse(request.Title!.En!.Trim(), request.Title.Vi!.Trim());
+        var (created, problem) = await drafts.CreateLessonAsync(request.LevelId, title, user.GetStaffId(), cancellationToken);
+        return created is null
+            ? DraftNotPossible(problem)
+            : TypedResults.Created(
+                $"/staff/lessons/{created.LessonId}",
+                await ReadDetailAsync(db, created.LessonId, cancellationToken));
+    }
+
+    private static async Task<LessonDetailResponse?> ReadDetailAsync(DreamyLearnDbContext db, Guid lessonId, CancellationToken cancellationToken)
+    {
+        var found = await (
+            from candidate in db.Lessons.AsNoTracking()
+            join level in db.Levels on candidate.LevelId equals level.Id
+            where candidate.Id == lessonId
+            select new { Lesson = candidate, level.ContentLanguage })
+            .FirstOrDefaultAsync(cancellationToken);
+        if (found is null)
+        {
+            return null;
+        }
+
+        var lesson = found.Lesson;
 
         // Full version rows are loaded but ContentJson is not returned; the content endpoint serves it.
         var versions = await db.LessonVersions
@@ -143,13 +190,14 @@ public static class LessonEndpoints
             .OrderBy(version => version.Version)
             .ToListAsync(cancellationToken);
 
-        return TypedResults.Ok(new LessonDetailResponse(
+        return new LessonDetailResponse(
             lesson.Id,
             lesson.Slug,
             lesson.LevelId,
             LocalizedTextJson.Parse(lesson.TitleJson, $"lesson {lesson.Id}"),
             lesson.CurrentPublishedVersion,
-            versions.Select(LessonResponseMapper.ToSummary).ToList()));
+            versions.Select(LessonResponseMapper.ToSummary).ToList(),
+            found.ContentLanguage);
     }
 
     private static async Task<IResult> GetVersion(
@@ -167,42 +215,15 @@ public static class LessonEndpoints
     private static async Task<IResult> CreateVersion(
         Guid lessonId,
         ClaimsPrincipal user,
-        DreamyLearnDbContext db,
+        LessonDraftService drafts,
         CancellationToken cancellationToken)
     {
-        if (!await db.Lessons.AnyAsync(lesson => lesson.Id == lessonId, cancellationToken))
-        {
-            return LessonNotFound();
-        }
-
-        var latest = await db.LessonVersions
-            .Where(version => version.LessonId == lessonId)
-            .OrderByDescending(version => version.Version)
-            .FirstOrDefaultAsync(cancellationToken);
-
-        var created = new LessonVersion
-        {
-            Id = Guid.NewGuid(),
-            LessonId = lessonId,
-            Version = (latest?.Version ?? 0) + 1,
-            ContentJson = latest?.ContentJson ?? EmptyContentJson,
-            Status = LessonVersionStatus.Draft,
-            AuthorId = user.GetStaffId(),
-        };
-        db.LessonVersions.Add(created);
-
-        try
-        {
-            await db.SaveChangesAsync(cancellationToken);
-        }
-        catch (DbUpdateException exception) when (UniqueViolation.IsUniqueViolation(exception))
-        {
-            return Problem(StatusCodes.Status409Conflict, "Version already exists.", [VersionConflictCode]);
-        }
-
-        return TypedResults.Created(
-            $"/staff/lessons/{lessonId}/versions/{created.Version}",
-            LessonResponseMapper.ToVersionResponse(created));
+        var (created, problem) = await drafts.StartVersionAsync(lessonId, user.GetStaffId(), cancellationToken);
+        return created is null
+            ? DraftNotPossible(problem)
+            : TypedResults.Created(
+                $"/staff/lessons/{lessonId}/versions/{created.Version}",
+                LessonResponseMapper.ToVersionResponse(created));
     }
 
     private static async Task<IResult> UpdateVersionContent(
@@ -210,7 +231,7 @@ public static class LessonEndpoints
         int version,
         LessonVersionContentRequest request,
         ClaimsPrincipal user,
-        DreamyLearnDbContext db,
+        LessonDraftService drafts,
         CancellationToken cancellationToken)
     {
         var errors = LessonRequestValidator.ValidateContent(request.Content);
@@ -219,33 +240,11 @@ public static class LessonEndpoints
             return InvalidRequest(errors);
         }
 
-        var stored = await FindVersionAsync(db, lessonId, version, cancellationToken);
-        if (stored is null)
-        {
-            return VersionNotFound();
-        }
-
-        if (user.GetStaffRole() != StaffRole.Admin && stored.AuthorId != user.GetStaffId())
-        {
-            return Problem(StatusCodes.Status403Forbidden, "Only the author or an admin can edit this version.", [NotVersionAuthorCode]);
-        }
-
-        if (stored.Status != LessonVersionStatus.Draft)
-        {
-            return Problem(StatusCodes.Status409Conflict, "Only draft versions can be edited.", [NotDraftCode]);
-        }
-
-        stored.ContentJson = request.Content.GetRawText();
-        try
-        {
-            await db.SaveChangesAsync(cancellationToken);
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            return await ChangedMeanwhileAsync(db, stored.Id, cancellationToken);
-        }
-
-        return TypedResults.Ok(LessonResponseMapper.ToVersionResponse(stored));
+        var (saved, problem) = await drafts.SaveAsync(
+            lessonId, version, request.Content, user.GetStaffId(), user.GetStaffRole(), cancellationToken);
+        return saved is null
+            ? DraftNotPossible(problem)
+            : TypedResults.Ok(LessonResponseMapper.ToVersionResponse(saved));
     }
 
     private static async Task<IResult> TransitionVersion(
@@ -253,6 +252,7 @@ public static class LessonEndpoints
         int version,
         LessonTransitionRequest request,
         LessonPublicationService publication,
+        LessonDraftService drafts,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
@@ -284,6 +284,12 @@ public static class LessonEndpoints
         if (decision != LessonTransitionDecision.Allowed)
         {
             return Problem(StatusCodes.Status409Conflict, "This status change is not allowed.", [InvalidTransitionCode]);
+        }
+
+        if (target is LessonVersionStatus.InReview or LessonVersionStatus.Published
+            && !await drafts.FitsItsLevelAsync(lessonId, JsonElement.Parse(stored.ContentJson), cancellationToken))
+        {
+            return DraftNotPossible(DraftProblem.PlaceMismatch);
         }
 
         stored.Status = target;
@@ -328,18 +334,18 @@ public static class LessonEndpoints
     private static ProblemHttpResult VersionConflict() =>
         Problem(StatusCodes.Status409Conflict, "This version was changed a moment ago.", [VersionConflictCode]);
 
-    private static async Task<ProblemHttpResult> ChangedMeanwhileAsync(
-        DreamyLearnDbContext db,
-        Guid versionId,
-        CancellationToken cancellationToken)
+    private static ProblemHttpResult DraftNotPossible(DraftProblem? problem) => problem switch
     {
-        var isDraft = await db.LessonVersions.AnyAsync(
-            version => version.Id == versionId && version.Status == LessonVersionStatus.Draft,
-            cancellationToken);
-        return isDraft
-            ? VersionConflict()
-            : Problem(StatusCodes.Status409Conflict, "Only draft versions can be edited.", [NotDraftCode]);
-    }
+        DraftProblem.LessonNotFound => LessonNotFound(),
+        DraftProblem.VersionNotFound => VersionNotFound(),
+        DraftProblem.NotVersionAuthor => Problem(StatusCodes.Status403Forbidden, "Only the author or an admin can edit this version.", [NotVersionAuthorCode]),
+        DraftProblem.NotDraft => Problem(StatusCodes.Status409Conflict, "Only draft versions can be edited.", [NotDraftCode]),
+        DraftProblem.VersionConflict => VersionConflict(),
+        DraftProblem.VersionExists => Problem(StatusCodes.Status409Conflict, "Version already exists.", [VersionConflictCode]),
+        DraftProblem.LevelNotFound => Problem(StatusCodes.Status404NotFound, "Level not found.", [NotFoundCode]),
+        DraftProblem.PlaceMismatch => Problem(StatusCodes.Status400BadRequest, "The lesson does not match its level.", [PlaceMismatchCode]),
+        _ => throw new ArgumentOutOfRangeException(nameof(problem), problem, null),
+    };
 
     private static Task<LessonVersion?> FindVersionAsync(
         DreamyLearnDbContext db,

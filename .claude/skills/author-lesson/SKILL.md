@@ -12,7 +12,7 @@ Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson cont
 3. Picture items use `symbol` (or `image`) with `hideLabel: true` only when the name is still a text label for screen readers. Audio is optional: a missing file must never break a lesson (preferred voice → other voice → text).
    Exact pictures (shapes, clock, ruler, blocks, plate, positions) are drawn: name the image `fig-<kind>-<detail>.webp` (kinds in `content/src/figures.ts`) and run `pnpm --filter @dreamylearn/content draw-figures`.
    A lesson in a level with `contentLanguage` carries the same `contentLanguage` (Tiếng Việt: `"vi"`).
-   A question and its answers are in the same language (`docs/03-content/bilingual-model.md`): never ask for a translation. In a language lesson the text in the other language only helps the child understand the question.
+   A question and its answers are in the same language (`docs/03-content/bilingual-model.md`): never ask for a translation. In a language lesson write the taught language first; the other language is still required but children do not see it.
 4. Add the lesson to `content/catalog.json` (island, level, order, version).
 5. Validate: `pnpm --filter @dreamylearn/content validate`, then `pnpm --filter @dreamylearn/content build-packs` (writes the git-ignored `apps/kids/public/packs/`). The validator also enforces the pack size budget and rejects orphan seed folders. `pnpm --filter @dreamylearn/content test` checks the content rules (prompt length, kind words, hints, correct sums, unique names).
 

@@ -20,6 +20,8 @@ public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncL
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder(PostgresImage).Build();
     private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(SigningKeyBytes));
 
+    public string ConnectionString => _container.GetConnectionString();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Default", _container.GetConnectionString());

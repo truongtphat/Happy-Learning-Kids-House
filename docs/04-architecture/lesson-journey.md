@@ -21,7 +21,7 @@ The whole way on one page: an author makes a lesson, a child learns with it and 
 ```mermaid
 flowchart TB
   subgraph studio["Studio: author and reviewer"]
-    s1["1. Create<br/>the lesson"] -.-> s2["2. Write and<br/>try it out"]
+    s1["1. Create<br/>the lesson"] --> s2["2. Write and<br/>try it out"]
     s2 --> s3["3. Review"]
     s3 -->|"changes needed"| s2
   end
@@ -42,12 +42,12 @@ flowchart TB
   s8 --> s9
 ```
 
-**Two gaps today:** step 1 has no button in the Studio yet ([M20-03](../08-delivery/tasks/m20/m20-03-studio-new-lesson.md)); lessons come from the repository and the Studio makes new versions of them. And a pack published in the Studio does not reach children until hosting joins both sides ([M3-11](infrastructure.md#built-and-planned)). Until then children get the lessons [built from the repository](system-flows.md#content-from-the-repository).
+**One gap today:** a pack published in the Studio does not reach children until hosting joins both sides ([M3-11](infrastructure.md#built-and-planned)). Until then children get the lessons [built from the repository](system-flows.md#content-from-the-repository).
 
 ## Creating: steps 1 to 4
 ```mermaid
 flowchart TB
-  new["Say what it teaches,<br/>choose the level"] -.-> draft["Draft"]
+  new["Say what it teaches,<br/>choose the level"] --> draft["Draft"]
   old["New version of<br/>a published lesson"] --> draft
   draft --> edit["Write questions, pictures, hints"]
   edit --> preview["Play it in the preview"]
@@ -89,7 +89,7 @@ flowchart TB
 ## Step by step
 | Step | What happens | If it goes wrong | Code |
 |---|---|---|---|
-| 1. Create | Planned: title, what it teaches, level. Today: a new version of an existing lesson | – | `LessonDetailScreen.tsx`, `LessonEndpoints.cs` |
+| 1. Create | Title in both languages, what it teaches, a level that fits. The server makes the name for addresses and writes place and language into the draft. Or a new version of an existing lesson | Two people take the same name: the second gets the next number. Place or language changed in the JSON view: `lesson_place_mismatch`, nothing is saved | `NewLessonScreen.tsx`, `level-choice.ts`, `LessonDraftService.cs`, `LessonPlacement.cs`, `LessonSlugMaker.cs` |
 | 2. Write and try | Questions as data, checks while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
 | 3. Review | Someone else reads it. An admin may approve their own | Back to the author with a note | `ReviewDialogs.tsx`, `LessonTransitions.cs` |
 | 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
@@ -105,7 +105,6 @@ flowchart TB
 ## What will change this journey
 | Milestone | Step |
 |---|---|
-| [M20](../08-delivery/m20-plan.md) | 1: "New lesson". 7: question and answers in one language, help button |
 | [M21](../08-delivery/m21-plan.md) | 2 and 7: more question formats. 6: "This lesson needs the newest app" |
 | [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
 | [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |

@@ -52,14 +52,14 @@ Both work without a code change: `contentLanguage` accepts any language from the
 |---|---|---|
 | What the lesson **teaches**: words the child reads, hears and answers | The creator | In the format (`contentLanguage`), used by 24 lessons; no field in the Studio |
 | The language of **questions, hints and answers** | Follows from the first: all the same ([rule](../03-content/bilingual-model.md#questions-and-answers)) | Questions and hints follow the child |
-| The language of the **help button** and of all buttons | The child or adult | No help button |
+| The language of all **buttons and menus** | The child or adult | The same |
 
 **In the Studio** a new lesson asks one question, "What does this lesson teach?": *a subject* (everything in the child's own language) or *a language*, and which one. The Studio then offers **only levels that match**, because levels with the same language form one path; a French lesson can never land among the English ones. Afterwards the language is fixed: another language means another lesson.
 
 | Lesson for | Texts needed |
 |---|---|
-| Everyone | English and Vietnamese, as today; reviewed. In a language lesson one of them is the help text |
-| Own child or class ([lesson maker](custom-learning-paths-spec.md), not decided) | One language is enough; then there is no help button |
+| Everyone | English and Vietnamese, as today; reviewed. In a language lesson children see only the language taught |
+| Own child or class ([lesson maker](custom-learning-paths-spec.md), not decided) | One language is enough |
 
 - The adult sees a lesson's languages before giving it to a child. If the child's language is missing, the lesson shows one it has; it never fails.
 - A language without a voice is marked in the form: children who cannot read yet need sound ([options](../03-content/text-to-speech-options.md)).

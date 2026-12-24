@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-03 Studio: new lesson with its language"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -38,7 +38,7 @@ An author creates a lesson and says what it teaches.
 
 ## Rules
 - After changing the answer to 2, a level that no longer fits is cleared.
-- In the editor, the text field of the lesson's language comes first; the other one says "for the help button". Both stay required.
+- In the editor, the text field of the lesson's language comes first. Both stay required, because the lesson format needs both; children see only the first.
 - Reviewers do not see the button.
 - Texts from the [plan](../../m20-plan.md#new-texts), in both languages.
 
@@ -54,3 +54,9 @@ An author creates a lesson and says what it teaches.
 `pnpm --filter admin test`, `build` · `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24.
+- The language stands in the heading of each level, not in every row: all lessons of a level teach the same.
+- Only languages that have a level are offered.
+- The rule "Language Island without a language teaches English" existed in the kids app only. It is now `taughtLanguage` in `packages/language`, used by both apps.
+- Three texts are new and not in the approved list ([plan](../../m20-plan.md#new-texts)).

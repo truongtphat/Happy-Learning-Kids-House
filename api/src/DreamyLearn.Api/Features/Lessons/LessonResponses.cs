@@ -18,7 +18,17 @@ public sealed record LessonListItemResponse(
     LocalizedTextResponse LevelTitle,
     int IslandSort,
     int LevelSort,
-    int LessonSort);
+    int LessonSort,
+    string? ContentLanguage);
+
+public sealed record LessonListResponse(IReadOnlyList<LessonListItemResponse> Lessons, bool HasMore);
+
+public sealed record StaffLevelResponse(
+    Guid Id,
+    string IslandSlug,
+    LocalizedTextResponse IslandName,
+    LocalizedTextResponse Title,
+    string? ContentLanguage);
 
 public sealed record LessonDetailResponse(
     Guid Id,
@@ -26,7 +36,8 @@ public sealed record LessonDetailResponse(
     Guid LevelId,
     LocalizedTextResponse Title,
     int? CurrentPublishedVersion,
-    IReadOnlyList<LessonVersionSummaryResponse> Versions);
+    IReadOnlyList<LessonVersionSummaryResponse> Versions,
+    string? ContentLanguage);
 
 public sealed record LessonVersionSummaryResponse(
     int Version,

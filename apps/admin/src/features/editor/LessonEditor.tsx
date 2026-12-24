@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, taughtLanguage } from '@dreamylearn/language';
 import type { ActivityType } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
@@ -17,6 +18,7 @@ import {
 } from './draft-ops';
 import { focusField } from './field-focus';
 import type { LessonCheck } from './lesson-checks';
+import { LessonLanguageContext } from './lesson-language';
 import { MetadataForm } from './MetadataForm';
 import { useValidationIssues } from './use-validation';
 
@@ -68,6 +70,7 @@ export function LessonEditor({
   const [jsonText, setJsonText] = useState('');
   const [jsonErrorKey, setJsonErrorKey] = useState<string>();
 
+  const taught = taughtLanguage(draft.island ?? '', draft.contentLanguage);
   const activities = draft.activities ?? [];
   const activityIndex =
     section === 'details'
@@ -207,20 +210,22 @@ export function LessonEditor({
               tabIndex={-1}
               className="flex flex-col gap-5 rounded-[var(--radius-card)] border border-border bg-card p-5"
             >
-              {activity ? (
-                <ActivityEditor
-                  key={activity.id}
-                  activity={activity}
-                  index={activityIndex}
-                  count={activities.length}
-                  readOnly={readOnly}
-                  onMove={(direction) => onChange(moveActivity(draft, activity.id, direction))}
-                  onRemove={() => remove(activity.id)}
-                  onUpdate={(patch) => onChange(updateActivity(draft, activity.id, patch))}
-                />
-              ) : (
-                <MetadataForm draft={draft} onChange={onChange} readOnly={readOnly} />
-              )}
+              <LessonLanguageContext value={taught ?? DEFAULT_LANGUAGE}>
+                {activity ? (
+                  <ActivityEditor
+                    key={activity.id}
+                    activity={activity}
+                    index={activityIndex}
+                    count={activities.length}
+                    readOnly={readOnly}
+                    onMove={(direction) => onChange(moveActivity(draft, activity.id, direction))}
+                    onRemove={() => remove(activity.id)}
+                    onUpdate={(patch) => onChange(updateActivity(draft, activity.id, patch))}
+                  />
+                ) : (
+                  <MetadataForm draft={draft} onChange={onChange} readOnly={readOnly} />
+                )}
+              </LessonLanguageContext>
             </div>
           </div>
           {renderPreview ? (

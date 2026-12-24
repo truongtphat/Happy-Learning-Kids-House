@@ -38,7 +38,10 @@ describe('DashboardScreen', () => {
       latestAuthorId: 'me',
       currentPublishedVersion: null,
     });
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [lessonListItem(), draft] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [lessonListItem(), draft], hasMore: false },
+    });
     renderScreen();
 
     expect(await screen.findByRole('link', { name: 'Review: Counting to ten' })).toHaveAttribute(
@@ -53,7 +56,10 @@ describe('DashboardScreen', () => {
 
   it('says so when nothing is waiting', async () => {
     const published = lessonListItem({ latestStatus: 'published' });
-    vi.mocked(listLessons).mockResolvedValue({ ok: true, data: [published] });
+    vi.mocked(listLessons).mockResolvedValue({
+      ok: true,
+      data: { lessons: [published], hasMore: false },
+    });
     renderScreen();
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading lessons…');

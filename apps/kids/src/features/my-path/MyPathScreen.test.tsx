@@ -91,8 +91,8 @@ describe('MyPathScreen', () => {
     renderPath();
     await waitFor(() => expect(prefetchLessons).toHaveBeenCalledTimes(2));
     expect(vi.mocked(prefetchLessons).mock.calls).toEqual([
-      [[expect.objectContaining({ lessonId: 'math-count-01' })], 'en', 'en'],
-      [[expect.objectContaining({ lessonId: 'lang-letters-02' })], 'vi', 'en'],
+      [[expect.objectContaining({ lessonId: 'math-count-01' })], 'en'],
+      [[expect.objectContaining({ lessonId: 'lang-letters-02' })], 'vi'],
     ]);
   });
 

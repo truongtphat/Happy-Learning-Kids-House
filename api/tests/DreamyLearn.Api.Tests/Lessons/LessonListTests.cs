@@ -96,6 +96,6 @@ public sealed class LessonListTests(PostgresApiFactory factory)
     {
         using var response = await client.GetAsync("/staff/lessons", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        return await ApiTestClient.ReadAsync<List<LessonListItemResponse>>(response);
+        return [.. (await ApiTestClient.ReadAsync<LessonListResponse>(response)).Lessons];
     }
 }

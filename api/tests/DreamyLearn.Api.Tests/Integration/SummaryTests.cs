@@ -4,6 +4,8 @@ using System.Net.Http.Json;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Summary;
+using DreamyLearn.Api.Tests.Lessons;
+using DreamyLearn.Api.Tests.StaffAuth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -97,6 +99,35 @@ public sealed class SummaryTests(PostgresApiFactory factory)
         Assert.Equal(0, skill.LessonsCompleted);
     }
 
+    [Fact]
+    public async Task ANewlyPublishedLessonCountsAtOnceAndAnArchivedOneNoMore()
+    {
+        var code = $"IT-{Guid.NewGuid():N}";
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        var versions = $"/staff/lessons/{await LessonTestData.SeedLessonAsync(factory)}/versions";
+        using var author = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Author));
+        using var reviewer = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Reviewer));
+        using var admin = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Admin));
+        using var created = await author.PostAsync(versions, null, TestContext.Current.CancellationToken);
+        var content = new { curriculum = new[] { new { framework = "vn-gdpt-2018", level = "grade-1", code } } };
+        using var edited = await author.PutAsJsonAsync($"{versions}/1", new { content }, TestContext.Current.CancellationToken);
+        Assert.DoesNotContain((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
+
+        await MoveAsync(author, versions, "in_review");
+        await MoveAsync(reviewer, versions, "published");
+        Assert.Contains((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
+
+        await MoveAsync(admin, versions, "archived");
+        Assert.DoesNotContain((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
+    }
+
+    private static async Task MoveAsync(HttpClient staff, string versions, string to)
+    {
+        using var response = await staff.PostAsJsonAsync($"{versions}/1/transition", new { to, note = (string?)null }, TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
     private static async Task<SummaryResponse> GetSummaryAsync(HttpClient client, Guid childId)
     {
         using var response = await client.GetAsync($"/children/{childId}/summary", TestContext.Current.CancellationToken);
@@ -128,5 +159,6 @@ public sealed class SummaryTests(PostgresApiFactory factory)
         }
 
         await db.SaveChangesAsync();
+        factory.Services.GetRequiredService<LearningGoals>().Drop();
     }
 }

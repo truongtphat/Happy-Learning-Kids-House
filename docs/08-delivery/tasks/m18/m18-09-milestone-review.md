@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-09 Milestone review"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -32,8 +32,9 @@ Close M18.
 
 ## Report
 
-In progress, 2026-12-24.
+Done 2026-12-24.
 - Steps 1 to 5 done. End-to-end results are in [M18-TA](m18-ta-tests.md), run on the final app code. Demos: kids and Studio, computer and phone, in `demo-results/m18/`.
 - README: every sentence is still right, nothing changed. Skills: `i18n-check` updated in M18-06; the others name nothing that moved. M14 plan: not affected.
 - Technical documents: module map, tech stack, patterns, lesson journey.
-- **Open:** the user's review, then cleanup and pull request.
+- The user approved the merge; PR #54 merged with all GitHub checks green. CodeQL found one unescaped value in the question formats mock-up (not in an app); fixed before the merge.
+- Cleanup: test output, the comparison copy of `main` and the test database removed.

@@ -27,9 +27,15 @@ for (const language of ['en', 'vi'] as const) {
     for (const [name, path] of [
       ['media', '/media'],
       ['voices', '/voices'],
+      ['new lesson', '/lessons/new'],
       ['lessons', '/lessons'],
     ] as const) {
       await page.goto(path);
+      // Shows every part of the form.
+      if (path === '/lessons/new') {
+        await page.getByRole('radio').nth(1).check();
+        await page.getByRole('radio').last().check();
+      }
       await checkEverySize(page, name);
     }
 

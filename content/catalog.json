@@ -72,7 +72,7 @@
             },
             {
               "lessonId": "lang-words-02",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Colours",
                 "vi": "Màu sắc"
@@ -80,7 +80,7 @@
             },
             {
               "lessonId": "lang-words-03",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "My family",
                 "vi": "Gia đình con"
@@ -88,7 +88,7 @@
             },
             {
               "lessonId": "lang-words-04",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Food and drink",
                 "vi": "Đồ ăn và thức uống"
@@ -96,7 +96,7 @@
             },
             {
               "lessonId": "lang-words-05",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "My body",
                 "vi": "Cơ thể con"

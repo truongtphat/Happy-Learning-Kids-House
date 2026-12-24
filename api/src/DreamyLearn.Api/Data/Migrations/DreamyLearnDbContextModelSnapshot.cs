@@ -213,6 +213,10 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_curriculum_tag");
 
+                    b.HasIndex("Framework", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_curriculum_tag_framework_code");
+
                     b.ToTable("curriculum_tag", (string)null);
                 });
 
@@ -452,9 +456,12 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_lesson");
 
-                    b.HasIndex("LevelId", "Slug")
+                    b.HasIndex("LevelId")
+                        .HasDatabaseName("ix_lesson_level_id");
+
+                    b.HasIndex("Slug")
                         .IsUnique()
-                        .HasDatabaseName("ix_lesson_level_id_slug");
+                        .HasDatabaseName("ix_lesson_slug");
 
                     b.ToTable("lesson", (string)null);
                 });
@@ -848,6 +855,12 @@ namespace DreamyLearn.Api.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_refresh_token");
+
+                    b.HasIndex("FamilyId")
+                        .HasDatabaseName("ix_refresh_token_family_id");
+
+                    b.HasIndex("ParentId")
+                        .HasDatabaseName("ix_refresh_token_parent_id");
 
                     b.HasIndex("TokenHash")
                         .IsUnique()

@@ -175,12 +175,12 @@
     {
       "id": "a4",
       "prompt": {
-        "en": "What is this in Vietnamese: mouth?",
-        "vi": "Từ mouth nghĩa là gì?"
+        "en": "What do you use to eat?",
+        "vi": "Con dùng gì để ăn?"
       },
       "hint": {
-        "en": "Look at the picture.",
-        "vi": "Con nhìn hình nhé."
+        "en": "It has teeth.",
+        "vi": "Ở đó có răng."
       },
       "feedback": {
         "correct": {
@@ -195,13 +195,17 @@
       "type": "tap-choice",
       "choices": [
         {
-          "label": "mắt",
-          "id": "c1"
+          "id": "c1",
+          "label": "ear",
+          "symbol": "👂",
+          "image": "ear.webp"
         },
         {
-          "label": "miệng",
           "id": "c2",
-          "correct": true
+          "label": "mouth",
+          "correct": true,
+          "symbol": "👄",
+          "image": "mouth.webp"
         }
       ]
     },

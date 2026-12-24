@@ -82,6 +82,9 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 builder.Services.AddSingleton(Options.Create(authOptions));
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<SignInLimiter>();
+builder.Services.AddHostedService<ExpiredSessionCleanup>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<LearningGoals>();
 builder.Services.AddSingleton<IMediaStorage>(_ => new LocalMediaStorage(builder.Configuration["Media:LocalRoot"] ?? LocalMediaStorage.DefaultRoot));
 builder.Services.AddSingleton<ITextToSpeech, UnconfiguredTextToSpeech>();
 builder.Services.AddSingleton<IAudioEncoder, PassthroughAudioEncoder>();
@@ -91,6 +94,7 @@ builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(
 builder.Services.AddScoped<PackBuilder>();
 builder.Services.AddScoped<CatalogPublisher>();
 builder.Services.AddScoped<LessonPublicationService>();
+builder.Services.AddScoped<LessonDraftService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
@@ -150,6 +154,7 @@ app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapStaffAuthEndpoints();
 app.MapLessonEndpoints();
+app.MapLevelEndpoints();
 app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapAccessEndpoints();

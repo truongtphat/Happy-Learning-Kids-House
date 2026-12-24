@@ -45,6 +45,49 @@
         }
       }
     },
+    "/staff/levels": {
+      "get": {
+        "tags": [
+          "Staff Lessons"
+        ],
+        "operationId": "ListStaffLevels",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StaffLevelResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/children/{id}/path": {
       "put": {
         "tags": [
@@ -769,10 +812,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LessonListItemResponse"
-                  }
+                  "$ref": "#/components/schemas/LessonListResponse"
                 }
               }
             }
@@ -789,6 +829,84 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff Lessons"
+        ],
+        "operationId": "CreateStaffLesson",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLessonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3454,6 +3572,29 @@
           }
         }
       },
+      "CreateLessonRequest": {
+        "required": [
+          "levelId",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "levelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedTextInput"
+              }
+            ]
+          }
+        }
+      },
       "DeleteAccountRequest": {
         "required": [
           "password"
@@ -4025,7 +4166,8 @@
           "levelId",
           "title",
           "currentPublishedVersion",
-          "versions"
+          "versions",
+          "contentLanguage"
         ],
         "type": "object",
         "properties": {
@@ -4057,6 +4199,12 @@
             "items": {
               "$ref": "#/components/schemas/LessonVersionSummaryResponse"
             }
+          },
+          "contentLanguage": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -4075,7 +4223,8 @@
           "levelTitle",
           "islandSort",
           "levelSort",
-          "lessonSort"
+          "lessonSort",
+          "contentLanguage"
         ],
         "type": "object",
         "properties": {
@@ -4156,6 +4305,30 @@
               "string"
             ],
             "format": "int32"
+          },
+          "contentLanguage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "LessonListResponse": {
+        "required": [
+          "lessons",
+          "hasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "lessons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonListItemResponse"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
           }
         }
       },
@@ -4394,6 +4567,27 @@
           "lastSeenAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "LocalizedTextInput": {
+        "required": [
+          "en",
+          "vi"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "vi": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -4974,6 +5168,37 @@
           }
         }
       },
+      "StaffLevelResponse": {
+        "required": [
+          "id",
+          "islandSlug",
+          "islandName",
+          "title",
+          "contentLanguage"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "islandSlug": {
+            "type": "string"
+          },
+          "islandName": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "title": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "contentLanguage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "StaffLoginRequest": {
         "required": [
           "email",
@@ -5508,6 +5733,9 @@
       "name": "Catalog"
     },
     {
+      "name": "Staff Lessons"
+    },
+    {
       "name": "Paths"
     },
     {
@@ -5530,9 +5758,6 @@
     },
     {
       "name": "Staff"
-    },
-    {
-      "name": "Staff Lessons"
     },
     {
       "name": "Staff Voices"

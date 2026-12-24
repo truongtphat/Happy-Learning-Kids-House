@@ -7,6 +7,13 @@ function labelText(label: ItemLabel, language: 'en' | 'vi'): string {
   return typeof label === 'string' ? label : (label[language] ?? label.en);
 }
 
+/** Both languages are required in a lesson; the type allows a missing one. */
+export function textIn(text: { en: string; vi?: string }, language: 'en' | 'vi'): string {
+  const value = text[language];
+  if (!value) throw new Error(`No ${language} text for "${text.en}"`);
+  return value;
+}
+
 export function readSeedLesson(lessonId: string): LessonPack {
   const json = readFileSync(
     new URL(`../../../content/seed/${lessonId}/lesson.json`, import.meta.url),
@@ -15,12 +22,17 @@ export function readSeedLesson(lessonId: string): LessonPack {
   return JSON.parse(json) as LessonPack;
 }
 
+/** A language lesson is all in the language it teaches; any other follows the child. */
+export function lessonLanguage(lesson: LessonPack, childLanguage: 'en' | 'vi'): 'en' | 'vi' {
+  return lesson.contentLanguage ?? (lesson.island === 'language' ? 'en' : childLanguage);
+}
+
 export async function solveActivity(
   page: Page,
   activity: Activity,
   language: 'en' | 'vi' = 'en',
   beforeCheck: () => Promise<void> = async () => undefined,
-  /** The language of the answers, when the lesson teaches a fixed one. */
+  /** The language of the question and answers, when the lesson teaches a fixed one. */
   answerLanguage: 'en' | 'vi' = language,
   beforeNext: () => Promise<void> = async () => undefined,
 ): Promise<void> {

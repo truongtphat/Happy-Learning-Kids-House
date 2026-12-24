@@ -30,17 +30,12 @@ export function pickVoice(language: Language, voiceIds: string[]): string | unde
   return resolveAudio(slot, language, preferredVoice(language), VOICES)?.voiceId;
 }
 
-export async function prefetchLessons(
-  refs: LessonRef[],
-  taughtLanguage: Language,
-  uiLanguage: Language,
-): Promise<void> {
+export async function prefetchLessons(refs: LessonRef[], lessonLanguage: Language): Promise<void> {
   if (!shouldPrefetch(browserConnection())) return;
-  const languages = [...new Set([taughtLanguage, uiLanguage])];
   for (const ref of refs) {
     try {
       const manifest = await loadManifest(ref);
-      await prefetchFiles(ref, selectPackFiles(manifest, languages, pickVoice));
+      await prefetchFiles(ref, selectPackFiles(manifest, [lessonLanguage], pickVoice));
     } catch {
       // best effort: a failed prefetch only means the lesson loads online later
     }

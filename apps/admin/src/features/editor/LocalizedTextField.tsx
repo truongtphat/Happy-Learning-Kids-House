@@ -5,10 +5,11 @@ import {
   type LocalizedText,
 } from '@dreamylearn/language';
 import { ToolIcon } from '@dreamylearn/ui';
-import { useId } from 'react';
+import { useContext, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { INPUT_CLASSES } from '../../shared/ui/input-classes';
+import { LessonLanguageContext } from './lesson-language';
 
 interface LocalizedTextFieldProps {
   label: string;
@@ -19,6 +20,7 @@ interface LocalizedTextFieldProps {
   field?: string;
   /** May stay empty in every language. */
   optional?: boolean;
+  maxLength?: number;
 }
 
 type AddedLanguage = Exclude<Language, typeof DEFAULT_LANGUAGE>;
@@ -56,14 +58,20 @@ export function LocalizedTextField({
   readOnly,
   field,
   optional = false,
+  maxLength,
 }: LocalizedTextFieldProps) {
   const { t } = useTranslation();
   const id = useId();
+  const lessonLanguage = useContext(LessonLanguageContext);
+  const languages = [
+    lessonLanguage,
+    ...LANGUAGES.filter((language) => language !== lessonLanguage),
+  ];
   const mayStayEmpty = optional && LANGUAGES.every((language) => !value?.[language]);
 
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(13rem,100%),1fr))] gap-3">
-      {LANGUAGES.map((language) => {
+      {languages.map((language) => {
         const text = value?.[language] ?? '';
         const missingText =
           isAdded(language) && text === '' && !mayStayEmpty ? MISSING_TEXTS[language] : undefined;
@@ -80,6 +88,7 @@ export function LocalizedTextField({
               aria-describedby={missingText ? missingId : undefined}
               className={`${INPUT_CLASSES} ${missingText ? 'outline-2 -outline-offset-2 outline-retry' : ''}`}
               value={text}
+              maxLength={maxLength}
               disabled={readOnly}
               onChange={(event) => onChange(withText(value, language, event.target.value))}
             />

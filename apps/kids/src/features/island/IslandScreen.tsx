@@ -52,10 +52,10 @@ export function IslandScreen() {
   useEffect(() => {
     if (!catalogValue || !next) return;
     const upcoming = lessonsToPrefetch(catalogValue, next);
-    void prefetchLessons(upcoming, taughtLanguage, uiLanguage).then(() =>
+    void prefetchLessons(upcoming, taughtLanguage).then(() =>
       prefetchScenes(catalogValue, upcoming),
     );
-  }, [catalogValue, next, taughtLanguage, uiLanguage]);
+  }, [catalogValue, next, taughtLanguage]);
 
   const backTopBar = (
     <TopBar backLabel={t('nav.map')} backIcon="map" onBack={() => navigate('/map')} />

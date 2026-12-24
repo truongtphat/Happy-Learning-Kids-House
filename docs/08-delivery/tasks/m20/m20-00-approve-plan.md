@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-00 Approve the M20 plan"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -31,3 +31,5 @@ Nothing is built until you approve the [M20 plan](../../m20-plan.md). Every othe
 2. Check the cards against the code M18 left behind. Create `milestone/m20` from `main`.
 
 ## Report
+
+Approved by the user on 2026-12-24, after removing the help button. The branch starts before the library updates of PR #55, which still has conflicts with `main`; M20 does not touch those files.

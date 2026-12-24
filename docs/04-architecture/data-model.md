@@ -83,13 +83,13 @@ staff_user        (id, email, password_hash, role: admin|author|reviewer)
 -- Content structure
 island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon)
 level             (id, island_id, sort, title jsonb, content_language: en|vi|null)
-lesson            (id, level_id, slug, sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
+lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
-curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)
+curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
 lesson_curriculum (lesson_id, curriculum_tag_id)
 
 -- Progress & rewards
@@ -118,7 +118,7 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 | Table | Deleted |
 |---|---|
 | Family data | With the child or account |
-| `refresh_token` | With the account. **Expired ones stay today**; fixed in [M20-01](../08-delivery/tasks/m20/m20-01-database.md) |
+| `refresh_token` | With the account, or by the daily cleanup one day after they expire. Used ones stay until then: they show that a session was copied |
 | `device_link_code` | When used, or when a new code is made |
 | `metric_counter` | After 400 days |
 | `progress_event` | Never, not decided ([question 10](../01-product/open-questions.md)) |
