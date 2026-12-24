@@ -40,7 +40,7 @@ Apps never import each other. Packages never import an app.
 | `activities` | Each question format's view, and what they share |
 | `audio` | Chooses and plays a voice, falls back to text |
 | `daily-play` | Counts play time per day |
-| `art-corner` | Free drawing and coloring. `engine/` draws without React, `drawings/` keeps the drawings on this device; loads only when opened |
+| `art-corner` | Free drawing and coloring. `engine/` draws without React, `drawings/` keeps the drawings on this device, `desk/` is the drawing screen; loads only when opened |
 | `eye-health` | Reminder to take a break |
 | `island` | Levels and lessons of an island, prefetch |
 | `lesson-player` | Runs a lesson: order, hints, stars, end screen |

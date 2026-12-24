@@ -17,7 +17,7 @@ const isStored = (drawing: Drawing | DrawingStart): drawing is Drawing => 'creat
 
 /** Runs the engine on the desk and keeps the drawing. `drawing` stays the same while it is open. */
 export function useDrawing(
-  desk: DrawingDesk,
+  { paper, canvas, lines }: DrawingDesk,
   drawing: Drawing | DrawingStart,
   onNotSaved: () => void,
 ) {
@@ -31,15 +31,15 @@ export function useDrawing(
   }, [onNotSaved]);
 
   useEffect(() => {
-    const canvas = desk.canvas.current!;
-    const running = createDrawingEngine(desk.paper.current!, canvas, (state) => {
+    const paint = canvas.current!;
+    const running = createDrawingEngine(paper.current!, paint, (state) => {
       setTools(state);
       saver.current?.noteChange();
     });
     const saving = createDrawingSaver({
       engine: running,
       drawing,
-      makeThumbnail: () => drawThumbnail(canvas, desk.lines.current),
+      makeThumbnail: () => drawThumbnail(paint, lines.current),
       onWorkedOn: countDrawing,
       onNotSaved: () => warn.current(),
     });
@@ -74,7 +74,7 @@ export function useDrawing(
         if (isOpen) setHasFailed(true);
       }
     }
-  }, [desk, drawing]);
+  }, [paper, canvas, lines, drawing]);
 
   const save = useCallback(async () => saver.current?.saveNow(), []);
 

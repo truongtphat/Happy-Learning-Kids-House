@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-09 Kids: Art corner on the map, gallery, limits"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -53,3 +53,9 @@ A child finds the Art corner, starts or continues, and stops kindly when time is
 As M14-08.
 
 ## Report
+
+Done 2026-12-25.
+- On a phone held sideways the raft lay under the stickers button, so it moved lower: left 85.5, top 37.5, width 13, height 17. The touch area of Stories begins a little lower for it.
+- The raft is a simple drawing of our own (`public/art/art-raft-v1.svg`, 2 KB) until your picture from M14-01 is there.
+- The break waits through `eye-health/break-gate.ts`; without an open drawing it comes at once, as before.
+- `QuietDialog` is shared by the break and the card at the end of the time.

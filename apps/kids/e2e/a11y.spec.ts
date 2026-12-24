@@ -16,6 +16,8 @@ const SCREENS: { name: string; path: string; visitor?: Visitor }[] = [
   { name: 'lesson in the forest', path: '/lesson/lang-letters-01' },
   { name: 'lesson underwater', path: '/lesson/math-count-01' },
   { name: 'rewards', path: '/rewards' },
+  { name: 'Art corner', path: '/draw' },
+  { name: 'drawing', path: '/draw/new/fish/a11y-drawing' },
   { name: 'time-up', path: '/time-up' },
   { name: 'parent gate', path: '/parent' },
   { name: 'demo lessons', path: '/try', visitor: 'noAccount' },

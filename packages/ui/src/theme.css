@@ -1,11 +1,18 @@
 /* Short windows (small phones, laptops with a tall browser bar): everything one size smaller. */
 @custom-variant short (@media (max-height: 47.5rem));
 
+/* The desk of the Art corner has three shapes: tools beside the paper, below it, or (on a phone held
+   sideways) beside it in three narrow columns. */
+@custom-variant upright (@media (max-aspect-ratio: 1/1));
+@custom-variant flat (@media (max-height: 30rem) and (not (max-aspect-ratio: 1/1)));
+@custom-variant wide (@media (min-height: 30.01rem) and (not (max-aspect-ratio: 1/1)));
+
 @theme {
   --color-paper: #faf7f2;
   --color-card: #fffdf9;
   --color-surface-muted: #f1ece3;
   --color-border: #ddd5c8;
+  --color-desk: #e9dfce;
   --color-ink: #2f3437;
   --color-ink-soft: #5b6166;
   --color-primary: #3a7699;

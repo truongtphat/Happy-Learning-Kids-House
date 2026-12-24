@@ -7,6 +7,7 @@ import { createMemoryRouter, RouterProvider, useLocation, useParams } from 'reac
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
+import { getAccessState } from '../access/access-store';
 import { getActivePath } from '../my-path/path-store';
 import { WorldMapScreen } from './WorldMapScreen';
 
@@ -41,6 +42,8 @@ function renderMap() {
       { path: '/island/:islandId', element: <p>island page</p> },
       { path: '/lesson/:lessonId', element: <LessonPage /> },
       { path: '/path', element: <p>path page</p> },
+      { path: '/draw', element: <p>art corner page</p> },
+      { path: '/try', element: <p>sample page</p> },
       { path: '/', element: <p>welcome page</p> },
       { path: '/rewards', element: <p>rewards page</p> },
     ],
@@ -81,7 +84,22 @@ describe('WorldMapScreen', () => {
       'Science, Coming soon!',
       'Logic, Coming soon!',
       'Stories, Coming soon!',
+      'Art',
     ]);
+  });
+
+  it('opens the Art corner from its raft', async () => {
+    renderMap();
+    await userEvent.click(await screen.findByRole('button', { name: 'Art' }));
+    expect(await screen.findByText('art corner page')).toBeInTheDocument();
+  });
+
+  it('has no raft for a visitor without an account', async () => {
+    vi.mocked(getAccessState).mockResolvedValueOnce('demo');
+    renderMap();
+    expect(screen.queryByRole('button', { name: 'Art' })).not.toBeInTheDocument();
+    expect(await screen.findByText('sample page')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Art' })).not.toBeInTheDocument();
   });
 
   it('shows stars from local progress', async () => {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { passBreakGate } from './break-gate';
 import {
   addPlay,
   isBreakDue,
@@ -37,7 +38,7 @@ export function useBreakReminder(): { breakDue: boolean; finishBreak: () => void
       savePlayTime(playTime);
       if (isBreakDue(playTime)) {
         breakDueRef.current = true;
-        setBreakDue(true);
+        passBreakGate(() => setBreakDue(true));
       }
     }, TICK_SECONDS * 1000);
     return () => clearInterval(timer);

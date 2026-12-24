@@ -5,6 +5,8 @@ export type IslandMarkerProps = {
   name: string;
   /** Left out for an island that is not open yet. */
   stars?: number;
+  /** Open, but without stars, like the Art corner. */
+  noStars?: boolean;
   current?: boolean;
   /** One short line: for a place too small for its name and stars. The name is still read with the stars. */
   compact?: boolean;
@@ -14,17 +16,18 @@ export type IslandMarkerProps = {
 export function IslandMarker({
   name,
   stars,
+  noStars = false,
   current = false,
   compact = false,
   onPress,
 }: IslandMarkerProps) {
   const { t } = useTranslation();
-  const live = stars !== undefined;
-  const detail = live ? t('map.stars', { count: stars }) : t('map.comingSoon');
+  const live = noStars || stars !== undefined;
+  const detail = stars === undefined ? t('map.comingSoon') : t('map.stars', { count: stars });
   return (
     <button
       type="button"
-      aria-label={`${name}, ${detail}`}
+      aria-label={noStars ? name : `${name}, ${detail}`}
       onClick={onPress}
       className="group flex h-full w-full touch-manipulation items-end justify-center rounded-[36px] focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary"
     >
@@ -36,7 +39,7 @@ export function IslandMarker({
         {live ? null : <Icon name="sprout" className="text-success" />}
         {/* The space keeps the visible text "Math 3", which the label must contain (WCAG 2.5.3). */}
         <span>{name}</span>{' '}
-        {live && !compact ? (
+        {live && !compact && !noStars ? (
           <span className="flex items-center gap-1">
             <Icon name="star" className="text-reward" />
             {stars}

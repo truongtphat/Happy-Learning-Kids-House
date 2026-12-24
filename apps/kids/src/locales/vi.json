@@ -447,6 +447,7 @@
     "keep": "Giữ lại",
     "full": "Tập tranh đầy rồi. Con chọn một bức để bỏ đi nhé.",
     "notSaved": "Tranh này chưa lưu được. Con nói với người lớn nhé.",
+    "loading": "Đang lấy bút sáp…",
     "loadError": "Chưa mở được tranh. Mình thử lại nhé.",
     "timeUp": "Tranh của con đã được lưu. Mình cất bút màu nhé.",
     "timeUpButton": "Con cất xong rồi",

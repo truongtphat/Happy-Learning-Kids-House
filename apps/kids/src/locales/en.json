@@ -447,6 +447,7 @@
     "keep": "Keep it",
     "full": "Your folder is full. Choose a drawing to throw away.",
     "notSaved": "This drawing can't be saved here. Tell your grown-up.",
+    "loading": "Getting the crayons ready…",
     "loadError": "We couldn't open the pictures. Let's try again.",
     "timeUp": "Your drawing is safe. Time to put the crayons away.",
     "timeUpButton": "All put away",

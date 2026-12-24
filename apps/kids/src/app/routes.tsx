@@ -47,6 +47,27 @@ export const appRoutes: RouteObject[] = [
     },
   },
   {
+    path: '/draw',
+    lazy: async () => {
+      const { ArtCornerScreen } = await import('../features/art-corner/ArtCornerScreen');
+      return { Component: ArtCornerScreen };
+    },
+  },
+  {
+    path: '/draw/new/:pictureId/:drawingId',
+    lazy: async () => {
+      const { DrawingScreen } = await import('../features/art-corner/desk/DrawingScreen');
+      return { Component: DrawingScreen };
+    },
+  },
+  {
+    path: '/draw/:drawingId',
+    lazy: async () => {
+      const { DrawingScreen } = await import('../features/art-corner/desk/DrawingScreen');
+      return { Component: DrawingScreen };
+    },
+  },
+  {
     path: '/rewards',
     lazy: async () => {
       const { RewardsScreen } = await import('../features/rewards/RewardsScreen');

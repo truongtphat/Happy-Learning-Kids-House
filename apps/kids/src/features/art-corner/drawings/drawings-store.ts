@@ -1,4 +1,5 @@
-import { getActiveChildId } from '../../progress/active-child';
+import { readActiveChildId } from '../../progress/active-child';
+import type { ProgressDatabase } from '../../progress/db';
 import { TILE_COUNT, type TileIndex } from '../engine/tiles';
 import type { Drawing } from './drawing-types';
 
@@ -42,10 +43,11 @@ export async function saveDrawing(
 ): Promise<SaveOutcome> {
   const db = await database();
   return db.transaction('rw', db.drawings, db.drawingTiles, db.settings, async () => {
+    // Only calls to `db` may be awaited in here: the browser ends the transaction otherwise.
     // Thrown away or signed out in the meantime: saving must not bring it back.
-    if ((await getActiveChildId()) !== drawing.childId) return 'gone';
+    if ((await readActiveChildId(db)) !== drawing.childId) return 'gone';
     if (!isNew && !(await db.drawings.get(drawing.id))) return 'gone';
-    if (isNew && (await countOf(drawing.childId)) >= MAX_DRAWINGS) return 'full';
+    if (isNew && (await countOf(db, drawing.childId)) >= MAX_DRAWINGS) return 'full';
 
     await db.drawings.put(drawing);
     for (const { index, image } of tiles) {
@@ -64,7 +66,6 @@ export async function throwAway(id: string): Promise<void> {
   });
 }
 
-async function countOf(childId: string): Promise<number> {
-  const db = await database();
+function countOf(db: ProgressDatabase, childId: string): PromiseLike<number> {
   return db.drawings.where('[childId+updatedAt]').between([childId], [childId, []]).count();
 }

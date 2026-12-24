@@ -25,6 +25,8 @@ export type WorldMapProps = {
   currentPlaceId?: MapPlaceId;
   onOpen: (islandId: IslandId) => void;
   onOpenPath: () => void;
+  /** Left out while the Art corner is not open for this child. */
+  onOpenArt?: () => void;
 };
 
 export function WorldMap({
@@ -34,10 +36,12 @@ export function WorldMap({
   currentPlaceId,
   onOpen,
   onOpenPath,
+  onOpenArt,
 }: WorldMapProps) {
   const { t } = useTranslation();
   const scroller = useRef<HTMLDivElement>(null);
   const [soonIslandId, setSoonIslandId] = useState<IslandId>();
+  const nunuPlace = currentPlaceId ? MAP_PLACES[currentPlaceId].nunu : undefined;
   const soonPlace = soonIslandId ? MAP_PLACES[soonIslandId] : undefined;
 
   useLayoutEffect(() => {
@@ -86,13 +90,10 @@ export function WorldMap({
           className="h-full w-full max-w-none"
         />
         {/* Before the islands, so their labels stay readable on very small maps. */}
-        {currentPlaceId ? (
+        {nunuPlace ? (
           <div
             className="pointer-events-none absolute w-[7.5%]"
-            style={{
-              left: `${MAP_PLACES[currentPlaceId].nunu.left}%`,
-              top: `${MAP_PLACES[currentPlaceId].nunu.top}%`,
-            }}
+            style={{ left: `${nunuPlace.left}%`, top: `${nunuPlace.top}%` }}
           >
             <NunuPicture pose="point" label="" className="h-auto w-full" />
           </div>
@@ -133,6 +134,22 @@ export function WorldMap({
                 </li>
               );
             })}
+            {onOpenArt ? (
+              <li
+                className="absolute"
+                style={placeStyle('art')}
+                onFocus={(event) => showOnFocus(event, 'art')}
+              >
+                <img
+                  src="/art/art-raft-v1.svg"
+                  alt=""
+                  className="pointer-events-none absolute inset-x-0 bottom-[18%] mx-auto h-[92%]"
+                />
+                <div className="relative h-full">
+                  <IslandMarker name={t('map.art')} noStars compact onPress={onOpenArt} />
+                </div>
+              </li>
+            ) : null}
           </ul>
         ) : null}
         {/* Always present, so a screen reader announces the message when it appears. */}

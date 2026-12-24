@@ -16,7 +16,8 @@ const SIZES = [
 ];
 const LOCALES = { en, vi };
 const LIVE_ISLANDS = ['language', 'math'] as const;
-const ISLAND_COUNT = 5;
+/** Five islands and the raft of the Art corner, which comes last. */
+const PLACE_COUNT = 6;
 const MY_PATH = {
   title: 'Weekend',
   lessonIds: ['math-count-01', 'lang-letters-01', 'math-count-02'],
@@ -63,11 +64,12 @@ for (const [language, texts] of Object.entries(LOCALES)) {
       test('every island can be reached by keyboard', async ({ page }) => {
         const islands = await openMap(page);
         await page.getByRole('button', { name: texts.map.stickers }).focus();
-        for (let index = 0; index < ISLAND_COUNT; index++) {
+        for (let index = 0; index < PLACE_COUNT; index++) {
           await page.keyboard.press('Tab');
           await expect(islands.nth(index)).toBeFocused();
           await expect(islands.nth(index)).toBeInViewport({ ratio: 0.95 });
         }
+        await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Enter');
         await expect(page.getByRole('status')).toHaveText(texts.map.soonMessage);
 
@@ -114,7 +116,7 @@ for (const [language, texts] of Object.entries(LOCALES)) {
         language,
       );
       await openForChild(page, { path: MY_PATH });
-      const places = await openMap(page, ISLAND_COUNT + 1);
+      const places = await openMap(page, PLACE_COUNT + 1);
       await expectRoomForFingers(places);
       await expectBarVisible(page, texts.island.play);
       await expectNoSidewaysScroll(page);
@@ -141,7 +143,7 @@ for (const [language, texts] of Object.entries(LOCALES)) {
   }
 }
 
-async function openMap(page: Page, placeCount = ISLAND_COUNT): Promise<Locator> {
+async function openMap(page: Page, placeCount = PLACE_COUNT): Promise<Locator> {
   await page.goto('/map');
   const islands = page.getByRole('main').getByRole('listitem').getByRole('button');
   await expect(islands).toHaveCount(placeCount);
