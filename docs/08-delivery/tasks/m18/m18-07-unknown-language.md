@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-07 An unknown language no longer breaks a file"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -54,3 +54,5 @@ The only change in behavior in M18. An app that was not updated for a while, com
 `pnpm test` · `pnpm --filter kids build`, `size` ≤ 137 KB. `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24 by the main agent. All listed tests written and passing. An island that is live but has no level in the file itself is still refused: only an island emptied by leaving out unknown levels becomes "coming soon".

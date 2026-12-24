@@ -32,4 +32,8 @@ describe('ChildForm language', () => {
   it('keeps the language of an existing child', () => {
     expect(languageField(MIMI)).toHaveValue('vi');
   });
+
+  it('falls back to English for a language this app does not know', () => {
+    expect(languageField({ ...MIMI, uiLocale: 'fr' })).toHaveValue('en');
+  });
 });

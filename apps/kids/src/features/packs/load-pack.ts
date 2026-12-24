@@ -1,5 +1,7 @@
 import {
   type Catalog,
+  keepKnownFiles,
+  keepKnownLevels,
   type LessonPack,
   type PackFile,
   type PackManifest,
@@ -39,7 +41,7 @@ export async function loadJson(url: string, strategy: FetchStrategy): Promise<un
 export async function loadCatalog(): Promise<Catalog> {
   const url = catalogUrl();
   const value = await loadJson(url, 'network-first');
-  const result = validateCatalog(value);
+  const result = validateCatalog(keepKnownLevels(value));
   if (!result.ok) throw new PackLoadError(result.errors.join('; '), url);
   return result.value;
 }
@@ -56,7 +58,7 @@ export async function loadLessonPack(ref: PackRef): Promise<LessonPack> {
 export async function loadManifest(ref: PackRef): Promise<PackManifest> {
   const url = packFileUrl(ref, 'manifest.json');
   const value = await loadJson(url, 'cache-first');
-  const result = validateManifest(value);
+  const result = validateManifest(keepKnownFiles(value));
   if (!result.ok) throw new PackLoadError(result.errors.join('; '), url);
   if (result.value.lessonId !== ref.lessonId) throw new PackLoadError('lesson id mismatch', url);
   if (result.value.version !== ref.version) throw new PackLoadError('version mismatch', url);

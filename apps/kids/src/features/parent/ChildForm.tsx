@@ -1,4 +1,4 @@
-import { type Language, LANGUAGES } from '@dreamylearn/language';
+import { type Language, LANGUAGES, toLanguage } from '@dreamylearn/language';
 import { Button, ChoiceTile } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,9 +25,7 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
     (child?.avatarId as AvatarId | undefined) ?? AVATAR_IDS[0],
   );
   const [birthYear, setBirthYear] = useState(child?.birthYear ?? years[years.length - 1]);
-  const [uiLocale, setUiLocale] = useState<Language>(
-    (child?.uiLocale as Language | undefined) ?? 'en',
-  );
+  const [uiLocale, setUiLocale] = useState<Language>(toLanguage(child?.uiLocale));
   const [errorKey, setErrorKey] = useState<string>();
   const [saving, setSaving] = useState(false);
 
