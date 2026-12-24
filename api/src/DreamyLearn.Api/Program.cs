@@ -94,6 +94,7 @@ builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(
 builder.Services.AddScoped<PackBuilder>();
 builder.Services.AddScoped<CatalogPublisher>();
 builder.Services.AddScoped<LessonPublicationService>();
+builder.Services.AddScoped<LessonDraftService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
