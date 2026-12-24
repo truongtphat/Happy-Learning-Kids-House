@@ -39,6 +39,8 @@ export function useDrag({ locked, onPlace }: DragOptions) {
     const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
     if (distance > DRAG_THRESHOLD_PX) {
       suppressClick.current = true;
+      // The click of this drag comes at once, or not at all; a later one is meant.
+      setTimeout(() => (suppressClick.current = false));
       setHeldId(null);
       const targetId = targetIdAtPoint(event.clientX, event.clientY);
       if (targetId !== undefined && !locked) onPlace(itemId, targetId);
@@ -48,7 +50,8 @@ export function useDrag({ locked, onPlace }: DragOptions) {
 
   function dragStyle(itemId: string): CSSProperties | undefined {
     if (drag?.itemId !== itemId) return undefined;
-    return { transform: `translate(${drag.dx}px, ${drag.dy}px)` };
+    // Without pointer events, or the dragged item itself would be found under the pointer.
+    return { transform: `translate(${drag.dx}px, ${drag.dy}px)`, pointerEvents: 'none' };
   }
 
   return {
