@@ -22,6 +22,18 @@ describe('MediaLibraryScreen', () => {
     vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role: 'reviewer' });
   });
 
+  it('offers the languages in order', async () => {
+    vi.mocked(listMedia).mockResolvedValue({ ok: true, data: [] });
+    render(<MediaLibraryScreen />);
+    await screen.findByText('No media yet.');
+    const field = screen.getByLabelText<HTMLSelectElement>('Language');
+    expect(Array.from(field.options, (option) => option.text)).toEqual([
+      'All',
+      'English',
+      'Vietnamese',
+    ]);
+  });
+
   it('asks for the kind filter when the selection changes', async () => {
     vi.mocked(listMedia).mockResolvedValue({ ok: true, data: [] });
     render(<MediaLibraryScreen />);

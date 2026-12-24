@@ -79,6 +79,14 @@ describe('UploadForm', () => {
     expect(onUploaded).toHaveBeenCalledTimes(1);
   });
 
+  it('offers the languages in order', async () => {
+    render(<UploadForm onUploaded={vi.fn()} />);
+    const sound = new File(['c'], 'hello.mp3', { type: 'audio/mpeg' });
+    await userEvent.upload(screen.getByLabelText('Choose files'), sound);
+    const field = screen.getByLabelText<HTMLSelectElement>('Language');
+    expect(Array.from(field.options, (option) => option.text)).toEqual(['English', 'Vietnamese']);
+  });
+
   it('accepts dropped files and refuses other types at once', () => {
     render(<UploadForm onUploaded={vi.fn()} />);
 

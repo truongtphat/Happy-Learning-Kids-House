@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-01 Tests for today's language behavior"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -45,3 +45,6 @@ Look first whether a listed case already exists, and skip it if so. If a test sh
 All new tests pass on the unchanged code: `pnpm test`, `dotnet test api/DreamyLearn.slnx`. `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+Done 2026-12-24 by the main agent. All listed cases written; none existed before except the refusal of `fr` for accounts and children. No production code changed. Web suites and 470 API tests pass; lint, format and types are clean.
+
+**Seen, not changed:** `<html lang>` is only set when the language is switched, not when the app starts in a saved Vietnamese. A screen reader may then read Vietnamese with an English voice.

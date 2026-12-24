@@ -27,6 +27,12 @@ describe('VoiceForm', () => {
     vi.mocked(updateVoice).mockReset();
   });
 
+  it('offers the languages in order', () => {
+    renderForm();
+    const field = screen.getByLabelText<HTMLSelectElement>('Language');
+    expect(Array.from(field.options, (option) => option.text)).toEqual(['English', 'Vietnamese']);
+  });
+
   it('requires a provider voice id for a text-to-speech voice and does not call the API', async () => {
     vi.mocked(createVoice).mockResolvedValue(SAVED);
     renderForm();
