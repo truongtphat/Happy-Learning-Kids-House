@@ -1,0 +1,639 @@
+{
+  "good": [
+    {
+      "name": "four pictures",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": {
+              "en": "cat",
+              "vi": "mèo"
+            },
+            "group": "g1",
+            "symbol": "🐱"
+          },
+          {
+            "id": "i2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "group": "g2",
+            "symbol": "🍞"
+          },
+          {
+            "id": "i3",
+            "label": {
+              "en": "egg",
+              "vi": "trứng"
+            },
+            "group": "g2",
+            "symbol": "🥚"
+          },
+          {
+            "id": "i4",
+            "label": {
+              "en": "bird",
+              "vi": "chim"
+            },
+            "group": "g1",
+            "symbol": "🐦"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "four numbers",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Less than 50",
+              "vi": "Bé hơn 50"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "More than 50",
+              "vi": "Lớn hơn 50"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": "23",
+            "group": "g1"
+          },
+          {
+            "id": "i2",
+            "label": "71",
+            "group": "g2"
+          },
+          {
+            "id": "i3",
+            "label": "48",
+            "group": "g1"
+          },
+          {
+            "id": "i4",
+            "label": "90",
+            "group": "g2"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "eight numbers",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Less than 10",
+              "vi": "Bé hơn 10"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "More than 10",
+              "vi": "Lớn hơn 10"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": "3",
+            "group": "g1"
+          },
+          {
+            "id": "i2",
+            "label": "14",
+            "group": "g2"
+          },
+          {
+            "id": "i3",
+            "label": "7",
+            "group": "g1"
+          },
+          {
+            "id": "i4",
+            "label": "19",
+            "group": "g2"
+          },
+          {
+            "id": "i5",
+            "label": "5",
+            "group": "g1"
+          },
+          {
+            "id": "i6",
+            "label": "12",
+            "group": "g2"
+          },
+          {
+            "id": "i7",
+            "label": "9",
+            "group": "g1"
+          },
+          {
+            "id": "i8",
+            "label": "16",
+            "group": "g2"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "three groups",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          },
+          {
+            "id": "g3",
+            "label": {
+              "en": "Things that go",
+              "vi": "Xe cộ"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": {
+              "en": "cat",
+              "vi": "mèo"
+            },
+            "group": "g1",
+            "symbol": "🐱"
+          },
+          {
+            "id": "i2",
+            "label": {
+              "en": "bus",
+              "vi": "xe buýt"
+            },
+            "group": "g3",
+            "symbol": "🚌"
+          },
+          {
+            "id": "i3",
+            "label": {
+              "en": "egg",
+              "vi": "trứng"
+            },
+            "group": "g2",
+            "symbol": "🥚"
+          },
+          {
+            "id": "i4",
+            "label": {
+              "en": "bird",
+              "vi": "chim"
+            },
+            "group": "g1",
+            "symbol": "🐦"
+          },
+          {
+            "id": "i5",
+            "label": {
+              "en": "car",
+              "vi": "ô tô"
+            },
+            "group": "g3",
+            "symbol": "🚗"
+          },
+          {
+            "id": "i6",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "group": "g2",
+            "symbol": "🍞"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "an empty group",
+      "path": "groups",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          },
+          {
+            "id": "g3",
+            "label": {
+              "en": "Toys",
+              "vi": "Đồ chơi"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": {
+              "en": "cat",
+              "vi": "mèo"
+            },
+            "group": "g1",
+            "symbol": "🐱"
+          },
+          {
+            "id": "i2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "group": "g2",
+            "symbol": "🍞"
+          },
+          {
+            "id": "i3",
+            "label": {
+              "en": "egg",
+              "vi": "trứng"
+            },
+            "group": "g2",
+            "symbol": "🥚"
+          },
+          {
+            "id": "i4",
+            "label": {
+              "en": "bird",
+              "vi": "chim"
+            },
+            "group": "g1",
+            "symbol": "🐦"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a group nobody knows",
+      "path": "items.3.group",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": {
+              "en": "cat",
+              "vi": "mèo"
+            },
+            "group": "g1",
+            "symbol": "🐱"
+          },
+          {
+            "id": "i2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "group": "g2",
+            "symbol": "🍞"
+          },
+          {
+            "id": "i3",
+            "label": {
+              "en": "egg",
+              "vi": "trứng"
+            },
+            "group": "g2",
+            "symbol": "🥚"
+          },
+          {
+            "id": "i4",
+            "label": {
+              "en": "bird",
+              "vi": "chim"
+            },
+            "group": "g9",
+            "symbol": "🐦"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "nine things",
+      "path": "items",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": "3",
+            "group": "g1"
+          },
+          {
+            "id": "i2",
+            "label": "14",
+            "group": "g2"
+          },
+          {
+            "id": "i3",
+            "label": "7",
+            "group": "g1"
+          },
+          {
+            "id": "i4",
+            "label": "19",
+            "group": "g2"
+          },
+          {
+            "id": "i5",
+            "label": "5",
+            "group": "g1"
+          },
+          {
+            "id": "i6",
+            "label": "12",
+            "group": "g2"
+          },
+          {
+            "id": "i7",
+            "label": "9",
+            "group": "g1"
+          },
+          {
+            "id": "i8",
+            "label": "16",
+            "group": "g2"
+          },
+          {
+            "id": "i9",
+            "label": "8",
+            "group": "g1"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same item id twice",
+      "path": "items.1.id",
+      "activity": {
+        "id": "a1",
+        "type": "sort-groups",
+        "prompt": {
+          "en": "Put each one in its group.",
+          "vi": "Xếp vào đúng nhóm."
+        },
+        "groups": [
+          {
+            "id": "g1",
+            "label": {
+              "en": "Animals",
+              "vi": "Con vật"
+            }
+          },
+          {
+            "id": "g2",
+            "label": {
+              "en": "Food",
+              "vi": "Đồ ăn"
+            }
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": {
+              "en": "cat",
+              "vi": "mèo"
+            },
+            "group": "g1",
+            "symbol": "🐱"
+          },
+          {
+            "id": "i1",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "group": "g2",
+            "symbol": "🍞"
+          },
+          {
+            "id": "i3",
+            "label": {
+              "en": "egg",
+              "vi": "trứng"
+            },
+            "group": "g2",
+            "symbol": "🥚"
+          },
+          {
+            "id": "i4",
+            "label": {
+              "en": "bird",
+              "vi": "chim"
+            },
+            "group": "g1",
+            "symbol": "🐦"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

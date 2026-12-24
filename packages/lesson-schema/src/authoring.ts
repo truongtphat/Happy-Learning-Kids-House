@@ -5,6 +5,7 @@ import { dragMatchAuthoring } from './activities/drag-match/authoring';
 import { listenAndPickAuthoring } from './activities/listen-and-pick/authoring';
 import { multiChoiceAuthoring } from './activities/multi-choice/authoring';
 import { sequenceAuthoring } from './activities/sequence/authoring';
+import { sortGroupsAuthoring } from './activities/sort-groups/authoring';
 import { tapChoiceAuthoring } from './activities/tap-choice/authoring';
 
 export {
@@ -22,6 +23,7 @@ export const ACTIVITY_AUTHORING: { [T in ActivityType]: ActivityAuthoring<Activi
   'count-objects': countObjectsAuthoring,
   sequence: sequenceAuthoring,
   'multi-choice': multiChoiceAuthoring,
+  'sort-groups': sortGroupsAuthoring,
 };
 
 /** Only for activities of this type: the type of the result cannot say so. */

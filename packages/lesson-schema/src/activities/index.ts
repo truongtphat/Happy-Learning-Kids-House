@@ -5,6 +5,7 @@ import { dragMatchFormat } from './drag-match';
 import { listenAndPickFormat } from './listen-and-pick';
 import { multiChoiceFormat } from './multi-choice';
 import { sequenceFormat } from './sequence';
+import { sortGroupsFormat } from './sort-groups';
 import { tapChoiceFormat } from './tap-choice';
 
 /** The one list of question formats. Every other list is a `Record<ActivityType, …>`. */
@@ -15,6 +16,7 @@ export const ACTIVITY_FORMATS = [
   countObjectsFormat,
   sequenceFormat,
   multiChoiceFormat,
+  sortGroupsFormat,
 ] as const;
 
 export type Activity = z.infer<(typeof ACTIVITY_FORMATS)[number]['schema']>;

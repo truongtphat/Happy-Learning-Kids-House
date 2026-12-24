@@ -149,7 +149,8 @@
       "drag-match": "Nối cặp",
       "count-objects": "Đếm vật",
       "sequence": "Sắp xếp theo thứ tự",
-      "multi-choice": "Chọn nhiều"
+      "multi-choice": "Chọn nhiều",
+      "sort-groups": "Xếp nhóm"
     },
     "choice": {
       "choiceNumber": "Lựa chọn {{number}}",
@@ -222,7 +223,8 @@
       "missingCount": "Các đáp án phải có số {{count}}",
       "oneCorrect": "Hãy chọn một đáp án đúng",
       "twoCorrect": "Hãy chọn ít nhất hai đáp án đúng",
-      "oneWrong": "Hãy để lại ít nhất một đáp án sai"
+      "oneWrong": "Hãy để lại ít nhất một đáp án sai",
+      "emptyGroup": "Mỗi nhóm cần ít nhất một mục"
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",
@@ -239,6 +241,19 @@
       "publishText": "Các bé sẽ nhận bài khi thiết bị có mạng lần tới.",
       "noteTitle": "Tác giả cần sửa gì?",
       "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định."
+    },
+    "groups": {
+      "heading": "Nhóm và mục",
+      "groupLabel": "Tên nhóm {{number}}",
+      "addGroup": "Thêm nhóm",
+      "removeGroup": "Xóa nhóm {{number}}",
+      "itemNumber": "Mục {{number}}",
+      "itemLabel": "Nội dung mục {{number}}",
+      "belongsTo": "Mục {{number}} thuộc nhóm",
+      "groupNumber": "Nhóm {{number}}",
+      "addItem": "Thêm mục",
+      "removeItem": "Xóa mục {{number}}",
+      "limitHelp": "Dùng 2 hoặc 3 nhóm và từ 3 đến 8 mục. Không để nhóm nào trống."
     }
   },
   "voices": {

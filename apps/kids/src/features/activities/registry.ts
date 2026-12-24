@@ -6,6 +6,7 @@ import { dragMatchTemplate } from './drag-match';
 import { listenAndPickTemplate } from './listen-and-pick';
 import { multiChoiceTemplate } from './multi-choice';
 import { sequenceTemplate } from './sequence';
+import { sortGroupsTemplate } from './sort-groups';
 import { tapChoiceTemplate } from './tap-choice';
 
 export const ACTIVITY_TEMPLATES: Record<ActivityType, RegisteredTemplate> = {
@@ -15,6 +16,7 @@ export const ACTIVITY_TEMPLATES: Record<ActivityType, RegisteredTemplate> = {
   'count-objects': countObjectsTemplate,
   sequence: sequenceTemplate,
   'multi-choice': multiChoiceTemplate,
+  'sort-groups': sortGroupsTemplate,
 };
 
 export function getTemplate(type: string): RegisteredTemplate | undefined {

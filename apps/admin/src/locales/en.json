@@ -149,7 +149,8 @@
       "drag-match": "Match the pairs",
       "count-objects": "Count the objects",
       "sequence": "Put in order",
-      "multi-choice": "Multiple choice"
+      "multi-choice": "Multiple choice",
+      "sort-groups": "Sort into groups"
     },
     "choice": {
       "choiceNumber": "Choice {{number}}",
@@ -222,7 +223,8 @@
       "missingCount": "The answers must include {{count}}",
       "oneCorrect": "Pick one correct answer",
       "twoCorrect": "Pick at least two correct answers",
-      "oneWrong": "Leave at least one wrong answer"
+      "oneWrong": "Leave at least one wrong answer",
+      "emptyGroup": "Every group needs at least one item"
     },
     "sections": {
       "feedback": "Hint and feedback",
@@ -239,6 +241,19 @@
       "publishText": "Children get it the next time their device is online.",
       "noteTitle": "What should the author change?",
       "intro": "You are reviewing. Play it on the right, then decide."
+    },
+    "groups": {
+      "heading": "Groups and items",
+      "groupLabel": "Group {{number}} name",
+      "addGroup": "Add group",
+      "removeGroup": "Remove group {{number}}",
+      "itemNumber": "Item {{number}}",
+      "itemLabel": "Item {{number}} text",
+      "belongsTo": "Item {{number}} belongs to",
+      "groupNumber": "Group {{number}}",
+      "addItem": "Add item",
+      "removeItem": "Remove item {{number}}",
+      "limitHelp": "Use 2 or 3 groups and 3 to 8 items. No group stays empty."
     }
   },
   "voices": {

@@ -40,6 +40,16 @@ export {
   sequenceItemSchema,
   sequenceSchema,
 } from './activities/sequence/schema';
+export { sortGroupsFormat } from './activities/sort-groups';
+export type { SortGroupsAnswer } from './activities/sort-groups/answer';
+export {
+  type SortGroup,
+  type SortGroupsActivity,
+  sortGroupSchema,
+  sortGroupsSchema,
+  type SortItem,
+  sortItemSchema,
+} from './activities/sort-groups/schema';
 export { tapChoiceFormat } from './activities/tap-choice';
 export { type TapChoiceActivity, tapChoiceSchema } from './activities/tap-choice/schema';
 export { type AudioSlot, audioSlotSchema } from './audio';

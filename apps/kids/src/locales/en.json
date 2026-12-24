@@ -79,6 +79,7 @@
     "caption": "You hear: {{text}}",
     "dragHelp": "Drag or tap a picture, then tap where it goes.",
     "placedOn": "{{item}}, on {{target}}",
+    "inGroup": "{{item}}, in {{group}}",
     "sequenceHelp": "Tap the pictures in order.",
     "slot": "Place {{number}}",
     "emptySlot": "Empty",

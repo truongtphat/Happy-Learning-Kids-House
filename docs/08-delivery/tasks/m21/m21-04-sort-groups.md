@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-04 Sorting into groups"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -55,3 +55,15 @@ Definition (M21-01), view in `apps/kids/src/features/activities/`, form in `apps
 [Lesson format](../../../03-content/lesson-pack-format.md): fields and rule. Texts of the format in both languages.
 
 ## Report
+Done 2026-12-24. As in the prototype. A tap anywhere in a group puts the held item there, also on an item already in it. The retry mark is smaller on these low tiles, because the normal one covered the end of a word. `e2e/drag.spec.ts` drags with a real mouse and finger, on phone, iPad and computer; the helpers for example lessons moved to `e2e/example-lesson.ts`. First download 137.05 KB.
+
+New texts, not in the plan, for the user to read (the other new Studio labels are under `editor.groups` in the text files):
+
+| Where | English | Tiếng Việt |
+|---|---|---|
+| Screen reader, item in a group | {{item}}, in {{group}} | {{item}}, trong nhóm {{group}} |
+| Studio, help | Use 2 or 3 groups and 3 to 8 items. No group stays empty. | Dùng 2 hoặc 3 nhóm và từ 3 đến 8 mục. Không để nhóm nào trống. |
+| Studio, check | Every group needs at least one item | Mỗi nhóm cần ít nhất một mục |
+| Studio, item | Item {{number}} belongs to | Mục {{number}} thuộc nhóm |
+
+Browser tests ran in the installed Edge, not in Playwright's Chromium. The API tests that need Docker were not run; they are in the gate.

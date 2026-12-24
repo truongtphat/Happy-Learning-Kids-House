@@ -5,6 +5,7 @@ import { CountObjectsForm } from './forms/choice/CountObjectsForm';
 import { ListenAndPickForm } from './forms/choice/ListenAndPickForm';
 import { MultiChoiceForm } from './forms/choice/MultiChoiceForm';
 import { TapChoiceForm } from './forms/choice/TapChoiceForm';
+import { SortGroupsForm } from './forms/groups/SortGroupsForm';
 import { DragMatchForm } from './forms/pairs/DragMatchForm';
 import { SequenceForm } from './forms/pairs/SequenceForm';
 
@@ -19,6 +20,7 @@ export interface ActivityFormProps {
 export const activityForms: Record<ActivityType, ComponentType<ActivityFormProps>> = {
   'tap-choice': TapChoiceForm as ComponentType<ActivityFormProps>,
   'multi-choice': MultiChoiceForm as ComponentType<ActivityFormProps>,
+  'sort-groups': SortGroupsForm as ComponentType<ActivityFormProps>,
   'listen-and-pick': ListenAndPickForm as ComponentType<ActivityFormProps>,
   'count-objects': CountObjectsForm as ComponentType<ActivityFormProps>,
   'drag-match': DragMatchForm as ComponentType<ActivityFormProps>,

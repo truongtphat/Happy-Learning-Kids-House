@@ -37,11 +37,14 @@ const TEXT_LABELS: Record<TextName, string> = {
   'pair-item': 'editor.pairs.itemLabel',
   'pair-target': 'editor.pairs.targetLabel',
   'sequence-item': 'editor.sequence.position',
+  group: 'editor.groups.groupLabel',
+  'group-item': 'editor.groups.itemNumber',
 };
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have exactly one correct choice': 'editor.checks.oneCorrect',
   'must have at least two correct choices': 'editor.checks.twoCorrect',
+  'must not have an empty group': 'editor.checks.emptyGroup',
   'must have at least one wrong choice': 'editor.checks.oneWrong',
 };
 const COUNT_MISSING = 'choices must include the count';

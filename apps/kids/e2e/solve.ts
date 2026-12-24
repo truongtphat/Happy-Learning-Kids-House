@@ -65,6 +65,15 @@ const SOLVERS: Solvers = {
     for (const { label, correct } of choices)
       if (correct) await exactButton(page, labelText(label, language)).click();
   },
+  'sort-groups': async (page, { items }) => {
+    for (const { id, group } of items) {
+      await page.locator(`[data-item-id="${id}"]`).click();
+      await page
+        .locator(`[data-target-id="${group}"] > button`)
+        .first()
+        .click({ position: { x: 12, y: 12 } });
+    }
+  },
   'drag-match': async (page, { pairs }) => {
     for (const { id } of pairs) {
       await page.locator(`[data-item-id="${id}"]`).click();

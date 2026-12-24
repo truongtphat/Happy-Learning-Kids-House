@@ -66,6 +66,7 @@ A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `p
 4. **count-objects**: count items and pick or enter the number
 5. **sequence**: put 3–5 items in order (letters, numbers, story steps)
 6. **multi-choice**: a question with several right answers ("Tap all the fruits.")
+7. **sort-groups**: put things into 2 or 3 named groups (animals and food)
 
 New content means new data, not new code. Add a template only when a lesson truly needs one.
 
@@ -82,6 +83,7 @@ An **item** (a choice, a drag item or target, a sequence item, the counted objec
 | `count-objects` | `object` (item), `count` (1–10), `choices` (2–4 numbers, including `count`) | `count` is picked |
 | `sequence` | `items` (3–5, in the right order; the player shuffles them) | the items are placed in the listed order |
 | `multi-choice` | `choices` (3–6; at least 2 `correct`, at least 1 not) | every `correct` choice is picked and no other. After a wrong try the wrong ones are marked, or the app says how many are missing |
+| `sort-groups` | `groups` (2–3 of `{ id, label }`), `items` (3–8, each with the id of its `group`; no group stays empty) | every item is in its group. After a wrong try only the wrong ones are marked |
 
 ## Pack manifest and catalog
 - `packs/{lessonId}/v{n}/manifest.json`: `{ schemaVersion, lessonId, version, files: [{ path, bytes, kind: lesson|image|audio, lang?, voiceId? }] }`. Paths are flat file names (no folders, no `..`); audio files name their `lang` and `voiceId`, so the player downloads only its variants.

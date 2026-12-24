@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
+import { openLessonWith, readExamples } from './example-lesson';
 import { openForChild } from './open-child';
 import { readSeedLesson, solveActivity } from './solve';
 
@@ -55,4 +56,31 @@ test('matching: a picture can be dragged to its place', async ({ page, hasTouch 
   }
   await page.getByRole('button', { name: 'Check', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
+});
+
+test.describe('sorting into groups', () => {
+  // The service worker would fetch the lesson itself, past the changed one.
+  test.use({ serviceWorkers: 'block' });
+
+  test('an item can be dragged into a group, and on to another one', async ({ page, hasTouch }) => {
+    const activity = readExamples('sort-groups')[0]!;
+    if (activity.type !== 'sort-groups') throw new Error('the example has another format');
+    await openLessonWith(page, [activity], 'en');
+
+    const drag = hasTouch ? dragWithFinger : dragWithMouse;
+    const itemIn = (itemId: string, groupId: string) =>
+      page.locator(`[data-target-id="${groupId}"] [data-item-id="${itemId}"]`);
+    const dragTo = async (itemId: string, groupId: string) => {
+      const group = page.locator(`[data-target-id="${groupId}"]`);
+      await drag(page, page.locator(`[data-item-id="${itemId}"]`), group);
+      await expect(itemIn(itemId, groupId)).toBeVisible();
+    };
+    const [first] = activity.items;
+    const otherGroup = activity.groups.find(({ id }) => id !== first!.group)!;
+    await dragTo(first!.id, otherGroup.id);
+    for (const { id, group } of activity.items) await dragTo(id, group);
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
+    // Only a right answer locks the items.
+    await expect(page.locator(`[data-item-id="${first!.id}"]`)).toBeDisabled();
+  });
 });

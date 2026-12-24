@@ -5,7 +5,14 @@ import type { Choice } from './choice';
 
 /** Which part of a question a text belongs to; the Studio has a label for each. */
 export type TextName =
-  'choice' | 'target-caption' | 'counted-object' | 'pair-item' | 'pair-target' | 'sequence-item';
+  | 'choice'
+  | 'target-caption'
+  | 'counted-object'
+  | 'pair-item'
+  | 'pair-target'
+  | 'sequence-item'
+  | 'group'
+  | 'group-item';
 
 export type TextField = {
   /** Its place in the activity, for example `choices.0.label`. */
