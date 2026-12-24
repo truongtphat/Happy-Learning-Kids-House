@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-06 Guards against new fixed pairs"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -44,3 +44,5 @@ Not checked: `packages/language`, tests, `testing/` folders, `e2e/`, text files 
 - `pnpm test` · `dotnet test api/DreamyLearn.slnx` · docs check. `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24 by the main agent. The lint rule refuses all four wrong lines tried (list, type, both directions of comparing) and no existing line needs an exception. `i18n_check.py` prints the same as before and finds a key that is missing in Vietnamese. `NoFixedLanguageTests` passes.

@@ -66,6 +66,8 @@ Features import each other only through their `index.ts` (frontend) or public se
 - **Composition over configuration:** prefer `children` and small composable parts over components with many boolean flags.
 - **Activity templates** share one contract (`ActivityProps<TActivity>`), so the lesson player can render any template the same way.
 - **No user-facing strings in code:** use i18n keys.
+- **Languages live in one place:** `packages/language` (list, `Language`, `localize()`, `useLanguage()`), in the API `Features/Languages`. Everything else loops over the list.
+- **Refused by checks:** comparing with `'en'`/`'vi'`, listing languages, or a type of them (ESLint), and `"vi"` elsewhere in the API (`NoFixedLanguageTests`). Naming one language as a rule about content is fine: "Language Island teaches English".
 - **Styling:** Tailwind classes plus design tokens. No hard-coded colors.
 - **State:** local state first; a small store with `useSyncExternalStore` when several screens share it. No state library so far ([why](../04-architecture/tech-stack.md#decided-not-in-use)).
 

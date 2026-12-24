@@ -38,6 +38,25 @@ export default tseslint.config(
       'no-console': 'warn',
     },
   },
+  // Which languages exist is known in one place, so adding one never needs a search.
+  {
+    files: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}', 'content/src/**/*.ts'],
+    ignores: ['packages/language/**', '**/*.test.{ts,tsx}', '**/testing/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          'BinaryExpression[operator=/^[!=]==?$/] > Literal[value=/^(en|vi)$/]',
+          'ArrayExpression > Literal[value="vi"]',
+          'TSUnionType > TSLiteralType > Literal[value="vi"]',
+        ].map((selector) => ({
+          selector,
+          message:
+            'Use LANGUAGES, Language, useLanguage() or otherLanguage() of @dreamylearn/language.',
+        })),
+      ],
+    },
+  },
   // Command-line scripts report through the console.
   { files: ['**/scripts/**'], rules: { 'no-console': 'off' } },
 );

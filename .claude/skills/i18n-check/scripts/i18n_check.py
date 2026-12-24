@@ -1,4 +1,4 @@
-"""Compare EN/VI locale keys and list keys an app never references (kids and Studio). Prints only problems."""
+"""Compare the locale keys of every language with English and list keys an app never references (kids and Studio). Prints only problems."""
 import json, re, sys
 from pathlib import Path
 
@@ -23,8 +23,13 @@ def keys(app, lang):
 
 def check(name):
     app = ROOT / "apps" / name
-    en, vi = keys(app, "en"), keys(app, "vi")
-    problems = [f"missing in vi: {k}" for k in sorted(en - vi)] + [f"missing in en: {k}" for k in sorted(vi - en)]
+    languages = sorted(path.stem for path in (app / "src" / "locales").glob("*.json"))
+    en = keys(app, "en")
+    problems = []
+    for language in languages:
+        other = keys(app, language)
+        problems += [f"missing in {language}: {k}" for k in sorted(en - other)]
+        problems += [f"missing in en: {k} (is in {language})" for k in sorted(other - en)]
     source = "\n".join(
         p.read_text(encoding="utf-8")
         for p in (app / "src").rglob("*")
@@ -40,7 +45,7 @@ def check(name):
     if problems:
         print("\n".join(f"{name}: {problem}" for problem in problems))
         return 1
-    print(f"{name} OK: {len(en)} keys, EN and VI match, all referenced")
+    print(f"{name} OK: {len(en)} keys, {' and '.join(languages).upper().replace(' AND ', ' and ')} match, all referenced")
     return 0
 
 

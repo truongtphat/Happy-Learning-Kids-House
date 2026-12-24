@@ -11,7 +11,7 @@ related:
 # Bilingual model (EN + VI)
 
 - **English is the default.** The language is set per child profile and the parent can switch it.
-- **UI strings:** i18next resource files `en.json` / `vi.json`. No hard-coded user-facing text anywhere.
+- **UI strings:** i18next resource files `en.json` / `vi.json`. No hard-coded user-facing text anywhere. The list of languages is in one place ([rule](../07-engineering/coding-standards.md#3-frontend-react--typescript)).
 - **Lesson text:** every human-facing string is `{ "en": "...", "vi": "..." }` (see [lesson pack format](lesson-pack-format.md)).
 - **Language Island** teaches **English**. Its lessons are in English, questions included ([rule](#questions-and-answers)).
 - **Tiếng Việt** is the second path on Language Island. Its levels and lessons carry `contentLanguage: "vi"`: they are in Vietnamese, questions included. Levels with the same `contentLanguage` form one path with its own next lesson.
