@@ -10,7 +10,7 @@ const activity = multiChoiceAuthoring.sample;
 describe('the answer of multiple choice', () => {
   it('is right with all right ones, in any order', () => {
     expect(isCorrect(activity, ['c5', 'c1', 'c3'], 'en')).toBe(true);
-    expect(retryHelp?.(activity, ['c5', 'c1', 'c3'])).toBeUndefined();
+    expect(retryHelp?.(activity, ['c5', 'c1', 'c3'], 'en')).toBeUndefined();
   });
 
   it.each([
@@ -22,7 +22,7 @@ describe('the answer of multiple choice', () => {
     ['one wrong and some missing', ['c1', 'c2'], { kind: 'look-again' }],
   ] as const)('is wrong with %s, and says what may help', (_name, answer, help) => {
     expect(isCorrect(activity, [...answer], 'en')).toBe(false);
-    expect(retryHelp?.(activity, [...answer])).toEqual(help);
+    expect(retryHelp?.(activity, [...answer], 'en')).toEqual(help);
   });
 
   it('can be checked from one chosen tile on', () => {

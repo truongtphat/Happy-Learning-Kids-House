@@ -16,6 +16,8 @@ export type ActivityViewProps<TActivity extends Activity, TAnswer> = {
   activity: TActivity;
   answer: TAnswer;
   onAnswerChange: (answer: TAnswer) => void;
+  /** Does the same as the Check button, for Enter in a field. */
+  onSubmit?: () => void;
   result: CheckResult;
   /** Language of the question and its answers: the one the lesson teaches, else the child's. */
   contentLanguage: Language;

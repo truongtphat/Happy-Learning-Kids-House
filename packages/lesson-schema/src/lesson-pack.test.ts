@@ -37,6 +37,21 @@ describe('validateLessonPack', () => {
     expect(result.errors.some((error) => error.includes('exactly one correct choice'))).toBe(true);
   });
 
+  it('rejects a lesson of only own words, which could not earn a star', () => {
+    const ownWords = {
+      ...SAMPLE_ACTIVITIES['short-answer'],
+      accepted: undefined,
+      sample: { en: 'I like to swim.' },
+    };
+    const only = validateLessonPack(buildLessonPack({ activities: [ownWords] }));
+    expect(only).toEqual({
+      ok: false,
+      errors: ['activities: must have a question with a right answer'],
+    });
+    const mixed = [ownWords, SAMPLE_ACTIVITIES['tap-choice']];
+    expect(validateLessonPack(buildLessonPack({ activities: mixed })).ok).toBe(true);
+  });
+
   it('rejects duplicate activity ids', () => {
     const base = buildLessonPack();
     const activity = base.activities[0];

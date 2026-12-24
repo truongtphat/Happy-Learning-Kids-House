@@ -54,6 +54,8 @@
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Kiểm tra",
+    "done": "Xong",
+    "thankYou": "Cảm ơn con đã kể nhé!",
     "next": "Tiếp theo",
     "correct": "Đúng rồi",
     "tryAgain": "Thử lại",
@@ -62,7 +64,8 @@
     "help": {
       "missing_one": "Còn {{count}} cái nữa!",
       "missing_other": "Còn {{count}} cái nữa!",
-      "look-again": "Con xem lại cái được đánh dấu nhé."
+      "look-again": "Con xem lại cái được đánh dấu nhé.",
+      "marks": "Gần đúng rồi! Con xem lại dấu nhé."
     },
     "progress": "{{current}} trên {{total}}",
     "loading": "Đang chuẩn bị bài học…",
@@ -84,6 +87,8 @@
     "slot": "Vị trí {{number}}",
     "emptySlot": "Trống",
     "takeBack": "Lấy lại {{item}}",
+    "yourAnswer": "Câu trả lời của con",
+    "oneAnswer": "Đây là một câu trả lời. Câu của con có thể khác.",
     "emptyBlank": "Chỗ trống",
     "delete": "Xóa"
   },

@@ -13,7 +13,7 @@ export type SessionState = {
 export type SessionAction =
   | { type: 'answer'; answer: unknown }
   | { type: 'check'; correct: boolean }
-  | { type: 'next' }
+  | { type: 'next'; unscored?: boolean } // unscored: own words, without right or wrong
   | { type: 'skip' }; // an activity type this build can't show: move on without scoring it
 
 export function createSession(
@@ -63,7 +63,11 @@ export function createSession(
         };
       case 'next':
         return state.result === 'correct'
-          ? advance(state, { activityId: activity.id, attempts: state.attempts })
+          ? advance(state, {
+              activityId: activity.id,
+              attempts: state.attempts,
+              ...(action.unscored ? { skipped: true } : {}),
+            })
           : state;
       case 'skip':
         return advance(state, { activityId: activity.id, attempts: 0, skipped: true });

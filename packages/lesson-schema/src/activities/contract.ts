@@ -8,14 +8,18 @@ export type Report = (path: (string | number)[], message: string) => void;
 export type RetryHelp =
   | { kind: 'missing'; count: number }
   /** The view marks what is wrong. */
-  | { kind: 'look-again' };
+  | { kind: 'look-again' }
+  /** Right but for the marks on its letters. */
+  | { kind: 'marks' };
 
 export type AnswerRules<TActivity, TAnswer> = {
   emptyAnswer: (activity: TActivity) => TAnswer;
   isComplete: (activity: TActivity, answer: TAnswer) => boolean;
   /** The language is the one of the question and its answers. */
   isCorrect: (activity: TActivity, answer: TAnswer, language: Language) => boolean;
-  retryHelp?: (activity: TActivity, answer: TAnswer) => RetryHelp | undefined;
+  retryHelp?: (activity: TActivity, answer: TAnswer, language: Language) => RetryHelp | undefined;
+  /** No right or wrong: the player neither counts nor records such an answer. */
+  isOwnWords?: (activity: TActivity) => boolean;
 };
 
 /** What the player needs to know about a question format. Its view is in the kids app. */

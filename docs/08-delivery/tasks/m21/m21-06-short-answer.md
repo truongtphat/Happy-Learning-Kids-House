@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-06 Short answer"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -58,3 +58,22 @@ Definition (M21-01), view in `apps/kids/src/features/activities/`, form in `apps
 [Lesson format](../../../03-content/lesson-pack-format.md): fields and rule. Texts of the format in both languages.
 
 ## Report
+Done 2026-12-24. As in the prototype.
+
+- **Own words leave no trace.** The player skips the event, the metric and the star. `LessonRun.test.tsx` checks every call; `e2e/own-words.spec.ts` plays such a question in the real app and searches all browser storage, requests, console messages and the address for the text.
+- **Keyboard:** `use-keyboard-room.ts` gives the lesson the height that is still visible; on a phone held sideways the top bar steps aside. `e2e/keyboard-room.spec.ts` only imitates a keyboard by its height. **A real phone and iPad must still be tried by the user before the merge** ([plan](../../m21-plan.md#risks)).
+- **Added limit:** a sample answer has at most 60 letters; longer ones do not fit a phone held sideways.
+- The lesson check refuses a lesson of only own words. Enter checks an answer once, also when pressed again.
+- First download 137.22 KB of 138.
+
+New Studio texts, not in the plan, for the user to read (all are under `editor.answers` and `editor.checks` in the text files):
+
+| Where | English | Tiếng Việt |
+|---|---|---|
+| Kind | There is a right answer | Có đáp án đúng |
+| Kind | Own words, no right or wrong | Bé tự kể, không có đúng sai |
+| Help, right answer | Children type one or two words. List every answer that is right, for example with and without “a”. Capitals and a full stop do not matter; Vietnamese marks do. | Bé gõ một hoặc hai từ. Hãy liệt kê mọi đáp án đúng, ví dụ “dê” và “con dê”. Không phân biệt chữ hoa và dấu chấm cuối câu, nhưng dấu tiếng Việt phải đúng. |
+| Help, own words | Children write freely and then see your possible answer. What they write is never saved. It does not count for stars. | Bé viết tự do rồi xem câu trả lời mẫu của bạn. Những gì bé viết không bao giờ được lưu. Câu này không tính sao. |
+| Check | Add a question with a right answer. Own words do not earn stars. | Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao. |
+
+Browser tests ran in the installed Edge, not in Playwright's Chromium. The API tests that need Docker were not run; they are in the gate.

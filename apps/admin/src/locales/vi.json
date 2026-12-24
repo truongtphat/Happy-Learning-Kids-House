@@ -151,7 +151,8 @@
       "sequence": "Sắp xếp theo thứ tự",
       "multi-choice": "Chọn nhiều",
       "sort-groups": "Xếp nhóm",
-      "fill-blank": "Điền vào chỗ trống"
+      "fill-blank": "Điền vào chỗ trống",
+      "short-answer": "Trả lời ngắn"
     },
     "choice": {
       "choiceNumber": "Lựa chọn {{number}}",
@@ -230,7 +231,9 @@
       "unknownBlank": "Câu có một chỗ trống chưa có đáp án",
       "tileCount": "Dùng từ 2 đến 6 thẻ, tính cả đáp án và thẻ sai",
       "oneLetter": "Mỗi thẻ chỉ có một chữ cái",
-      "numberRange": "Đáp án phải là số từ 0 đến 999"
+      "numberRange": "Đáp án phải là số từ 0 đến 999",
+      "answerKind": "Hãy nhập đáp án đúng hoặc câu trả lời mẫu, không dùng cả hai",
+      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao."
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",
@@ -281,6 +284,20 @@
       "tileText": "Nội dung thẻ sai {{number}}",
       "addTile": "Thêm thẻ sai",
       "removeTile": "Xóa thẻ sai {{number}}"
+    },
+    "answers": {
+      "kind": "Kiểu trả lời",
+      "kindRight": "Có đáp án đúng",
+      "kindOwn": "Bé tự kể, không có đúng sai",
+      "rightHelp": "Bé gõ một hoặc hai từ. Hãy liệt kê mọi đáp án đúng, ví dụ “dê” và “con dê”. Không phân biệt chữ hoa và dấu chấm cuối câu, nhưng dấu tiếng Việt phải đúng.",
+      "ownHelp": "Bé viết tự do rồi xem câu trả lời mẫu của bạn. Những gì bé viết không bao giờ được lưu. Câu này không tính sao.",
+      "title": "Đáp án đúng",
+      "titleEn": "Đáp án đúng (tiếng Anh)",
+      "titleVi": "Đáp án đúng (tiếng Việt)",
+      "answer": "đáp án {{number}}",
+      "add": "Thêm đáp án",
+      "remove": "Xóa đáp án {{number}}",
+      "sample": "Câu trả lời mẫu"
     }
   },
   "voices": {

@@ -151,7 +151,8 @@
       "sequence": "Put in order",
       "multi-choice": "Multiple choice",
       "sort-groups": "Sort into groups",
-      "fill-blank": "Fill in the blank"
+      "fill-blank": "Fill in the blank",
+      "short-answer": "Short answer"
     },
     "choice": {
       "choiceNumber": "Choice {{number}}",
@@ -230,7 +231,9 @@
       "unknownBlank": "The sentence has a blank without an answer",
       "tileCount": "Use 2 to 6 tiles: the answers and the wrong ones together",
       "oneLetter": "Each tile must be one letter",
-      "numberRange": "The answer must be a number from 0 to 999"
+      "numberRange": "The answer must be a number from 0 to 999",
+      "answerKind": "Give right answers or a possible answer, not both",
+      "needsRight": "Add a question with a right answer. Own words do not earn stars."
     },
     "sections": {
       "feedback": "Hint and feedback",
@@ -281,6 +284,20 @@
       "tileText": "Wrong tile {{number}} text",
       "addTile": "Add wrong tile",
       "removeTile": "Remove wrong tile {{number}}"
+    },
+    "answers": {
+      "kind": "Kind of answer",
+      "kindRight": "There is a right answer",
+      "kindOwn": "Own words, no right or wrong",
+      "rightHelp": "Children type one or two words. List every answer that is right, for example with and without “a”. Capitals and a full stop do not matter; Vietnamese marks do.",
+      "ownHelp": "Children write freely and then see your possible answer. What they write is never saved. It does not count for stars.",
+      "title": "Right answers",
+      "titleEn": "Right answers (English)",
+      "titleVi": "Right answers (Vietnamese)",
+      "answer": "answer {{number}}",
+      "add": "Add answer",
+      "remove": "Remove answer {{number}}",
+      "sample": "Possible answer"
     }
   },
   "voices": {

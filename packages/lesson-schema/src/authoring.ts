@@ -6,6 +6,7 @@ import { fillBlankAuthoring } from './activities/fill-blank/authoring';
 import { listenAndPickAuthoring } from './activities/listen-and-pick/authoring';
 import { multiChoiceAuthoring } from './activities/multi-choice/authoring';
 import { sequenceAuthoring } from './activities/sequence/authoring';
+import { shortAnswerAuthoring } from './activities/short-answer/authoring';
 import { sortGroupsAuthoring } from './activities/sort-groups/authoring';
 import { tapChoiceAuthoring } from './activities/tap-choice/authoring';
 
@@ -26,6 +27,7 @@ export const ACTIVITY_AUTHORING: { [T in ActivityType]: ActivityAuthoring<Activi
   'multi-choice': multiChoiceAuthoring,
   'sort-groups': sortGroupsAuthoring,
   'fill-blank': fillBlankAuthoring,
+  'short-answer': shortAnswerAuthoring,
 };
 
 /** Only for activities of this type: the type of the result cannot say so. */

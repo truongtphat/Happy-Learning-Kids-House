@@ -3,6 +3,7 @@ import type { LocalizedText } from '@dreamylearn/language';
 import type { Item, ItemLabel } from '../item';
 import type { Choice } from './choice';
 import { PLACEHOLDER } from './placeholder';
+import type { AcceptedAnswers } from './short-answer/schema';
 
 /** Which part of a question a text belongs to; the Studio has a label for each. */
 export type TextName =
@@ -16,7 +17,9 @@ export type TextName =
   | 'group-item'
   | 'blank-text'
   | 'blank-answer'
-  | 'extra-tile';
+  | 'extra-tile'
+  | 'accepted-answers'
+  | 'sample-answer';
 
 export type TextField = {
   /** Its place in the activity, for example `choices.0.label`. */
@@ -24,7 +27,8 @@ export type TextField = {
   name: TextName;
   /** Counted from 1, for texts in a list. */
   number?: number;
-  value: ItemLabel | undefined;
+  /** Several texts for each language where more than one answer is right. */
+  value: ItemLabel | AcceptedAnswers | undefined;
 };
 
 export type SpokenField = { slot: string; field: string };

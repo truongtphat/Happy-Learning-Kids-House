@@ -6,6 +6,7 @@ import { fillBlankFormat } from './fill-blank';
 import { listenAndPickFormat } from './listen-and-pick';
 import { multiChoiceFormat } from './multi-choice';
 import { sequenceFormat } from './sequence';
+import { shortAnswerFormat } from './short-answer';
 import { sortGroupsFormat } from './sort-groups';
 import { tapChoiceFormat } from './tap-choice';
 
@@ -19,6 +20,7 @@ export const ACTIVITY_FORMATS = [
   multiChoiceFormat,
   sortGroupsFormat,
   fillBlankFormat,
+  shortAnswerFormat,
 ] as const;
 
 export type Activity = z.infer<(typeof ACTIVITY_FORMATS)[number]['schema']>;

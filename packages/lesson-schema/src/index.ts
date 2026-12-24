@@ -53,6 +53,16 @@ export {
   sequenceItemSchema,
   sequenceSchema,
 } from './activities/sequence/schema';
+export { shortAnswerFormat } from './activities/short-answer';
+export {
+  type AcceptedAnswers,
+  MAX_ACCEPTED,
+  MAX_ANSWER_LENGTH,
+  MAX_OWN_WORDS_LENGTH,
+  MAX_SAMPLE_LENGTH,
+  type ShortAnswerActivity,
+  shortAnswerSchema,
+} from './activities/short-answer/schema';
 export { sortGroupsFormat } from './activities/sort-groups';
 export type { SortGroupsAnswer } from './activities/sort-groups/answer';
 export {

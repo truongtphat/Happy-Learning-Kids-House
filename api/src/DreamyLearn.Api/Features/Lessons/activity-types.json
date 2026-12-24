@@ -74,5 +74,14 @@
         "field": "prompt"
       }
     ]
+  },
+  {
+    "type": "short-answer",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
   }
 ]

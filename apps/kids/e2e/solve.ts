@@ -89,6 +89,10 @@ const SOLVERS: Solvers = {
       await page.locator(`[data-target-id="${id}"]`).click();
     }
   },
+  'short-answer': async (page, { accepted }, language) => {
+    const answer = accepted ? (accepted[language] ?? accepted.en)[0]! : 'Rex';
+    await page.getByRole('textbox').fill(answer);
+  },
   'drag-match': async (page, { pairs }) => {
     for (const { id } of pairs) {
       await page.locator(`[data-item-id="${id}"]`).click();
@@ -96,6 +100,10 @@ const SOLVERS: Solvers = {
     }
   },
 };
+
+export function isOwnWords(activity: Activity): boolean {
+  return activity.type === 'short-answer' && activity.accepted === undefined;
+}
 
 export async function solveActivity(
   page: Page,
@@ -112,7 +120,11 @@ export async function solveActivity(
   ) => Promise<void>;
   await solve(page, activity, answerLanguage);
   await beforeCheck();
-  await button(language === 'vi' ? 'Kiểm tra' : 'Check').click();
+  const { check, done } = {
+    en: { check: 'Check', done: 'Done' },
+    vi: { check: 'Kiểm tra', done: 'Xong' },
+  }[language];
+  await button(isOwnWords(activity) ? done : check).click();
   await beforeNext();
   await button(language === 'vi' ? 'Tiếp theo' : 'Next').click();
 }

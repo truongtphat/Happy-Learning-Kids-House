@@ -4,7 +4,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { expectNoViolations } from './axe';
 import { type Language, openLessonWith, readExamples } from './example-lesson';
 import { expectFitsEveryScreen } from './lesson-layout';
-import { solveActivity } from './solve';
+import { isOwnWords, solveActivity } from './solve';
 
 type Format = {
   /** Gives a wrong answer with the keyboard alone, without checking it. */
@@ -57,7 +57,17 @@ const FORMATS: Partial<Record<ActivityType, Format>> = {
       vi: 'Con xem lại cái được đánh dấu nhé.',
     },
   },
+  'short-answer': {
+    answerWrong: async (page, language) => {
+      await page.getByRole('textbox').focus();
+      await page.keyboard.type({ en: 'cat', vi: 'ca' }[language]);
+    },
+    help: { en: 'Try again', vi: 'Gần đúng rồi! Con xem lại dấu nhé.' },
+  },
 };
+
+// A lesson needs one question that counts, so own words are followed by this one.
+const COUNTED = { ...readExamples('tap-choice')[0]!, id: 'counted' };
 
 // The service worker would fetch the lesson itself, past the changed one.
 test.use({ serviceWorkers: 'block' });
@@ -92,7 +102,8 @@ for (const [type, { answerWrong, help }] of Object.entries(FORMATS)) {
       }) => {
         const checkLayout = (state: string) =>
           expectFitsEveryScreen(page, `${type} ${index + 1} ${language} ${state}`);
-        await openLessonWith(page, [activity], language);
+        const activities = isOwnWords(activity) ? [activity, COUNTED] : [activity];
+        await openLessonWith(page, activities, language);
         await checkLayout('new');
         await expectNoViolations(page);
         await solveActivity(
@@ -106,6 +117,7 @@ for (const [type, { answerWrong, help }] of Object.entries(FORMATS)) {
             await expectNoViolations(page);
           },
         );
+        for (const more of activities.slice(1)) await solveActivity(page, more, language);
         await expect(page.getByRole('heading', { name: WORDS[language].done })).toBeVisible();
       });
     }

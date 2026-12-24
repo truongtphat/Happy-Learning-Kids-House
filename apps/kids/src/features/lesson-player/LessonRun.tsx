@@ -188,20 +188,21 @@ function RunningLesson({
 
   if (!activity || !template || !loadedView) return null;
 
+  const isOwnWords = template.isOwnWords?.(activity) ?? false;
+
   function goNext() {
-    if (!persistProgress || state.activityIndex >= pack.activities.length - 1) {
-      dispatch({ type: 'next' });
-      return;
-    }
-    if (timeUpRef.current) navigate('/time-up');
-    else dispatch({ type: 'next' });
+    const isLast = state.activityIndex >= pack.activities.length - 1;
+    if (persistProgress && !isLast && timeUpRef.current) navigate('/time-up');
+    else dispatch({ type: 'next', unscored: isOwnWords });
   }
 
   function check() {
-    if (!activity || !template) return;
+    if (!activity || !template || state.result !== 'none') return;
+    if (!template.isComplete(activity, state.answer)) return;
     const correct = template.isCorrect(activity, state.answer, content);
     dispatch({ type: 'check', correct });
-    if (!persistProgress) return;
+    // Own words are neither counted nor recorded, not even that there was an answer.
+    if (!persistProgress || isOwnWords) return;
     if (!correct) countMetric({ name: 'activity_retry', bucket: activity.type });
     recordEvent({
       lessonId: pack.lessonId,
@@ -215,7 +216,8 @@ function RunningLesson({
   const promptFiles = activity.promptAudio?.[content];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
   const hint = showHint(state) ? activity.hint : undefined;
-  const help = state.result === 'retry' ? template.retryHelp?.(activity, state.answer) : undefined;
+  const help =
+    state.result === 'retry' ? template.retryHelp?.(activity, state.answer, content) : undefined;
   const pose = poseFor({
     activityType: activity.type,
     result: state.result,
@@ -236,14 +238,20 @@ function RunningLesson({
             disabled={!template.isComplete(activity, state.answer)}
             onClick={check}
           >
-            {t('lesson.check')}
+            {isOwnWords ? t('lesson.done') : t('lesson.check')}
           </Button>
         }
       />
     ) : (
       <BottomBar
         tone={state.result}
-        message={<span lang={content}>{localize(activity.feedback[state.result], content)}</span>}
+        message={
+          isOwnWords ? (
+            t('lesson.thankYou')
+          ) : (
+            <span lang={content}>{localize(activity.feedback[state.result], content)}</span>
+          )
+        }
         detail={
           help || hint ? (
             <>
@@ -321,6 +329,7 @@ function RunningLesson({
           activity={activity}
           answer={state.answer}
           onAnswerChange={(answer) => dispatch({ type: 'answer', answer })}
+          onSubmit={check}
           result={state.result}
           contentLanguage={content}
           uiLanguage={uiLanguage}

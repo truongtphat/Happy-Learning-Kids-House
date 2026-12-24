@@ -1,5 +1,6 @@
 import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@dreamylearn/language';
 import {
+  type AcceptedAnswers,
   type Activity,
   type ItemLabel,
   type LocalizedText,
@@ -27,7 +28,7 @@ type TextField = {
   field: string;
   labelKey: string;
   number?: number;
-  value: ItemLabel | undefined;
+  value: ItemLabel | AcceptedAnswers | undefined;
 };
 
 const TEXT_LABELS: Record<TextName, string> = {
@@ -42,6 +43,8 @@ const TEXT_LABELS: Record<TextName, string> = {
   'blank-text': 'editor.blanks.sentence',
   'blank-answer': 'editor.blanks.answer',
   'extra-tile': 'editor.blanks.tileText',
+  'accepted-answers': 'editor.answers.title',
+  'sample-answer': 'editor.answers.sample',
 };
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
@@ -49,6 +52,8 @@ const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have at least two correct choices': 'editor.checks.twoCorrect',
   'must not have an empty group': 'editor.checks.emptyGroup',
   'must have at least one wrong choice': 'editor.checks.oneWrong',
+  'must have either accepted answers or a sample': 'editor.checks.answerKind',
+  'must have a question with a right answer': 'editor.checks.needsRight',
   'must have each blank once': 'editor.checks.blankOnce',
   'has an unknown blank': 'editor.checks.unknownBlank',
   'must have 2 to 6 tiles': 'editor.checks.tileCount',
@@ -59,7 +64,8 @@ const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
 };
 const COUNT_MISSING = 'choices must include the count';
 
-function isMissing(text: string | undefined): boolean {
+function isMissing(text: string | string[] | undefined): boolean {
+  if (Array.isArray(text)) return text.length === 0 || text.some(isMissing);
   const trimmed = text?.trim() ?? '';
   return trimmed === '' || trimmed === PLACEHOLDER;
 }
@@ -99,7 +105,7 @@ function missingTexts(fields: TextField[], activityIndex?: number): LessonCheck[
     // A plain label is the same in every language.
     if (typeof value === 'string')
       return isMissing(value) ? [check(textField, DEFAULT_LANGUAGE)] : [];
-    const text: Partial<LocalizedText> = value ?? {};
+    const text: Partial<LocalizedText | AcceptedAnswers> = value ?? {};
     return LANGUAGES.filter((language) => isMissing(text[language])).map((language) =>
       check(textField, language),
     );

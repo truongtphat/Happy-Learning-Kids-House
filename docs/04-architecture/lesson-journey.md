@@ -95,7 +95,7 @@ flowchart TB
 | 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
 | 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog. A level in a language the app does not know is left out | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |
 | 6. Open | Checks the adult's pass and the daily limit, loads the lesson | Not on the device and offline: back to the map. A question format this app does not know: "This lesson needs the newest app", with an update; nothing is recorded, and "next" goes past the lesson until the app starts anew | `LessonPlayerScreen.tsx`, `use-access-guard.ts`, `load-lesson.ts`, `unknown-formats.ts`, `NewerAppNeeded.tsx` |
-| 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen | `LessonRun.tsx`, `session.ts`, `registry.ts` |
+| 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen. Own words (`short-answer` with a sample): the text stays on the screen, with no event, count or star | `LessonRun.tsx`, `session.ts`, `registry.ts` |
 | 8. Finish | Stars, stickers, offer of the next lesson | – | `scoring.ts`, `complete-lesson.ts`, `CompletionView.tsx` |
 | 9. Save and sync | First on the device, then to the server, never counted twice | Tried again later by itself | `progress-store.ts`, `run-sync.ts`, `SyncEndpoints.cs` |
 | 10. See | Lessons, stars, skills and time of the child | Not synced yet: shown later | `SummaryBuilder.cs`, `DashboardScreen.tsx` |

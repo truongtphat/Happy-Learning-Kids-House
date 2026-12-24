@@ -22,7 +22,8 @@ describe.each(ACTIVITY_TYPES)('authoring of %s', (type) => {
     const created = create('a7');
     expect(created.id).toBe('a7');
     expect(validateLessonPack(buildLessonPack({ activities: [created] })).ok).toBe(true);
-    for (const { value } of texts(created)) expect(value).toEqual({ en: PLACEHOLDER });
+    for (const { value } of texts(created))
+      expect([{ en: PLACEHOLDER }, { en: [PLACEHOLDER] }]).toContainEqual(value);
   });
 
   it('names where each text really is', () => {

@@ -54,6 +54,8 @@
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Check",
+    "done": "Done",
+    "thankYou": "Thank you for telling me!",
     "next": "Next",
     "correct": "Correct",
     "tryAgain": "Try again",
@@ -62,7 +64,8 @@
     "help": {
       "missing_one": "One more to find!",
       "missing_other": "{{count}} more to find!",
-      "look-again": "Look at the marked ones again."
+      "look-again": "Look at the marked ones again.",
+      "marks": "Almost! Look at the marks above the letters."
     },
     "progress": "{{current}} of {{total}}",
     "loading": "Getting your lesson ready…",
@@ -84,6 +87,8 @@
     "slot": "Place {{number}}",
     "emptySlot": "Empty",
     "takeBack": "Take back {{item}}",
+    "yourAnswer": "Your answer",
+    "oneAnswer": "Here is one answer. Yours can be different.",
     "emptyBlank": "Empty place",
     "delete": "Delete"
   },

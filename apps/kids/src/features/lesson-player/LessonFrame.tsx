@@ -41,9 +41,12 @@ function PlainLessonFrame({
   bottomBar,
 }: LessonFrameProps) {
   return (
-    <main className="flex h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col bg-paper">
+    <main className="flex h-[calc(var(--visible-height,100dvh)-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col bg-paper">
       {banner}
-      <div className="flex items-center gap-2 px-3 pb-1 pt-4 md:gap-4 md:px-5 short:pt-2">
+      <div
+        data-lesson-top
+        className="flex items-center gap-2 px-3 pb-1 pt-4 md:gap-4 md:px-5 short:pt-2"
+      >
         {topBar}
       </div>
       <div className="mx-auto grid min-h-0 w-full max-w-[1140px] flex-1 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-x-5 px-4 lg:gap-x-9 lg:px-7">

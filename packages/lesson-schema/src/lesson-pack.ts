@@ -14,6 +14,7 @@ type AnyActivity = { id: string; type: string };
 type AnyFormat = {
   schema: z.ZodObject<{ type: z.ZodLiteral<string> }>;
   findProblems: (activity: never, report: Report) => void;
+  answer: { isOwnWords?: (activity: never) => boolean };
 };
 
 /** The schema of a lesson that may use these formats; the app itself always uses all of them. */
@@ -52,6 +53,16 @@ export function lessonPackSchemaFor<TActivity extends AnyActivity>(formats: read
         seenActivityIds.add(activity.id);
         formatByType.get(activity.type)?.findProblems(activity as never, report);
       });
+
+      // Own words do not count, so such a lesson would have no stars to earn.
+      const isOwnWords = (activity: AnyActivity) =>
+        formatByType.get(activity.type)?.answer.isOwnWords?.(activity as never) ?? false;
+      if (pack.activities.every(isOwnWords))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['activities'],
+          message: 'must have a question with a right answer',
+        });
     });
 }
 

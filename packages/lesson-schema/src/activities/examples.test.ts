@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildLessonPack } from '../testing/build-lesson-pack';
+import { buildLessonPack, SAMPLE_ACTIVITIES } from '../testing/build-lesson-pack';
 import { validateLessonPack } from '../validate';
 import { type Activity, ACTIVITY_TYPES } from '.';
 
@@ -17,8 +17,11 @@ function readExamples(type: string): Examples {
   return JSON.parse(readFileSync(new URL(`${type}.json`, folder), 'utf8')) as Examples;
 }
 
+// A lesson of only own words is refused, so each example has an ordinary question after it.
+const COMPANION: Activity = { ...SAMPLE_ACTIVITIES['tap-choice'], id: 'companion' };
+
 const check = (activity: Activity) =>
-  validateLessonPack(buildLessonPack({ activities: [activity] }));
+  validateLessonPack(buildLessonPack({ activities: [activity, COMPANION] }));
 
 it('has examples for every format, and no others', () => {
   const files = readdirSync(folder).map((file) => file.replace('.json', ''));

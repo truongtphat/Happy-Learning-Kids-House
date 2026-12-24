@@ -1,6 +1,7 @@
 import type { Activity, ActivityType } from '@dreamylearn/lesson-schema';
 import type { ComponentType } from 'react';
 
+import { ShortAnswerForm } from './forms/answers/ShortAnswerForm';
 import { FillBlankForm } from './forms/blanks/FillBlankForm';
 import { CountObjectsForm } from './forms/choice/CountObjectsForm';
 import { ListenAndPickForm } from './forms/choice/ListenAndPickForm';
@@ -23,6 +24,7 @@ export const activityForms: Record<ActivityType, ComponentType<ActivityFormProps
   'multi-choice': MultiChoiceForm as ComponentType<ActivityFormProps>,
   'sort-groups': SortGroupsForm as ComponentType<ActivityFormProps>,
   'fill-blank': FillBlankForm as ComponentType<ActivityFormProps>,
+  'short-answer': ShortAnswerForm as ComponentType<ActivityFormProps>,
   'listen-and-pick': ListenAndPickForm as ComponentType<ActivityFormProps>,
   'count-objects': CountObjectsForm as ComponentType<ActivityFormProps>,
   'drag-match': DragMatchForm as ComponentType<ActivityFormProps>,
