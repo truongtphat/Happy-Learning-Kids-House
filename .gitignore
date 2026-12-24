@@ -22,6 +22,7 @@ obj/
 TestResults/
 media-data/
 # tools
+__pycache__/
 .idea/
 playwright-report/
 test-results/

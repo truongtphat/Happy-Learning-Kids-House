@@ -2,7 +2,7 @@
 category: delivery
 title: "M14-00 Approve the M14 plan"
 status: todo
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -11,7 +11,7 @@ milestone: M14
 feature: M14-FA
 type: user
 wave: 1
-depends_on: [M13-10]
+depends_on: [M21-10]
 model: user
 owns: []
 ---
@@ -30,6 +30,6 @@ Nothing is built until you approve the [M14 plan](../../m14-plan.md).
 ## After approval (orchestrator)
 1. Log the approval. Add the crayon exception to `color-and-eye-comfort.md` and to the `ux-review` skill.
 2. Add the Art corner's time and the lesson record to `child-safety-and-privacy.md`.
-3. Check the cards against the code M13 left behind. Create `milestone/m14`.
+3. Check the cards against the code M13, M18, M20 and M21 left behind. Create `milestone/m14`.
 
 ## Report

@@ -71,6 +71,7 @@ todo ──► in-progress ──► review ──► done
 2. `git diff <base>...<branch> --stat` stays inside `owns`.
 3. Spot-check the main files against the card (names, structure, no hard-coded strings or colors, minimal *why*-comments).
 4. The tests listed in the card were written (they run at the gate).
+5. The [technical documents](../07-engineering/technical-documentation.md#when-you-change-this-update-that) the change touches were updated with it.
 
 ## Commits and merges
 - Sub-agent commit: `task(M0-03): add lesson-schema v1 with validator`.
@@ -86,6 +87,9 @@ In the milestone review card, after the security review:
 4. **Wait for the user's approval.** Then merge. Requested changes are made, tested and recorded again.
 
 Videos stay in the git-ignored `demo-results/` (`pnpm --filter kids e2e:demo`) and `test-results/`, which the next run empties, so copy them to `demo-results/` in the repo root before running again; only the short README recording is committed. Clean up after the approval, because cleanup deletes the videos.
+
+## Technical documents at every milestone end
+In the milestone review card, before the demos: compare the [lesson journey](../04-architecture/lesson-journey.md), [flows](../04-architecture/system-flows.md), [patterns](../04-architecture/design-patterns.md), [infrastructure](../04-architecture/infrastructure.md) and the data model with everything the milestone changed, look at the changed diagrams drawn, and correct what is no longer true ([rule](../07-engineering/technical-documentation.md)).
 
 ## Temporary files and milestone cleanup
 - **Where temp files go:** throwaway scripts, outputs and notes go in the agent's scratchpad or OS temp folder, never in the repo. Test-gate scratch (e.g. `tmp/*` branches, broken-copy folders) is deleted by the gate itself.

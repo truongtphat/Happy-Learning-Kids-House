@@ -2,44 +2,77 @@
 category: architecture
 title: "Architecture overview"
 status: decided
-updated: 2026-12-17
+updated: 2026-12-24
 related:
+  - 04-architecture/system-flows.md
+  - 04-architecture/module-map.md
+  - 04-architecture/design-patterns.md
   - 04-architecture/tech-stack.md
   - 04-architecture/data-model.md
-  - 04-architecture/hosting.md
+  - 04-architecture/infrastructure.md
 ---
 
-# Architecture overview (offline-first)
+# Architecture overview
 
+DreamyLearn is **offline-first**: a child plays from files on the device, and the server is only needed to sign in, to save progress and to make lessons.
+
+**Read next:** [journey of a lesson](lesson-journey.md) (from the author to the child and back to the parent) · [flows](system-flows.md) (what happens step by step) · [module map](module-map.md) (where the code is) · [patterns](design-patterns.md) (how it is built and why) · [tech stack](tech-stack.md) · [data model](data-model.md) · [infrastructure](infrastructure.md).
+
+## The system
+Solid lines work today. Dashed lines are decided but not built, because nothing is deployed yet ([what is missing](infrastructure.md#built-and-planned)).
+
+```mermaid
+flowchart TB
+  child(["Child, 6 to 8"])
+  adult(["Parent"])
+  staff(["Author, reviewer, admin"])
+  subgraph device["Family device"]
+    kids["Kids app<br/>React PWA, includes the parent area"]
+    idb[("IndexedDB<br/>progress, settings")]
+    cache[("Cache Storage<br/>lesson packs, art")]
+  end
+  studio["Studio<br/>React app"]
+  subgraph server["Server"]
+    api["API<br/>.NET Minimal API"]
+    db[("PostgreSQL")]
+    files[("Pack and media folder")]
+  end
+  cdn["Cloudflare R2 and CDN"]
+  tts["Speech service"]
+  llm["AI drafting service"]
+  child --> kids
+  adult --> kids
+  staff --> studio
+  kids --> idb
+  kids --> cache
+  kids -->|"sign-in, sync"| api
+  studio -->|"lessons, media, voices"| api
+  api --> db
+  api --> files
+  files -.-> cdn
+  cdn -.->|"packs"| kids
+  api -.-> tts
+  api -.-> llm
 ```
-┌──────────────── Child device: Kids PWA ────────────────┐
-│ App shell (service-worker cached → instant start)       │
-│ Lesson packs (JSON + WebP/AVIF + Opus) in Cache Storage  │
-│ Progress events queue in IndexedDB ── background sync ──┼──► API (.NET)
-└─────────────────────────────────────────────────────────┘        │
-        ▲ download once, replay offline                            ▼
-  Cloudflare CDN ◄── R2 bucket (published packs & media)       PostgreSQL
-                         ▲                                          ▲
-                         └──── publish ── Admin CMS (SPA) ──────────┘
-                                          AI draft · TTS generation · review
-```
+
+**Today the kids app gets its packs from its own website**, built from `content/` ([flow](system-flows.md#content-from-the-repository)). A lesson published in the Studio is stored on the server but does not reach children until hosting connects the two.
 
 ## Key rules
-- **Play is local.** Answer checking, stars and XP are computed on the device. Events are queued in IndexedDB and synced later.
-- **Content is static.** Published lessons are immutable, versioned [lesson packs](../03-content/lesson-pack-format.md) on R2/CDN, cached forever with no server work per request.
-- **The API is small.** It handles auth, profiles, progress sync, the catalog and the CMS. Most child traffic never reaches it.
-- **Prefetch.** On Wi-Fi or a good connection, prefetch the next 1–2 lesson packs in the child's path.
-- **Pre-rendered art** (images: 3D characters, 2D watercolor backgrounds) with CSS animation on top. No real-time WebGL in the MVP.
-
-## Progress sync
-`POST /sync` sends a batch of events plus a `since` cursor and returns server-side progress and rewards since that cursor. Events are **idempotent by client-generated UUID**. Merge rule: `best_stars = max`, and completions are never undone. Details in the [data model](data-model.md).
-
-## Performance budgets (enforced in CI where possible)
-| Item | Budget |
+| Rule | Why |
 |---|---|
-| Kids app JS (initial, gzipped) | ≤ 150 KB |
-| First meaningful screen on the 3G test profile (750 kbit/s down, 250 kbit/s up, 300 ms RTT) | ≤ 3 s (repeat visit from the service worker: ≤ 1 s) |
-| One lesson pack (one language + voice) | ≤ 800 KB, typically 300–500 KB |
-| Images | AVIF/WebP, responsive sizes, blurred placeholder first |
-| Audio | Opus/WebM ~24–32 kbps mono (AAC/M4A fallback for old iOS) |
-| Animations | 60 fps on a low-end Android tablet; honor `prefers-reduced-motion` |
+| **Play is local.** Answers, stars and XP are worked out on the device; events wait in IndexedDB | A child never waits for a network, and never loses a finished lesson |
+| **Content is static.** A published lesson is an unchangeable, numbered [pack](../03-content/lesson-pack-format.md) | It can be stored for ever, and the server does no work per lesson played |
+| **The API is small:** sign-in, children, sync, Studio | One small, cheap server is enough |
+| **Prefetch** of the next two lessons on a good connection | The next lesson starts at once, also offline |
+| **Drawn art with CSS movement**, no 3D engine | Works on old tablets |
+
+## Performance budgets
+| Item | Budget | Checked by |
+|---|---|---|
+| Kids app JS (first load, gzipped) | ≤ 150 KB | `size-limit` in CI |
+| First useful screen on the 3G profile (750 kbit/s down, 250 kbit/s up, 300 ms) | ≤ 3 s; again from the device ≤ 1 s | `e2e/perf.spec.ts` |
+| One lesson pack (one language and voice) | ≤ 800 KB, usually 300 to 500 KB | Content validator, API when publishing |
+| Images | WebP | Image pipeline |
+| Audio | Opus/WebM, about 24 to 32 kbit/s, mono | Not built yet |
+| Movement | 60 fps on a simple tablet; `prefers-reduced-motion` respected | `ux-review` |
+| Database | [Targets](database-design.md#fast) | Planned, M20-01 |

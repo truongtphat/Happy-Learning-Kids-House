@@ -32,4 +32,4 @@ Close M13.
 8. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
-**The user approved the M13 results on 2026-12-24.** Test results: [gate report](m13-ta-tests.md#report). Afterwards, as the user asked: the prototype shows the finished app, and no activity scrolls on a phone held sideways any more. Open: merge, cleanup, and the final pictures (M13-08), which do not hold up the merge.
+**The user approved the M13 results on 2026-12-24.** Test results: [gate report](m13-ta-tests.md#report). Afterwards, as the user asked: the prototype shows the finished app, and no activity scrolls on a phone held sideways any more. Merged in PR #53. Open: cleanup, and the final pictures (M13-08).

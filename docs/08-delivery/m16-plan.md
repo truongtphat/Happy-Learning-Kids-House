@@ -41,7 +41,7 @@ Checked on 2026-12-23: [MCP authorization](https://modelcontextprotocol.io/speci
 
 **Not yet known:** OpenIddict has an open request to support web-address ids ([#2552](https://github.com/openiddict/openiddict-core/issues/2552)), so it does not seem to do so today. Because our list is fixed, we can enter those addresses as ordinary ids and never fetch them; whether that works, also with changing local ports and tokens bound to our address, is shown by the trial at the start of M16-14. If it fails, the plan stops there and we choose again; guest keys do not depend on it.
 
-**What is missing today** (found while planning): the API cannot create a lesson or a level, only new versions; and it accepts any JSON as lesson content, because the full check runs only in the Studio. Both are fixed in M16-02, which also closes a gap noted for the lesson maker.
+**What is missing today** (found while planning): the API cannot create a lesson or a level, only new versions; and it accepts any JSON as lesson content, because the full check runs only in the Studio. Creating lessons comes with [M20-02](tasks/m20/m20-02-create-lesson-api.md); levels and the full check are fixed in M16-02, which also closes a gap noted for the lesson maker.
 
 ## Security
 Security and tests against cheating have [their own plan](../05-policies/ai-access-security.md): 47 ways to cheat, each with a rule and a test, and a separate gate (M16-TS). A failed attack test stops the milestone.
@@ -54,7 +54,7 @@ Security and tests against cheating have [their own plan](../05-policies/ai-acce
 | 3 | M16-01 API: accounts, requests and guests |
 | 4 | M16-16 second step for the admin sign-in |
 | 5 | M16-14 sign-in for AI tools |
-| 6 | M16-02 API: new lessons and full checks · M16-07 Studio: access |
+| 6 | M16-02 API: new levels and full checks · M16-07 Studio: access |
 | 7 | M16-03 API: proposals |
 | 8 | M16-04 MCP server and metrics · M16-08 Studio: inbox |
 | 9 | M16-05 tools for lessons · M16-06 tools for art, scenes and ideas · M16-09 Studio: usage · M16-10 guides for the AI |

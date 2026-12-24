@@ -1,0 +1,51 @@
+---
+category: engineering
+title: "Troubleshooting"
+status: living
+updated: 2026-12-24
+related:
+  - 04-architecture/infrastructure.md
+  - 04-architecture/system-flows.md
+  - 07-engineering/testing-and-refactoring.md
+---
+
+# Troubleshooting
+
+Something does not work: look here first. Codes are what the API returns in `errors`; search the code for them. After solving a new problem, add a row.
+
+## API answers
+| Code | Meaning | What to do |
+|---|---|---|
+| `refresh_superseded` | Another tab refreshed the session a moment ago | Nothing, the app tries again |
+| `invalid_credentials` | Wrong password, or the session has ended | Sign in again. Ends for all tabs when a used token came back ([why](../04-architecture/system-flows.md#sign-in-and-sessions)) |
+| `too_many_tries` | At least five wrong passwords | Wait 1 to 15 minutes, see `Retry-After` |
+| `device_unlinked` | An adult removed this device | Link it again |
+| `unknown_lesson` | The device played a lesson the database does not know | Run `import-catalog`; the packs are newer than the database |
+| `id_conflict` | An event id belongs to another child | Not expected; look for copied local data |
+| `sync_conflict` | Two devices wrote at the same time, twice | Nothing, it is sent again |
+| `missing_media` | A picture or sound of the lesson is not uploaded | The answer lists the files |
+| `pack_too_large` | More than 800 KB | Smaller pictures |
+| `not_draft`, `version_conflict` | Someone changed the version | Load it again |
+| `reviewer_is_author` | Nobody publishes their own work, except an admin | Ask another reviewer |
+
+## Symptoms
+| What you see | Likely cause |
+|---|---|
+| A lesson published in the Studio is not in the kids app | [Not connected yet](../04-architecture/infrastructure.md#built-and-planned) |
+| A changed lesson still shows the old text | Version not raised in `catalog.json`; packs are kept for ever by version |
+| Progress is missing on the parent page | Not synced yet: offline, signed out, or waiting after a failure (up to 10 min) |
+| Every API call fails in the browser, `/health` works | `VITE_API_URL` missing **during the build**, or `Cors__AllowedOrigins` |
+| Preview in the Studio stays empty | `VITE_ADMIN_ORIGIN` or `VITE_KIDS_ORIGIN`, exact address without `/` at the end |
+| Sound or AI draft: 503 | No provider connected |
+| `dotnet ef` uses the wrong database | It ignores `ConnectionStrings__Default`; give `--connection` |
+| API tests fail at once | Docker is not running |
+| API build fails, file in use | A development API is still running |
+| Old app version after a release | The service worker updates at the next start; close all tabs once |
+
+## Where to look
+| Part | Place |
+|---|---|
+| API | Container log; `/health` |
+| Kids app | Browser tools → Application → IndexedDB `dreamylearn`, Cache Storage `dl-packs-v1` |
+| Failed browser test | `pnpm --filter kids e2e:report` |
+| Slow query | `EXPLAIN (ANALYZE, BUFFERS)`, then the [rules](../04-architecture/database-design.md) |

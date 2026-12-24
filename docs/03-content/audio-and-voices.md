@@ -2,7 +2,7 @@
 category: content
 title: "Audio & voices"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-23
 related:
   - 03-content/lesson-pack-format.md
   - 04-architecture/data-model.md
@@ -27,6 +27,6 @@ Chosen voice → another voice with the same accent → any voice → text only.
 ## Production
 - Each audio slot in a lesson pack can have several voice variants per language.
 - **TTS is generated once at publish time** (not at runtime), encoded to Opus (~24–32 kbps mono, AAC fallback for old iOS) and stored on R2. It costs nothing per play and works offline.
-- Providers: Azure Speech or Google Cloud TTS free tiers (both have good `vi-VN`, `en-US`, `en-GB` voices).
+- Providers: Azure Speech or Google Cloud TTS free tiers (both have `vi-VN`, `en-US` and `en-GB` voices). None is chosen yet: see the [comparison](text-to-speech-options.md).
 - Human recordings are uploaded in the CMS. The CMS shows which lessons still lack human audio, and publishing a new recording bumps the pack version.
 - Who records the human voices is an [open question](../01-product/open-questions.md).

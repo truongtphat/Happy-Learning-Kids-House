@@ -13,7 +13,7 @@ related:
 
 # M14 plan: Art corner and learning record
 
-**Approved on 2026-12-23. Nothing is built; it starts after M13.**
+**Approved on 2026-12-23. Nothing is built; it starts after [M18](m18-plan.md), [M20](m20-plan.md) and [M21](m21-plan.md)** (decided 2026-12-24; before: after M13).
 
 ## Goal
 1. A child can draw and color freely, and continue any time ([spec](../01-product/art-corner-spec.md)).

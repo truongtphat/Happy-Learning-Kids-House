@@ -16,14 +16,15 @@ Before a task, check `.claude/skills/*/SKILL.md` for a matching workflow and fol
 DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for children aged 6–8. World map → island → lesson. Free MVP, Language + Math islands only.
 
 ## Stack (do not change without a decision-log entry)
-- Frontend: React + Vite + TypeScript, Tailwind, i18next, Dexie, TanStack Query, Zustand, vite-plugin-pwa. pnpm workspaces.
+- Frontend: React + Vite + TypeScript, Tailwind, i18next, Dexie, vite-plugin-pwa (TanStack Query, Zustand: decided, not in use; [what is used and why](docs/04-architecture/tech-stack.md)). pnpm workspaces.
 - Backend: .NET 10 ASP.NET Core Minimal API, EF Core + Npgsql, PostgreSQL.
 - Hosting: Cloudflare Pages + R2; API on a small VPS behind Cloudflare Tunnel.
 
 ## Non-negotiable rules
 - **Offline-first:** the kids app must never block gameplay on a network request. Progress goes to the IndexedDB queue first, then syncs.
 - **Performance budgets** (`docs/04-architecture/overview.md`): kids app initial JS ≤ 150 KB gzipped. No heavy libraries in `apps/kids` without justification. Lazy-load anything not needed for the first screen.
-- **i18n:** no hard-coded user-facing strings. UI text goes in `en.json` + `vi.json`; lesson text is `{ en, vi }`. Add both languages in the same change (mark machine translations `// TODO(review-vi)` if unsure).
+- **Database:** well designed, extendable, fast above all: every family query uses an index, no lesson play touches the database, the database enforces its rules, more of the same is a row and not a column ([rules](docs/04-architecture/database-design.md)).
+- **i18n:** no hard-coded user-facing strings. UI text goes in `en.json` + `vi.json`; lesson text is `{ en, vi }`; a question and its answers are always in the same language ([rule](docs/03-content/bilingual-model.md#questions-and-answers)). Add both languages in the same change (mark machine translations `// TODO(review-vi)` if unsure).
 - **Lesson content is data:** validate against `packages/lesson-schema`. Add a new activity template only when the existing five cannot express the lesson.
 - **Audio fallback:** preferred voice → other voice → text. A missing audio file must never break a lesson.
 - **Child safety:** no ads, no third-party trackers/analytics SDKs, no external links in the kid area, no collection of child PII beyond the data model. Children learn under adult supervision; data about a child, including online time, is only for that supervision and the child's development ([rule](docs/05-policies/child-safety-and-privacy.md#adult-supervision-and-online-time)). Parent-only features go behind the parent gate.
@@ -57,4 +58,5 @@ DreamyLearn: an offline-first, bilingual (EN default, VI) learning PWA for child
 - Every doc starts with YAML front-matter (`category`, `title` in quotes, `status`, `updated`, `related`). Allowed values are listed in `docs/README.md`. Bump `updated` (and `status` if needed) on every change.
 - Record every decision in `docs/06-decisions/decision-log.md` (date, decision, why, link).
 - Link between docs instead of copying text, so each fact lives in one place.
+- **Technical docs change in the same commit as the code:** libraries, tables, flows with their diagrams, patterns, settings, error codes, always with the why ([what to update when](docs/07-engineering/technical-documentation.md)); `check_tech_docs.py` compares them with the code.
 - **README after every milestone:** update Highlights and AI factor, and add or refresh an image or short GIF in `docs/readme-media/` ([rule](docs/07-engineering/readme-maintenance.md)).

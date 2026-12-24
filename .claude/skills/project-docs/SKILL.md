@@ -29,6 +29,12 @@ The rules live in `docs/README.md` (categories, front-matter fields, allowed val
 2. Update the topic doc it affects (and `01-product/vision-and-decisions.md` if it's a key decision).
 3. If it answers an item in `01-product/open-questions.md`, remove that item.
 
+## Code, library, table, flow or setting changed
+`docs/07-engineering/technical-documentation.md` says which technical document changes with it. Read the code first, say why and what it costs, mark planned things as planned. Diagrams are Mermaid; look at them drawn. Then run:
+```
+python .claude/skills/project-docs/scripts/check_tech_docs.py
+```
+
 ## Any doc change
 Bump `updated` (and `status` if needed), then run:
 ```

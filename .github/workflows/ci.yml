@@ -49,6 +49,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python .claude/skills/project-docs/scripts/check_docs.py
+      - run: python .claude/skills/project-docs/scripts/check_tech_docs.py
       - run: python .claude/skills/security-review/scripts/check_attack_tests.py
   security:
     runs-on: ubuntu-latest

@@ -1,19 +1,81 @@
 ---
 category: architecture
 title: "Data model"
-status: draft
-updated: 2026-12-23
+status: living
+updated: 2026-12-24
 related:
   - 04-architecture/overview.md
+  - 04-architecture/database-design.md
   - 05-policies/child-safety-and-privacy.md
 ---
 
 # Data model (PostgreSQL, MVP)
 
+Rules for tables, indexes and queries: [database design](database-design.md).
+
+## Relations
+Family data. Deleting a parent deletes everything below it, in the database itself.
+
+**Access and linked devices**
+
+```mermaid
+erDiagram
+  direction LR
+  parent_account ||--o{ child_profile : has
+  child_profile ||--o{ access_pass : "may play until"
+  child_profile ||--o{ device_link : "plays on"
+  child_profile ||--o{ device_link_code : "is linked with"
+```
+
+**Results and time**
+
+```mermaid
+erDiagram
+  direction LR
+  child_profile ||--o{ progress_event : answers
+  child_profile ||--o{ lesson_progress : "best result"
+  child_profile ||--o{ child_play_day : "time per day"
+  child_profile ||--o{ child_reward : earned
+  progress_event }o--|| lesson : about
+  lesson_progress }o--|| lesson : about
+  child_reward }o--|| reward : is
+```
+
+**Learning paths**
+
+```mermaid
+erDiagram
+  direction LR
+  parent_account ||--o{ learning_path : makes
+  learning_path ||--o{ learning_path_item : contains
+  learning_path_item }o--|| lesson : is
+  learning_path ||--o{ learning_path_child : "given to"
+  learning_path_child |o--|| child_profile : "one per child"
+```
+
+Content. A row that is in use cannot be deleted.
+
+```mermaid
+erDiagram
+  island ||--o{ level : has
+  level ||--o{ lesson : has
+  lesson ||--o{ lesson_version : "content of"
+  staff_user |o--o{ lesson_version : "writes, reviews"
+  lesson ||--o{ lesson_curriculum : teaches
+  curriculum_tag ||--o{ lesson_curriculum : "is taught by"
+  voice |o--o{ media_asset : speaks
+  voice |o--o{ child_profile : "is chosen by"
+```
+
+Without relations: `metric_counter` on purpose, so totals cannot lead to a person. `refresh_token` belongs to a parent **or** a member of staff, so the database cannot check it ([exception](database-design.md#techniques-in-use)).
+
+## Tables
 ```
 -- Accounts
 parent_account    (id, email, password_hash, ui_locale, consent_at, consent_version,
                    grown_up_pin_hash?, created_at)
+refresh_token     (id, parent_id [account id], account_kind: parent|staff, family_id, token_hash,
+                   created_at, expires_at, used_at?, revoked_at?)
 child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
                    voice_en_id?, voice_vi_id?, auto_voice bool, daily_limit_minutes, picture_pin_hash?, created_at)
 staff_user        (id, email, password_hash, role: admin|author|reviewer)
@@ -51,6 +113,16 @@ device_link_code  (id, child_id, code_hash, expires_at)
 -- Anonymous usage totals: never linked to an account, child or device; rows older than 400 days are deleted
 metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 ```
+
+## How long rows live
+| Table | Deleted |
+|---|---|
+| Family data | With the child or account |
+| `refresh_token` | With the account. **Expired ones stay today**; fixed in [M20-01](../08-delivery/tasks/m20/m20-01-database.md) |
+| `device_link_code` | When used, or when a new code is made |
+| `metric_counter` | After 400 days |
+| `progress_event` | Never, not decided ([question 10](../01-product/open-questions.md)) |
+| `lesson_version` | Never: progress refers to its number |
 
 ## Sync contract
 - `POST /sync` stores a batch of `progress_event`s for one child, merges them into `lesson_progress`, and returns that child's `lesson_progress` and `child_reward` rows changed since a `since` cursor.
