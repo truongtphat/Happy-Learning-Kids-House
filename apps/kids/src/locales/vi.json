@@ -316,6 +316,7 @@
     "message": "Nhập mã từ thiết bị của bạn. Sau đó, thiết bị này sẽ dành cho một bé.",
     "code": "Mã",
     "submit": "Mở",
+    "drawings_one": "Nếu mã này dành cho bé khác, {{count}} bức tranh trên thiết bị này sẽ bị xóa. Tranh không được lưu ở nơi nào khác.",
     "drawings_other": "Nếu mã này dành cho bé khác, {{count}} bức tranh trên thiết bị này sẽ bị xóa. Tranh không được lưu ở nơi nào khác.",
     "haveCode": "Tôi có mã từ thiết bị khác"
   },
@@ -496,10 +497,12 @@
     "showAll": "Xem tất cả",
     "showLess": "Thu gọn",
     "art": "Góc vẽ",
+    "artWeek_one": "7 ngày qua: {{minutes}} phút, {{count}} bức tranh",
     "artWeek_other": "7 ngày qua: {{minutes}} phút, {{count}} bức tranh",
     "artNote": "Tranh chỉ nằm trên thiết bị đã vẽ. Chúng tôi không nhận được tranh."
   },
   "signOut": {
+    "drawings_one": "{{count}} bức tranh trên thiết bị này sẽ bị xóa. Tranh không được lưu ở nơi nào khác.",
     "drawings_other": "{{count}} bức tranh trên thiết bị này sẽ bị xóa. Tranh không được lưu ở nơi nào khác.",
     "deleteDrawings": "Đăng xuất và xóa tranh"
   }
