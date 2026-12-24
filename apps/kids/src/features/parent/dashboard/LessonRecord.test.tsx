@@ -59,10 +59,12 @@ describe('LessonRecord', () => {
     show([
       row(1, { completedAt: null, bestStars: 0, questions: 0, seconds: null }),
       row(2, { seconds: 12 }),
+      row(3, { seconds: 0 }),
     ]);
-    const [unfinished, short] = await items();
+    const [unfinished, short, shortest] = await items();
     expect(unfinished).toHaveTextContent(/^Lesson 1–Not finished yet$/);
     expect(short).toHaveTextContent('1 min');
+    expect(shortest).toHaveTextContent('1 min');
     expect(screen.queryByRole('button')).toBeNull();
   });
 

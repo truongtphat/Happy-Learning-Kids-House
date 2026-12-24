@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useLoad } from '../../packs';
 import { getLessonRecord, type LessonRecordRow } from './lesson-record-api';
-import { startedMinutes } from './summary-format';
+import { toMinutes } from './summary-format';
 
 const SHOWN_AT_FIRST = 5;
 
@@ -69,7 +69,7 @@ function RecordRow({ row, title }: { row: LessonRecordRow; title: string }) {
       <span className="text-right">
         {row.seconds === null
           ? t('record.noTime')
-          : t('record.minutes', { count: startedMinutes(row.seconds) })}
+          : t('record.minutes', { count: Math.max(1, toMinutes(row.seconds)) })}
       </span>
       <span className="text-base text-ink-soft">
         {questions > 0

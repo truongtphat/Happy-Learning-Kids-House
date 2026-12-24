@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Options;
+using DreamyLearn.Api.Features.Hardening;
 using System.Net;
 using System.Text;
 using DreamyLearn.Api.Data.Entities;
@@ -129,6 +131,19 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         }
 
         Assert.Empty(wrong);
+    }
+
+    // The Studio and the kids app call from another address: a method that is missing here fails only in a browser.
+    [Fact]
+    public void BrowsersMayUseEveryMethod()
+    {
+        var services = new ServiceCollection().AddKidsCors(["https://studio.example.com"]).BuildServiceProvider();
+        var policy = services.GetRequiredService<IOptions<Microsoft.AspNetCore.Cors.Infrastructure.CorsOptions>>()
+            .Value.GetPolicy(CorsSettings.PolicyName)!;
+
+        var used = Addresses().Select(address => address.Split(' ')[0]).Distinct();
+
+        Assert.Empty(used.Except(policy.Methods));
     }
 
     private List<string> Addresses() => factory.Services.GetServices<EndpointDataSource>()

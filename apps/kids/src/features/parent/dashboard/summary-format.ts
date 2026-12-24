@@ -4,7 +4,7 @@ export function toMinutes(seconds: number | string): number {
   return Math.round(Number(seconds) / 60);
 }
 
-/** For a single lesson: less than a minute is still some time. */
+/** Less than a minute is still some time; none at all stays 0. */
 export function startedMinutes(seconds: number | string): number {
   return Number(seconds) > 0 ? Math.max(1, toMinutes(seconds)) : 0;
 }
