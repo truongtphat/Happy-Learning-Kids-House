@@ -1,4 +1,4 @@
-import type { DragMatchActivity } from '@dreamylearn/lesson-schema';
+import type { DragMatchActivity, MatchAnswer } from '@dreamylearn/lesson-schema';
 import { type PointerEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,13 +9,7 @@ import { labelSize } from '../shared/label-size';
 import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
 import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
-import {
-  itemOnTarget,
-  type MatchAnswer,
-  placeItem,
-  removeFromTarget,
-  targetIdAtPoint,
-} from './drag-match-answer';
+import { itemOnTarget, placeItem, removeFromTarget, targetIdAtPoint } from './drag-match-answer';
 
 const DRAG_THRESHOLD_PX = 8;
 

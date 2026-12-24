@@ -1,0 +1,28 @@
+import type { Activity, ActivityOf, ActivityType } from './activities';
+import type { ActivityAuthoring } from './activities/authoring-contract';
+import { countObjectsAuthoring } from './activities/count-objects/authoring';
+import { dragMatchAuthoring } from './activities/drag-match/authoring';
+import { listenAndPickAuthoring } from './activities/listen-and-pick/authoring';
+import { sequenceAuthoring } from './activities/sequence/authoring';
+import { tapChoiceAuthoring } from './activities/tap-choice/authoring';
+
+export {
+  type ActivityAuthoring,
+  PLACEHOLDER,
+  type SpokenField,
+  type TextField,
+  type TextName,
+} from './activities/authoring-contract';
+
+export const ACTIVITY_AUTHORING: { [T in ActivityType]: ActivityAuthoring<ActivityOf<T>> } = {
+  'listen-and-pick': listenAndPickAuthoring,
+  'tap-choice': tapChoiceAuthoring,
+  'drag-match': dragMatchAuthoring,
+  'count-objects': countObjectsAuthoring,
+  sequence: sequenceAuthoring,
+};
+
+/** Only for activities of this type: the type of the result cannot say so. */
+export function authoringOf(type: ActivityType): ActivityAuthoring<Activity> {
+  return ACTIVITY_AUTHORING[type] as unknown as ActivityAuthoring<Activity>;
+}

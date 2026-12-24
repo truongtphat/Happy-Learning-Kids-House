@@ -1,4 +1,4 @@
-export type MatchAnswer = Record<string, string>; // item pair id → target pair id
+import type { MatchAnswer } from '@dreamylearn/lesson-schema';
 
 /** Puts an item on a target; an item already there goes back to the pool. */
 export function placeItem(answer: MatchAnswer, itemId: string, targetId: string): MatchAnswer {
@@ -18,14 +18,6 @@ export function removeFromTarget(answer: MatchAnswer, targetId: string): MatchAn
 
 export function itemOnTarget(answer: MatchAnswer, targetId: string): string | undefined {
   return Object.entries(answer).find(([, placedTarget]) => placedTarget === targetId)?.[0];
-}
-
-export function isMatchComplete(pairIds: string[], answer: MatchAnswer): boolean {
-  return pairIds.every((id) => answer[id] !== undefined);
-}
-
-export function isMatchCorrect(pairIds: string[], answer: MatchAnswer): boolean {
-  return pairIds.every((id) => answer[id] === id);
 }
 
 /** The drop target under a pointer, found by its data attribute. */

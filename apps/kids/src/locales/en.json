@@ -61,6 +61,7 @@
     "progress": "{{current}} of {{total}}",
     "loading": "Getting your lesson ready…",
     "loadError": "We couldn't open this lesson. Let's go back to the map.",
+    "update": "Update",
     "nunuHappy": "Nunu is happy",
     "nunuCheering": "Nunu is cheering you on",
     "leaveTitle": "Leave the lesson?",

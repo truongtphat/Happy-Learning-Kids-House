@@ -6,6 +6,7 @@ import {
   type SceneRef,
 } from '@dreamylearn/lesson-schema';
 
+import { loadViews } from '../activities/views';
 import { loadCatalog, loadLessonPack } from '../packs';
 
 export type LoadedLesson = {
@@ -21,9 +22,11 @@ export async function loadLessonById(lessonId: string): Promise<LoadedLesson> {
   const catalog = await loadCatalog();
   const location = findLesson(catalog, lessonId);
   if (!location) throw new Error(`unknown lesson ${lessonId}`);
+  const pack = await loadLessonPack(location.lesson);
+  await loadViews(pack.activities);
   return {
     lessonRef: location.lesson,
-    pack: await loadLessonPack(location.lesson),
+    pack,
     sceneRef: sceneForLesson(catalog, lessonId),
     placeInLevel: location.level.lessons.indexOf(location.lesson),
   };

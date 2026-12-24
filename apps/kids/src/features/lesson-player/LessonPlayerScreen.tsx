@@ -1,12 +1,14 @@
-import { Button, Icon, ScreenFrame, TopBar } from '@dreamylearn/ui';
+import { ScreenFrame, TopBar } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { DEMO_LESSON_IDS, useAccessGuard } from '../access';
+import { ViewNotLoadedError } from '../activities/views';
 import { islandAddress } from '../island/island-address';
 import { isFromPath, lessonInPathAddress, PATH_ADDRESS } from '../my-path';
 import { useLoad } from '../packs';
 import { useTimeUpRedirect } from '../time-limit';
+import { LessonLoadError } from './LessonLoadError';
 import { LessonRun } from './LessonRun';
 import { loadLessonById } from './load-lesson';
 
@@ -38,15 +40,10 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
 
   if (lesson.status === 'error') {
     return (
-      <ScreenFrame
-        actionBar={
-          <Button size="lg" icon={<Icon name="map" />} onClick={() => navigate('/map')}>
-            {t('common.backToMap')}
-          </Button>
-        }
-      >
-        <p className="text-center text-xl">{t('lesson.loadError')}</p>
-      </ScreenFrame>
+      <LessonLoadError
+        canRestart={lesson.error instanceof ViewNotLoadedError}
+        onBackToMap={() => navigate('/map')}
+      />
     );
   }
 

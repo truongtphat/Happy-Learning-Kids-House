@@ -1,0 +1,200 @@
+{
+  "good": [
+    {
+      "name": "three things",
+      "activity": {
+        "id": "a1",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the numbers in order",
+          "vi": "Xếp các số theo thứ tự"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "label": "1"
+          },
+          {
+            "id": "i2",
+            "label": "2"
+          },
+          {
+            "id": "i3",
+            "label": "3"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "five things",
+      "activity": {
+        "id": "a1",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the numbers in order",
+          "vi": "Xếp các số theo thứ tự"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "label": "1"
+          },
+          {
+            "id": "i2",
+            "label": "2"
+          },
+          {
+            "id": "i3",
+            "label": "3"
+          },
+          {
+            "id": "i4",
+            "label": "4"
+          },
+          {
+            "id": "i5",
+            "label": "5"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "two things only",
+      "path": "items",
+      "activity": {
+        "id": "a1",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the numbers in order",
+          "vi": "Xếp các số theo thứ tự"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "label": "1"
+          },
+          {
+            "id": "i2",
+            "label": "2"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "six things",
+      "path": "items",
+      "activity": {
+        "id": "a1",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the numbers in order",
+          "vi": "Xếp các số theo thứ tự"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "label": "1"
+          },
+          {
+            "id": "i2",
+            "label": "2"
+          },
+          {
+            "id": "i3",
+            "label": "3"
+          },
+          {
+            "id": "i4",
+            "label": "4"
+          },
+          {
+            "id": "i5",
+            "label": "5"
+          },
+          {
+            "id": "i6",
+            "label": "6"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same id twice",
+      "path": "items.1.id",
+      "activity": {
+        "id": "a1",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the numbers in order",
+          "vi": "Xếp các số theo thứ tự"
+        },
+        "items": [
+          {
+            "id": "i1",
+            "label": "1"
+          },
+          {
+            "id": "i1",
+            "label": "2"
+          },
+          {
+            "id": "i3",
+            "label": "3"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

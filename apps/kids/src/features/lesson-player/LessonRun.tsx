@@ -16,6 +16,8 @@ import { useNavigate } from 'react-router';
 import { drawnPose, poseUrl, preloadPictures } from '../../shared/ui/nunu';
 import { dressedPoseUrls } from '../../shared/ui/nunu-outfit/outfit-layers';
 import { getTemplate } from '../activities/registry';
+import { useViews } from '../activities/use-views';
+import { getLoadedView } from '../activities/views';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
@@ -26,6 +28,7 @@ import { isTimeUpNow } from '../time-limit';
 import { CompletionView, useNextLesson } from './completion';
 import { LeaveQuestion } from './LeaveQuestion';
 import { LessonFrame } from './LessonFrame';
+import { LessonLoadError } from './LessonLoadError';
 import type { LoadedLesson } from './load-lesson';
 import { poseFor, posesAhead } from './nunu-acting';
 import { scoreLesson } from './scoring';
@@ -54,7 +57,15 @@ export type LessonRunProps = LoadedLesson & {
   banner?: ReactNode;
 };
 
-export function LessonRun({
+/** Starts only when every question can be shown, so nothing is recorded for a lesson that cannot. */
+export function LessonRun(props: LessonRunProps) {
+  const views = useViews(props.pack.activities);
+  if (views === 'loading') return <>{props.banner}</>;
+  if (views === 'error') return <LessonLoadError canRestart />;
+  return <RunningLesson {...props} />;
+}
+
+function RunningLesson({
   lessonRef,
   pack,
   sceneRef,
@@ -92,6 +103,7 @@ export function LessonRun({
   const [state, dispatch] = useReducer(session.reduce, session.initial);
   const activity = pack.activities[state.activityIndex];
   const template = activity ? getTemplate(activity.type) : undefined;
+  const loadedView = activity ? getLoadedView(activity.type) : undefined;
   const score = useMemo(
     () => scoreLesson(state.outcomes, pack.rewards),
     [state.outcomes, pack.rewards],
@@ -174,7 +186,7 @@ export function LessonRun({
     );
   }
 
-  if (!activity || !template) return null;
+  if (!activity || !template || !loadedView) return null;
 
   function goNext() {
     if (!persistProgress || state.activityIndex >= pack.activities.length - 1) {
@@ -298,7 +310,7 @@ export function LessonRun({
         }}
         bottomBar={bottomBar}
       >
-        <template.View
+        <loadedView.View
           key={activity.id}
           activity={activity}
           answer={state.answer}

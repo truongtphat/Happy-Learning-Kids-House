@@ -1,15 +1,9 @@
 import type { ActivityType } from '@dreamylearn/lesson-schema';
 
 import { isDrawn, type NunuPose } from '../../shared/ui/nunu';
+import { getTemplate } from '../activities/registry';
 import type { CheckResult } from './template';
 
-const THINKING: Partial<Record<ActivityType, NunuPose>> = {
-  'listen-and-pick': 'listen',
-  'tap-choice': 'look',
-  'count-objects': 'count',
-  'drag-match': 'carry',
-  sequence: 'arrange',
-};
 const RIGHT: readonly NunuPose[] = ['clap', 'jump', 'dance', 'proud'];
 const WRONG: readonly NunuPose[] = ['thumb', 'heart'];
 
@@ -38,7 +32,7 @@ export function poseFor(moment: NunuMoment, hasPicture: HasPicture = isDrawn): N
     if (hintShown && hasPicture('idea')) return 'idea';
     return takeTurns(WRONG, Math.max(0, wrongCount - 1), hasPicture);
   }
-  const thinking = THINKING[activityType];
+  const thinking = getTemplate(activityType)?.pose;
   return thinking && hasPicture(thinking) ? thinking : 'think';
 }
 

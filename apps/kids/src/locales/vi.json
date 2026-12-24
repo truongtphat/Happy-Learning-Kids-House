@@ -61,6 +61,7 @@
     "progress": "{{current}} trên {{total}}",
     "loading": "Đang chuẩn bị bài học…",
     "loadError": "Chưa mở được bài học. Mình về bản đồ nhé.",
+    "update": "Cập nhật",
     "nunuHappy": "Nunu đang vui",
     "nunuCheering": "Nunu đang cổ vũ con",
     "leaveTitle": "Con muốn dừng bài học?",

@@ -1,6 +1,14 @@
 import type { Language } from '@dreamylearn/language';
-import type { Activity, ActivityType, AudioSlot } from '@dreamylearn/lesson-schema';
+import type { Activity, ActivityType, AnswerRules, AudioSlot } from '@dreamylearn/lesson-schema';
 import type { ComponentType } from 'react';
+
+import type { NunuPose } from '../../shared/ui/nunu';
+
+/** The part of a format of the lesson schema that playing it needs. */
+type PlayableFormat<TActivity extends Activity, TAnswer> = {
+  schema: { shape: { type: { value: TActivity['type'] } } };
+  answer: AnswerRules<TActivity, TAnswer>;
+};
 
 export type CheckResult = 'none' | 'correct' | 'retry';
 
@@ -17,26 +25,28 @@ export type ActivityViewProps<TActivity extends Activity, TAnswer> = {
   playAudio: (slot: AudioSlot | undefined, language: Language) => Promise<boolean>;
 };
 
-export type ActivityTemplate<TActivity extends Activity, TAnswer> = {
-  type: TActivity['type'];
-  emptyAnswer: (activity: TActivity) => TAnswer;
-  isComplete: (activity: TActivity, answer: TAnswer) => boolean;
-  isCorrect: (activity: TActivity, answer: TAnswer) => boolean;
-  View: ComponentType<ActivityViewProps<TActivity, TAnswer>>;
+/** What the player knows about one question format. */
+export type RegisteredTemplate = AnswerRules<Activity, unknown> & {
+  type: ActivityType;
+  /** How Nunu waits while the child thinks. */
+  pose: NunuPose;
+  /** Fetched together with the lesson, so no question has to wait for its view. */
+  loadView: () => Promise<ActivityView>;
 };
 
-/** Type-erased template, so one registry can hold all five. */
-export type RegisteredTemplate = {
-  type: ActivityType;
-  emptyAnswer: (activity: Activity) => unknown;
-  isComplete: (activity: Activity, answer: unknown) => boolean;
-  isCorrect: (activity: Activity, answer: unknown) => boolean;
-  View: ComponentType<ActivityViewProps<Activity, unknown>>;
-};
+export type ActivityView = ComponentType<ActivityViewProps<Activity, unknown>>;
 
 // Safe: the player only hands a template activities of the type it is registered for.
 export function registerTemplate<TActivity extends Activity, TAnswer>(
-  template: ActivityTemplate<TActivity, TAnswer>,
+  format: PlayableFormat<TActivity, TAnswer>,
+  player: {
+    pose: NunuPose;
+    loadView: () => Promise<ComponentType<ActivityViewProps<TActivity, TAnswer>>>;
+  },
 ): RegisteredTemplate {
-  return template as unknown as RegisteredTemplate;
+  return {
+    type: format.schema.shape.type.value,
+    ...format.answer,
+    ...player,
+  } as unknown as RegisteredTemplate;
 }

@@ -15,7 +15,7 @@ export interface ActivityFormProps {
 }
 
 // Each form receives only its own activity type; the registry dispatches by type, so the narrowing cast is safe.
-export const activityForms: Partial<Record<ActivityType, ComponentType<ActivityFormProps>>> = {
+export const activityForms: Record<ActivityType, ComponentType<ActivityFormProps>> = {
   'tap-choice': TapChoiceForm as ComponentType<ActivityFormProps>,
   'listen-and-pick': ListenAndPickForm as ComponentType<ActivityFormProps>,
   'count-objects': CountObjectsForm as ComponentType<ActivityFormProps>,

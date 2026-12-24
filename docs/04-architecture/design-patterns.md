@@ -45,7 +45,9 @@ What we use, where, which problem it solves, and what it costs. Database techniq
 | Pattern | Where | Problem it solves | Price |
 |---|---|---|---|
 | **Features with a front door** | `features/<name>/index.ts` | Everything depends on everything | Agreed, not enforced by a tool |
-| **One contract for activities** | `ActivityProps`, template list in `features/activities` | The player would need to know each type | A new type must fit the contract |
+| **One definition per question format** | `lesson-schema/src/activities/<type>/`: fields and rules (`schema.ts`, `index.ts`), answers (`answer.ts`), what authors need (`authoring.ts`). The kids app adds pose and view in `features/activities`, the Studio its form | The same list of types stood in eight places; a new format meant searching for them | A format must fit the contract. Lists by type are `Record<ActivityType, …>`, so the compiler names what is missing |
+| **Two entries of one package** | `@dreamylearn/lesson-schema` and `…/authoring`; eslint keeps the second out of the kids app | Children would download what only authors need | Two places to look |
+| **Views come with the lesson** | `activities/views.ts`, called in `load-lesson.ts` | A child would wait in the middle of a lesson for the next question's view | If a file is gone after an update, the lesson does not open and offers a new start |
 | **One list, everything loops over it** | `packages/language`; the API's copy in `Features/Languages` | Adding a language meant searching about 25 places | Two lists, kept equal by a test |
 | **Read tolerantly, write strictly** | `known-languages.ts` in the kids app; building, Studio and API stay strict | One unknown entry closed every island in an older app | Something can be missing without a message to the child |
 | **Load on demand** | `lazy` routes, sync loaded after start | 150 KB budget | A short wait at first use |

@@ -5,6 +5,7 @@ import {
   type LocalizedText,
   validateLessonPack,
 } from '@dreamylearn/lesson-schema';
+import { authoringOf, PLACEHOLDER, type TextName } from '@dreamylearn/lesson-schema/authoring';
 
 import type { LessonDraft } from './draft-ops';
 import { parseIssue } from './schema-issue';
@@ -29,8 +30,14 @@ type TextField = {
   value: ItemLabel | undefined;
 };
 
-// What a new activity starts with (activity-defaults.ts).
-const PLACEHOLDER = '…';
+const TEXT_LABELS: Record<TextName, string> = {
+  choice: 'editor.choice.choiceNumber',
+  'target-caption': 'editor.choice.targetCaption',
+  'counted-object': 'editor.count.objectLabel',
+  'pair-item': 'editor.pairs.itemLabel',
+  'pair-target': 'editor.pairs.targetLabel',
+  'sequence-item': 'editor.sequence.position',
+};
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have exactly one correct choice': 'editor.checks.oneCorrect',
@@ -42,60 +49,6 @@ function isMissing(text: string | undefined): boolean {
   return trimmed === '' || trimmed === PLACEHOLDER;
 }
 
-function numberedLabels(
-  items: { label: ItemLabel }[],
-  listName: string,
-  labelKey: string,
-): TextField[] {
-  return items.map((item, index) => ({
-    field: `${listName}.${index}.label`,
-    labelKey,
-    number: index + 1,
-    value: item.label,
-  }));
-}
-
-function templateTexts(activity: Activity): TextField[] {
-  switch (activity.type) {
-    case 'listen-and-pick':
-      return [
-        ...numberedLabels(activity.choices, 'choices', 'editor.choice.choiceNumber'),
-        {
-          field: 'targetCaption',
-          labelKey: 'editor.choice.targetCaption',
-          value: activity.targetCaption,
-        },
-      ];
-    case 'tap-choice':
-      return numberedLabels(activity.choices, 'choices', 'editor.choice.choiceNumber');
-    case 'count-objects':
-      return [
-        {
-          field: 'object.label',
-          labelKey: 'editor.count.objectLabel',
-          value: activity.object.label,
-        },
-      ];
-    case 'drag-match':
-      return activity.pairs.flatMap((pair, index) => [
-        {
-          field: `pairs.${index}.item.label`,
-          labelKey: 'editor.pairs.itemLabel',
-          number: index + 1,
-          value: pair.item.label,
-        },
-        {
-          field: `pairs.${index}.target.label`,
-          labelKey: 'editor.pairs.targetLabel',
-          number: index + 1,
-          value: pair.target.label,
-        },
-      ]);
-    case 'sequence':
-      return numberedLabels(activity.items, 'items', 'editor.sequence.position');
-  }
-}
-
 function activityTexts(activity: Activity): TextField[] {
   const { prompt, hint, feedback } = activity;
   return [
@@ -104,7 +57,9 @@ function activityTexts(activity: Activity): TextField[] {
     ...(hint ? [{ field: 'hint', labelKey: 'editor.fields.hint', value: hint }] : []),
     { field: 'feedback.correct', labelKey: 'editor.fields.correct', value: feedback?.correct },
     { field: 'feedback.retry', labelKey: 'editor.fields.retry', value: feedback?.retry },
-    ...templateTexts(activity),
+    ...authoringOf(activity.type)
+      .texts(activity)
+      .map(({ name, ...text }) => ({ ...text, labelKey: TEXT_LABELS[name] })),
   ];
 }
 

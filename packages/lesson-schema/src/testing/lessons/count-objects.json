@@ -1,0 +1,129 @@
+{
+  "good": [
+    {
+      "name": "three things",
+      "activity": {
+        "id": "a1",
+        "type": "count-objects",
+        "prompt": {
+          "en": "How many apples?",
+          "vi": "Có mấy quả táo?"
+        },
+        "object": {
+          "label": {
+            "en": "apple",
+            "vi": "quả táo"
+          },
+          "symbol": "🍎"
+        },
+        "count": 3,
+        "choices": [2, 3, 4],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "the right number is no answer",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "count-objects",
+        "prompt": {
+          "en": "How many apples?",
+          "vi": "Có mấy quả táo?"
+        },
+        "object": {
+          "label": {
+            "en": "apple",
+            "vi": "quả táo"
+          },
+          "symbol": "🍎"
+        },
+        "count": 3,
+        "choices": [1, 2],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same number twice",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "count-objects",
+        "prompt": {
+          "en": "How many apples?",
+          "vi": "Có mấy quả táo?"
+        },
+        "object": {
+          "label": {
+            "en": "apple",
+            "vi": "quả táo"
+          },
+          "symbol": "🍎"
+        },
+        "count": 3,
+        "choices": [3, 3, 4],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "eleven things",
+      "path": "count",
+      "activity": {
+        "id": "a1",
+        "type": "count-objects",
+        "prompt": {
+          "en": "How many apples?",
+          "vi": "Có mấy quả táo?"
+        },
+        "object": {
+          "label": {
+            "en": "apple",
+            "vi": "quả táo"
+          },
+          "symbol": "🍎"
+        },
+        "count": 11,
+        "choices": [10, 11],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}
