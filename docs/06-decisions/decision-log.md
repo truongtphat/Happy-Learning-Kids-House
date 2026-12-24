@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-24 | **No help button in language lessons.** The question is shown only in the language taught. Replaces the help part of "a question and its answers are always in the same language"; that rule stays | Chosen by the user. Questions must be short and explained by pictures | [Bilingual model](../03-content/bilingual-model.md#questions-and-answers) |
 | 2026-12-24 | **M18 approved: one place for languages,** as planned, before M20, M21 and M14 | Approved by the user | [M18 plan](../08-delivery/m18-plan.md) |
 | 2026-12-24 | **The journey of a lesson, from creating to finishing, is one maintained page.** A check guards the files it names, and one automatic test will walk the same steps | Wish of the user: see and keep the whole flow | [Lesson journey](../04-architecture/lesson-journey.md) |
 | 2026-12-24 | **M21 comes after M20, before M14. Children answer with tiles and a number pad; the keyboard is only for short answers. Questions in the child's own words have no right or wrong and are never saved** | Chosen by the user. Many children of 6 cannot type; free text could hold private things | [Question formats](../01-product/question-types-spec.md#choices-made) |

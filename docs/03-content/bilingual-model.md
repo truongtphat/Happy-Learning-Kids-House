@@ -22,13 +22,13 @@ related:
 ## Questions and answers
 **Rule from the user (2026-12-24): a question and its answers are always in the same language.** Built with [M20](../08-delivery/m20-plan.md); until then the app still shows questions of language lessons in the child's language.
 
-| Lesson | Question, hint, praise and answers | Help button |
-|---|---|---|
-| Teaches a language (English, Tiếng Việt) | In that language | The question in the child's language, only if that is another one |
-| Teaches a subject (Math) | In the child's language | None |
+| Lesson | Question, hint, praise and answers |
+|---|---|
+| Teaches a language (English, Tiếng Việt) | In that language |
+| Teaches a subject (Math) | In the child's language |
 
 - Buttons and menus stay in the child's language.
-- Help is free: no fewer stars, no remark. **Why it exists:** many children of 6 cannot read or understand a question in a language they are only starting to learn.
+- **No help button in the child's language** (user, 2026-12-24). Questions in language lessons must therefore be short and simple, with pictures that explain them; an adult can help.
 - No lesson asks for a translation, because that needs two languages.
 
 ## Vietnamese wording

@@ -26,7 +26,7 @@ Close M20 without an open finding above low.
 2. The place check runs on saving, review and publishing; it cannot be avoided by sending to review directly.
 3. Titles are shown as text only.
 4. Session cleanup never removes the marks that uncover a copied session.
-5. Help and questions add no new data about a child.
+5. The change of question language adds no new data about a child.
 6. A new row in the security log.
 
 ## Report

@@ -38,7 +38,7 @@ An author creates a lesson and says what it teaches.
 
 ## Rules
 - After changing the answer to 2, a level that no longer fits is cleared.
-- In the editor, the text field of the lesson's language comes first; the other one says "for the help button". Both stay required.
+- In the editor, the text field of the lesson's language comes first. Both stay required, because the lesson format needs both; children see only the first.
 - Reviewers do not see the button.
 - Texts from the [plan](../../m20-plan.md#new-texts), in both languages.
 

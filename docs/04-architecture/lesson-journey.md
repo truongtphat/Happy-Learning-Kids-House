@@ -105,7 +105,7 @@ flowchart TB
 ## What will change this journey
 | Milestone | Step |
 |---|---|
-| [M20](../08-delivery/m20-plan.md) | 1: "New lesson". 7: question and answers in one language, help button |
+| [M20](../08-delivery/m20-plan.md) | 1: "New lesson". 7: question and answers in one language |
 | [M21](../08-delivery/m21-plan.md) | 2 and 7: more question formats. 6: "This lesson needs the newest app" |
 | [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
 | [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |
