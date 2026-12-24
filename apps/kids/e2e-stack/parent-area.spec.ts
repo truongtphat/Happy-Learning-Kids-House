@@ -10,7 +10,7 @@ test('parent signs up, adds a child, sees progress, sets a time limit and logs o
 
   await page.getByRole('tab', { name: 'Progress' }).click();
   await expect(page.getByRole('heading', { name: "Mai's progress" })).toBeVisible();
-  await expect(page.getByText('No lessons finished yet.')).toBeVisible();
+  await expect(page.getByText('Lessons will show up here.')).toBeVisible();
 
   await page.getByRole('tab', { name: 'Settings' }).click();
   await page.getByLabel('Daily play time').selectOption({ index: 1 });

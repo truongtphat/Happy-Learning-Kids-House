@@ -21,8 +21,13 @@ test('a picture goes from the Studio to a child, who colors it offline; only num
   parent.setDefaultTimeout(20_000);
   test.skip(!MEDIA_ROOT, 'Set Media__LocalRoot (written by the run-local start script).');
   const fileName = `owl ${testInfo.project.name} ${Date.now() % 100_000}`;
+  const size = parent.viewportSize()!;
+  const filmed = (person: string) => ({
+    viewport: size,
+    recordVideo: { dir: testInfo.outputPath(person), size },
+  });
   const studio = await (
-    await browser.newContext({ baseURL: STUDIO, viewport: parent.viewportSize() })
+    await browser.newContext({ baseURL: STUDIO, ...filmed('studio') })
   ).newPage();
   studio.setDefaultTimeout(20_000);
   const row = studio.getByRole('listitem', { name: fileName, exact: true });
@@ -65,7 +70,7 @@ test('a picture goes from the Studio to a child, who colors it offline; only num
 
   const password = await signUpWithChild(parent);
   await openPass(parent, password);
-  const child = await linkDevice(parent, browser, baseURL, { viewport: parent.viewportSize() });
+  const child = await linkDevice(parent, browser, baseURL, filmed('child'));
   child.setDefaultTimeout(20_000);
   const network = await servePublishedPacks(child);
   const messages = recordMessages(child);

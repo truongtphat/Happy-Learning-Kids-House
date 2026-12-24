@@ -3,7 +3,8 @@ import { expect, type Locator, type Page } from '@playwright/test';
 export type Spot = [x: number, y: number];
 type Finger = { id: number; at: Spot };
 
-export const paperOf = (page: Page): Locator => page.getByRole('img', { name: /^Paper: / });
+export const paperOf = (page: Page): Locator =>
+  page.getByRole('img', { name: /^(Paper|Giấy vẽ): / });
 
 /** A picture that is open and can be drawn on. */
 export async function startPicture(page: Page, name: string): Promise<void> {

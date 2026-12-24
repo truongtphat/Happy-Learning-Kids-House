@@ -40,7 +40,7 @@ test("an adult opens the child's own device, ends access and renews it with the 
   await expect(child.getByRole('heading', { name: 'Your world' })).toBeVisible();
 
   await parent.getByRole('tab', { name: 'Progress' }).click();
-  await expect(parent.getByText('No lessons finished yet.')).toBeHidden();
+  await expect(parent.getByText(/of \d+ right the first time/)).toBeVisible();
   await parent.getByRole('tab', { name: 'Children' }).click();
   await parent.getByRole('button', { name: 'End access' }).click();
   await expect(parent.getByRole('button', { name: 'Open for Mai' })).toBeVisible();
