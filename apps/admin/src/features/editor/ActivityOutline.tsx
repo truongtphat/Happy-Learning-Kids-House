@@ -2,11 +2,10 @@ import { localize } from '@dreamylearn/language';
 import { useLanguage } from '@dreamylearn/language/i18n';
 import type { Activity, ActivityType } from '@dreamylearn/lesson-schema';
 import { Button, ToolIcon } from '@dreamylearn/ui';
-import { type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { INPUT_CLASSES } from '../../shared/ui/input-classes';
-import { ACTIVITY_TYPES, DEFAULT_ACTIVITY_TYPE } from './activity-defaults';
+import { FormatPicker } from './FormatPicker';
 import type { LessonCheck } from './lesson-checks';
 
 /** The part of the lesson being edited: its details, or one activity by id. */
@@ -32,10 +31,14 @@ export function ActivityOutline({
 }: ActivityOutlineProps) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const [newType, setNewType] = useState<ActivityType>(DEFAULT_ACTIVITY_TYPE);
-  const typeSelectId = useId();
+  const [picking, setPicking] = useState(false);
   const problemsAt = (index?: number) =>
     checks.filter((check) => check.activityIndex === index).length;
+
+  function pick(type: ActivityType) {
+    setPicking(false);
+    onAdd(type);
+  }
 
   return (
     <nav aria-labelledby="editor-activities-heading" className="flex flex-col gap-3">
@@ -73,32 +76,16 @@ export function ActivityOutline({
         <p className="text-ink-soft">{t('editor.activities.empty')}</p>
       ) : null}
       {readOnly ? null : (
-        <div className="flex flex-wrap items-end gap-2">
-          <label htmlFor={typeSelectId} className="flex flex-1 basis-44 flex-col gap-1">
-            {t('editor.activities.addType')}
-            <select
-              id={typeSelectId}
-              className={INPUT_CLASSES}
-              value={newType}
-              onChange={(event) => setNewType(event.target.value as ActivityType)}
-            >
-              {ACTIVITY_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {t(`editor.activityTypes.${type}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <Button
-            size="compact"
-            variant="secondary"
-            icon={<ToolIcon name="plus" size={20} />}
-            onClick={() => onAdd(newType)}
-          >
-            {t('editor.activities.add')}
-          </Button>
-        </div>
+        <Button
+          size="compact"
+          variant="secondary"
+          icon={<ToolIcon name="plus" size={20} />}
+          onClick={() => setPicking(true)}
+        >
+          {t('editor.activities.add')}
+        </Button>
       )}
+      {picking ? <FormatPicker onPick={pick} onClose={() => setPicking(false)} /> : null}
     </nav>
   );
 }

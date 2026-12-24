@@ -8,6 +8,7 @@ import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import { Notice } from '../../shared/ui/Notice';
 import { ActivityEditor } from './ActivityEditor';
 import { ActivityOutline, type EditorSection } from './ActivityOutline';
+import { AdvicePanel } from './AdvicePanel';
 import { ChecksPanel } from './ChecksPanel';
 import {
   addActivity,
@@ -66,7 +67,7 @@ export function LessonEditor({
   const formRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<EditorView>('form');
   const [section, setSection] = useState<EditorSection>('details');
-  const [checkToOpen, setCheckToOpen] = useState<LessonCheck>();
+  const [fieldToFocus, setFieldToFocus] = useState<{ field: string }>();
   const [jsonText, setJsonText] = useState('');
   const [jsonErrorKey, setJsonErrorKey] = useState<string>();
 
@@ -86,8 +87,8 @@ export function LessonEditor({
 
   // Runs after the chosen form is on the screen.
   useEffect(() => {
-    if (checkToOpen && formRef.current) focusField(formRef.current, checkToOpen.field);
-  }, [checkToOpen]);
+    if (fieldToFocus && formRef.current) focusField(formRef.current, fieldToFocus.field);
+  }, [fieldToFocus]);
 
   function switchView(next: EditorView) {
     if (next === 'form' && jsonErrorKey) return;
@@ -115,14 +116,16 @@ export function LessonEditor({
     const target = activities[check.activityIndex ?? -1];
     setSection(target ? { activityId: target.id } : 'details');
     // A new object each time, so the same check can be opened twice.
-    setCheckToOpen({ ...check });
+    setFieldToFocus({ field: check.field });
   }
 
   function add(type: ActivityType) {
     const next = addActivity(draft, type);
     const added = next.activities?.at(-1);
     onChange(next);
-    if (added) setSection({ activityId: added.id });
+    if (!added) return;
+    setSection({ activityId: added.id });
+    setFieldToFocus({ field: 'prompt' });
   }
 
   function remove(activityId: string) {
@@ -205,6 +208,7 @@ export function LessonEditor({
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <ChecksPanel checks={checks} onOpen={openCheck} />
+            <AdvicePanel draft={draft} />
             <div
               ref={formRef}
               tabIndex={-1}

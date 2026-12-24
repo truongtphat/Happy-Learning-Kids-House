@@ -14,6 +14,7 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-24 | **A lesson has at most four question formats** (planned: three). `lang-words-06`, with five, stays as it is | Chosen by the user. With three, 7 of the 14 approved new questions would not fit, and 10 of the 83 lessons already had more | [Mix of formats](../03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson) |
 | 2026-12-24 | **M21 approved: more question formats,** with its new texts and the 14 new questions | Approved by the user | [M21 plan](../08-delivery/m21-plan.md) |
 | 2026-12-24 | **M20 approved: lessons with a language,** with its new texts and the four replaced questions, without a help button | Approved by the user | [M20 plan](../08-delivery/m20-plan.md) |
 | 2026-12-24 | **No help button in language lessons.** The question is shown only in the language taught. Replaces the help part of "a question and its answers are always in the same language"; that rule stays | Chosen by the user. Questions must be short and explained by pictures | [Bilingual model](../03-content/bilingual-model.md#questions-and-answers) |

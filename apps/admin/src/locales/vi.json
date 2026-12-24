@@ -136,23 +136,22 @@
       "title": "Hoạt động",
       "empty": "Chưa có hoạt động nào. Thêm hoạt động đầu tiên bên dưới.",
       "item": "Hoạt động {{number}}",
-      "addType": "Loại hoạt động",
-      "add": "Thêm hoạt động",
+      "add": "Thêm câu hỏi",
       "moveUp": "Lên",
       "moveDown": "Xuống",
       "remove": "Xóa",
       "confirmRemove": "Xóa hoạt động này?"
     },
     "activityTypes": {
-      "listen-and-pick": "Nghe và chọn",
-      "tap-choice": "Chạm để chọn đáp án",
-      "drag-match": "Nối cặp",
-      "count-objects": "Đếm vật",
-      "sequence": "Sắp xếp theo thứ tự",
+      "tap-choice": "Chọn một",
       "multi-choice": "Chọn nhiều",
+      "drag-match": "Nối cặp",
+      "sequence": "Sắp thứ tự",
       "sort-groups": "Xếp nhóm",
       "fill-blank": "Điền vào chỗ trống",
-      "short-answer": "Trả lời ngắn"
+      "short-answer": "Trả lời ngắn",
+      "listen-and-pick": "Nghe và chọn",
+      "count-objects": "Đếm"
     },
     "choice": {
       "choiceNumber": "Lựa chọn {{number}}",
@@ -290,14 +289,34 @@
       "kindRight": "Có đáp án đúng",
       "kindOwn": "Bé tự kể, không có đúng sai",
       "rightHelp": "Bé gõ một hoặc hai từ. Hãy liệt kê mọi đáp án đúng, ví dụ “dê” và “con dê”. Không phân biệt chữ hoa và dấu chấm cuối câu, nhưng dấu tiếng Việt phải đúng.",
-      "ownHelp": "Bé viết tự do rồi xem câu trả lời mẫu của bạn. Những gì bé viết không bao giờ được lưu. Câu này không tính sao.",
+      "ownHelp": "Bé viết tự do rồi xem câu trả lời mẫu của bạn. Câu này không tính sao.",
       "title": "Đáp án đúng",
       "titleEn": "Đáp án đúng (tiếng Anh)",
       "titleVi": "Đáp án đúng (tiếng Việt)",
       "answer": "đáp án {{number}}",
       "add": "Thêm đáp án",
       "remove": "Xóa đáp án {{number}}",
-      "sample": "Câu trả lời mẫu"
+      "sample": "Câu trả lời mẫu",
+      "notSaved": "Những gì bé gõ không được lưu. Bạn không thể đọc được."
+    },
+    "formats": {
+      "title": "Chọn dạng câu hỏi",
+      "about": {
+        "tap-choice": "Chạm vào một đáp án đúng.",
+        "multi-choice": "Chạm vào tất cả đáp án đúng.",
+        "drag-match": "Nối những thứ đi với nhau.",
+        "sequence": "Xếp từ, số hoặc các bước theo đúng thứ tự.",
+        "sort-groups": "Xếp mỗi thứ vào đúng nhóm.",
+        "fill-blank": "Đặt từ, chữ cái hoặc số vào câu.",
+        "short-answer": "Gõ một hoặc hai từ, hoặc tự kể.",
+        "listen-and-pick": "Nghe một từ rồi chạm vào đáp án.",
+        "count-objects": "Đếm rồi chạm vào số đúng."
+      }
+    },
+    "advice": {
+      "title": "Gợi ý",
+      "manyFormats": "Bài học này có {{formats}} dạng câu hỏi. Tối đa {{max}} dạng thì dễ hơn cho bé.",
+      "typedEarly": "Hoạt động {{number}}: gõ chữ khó với bé. Hãy đặt câu này ở cuối hoặc gần cuối."
     }
   },
   "voices": {

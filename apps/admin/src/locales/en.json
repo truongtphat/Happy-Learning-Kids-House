@@ -136,23 +136,22 @@
       "title": "Activities",
       "empty": "No activities yet. Add the first one below.",
       "item": "Activity {{number}}",
-      "addType": "Activity type",
-      "add": "Add activity",
+      "add": "Add question",
       "moveUp": "Move up",
       "moveDown": "Move down",
       "remove": "Remove",
       "confirmRemove": "Remove this activity?"
     },
     "activityTypes": {
-      "listen-and-pick": "Listen and pick",
-      "tap-choice": "Tap the answer",
-      "drag-match": "Match the pairs",
-      "count-objects": "Count the objects",
-      "sequence": "Put in order",
+      "tap-choice": "Single choice",
       "multi-choice": "Multiple choice",
+      "drag-match": "Matching",
+      "sequence": "Put in order",
       "sort-groups": "Sort into groups",
       "fill-blank": "Fill in the blank",
-      "short-answer": "Short answer"
+      "short-answer": "Short answer",
+      "listen-and-pick": "Listen and choose",
+      "count-objects": "Count"
     },
     "choice": {
       "choiceNumber": "Choice {{number}}",
@@ -290,14 +289,34 @@
       "kindRight": "There is a right answer",
       "kindOwn": "Own words, no right or wrong",
       "rightHelp": "Children type one or two words. List every answer that is right, for example with and without “a”. Capitals and a full stop do not matter; Vietnamese marks do.",
-      "ownHelp": "Children write freely and then see your possible answer. What they write is never saved. It does not count for stars.",
+      "ownHelp": "Children write freely and then see your possible answer. It does not count for stars.",
       "title": "Right answers",
       "titleEn": "Right answers (English)",
       "titleVi": "Right answers (Vietnamese)",
       "answer": "answer {{number}}",
       "add": "Add answer",
       "remove": "Remove answer {{number}}",
-      "sample": "Possible answer"
+      "sample": "Possible answer",
+      "notSaved": "The child’s text is not saved. You cannot read it."
+    },
+    "formats": {
+      "title": "Choose a format",
+      "about": {
+        "tap-choice": "Tap the one right answer.",
+        "multi-choice": "Tap all the right answers.",
+        "drag-match": "Bring together what belongs together.",
+        "sequence": "Put words, numbers or steps in the right order.",
+        "sort-groups": "Put each thing into its group.",
+        "fill-blank": "Put words, letters or a number into a sentence.",
+        "short-answer": "Type one or two words, or answer in own words.",
+        "listen-and-pick": "Hear a word and tap what it is.",
+        "count-objects": "Count the things and tap the number."
+      }
+    },
+    "advice": {
+      "title": "Advice",
+      "manyFormats": "This lesson has {{formats}} formats. Children find up to {{max}} easier.",
+      "typedEarly": "Activity {{number}}: typing is hard for children. Make it the last or second last question."
     }
   },
   "voices": {

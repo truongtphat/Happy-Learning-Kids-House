@@ -47,6 +47,8 @@ The formats follow one after the other because all touch the same lists and text
 ## Changed since the proposal
 **An older app is told when it opens the lesson, not by the catalog.** The catalog is made without reading lesson content, so listing formats there would need a new database column. The lesson file already says it.
 
+**A lesson has at most four formats, not three** (the user, 2026-12-24). 7 of the 14 new questions are the fourth format of their lesson, and 10 of today's lessons already had more than three.
+
 ## New texts
 Approved by the user on 2026-12-24 with the plan.
 

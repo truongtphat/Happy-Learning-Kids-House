@@ -151,8 +151,8 @@ async function createDraft(page: Page, lesson: NewLesson): Promise<void> {
 
 async function writeAndSend(page: Page, lesson: NewLesson): Promise<void> {
   await fill(page, 'objective', lesson.title);
-  await page.getByLabel('Activity type').selectOption('tap-choice');
-  await page.getByRole('button', { name: 'Add activity' }).click();
+  await page.getByRole('button', { name: 'Add question' }).click();
+  await page.getByRole('button', { name: 'Single choice' }).click();
   await fill(page, 'prompt', lesson.question);
   await page.locator('details summary').first().click();
   await fill(page, 'feedback.correct', PRAISE);

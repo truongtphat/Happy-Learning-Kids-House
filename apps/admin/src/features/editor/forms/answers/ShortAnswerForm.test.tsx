@@ -21,6 +21,14 @@ describe('ShortAnswerForm', () => {
     expect(screen.queryByRole('button', { name: /English.*Remove/ })).toBeNull();
   });
 
+  it('says that nobody can read what a child types, for both kinds', async () => {
+    renderForm('short-answer');
+    const promise = 'The child’s text is not saved. You cannot read it.';
+    expect(screen.getByText(promise)).toBeInTheDocument();
+    await chooseKind('Own words, no right or wrong');
+    expect(screen.getByText(promise)).toBeInTheDocument();
+  });
+
   it('keeps between one and eight answers of up to 40 letters', async () => {
     const form = renderForm('short-answer');
     for (let count = 2; count < 8; count += 1)

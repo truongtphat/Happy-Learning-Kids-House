@@ -90,7 +90,7 @@ flowchart TB
 | Step | What happens | If it goes wrong | Code |
 |---|---|---|---|
 | 1. Create | Title in both languages, what it teaches, a level that fits. The server makes the name for addresses and writes place and language into the draft. Or a new version of an existing lesson | Two people take the same name: the second gets the next number. Place or language changed in the JSON view: `lesson_place_mismatch`, nothing is saved | `NewLessonScreen.tsx`, `level-choice.ts`, `LessonDraftService.cs`, `LessonPlacement.cs`, `LessonSlugMaker.cs` |
-| 2. Write and try | Questions as data, checks while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
+| 2. Write and try | A format chosen from pictures, questions as data, checks and advice while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
 | 3. Review | Someone else reads it. An admin may approve their own | Back to the author with a note | `ReviewDialogs.tsx`, `LessonTransitions.cs` |
 | 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
 | 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog. A level in a language the app does not know is left out | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |

@@ -36,6 +36,7 @@ export function ShortAnswerForm({ activity, readOnly, onChange }: ShortAnswerFor
       <p className="text-ink-soft">
         {t(accepted ? 'editor.answers.rightHelp' : 'editor.answers.ownHelp')}
       </p>
+      <p className="text-ink-soft">{t('editor.answers.notSaved')}</p>
       <ImagePathField
         label={t('editor.choice.image')}
         value={image}

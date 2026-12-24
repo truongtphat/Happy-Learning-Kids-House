@@ -45,7 +45,7 @@ All pictures exist in these lessons.
 
 ## Steps
 1. Add the questions with hint and feedback; the 14 lessons get their next version in `catalog.json`.
-2. Content rules as tests: at most three formats in a lesson, one keyboard answer, and that one last or second last.
+2. Content rules as tests: the [mix of formats](../../../03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson): at most four formats in a lesson (`lang-words-06` is the one exception), one keyboard answer, and that one last or second last.
 3. `author-lesson` skill: which format for which goal; tiles before keyboard.
 
 ## Checks

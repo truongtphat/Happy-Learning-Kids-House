@@ -105,7 +105,7 @@ The plan with its order, texts and effects is in [M21](../08-delivery/m21-plan.m
 ## Risks
 | Risk | Answer |
 |---|---|
-| Too many formats confuse young children | At most three formats in one lesson; new ones first in later levels |
+| Too many formats confuse young children | At most [four formats in one lesson](../03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson); new ones first in later levels |
 | A right answer is not in the author's list and counts as wrong | Preview, several accepted answers, tiles as the normal choice; watch it in the pilot |
 | The keyboard hides the question | Question and field at the top; tested on real phones, which a browser test cannot replace |
 

@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -71,6 +71,12 @@ A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `p
 9. **short-answer**: type one or two words, or answer in own words without right or wrong
 
 New content means new data, not new code. Add a template only when a lesson truly needs one.
+
+### Mix of formats in a lesson
+- **At most four formats in one lesson**, so that children do not learn a new way of answering with every question. `lang-words-06` has five from before the rule and keeps them.
+- **At most one short answer, as the last or second last question:** typing is the hardest way to answer.
+
+The content tests enforce both for our lessons; the Studio only advises, and never blocks a review.
 
 ## Template fields (schema v1)
 Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
