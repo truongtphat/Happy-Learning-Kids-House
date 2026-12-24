@@ -1,3 +1,4 @@
+import { allTexts } from '@dreamylearn/language';
 import type { Activity, LocalizedText } from '@dreamylearn/lesson-schema';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +8,7 @@ import { LocalizedTextField } from './LocalizedTextField';
 // Fields every activity type shares; per-template fields live in the ActivityForm registry.
 
 function isBlank(value: LocalizedText | undefined): boolean {
-  return (value?.en ?? '') === '' && (value?.vi ?? '') === '';
+  return value === undefined || allTexts(value).every((text) => text === '');
 }
 
 export function PromptField({ activity, readOnly, onChange }: ActivityFormProps) {

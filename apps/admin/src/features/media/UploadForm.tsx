@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, LANGUAGES } from '@dreamylearn/language';
 import { Button, ToolIcon } from '@dreamylearn/ui';
 import { type DragEvent, type FormEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,7 +37,7 @@ function toPendingFile(file: File, id: number): PendingFile {
     file,
     kind: kind ?? 'image',
     name: suggestedName(file.name),
-    locale: 'en',
+    locale: DEFAULT_LANGUAGE,
     uploading: false,
     errorKey: problem ? `errors.${problem}` : undefined,
     refused: problem !== undefined,
@@ -188,7 +189,7 @@ function PendingRow({ item, onChange, onRemove }: PendingRowProps) {
             disabled={item.uploading}
             onChange={(event) => onChange({ locale: event.target.value })}
           >
-            {['en', 'vi'].map((locale) => (
+            {LANGUAGES.map((locale) => (
               <option key={locale} value={locale}>
                 {languageName(locale, i18n.language)}
               </option>

@@ -1,3 +1,5 @@
+import { localize, otherLanguage } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
@@ -5,7 +7,6 @@ import { LinkButton } from '../../shared/ui/LinkButton';
 import type { LessonGroup } from './filter-lessons';
 import { lessonLinkState } from './lesson-list-address';
 import { latestVersionPath, nextStep, type Viewer } from './lesson-next-step';
-import { pickTitle } from './lesson-title';
 import type { LessonListItem } from './lessons-api';
 import { StatusBadge } from './StatusBadge';
 
@@ -21,9 +22,10 @@ const CELL = 'border-t border-border px-4 py-2 text-left align-middle font-norma
 
 /** All lessons of one level. */
 export function LessonTable({ group, viewer }: { group: LessonGroup; viewer: Viewer }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const { islandSlug, islandName, levelTitle } = group;
-  const groupName = `${pickTitle(islandName, i18n.language)} · ${pickTitle(levelTitle, i18n.language)}`;
+  const groupName = `${localize(islandName, language)} · ${localize(levelTitle, language)}`;
 
   return (
     <section>
@@ -67,18 +69,19 @@ export function LessonTable({ group, viewer }: { group: LessonGroup; viewer: Vie
 }
 
 function LessonRow({ lesson, viewer }: { lesson: LessonListItem; viewer: Viewer }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const { search } = useLocation();
-  const title = pickTitle(lesson.title, i18n.language);
-  const otherLanguage = i18n.language === 'vi' ? 'en' : 'vi';
+  const title = localize(lesson.title, language);
+  const secondLanguage = otherLanguage(language);
   const stepLabel = t(`common.${nextStep(lesson, viewer)}`);
 
   return (
     <tr className="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-center">
       <th scope="row" className={`${CELL} max-sm:col-span-2 max-sm:pb-0`}>
         <span className="block font-bold">{title}</span>
-        <span lang={otherLanguage} className="block text-ink-soft">
-          {pickTitle(lesson.title, otherLanguage)}
+        <span lang={secondLanguage} className="block text-ink-soft">
+          {localize(lesson.title, secondLanguage)}
         </span>
       </th>
       <td className={`${CELL} max-sm:border-t-0`}>

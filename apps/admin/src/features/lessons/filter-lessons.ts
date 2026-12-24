@@ -1,3 +1,5 @@
+import { allTexts } from '@dreamylearn/language';
+
 import { toSearchText } from '../../shared/search-text';
 import type { LessonListItem } from './lessons-api';
 
@@ -16,7 +18,7 @@ export function toStatusFilter(value: string | null): StatusFilter {
 export function searchLessons(lessons: LessonListItem[], query: string): LessonListItem[] {
   const words = toSearchText(query).split(/\s+/).filter(Boolean);
   return lessons.filter(({ title }) => {
-    const text = toSearchText(`${title.en} ${title.vi}`);
+    const text = toSearchText(allTexts(title).join(' '));
     return words.every((word) => text.includes(word));
   });
 }

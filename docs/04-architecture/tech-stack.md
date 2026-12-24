@@ -23,7 +23,7 @@ Everything installed is listed here, and nothing else; `check_tech_docs.py` comp
 | `typescript` | Errors found before running | `strict` everywhere |
 | `react-router` | Addresses and loading screens on demand | Its `lazy` keeps the first load small |
 | `tailwindcss`, `@tailwindcss/vite` | Styling from our colour and size tokens | Only used classes are shipped |
-| `i18next`, `react-i18next` | Texts in English and Vietnamese | Plural and fallback built in |
+| `i18next`, `react-i18next` | Texts in English and Vietnamese, set up once in `packages/language` | Plural and fallback built in |
 | `dexie` | IndexedDB: queue, results, settings | Safe versions of the local database, little code. `localStorage` only for small settings and counters |
 | `vite-plugin-pwa` | Service worker, installing | Creates the Workbox worker from settings |
 | `@fontsource/baloo-2`, `@fontsource/nunito` | Fonts with Vietnamese letters | From our own server, no call to Google |

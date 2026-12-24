@@ -16,6 +16,9 @@ Which folder does what. `check_tech_docs.py` fails when a folder is missing here
 flowchart TB
   kids["apps/kids"] --> ui["packages/ui"]
   kids --> schema["packages/lesson-schema"]
+  kids --> language["packages/language"]
+  admin --> language
+  schema --> language
   kids --> client["packages/api-client"]
   admin["apps/admin (Studio)"] --> ui
   admin --> schema
@@ -27,6 +30,8 @@ flowchart TB
 ```
 
 Apps never import each other. Packages never import an app.
+
+`packages/language` is the one place that knows which languages exist. Its main entry has no dependencies, so the first screen can use it; `@dreamylearn/language/i18n` adds i18next and React. The API keeps its own list in `Features/Languages`, because its Docker build sees only `api/`; a test compares both.
 
 ## Kids app: `apps/kids/src/features/`
 | Folder | What it does |
@@ -75,6 +80,7 @@ Apps never import each other. Packages never import an app.
 | `Drafting` | AI drafts (no provider connected) |
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
+| `Languages` | The list of languages, and reading `{ en, vi }` from the database |
 | `Import` | `import-catalog`: repository → database |
 | `Lessons` | Versions, status changes |
 | `Media` | Upload and storage |

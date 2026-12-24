@@ -6,7 +6,8 @@ const STORAGE_KEY = 'dreamylearn.language';
 async function startApp(savedLanguage?: string) {
   if (savedLanguage) localStorage.setItem(STORAGE_KEY, savedLanguage);
   vi.resetModules();
-  const { default: i18n, changeLanguage } = await import('./i18n');
+  const { default: i18n } = await import('./i18n');
+  const { changeLanguage } = await import('@dreamylearn/language/i18n');
   return { i18n, changeLanguage };
 }
 

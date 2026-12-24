@@ -1,9 +1,10 @@
+import { otherLanguage } from '@dreamylearn/language';
+import { changeLanguage, useLanguage } from '@dreamylearn/language/i18n';
 import { Icon, ToolIcon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 
 import { logout, useSession } from '../features/session/session';
-import { changeLanguage } from '../shared/i18n/i18n';
 
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: <Icon name="home" />, end: true },
@@ -17,9 +18,9 @@ const MENU_ENTRY_CLASSES =
   'focus-visible:outline-3 focus-visible:outline-primary';
 
 export function AppLayout() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const session = useSession();
-  const otherLanguage = i18n.language === 'en' ? 'vi' : 'en';
+  const nextLanguage = otherLanguage(useLanguage());
 
   return (
     <div className="flex min-h-dvh flex-col min-[900px]:flex-row">
@@ -52,9 +53,9 @@ export function AppLayout() {
           ) : null}
           <button
             type="button"
-            lang={otherLanguage}
+            lang={nextLanguage}
             className={MENU_ENTRY_CLASSES}
-            onClick={() => void changeLanguage(otherLanguage)}
+            onClick={() => void changeLanguage(nextLanguage)}
           >
             <ToolIcon name="globe" />
             <span className="max-sm:sr-only">{t('nav.switchLanguage')}</span>

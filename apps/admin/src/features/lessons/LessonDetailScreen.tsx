@@ -1,3 +1,5 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { Button } from '@dreamylearn/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,13 +9,13 @@ import { Notice } from '../../shared/ui/Notice';
 import { useSession } from '../session/session';
 import { canCreateDraft } from './lesson-actions';
 import { useLesson } from './lesson-hooks';
-import { pickTitle } from './lesson-title';
 import { createDraft } from './lessons-api';
 import { StatusBadge } from './StatusBadge';
 
 export function LessonDetailScreen() {
   const { lessonId = '' } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const navigate = useNavigate();
   const session = useSession();
   const role = session.status === 'signedIn' ? session.role : '';
@@ -40,9 +42,7 @@ export function LessonDetailScreen() {
       <Link className="inline-flex min-h-11 items-center underline" to="/lessons">
         {t('lessons.backToList')}
       </Link>
-      <h1 className="font-heading text-2xl font-semibold">
-        {pickTitle(lesson.title, i18n.language)}
-      </h1>
+      <h1 className="font-heading text-2xl font-semibold">{localize(lesson.title, language)}</h1>
       <p className="text-ink-soft">
         {t('lessons.publishedVersion')}:{' '}
         {lesson.currentPublishedVersion ?? t('lessons.notPublished')}

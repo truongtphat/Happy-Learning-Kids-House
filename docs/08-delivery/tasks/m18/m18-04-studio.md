@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M18-04 Studio uses the shared languages"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m18-plan.md
@@ -51,3 +51,5 @@ const FIELD_LABELS: Record<Language, string> = {
 - `pnpm --filter admin test` and `build`; `i18n_check.py` → no new line. `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24 by the main agent. 234 tests pass, in tests only import paths changed; build works; `i18n_check.py` prints the same. Both inputs of `LocalizedTextField` now have the same markup (label above input), which looks the same as before.

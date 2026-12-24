@@ -1,3 +1,5 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { useTranslation } from 'react-i18next';
 
 import { LinkButton } from '../../shared/ui/LinkButton';
@@ -5,7 +7,6 @@ import { Notice } from '../../shared/ui/Notice';
 import { Panel } from '../../shared/ui/Panel';
 import { type LessonsForStaff, useLessonsForStaff } from '../lessons/lesson-hooks';
 import { latestVersionPath } from '../lessons/lesson-next-step';
-import { pickTitle } from '../lessons/lesson-title';
 import type { LessonListItem } from '../lessons/lessons-api';
 import { useSession } from '../session/session';
 import {
@@ -72,11 +73,11 @@ function HomePanels({ lessons, staffId }: LessonsForStaff) {
 type TaskListProps = { lessons: LessonListItem[]; actionLabel: string; primary?: boolean };
 
 function TaskList({ lessons, actionLabel, primary = false }: TaskListProps) {
-  const { i18n } = useTranslation();
+  const language = useLanguage();
   return (
     <ul>
       {lessons.map((lesson) => {
-        const title = pickTitle(lesson.title, i18n.language);
+        const title = localize(lesson.title, language);
         return (
           <li
             key={lesson.id}
@@ -85,8 +86,7 @@ function TaskList({ lessons, actionLabel, primary = false }: TaskListProps) {
             <div className="min-w-0 flex-1">
               <p className="font-bold">{title}</p>
               <p className="text-ink-soft">
-                {pickTitle(lesson.islandName, i18n.language)} ·{' '}
-                {pickTitle(lesson.levelTitle, i18n.language)}
+                {localize(lesson.islandName, language)} · {localize(lesson.levelTitle, language)}
               </p>
             </div>
             <LinkButton
@@ -104,11 +104,11 @@ function TaskList({ lessons, actionLabel, primary = false }: TaskListProps) {
 }
 
 function CoverageRow({ island }: { island: IslandCoverage }) {
-  const { i18n } = useTranslation();
+  const language = useLanguage();
   return (
     <li>
       <p className="mb-1 flex justify-between gap-4">
-        <span className="font-bold">{pickTitle(island.name, i18n.language)}</span>
+        <span className="font-bold">{localize(island.name, language)}</span>
         <span>
           {island.live} / {island.total}
         </span>
