@@ -41,6 +41,8 @@ const TEXT_LABELS: Record<TextName, string> = {
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have exactly one correct choice': 'editor.checks.oneCorrect',
+  'must have at least two correct choices': 'editor.checks.twoCorrect',
+  'must have at least one wrong choice': 'editor.checks.oneWrong',
 };
 const COUNT_MISSING = 'choices must include the count';
 

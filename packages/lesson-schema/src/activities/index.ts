@@ -3,6 +3,7 @@ import type { z } from 'zod';
 import { countObjectsFormat } from './count-objects';
 import { dragMatchFormat } from './drag-match';
 import { listenAndPickFormat } from './listen-and-pick';
+import { multiChoiceFormat } from './multi-choice';
 import { sequenceFormat } from './sequence';
 import { tapChoiceFormat } from './tap-choice';
 
@@ -13,6 +14,7 @@ export const ACTIVITY_FORMATS = [
   dragMatchFormat,
   countObjectsFormat,
   sequenceFormat,
+  multiChoiceFormat,
 ] as const;
 
 export type Activity = z.infer<(typeof ACTIVITY_FORMATS)[number]['schema']>;

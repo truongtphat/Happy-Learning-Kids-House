@@ -40,4 +40,11 @@ describe('ChoiceTile', () => {
     expect(screen.getByRole('button', { name: 'Cat' })).toBeInTheDocument();
     expect(screen.getByText('Cat')).toHaveClass('sr-only');
   });
+
+  it('stays chosen while it is marked, when several can be chosen', () => {
+    const { rerender } = render(<ChoiceTile label="Dog" ticked={false} />);
+    expect(screen.getByRole('button', { name: 'Dog' })).toHaveAttribute('aria-pressed', 'false');
+    rerender(<ChoiceTile label="Dog" ticked state="retry" stateLabel="Try again" />);
+    expect(screen.getByRole('button', { name: /Dog/ })).toHaveAttribute('aria-pressed', 'true');
+  });
 });

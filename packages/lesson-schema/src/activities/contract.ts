@@ -3,10 +3,17 @@ import type { z } from 'zod';
 /** Reports a problem at a place inside the activity. */
 export type Report = (path: (string | number)[], message: string) => void;
 
+/** What may help after a wrong try. The player has a sentence for each kind. */
+export type RetryHelp =
+  | { kind: 'missing'; count: number }
+  /** The view marks what is wrong. */
+  | { kind: 'look-again' };
+
 export type AnswerRules<TActivity, TAnswer> = {
   emptyAnswer: (activity: TActivity) => TAnswer;
   isComplete: (activity: TActivity, answer: TAnswer) => boolean;
   isCorrect: (activity: TActivity, answer: TAnswer) => boolean;
+  retryHelp?: (activity: TActivity, answer: TAnswer) => RetryHelp | undefined;
 };
 
 /** What the player needs to know about a question format. Its view is in the kids app. */

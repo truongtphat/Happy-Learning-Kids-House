@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 
 import { CountObjectsForm } from './forms/choice/CountObjectsForm';
 import { ListenAndPickForm } from './forms/choice/ListenAndPickForm';
+import { MultiChoiceForm } from './forms/choice/MultiChoiceForm';
 import { TapChoiceForm } from './forms/choice/TapChoiceForm';
 import { DragMatchForm } from './forms/pairs/DragMatchForm';
 import { SequenceForm } from './forms/pairs/SequenceForm';
@@ -17,6 +18,7 @@ export interface ActivityFormProps {
 // Each form receives only its own activity type; the registry dispatches by type, so the narrowing cast is safe.
 export const activityForms: Record<ActivityType, ComponentType<ActivityFormProps>> = {
   'tap-choice': TapChoiceForm as ComponentType<ActivityFormProps>,
+  'multi-choice': MultiChoiceForm as ComponentType<ActivityFormProps>,
   'listen-and-pick': ListenAndPickForm as ComponentType<ActivityFormProps>,
   'count-objects': CountObjectsForm as ComponentType<ActivityFormProps>,
   'drag-match': DragMatchForm as ComponentType<ActivityFormProps>,

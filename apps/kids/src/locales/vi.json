@@ -59,6 +59,11 @@
     "tryAgain": "Thử lại",
     "listen": "Nghe",
     "hint": "Gợi ý",
+    "help": {
+      "missing_one": "Còn {{count}} cái nữa!",
+      "missing_other": "Còn {{count}} cái nữa!",
+      "look-again": "Con xem lại cái được đánh dấu nhé."
+    },
     "progress": "{{current}} trên {{total}}",
     "loading": "Đang chuẩn bị bài học…",
     "loadError": "Chưa mở được bài học. Mình về bản đồ nhé.",

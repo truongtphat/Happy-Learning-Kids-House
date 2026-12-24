@@ -47,5 +47,14 @@
         "field": "prompt"
       }
     ]
+  },
+  {
+    "type": "multi-choice",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
   }
 ]

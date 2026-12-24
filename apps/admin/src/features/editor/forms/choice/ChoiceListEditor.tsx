@@ -5,18 +5,40 @@ import { useTranslation } from 'react-i18next';
 
 import { INPUT_CLASSES } from '../../../../shared/ui/input-classes';
 import { ImagePathField } from '../ImagePathField';
-import { addChoice, MAX_CHOICES, MIN_CHOICES, removeChoice, setCorrect } from './choice-ops';
+import {
+  addChoice,
+  MAX_CHOICES,
+  MAX_SEVERAL_CHOICES,
+  MIN_CHOICES,
+  MIN_SEVERAL_CHOICES,
+  removeChoice,
+  setCorrect,
+  toggleCorrect,
+} from './choice-ops';
 import { ItemLabelField } from './ItemLabelField';
 
 interface ChoiceListEditorProps {
   choices: Choice[];
   readOnly: boolean;
   onChange: (choices: Choice[]) => void;
+  /** Several choices are right, instead of exactly one. */
+  several?: boolean;
 }
 
-export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEditorProps) {
+export function ChoiceListEditor({
+  choices,
+  readOnly,
+  onChange,
+  several = false,
+}: ChoiceListEditorProps) {
   const { t } = useTranslation();
   const correctGroupName = useId();
+  const min = several ? MIN_SEVERAL_CHOICES : MIN_CHOICES;
+  const max = several ? MAX_SEVERAL_CHOICES : MAX_CHOICES;
+
+  function remove(id: string) {
+    onChange(several ? choices.filter((choice) => choice.id !== id) : removeChoice(choices, id));
+  }
 
   function updateChoice(id: string, patch: Partial<Choice>) {
     onChange(choices.map((choice) => (choice.id === id ? { ...choice, ...patch } : choice)));
@@ -37,11 +59,15 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
             </legend>
             <label className="flex min-h-11 items-center gap-2">
               <input
-                type="radio"
-                name={correctGroupName}
+                type={several ? 'checkbox' : 'radio'}
+                name={several ? undefined : correctGroupName}
                 checked={choice.correct === true}
                 disabled={readOnly}
-                onChange={() => onChange(setCorrect(choices, choice.id))}
+                onChange={() =>
+                  onChange(
+                    several ? toggleCorrect(choices, choice.id) : setCorrect(choices, choice.id),
+                  )
+                }
               />
               {t('editor.choice.correct')}
             </label>
@@ -86,8 +112,8 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
                 <Button
                   size="compact"
                   variant="ghost"
-                  disabled={choices.length <= MIN_CHOICES}
-                  onClick={() => onChange(removeChoice(choices, choice.id))}
+                  disabled={choices.length <= min}
+                  onClick={() => remove(choice.id)}
                 >
                   {t('editor.choice.remove', { number })}
                 </Button>
@@ -101,12 +127,14 @@ export function ChoiceListEditor({ choices, readOnly, onChange }: ChoiceListEdit
           <Button
             size="compact"
             variant="secondary"
-            disabled={choices.length >= MAX_CHOICES}
-            onClick={() => onChange(addChoice(choices))}
+            disabled={choices.length >= max}
+            onClick={() => onChange(addChoice(choices, max))}
           >
             {t('editor.choice.add')}
           </Button>
-          <span className="text-ink-soft">{t('editor.choice.limitHelp')}</span>
+          <span className="text-ink-soft">
+            {t(several ? 'editor.choice.severalLimitHelp' : 'editor.choice.limitHelp')}
+          </span>
         </div>
       )}
     </div>

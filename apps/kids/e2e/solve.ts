@@ -61,6 +61,10 @@ const SOLVERS: Solvers = {
   sequence: async (page, { items }, language) => {
     for (const { label } of items) await exactButton(page, labelText(label, language)).click();
   },
+  'multi-choice': async (page, { choices }, language) => {
+    for (const { label, correct } of choices)
+      if (correct) await exactButton(page, labelText(label, language)).click();
+  },
   'drag-match': async (page, { pairs }) => {
     for (const { id } of pairs) {
       await page.locator(`[data-item-id="${id}"]`).click();

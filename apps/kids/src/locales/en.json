@@ -59,6 +59,11 @@
     "tryAgain": "Try again",
     "listen": "Listen",
     "hint": "Hint",
+    "help": {
+      "missing_one": "One more to find!",
+      "missing_other": "{{count}} more to find!",
+      "look-again": "Look at the marked ones again."
+    },
     "progress": "{{current}} of {{total}}",
     "loading": "Getting your lesson ready…",
     "loadError": "We couldn't open this lesson. Let's go back to the map.",

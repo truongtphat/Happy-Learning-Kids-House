@@ -7,7 +7,12 @@ export {
 } from './activities';
 export { type Choice, choiceSchema } from './activities/choice';
 export type { ChoiceAnswer } from './activities/choice-answer';
-export { type ActivityFormat, type AnswerRules, defineFormat } from './activities/contract';
+export {
+  type ActivityFormat,
+  type AnswerRules,
+  defineFormat,
+  type RetryHelp,
+} from './activities/contract';
 export { countObjectsFormat } from './activities/count-objects';
 export type { CountAnswer } from './activities/count-objects/answer';
 export { type CountObjectsActivity, countObjectsSchema } from './activities/count-objects/schema';
@@ -24,6 +29,9 @@ export {
   type ListenAndPickActivity,
   listenAndPickSchema,
 } from './activities/listen-and-pick/schema';
+export { multiChoiceFormat } from './activities/multi-choice';
+export type { MultiChoiceAnswer } from './activities/multi-choice/answer';
+export { type MultiChoiceActivity, multiChoiceSchema } from './activities/multi-choice/schema';
 export { sequenceFormat } from './activities/sequence';
 export type { SequenceAnswer } from './activities/sequence/answer';
 export {

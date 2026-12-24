@@ -215,6 +215,7 @@ function RunningLesson({
   const promptFiles = activity.promptAudio?.[content];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
   const hint = showHint(state) ? activity.hint : undefined;
+  const help = state.result === 'retry' ? template.retryHelp?.(activity, state.answer) : undefined;
   const pose = poseFor({
     activityType: activity.type,
     result: state.result,
@@ -244,9 +245,14 @@ function RunningLesson({
         tone={state.result}
         message={<span lang={content}>{localize(activity.feedback[state.result], content)}</span>}
         detail={
-          hint ? (
+          help || hint ? (
             <>
-              {t('lesson.hint')}: <span lang={content}>{localize(hint, content)}</span>
+              {help ? <>{t(`lesson.help.${help.kind}`, { ...help })} </> : null}
+              {hint ? (
+                <>
+                  {t('lesson.hint')}: <span lang={content}>{localize(hint, content)}</span>
+                </>
+              ) : null}
             </>
           ) : undefined
         }

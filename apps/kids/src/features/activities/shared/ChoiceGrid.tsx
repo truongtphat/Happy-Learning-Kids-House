@@ -1,11 +1,9 @@
 import type { Language } from '@dreamylearn/language';
 import type { Choice } from '@dreamylearn/lesson-schema';
-import { ChoiceTile, type ChoiceTileState } from '@dreamylearn/ui';
+import type { ChoiceTileState } from '@dreamylearn/ui';
 
+import { ChoiceTiles } from './ChoiceTiles';
 import { gridColumns } from './grid-columns';
-import { itemName } from './item-name';
-import { ItemPicture } from './ItemPicture';
-import { labelSize } from './label-size';
 
 export type ChoiceGridProps = {
   choices: Choice[];
@@ -17,48 +15,22 @@ export type ChoiceGridProps = {
   stateLabels: { correct: string; retry: string };
 };
 
-function tileState(isSelected: boolean, result: ChoiceGridProps['result']): ChoiceTileState {
-  if (!isSelected) return 'idle';
-  if (result === 'correct') return 'correct';
-  if (result === 'retry') return 'retry';
-  return 'selected';
-}
+const STATE_AFTER_CHECK: Record<ChoiceGridProps['result'], ChoiceTileState> = {
+  none: 'selected',
+  correct: 'correct',
+  retry: 'retry',
+};
 
-export function ChoiceGrid({
-  choices,
-  selectedId,
-  result,
-  onSelect,
-  language,
-  assetUrl,
-  stateLabels,
-}: ChoiceGridProps) {
-  const textSize = labelSize(choices, language);
-  const pictureSize = choices.length === 2 ? 'xl' : 'lg';
+/** One of the tiles is the answer. */
+export function ChoiceGrid({ selectedId, result, ...tiles }: ChoiceGridProps) {
+  const state = STATE_AFTER_CHECK[result];
   return (
-    <div className={`grid gap-3 md:gap-5 ${gridColumns(choices, language)}`}>
-      {choices.map((choice) => {
-        const isSelected = choice.id === selectedId;
-        const hasPicture = Boolean(choice.image || choice.symbol);
-        return (
-          <ChoiceTile
-            key={choice.id}
-            fill
-            textSize={textSize}
-            label={itemName(choice, language)}
-            labelHidden={choice.hideLabel}
-            icon={
-              hasPicture ? (
-                <ItemPicture item={choice} assetUrl={assetUrl} size={pictureSize} />
-              ) : undefined
-            }
-            state={tileState(isSelected, result)}
-            stateLabel={result === 'correct' ? stateLabels.correct : stateLabels.retry}
-            disabled={result === 'correct'}
-            onSelect={() => onSelect(choice.id)}
-          />
-        );
-      })}
-    </div>
+    <ChoiceTiles
+      {...tiles}
+      columns={gridColumns(tiles.choices, tiles.language)}
+      pictureSize={tiles.choices.length === 2 ? 'xl' : 'lg'}
+      locked={result === 'correct'}
+      stateOf={({ id }) => (id === selectedId ? state : 'idle')}
+    />
   );
 }
