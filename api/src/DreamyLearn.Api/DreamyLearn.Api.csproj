@@ -22,4 +22,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Features/Lessons/activity-types.json" LogicalName="activity-types.json" />
+  </ItemGroup>
+
 </Project>

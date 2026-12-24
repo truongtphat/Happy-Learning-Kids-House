@@ -6,10 +6,12 @@ import {
   loadCatalog,
   loadLessonPack,
   loadManifest,
+  NewerAppNeededError,
   PackLoadError,
   prefetchFiles,
   shouldPrefetch,
 } from './load-pack';
+import { needsNewerApp } from './newer-lessons';
 import { installMemoryCaches, removeMemoryCaches } from './testing/memory-cache';
 
 const REF = { lessonId: 'lang-letters-01', version: 1 };
@@ -85,6 +87,28 @@ describe('loadLessonPack', () => {
     stubFetch(() => Promise.reject(new TypeError('offline')));
 
     await expect(loadLessonPack(REF)).rejects.toThrow('offline and not cached');
+  });
+});
+
+describe('a lesson made for a newer app', () => {
+  const newer = {
+    ...buildLessonPack({ lessonId: REF.lessonId }),
+    activities: [{ id: 'a1', type: 'future-format' }],
+  };
+
+  it('is told apart from a broken one, and remembered', async () => {
+    installMemoryCaches();
+    stubFetch(() => jsonResponse(newer));
+    await expect(loadLessonPack(REF)).rejects.toBeInstanceOf(NewerAppNeededError);
+    expect(needsNewerApp(REF.lessonId)).toBe(true);
+  });
+
+  it('does not count a broken lesson', async () => {
+    installMemoryCaches();
+    stubFetch(() => jsonResponse({ schemaVersion: 1 }));
+    const broken = loadLessonPack({ lessonId: 'broken-01', version: 1 });
+    await expect(broken).rejects.not.toBeInstanceOf(NewerAppNeededError);
+    expect(needsNewerApp('broken-01')).toBe(false);
   });
 });
 

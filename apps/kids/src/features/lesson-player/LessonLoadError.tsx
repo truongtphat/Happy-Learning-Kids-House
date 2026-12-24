@@ -1,6 +1,8 @@
 import { Button, Icon, ScreenFrame } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 
+import { UpdateButton } from '../../shared/app-update';
+
 type LessonLoadErrorProps = {
   /** Files of this app are gone because a newer one is there: starting again gets it. */
   canRestart?: boolean;
@@ -23,11 +25,7 @@ export function LessonLoadError({ canRestart = false, onBackToMap }: LessonLoadE
               {t('common.backToMap')}
             </Button>
           ) : null}
-          {canRestart ? (
-            <Button size="lg" icon={<Icon name="again" />} onClick={() => window.location.reload()}>
-              {t('lesson.update')}
-            </Button>
-          ) : null}
+          {canRestart ? <UpdateButton /> : null}
         </div>
       }
     >

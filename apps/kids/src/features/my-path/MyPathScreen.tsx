@@ -13,7 +13,7 @@ import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
 import { lessonInPathAddress } from './path-address';
-import { pathLessons, pathStars, unfinishedInPath } from './path-lessons';
+import { pathLessons, pathStars, playableFirst, unfinishedInPath } from './path-lessons';
 import { useActivePath } from './use-active-path';
 
 const PREFETCH_COUNT = 2;
@@ -51,7 +51,9 @@ export function MyPathScreen() {
   if (!loading && (!path || lessons.length === 0)) return <Navigate to="/map" replace />;
 
   // Only with the progress, so Nunu never stands on one stone first and then jumps to another.
-  const next = progressReady ? unfinishedInPath(lessons, progress)[0]?.lesson : undefined;
+  const unfinished = progressReady ? unfinishedInPath(lessons, progress) : [];
+  // When every lesson left waits for a newer app, opening one says so.
+  const next = (playableFirst(unfinished) ?? unfinished[0])?.lesson;
   const finished = !loading && progressReady && !next;
   return (
     <PathScreen

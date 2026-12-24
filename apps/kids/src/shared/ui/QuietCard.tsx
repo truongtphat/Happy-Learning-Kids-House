@@ -9,11 +9,11 @@ export type QuietCardProps = {
   title: string;
   /** Names a dialog; the title is then a part of the screen behind it. */
   titleId?: string;
-  message: string;
+  message?: string;
   children: ReactNode;
 };
 
-/** Nunu, a few calm words and at most one button. */
+/** Nunu, a few calm words and at most one main button. */
 export function QuietCard({ pose, nunuLabel, title, titleId, message, children }: QuietCardProps) {
   const Title = titleId ? 'h2' : 'h1';
   return (
@@ -30,7 +30,7 @@ export function QuietCard({ pose, nunuLabel, title, titleId, message, children }
         >
           {title}
         </Title>
-        <p className="text-balance text-xl md:text-2xl">{message}</p>
+        {message ? <p className="text-balance text-xl md:text-2xl">{message}</p> : null}
         {children}
       </div>
     </div>

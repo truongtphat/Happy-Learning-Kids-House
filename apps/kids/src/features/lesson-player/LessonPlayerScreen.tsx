@@ -6,11 +6,12 @@ import { DEMO_LESSON_IDS, useAccessGuard } from '../access';
 import { ViewNotLoadedError } from '../activities/views';
 import { islandAddress } from '../island/island-address';
 import { isFromPath, lessonInPathAddress, PATH_ADDRESS } from '../my-path';
-import { useLoad } from '../packs';
+import { NewerAppNeededError, useLoad } from '../packs';
 import { useTimeUpRedirect } from '../time-limit';
 import { LessonLoadError } from './LessonLoadError';
 import { LessonRun } from './LessonRun';
 import { loadLessonById } from './load-lesson';
+import { NewerAppNeeded } from './NewerAppNeeded';
 
 export function LessonPlayerScreen() {
   const { lessonId = '' } = useParams();
@@ -39,6 +40,9 @@ function LessonPlayer({ lessonId }: { lessonId: string }) {
   }
 
   if (lesson.status === 'error') {
+    if (lesson.error instanceof NewerAppNeededError) {
+      return <NewerAppNeeded onBackToMap={() => navigate('/map')} />;
+    }
     return (
       <LessonLoadError
         canRestart={lesson.error instanceof ViewNotLoadedError}

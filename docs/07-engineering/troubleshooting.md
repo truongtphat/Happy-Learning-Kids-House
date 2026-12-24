@@ -40,6 +40,8 @@ Something does not work: look here first. Codes are what the API returns in `err
 | Preview in the Studio stays empty | `VITE_ADMIN_ORIGIN` or `VITE_KIDS_ORIGIN`, exact address without `/` at the end |
 | Sound or AI draft: 503 | No provider connected |
 | `dotnet ef` uses the wrong database | It ignores `ConnectionStrings__Default`; give `--connection` |
+| "This lesson needs the newest app" does not go away after "Update" | The new app is not released yet, but the lesson is. Release the app first, then the lesson |
+| Test "the API has the current list of question formats" fails | `pnpm --filter @dreamylearn/lesson-schema build`, then commit `activity-types.json` |
 | API tests fail at once | Docker is not running |
 | API build fails, file in use | A development API is still running |
 | Old app version after a release | The service worker updates at the next start; close all tabs once |

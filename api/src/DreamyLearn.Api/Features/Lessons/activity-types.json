@@ -1,0 +1,51 @@
+[
+  {
+    "type": "listen-and-pick",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      },
+      {
+        "slot": "target",
+        "field": "targetCaption"
+      }
+    ]
+  },
+  {
+    "type": "tap-choice",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
+  },
+  {
+    "type": "drag-match",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
+  },
+  {
+    "type": "count-objects",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
+  }
+]

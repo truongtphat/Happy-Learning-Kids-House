@@ -12,7 +12,7 @@
     "./scene.schema.json": "./dist/scene.schema.json"
   },
   "scripts": {
-    "build": "tsx scripts/emit-json-schema.ts",
+    "build": "tsx scripts/emit-json-schema.ts && tsx scripts/write-activity-types.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
