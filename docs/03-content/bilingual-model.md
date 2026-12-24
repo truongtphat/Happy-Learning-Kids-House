@@ -20,7 +20,7 @@ related:
 - Machine translations must be reviewed by a human before publishing (see [content workflow](content-workflow.md)).
 
 ## Questions and answers
-**Rule from the user (2026-12-24): a question and its answers are always in the same language.** Built with [M20](../08-delivery/m20-plan.md); until then the app still shows questions of language lessons in the child's language.
+**Rule from the user (2026-12-24): a question and its answers are always in the same language.** Built in [M20-04](../08-delivery/tasks/m20/m20-04-one-language.md).
 
 | Lesson | Question, hint, praise and answers |
 |---|---|

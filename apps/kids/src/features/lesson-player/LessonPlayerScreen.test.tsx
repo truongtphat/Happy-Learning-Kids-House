@@ -318,9 +318,10 @@ describe('LessonPlayerScreen', () => {
     });
   });
 
-  it('speaks Vietnamese', async () => {
+  it('asks in the language of the lesson, with buttons in the language of the child', async () => {
     await i18n.changeLanguage('vi');
     renderPlayer();
-    expect(await screen.findByRole('heading', { name: 'Đâu là chữ B?' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Which one is B?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeInTheDocument();
   });
 });

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 
 import { expectFitsEveryScreen } from './lesson-layout';
 import { openForChild } from './open-child';
-import { readSeedLesson, solveActivity } from './solve';
+import { lessonLanguage, readSeedLesson, solveActivity, textIn } from './solve';
 
 type Language = 'en' | 'vi';
 
@@ -75,11 +75,15 @@ test.describe('every catalog lesson', () => {
         await openForChild(page);
         await page.goto(`/lesson/${lessonId}`);
 
-        const { activities, contentLanguage } = readSeedLesson(lessonId);
-        for (const activity of activities) {
+        const lesson = readSeedLesson(lessonId);
+        const asked = lessonLanguage(lesson, language);
+        for (const activity of lesson.activities) {
+          await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+            textIn(activity.prompt, asked),
+          );
           const checkLayout = () => expectFitsEveryScreen(page, `${lessonId} ${activity.id}`);
           await checkLayout();
-          await solveActivity(page, activity, language, checkLayout, contentLanguage);
+          await solveActivity(page, activity, language, checkLayout, asked);
         }
 
         await expect(

@@ -65,7 +65,8 @@ test('switches to Vietnamese', async ({ page }) => {
   await page.getByRole('button', { name: 'Ngôn ngữ, 0 ngôi sao', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ngôn ngữ' })).toBeVisible();
   await page.getByRole('button', { name: 'Chơi', exact: true }).click();
-  await expect(page.getByText('Chạm vào chữ con nghe thấy')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tap the letter you hear' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Kiểm tra', exact: true })).toBeVisible();
 });
 
 test('no page has horizontal overflow', async ({ page }) => {

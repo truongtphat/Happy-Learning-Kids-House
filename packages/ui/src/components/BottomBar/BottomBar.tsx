@@ -6,7 +6,7 @@ export type BottomBarTone = 'plain' | 'correct' | 'retry';
 
 export type BottomBarProps = {
   tone?: BottomBarTone;
-  message?: string;
+  message?: ReactNode;
   detail?: ReactNode;
   action?: ReactNode;
 };

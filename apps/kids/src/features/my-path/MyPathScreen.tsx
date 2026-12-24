@@ -36,7 +36,7 @@ export function MyPathScreen() {
       // One after the other, because each lesson can teach another language.
       for (const { lesson, level, island } of upcoming.slice(0, PREFETCH_COUNT)) {
         const taught = contentLanguage(island.id, uiLanguage, level.contentLanguage);
-        await prefetchLessons([lesson], taught, uiLanguage);
+        await prefetchLessons([lesson], taught);
       }
       await prefetchScenes(
         catalogValue,

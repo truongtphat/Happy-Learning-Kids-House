@@ -145,8 +145,8 @@ export function LessonRun({
   }, [activity, template]);
 
   useEffect(() => {
-    if (activity) void playAudio(activity.promptAudio, uiLanguage);
-  }, [activity, playAudio, uiLanguage]);
+    if (activity) void playAudio(activity.promptAudio, content);
+  }, [activity, playAudio, content]);
 
   useEffect(() => {
     if (!persistProgress || !state.finished || completionSaved.current) return;
@@ -200,7 +200,7 @@ export function LessonRun({
     }).catch(() => undefined);
   }
 
-  const promptFiles = activity.promptAudio?.[uiLanguage];
+  const promptFiles = activity.promptAudio?.[content];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
   const hint = showHint(state) ? activity.hint : undefined;
   const pose = poseFor({
@@ -230,8 +230,14 @@ export function LessonRun({
     ) : (
       <BottomBar
         tone={state.result}
-        message={localize(activity.feedback[state.result], uiLanguage)}
-        detail={hint ? `${t('lesson.hint')}: ${localize(hint, uiLanguage)}` : undefined}
+        message={<span lang={content}>{localize(activity.feedback[state.result], content)}</span>}
+        detail={
+          hint ? (
+            <>
+              {t('lesson.hint')}: <span lang={content}>{localize(hint, content)}</span>
+            </>
+          ) : undefined
+        }
         action={
           isCorrect ? (
             <Button key="next" size="lg" icon={<Icon name="next" />} onClick={goNext} autoFocus>
@@ -275,15 +281,18 @@ export function LessonRun({
             <button
               type="button"
               aria-label={t('lesson.listen')}
-              onClick={() => void playAudio(activity.promptAudio, uiLanguage)}
+              onClick={() => void playAudio(activity.promptAudio, content)}
               className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:size-16 short:size-14"
             >
               <Icon name="sound" size={32} />
             </button>
           ) : undefined,
           text: (
-            <h1 className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl sideways-phone:text-2xl">
-              {localize(activity.prompt, uiLanguage)}
+            <h1
+              lang={content}
+              className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl sideways-phone:text-2xl"
+            >
+              {localize(activity.prompt, content)}
             </h1>
           ),
         }}

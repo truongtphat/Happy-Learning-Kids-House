@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M20-04 Kids: question and answers in one language"
-status: in-progress
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m20-plan.md
@@ -51,3 +51,11 @@ Math and other subjects: the lesson's language **is** the child's, so nothing ch
 - `pnpm lint` · `pnpm format:check` · `pnpm typecheck` → exit 0.
 
 ## Report
+
+Done 2026-12-24.
+- One value, `contentLanguage()`, now drives question, hint, feedback, their sound and `lang`. Buttons and "Hint:" follow the child. Only the lesson's sound is downloaded ahead, so islands need less data.
+- `BottomBar` accepts marked-up text, so the message can carry its language.
+- Two tests expected the old rule (Vietnamese question in an English lesson) and were changed to the new one.
+- Tests: six combinations of lesson and child in `LessonRun.test.tsx`; `one-language.spec.ts` offline on phone, tablet and desktop; `all-lessons.spec.ts` now also checks the question of every activity and, as before, the layout on 8 screen sizes.
+- App size 136.47 KB.
+- **Not changed:** answers carry no `lang` attribute, as before, because some hold hidden texts in the child's language.

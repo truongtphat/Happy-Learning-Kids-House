@@ -134,7 +134,6 @@ describe('IslandScreen', () => {
       expect(prefetchLessons).toHaveBeenLastCalledWith(
         [expect.objectContaining({ lessonId: 'viet-letters-01' })],
         'vi',
-        'en',
       ),
     );
   });
@@ -151,7 +150,6 @@ describe('IslandScreen', () => {
     await waitFor(() =>
       expect(prefetchLessons).toHaveBeenCalledWith(
         [expect.objectContaining({ lessonId: 'lang-letters-02' })],
-        'en',
         'en',
       ),
     );
