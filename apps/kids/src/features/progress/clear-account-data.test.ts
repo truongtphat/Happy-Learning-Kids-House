@@ -107,3 +107,33 @@ describe('clearChildLocalData', () => {
     expect(await getActiveChildId()).toBe(LOCAL_CHILD_ID);
   });
 });
+
+describe('drawings', () => {
+  const drawing = (childId: string) => ({
+    id: `drawing-${childId}`,
+    childId,
+    pictureId: null,
+    name: null,
+    lines: null,
+    thumbnail: new Blob(),
+    createdAt: '',
+    updatedAt: '',
+    lastWorkedOn: '',
+  });
+
+  it('go with the child, and stay with the child of this device', async () => {
+    const db = await database();
+    await Promise.all([db.drawings.clear(), db.drawingTiles.clear()]);
+    for (const childId of ['child-1', 'child-2']) {
+      await db.drawings.put(drawing(childId));
+      await db.drawingTiles.put({ drawingId: `drawing-${childId}`, index: 0, image: new Blob() });
+    }
+
+    await clearAccountLocalData({ keepChildId: 'child-2' });
+
+    expect((await db.drawings.toArray()).map(({ childId }) => childId)).toEqual(['child-2']);
+    expect((await db.drawingTiles.toArray()).map(({ drawingId }) => drawingId)).toEqual([
+      'drawing-child-2',
+    ]);
+  });
+});

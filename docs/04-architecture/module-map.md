@@ -2,7 +2,7 @@
 category: architecture
 title: "Module map"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 07-engineering/coding-standards.md
@@ -40,7 +40,7 @@ Apps never import each other. Packages never import an app.
 | `activities` | Each question format's view, and what they share |
 | `audio` | Chooses and plays a voice, falls back to text |
 | `daily-play` | Counts play time per day |
-| `art-corner` | Free drawing and coloring. `engine/` draws without React; loads only when opened |
+| `art-corner` | Free drawing and coloring. `engine/` draws without React, `drawings/` keeps the drawings on this device; loads only when opened |
 | `eye-health` | Reminder to take a break |
 | `island` | Levels and lessons of an island, prefetch |
 | `lesson-player` | Runs a lesson: order, hints, stars, end screen |
@@ -50,7 +50,7 @@ Apps never import each other. Packages never import an app.
 | `packs` | Loads, checks and keeps packs and scenes |
 | `parent` | Parent area: account, children, dashboard, paths, settings |
 | `preview` | `/preview` for the Studio |
-| `progress` | IndexedDB: events, results, settings |
+| `progress` | IndexedDB: events, results, settings, drawings |
 | `rewards` | Stickers |
 | `scene` | Backgrounds and friends behind a lesson |
 | `sync` | Sends and receives progress |
@@ -74,6 +74,7 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
+| `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
@@ -82,7 +83,7 @@ Apps never import each other. Packages never import an app.
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
-| `Import` | `import-catalog`: repository → database |
+| `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty |
 | `Lessons` | New lessons, versions, status changes, the list of levels |
 | `Media` | Upload and storage |
 | `Metrics` | Anonymous totals |

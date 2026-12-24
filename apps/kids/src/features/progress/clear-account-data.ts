@@ -31,6 +31,11 @@ async function clearChildren(matches: ChildMatch): Promise<void> {
   if (matches(await getActiveChildId())) await setActiveChildId(LOCAL_CHILD_ID);
   await db.progressEvents.filter((event) => matches(event.childId)).delete();
   await db.lessonProgress.filter((row) => matches(row.childId)).delete();
+  await db.transaction('rw', db.drawings, db.drawingTiles, async () => {
+    const drawings = await db.drawings.filter((drawing) => matches(drawing.childId)).primaryKeys();
+    await db.drawingTiles.where('drawingId').anyOf(drawings).delete();
+    await db.drawings.bulkDelete(drawings);
+  });
   await db.settings.filter((entry) => isChildKey(entry.key, SETTING_PREFIXES, matches)).delete();
   const linked = await db.settings.get(LINKED_CHILD_KEY);
   if (linked && matches(linked.value)) await db.settings.delete(LINKED_CHILD_KEY);

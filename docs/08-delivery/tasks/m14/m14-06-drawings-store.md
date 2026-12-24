@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M14-06 Kids: drawings on the device"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
@@ -63,3 +63,8 @@ type DrawingTile = { drawingId: string; index: number; image: Blob };   // empty
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+Done 2026-12-25.
+- Saving is split in two: `drawing-saver.ts` (when and in which order, without React) and `use-drawing.ts` (engine and page events).
+- Added: a drawing that was thrown away, or whose child was removed from this device, is never brought back by a late save.
+- Added: a stored drawing that cannot be read opens no empty paper, because the first stroke would replace it.
+- After a failed save the parts stay marked and are tried again with the next stroke.
