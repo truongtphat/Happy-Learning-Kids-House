@@ -2,6 +2,9 @@ using System.Globalization;
 
 namespace DreamyLearn.Api.Features.Sync;
 
+// ArtSeconds are part of Seconds.
+public readonly record struct DayPlay(int Seconds, int ArtSeconds = 0, int Drawings = 0);
+
 public static class PlayDayRules
 {
     public const string TooManyPlayDays = "too_many_play_days";
@@ -9,22 +12,23 @@ public static class PlayDayRules
 
     private const string DayFormat = "yyyy-MM-dd";
     private const int MaxSecondsPerDay = 86400;
+    private const int MaxDrawingsPerDay = 200;
     private const int MaxDaysInFuture = 1;
     private const int MaxDaysInPast = 400;
 
     // A device with a wrong clock can send impossible days: they are skipped, so its progress is still saved.
-    public static IReadOnlyDictionary<DateOnly, int> ValidDays(IEnumerable<PlayDay?> playDays, DateTimeOffset now)
+    public static IReadOnlyDictionary<DateOnly, DayPlay> ValidDays(IEnumerable<PlayDay?> playDays, DateTimeOffset now)
     {
-        var secondsByDay = new Dictionary<DateOnly, int>();
+        var playByDay = new Dictionary<DateOnly, DayPlay>();
         foreach (var playDay in playDays)
         {
             if (playDay is not null && ParseDay(playDay.Date) is { } day && IsPossible(day, playDay.Seconds, now))
             {
-                secondsByDay[day] = Merge(secondsByDay.GetValueOrDefault(day), playDay.Seconds);
+                playByDay[day] = Merge(playByDay.GetValueOrDefault(day), Cut(playDay));
             }
         }
 
-        return secondsByDay;
+        return playByDay;
     }
 
     private static bool IsPossible(DateOnly day, int seconds, DateTimeOffset now)
@@ -35,8 +39,17 @@ public static class PlayDayRules
             && seconds is >= 0 and <= MaxSecondsPerDay;
     }
 
+    // A wrong art value never costs the child the time of the day.
+    private static DayPlay Cut(PlayDay sent) => new(
+        sent.Seconds,
+        Math.Clamp(sent.ArtSeconds, 0, sent.Seconds),
+        Math.Clamp(sent.Drawings, 0, MaxDrawingsPerDay));
+
     // Two devices used at the same moment both count, but a day never has more than 24 hours.
-    public static int DayTotal(IEnumerable<int> secondsPerSource) => Math.Min(secondsPerSource.Sum(), MaxSecondsPerDay);
+    public static DayPlay DayTotal(IReadOnlyCollection<DayPlay> perSource) => new(
+        Math.Min(perSource.Sum(play => play.Seconds), MaxSecondsPerDay),
+        Math.Min(perSource.Sum(play => play.ArtSeconds), MaxSecondsPerDay),
+        perSource.Sum(play => play.Drawings));
 
     public static string Format(DateOnly day) => day.ToString(DayFormat, CultureInfo.InvariantCulture);
 
@@ -52,5 +65,8 @@ public static class PlayDayRules
             ? day
             : null;
 
-    public static int Merge(int existing, int sent) => Math.Max(existing, sent);
+    public static DayPlay Merge(DayPlay existing, DayPlay sent) => new(
+        Math.Max(existing.Seconds, sent.Seconds),
+        Math.Max(existing.ArtSeconds, sent.ArtSeconds),
+        Math.Max(existing.Drawings, sent.Drawings));
 }

@@ -2,7 +2,7 @@
 category: architecture
 title: "Data model"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 04-architecture/database-design.md
@@ -34,10 +34,12 @@ erDiagram
   direction LR
   child_profile ||--o{ progress_event : answers
   child_profile ||--o{ lesson_progress : "best result"
+  child_profile ||--o{ lesson_practice : "time and first tries"
   child_profile ||--o{ child_play_day : "time per day"
   child_profile ||--o{ child_reward : earned
   progress_event }o--|| lesson : about
   lesson_progress }o--|| lesson : about
+  lesson_practice }o--|| lesson : about
   child_reward }o--|| reward : is
 ```
 
@@ -98,7 +100,8 @@ progress_event    (id uuid [client-generated → idempotent], child_id, lesson_i
 lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts, updated_at)   -- derived / upserted
 reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
-child_play_day    (child_id, day, source_id, seconds, updated_at)   -- source_id: random number per child and device
+lesson_practice   (child_id, lesson_id, visits, seconds, questions, first_try_correct, last_played_at)   -- for the adult only, never sent to devices; seconds empty: no time known
+child_play_day    (child_id, day, source_id, seconds, art_seconds, drawings, updated_at)   -- source_id: random number per child and device
 
 -- Learning paths: published lessons a parent put in order
 learning_path      (id, parent_id, title, created_at, updated_at)

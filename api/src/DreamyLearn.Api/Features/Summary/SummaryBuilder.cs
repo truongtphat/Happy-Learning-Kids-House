@@ -17,18 +17,17 @@ public static class SummaryBuilder
             rows.Sum(row => row.Attempts));
     }
 
-    public static IReadOnlyList<PlayDayDto> PlayDays(IEnumerable<(DateOnly Day, int Seconds)> rows, DateOnly today)
+    public static IReadOnlyList<PlayDayDto> PlayDays(IEnumerable<(DateOnly Day, DayPlay Play)> rows, DateOnly today)
     {
-        var secondsByDay = rows
+        var playByDay = rows
             .GroupBy(row => row.Day)
-            .ToDictionary(group => group.Key, group => PlayDayRules.DayTotal(group.Select(row => row.Seconds)));
+            .ToDictionary(group => group.Key, group => PlayDayRules.DayTotal(group.Select(row => row.Play).ToList()));
         var firstDay = today.AddDays(-(PlayDayWindowDays - 1));
 
         return Enumerable.Range(0, PlayDayWindowDays)
             .Select(offset => firstDay.AddDays(offset))
-            .Select(day => new PlayDayDto(
-                PlayDayRules.Format(day),
-                secondsByDay.GetValueOrDefault(day)))
+            .Select(day => (Date: PlayDayRules.Format(day), Play: playByDay.GetValueOrDefault(day)))
+            .Select(day => new PlayDayDto(day.Date, day.Play.Seconds, day.Play.ArtSeconds, day.Play.Drawings))
             .ToList();
     }
 

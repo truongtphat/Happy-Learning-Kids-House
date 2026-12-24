@@ -19,6 +19,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<LessonCurriculum> LessonCurriculums => Set<LessonCurriculum>();
     public DbSet<ProgressEvent> ProgressEvents => Set<ProgressEvent>();
     public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
+    public DbSet<LessonPractice> LessonPractices => Set<LessonPractice>();
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<ChildReward> ChildRewards => Set<ChildReward>();
     public DbSet<ChildPlayDay> ChildPlayDays => Set<ChildPlayDay>();
@@ -319,6 +320,20 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasOne<Lesson>()
                 .WithMany()
                 .HasForeignKey(progress => progress.LessonId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<LessonPractice>(entity =>
+        {
+            entity.ToTable("lesson_practice");
+            entity.HasKey(practice => new { practice.ChildId, practice.LessonId });
+            entity.HasOne<ChildProfile>()
+                .WithMany()
+                .HasForeignKey(practice => practice.ChildId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Lesson>()
+                .WithMany()
+                .HasForeignKey(practice => practice.LessonId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
 

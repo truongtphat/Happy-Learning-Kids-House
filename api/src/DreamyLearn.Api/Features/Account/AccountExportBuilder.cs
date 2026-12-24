@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Summary;
 
 namespace DreamyLearn.Api.Features.Account;
 
@@ -27,6 +28,7 @@ public static class AccountExportBuilder
                 child.DailyLimitMinutes,
                 child.CreatedAt,
                 LessonProgressFor(child.Id, rows.LessonProgress),
+                LessonRecordFor(child.Id, rows.LessonRecord),
                 PlayDaysFor(child.Id, rows.PlayDays),
                 RewardsFor(child.Id, rows.Rewards),
                 LearningEventsFor(child.Id, rows.LearningEvents),
@@ -83,12 +85,19 @@ public static class AccountExportBuilder
             .Select(row => new ExportedLessonProgress(row.LessonSlug, row.BestStars, row.CompletedAt, row.Attempts))
             .ToList();
 
+    private static List<LessonRecordDto> LessonRecordFor(Guid childId, IReadOnlyList<ChildLessonRecord> rows) =>
+        rows
+            .Where(row => row.ChildId == childId)
+            .Select(row => row.Lesson)
+            .OrderBy(lesson => lesson.LessonId, StringComparer.Ordinal)
+            .ToList();
+
     private static List<ExportedPlayDay> PlayDaysFor(Guid childId, IReadOnlyList<ChildPlayDay> rows) =>
         rows
             .Where(row => row.ChildId == childId)
             .OrderBy(row => row.Day)
             .ThenBy(row => row.SourceId)
-            .Select(row => new ExportedPlayDay(row.Day, row.SourceId, row.Seconds))
+            .Select(row => new ExportedPlayDay(row.Day, row.SourceId, row.Seconds, row.ArtSeconds, row.Drawings))
             .ToList();
 
     private static List<ExportedReward> RewardsFor(Guid childId, IReadOnlyList<ChildRewardRow> rows) =>

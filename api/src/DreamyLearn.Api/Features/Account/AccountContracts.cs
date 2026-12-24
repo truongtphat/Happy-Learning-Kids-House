@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Summary;
 
 namespace DreamyLearn.Api.Features.Account;
 
@@ -38,6 +39,7 @@ public sealed record ExportedChild(
     int DailyLimitMinutes,
     DateTimeOffset CreatedAt,
     IReadOnlyList<ExportedLessonProgress> LessonProgress,
+    IReadOnlyList<LessonRecordDto> LessonRecord,
     IReadOnlyList<ExportedPlayDay> PlayDays,
     IReadOnlyList<ExportedReward> Rewards,
     IReadOnlyList<ExportedLearningEvent> LearningEvents,
@@ -50,7 +52,7 @@ public sealed record ExportedDevice(string DeviceKind, DateTimeOffset LinkedAt, 
 
 public sealed record ExportedLessonProgress(string LessonId, int BestStars, DateTimeOffset? CompletedAt, int Attempts);
 
-public sealed record ExportedPlayDay(DateOnly Date, Guid SourceId, int Seconds);
+public sealed record ExportedPlayDay(DateOnly Date, Guid SourceId, int Seconds, int ArtSeconds, int Drawings);
 
 public sealed record ExportedReward(string Slug, DateTimeOffset EarnedAt);
 
@@ -74,6 +76,7 @@ public sealed record SessionRow(Guid FamilyId, DateTimeOffset CreatedAt, DateTim
 
 public sealed record AccountExportRows(
     IReadOnlyList<LessonProgressRow> LessonProgress,
+    IReadOnlyList<ChildLessonRecord> LessonRecord,
     IReadOnlyList<ChildPlayDay> PlayDays,
     IReadOnlyList<ChildRewardRow> Rewards,
     IReadOnlyList<LearningEventRow> LearningEvents,

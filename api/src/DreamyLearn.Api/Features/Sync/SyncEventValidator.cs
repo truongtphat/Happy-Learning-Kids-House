@@ -19,6 +19,7 @@ public static class SyncEventValidator
     private const string AnsweredType = "answered";
     private const string CompletedType = "completed";
     private const int MaxStars = 3;
+    private const int MaxSecondsPerAnswer = 300;
     private const int MaxFutureSkewMinutes = 5;
 
     private static readonly DateTimeOffset _earliestOccurredAt = new(2024, 1, 1, 0, 0, 0, TimeSpan.Zero);
@@ -65,19 +66,25 @@ public static class SyncEventValidator
     public static string PayloadJsonOrEmpty(JsonElement? payload) =>
         PayloadOrNull(payload)?.GetRawText() ?? "{}";
 
-    public static int? ReadStars(JsonElement? payload)
-    {
-        var value = PayloadOrNull(payload);
-        if (value is not { ValueKind: JsonValueKind.Object } payloadObject
-            || !payloadObject.TryGetProperty("stars", out var stars)
-            || stars.ValueKind != JsonValueKind.Number
-            || !stars.TryGetInt32(out var parsed))
-        {
-            return null;
-        }
+    public static int? ReadStars(JsonElement? payload) => ReadNumber(payload, "stars");
 
-        return parsed;
-    }
+    // A bad time is left out and the event still counts: progress is never lost because of a clock.
+    public static int? ReadSeconds(JsonElement? payload) =>
+        ReadNumber(payload, "seconds") is { } seconds and >= 0 and <= MaxSecondsPerAnswer ? seconds : null;
+
+    public static bool IsFirstTry(JsonElement? payload) => ReadNumber(payload, "attempt") == 1;
+
+    public static bool IsCorrect(JsonElement? payload) => ReadProperty(payload, "correct")?.ValueKind == JsonValueKind.True;
+
+    private static int? ReadNumber(JsonElement? payload, string name) =>
+        ReadProperty(payload, name) is { ValueKind: JsonValueKind.Number } number && number.TryGetInt32(out var parsed)
+            ? parsed
+            : null;
+
+    private static JsonElement? ReadProperty(JsonElement? payload, string name) =>
+        PayloadOrNull(payload) is { ValueKind: JsonValueKind.Object } payloadObject && payloadObject.TryGetProperty(name, out var property)
+            ? property
+            : null;
 
     private static bool HasValidStars(JsonElement? payload)
     {

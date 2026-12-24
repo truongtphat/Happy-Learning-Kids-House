@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-06 Kids: drawings on the device"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md

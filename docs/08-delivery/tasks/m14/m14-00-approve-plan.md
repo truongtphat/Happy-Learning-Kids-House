@@ -33,3 +33,5 @@ Nothing is built until you approve the [M14 plan](../../m14-plan.md).
 3. Check the cards against the code M13, M18, M20 and M21 left behind. Create `milestone/m14`.
 
 ## Report
+
+Approved by the user on 2026-12-23; on 2026-12-24 the user said to build it right after M21. The cards fit the code. Totals over all children stay unplanned.

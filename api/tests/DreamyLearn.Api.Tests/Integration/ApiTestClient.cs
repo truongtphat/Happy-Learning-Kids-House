@@ -59,6 +59,17 @@ public static class ApiTestClient
         occurredAt,
     };
 
+    public static object AnsweredEvent(string lessonSlug, bool correct, int attempt, DateTimeOffset occurredAt, object? seconds = null, Guid? id = null) => new
+    {
+        id = id ?? Guid.NewGuid(),
+        lessonId = lessonSlug,
+        lessonVersion = 1,
+        activityId = "a1",
+        type = "answered",
+        payload = seconds is null ? new { correct, attempt } : (object)new { correct, attempt, seconds },
+        occurredAt,
+    };
+
     public static object InvalidTypeEvent(string lessonSlug, DateTimeOffset occurredAt, Guid id) => new
     {
         id,

@@ -32,6 +32,35 @@ public sealed class PlayDayTests(PostgresApiFactory factory)
     }
 
     [Fact]
+    public async Task ArtTimeAndDrawingsAreMergedPerDeviceAndAddedUp()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+
+        await SyncAsync(parent, child.Id, _tablet, new PlayDay(_today, 400, ArtSeconds: 100, Drawings: 1));
+        await SyncAsync(parent, child.Id, _tablet, new PlayDay(_today, 400, ArtSeconds: 100, Drawings: 2));
+        await SyncAsync(parent, child.Id, _phone, new PlayDay(_today, 300, ArtSeconds: 50, Drawings: 1));
+
+        Assert.Equal(new PlayDayDto(_today, 700, 150, 3), await DayAsync(parent, child.Id, _today));
+    }
+
+    [Fact]
+    public async Task AnOlderAppDoesNotEraseArtTime()
+    {
+        using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
+        var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
+        await SyncAsync(parent, child.Id, _tablet, new PlayDay(_today, 400, ArtSeconds: 100, Drawings: 1));
+
+        using var response = await parent.PostAsJsonAsync(
+            "/sync",
+            new { childId = child.Id, playTime = new { sourceId = _tablet, today = _today, days = new[] { new { date = _today, seconds = 500 } } } },
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(new PlayDayDto(_today, 500, 100, 1), await DayAsync(parent, child.Id, _today));
+    }
+
+    [Fact]
     public async Task LowerSecondsDoNotReplace()
     {
         using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
@@ -139,10 +168,13 @@ public sealed class PlayDayTests(PostgresApiFactory factory)
 
     private static string DaysAgo(int days) => PlayDayRules.Format(PlayDayRules.ParseDay(_today)!.Value.AddDays(-days));
 
-    private static async Task<int> SecondsAsync(HttpClient parent, Guid childId, string date)
+    private static async Task<int> SecondsAsync(HttpClient parent, Guid childId, string date) =>
+        (await DayAsync(parent, childId, date)).Seconds;
+
+    private static async Task<PlayDayDto> DayAsync(HttpClient parent, Guid childId, string date)
     {
         using var response = await parent.GetAsync($"/children/{childId}/summary?today={_today}", TestContext.Current.CancellationToken);
-        return (await ApiTestClient.ReadAsync<SummaryResponse>(response)).PlayDays.Single(day => day.Date == date).Seconds;
+        return (await ApiTestClient.ReadAsync<SummaryResponse>(response)).PlayDays.Single(day => day.Date == date);
     }
 
     private static async Task<SyncResponse> SyncAsync(HttpClient client, Guid childId, Guid sourceId, params PlayDay[] days)

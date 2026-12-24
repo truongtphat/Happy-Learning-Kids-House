@@ -260,6 +260,50 @@
         }
       }
     },
+    "/children/{id}/lesson-record": {
+      "get": {
+        "tags": [
+          "Summary"
+        ],
+        "operationId": "GetLessonRecord",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LessonRecordDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/staff/lessons/{lessonId}/versions/{version}/pack-check": {
       "get": {
         "tags": [
@@ -3803,6 +3847,7 @@
           "dailyLimitMinutes",
           "createdAt",
           "lessonProgress",
+          "lessonRecord",
           "playDays",
           "rewards",
           "learningEvents",
@@ -3868,6 +3913,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ExportedLessonProgress"
+            }
+          },
+          "lessonRecord": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonRecordDto"
             }
           },
           "playDays": {
@@ -4061,7 +4112,9 @@
         "required": [
           "date",
           "sourceId",
-          "seconds"
+          "seconds",
+          "artSeconds",
+          "drawings"
         ],
         "type": "object",
         "properties": {
@@ -4074,6 +4127,22 @@
             "format": "uuid"
           },
           "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "artSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "drawings": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",
@@ -4366,6 +4435,76 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "LessonRecordDto": {
+        "required": [
+          "lessonId",
+          "visits",
+          "seconds",
+          "questions",
+          "firstTryCorrect",
+          "bestStars",
+          "completedAt",
+          "lastPlayedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string"
+          },
+          "visits": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "questions": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "firstTryCorrect": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "bestStars": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastPlayedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -4890,13 +5029,33 @@
               "string"
             ],
             "format": "int32"
+          },
+          "artSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
+          },
+          "drawings": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
           }
         }
       },
       "PlayDayDto": {
         "required": [
           "date",
-          "seconds"
+          "seconds",
+          "artSeconds",
+          "drawings"
         ],
         "type": "object",
         "properties": {
@@ -4904,6 +5063,22 @@
             "type": "string"
           },
           "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "artSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "drawings": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",

@@ -167,8 +167,24 @@ public static class SyncEndpoints
         }
 
         await MergeIntoLessonProgressAsync(db, childId, newEvents, lessonIdsBySlug, now, cancellationToken);
+
+        // Together, or a repeated sync would find the events stored and never count them.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
+        await LessonPracticeStore.AddAsync(db, childId, ToPracticeEvents(newEvents, lessonIdsBySlug, now), cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
     }
+
+    private static List<PracticeEvent> ToPracticeEvents(IReadOnlyList<SyncEvent> events, Dictionary<string, Guid> lessonIdsBySlug, DateTimeOffset now) =>
+        events
+            .Select(syncEvent => new PracticeEvent(
+                lessonIdsBySlug[syncEvent.LessonId],
+                ToEventType(syncEvent.Type),
+                SyncEventValidator.IsFirstTry(syncEvent.Payload),
+                SyncEventValidator.IsCorrect(syncEvent.Payload),
+                SyncEventValidator.ReadSeconds(syncEvent.Payload),
+                SyncEventValidator.ClampOccurredAt(syncEvent.OccurredAt, now)))
+            .ToList();
 
     private static async Task GrantRewardsAsync(
         DreamyLearnDbContext db,

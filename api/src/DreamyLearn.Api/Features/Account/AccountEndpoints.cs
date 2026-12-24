@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Paths;
+using DreamyLearn.Api.Features.Summary;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
@@ -63,6 +64,8 @@ public static class AccountEndpoints
             select new LessonProgressRow(progress.ChildId, lesson.Slug, progress.BestStars, progress.CompletedAt, progress.Attempts))
             .ToListAsync(cancellationToken);
 
+        var lessonRecord = await LessonRecordQuery.ForChildren(db, childIds).ToListAsync(cancellationToken);
+
         var playDays = await db.ChildPlayDays
             .AsNoTracking()
             .Where(entry => childIds.Contains(entry.ChildId))
@@ -101,7 +104,7 @@ public static class AccountEndpoints
             DateTimeOffset.UtcNow,
             parent,
             children,
-            new AccountExportRows(lessonProgress, playDays, rewards, learningEvents, sessions, accessPasses, devices, await ReadPathsAsync(db, parentId, cancellationToken)));
+            new AccountExportRows(lessonProgress, lessonRecord, playDays, rewards, learningEvents, sessions, accessPasses, devices, await ReadPathsAsync(db, parentId, cancellationToken)));
 
         response.Headers["Content-Disposition"] = "attachment; filename=\"dreamylearn-export.json\"";
         response.Headers["Cache-Control"] = "no-store";

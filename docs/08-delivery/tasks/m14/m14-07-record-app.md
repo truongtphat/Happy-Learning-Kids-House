@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-07 Kids: record lessons and Art corner time"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md

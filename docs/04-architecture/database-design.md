@@ -2,7 +2,7 @@
 category: architecture
 title: "Database design rules and performance"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/data-model.md
   - 04-architecture/overview.md
@@ -18,7 +18,7 @@ related:
 1. **The fastest query is none.** Children read published files from the CDN and play from the device. The database serves sign-in, sync, the parent area and the Studio, never a lesson.
 2. **Every query that runs for families uses an index.** Reading a whole table is allowed only for small lists of our own (islands, levels, rewards).
 3. **An index needs a query, a query needs an index.** Each index makes writing slower and takes space, so none is added "just in case". Foreign keys have one.
-4. **Totals are kept, not recounted:** `lesson_progress`, later `lesson_practice`. A page never adds up `progress_event`.
+4. **Totals are kept, not recounted:** `lesson_progress`, `lesson_practice`. A page never adds up `progress_event`.
 5. Read only the columns needed, in a fixed number of queries. No query inside a loop. Lists have a limit; long ones continue after the last key, not with `OFFSET`.
 6. **API and database stand next to each other.** One sync makes about 15 short queries; 20 ms of distance for each would add 0.3 s.
 
@@ -50,7 +50,7 @@ What the tables really do today, and why.
 | **Ids as UUID** | All main tables | The device can make an id offline; ids tell nothing about counts | 16 bytes, not in order. Not chosen: numbers |
 | **Natural double keys** | `lesson_progress (child_id, lesson_id)`, `child_play_day`, `child_reward` | The key itself forbids doubles and serves the main query | |
 | **Key as a rule** | `learning_path_child` has the child alone as key | "One path per child" cannot be broken by code | |
-| **Events plus a kept total** | `progress_event` → `lesson_progress` | The history explains, the total is fast | Two places, one piece of code (`ProgressMerge`) in one save |
+| **Events plus a kept total** | `progress_event` → `lesson_progress` | The history explains, the total is fast | Two places, one piece of code (`ProgressMerge`) in one save. `lesson_practice` works the same (`LessonPracticeStore`): only new events are added, by the database itself, in the same transaction |
 | **Versions instead of changes** | `lesson_version` | A child finishes the version that was started; easy to go back | More rows |
 | **Optimistic locking with `xmin`** | `lesson_version` | Two people edit one draft: the second is told. PostgreSQL has the counter already | The second person must load again. Not chosen: locks |
 | **One-step claim** (`UPDATE … WHERE used_at IS NULL`) | `RefreshRotation` | Of several requests at once exactly one wins | |

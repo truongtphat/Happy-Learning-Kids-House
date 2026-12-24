@@ -62,6 +62,8 @@ public sealed class AccountTests(PostgresApiFactory factory)
         var events = Assert.Single(export.Children).LearningEvents;
         Assert.Equal(["started", "completed"], events.Select(entry => entry.Type));
         Assert.Equal(3, events[1].Details.GetProperty("stars").GetInt32());
+        var lesson = Assert.Single(Assert.Single(export.Children).LessonRecord);
+        Assert.Equal((ApiTestClient.PublishedLessonSlug, 1, 3), (lesson.LessonId, lesson.Visits, lesson.BestStars));
     }
 
     [Fact]
@@ -142,6 +144,7 @@ public sealed class AccountTests(PostgresApiFactory factory)
             Children = await db.ChildProfiles.CountAsync(profile => profile.Id == childId),
             ProgressEvents = await db.ProgressEvents.CountAsync(progressEvent => progressEvent.ChildId == childId),
             LessonProgress = await db.LessonProgresses.CountAsync(progress => progress.ChildId == childId),
+            LessonPractice = await db.LessonPractices.CountAsync(practice => practice.ChildId == childId),
             PlayDays = await db.ChildPlayDays.CountAsync(entry => entry.ChildId == childId),
             Rewards = await db.ChildRewards.CountAsync(earned => earned.ChildId == childId),
             Passes = await db.AccessPasses.CountAsync(pass => pass.ChildId == childId),
@@ -152,6 +155,7 @@ public sealed class AccountTests(PostgresApiFactory factory)
         Assert.Equal(0, counts.Children);
         Assert.Equal(0, counts.ProgressEvents);
         Assert.Equal(0, counts.LessonProgress);
+        Assert.Equal(0, counts.LessonPractice);
         Assert.Equal(0, counts.PlayDays);
         Assert.Equal(0, counts.Rewards);
         Assert.Equal(0, counts.Passes);

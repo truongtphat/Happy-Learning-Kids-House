@@ -9,7 +9,7 @@ public sealed class AccountExportBuilderTests
     private const string PasswordHashValue = "AQAAAAEAACcQAAAAEXAMPLEPASSWORDHASH==";
     private const string GrownUpPinHashValue = "pbkdf2-sha256$600000$EXAMPLESALT==$EXAMPLEHASH==";
     private const string PicturePinHashValue = "AQAAAAEAACcQAAAAEXAMPLEPINHASH==";
-    private static readonly AccountExportRows _noRows = new([], [], [], [], [], [], [], []);
+    private static readonly AccountExportRows _noRows = new([], [], [], [], [], [], [], [], []);
     private static readonly DateTimeOffset _now = new(2026, 12, 18, 9, 0, 0, TimeSpan.Zero);
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class AccountExportBuilderTests
         var leoExport = export.Children.Single(child => child.Id == leo.Id);
         Assert.Equal(["counting-1"], miaExport.LessonProgress.Select(progress => progress.LessonId));
         Assert.Equal(["counting-1", "counting-2"], leoExport.LessonProgress.Select(progress => progress.LessonId));
-        Assert.Equal(new ExportedPlayDay(new DateOnly(2026, 12, 18), tablet, 420), miaExport.PlayDays.Single());
+        Assert.Equal(new ExportedPlayDay(new DateOnly(2026, 12, 18), tablet, 420, 0, 0), miaExport.PlayDays.Single());
         Assert.Equal(90, leoExport.PlayDays.Single().Seconds);
         Assert.Equal(["first-lesson"], miaExport.Rewards.Select(reward => reward.Slug));
         Assert.Equal(["five-lessons"], leoExport.Rewards.Select(reward => reward.Slug));

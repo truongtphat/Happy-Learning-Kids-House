@@ -100,6 +100,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/children/{id}/lesson-record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetLessonRecord"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/staff/lessons/{lessonId}/versions/{version}/pack-check": {
         parameters: {
             query?: never;
@@ -879,6 +895,7 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             lessonProgress: components["schemas"]["ExportedLessonProgress"][];
+            lessonRecord: components["schemas"]["LessonRecordDto"][];
             playDays: components["schemas"]["ExportedPlayDay"][];
             rewards: components["schemas"]["ExportedReward"][];
             learningEvents: components["schemas"]["ExportedLearningEvent"][];
@@ -935,6 +952,10 @@ export interface components {
             sourceId: string;
             /** Format: int32 */
             seconds: number | string;
+            /** Format: int32 */
+            artSeconds: number | string;
+            /** Format: int32 */
+            drawings: number | string;
         };
         ExportedReward: {
             slug: string;
@@ -1009,6 +1030,23 @@ export interface components {
             completedAt: null | string;
             /** Format: int32 */
             attempts: number | string;
+        };
+        LessonRecordDto: {
+            lessonId: string;
+            /** Format: int32 */
+            visits: number | string;
+            /** Format: int32 */
+            seconds: null | number | string;
+            /** Format: int32 */
+            questions: number | string;
+            /** Format: int32 */
+            firstTryCorrect: number | string;
+            /** Format: int32 */
+            bestStars: number | string;
+            /** Format: date-time */
+            completedAt: null | string;
+            /** Format: date-time */
+            lastPlayedAt: string;
         };
         LessonTransitionRequest: {
             to: null | string;
@@ -1130,11 +1168,25 @@ export interface components {
             date: null | string;
             /** Format: int32 */
             seconds: number | string;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            artSeconds: number | string;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            drawings: number | string;
         };
         PlayDayDto: {
             date: string;
             /** Format: int32 */
             seconds: number | string;
+            /** Format: int32 */
+            artSeconds: number | string;
+            /** Format: int32 */
+            drawings: number | string;
         };
         PlayedElsewhere: {
             date: string;
@@ -1520,6 +1572,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SummaryResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetLessonRecord: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonRecordDto"][];
                 };
             };
             /** @description Not Found */

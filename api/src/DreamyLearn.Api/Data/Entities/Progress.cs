@@ -23,6 +23,19 @@ public sealed class LessonProgress
     public required DateTimeOffset UpdatedAt { get; set; }
 }
 
+// What the adult sees of one lesson. Not synced to devices, unlike LessonProgress.
+public sealed class LessonPractice
+{
+    public required Guid ChildId { get; set; }
+    public required Guid LessonId { get; set; }
+    public required int Visits { get; set; }
+    // Null until the first event that carries a time: older app versions send none.
+    public int? Seconds { get; set; }
+    public required int Questions { get; set; }
+    public required int FirstTryCorrect { get; set; }
+    public required DateTimeOffset LastPlayedAt { get; set; }
+}
+
 public sealed class ChildPlayDay
 {
     public required Guid ChildId { get; set; }
@@ -30,6 +43,9 @@ public sealed class ChildPlayDay
     // A random number per child and device, so time on several devices can be added up.
     public required Guid SourceId { get; set; }
     public required int Seconds { get; set; }
+    // Part of Seconds, not on top of it.
+    public int ArtSeconds { get; set; }
+    public int Drawings { get; set; }
     public required DateTimeOffset UpdatedAt { get; set; }
 }
 

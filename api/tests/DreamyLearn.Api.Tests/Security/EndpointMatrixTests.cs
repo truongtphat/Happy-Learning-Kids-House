@@ -56,6 +56,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["DELETE /children/{id:guid}/pin"] = Callers.Parent,
         ["POST /children/{id:guid}/pin/verify"] = Callers.Parent,
         ["GET /children/{id:guid}/summary"] = Callers.Parent,
+        ["GET /children/{id:guid}/lesson-record"] = Callers.Parent,
         ["PUT /children/{id:guid}/path"] = Callers.Parent,
         ["GET /children/{id:guid}/pass"] = Callers.Parent,
         ["PUT /children/{id:guid}/pass"] = Callers.Parent,

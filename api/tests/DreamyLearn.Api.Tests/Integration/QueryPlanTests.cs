@@ -40,6 +40,7 @@ public sealed partial class QueryPlanTests(FilledDatabase database)
         var path = await ApiTestClient.ReadAsync<PathResponse>(created);
         using var given = await parent.PutAsJsonAsync($"/children/{child.Id}/path", new GivePathRequest(path.Id), Token);
         await ApiTestClient.SyncAsync(parent, child.Id, since: null, ApiTestClient.CompletedEvent(ApiTestClient.PublishedLessonSlug, 3, _playedAt));
+        using var record = await parent.GetAsync($"/children/{child.Id}/lesson-record", Token);
         using var export = await parent.GetAsync("/account/export", Token);
         using var deleted = await parent.SendAsync(
             new HttpRequestMessage(HttpMethod.Delete, "/account") { Content = JsonContent.Create(new { password = ApiTestClient.Password }) },
@@ -48,6 +49,7 @@ public sealed partial class QueryPlanTests(FilledDatabase database)
         Assert.Equal(HttpStatusCode.OK, refreshed.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, replayed.StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, given.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, record.StatusCode);
         Assert.Equal(HttpStatusCode.OK, export.StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
         await AssertNoFullSearchAsync();

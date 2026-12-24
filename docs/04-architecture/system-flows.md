@@ -2,7 +2,7 @@
 category: architecture
 title: "System flows"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 04-architecture/data-model.md
@@ -60,7 +60,7 @@ sequenceDiagram
   K->>A: POST /sync, or /device/sync on a linked device
   A->>A: is this child yours? are the events valid?
   A->>D: add only events with an unknown id
-  A->>D: merge into lesson_progress
+  A->>D: merge into lesson_progress, add new events to lesson_practice
   A->>D: play time, stickers, renewals
   A->>D: read what changed since the cursor
   A-->>K: progress, stickers, access, path, new cursor

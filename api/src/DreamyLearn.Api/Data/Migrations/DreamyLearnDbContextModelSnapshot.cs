@@ -71,6 +71,14 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("source_id");
 
+                    b.Property<int>("ArtSeconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("art_seconds");
+
+                    b.Property<int>("Drawings")
+                        .HasColumnType("integer")
+                        .HasColumnName("drawings");
+
                     b.Property<int>("Seconds")
                         .HasColumnType("integer")
                         .HasColumnName("seconds");
@@ -483,6 +491,45 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasDatabaseName("ix_lesson_curriculum_curriculum_tag_id");
 
                     b.ToTable("lesson_curriculum", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonPractice", b =>
+                {
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<Guid>("LessonId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lesson_id");
+
+                    b.Property<int>("FirstTryCorrect")
+                        .HasColumnType("integer")
+                        .HasColumnName("first_try_correct");
+
+                    b.Property<DateTimeOffset>("LastPlayedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_played_at");
+
+                    b.Property<int>("Questions")
+                        .HasColumnType("integer")
+                        .HasColumnName("questions");
+
+                    b.Property<int?>("Seconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("seconds");
+
+                    b.Property<int>("Visits")
+                        .HasColumnType("integer")
+                        .HasColumnName("visits");
+
+                    b.HasKey("ChildId", "LessonId")
+                        .HasName("pk_lesson_practice");
+
+                    b.HasIndex("LessonId")
+                        .HasDatabaseName("ix_lesson_practice_lesson_id");
+
+                    b.ToTable("lesson_practice", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonProgress", b =>
@@ -1127,6 +1174,23 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_lesson_curriculum_lesson_lesson_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonPractice", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_lesson_practice_child_profile_child_id");
+
+                    b.HasOne("DreamyLearn.Api.Data.Entities.Lesson", null)
+                        .WithMany()
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_lesson_practice_lesson_lesson_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonProgress", b =>
