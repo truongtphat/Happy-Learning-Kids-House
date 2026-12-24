@@ -11,6 +11,13 @@ const NAV_ITEMS = [
   { to: '/lessons', labelKey: 'nav.lessons', icon: <ToolIcon name="book" />, end: false },
   { to: '/media', labelKey: 'nav.media', icon: <ToolIcon name="image" />, end: false },
   { to: '/voices', labelKey: 'nav.voices', icon: <ToolIcon name="voice" />, end: false },
+  {
+    to: '/art-corner',
+    labelKey: 'nav.artCorner',
+    icon: <ToolIcon name="pencil" />,
+    end: false,
+    adminsOnly: true,
+  },
 ];
 
 const MENU_ENTRY_CLASSES =
@@ -20,6 +27,7 @@ const MENU_ENTRY_CLASSES =
 export function AppLayout() {
   const { t } = useTranslation();
   const session = useSession();
+  const isAdmin = session.status === 'signedIn' && session.role === 'admin';
   const nextLanguage = otherLanguage(useLanguage());
 
   return (
@@ -35,7 +43,7 @@ export function AppLayout() {
           aria-label={t('nav.title')}
           className="flex flex-wrap gap-1 max-[900px]:order-last max-[900px]:w-full min-[900px]:flex-col"
         >
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter((item) => isAdmin || !item.adminsOnly).map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

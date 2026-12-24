@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-11 Studio: pictures and crayons"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -71,3 +71,12 @@ EN and VI, `TODO(review-vi)`:
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+
+Done 2026-12-25.
+- Tried for real with the API and a browser, which found a fault no unit test could: the API did not let a browser use `PATCH`, so no picture could be renamed or shown. Fixed in `CorsSettings.cs`; `EndpointMatrixTests` now checks this for every address.
+- Pictures are cleaned and previewed first and added with one button. They start hidden, with the file name as the English name.
+- All size sliders share one scale; a slider stops before its neighbor.
+- "Back to the original crayons" reads `content/art-corner/art-corner.json`, so there is one source. The Studio depends on `@dreamylearn/content` for it.
+- Publishing waits until changed crayons are saved.
+- A picture that was uploaded but could not be added stays in the media library.
+- Calls to the API are settled in one place now (`session/staff-call.ts`), as a separate commit.

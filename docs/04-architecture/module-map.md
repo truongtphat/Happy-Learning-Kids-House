@@ -49,7 +49,7 @@ Apps never import each other. Packages never import an app.
 | `next-lesson` | Which lesson comes next |
 | `packs` | Loads, checks and keeps packs and scenes |
 | `parent` | Parent area: account, children, dashboard, paths, settings |
-| `preview` | `/preview` for the Studio |
+| `preview` | `/preview` for the Studio: a lesson, or a coloring picture on the drawing desk. Nothing is saved |
 | `progress` | IndexedDB: events, results, settings, drawings |
 | `rewards` | Stickers |
 | `scene` | Backgrounds and friends behind a lesson |
@@ -65,7 +65,8 @@ Apps never import each other. Packages never import an app.
 | `editor` | Edit a lesson |
 | `lessons` | List, new lesson, versions, review and publishing |
 | `media` | Pictures and recordings |
-| `preview` | The kids app inside the editor |
+| `art-corner` | Coloring pictures and crayons, for admins only. `clean-lines.ts` turns a scan into see-through line art, `kit-draft.ts` holds the crayon limits, `unpublished-changes.ts` names what changes for children. Pictures save each change by itself, crayons are saved together |
+| `preview` | The kids app inside the editor, and the drawing desk in its own window |
 | `session` | Staff sign-in |
 | `voices` | Voices |
 

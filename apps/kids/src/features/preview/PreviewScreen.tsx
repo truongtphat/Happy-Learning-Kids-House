@@ -1,7 +1,9 @@
+import type { Language } from '@dreamylearn/language';
 import { ScreenFrame } from '@dreamylearn/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Desk } from '../art-corner/desk/DrawingScreen';
 import { LessonRun } from '../lesson-player/LessonRun';
 import { usePictureUrls } from './use-picture-urls';
 import { isEmbedded, type PreviewState, usePreviewLesson } from './use-preview-lesson';
@@ -36,21 +38,37 @@ export function PreviewScreen() {
     );
   }
 
+  if (preview.status === 'coloring') {
+    return <ColoringPreview key={preview.receivedAt} preview={preview} />;
+  }
+
   return <PreviewRun key={preview.receivedAt} preview={preview} />;
+}
+
+function usePreviewLanguage(language: Language | undefined): void {
+  const { i18n } = useTranslation();
+  // Not `changeLanguage` from shared/i18n: that would save the choice on this device.
+  useEffect(() => {
+    if (language) void i18n.changeLanguage(language);
+  }, [i18n, language]);
+}
+
+type ColoringPreviewProps = { preview: Extract<PreviewState, { status: 'coloring' }> };
+
+function ColoringPreview({ preview }: ColoringPreviewProps) {
+  usePreviewLanguage(preview.language);
+  return <Desk {...preview.desk} isPreview onBack={() => window.close()} />;
 }
 
 type PreviewRunProps = { preview: Extract<PreviewState, { status: 'ready' }> };
 
 function PreviewRun({ preview }: PreviewRunProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { pack, startAt, language, pictures } = preview;
   const fileUrls = usePictureUrls(pictures);
   const [round, setRound] = useState(0);
 
-  // Not `changeLanguage` from shared/i18n: that would save the choice on this device.
-  useEffect(() => {
-    if (language) void i18n.changeLanguage(language);
-  }, [i18n, language]);
+  usePreviewLanguage(language);
 
   const lessonRef = useMemo(
     () => ({ lessonId: pack.lessonId, version: 1, title: pack.objective }),

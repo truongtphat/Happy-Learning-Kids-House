@@ -5,16 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 
 import { useAccessGuard } from '../../access';
-import { setBreakGate } from '../../eye-health';
 import { useLoad } from '../../packs';
 import { useTimeUpRedirect } from '../../time-limit';
 import { useDrawing } from '../drawings/use-drawing';
-import { SessionEndCard } from '../SessionEndCard';
 import { useArtTime } from '../use-art-time';
-import { useSessionEnd } from '../use-session-end';
 import { ArtMessage } from './ArtMessage';
 import { type CrayonChoice, crayonOf, rememberChoice, startChoice } from './crayon-choice';
 import { CrayonBox } from './CrayonBox';
+import { DeskEnds } from './DeskEnds';
 import { ART_CORNER_ADDRESS } from './draw-address';
 import { type OpenDesk, openDesk } from './open-desk';
 import { Paper } from './Paper';
@@ -38,7 +36,13 @@ export function DrawingScreen() {
   return <Desk key={drawingId} {...desk.value} onBack={goBack} />;
 }
 
-function Desk({ corner, drawing, onBack }: OpenDesk & { onBack: () => void }) {
+type DeskProps = OpenDesk & {
+  onBack: () => void;
+  /** In the Studio's preview nothing is kept, counted or ended. */
+  isPreview?: boolean;
+};
+
+export function Desk({ corner, drawing, onBack, isPreview = false }: DeskProps) {
   const { t } = useTranslation();
   const language = useLanguage();
   const paper = useRef<HTMLDivElement>(null);
@@ -47,7 +51,12 @@ function Desk({ corner, drawing, onBack }: OpenDesk & { onBack: () => void }) {
   const [choice, setChoice] = useState(() => startChoice(corner));
   const [isNotSaved, setIsNotSaved] = useState(false);
   const warn = useCallback(() => setIsNotSaved(true), []);
-  const { engine, hasFailed, tools, save } = useDrawing({ paper, canvas, lines }, drawing, warn);
+  const { engine, hasFailed, tools, save } = useDrawing(
+    { paper, canvas, lines },
+    drawing,
+    warn,
+    !isPreview,
+  );
   const crayon = crayonOf(choice, corner.sizes);
   const { color, size, erasing } = crayon;
 
@@ -58,11 +67,6 @@ function Desk({ corner, drawing, onBack }: OpenDesk & { onBack: () => void }) {
     await engine?.whenIdle();
     await save();
   }, [engine, save]);
-  const sessionEnd = useSessionEnd(settle);
-  useEffect(() => {
-    setBreakGate(settle);
-    return () => setBreakGate(undefined);
-  }, [settle]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
@@ -120,7 +124,7 @@ function Desk({ corner, drawing, onBack }: OpenDesk & { onBack: () => void }) {
           </p>
         ) : null}
       </div>
-      {sessionEnd ? <SessionEndCard end={sessionEnd} /> : null}
+      {isPreview ? null : <DeskEnds settle={settle} />}
     </main>
   );
 }

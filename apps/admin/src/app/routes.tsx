@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router';
 
+import { ArtCornerScreen } from '../features/art-corner/ArtCornerScreen';
 import { DashboardScreen } from '../features/dashboard/DashboardScreen';
 import { LessonDetailScreen } from '../features/lessons/LessonDetailScreen';
 import { LessonListScreen } from '../features/lessons/LessonListScreen';
@@ -29,6 +30,7 @@ export const appRoutes: RouteObject[] = [
       { path: 'lessons/:lessonId/versions/:version', element: <VersionScreen /> },
       { path: 'voices', element: <VoiceListScreen /> },
       { path: 'media', element: <MediaLibraryScreen /> },
+      { path: 'art-corner', element: <ArtCornerScreen /> },
     ],
   },
 ];

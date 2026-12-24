@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { usePictureUrls } from './use-picture-urls';
 import {
+  PREVIEW_COLORING_MESSAGE,
   PREVIEW_LESSON_MESSAGE,
   PREVIEW_READY_MESSAGE,
   readPreviewMessage,
@@ -88,6 +89,49 @@ describe('readPreviewMessage', () => {
       activityId: 'gone',
     });
     expect(readPreviewMessage(event, trusted)).toMatchObject({ startAt: 0, language: undefined });
+  });
+});
+
+describe('readPreviewMessage for a coloring picture', () => {
+  const coloring = {
+    type: PREVIEW_COLORING_MESSAGE,
+    name: { en: 'Fish', vi: 'Cá' },
+    lines: new Blob(['lines'], { type: 'image/webp' }),
+    boxes: [{ id: 'bright', name: { en: 'Bright', vi: 'Rực rỡ' }, colors: ['#d8433b'] }],
+    sizes: [12, 48],
+    language: 'vi',
+  };
+
+  it('opens the desk with the picture and the crayons', () => {
+    const state = readPreviewMessage(messageFrom(ADMIN_ORIGIN, ADMIN_WINDOW, coloring), trusted);
+    expect(state).toMatchObject({
+      status: 'coloring',
+      language: 'vi',
+      desk: {
+        corner: { boxes: coloring.boxes, sizes: [12, 48] },
+        drawing: { name: coloring.name, lines: coloring.lines },
+      },
+    });
+  });
+
+  it('accepts a picture without a name, and refuses a wrong color or an address', () => {
+    const read = (change: object) =>
+      readPreviewMessage(
+        messageFrom(ADMIN_ORIGIN, ADMIN_WINDOW, { ...coloring, ...change }),
+        trusted,
+      );
+    expect(read({ name: { en: 'Fish', vi: '' } })).toMatchObject({
+      status: 'coloring',
+      desk: { drawing: { name: null } },
+    });
+    expect(read({ lines: 'https://elsewhere.example/a.webp' })?.status).toBe('invalid');
+    expect(read({ boxes: [{ ...coloring.boxes[0], colors: ['url(x)'] }] })?.status).toBe('invalid');
+  });
+
+  it("listens only to the Studio's address and window", () => {
+    const elsewhere = messageFrom('https://evil.example.test', ADMIN_WINDOW, coloring);
+    expect(readPreviewMessage(elsewhere, trusted)).toBeNull();
+    expect(readPreviewMessage(messageFrom(ADMIN_ORIGIN, {}, coloring), trusted)).toBeNull();
   });
 });
 

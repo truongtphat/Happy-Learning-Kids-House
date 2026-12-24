@@ -97,3 +97,13 @@ it('gives no empty paper for a drawing that cannot be read', async () => {
   await waitFor(() => expect(result.current.hasFailed).toBe(true));
   expect(result.current.engine).toBeNull();
 });
+
+it('keeps nothing in a preview', async () => {
+  const { result, unmount } = renderHook(() => useDrawing(desk, START, vi.fn(), false));
+  await waitFor(() => expect(result.current.engine).not.toBeNull());
+  draw(1, 2);
+  await result.current.save();
+  unmount();
+  expect(saveDrawing).not.toHaveBeenCalled();
+  await waitFor(() => expect(engine.destroy).toHaveBeenCalled());
+});

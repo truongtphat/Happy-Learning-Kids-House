@@ -1,6 +1,3 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { expect, type Page, test } from '@playwright/test';
 
 import { AUTHOR, REVIEWER, signIn } from '../../admin/e2e-stack/sign-in';
@@ -12,11 +9,11 @@ import {
   tapButton,
   type Text,
 } from './new-questions';
+import { MEDIA_ROOT, servePublishedPacks } from './published-packs';
 import { signUpWithChild } from './sign-up';
 
 // Follows docs/04-architecture/lesson-journey.md step by step.
 const STUDIO = process.env.ADMIN_URL ?? 'http://localhost:5174';
-const MEDIA_ROOT = process.env.Media__LocalRoot;
 
 type NewLesson = {
   title: Text;
@@ -26,6 +23,8 @@ type NewLesson = {
   /** The language a child with an English app must see. */
   shown: 'en' | 'vi';
   questions: NewQuestion[];
+  /** Before the first right answer; the record of the parent tells it. */
+  wrongAnswer?: string;
 };
 
 const PRAISE: Text = { en: 'Well done.', vi: 'Giỏi lắm.' };
@@ -39,6 +38,7 @@ function newLessons(run: string): NewLesson[] {
       level: 'Rhymes',
       island: '/island/language?path=vi',
       shown: 'vi',
+      wrongAnswer: 'bố',
       questions: [
         {
           format: 'Single choice',
@@ -123,6 +123,11 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
       for (const { prompt, answer } of lesson.questions) {
         await expect(question).toHaveText(prompt[lesson.shown]);
         await expect(question).toHaveAttribute('lang', lesson.shown);
+        if (lesson.wrongAnswer) {
+          await tapButton(child, lesson.wrongAnswer);
+          await tapButton(child, 'Check');
+          await expect(child.getByRole('status').getByText(RETRY[lesson.shown])).toBeVisible();
+        }
         await answer(child);
         await tapButton(child, 'Check');
         await expect(child.getByRole('status').getByText(PRAISE[lesson.shown])).toBeVisible();
@@ -130,7 +135,7 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
       }
       await expect(child.getByRole('heading', { name: 'You did it!' })).toBeVisible();
       await child.getByRole('button', { name: 'Back to the island' }).click();
-      await expect(onIsland).toHaveAccessibleName(/3 stars/);
+      await expect(onIsland).toHaveAccessibleName(/[1-3] stars?/);
     });
 
     await test.step('9: it is sent when the network is back', async () => {
@@ -142,7 +147,12 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
 
   await test.step('10: the parent sees both lessons', async () => {
     await parent.getByRole('tab', { name: 'Progress' }).click();
-    for (const lesson of lessons) await expect(parent.getByText(lesson.title.en)).toBeVisible();
+    for (const { title, questions, wrongAnswer } of lessons) {
+      const row = parent.getByRole('listitem').filter({ hasText: title.en });
+      const firstTry = wrongAnswer ? 0 : questions.length;
+      await expect(row).toContainText(`${firstTry} of ${questions.length} right the first time`);
+      await expect(row).toContainText('1 min');
+    }
   });
   await child.context().close();
 });
@@ -188,15 +198,4 @@ async function publish(page: Page, lesson: NewLesson): Promise<void> {
   await page.getByRole('button', { name: 'Approve and publish' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Approve and publish' }).click();
   await expect(page.getByRole('status').getByText('Published', { exact: true })).toBeVisible();
-}
-
-/** Hosting will join the API's packs and the kids app (M3-11); until then the test does. */
-async function servePublishedPacks(page: Page): Promise<{ online: boolean }> {
-  const network = { online: true };
-  await page.route('**/packs/**', async (route) => {
-    if (!network.online) return route.abort('internetdisconnected');
-    const file = join(MEDIA_ROOT!, decodeURIComponent(new URL(route.request().url()).pathname));
-    return existsSync(file) ? route.fulfill({ path: file }) : route.fallback();
-  });
-  return network;
 }

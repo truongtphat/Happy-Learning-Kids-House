@@ -27,6 +27,7 @@ for (const language of ['en', 'vi'] as const) {
     for (const [name, path] of [
       ['media', '/media'],
       ['voices', '/voices'],
+      ['art corner', '/art-corner'],
       ['new lesson', '/lessons/new'],
       ['lessons', '/lessons'],
     ] as const) {
@@ -37,6 +38,11 @@ for (const language of ['en', 'vi'] as const) {
         await page.getByRole('radio').last().check();
       }
       await checkEverySize(page, name);
+      if (path === '/art-corner') {
+        await page.locator('main [role=group] button').last().click();
+        await expect(page.locator('input[type=color]').first()).toBeVisible();
+        await checkEverySize(page, 'art corner, crayons');
+      }
     }
 
     await page.locator('tbody a').nth(4).click();

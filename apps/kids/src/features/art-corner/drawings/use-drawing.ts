@@ -20,6 +20,7 @@ export function useDrawing(
   { paper, canvas, lines }: DrawingDesk,
   drawing: Drawing | DrawingStart,
   onNotSaved: () => void,
+  isKept = true,
 ) {
   const [engine, setEngine] = useState<DrawingEngine | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
@@ -67,14 +68,14 @@ export function useDrawing(
       try {
         if (isStored(drawing)) await running.load(await loadTiles(drawing.id));
         if (!isOpen) return;
-        saver.current = saving;
+        if (isKept) saver.current = saving;
         setEngine(running);
       } catch {
         // Drawing on an empty paper would replace what is stored.
         if (isOpen) setHasFailed(true);
       }
     }
-  }, [paper, canvas, lines, drawing]);
+  }, [paper, canvas, lines, drawing, isKept]);
 
   const save = useCallback(async () => saver.current?.saveNow(), []);
 

@@ -1,9 +1,10 @@
 import { DEFAULT_LANGUAGE, LANGUAGES } from '@dreamylearn/language';
 import { Button, ToolIcon } from '@dreamylearn/ui';
-import { type DragEvent, type FormEvent, useId, useRef, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { languageName } from '../../shared/i18n/language-name';
+import { FileDrop } from '../../shared/ui/FileDrop';
 import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import { Panel } from '../../shared/ui/Panel';
 import { uploadMedia } from './media-api';
@@ -47,9 +48,7 @@ function toPendingFile(file: File, id: number): PendingFile {
 export function UploadForm({ onUploaded }: { onUploaded: () => void }) {
   const { t } = useTranslation();
   const [pending, setPending] = useState<PendingFile[]>([]);
-  const [draggedOver, setDraggedOver] = useState(false);
   const nextId = useRef(0);
-  const inputId = useId();
   const ready = pending.filter((item) => !item.refused);
   const uploading = pending.some((item) => item.uploading);
 
@@ -86,12 +85,6 @@ export function UploadForm({ onUploaded }: { onUploaded: () => void }) {
     if (results.includes(true)) onUploaded();
   }
 
-  function drop(event: DragEvent) {
-    event.preventDefault();
-    setDraggedOver(false);
-    addFiles(event.dataTransfer.files);
-  }
-
   return (
     <Panel>
       <form
@@ -99,37 +92,13 @@ export function UploadForm({ onUploaded }: { onUploaded: () => void }) {
         className="flex flex-col gap-4"
         onSubmit={(event) => void submit(event)}
       >
-        <div
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDraggedOver(true);
-          }}
-          onDragLeave={() => setDraggedOver(false)}
-          onDrop={drop}
-          className={`flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center ${draggedOver ? 'border-primary bg-primary-soft' : 'border-ink-soft'}`}
-        >
-          <ToolIcon name="upload" size={28} />
-          <p className="font-bold max-sm:hidden">{t('media.upload.drop')}</p>
-          <p className="text-ink-soft">PNG, JPEG, WebP · OGG, MP3, MP4</p>
-          <label
-            htmlFor={inputId}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-button)] border-2 border-primary bg-card px-4 font-heading font-semibold text-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
-          >
-            {t('media.upload.choose')}
-            <input
-              id={inputId}
-              type="file"
-              multiple
-              accept={MEDIA_ACCEPT}
-              className="sr-only"
-              onChange={(event) => {
-                addFiles(event.target.files ?? []);
-                // Lets the same file be chosen again after it was removed.
-                event.target.value = '';
-              }}
-            />
-          </label>
-        </div>
+        <FileDrop
+          title={t('media.upload.drop')}
+          hint="PNG, JPEG, WebP · OGG, MP3, MP4"
+          chooseLabel={t('media.upload.choose')}
+          accept={MEDIA_ACCEPT}
+          onFiles={addFiles}
+        />
 
         {pending.length > 0 ? (
           <>

@@ -2,6 +2,9 @@
   "name": "@dreamylearn/content",
   "private": true,
   "type": "module",
+  "exports": {
+    "./art-corner.json": "./art-corner/art-corner.json"
+  },
   "scripts": {
     "validate": "tsx scripts/validate-seed.ts",
     "build-packs": "tsx scripts/build-packs.ts",
