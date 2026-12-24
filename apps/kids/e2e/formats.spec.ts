@@ -62,42 +62,47 @@ async function openLessonWith(page: Page, activities: Activity[], language: Lang
   await page.goto(`/lesson/${LESSON_ID}`);
 }
 
-for (const [type, { answerWrong, help }] of Object.entries(FORMATS)) {
-  for (const language of ['en', 'vi'] as const) {
-    test(`${type} in ${language}: every size on every screen, help, keyboard`, async ({
-      page,
-    }, testInfo) => {
-      // The layout check goes through all screen sizes by itself.
-      test.skip(testInfo.project.name !== 'desktop');
-      const activities = readExamples(type);
-      await openLessonWith(page, activities, language);
-      const where = (index: number, state: string) => `${type} ${index + 1} ${language} ${state}`;
+// The layout check goes through all screen sizes by itself.
+test.skip(({ viewport }) => viewport?.width !== 1366, 'runs once, on the computer');
+test.describe.configure({ mode: 'parallel' });
 
+for (const [type, { answerWrong, help }] of Object.entries(FORMATS)) {
+  const examples = readExamples(type);
+  for (const language of ['en', 'vi'] as const) {
+    test(`${type} in ${language} helps after a wrong try, with the keyboard alone`, async ({
+      page,
+    }) => {
+      await openLessonWith(page, examples.slice(0, 1), language);
       await answerWrong(page, language);
       await page.getByRole('button', { name: WORDS[language].check, exact: true }).focus();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('status')).toContainText(help[language]);
-      await expectFitsEveryScreen(page, where(0, 'after a wrong try'));
+      await expectFitsEveryScreen(page, `${type} ${language} after a wrong try`);
       await expectNoViolations(page);
-      await page.reload();
+    });
 
-      for (const [index, activity] of activities.entries()) {
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expectFitsEveryScreen(page, where(index, 'new'));
-        if (index === 0) await expectNoViolations(page);
+    for (const [index, activity] of examples.entries()) {
+      test(`${type} ${index + 1} in ${language} fits every screen and can be solved`, async ({
+        page,
+      }) => {
+        const checkLayout = (state: string) =>
+          expectFitsEveryScreen(page, `${type} ${index + 1} ${language} ${state}`);
+        await openLessonWith(page, [activity], language);
+        await checkLayout('new');
+        await expectNoViolations(page);
         await solveActivity(
           page,
           activity,
           language,
-          () => expectFitsEveryScreen(page, where(index, 'answered')),
+          () => checkLayout('answered'),
           language,
           async () => {
-            await expectFitsEveryScreen(page, where(index, 'right'));
-            if (index === 0) await expectNoViolations(page);
+            await checkLayout('right');
+            await expectNoViolations(page);
           },
         );
-      }
-      await expect(page.getByRole('heading', { name: WORDS[language].done })).toBeVisible();
-    });
+        await expect(page.getByRole('heading', { name: WORDS[language].done })).toBeVisible();
+      });
+    }
   }
 }
