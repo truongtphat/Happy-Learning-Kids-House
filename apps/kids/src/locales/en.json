@@ -25,7 +25,8 @@
     "soonMessage": "Nunu is still building this island!",
     "stickers": "Stickers",
     "myPath": "My path",
-    "pathFinished": "You finished every lesson here!"
+    "pathFinished": "You finished every lesson here!",
+    "art": "Art"
   },
   "islands": {
     "language": "Language",
@@ -434,5 +435,72 @@
     "YLE-STA-WORLD": "Starters topic: The world around us (tree, flower, sun, …)",
     "YLE-STA-SPORTS": "Starters topic: Sports and leisure (run, swim, sing, …)",
     "YLE-STA-TRANSPORT": "Starters topic: Transport (bus, train, plane, …)"
+  },
+  "draw": {
+    "title": "What would you like to color?",
+    "blank": "Blank page",
+    "mine": "My drawings",
+    "mineEmpty": "Your drawings will wait for you here.",
+    "continue": "Keep coloring",
+    "throwAway": "Throw away",
+    "throwAwayAsk": "Throw this drawing away?",
+    "keep": "Keep it",
+    "full": "Your folder is full. Choose a drawing to throw away.",
+    "notSaved": "This drawing can't be saved here. Tell your grown-up.",
+    "loadError": "We couldn't open the pictures. Let's try again.",
+    "timeUp": "Your drawing is safe. Time to put the crayons away.",
+    "timeUpButton": "All put away",
+    "undo": "Undo",
+    "redo": "Do again",
+    "zoomIn": "Bigger",
+    "zoomOut": "Smaller",
+    "eraser": "Eraser",
+    "size": "Size {{number}}",
+    "sizes": "Crayon sizes",
+    "boxes": "Crayon boxes",
+    "crayons": "Crayons",
+    "paper": "Paper: {{name}}",
+    "colors": {
+      "red": "red",
+      "orange": "orange",
+      "yellow": "yellow",
+      "lightGreen": "light green",
+      "green": "green",
+      "darkGreen": "dark green",
+      "turquoise": "turquoise",
+      "skyBlue": "sky blue",
+      "blue": "blue",
+      "purple": "purple",
+      "lightPurple": "light purple",
+      "pink": "pink",
+      "lightPink": "light pink",
+      "peach": "peach",
+      "lightBrown": "light brown",
+      "brown": "brown",
+      "darkBrown": "dark brown",
+      "gray": "gray",
+      "black": "black",
+      "white": "white",
+      "olive": "olive",
+      "cream": "cream"
+    }
+  },
+  "record": {
+    "lessons": "Lessons",
+    "empty": "Lessons will show up here.",
+    "loadError": "The lessons could not be loaded.",
+    "notFinished": "Not finished yet",
+    "firstTry": "{{correct}} of {{total}} right the first time",
+    "minutes": "{{count}} min",
+    "noTime": "–",
+    "showAll": "Show all",
+    "showLess": "Show fewer",
+    "art": "Art corner",
+    "artWeek": "Last 7 days: {{minutes}} min, {{drawings}} drawings",
+    "artNote": "Drawings stay on the device they were made on. We never receive them."
+  },
+  "signOut": {
+    "drawings": "{{count}} drawings on this device will be deleted. They are not saved anywhere else.",
+    "deleteDrawings": "Sign out and delete them"
   }
 }

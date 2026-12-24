@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { setActiveChildId } from './active-child';
 import {
   getAllLessonProgress,
   getPendingEvents,
@@ -9,6 +10,7 @@ import {
   recordCompletion,
   recordEvent,
 } from './progress-store';
+import { LOCAL_CHILD_ID } from './progress-types';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -30,6 +32,19 @@ describe('progress store', () => {
     expect(event.id).toMatch(UUID_PATTERN);
     expect(event.childId).toBe('local-child');
     expect(new Date(event.occurredAt).toISOString()).toBe(event.occurredAt);
+  });
+
+  it('keeps the time of a child, but not in the trial without an account', async () => {
+    const answer = {
+      lessonId: 'l1',
+      lessonVersion: 1,
+      type: 'answered' as const,
+      payload: { correct: true, attempt: 1, seconds: 12 },
+    };
+    expect((await recordEvent(answer)).payload).toEqual({ correct: true, attempt: 1 });
+    await setActiveChildId('child-1');
+    expect((await recordEvent(answer)).payload).toEqual(answer.payload);
+    await setActiveChildId(LOCAL_CHILD_ID);
   });
 
   it('queues events until they are synced', async () => {

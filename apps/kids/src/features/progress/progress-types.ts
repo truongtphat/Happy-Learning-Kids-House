@@ -24,6 +24,12 @@ export type LessonProgress = {
   attempts: number;
 };
 
-export type LessonCompletion = { lessonId: string; lessonVersion: number; stars: number };
+export type LessonCompletion = {
+  lessonId: string;
+  lessonVersion: number;
+  stars: number;
+  /** Active time since the last answer. */
+  seconds?: number;
+};
 
 export type SettingEntry = { key: string; value: string };

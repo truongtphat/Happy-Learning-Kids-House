@@ -34,6 +34,7 @@ import { poseFor, posesAhead } from './nunu-acting';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
 import type { CheckResult } from './template';
+import { useLessonClock } from './use-lesson-clock';
 
 // A screen reader hears what the reaction means, not which pose shows it.
 const NUNU_LABELS: Record<CheckResult, string> = {
@@ -115,6 +116,7 @@ function RunningLesson({
   const [askingToLeave, setAskingToLeave] = useState(false);
   const [newStickers, setNewStickers] = useState<readonly RewardSlug[]>([]);
   const completionSaved = useRef(false);
+  const clock = useLessonClock();
   // Read at the Next tap without waiting: refreshed when an activity starts and when it is answered.
   const timeUpRef = useRef(false);
 
@@ -168,10 +170,11 @@ function RunningLesson({
       lessonId: pack.lessonId,
       lessonVersion: lessonRef.version,
       stars: score.stars,
+      seconds: clock.take(),
     })
       .then(setNewStickers)
       .catch(() => undefined);
-  }, [persistProgress, state.finished, pack.lessonId, lessonRef.version, score.stars]);
+  }, [persistProgress, state.finished, pack.lessonId, lessonRef.version, score.stars, clock]);
 
   if (state.finished) {
     return (
@@ -209,7 +212,7 @@ function RunningLesson({
       lessonVersion: lessonRef.version,
       activityId: activity.id,
       type: 'answered',
-      payload: { correct, attempt: state.attempts + 1 },
+      payload: { correct, attempt: state.attempts + 1, seconds: clock.take() },
     }).catch(() => undefined);
   }
 

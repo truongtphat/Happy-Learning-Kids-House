@@ -37,6 +37,14 @@ describe('buildSyncRequest', () => {
     expect(request.events?.[0]).not.toHaveProperty('syncedAt');
   });
 
+  it('fills in what a day from before the Art corner does not have', () => {
+    const days = [{ date: '2026-12-16', seconds: 60 }];
+    const { playTime } = buildSyncRequest('child-1', null, [], { ...PLAY_TIME, days });
+    expect(playTime?.days).toEqual([
+      { date: '2026-12-16', seconds: 60, artSeconds: 0, drawings: 0 },
+    ]);
+  });
+
   it('always tells the date of this device, also without play time', () => {
     expect(buildSyncRequest('child-1', null, [], PLAY_TIME)).toHaveProperty('playTime', PLAY_TIME);
   });

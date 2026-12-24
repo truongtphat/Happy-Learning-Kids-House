@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M14-07 Kids: record lessons and Art corner time"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
@@ -59,3 +59,8 @@ export function createLessonClock(now: () => number, isVisible: () => boolean): 
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+Done 2026-12-25.
+- The clock counts only visible time, gives at most 300 seconds per answer, and passes the rest of a second on.
+- Time a child spends on an own-words answer (which is never sent) is part of the next reading.
+- Without an account nothing about time is written: `progress-store` takes `seconds` out for the local child.
+- All texts of M14 are in both locale files, also those of the later cards, so the i18n check names them as "possibly unused" until then.

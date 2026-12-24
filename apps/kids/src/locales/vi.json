@@ -25,7 +25,8 @@
     "soonMessage": "Nunu vẫn đang xây hòn đảo này!",
     "stickers": "Hình dán",
     "myPath": "Hành trình của con",
-    "pathFinished": "Con đã học xong tất cả các bài ở đây!"
+    "pathFinished": "Con đã học xong tất cả các bài ở đây!",
+    "art": "Vẽ"
   },
   "islands": {
     "language": "Ngôn ngữ",
@@ -434,5 +435,72 @@
     "YLE-STA-WORLD": "Chủ đề thế giới quanh ta",
     "YLE-STA-SPORTS": "Chủ đề thể thao và giải trí",
     "YLE-STA-TRANSPORT": "Chủ đề phương tiện đi lại"
+  },
+  "draw": {
+    "title": "Con muốn tô màu gì?",
+    "blank": "Trang trắng",
+    "mine": "Tranh của con",
+    "mineEmpty": "Tranh của con sẽ chờ con ở đây.",
+    "continue": "Tô tiếp",
+    "throwAway": "Bỏ đi",
+    "throwAwayAsk": "Con muốn bỏ bức tranh này?",
+    "keep": "Giữ lại",
+    "full": "Tập tranh đầy rồi. Con chọn một bức để bỏ đi nhé.",
+    "notSaved": "Tranh này chưa lưu được. Con nói với người lớn nhé.",
+    "loadError": "Chưa mở được tranh. Mình thử lại nhé.",
+    "timeUp": "Tranh của con đã được lưu. Mình cất bút màu nhé.",
+    "timeUpButton": "Con cất xong rồi",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "eraser": "Cục tẩy",
+    "size": "Cỡ {{number}}",
+    "sizes": "Cỡ bút",
+    "boxes": "Hộp bút màu",
+    "crayons": "Bút màu",
+    "paper": "Giấy vẽ: {{name}}",
+    "colors": {
+      "red": "đỏ",
+      "orange": "cam",
+      "yellow": "vàng",
+      "lightGreen": "xanh lá nhạt",
+      "green": "xanh lá",
+      "darkGreen": "xanh lá đậm",
+      "turquoise": "xanh ngọc",
+      "skyBlue": "xanh da trời",
+      "blue": "xanh dương",
+      "purple": "tím",
+      "lightPurple": "tím nhạt",
+      "pink": "hồng",
+      "lightPink": "hồng nhạt",
+      "peach": "hồng đào",
+      "lightBrown": "nâu nhạt",
+      "brown": "nâu",
+      "darkBrown": "nâu đậm",
+      "gray": "xám",
+      "black": "đen",
+      "white": "trắng",
+      "olive": "xanh ô liu",
+      "cream": "kem"
+    }
+  },
+  "record": {
+    "lessons": "Bài học",
+    "empty": "Các bài học sẽ hiện ở đây.",
+    "loadError": "Chưa tải được các bài học.",
+    "notFinished": "Chưa học xong",
+    "firstTry": "Đúng ngay lần đầu {{correct}}/{{total}} câu",
+    "minutes": "{{count}} phút",
+    "noTime": "–",
+    "showAll": "Xem tất cả",
+    "showLess": "Thu gọn",
+    "art": "Góc vẽ",
+    "artWeek": "7 ngày qua: {{minutes}} phút, {{drawings}} bức tranh",
+    "artNote": "Tranh chỉ nằm trên thiết bị đã vẽ. Chúng tôi không nhận được tranh."
+  },
+  "signOut": {
+    "drawings": "{{count}} bức tranh trên thiết bị này sẽ bị xóa. Tranh không được lưu ở nơi nào khác.",
+    "deleteDrawings": "Đăng xuất và xóa tranh"
   }
 }

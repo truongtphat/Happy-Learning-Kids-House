@@ -3,6 +3,7 @@ import { mergeCompletion } from './merge';
 import {
   type LessonCompletion,
   type LessonProgress,
+  LOCAL_CHILD_ID,
   type NewProgressEvent,
   type ProgressEvent,
 } from './progress-types';
@@ -19,14 +20,24 @@ async function database() {
 
 export async function recordEvent(event: NewProgressEvent): Promise<ProgressEvent> {
   const db = await database();
+  const childId = await getActiveChildId();
   const stored: ProgressEvent = {
     ...event,
+    payload: timeForChildren(childId, event.payload),
     id: crypto.randomUUID(),
-    childId: await getActiveChildId(),
+    childId,
     occurredAt: new Date().toISOString(),
   };
   await db.progressEvents.add(stored);
   return stored;
+}
+
+/** The trial without an account keeps no time: there is no adult to show it to. */
+function timeForChildren(
+  childId: string,
+  { seconds, ...payload }: Record<string, unknown>,
+): Record<string, unknown> {
+  return childId === LOCAL_CHILD_ID || seconds === undefined ? payload : { ...payload, seconds };
 }
 
 export async function recordCompletion(completion: LessonCompletion): Promise<LessonProgress> {
@@ -41,7 +52,10 @@ export async function recordCompletion(completion: LessonCompletion): Promise<Le
         lessonId: completion.lessonId,
         lessonVersion: completion.lessonVersion,
         type: 'completed',
-        payload: { stars: completion.stars },
+        payload: timeForChildren(childId, {
+          stars: completion.stars,
+          seconds: completion.seconds,
+        }),
         occurredAt: completedAt,
       });
       const existing = await db.lessonProgress.get([childId, completion.lessonId]);

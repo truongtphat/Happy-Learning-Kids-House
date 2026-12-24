@@ -1,18 +1,18 @@
 import type { ChildSummary } from './summary-api';
 import { totalMinutes } from './summary-format';
 
-type PlayDays = ChildSummary['playDays'];
+export type PlayedDay = Pick<ChildSummary['playDays'][number], 'date' | 'seconds'>;
 
 export type PlayWeek = { from: string; to: string; minutes: number; daysPlayed: number };
 
 const DAYS_PER_WEEK = 7;
 
-export function lastWeek(days: PlayDays): PlayDays {
+export function lastWeek<Day extends PlayedDay>(days: readonly Day[]): Day[] {
   return days.slice(-DAYS_PER_WEEK);
 }
 
 /** Sevens of days counted back from today, the newest first. */
-export function playWeeks(days: PlayDays): PlayWeek[] {
+export function playWeeks(days: readonly PlayedDay[]): PlayWeek[] {
   const weeks: PlayWeek[] = [];
   for (let end = days.length; end >= DAYS_PER_WEEK; end -= DAYS_PER_WEEK) {
     const week = days.slice(end - DAYS_PER_WEEK, end);

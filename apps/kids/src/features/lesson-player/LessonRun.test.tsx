@@ -83,6 +83,26 @@ describe('LessonRun progress recording', () => {
     expect(recordEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'answered' }));
   });
 
+  it('sends the time of right and wrong answers and of the end', async () => {
+    const realNow = performance.now.bind(performance);
+    let later = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => realNow() + later);
+    renderRun();
+    await screen.findByRole('heading', { name: 'Which one is B?' });
+    later += 100_000;
+    const wrong = screen.getAllByRole('button').find((each) => /^[AC-Z]$/.test(each.textContent));
+    await userEvent.click(wrong!);
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    later += 40_000;
+    await answerAndCheck();
+    const answers = vi.mocked(recordEvent).mock.calls.filter(([{ type }]) => type === 'answered');
+    // The test itself takes a few seconds, too.
+    const tens = answers.map(([{ payload }]) => Math.floor(Number(payload.seconds) / 10) * 10);
+    expect(tens).toEqual([100, 40]);
+    expect(answers.map(([{ payload }]) => payload.correct)).toEqual([false, true]);
+    clock.mockRestore();
+  });
+
   it('writes no progress when persistProgress is false', async () => {
     renderRun(false);
     await answerAndCheck();
@@ -224,7 +244,9 @@ describe('LessonRun with own words', () => {
     expect(recordEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'answered' }));
     await userEvent.type(field, 'cow{Enter}{Enter}');
     const answered = vi.mocked(recordEvent).mock.calls.filter(([{ type }]) => type === 'answered');
-    expect(answered.map(([event]) => event.payload)).toEqual([{ correct: false, attempt: 1 }]);
+    expect(answered.map(([event]) => event.payload)).toEqual([
+      { correct: false, attempt: 1, seconds: 0 },
+    ]);
   });
 });
 
