@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { activityBaseShape } from './base';
-import { choiceSchema } from './choice';
+import { activityBaseShape } from '../base';
+import { choiceSchema } from '../choice';
 
 export const tapChoiceSchema = z.object({
   ...activityBaseShape,

@@ -1,3 +1,5 @@
+import 'fake-indexeddb/auto';
+
 import type { LessonPack } from '@dreamylearn/lesson-schema';
 import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
 import { render, screen, within } from '@testing-library/react';
@@ -154,6 +156,75 @@ describe('LessonRun progress recording', () => {
     await answerAndCheck();
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     await vi.waitFor(() => expect(completeLesson).toHaveBeenCalled());
+  });
+});
+
+describe('LessonRun with own words', () => {
+  const SECRET = 'my dog Rex lives at number 9';
+  const ownWordsPack = buildLessonPack({
+    activities: [
+      {
+        ...SAMPLE_ACTIVITIES['short-answer'],
+        accepted: undefined,
+        sample: { en: 'I like to swim.' },
+      },
+      SAMPLE_ACTIVITIES['tap-choice'],
+    ],
+  });
+
+  beforeEach(() => {
+    vi.mocked(isTimeUpNow).mockResolvedValue(false);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('not found', { status: 404 })),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
+  it('keeps the text on the screen only, and does not count it', async () => {
+    const logs = (['log', 'info', 'warn', 'error'] as const).map((level) =>
+      vi.spyOn(console, level),
+    );
+    const saved = vi.spyOn(Storage.prototype, 'setItem');
+    const stored = [
+      vi.spyOn(IDBObjectStore.prototype, 'put'),
+      vi.spyOn(IDBObjectStore.prototype, 'add'),
+    ];
+    const router = renderRun(true, ownWordsPack);
+    await userEvent.type(await screen.findByRole('textbox'), SECRET);
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Thank you for telling me!');
+    expect(screen.getByText('I like to swim.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await answerAndCheck();
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await vi.waitFor(() => expect(completeLesson).toHaveBeenCalled());
+
+    const answered = vi.mocked(recordEvent).mock.calls.filter(([{ type }]) => type === 'answered');
+    expect(answered.map(([event]) => event.activityId)).toEqual(['t1']);
+    expect(completeLesson).toHaveBeenCalledWith(expect.objectContaining({ stars: 3 }));
+    const everything = [recordEvent, countMetric, completeLesson, fetch].map(
+      (each) => vi.mocked(each).mock.calls,
+    );
+    const written = [saved, ...stored, ...logs].map((each) => each.mock.calls);
+    const text = JSON.stringify([everything, written, router.state.location]);
+    expect(text).not.toContain('Rex');
+    expect(document.body).not.toHaveTextContent('Rex');
+  });
+
+  it('checks a typed answer once, however often Enter is pressed', async () => {
+    renderRun(true, buildLessonPack({ activities: [SAMPLE_ACTIVITIES['short-answer']] }));
+    const field = await screen.findByRole('textbox');
+    await userEvent.type(field, '{Enter}');
+    expect(recordEvent).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'answered' }));
+    await userEvent.type(field, 'cow{Enter}{Enter}');
+    const answered = vi.mocked(recordEvent).mock.calls.filter(([{ type }]) => type === 'answered');
+    expect(answered.map(([event]) => event.payload)).toEqual([{ correct: false, attempt: 1 }]);
   });
 });
 

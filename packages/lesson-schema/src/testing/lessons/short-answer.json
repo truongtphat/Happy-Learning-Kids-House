@@ -1,0 +1,236 @@
+{
+  "good": [
+    {
+      "name": "a picture to name",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "image": "fish.webp",
+        "accepted": {
+          "en": ["fish", "a fish"],
+          "vi": ["cá", "con cá"]
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a question without a picture",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "Which day comes after Monday?",
+          "vi": "Sau thứ Hai là thứ mấy?"
+        },
+        "accepted": {
+          "en": ["Tuesday"],
+          "vi": ["thứ ba", "thứ 3"]
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "own words",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What do you like to do on a sunny day?",
+          "vi": "Con thích làm gì vào ngày nắng?"
+        },
+        "sample": {
+          "en": "I like to play ball.",
+          "vi": "Con thích chơi bóng."
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "own words with a picture and a long sample",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What do you see in the picture?",
+          "vi": "Con thấy gì trong hình?"
+        },
+        "image": "apple.webp",
+        "sample": {
+          "en": "I see a big red apple with one small green leaf on top.",
+          "vi": "Con thấy một quả táo đỏ thật to, có chiếc lá nhỏ màu xanh."
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "right answers and own words together",
+      "path": "accepted",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "accepted": {
+          "en": ["fish", "a fish"],
+          "vi": ["cá", "con cá"]
+        },
+        "sample": {
+          "en": "I like to play ball.",
+          "vi": "Con thích chơi bóng."
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "neither right answers nor a sample",
+      "path": "accepted",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "an answer of 41 letters",
+      "path": "accepted.en.0",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "accepted": {
+          "en": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "nine right answers",
+      "path": "accepted.en",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "accepted": {
+          "en": ["a", "b", "c", "d", "e", "f", "g", "h", "i"]
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "no right answer in Vietnamese",
+      "path": "accepted.vi",
+      "activity": {
+        "id": "a1",
+        "type": "short-answer",
+        "prompt": {
+          "en": "What animal is this?",
+          "vi": "Đây là con gì?"
+        },
+        "accepted": {
+          "en": ["fish"],
+          "vi": []
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

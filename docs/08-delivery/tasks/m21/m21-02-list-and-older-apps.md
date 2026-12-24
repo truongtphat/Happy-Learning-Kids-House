@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-02 Generated list for the API, and older apps"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -53,3 +53,4 @@ The file lies in `api/`, because the Docker build sees only that folder (as foun
 [Lesson journey](../../../04-architecture/lesson-journey.md) step 6, [troubleshooting](../../../07-engineering/troubleshooting.md).
 
 ## Report
+Done 2026-12-24. The API's own three lists are gone. A lesson with an unknown format is remembered in memory only, so after an update it counts again; "next" goes past it on the island, in the path and at the end of a lesson. If only such lessons are left in a path, the first one is offered and says why. The same "Update" button now also helps when files of a running app are gone: it waits until the new app is installed (at most 15 s) before it starts anew. A lesson must be released after the app that knows its formats ([troubleshooting](../../../07-engineering/troubleshooting.md)). 540 API tests pass; the browser test runs on phone, iPad and computer.

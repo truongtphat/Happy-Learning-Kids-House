@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-01 One definition per format"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -68,3 +68,4 @@ export type ActivityAuthoring<T extends Activity> = {
 [Design patterns](../../../04-architecture/design-patterns.md) (one contract for activities), `new-activity-template` skill with the new steps.
 
 ## Report
+Done 2026-12-24. One folder per format, the lists elsewhere are gone or named by the compiler. All 83 packs and the JSON schema are byte for byte the same; older tests changed only in imports; 166 lesson runs in the browser pass; kids app 136.79 KB. The texts in `authoring.ts` have names (`choice`, `pair-item`), and the Studio keeps the translation key of each: the lesson package should not know the Studio's texts. A view that cannot be loaded offers "Update" beside the way back.

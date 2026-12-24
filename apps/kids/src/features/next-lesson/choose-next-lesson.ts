@@ -7,6 +7,8 @@ import {
   pathOfLesson,
 } from '@dreamylearn/lesson-schema';
 
+import { needsNewerApp } from '../packs';
+
 /** The first other unfinished lesson of the same path; when all are finished, the one after this. */
 export function chooseNextLesson(
   catalog: Catalog,
@@ -21,6 +23,7 @@ export function chooseNextLesson(
     firstUnfinishedLesson(
       path,
       (lessonId) => lessonId === currentLessonId || isCompleted(lessonId),
-    ) ?? nextLessons(catalog, currentLessonId, 1)[0]
+    ) ??
+    nextLessons(catalog, currentLessonId, Infinity).find(({ lessonId }) => !needsNewerApp(lessonId))
   );
 }

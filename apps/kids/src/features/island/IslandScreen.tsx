@@ -15,6 +15,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { ISLAND_ART } from '../../shared/ui/art';
 import { useAccessGuard } from '../access';
 import { contentLanguage } from '../audio';
+import { isDoneForNow } from '../next-lesson';
 import { useCatalog } from '../packs';
 import { useLessonProgress } from '../progress';
 import { useTimeUpRedirect } from '../time-limit';
@@ -45,7 +46,7 @@ export function IslandScreen() {
   // Only with the progress, so Nunu never stands on one stone first and then jumps to another.
   const next: LessonRef | undefined =
     path && progressReady
-      ? (firstUnfinishedLesson(path, (lessonId) => Boolean(progress[lessonId]?.completedAt)) ??
+      ? (firstUnfinishedLesson(path, (lessonId) => isDoneForNow(progress, lessonId)) ??
         islandLessons(path)[0])
       : undefined;
 

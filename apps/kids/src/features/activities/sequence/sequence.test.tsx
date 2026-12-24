@@ -73,8 +73,8 @@ describe('SequenceView', () => {
   it('complete and correct', () => {
     const { isComplete, isCorrect } = sequenceTemplate;
     expect(isComplete(activity, ['i1', 'i2'])).toBe(false);
-    expect(isCorrect(activity, ['i1', 'i2', 'i3'])).toBe(true);
-    expect(isCorrect(activity, ['i2', 'i1', 'i3'])).toBe(false);
+    expect(isCorrect(activity, ['i1', 'i2', 'i3'], 'en')).toBe(true);
+    expect(isCorrect(activity, ['i2', 'i1', 'i3'], 'en')).toBe(false);
   });
 
   it('locked after a correct answer', () => {

@@ -1,6 +1,6 @@
 import '../../../shared/i18n/i18n';
 
-import type { TapChoiceActivity } from '@dreamylearn/lesson-schema';
+import type { ChoiceAnswer, TapChoiceActivity } from '@dreamylearn/lesson-schema';
 import { SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { tapChoiceTemplate } from './tap-choice-template';
-import { type ChoiceAnswer, TapChoiceView } from './TapChoiceView';
+import { TapChoiceView } from './TapChoiceView';
 
 const activity = SAMPLE_ACTIVITIES['tap-choice'] as TapChoiceActivity;
 
@@ -37,8 +37,8 @@ describe('tapChoiceTemplate', () => {
   });
 
   it('checks the answer', () => {
-    expect(tapChoiceTemplate.isCorrect(activity, 'c2')).toBe(true);
-    expect(tapChoiceTemplate.isCorrect(activity, 'c1')).toBe(false);
+    expect(tapChoiceTemplate.isCorrect(activity, 'c2', 'en')).toBe(true);
+    expect(tapChoiceTemplate.isCorrect(activity, 'c1', 'en')).toBe(false);
   });
 });
 

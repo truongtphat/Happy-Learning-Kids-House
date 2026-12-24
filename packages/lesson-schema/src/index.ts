@@ -1,19 +1,80 @@
+export {
+  type Activity,
+  ACTIVITY_FORMATS,
+  ACTIVITY_TYPES,
+  type ActivityOf,
+  type ActivityType,
+} from './activities';
 export { type Choice, choiceSchema } from './activities/choice';
-export { type CountObjectsActivity, countObjectsSchema } from './activities/count-objects';
+export type { ChoiceAnswer } from './activities/choice-answer';
+export {
+  type ActivityFormat,
+  type AnswerRules,
+  defineFormat,
+  type RetryHelp,
+} from './activities/contract';
+export { countObjectsFormat } from './activities/count-objects';
+export type { CountAnswer } from './activities/count-objects/answer';
+export { type CountObjectsActivity, countObjectsSchema } from './activities/count-objects/schema';
+export { dragMatchFormat } from './activities/drag-match';
+export { isMatchComplete, isMatchCorrect, type MatchAnswer } from './activities/drag-match/answer';
 export {
   type DragMatchActivity,
   dragMatchSchema,
   type DragPair,
   dragPairSchema,
-} from './activities/drag-match';
-export { type ListenAndPickActivity, listenAndPickSchema } from './activities/listen-and-pick';
+} from './activities/drag-match/schema';
+export { fillBlankFormat } from './activities/fill-blank';
+export { type FillBlankAnswer, isBlankRight } from './activities/fill-blank/answer';
+export { blankIdsIn, splitBlanks, type TextPart } from './activities/fill-blank/blank-text';
+export {
+  type Blank,
+  type BlankInput,
+  blankSchema,
+  type FillBlankActivity,
+  fillBlankSchema,
+  MAX_BLANKS,
+  MAX_TILES,
+  MIN_TILES,
+} from './activities/fill-blank/schema';
+export { listenAndPickFormat } from './activities/listen-and-pick';
+export {
+  type ListenAndPickActivity,
+  listenAndPickSchema,
+} from './activities/listen-and-pick/schema';
+export { multiChoiceFormat } from './activities/multi-choice';
+export type { MultiChoiceAnswer } from './activities/multi-choice/answer';
+export { type MultiChoiceActivity, multiChoiceSchema } from './activities/multi-choice/schema';
+export { sequenceFormat } from './activities/sequence';
+export type { SequenceAnswer } from './activities/sequence/answer';
 export {
   type SequenceActivity,
   type SequenceItem,
   sequenceItemSchema,
   sequenceSchema,
-} from './activities/sequence';
-export { type TapChoiceActivity, tapChoiceSchema } from './activities/tap-choice';
+} from './activities/sequence/schema';
+export { shortAnswerFormat } from './activities/short-answer';
+export {
+  type AcceptedAnswers,
+  MAX_ACCEPTED,
+  MAX_ANSWER_LENGTH,
+  MAX_OWN_WORDS_LENGTH,
+  MAX_SAMPLE_LENGTH,
+  type ShortAnswerActivity,
+  shortAnswerSchema,
+} from './activities/short-answer/schema';
+export { sortGroupsFormat } from './activities/sort-groups';
+export type { SortGroupsAnswer } from './activities/sort-groups/answer';
+export {
+  type SortGroup,
+  type SortGroupsActivity,
+  sortGroupSchema,
+  sortGroupsSchema,
+  type SortItem,
+  sortItemSchema,
+} from './activities/sort-groups/schema';
+export { tapChoiceFormat } from './activities/tap-choice';
+export { type TapChoiceActivity, tapChoiceSchema } from './activities/tap-choice/schema';
 export { type AudioSlot, audioSlotSchema } from './audio';
 export {
   type Catalog,
@@ -43,13 +104,11 @@ export { type Item, type ItemLabel, itemLabelSchema, itemSchema } from './item';
 export { keepKnownFiles, keepKnownLevels } from './known-languages';
 export { languageSchema } from './language';
 export {
-  type Activity,
-  activitySchema,
-  type ActivityType,
   type IslandId,
   islandIdSchema,
   type LessonPack,
   lessonPackSchema,
+  lessonPackSchemaFor,
 } from './lesson-pack';
 export { localizedTextSchema } from './localized-text';
 export {

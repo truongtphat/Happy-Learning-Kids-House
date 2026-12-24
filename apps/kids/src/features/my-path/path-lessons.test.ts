@@ -1,8 +1,9 @@
 import { buildCatalog } from '@dreamylearn/lesson-schema/testing';
 import { describe, expect, it } from 'vitest';
 
+import { markAsNewer } from '../packs/newer-lessons';
 import type { LessonProgress } from '../progress';
-import { pathLessons, pathStars, unfinishedInPath } from './path-lessons';
+import { pathLessons, pathStars, playableFirst, unfinishedInPath } from './path-lessons';
 
 const PATH = ['math-count-01', 'lang-letters-02', 'lang-letters-01'];
 const lessons = pathLessons(buildCatalog(), PATH);
@@ -47,6 +48,12 @@ describe('unfinishedInPath', () => {
   it('is empty when every lesson is finished', () => {
     expect(unfinishedInPath(lessons, finished(...PATH))).toEqual([]);
   });
+});
+
+it('plays the first lesson that does not wait for a newer app', () => {
+  markAsNewer('math-count-01');
+  expect(playableFirst(lessons)?.lesson.lessonId).toBe('lang-letters-02');
+  expect(playableFirst(lessons.slice(0, 1))).toBeUndefined();
 });
 
 it('adds up only the stars of the path', () => {

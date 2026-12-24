@@ -136,19 +136,22 @@
       "title": "Hoạt động",
       "empty": "Chưa có hoạt động nào. Thêm hoạt động đầu tiên bên dưới.",
       "item": "Hoạt động {{number}}",
-      "addType": "Loại hoạt động",
-      "add": "Thêm hoạt động",
+      "add": "Thêm câu hỏi",
       "moveUp": "Lên",
       "moveDown": "Xuống",
       "remove": "Xóa",
       "confirmRemove": "Xóa hoạt động này?"
     },
     "activityTypes": {
-      "listen-and-pick": "Nghe và chọn",
-      "tap-choice": "Chạm để chọn đáp án",
+      "tap-choice": "Chọn một",
+      "multi-choice": "Chọn nhiều",
       "drag-match": "Nối cặp",
-      "count-objects": "Đếm vật",
-      "sequence": "Sắp xếp theo thứ tự"
+      "sequence": "Sắp thứ tự",
+      "sort-groups": "Xếp nhóm",
+      "fill-blank": "Điền vào chỗ trống",
+      "short-answer": "Trả lời ngắn",
+      "listen-and-pick": "Nghe và chọn",
+      "count-objects": "Đếm"
     },
     "choice": {
       "choiceNumber": "Lựa chọn {{number}}",
@@ -166,7 +169,8 @@
       "targetCaption": "Chú thích đáp án",
       "audioLater": "Âm thanh sẽ được tạo hoặc tải lên sau.",
       "audioFiles": "Tệp âm thanh hiện có",
-      "noAudioFiles": "Chưa có tệp âm thanh nào."
+      "noAudioFiles": "Chưa có tệp âm thanh nào.",
+      "severalLimitHelp": "Dùng từ 3 đến 6 lựa chọn: ít nhất hai đúng và một sai."
     },
     "count": {
       "objectLabel": "Tên vật thể",
@@ -218,7 +222,17 @@
       "viMissing": "{{field}}: thiếu tiếng Việt",
       "enMissing": "{{field}}: thiếu tiếng Anh",
       "missingCount": "Các đáp án phải có số {{count}}",
-      "oneCorrect": "Hãy chọn một đáp án đúng"
+      "oneCorrect": "Hãy chọn một đáp án đúng",
+      "twoCorrect": "Hãy chọn ít nhất hai đáp án đúng",
+      "oneWrong": "Hãy để lại ít nhất một đáp án sai",
+      "emptyGroup": "Mỗi nhóm cần ít nhất một mục",
+      "blankOnce": "Mỗi chỗ trống phải có trong câu đúng một lần, ở mọi ngôn ngữ",
+      "unknownBlank": "Câu có một chỗ trống chưa có đáp án",
+      "tileCount": "Dùng từ 2 đến 6 thẻ, tính cả đáp án và thẻ sai",
+      "oneLetter": "Mỗi thẻ chỉ có một chữ cái",
+      "numberRange": "Đáp án phải là số từ 0 đến 999",
+      "answerKind": "Hãy nhập đáp án đúng hoặc câu trả lời mẫu, không dùng cả hai",
+      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao."
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",
@@ -235,6 +249,74 @@
       "publishText": "Các bé sẽ nhận bài khi thiết bị có mạng lần tới.",
       "noteTitle": "Tác giả cần sửa gì?",
       "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định."
+    },
+    "groups": {
+      "heading": "Nhóm và mục",
+      "groupLabel": "Tên nhóm {{number}}",
+      "addGroup": "Thêm nhóm",
+      "removeGroup": "Xóa nhóm {{number}}",
+      "itemNumber": "Mục {{number}}",
+      "itemLabel": "Nội dung mục {{number}}",
+      "belongsTo": "Mục {{number}} thuộc nhóm",
+      "groupNumber": "Nhóm {{number}}",
+      "addItem": "Thêm mục",
+      "removeItem": "Xóa mục {{number}}",
+      "limitHelp": "Dùng 2 hoặc 3 nhóm và từ 3 đến 8 mục. Không để nhóm nào trống."
+    },
+    "blanks": {
+      "input": "Bé trả lời bằng",
+      "words": "Từ",
+      "letters": "Chữ cái",
+      "number": "Số",
+      "wordsHelp": "Dùng từ 1 đến 3 chỗ trống và từ 2 đến 6 thẻ. Viết câu ngắn để vừa màn hình điện thoại.",
+      "lettersHelp": "Dùng từ 1 đến 3 chỗ trống và từ 2 đến 6 thẻ, mỗi thẻ một chữ cái.",
+      "numberHelp": "Một chỗ trống, từ 0 đến 999. Bé dùng bàn phím số.",
+      "sentence": "Câu",
+      "sentenceHelp": "Viết cả câu, bôi đen một từ hoặc chữ cái, rồi biến nó thành chỗ trống.",
+      "makeBlank": "Biến thành chỗ trống",
+      "makeBlankEn": "Biến thành chỗ trống (tiếng Anh)",
+      "makeBlankVi": "Biến thành chỗ trống (tiếng Việt)",
+      "blankNumber": "Chỗ trống {{number}}",
+      "answer": "Đáp án chỗ trống {{number}}",
+      "removeBlank": "Xóa chỗ trống {{number}}",
+      "tileNumber": "Thẻ sai {{number}}",
+      "tileText": "Nội dung thẻ sai {{number}}",
+      "addTile": "Thêm thẻ sai",
+      "removeTile": "Xóa thẻ sai {{number}}"
+    },
+    "answers": {
+      "kind": "Kiểu trả lời",
+      "kindRight": "Có đáp án đúng",
+      "kindOwn": "Bé tự kể, không có đúng sai",
+      "rightHelp": "Bé gõ một hoặc hai từ. Hãy liệt kê mọi đáp án đúng, ví dụ “dê” và “con dê”. Không phân biệt chữ hoa và dấu chấm cuối câu, nhưng dấu tiếng Việt phải đúng.",
+      "ownHelp": "Bé viết tự do rồi xem câu trả lời mẫu của bạn. Câu này không tính sao.",
+      "title": "Đáp án đúng",
+      "titleEn": "Đáp án đúng (tiếng Anh)",
+      "titleVi": "Đáp án đúng (tiếng Việt)",
+      "answer": "đáp án {{number}}",
+      "add": "Thêm đáp án",
+      "remove": "Xóa đáp án {{number}}",
+      "sample": "Câu trả lời mẫu",
+      "notSaved": "Những gì bé gõ không được lưu. Bạn không thể đọc được."
+    },
+    "formats": {
+      "title": "Chọn dạng câu hỏi",
+      "about": {
+        "tap-choice": "Chạm vào một đáp án đúng.",
+        "multi-choice": "Chạm vào tất cả đáp án đúng.",
+        "drag-match": "Nối những thứ đi với nhau.",
+        "sequence": "Xếp từ, số hoặc các bước theo đúng thứ tự.",
+        "sort-groups": "Xếp mỗi thứ vào đúng nhóm.",
+        "fill-blank": "Đặt từ, chữ cái hoặc số vào câu.",
+        "short-answer": "Gõ một hoặc hai từ, hoặc tự kể.",
+        "listen-and-pick": "Nghe một từ rồi chạm vào đáp án.",
+        "count-objects": "Đếm rồi chạm vào số đúng."
+      }
+    },
+    "advice": {
+      "title": "Gợi ý",
+      "manyFormats": "Bài học này có {{formats}} dạng câu hỏi. Tối đa {{max}} dạng thì dễ hơn cho bé.",
+      "typedEarly": "Hoạt động {{number}}: gõ chữ khó với bé. Hãy đặt câu này ở cuối hoặc gần cuối."
     }
   },
   "voices": {

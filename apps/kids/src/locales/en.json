@@ -7,6 +7,7 @@
     "parentArea": "Grown-ups"
   },
   "common": {
+    "update": "Update",
     "backToMap": "Back to the map",
     "retry": "Try again"
   },
@@ -53,14 +54,23 @@
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Check",
+    "done": "Done",
+    "thankYou": "Thank you for telling me!",
     "next": "Next",
     "correct": "Correct",
     "tryAgain": "Try again",
     "listen": "Listen",
     "hint": "Hint",
+    "help": {
+      "missing_one": "One more to find!",
+      "missing_other": "{{count}} more to find!",
+      "look-again": "Look at the marked ones again.",
+      "marks": "Almost! Look at the marks above the letters."
+    },
     "progress": "{{current}} of {{total}}",
     "loading": "Getting your lesson ready…",
     "loadError": "We couldn't open this lesson. Let's go back to the map.",
+    "newerAppNeeded": "This lesson needs the newest app.",
     "nunuHappy": "Nunu is happy",
     "nunuCheering": "Nunu is cheering you on",
     "leaveTitle": "Leave the lesson?",
@@ -72,10 +82,15 @@
     "caption": "You hear: {{text}}",
     "dragHelp": "Drag or tap a picture, then tap where it goes.",
     "placedOn": "{{item}}, on {{target}}",
+    "inGroup": "{{item}}, in {{group}}",
     "sequenceHelp": "Tap the pictures in order.",
     "slot": "Place {{number}}",
     "emptySlot": "Empty",
-    "takeBack": "Take back {{item}}"
+    "takeBack": "Take back {{item}}",
+    "yourAnswer": "Your answer",
+    "oneAnswer": "Here is one answer. Yours can be different.",
+    "emptyBlank": "Empty place",
+    "delete": "Delete"
   },
   "completion": {
     "title": "You did it!",

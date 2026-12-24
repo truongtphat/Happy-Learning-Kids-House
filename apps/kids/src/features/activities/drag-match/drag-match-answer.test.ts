@@ -1,6 +1,7 @@
+import { isMatchComplete, isMatchCorrect } from '@dreamylearn/lesson-schema';
 import { describe, expect, it } from 'vitest';
 
-import { isMatchComplete, isMatchCorrect, placeItem, removeFromTarget } from './drag-match-answer';
+import { placeItem, removeFromTarget } from './drag-match-answer';
 
 describe('drag-match answer rules', () => {
   it('places an item', () => {

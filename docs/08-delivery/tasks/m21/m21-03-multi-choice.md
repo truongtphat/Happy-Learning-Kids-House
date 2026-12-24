@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-03 Multiple choice"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -52,3 +52,6 @@ Definition (M21-01), view in `apps/kids/src/features/activities/`, form in `apps
 [Lesson format](../../../03-content/lesson-pack-format.md): fields and rule. Texts of the format in both languages.
 
 ## Report
+Done 2026-12-24. As in the prototype. Five or six tiles are lower on a phone held sideways, so two rows fit without scrolling. `ChoiceTiles` is shared by single and multiple choice; a format can say what helps after a wrong try (`retryHelp`), the player has the sentences. `e2e/formats.spec.ts` plays every good example on eight screen sizes in both languages, with keyboard and accessibility checks. New Studio texts, not in the plan, for the user to read: "Use 3 to 6 choices: at least two right ones and one wrong." / "Dùng từ 3 đến 6 lựa chọn: ít nhất hai đúng và một sai."; "Pick at least two correct answers" / "Hãy chọn ít nhất hai đáp án đúng"; "Leave at least one wrong answer" / "Hãy để lại ít nhất một đáp án sai".
+
+The first version of `formats.spec.ts` played all examples in one test, close to the 60 s limit, and failed once in the last run before the commit; it is now one test per example.

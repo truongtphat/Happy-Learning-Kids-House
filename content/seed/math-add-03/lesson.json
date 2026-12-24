@@ -161,6 +161,36 @@
       },
       "count": 10,
       "choices": [9, 10]
+    },
+    {
+      "id": "a5",
+      "type": "fill-blank",
+      "prompt": {
+        "en": "Which number is missing?",
+        "vi": "Còn thiếu số nào?"
+      },
+      "hint": {
+        "en": "Count up from 7 to 10.",
+        "vi": "Con đếm tiếp từ 7 đến 10."
+      },
+      "input": "number",
+      "text": "7 + {b1} = 10",
+      "blanks": [
+        {
+          "id": "b1",
+          "answer": "3"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

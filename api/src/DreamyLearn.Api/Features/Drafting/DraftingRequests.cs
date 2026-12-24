@@ -1,3 +1,5 @@
+using DreamyLearn.Api.Features.Lessons;
+
 namespace DreamyLearn.Api.Features.Drafting;
 
 public sealed record DraftObjective(string En, string Vi);
@@ -14,9 +16,6 @@ public static class DraftRequestValidator
     public const string InvalidRequest = "invalid_request";
     public const string InvalidActivityType = "invalid_activity_type";
 
-    public static readonly IReadOnlyList<string> SupportedActivityTypes =
-        ["listen-and-pick", "tap-choice", "drag-match", "count-objects", "sequence"];
-
     private const int MaxTextLength = 200;
     private const int MaxIslandLength = 40;
     private const int MaxLevel = 99;
@@ -29,7 +28,7 @@ public static class DraftRequestValidator
             return [InvalidRequest];
         }
 
-        return request.ActivityTypes.All(SupportedActivityTypes.Contains) ? [] : [InvalidActivityType];
+        return request.ActivityTypes.All(ActivityTypes.Contains) ? [] : [InvalidActivityType];
     }
 
     private static bool HasValidShape(DraftRequest request) =>

@@ -40,6 +40,12 @@ function LiveEditor({ initial }: { initial: LessonDraft }) {
   );
 }
 
+async function addQuestion(format: RegExp) {
+  await userEvent.click(screen.getByRole('button', { name: 'Add question' }));
+  const dialog = screen.getByRole('dialog', { name: 'Choose a format' });
+  await userEvent.click(within(dialog).getByRole('button', { name: format }));
+}
+
 const THREE_ACTIVITIES = buildLessonPack({
   activities: [
     SAMPLE_ACTIVITIES['tap-choice'],
@@ -52,8 +58,7 @@ describe('LessonEditor', () => {
   it('adds an activity of the chosen type', async () => {
     const { onChange } = renderEditor();
 
-    await userEvent.selectOptions(screen.getByLabelText('Activity type'), 'sequence');
-    await userEvent.click(screen.getByRole('button', { name: 'Add activity' }));
+    await addQuestion(/^Put in order/);
 
     const next = onChange.mock.calls[0]?.[0];
     expect(next.activities).toHaveLength(2);
@@ -137,11 +142,28 @@ describe('LessonEditor', () => {
 
   it('opens a new activity and keeps it open while it moves', async () => {
     render(<LiveEditor initial={THREE_ACTIVITIES} />);
-    await userEvent.selectOptions(screen.getByLabelText('Activity type'), 'drag-match');
-    await userEvent.click(screen.getByRole('button', { name: 'Add activity' }));
-    expect(screen.getByRole('heading', { name: 'Activity 4 · Match the pairs' })).toBeVisible();
+    await addQuestion(/^Matching/);
+    expect(screen.getByRole('heading', { name: 'Activity 4 · Matching' })).toBeVisible();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Prompt (English)')).toHaveFocus();
 
     await userEvent.click(screen.getByRole('button', { name: 'Move up' }));
-    expect(screen.getByRole('heading', { name: 'Activity 3 · Match the pairs' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Activity 3 · Matching' })).toBeVisible();
+  });
+
+  it('gives the focus back when no format is chosen', async () => {
+    render(<LiveEditor initial={THREE_ACTIVITIES} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Add question' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('button', { name: 'Add question' })).toHaveFocus();
+    expect(screen.queryByRole('button', { name: /Activity 4/ })).not.toBeInTheDocument();
+  });
+
+  it('gives advice that does not stop sending to review', () => {
+    const [first, ...others] = THREE_ACTIVITIES.activities;
+    const activities = [SAMPLE_ACTIVITIES['short-answer'], first!, ...others];
+    renderEditor({ draft: buildLessonPack({ activities }) });
+    expect(screen.getByRole('region', { name: 'Advice' })).toHaveTextContent('Activity 1');
+    expect(screen.getByRole('button', { name: 'Submit for review' })).toBeEnabled();
   });
 });

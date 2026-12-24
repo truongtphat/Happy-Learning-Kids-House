@@ -1,0 +1,320 @@
+{
+  "good": [
+    {
+      "name": "two pairs",
+      "activity": {
+        "id": "a1",
+        "type": "drag-match",
+        "prompt": {
+          "en": "Match the word to the picture",
+          "vi": "Nối từ với hình"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "item": {
+              "label": "cat"
+            },
+            "target": {
+              "label": {
+                "en": "cat",
+                "vi": "con mèo"
+              },
+              "symbol": "🐱",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p2",
+            "item": {
+              "label": "dog"
+            },
+            "target": {
+              "label": {
+                "en": "dog",
+                "vi": "con chó"
+              },
+              "symbol": "🐶",
+              "hideLabel": true
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "four pairs",
+      "activity": {
+        "id": "a1",
+        "type": "drag-match",
+        "prompt": {
+          "en": "Match the word to the picture",
+          "vi": "Nối từ với hình"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "item": {
+              "label": "cat"
+            },
+            "target": {
+              "label": {
+                "en": "cat",
+                "vi": "con mèo"
+              },
+              "symbol": "🐱",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p2",
+            "item": {
+              "label": "dog"
+            },
+            "target": {
+              "label": {
+                "en": "dog",
+                "vi": "con chó"
+              },
+              "symbol": "🐶",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p3",
+            "item": {
+              "label": "fish"
+            },
+            "target": {
+              "label": {
+                "en": "fish",
+                "vi": "con cá"
+              },
+              "symbol": "🐟",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p4",
+            "item": {
+              "label": "bird"
+            },
+            "target": {
+              "label": {
+                "en": "bird",
+                "vi": "con chim"
+              },
+              "symbol": "🐦",
+              "hideLabel": true
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "one pair only",
+      "path": "pairs",
+      "activity": {
+        "id": "a1",
+        "type": "drag-match",
+        "prompt": {
+          "en": "Match the word to the picture",
+          "vi": "Nối từ với hình"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "item": {
+              "label": "cat"
+            },
+            "target": {
+              "label": {
+                "en": "cat",
+                "vi": "con mèo"
+              },
+              "symbol": "🐱",
+              "hideLabel": true
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "five pairs",
+      "path": "pairs",
+      "activity": {
+        "id": "a1",
+        "type": "drag-match",
+        "prompt": {
+          "en": "Match the word to the picture",
+          "vi": "Nối từ với hình"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "item": {
+              "label": "cat"
+            },
+            "target": {
+              "label": {
+                "en": "cat",
+                "vi": "con mèo"
+              },
+              "symbol": "🐱",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p2",
+            "item": {
+              "label": "dog"
+            },
+            "target": {
+              "label": {
+                "en": "dog",
+                "vi": "con chó"
+              },
+              "symbol": "🐶",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p3",
+            "item": {
+              "label": "fish"
+            },
+            "target": {
+              "label": {
+                "en": "fish",
+                "vi": "con cá"
+              },
+              "symbol": "🐟",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p4",
+            "item": {
+              "label": "bird"
+            },
+            "target": {
+              "label": {
+                "en": "bird",
+                "vi": "con chim"
+              },
+              "symbol": "🐦",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p5",
+            "item": {
+              "label": "duck"
+            },
+            "target": {
+              "label": {
+                "en": "duck",
+                "vi": "con vịt"
+              },
+              "symbol": "🦆",
+              "hideLabel": true
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same id twice",
+      "path": "pairs.1.id",
+      "activity": {
+        "id": "a1",
+        "type": "drag-match",
+        "prompt": {
+          "en": "Match the word to the picture",
+          "vi": "Nối từ với hình"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "item": {
+              "label": "cat"
+            },
+            "target": {
+              "label": {
+                "en": "cat",
+                "vi": "con mèo"
+              },
+              "symbol": "🐱",
+              "hideLabel": true
+            }
+          },
+          {
+            "id": "p1",
+            "item": {
+              "label": "dog"
+            },
+            "target": {
+              "label": {
+                "en": "dog",
+                "vi": "con chó"
+              },
+              "symbol": "🐶",
+              "hideLabel": true
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

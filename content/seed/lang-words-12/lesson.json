@@ -222,6 +222,33 @@
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "short-answer",
+      "prompt": {
+        "en": "What animal is this?",
+        "vi": "Đây là con gì?"
+      },
+      "hint": {
+        "en": "It climbs trees and likes bananas.",
+        "vi": "Con vật này leo cây và thích ăn chuối."
+      },
+      "image": "monkey.webp",
+      "accepted": {
+        "en": ["monkey", "a monkey"],
+        "vi": ["khỉ", "con khỉ"]
+      },
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

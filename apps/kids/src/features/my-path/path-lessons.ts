@@ -1,5 +1,6 @@
 import { type Catalog, findLesson, type LessonLocation } from '@dreamylearn/lesson-schema';
 
+import { needsNewerApp } from '../packs';
 import type { LessonProgress } from '../progress';
 
 type Progress = Record<string, LessonProgress>;
@@ -21,6 +22,11 @@ export function unfinishedInPath(
   return lessons.filter(
     ({ lesson: { lessonId } }) => lessonId !== justFinishedId && !progress[lessonId]?.completedAt,
   );
+}
+
+/** The first lesson that does not wait for a newer app. */
+export function playableFirst(lessons: readonly LessonLocation[]): LessonLocation | undefined {
+  return lessons.find(({ lesson }) => !needsNewerApp(lesson.lessonId));
 }
 
 export function pathStars(lessons: readonly LessonLocation[], progress: Progress): number {

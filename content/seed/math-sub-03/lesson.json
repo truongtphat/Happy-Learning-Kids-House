@@ -203,6 +203,36 @@
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "fill-blank",
+      "prompt": {
+        "en": "Which number is missing?",
+        "vi": "Còn thiếu số nào?"
+      },
+      "hint": {
+        "en": "The tens stay the same. Take away the ones.",
+        "vi": "Số chục giữ nguyên. Con trừ số đơn vị nhé."
+      },
+      "input": "number",
+      "text": "28 − 5 = {b1}",
+      "blanks": [
+        {
+          "id": "b1",
+          "answer": "23"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
     }
   ],
   "rewards": {

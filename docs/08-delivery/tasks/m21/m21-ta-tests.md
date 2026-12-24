@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M21-TA Gate: question formats"
-status: todo
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m21-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -41,3 +41,21 @@ Every format from the Studio to the child's progress, and nothing else changed.
 | 10 | `i18n_check.py`, `check_tech_docs.py`, `check_docs.py` | OK |
 
 ## Report
+Done 2026-12-25.
+
+| # | Result |
+|---|---|
+| 1, 2 | exit 0 |
+| 3 | 1,853 pass |
+| 4 | 544 pass |
+| 5 | 83 lessons, 2 scenes |
+| 6 | 137.21 KB |
+| 7 | 405 pass, 526 skipped by design, 5 failed. All 166 lesson runs pass. The failures are explained and repeated below |
+| 8 | Kids 16 of 16, on a production build; Studio 6 pass, 2 skipped by design |
+| 9 | empty |
+| 10 | OK |
+
+- **Three failures were one mistake in a test:** `one-language.spec.ts` looked for version 1 of `viet-letters-01`, which M21-08 raised to 2. It now reads the version from the catalog; 6 of 6 pass.
+- **Two were the smoothness of the celebration** (127 and 188 ms, limit 100), disturbed by the other browsers. Alone: 16 of 16 pass ([how to repeat it](../../../07-engineering/testing-and-refactoring.md)).
+- `lesson-journey.spec.ts` now writes, publishes and plays a lesson with the four new formats, offline.
+- Browser tests ran in the installed Edge; GitHub runs them in Chromium.

@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -59,14 +59,24 @@ A published lesson becomes an immutable, versioned **lesson pack** on R2/CDN: `p
 - The pack manifest lists files per language and voice, so a device downloads **only the variants it needs**.
 - Size budget: ≤ 800 KB per pack (typically 300–500 KB) for one language and voice.
 
-## MVP activity templates (reusable across islands)
+## Question formats (reusable across islands)
 1. **listen-and-pick**: hear a word, letter or number and tap the right picture
 2. **tap-choice**: a question with 2–4 picture or text choices
 3. **drag-match**: drag items onto matching targets (word↔picture, number↔dots)
 4. **count-objects**: count items and pick or enter the number
 5. **sequence**: put 3–5 items in order (letters, numbers, story steps)
+6. **multi-choice**: a question with several right answers ("Tap all the fruits.")
+7. **sort-groups**: put things into 2 or 3 named groups (animals and food)
+8. **fill-blank**: put words or letters into the blanks of a sentence, or type a number on the number pad
+9. **short-answer**: type one or two words, or answer in own words without right or wrong
 
 New content means new data, not new code. Add a template only when a lesson truly needs one.
+
+### Mix of formats in a lesson
+- **At most four formats in one lesson**, so that children do not learn a new way of answering with every question. `lang-words-06` has five from before the rule and keeps them.
+- **At most one short answer, as the last or second last question:** typing is the hardest way to answer.
+
+The content tests enforce both for our lessons; the Studio only advises, and never blocks a review.
 
 ## Template fields (schema v1)
 Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
@@ -80,6 +90,10 @@ An **item** (a choice, a drag item or target, a sequence item, the counted objec
 | `drag-match` | `pairs` (2–4 of `{ id, item, target }`) | every item is on its own target |
 | `count-objects` | `object` (item), `count` (1–10), `choices` (2–4 numbers, including `count`) | `count` is picked |
 | `sequence` | `items` (3–5, in the right order; the player shuffles them) | the items are placed in the listed order |
+| `multi-choice` | `choices` (3–6; at least 2 `correct`, at least 1 not) | every `correct` choice is picked and no other. After a wrong try the wrong ones are marked, or the app says how many are missing |
+| `sort-groups` | `groups` (2–3 of `{ id, label }`), `items` (3–8, each with the id of its `group`; no group stays empty) | every item is in its group. After a wrong try only the wrong ones are marked |
+| `fill-blank` | `input` (`words`, `letters`, `number`), optional `image`, `text` with each blank as `{id}`, `blanks` (1–3 of `{ id, answer }`), `extra` (wrong tiles; 2–6 tiles in all). Each blank is in the text once **in each language**; the order may differ. `letters`: one letter per tile, with its marks. `number`: one blank, 0–999, no `extra` | every blank has its answer in the language shown. Texts are compared, so equal tiles may swap; numbers by value (`012` is 12). After a wrong try only the wrong ones are marked |
+| `short-answer` | optional `image`, and either `accepted` (`{ en, vi }`, 1–8 answers of up to 40 letters each) or `sample` (`{ en, vi }`, up to 60 letters: own words) | the text equals an accepted answer of the language shown; capitals, extra spaces, a stop at the end and the place of a tone (`hòa`, `hoà`) do not matter, marks do. **Own words** are never wrong, earn no star and are never saved or sent; a lesson needs at least one other question |
 
 ## Pack manifest and catalog
 - `packs/{lessonId}/v{n}/manifest.json`: `{ schemaVersion, lessonId, version, files: [{ path, bytes, kind: lesson|image|audio, lang?, voiceId? }] }`. Paths are flat file names (no folders, no `..`); audio files name their `lang` and `voiceId`, so the player downloads only its variants.

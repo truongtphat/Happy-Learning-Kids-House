@@ -13,7 +13,7 @@ related:
 
 # More question formats
 
-**Wish of the user (2026-12-24):** fill in the blank, single choice, multiple choice, short answer, matching, drag and drop; and new formats later without large changes to the database or existing features. **Decided** with the [three answers](#choices-made); built as [M21](../08-delivery/m21-plan.md), whose cards wait for approval.
+**Wish of the user (2026-12-24):** fill in the blank, single choice, multiple choice, short answer, matching, drag and drop; and new formats later without large changes to the database or existing features. **Decided** with the [three answers](#choices-made); built as [M21](../08-delivery/m21-plan.md), approved on 2026-12-24.
 
 **Try it:** open the [prototype](../02-brand/question-types-prototype/index.html) in a browser.
 
@@ -105,7 +105,7 @@ The plan with its order, texts and effects is in [M21](../08-delivery/m21-plan.m
 ## Risks
 | Risk | Answer |
 |---|---|
-| Too many formats confuse young children | At most three formats in one lesson; new ones first in later levels |
+| Too many formats confuse young children | At most [four formats in one lesson](../03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson); new ones first in later levels |
 | A right answer is not in the author's list and counts as wrong | Preview, several accepted answers, tiles as the normal choice; watch it in the pilot |
 | The keyboard hides the question | Question and field at the top; tested on real phones, which a browser test cannot replace |
 

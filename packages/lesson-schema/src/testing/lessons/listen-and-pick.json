@@ -1,0 +1,165 @@
+{
+  "good": [
+    {
+      "name": "with a sound",
+      "activity": {
+        "id": "a1",
+        "type": "listen-and-pick",
+        "prompt": {
+          "en": "Listen and pick the cat",
+          "vi": "Nghe và chọn con mèo"
+        },
+        "targetAudio": {
+          "en": {
+            "voice-emma-gb": "cat.webm"
+          }
+        },
+        "targetCaption": {
+          "en": "cat",
+          "vi": "con mèo"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Dog"
+          },
+          {
+            "id": "c2",
+            "label": "Cat",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "without a sound yet",
+      "activity": {
+        "id": "a1",
+        "type": "listen-and-pick",
+        "prompt": {
+          "en": "Listen and pick the cat",
+          "vi": "Nghe và chọn con mèo"
+        },
+        "targetAudio": {},
+        "targetCaption": {
+          "en": "cat",
+          "vi": "con mèo"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Dog"
+          },
+          {
+            "id": "c2",
+            "label": "Cat",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "no caption to show instead of the sound",
+      "path": "targetCaption",
+      "activity": {
+        "id": "a1",
+        "type": "listen-and-pick",
+        "prompt": {
+          "en": "Listen and pick the cat",
+          "vi": "Nghe và chọn con mèo"
+        },
+        "targetAudio": {
+          "en": {
+            "voice-emma-gb": "cat.webm"
+          }
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Dog"
+          },
+          {
+            "id": "c2",
+            "label": "Cat",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "two right answers",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "listen-and-pick",
+        "prompt": {
+          "en": "Listen and pick the cat",
+          "vi": "Nghe và chọn con mèo"
+        },
+        "targetAudio": {
+          "en": {
+            "voice-emma-gb": "cat.webm"
+          }
+        },
+        "targetCaption": {
+          "en": "cat",
+          "vi": "con mèo"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Dog",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": "Cat",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

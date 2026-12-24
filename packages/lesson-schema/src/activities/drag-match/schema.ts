@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { itemSchema } from '../item';
-import { activityBaseShape } from './base';
+import { itemSchema } from '../../item';
+import { activityBaseShape } from '../base';
 
 export const dragPairSchema = z.object({
   id: z.string().min(1),

@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-import { audioSlotSchema } from '../audio';
-import { localizedTextSchema } from '../localized-text';
-import { activityBaseShape } from './base';
-import { choiceSchema } from './choice';
+import { audioSlotSchema } from '../../audio';
+import { localizedTextSchema } from '../../localized-text';
+import { activityBaseShape } from '../base';
+import { choiceSchema } from '../choice';
 
 export const listenAndPickSchema = z.object({
   ...activityBaseShape,

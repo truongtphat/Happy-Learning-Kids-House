@@ -57,6 +57,23 @@ export default tseslint.config(
       ],
     },
   },
+  // What only authors need must not make the children's download bigger.
+  {
+    files: ['apps/kids/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@dreamylearn/lesson-schema/authoring',
+              message: 'Only for the Studio and the content tools.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Command-line scripts report through the console.
   { files: ['**/scripts/**'], rules: { 'no-console': 'off' } },
 );

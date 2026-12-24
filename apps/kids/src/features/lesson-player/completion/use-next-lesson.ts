@@ -1,8 +1,8 @@
 import type { Catalog } from '@dreamylearn/lesson-schema';
 import { useEffect, useState } from 'react';
 
-import { getActivePath, pathLessons, unfinishedInPath } from '../../my-path';
-import { chooseNextLesson } from '../../next-lesson';
+import { getActivePath, pathLessons, playableFirst, unfinishedInPath } from '../../my-path';
+import { chooseNextLesson, isDoneForNow } from '../../next-lesson';
 import { loadCatalog } from '../../packs';
 import { getAllLessonProgress, type LessonProgress } from '../../progress';
 
@@ -29,7 +29,7 @@ export function useNextLesson(
         const next = inPath
           ? await nextInPath(catalog, progress, currentLessonId)
           : chooseNextLesson(catalog, islandId, currentLessonId, (id) =>
-              Boolean(progress[id]?.completedAt),
+              isDoneForNow(progress, id),
             );
         if (mounted) setNextLessonId(next?.lessonId);
       })
@@ -49,5 +49,5 @@ async function nextInPath(
   currentLessonId: string,
 ) {
   const lessons = pathLessons(catalog, (await getActivePath())?.lessonIds ?? []);
-  return unfinishedInPath(lessons, progress, currentLessonId)[0]?.lesson;
+  return playableFirst(unfinishedInPath(lessons, progress, currentLessonId))?.lesson;
 }

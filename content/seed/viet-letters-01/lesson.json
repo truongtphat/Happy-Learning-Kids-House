@@ -220,6 +220,55 @@
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "sort-groups",
+      "prompt": {
+        "en": "Sort the words by their mark.",
+        "vi": "Xếp tiếng vào đúng dấu."
+      },
+      "hint": {
+        "en": "Look at the mark above the letter \"a\".",
+        "vi": "Con nhìn dấu ở trên chữ \"a\" nhé."
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "label": "Dấu huyền"
+        },
+        {
+          "id": "g2",
+          "label": "Dấu sắc"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "label": "bà",
+          "group": "g1"
+        },
+        {
+          "id": "i2",
+          "label": "cá",
+          "group": "g2"
+        },
+        {
+          "id": "i3",
+          "label": "cà",
+          "group": "g1"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

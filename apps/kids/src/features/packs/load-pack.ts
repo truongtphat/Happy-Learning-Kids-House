@@ -10,8 +10,10 @@ import {
   validateManifest,
 } from '@dreamylearn/lesson-schema';
 
+import { markAsNewer } from './newer-lessons';
 import { cachedFetch, type FetchStrategy } from './pack-cache';
 import { catalogUrl, packFileUrl, type PackRef } from './pack-urls';
+import { unknownFormats } from './unknown-formats';
 
 export class PackLoadError extends Error {
   constructor(
@@ -22,6 +24,9 @@ export class PackLoadError extends Error {
     this.name = 'PackLoadError';
   }
 }
+
+/** Made by a newer app than this one. Everything else about the lesson may be fine. */
+export class NewerAppNeededError extends PackLoadError {}
 
 export async function loadJson(url: string, strategy: FetchStrategy): Promise<unknown> {
   let response: Response;
@@ -50,7 +55,14 @@ export async function loadLessonPack(ref: PackRef): Promise<LessonPack> {
   const url = packFileUrl(ref, 'lesson.json');
   const value = await loadJson(url, 'cache-first');
   const result = validateLessonPack(value);
-  if (!result.ok) throw new PackLoadError(result.errors.join('; '), url);
+  if (!result.ok) {
+    const formats = unknownFormats(value);
+    if (formats.length > 0) {
+      markAsNewer(ref.lessonId);
+      throw new NewerAppNeededError(`unknown question formats: ${formats.join(', ')}`, url);
+    }
+    throw new PackLoadError(result.errors.join('; '), url);
+  }
   if (result.value.lessonId !== ref.lessonId) throw new PackLoadError('lesson id mismatch', url);
   return result.value;
 }

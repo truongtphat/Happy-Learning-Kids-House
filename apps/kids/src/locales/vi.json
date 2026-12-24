@@ -7,6 +7,7 @@
     "parentArea": "Dành cho người lớn"
   },
   "common": {
+    "update": "Cập nhật",
     "backToMap": "Về bản đồ",
     "retry": "Thử lại"
   },
@@ -53,14 +54,23 @@
   "lesson": {
     "nunuLabel": "Nunu",
     "check": "Kiểm tra",
+    "done": "Xong",
+    "thankYou": "Cảm ơn con đã kể nhé!",
     "next": "Tiếp theo",
     "correct": "Đúng rồi",
     "tryAgain": "Thử lại",
     "listen": "Nghe",
     "hint": "Gợi ý",
+    "help": {
+      "missing_one": "Còn {{count}} cái nữa!",
+      "missing_other": "Còn {{count}} cái nữa!",
+      "look-again": "Con xem lại cái được đánh dấu nhé.",
+      "marks": "Gần đúng rồi! Con xem lại dấu nhé."
+    },
     "progress": "{{current}} trên {{total}}",
     "loading": "Đang chuẩn bị bài học…",
     "loadError": "Chưa mở được bài học. Mình về bản đồ nhé.",
+    "newerAppNeeded": "Bài học này cần phiên bản mới nhất.",
     "nunuHappy": "Nunu đang vui",
     "nunuCheering": "Nunu đang cổ vũ con",
     "leaveTitle": "Con muốn dừng bài học?",
@@ -72,10 +82,15 @@
     "caption": "Con nghe: {{text}}",
     "dragHelp": "Kéo hoặc chạm vào một hình, rồi chạm vào chỗ đúng.",
     "placedOn": "{{item}}, ở {{target}}",
+    "inGroup": "{{item}}, trong nhóm {{group}}",
     "sequenceHelp": "Chạm vào các hình theo thứ tự.",
     "slot": "Vị trí {{number}}",
     "emptySlot": "Trống",
-    "takeBack": "Lấy lại {{item}}"
+    "takeBack": "Lấy lại {{item}}",
+    "yourAnswer": "Câu trả lời của con",
+    "oneAnswer": "Đây là một câu trả lời. Câu của con có thể khác.",
+    "emptyBlank": "Chỗ trống",
+    "delete": "Xóa"
   },
   "completion": {
     "title": "Con làm được rồi!",

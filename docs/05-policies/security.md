@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -87,3 +87,4 @@ The review covers:
 | M13 + M16-15 | 2026-12-24 | Pass: 4/4 scanners clean; scenes name plain `.webp` files only, checked by schema, build and loader; security headers unchanged; scenes and poses are not recorded; no new dependency; sign-in, roles and publishing tightened with 26 new attack tests ([M13-09](../08-delivery/tasks/m13/m13-09-security-review.md), [M16-15](../08-delivery/tasks/m16/m16-15-close-gaps.md)) | Low: lesson content is fully checked only in the Studio, until M16-02. Final art gets its own check in M13-08 |
 | M18 | 2026-12-24 | Pass: 4/4 scanners clean; every place that takes a language checks the one list; an older app leaves out unknown languages before the full validation; no new outside dependency, stored data, API or CSP change ([M18-08](../08-delivery/tasks/m18/m18-08-security-review.md)) | none |
 | M20 | 2026-12-24 | Pass: 4/4 scanners clean; only admin and author create lessons (endpoint matrix, all other callers refused); a new lesson always gets its own name, so progress never moves to it; place and language are checked on saving, review and publishing; titles are one line of plain text; session cleanup deletes only sessions expired for a day, used but unexpired ones stay to uncover a copy; no new data about a child ([M20-06](../08-delivery/tasks/m20/m20-06-security-review.md)) | none |
+| M21 | 2026-12-25 | Pass: 4/4 scanners clean; what a child types never leaves the screen (storage, requests, console and address searched in a browser), only right or wrong and the attempt are recorded, own words not at all; HTML in lessons is shown as text; very long texts do not freeze the app; the list of formats is built into the API; no new data, API, dependency or CSP change ([M21-09](../08-delivery/tasks/m21/m21-09-security-review.md)) | none |

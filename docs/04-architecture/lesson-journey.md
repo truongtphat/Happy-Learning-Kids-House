@@ -90,12 +90,12 @@ flowchart TB
 | Step | What happens | If it goes wrong | Code |
 |---|---|---|---|
 | 1. Create | Title in both languages, what it teaches, a level that fits. The server makes the name for addresses and writes place and language into the draft. Or a new version of an existing lesson | Two people take the same name: the second gets the next number. Place or language changed in the JSON view: `lesson_place_mismatch`, nothing is saved | `NewLessonScreen.tsx`, `level-choice.ts`, `LessonDraftService.cs`, `LessonPlacement.cs`, `LessonSlugMaker.cs` |
-| 2. Write and try | Questions as data, checks while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
+| 2. Write and try | A format chosen from pictures, questions as data, checks and advice while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
 | 3. Review | Someone else reads it. An admin may approve their own | Back to the author with a note | `ReviewDialogs.tsx`, `LessonTransitions.cs` |
 | 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
 | 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog. A level in a language the app does not know is left out | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |
-| 6. Open | Checks the adult's pass and the daily limit, loads the lesson | Not on the device and offline: back to the map | `LessonPlayerScreen.tsx`, `use-access-guard.ts`, `load-lesson.ts` |
-| 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen | `LessonRun.tsx`, `session.ts`, `registry.ts` |
+| 6. Open | Checks the adult's pass and the daily limit, loads the lesson | Not on the device and offline: back to the map. A question format this app does not know: "This lesson needs the newest app", with an update; nothing is recorded, and "next" goes past the lesson until the app starts anew | `LessonPlayerScreen.tsx`, `use-access-guard.ts`, `load-lesson.ts`, `unknown-formats.ts`, `NewerAppNeeded.tsx` |
+| 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen. Own words (`short-answer` with a sample): the text stays on the screen, with no event, count or star | `LessonRun.tsx`, `session.ts`, `registry.ts` |
 | 8. Finish | Stars, stickers, offer of the next lesson | – | `scoring.ts`, `complete-lesson.ts`, `CompletionView.tsx` |
 | 9. Save and sync | First on the device, then to the server, never counted twice | Tried again later by itself | `progress-store.ts`, `run-sync.ts`, `SyncEndpoints.cs` |
 | 10. See | Lessons, stars, skills and time of the child | Not synced yet: shown later | `SummaryBuilder.cs`, `DashboardScreen.tsx` |
@@ -105,7 +105,6 @@ flowchart TB
 ## What will change this journey
 | Milestone | Step |
 |---|---|
-| [M21](../08-delivery/m21-plan.md) | 2 and 7: more question formats. 6: "This lesson needs the newest app" |
 | [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
 | [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |
 | M3-11 | 4 to 5: published lessons reach children |

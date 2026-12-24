@@ -7,7 +7,7 @@ import {
   type LessonRef,
 } from '@dreamylearn/lesson-schema';
 
-import { chooseNextLesson, lastFinishedLesson } from '../next-lesson';
+import { chooseNextLesson, isDoneForNow, lastFinishedLesson } from '../next-lesson';
 import type { LessonProgress } from '../progress';
 
 export type CurrentIsland = { island: CatalogIsland; nextLesson: LessonRef };
@@ -26,7 +26,7 @@ export function findCurrentIsland(
     : catalog.islands.find(({ status }) => status === 'live');
   if (!island) return undefined;
 
-  const isCompleted = (lessonId: string) => Boolean(progress[lessonId]?.completedAt);
+  const isCompleted = (lessonId: string) => isDoneForNow(progress, lessonId);
   const nextLesson =
     (lastId ? chooseNextLesson(catalog, island.id, lastId, isCompleted) : undefined) ??
     firstUnfinishedLesson(island, isCompleted) ??

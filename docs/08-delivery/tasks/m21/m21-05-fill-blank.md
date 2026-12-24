@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-05 Fill in the blank"
-status: todo
+status: done
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md
@@ -59,3 +59,24 @@ Definition (M21-01), view in `apps/kids/src/features/activities/`, form in `apps
 [Lesson format](../../../03-content/lesson-pack-format.md): fields and rule. Texts of the format in both languages.
 
 ## Report
+Done 2026-12-24. As in the prototype.
+
+- **The answer check now knows the language of the question** (`isCorrect(activity, answer, language)`). Tiles are compared by text, and a wrong tile in one language can be the right word of the other. The tests of the older formats pass the language; what they expect is unchanged.
+- **Limit found:** three blanks and six long words do not fit a phone held sideways (four rows of 56 px); the lesson then scrolls. The Studio asks for a short sentence. Three blanks and six short words fit every screen.
+- In the Studio a blank shows as `{b1}` in the sentence. A blank that is removed gives its word back. Marking a word in each language makes one blank.
+- `e2e/drag.spec.ts` also drags a word into a blank, with mouse and finger. First download 137.07 KB.
+
+New Studio texts, not in the plan, for the user to read (all are under `editor.blanks` and `editor.checks` in the text files):
+
+| Where | English | Tiếng Việt |
+|---|---|---|
+| Help for the sentence | Write the whole sentence, mark a word or letter in it, and make it a blank. | Viết cả câu, bôi đen một từ hoặc chữ cái, rồi biến nó thành chỗ trống. |
+| Button | Make it a blank | Biến thành chỗ trống |
+| Choice of input | Children answer with: Words, Letters, A number | Bé trả lời bằng: Từ, Chữ cái, Số |
+| Wrong tiles | Add wrong tile | Thêm thẻ sai |
+| Check | Each blank must be in the sentence once, in every language | Mỗi chỗ trống phải có trong câu đúng một lần, ở mọi ngôn ngữ |
+| Check | Use 2 to 6 tiles: the answers and the wrong ones together | Dùng từ 2 đến 6 thẻ, tính cả đáp án và thẻ sai |
+| Check | Each tile must be one letter | Mỗi thẻ chỉ có một chữ cái |
+| Check | The answer must be a number from 0 to 999 | Đáp án phải là số từ 0 đến 999 |
+
+Browser tests ran in the installed Edge, not in Playwright's Chromium. The API tests that need Docker were not run; they are in the gate.

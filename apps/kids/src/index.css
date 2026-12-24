@@ -56,6 +56,18 @@
 /* Phones held sideways: every pixel of height goes to the card. */
 @custom-variant sideways-phone (@media (min-width: 40rem) and (max-height: 30rem));
 
+/* The keyboard of a phone is open (use-keyboard-room.ts); `tight`: little more than a field is left. */
+@custom-variant keyboard-open (html[data-keyboard] &);
+html[data-keyboard='tight'] {
+  & [data-lesson-top] {
+    display: none;
+  }
+  & footer {
+    min-height: 0;
+    padding-block: 0.25rem;
+  }
+}
+
 @utility scene-play-area {
   container-type: size;
   --nunu-beside: 0;

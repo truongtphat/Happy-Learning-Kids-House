@@ -1,13 +1,12 @@
 import '../../../shared/i18n/i18n';
 
-import type { DragMatchActivity } from '@dreamylearn/lesson-schema';
+import type { DragMatchActivity, MatchAnswer } from '@dreamylearn/lesson-schema';
 import { SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
-import type { MatchAnswer } from './drag-match-answer';
 import { DragMatchView } from './DragMatchView';
 
 const activity = SAMPLE_ACTIVITIES['drag-match'] as DragMatchActivity;

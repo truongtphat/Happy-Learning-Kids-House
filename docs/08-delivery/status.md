@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `main` (M20 merged in PR #56; M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -36,9 +36,9 @@ related:
 | M12 My paths and adult supervision | ✅ done 2026-12-23 ([plan](m12-plan.md)); PR #51 |
 | M13 Lively lessons | ✅ merged 2026-12-24 (PR #53) with the security fixes of M16-15 ([plan](m13-plan.md)). Open: final pictures (M13-01, M13-02, M13-08) and the cleanup |
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
-| M20 Lessons with a language | 🔎 built, all gates passed 2026-12-24 on `milestone/m20`; waits for the user's review of the demos ([plan](m20-plan.md)) |
-| M21 More question formats | 📝 comes after M20, before M14; plan and cards wait for the user's approval ([plan](m21-plan.md)) |
-| M14 Art corner and learning record | 📝 approved 2026-12-23, starts after M21 ([plan](m14-plan.md)) |
+| M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
+| M21 More question formats | ✅ done 2026-12-25 ([plan](m21-plan.md)). Open for the user: typed answers on a real phone and iPad, new texts |
+| M14 Art corner and learning record | 🚧 being built on `milestone/m14` ([plan](m14-plan.md)) |
 | M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
 | M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
@@ -56,7 +56,10 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
-- 2026-12-24 (M20 built): questions and answers in one language, new lessons in the Studio, database indexes. Next: the user reviews the demos (`demo-results/m20/`, not in git), then the pull request to `main` and the cleanup (M20-07). **For the user:** three added Studio texts ([plan](m20-plan.md#new-texts)); "Which one is the red?" and "Which one is the mum?" in lang-words-02 and -03 are not good English.
+- 2026-12-25 (M21 closed): gate and security review pass. The user said on 2026-12-24 to merge M21 and build M14 without asking in between. **For the user:** try a typed answer on a real phone and iPad, and read the new texts ([M21-10](tasks/m21/m21-10-milestone-review.md)). Next: the M14 cards.
+- 2026-12-24 (M21-07, M21-08): the Studio offers the nine formats as pictures and gives advice; 14 lessons have a new question. A lesson may have four formats, not three (the user). Next: gate M21-TA, with Docker and at most four browsers at a time. **For the user:** the fish instead of the cow in `viet-read-01`, and new texts in the reports of both cards.
+- 2026-12-24 (M21, all four formats built): sorting into groups (M21-04), fill in the blank (M21-05) and short answer (M21-06) work from the Studio to the child, on `milestone/m21`. Next: M21-07 (choose a format in the Studio) and M21-08 (14 new questions). **For the user:** new Studio texts are in the reports of the three cards; try typing an answer on a real phone and iPad before the merge. **Before the gate:** Docker must run, and `pnpm --filter kids exec playwright install chromium` is needed on this computer (or `PLAYWRIGHT_CHANNEL=msedge`).
+- 2026-12-24 (M20 built): questions and answers in one language, new lessons in the Studio, database indexes. Merged in PR #56 after the user's review. Next: M21. **For the user:** three added Studio texts ([plan](m20-plan.md#new-texts)); "Which one is the red?" and "Which one is the mum?" in lang-words-02 and -03 are not good English.
 - 2026-12-24 (dependencies): the ten open Dependabot updates (#10, #36 to #44) are handled together on `chore/deps-batch-2`; #39 as 10.0.16 instead of 11. API tests now run with `dotnet test --solution api/DreamyLearn.slnx`; the old form without `--solution` in finished cards no longer works.
 - 2026-12-24 (M18 built): languages live in `packages/language`. Merged in PR #54 after the user's approval. Next: the user approves the M20 plan (M20-00). **Found, not changed:** `<html lang>` is not set when the app starts in a saved Vietnamese, so a screen reader may use an English voice.
 - 2026-12-24 (question formats): the user answered the three questions; M21 is planned with 12 cards. New [lesson journey](../04-architecture/lesson-journey.md): the whole flow from creating to finishing, to be kept up to date. **Found:** an app that was not updated refuses a whole lesson with one unknown question type; solved in M21-02.

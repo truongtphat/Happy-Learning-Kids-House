@@ -1,0 +1,475 @@
+{
+  "good": [
+    {
+      "name": "three pictures",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "four numbers",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all numbers bigger than 5.",
+          "vi": "Chạm vào các số lớn hơn 5."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "3"
+          },
+          {
+            "id": "c2",
+            "label": "6",
+            "correct": true
+          },
+          {
+            "id": "c3",
+            "label": "8",
+            "correct": true
+          },
+          {
+            "id": "c4",
+            "label": "4"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "five pictures and a hint",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          },
+          {
+            "id": "c4",
+            "label": {
+              "en": "egg",
+              "vi": "quả trứng"
+            },
+            "symbol": "🥚"
+          },
+          {
+            "id": "c5",
+            "label": {
+              "en": "watermelon",
+              "vi": "quả dưa hấu"
+            },
+            "symbol": "🍉",
+            "correct": true
+          }
+        ],
+        "hint": {
+          "en": "Fruits grow on trees or plants.",
+          "vi": "Trái cây mọc trên cây."
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "six pictures",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          },
+          {
+            "id": "c4",
+            "label": {
+              "en": "egg",
+              "vi": "quả trứng"
+            },
+            "symbol": "🥚"
+          },
+          {
+            "id": "c5",
+            "label": {
+              "en": "watermelon",
+              "vi": "quả dưa hấu"
+            },
+            "symbol": "🍉",
+            "correct": true
+          },
+          {
+            "id": "c6",
+            "label": {
+              "en": "strawberry",
+              "vi": "quả dâu tây"
+            },
+            "symbol": "🍓",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "one right answer",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c4",
+            "label": {
+              "en": "egg",
+              "vi": "quả trứng"
+            },
+            "symbol": "🥚"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "no wrong answer",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          },
+          {
+            "id": "c5",
+            "label": {
+              "en": "watermelon",
+              "vi": "quả dưa hấu"
+            },
+            "symbol": "🍉",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "seven answers",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          },
+          {
+            "id": "c4",
+            "label": {
+              "en": "egg",
+              "vi": "quả trứng"
+            },
+            "symbol": "🥚"
+          },
+          {
+            "id": "c5",
+            "label": {
+              "en": "watermelon",
+              "vi": "quả dưa hấu"
+            },
+            "symbol": "🍉",
+            "correct": true
+          },
+          {
+            "id": "c6",
+            "label": {
+              "en": "strawberry",
+              "vi": "quả dâu tây"
+            },
+            "symbol": "🍓",
+            "correct": true
+          },
+          {
+            "id": "c7",
+            "label": {
+              "en": "rice",
+              "vi": "cơm"
+            },
+            "symbol": "🍚"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same id twice",
+      "path": "choices.1.id",
+      "activity": {
+        "id": "a1",
+        "type": "multi-choice",
+        "prompt": {
+          "en": "Tap all the fruits.",
+          "vi": "Chạm vào tất cả trái cây."
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": {
+              "en": "apple",
+              "vi": "quả táo"
+            },
+            "symbol": "🍎",
+            "correct": true
+          },
+          {
+            "id": "c1",
+            "label": {
+              "en": "bread",
+              "vi": "bánh mì"
+            },
+            "symbol": "🍞"
+          },
+          {
+            "id": "c3",
+            "label": {
+              "en": "banana",
+              "vi": "quả chuối"
+            },
+            "symbol": "🍌",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}

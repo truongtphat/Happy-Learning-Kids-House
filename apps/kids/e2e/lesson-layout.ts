@@ -18,7 +18,7 @@ const WIDER_FONT_SPACING = process.platform === 'linux' ? '0.04em' : '0.07em';
 
 /** A child must see every answer and the bottom bar at once: nothing to scroll, cut off or too small. */
 export async function expectFitsEveryScreen(page: Page, where: string): Promise<void> {
-  await expect(page.locator('[data-activity-area] button').first()).toBeVisible();
+  await expect(page.locator('[data-activity-area]').locator('button, input').first()).toBeVisible();
   const original = page.viewportSize();
   const problems: string[] = [];
   await setLetterSpacing(page, WIDER_FONT_SPACING);
@@ -76,7 +76,7 @@ async function findLayoutProblems(minTarget: number): Promise<string[]> {
     const lines = new Set([...range.getClientRects()].map((line) => Math.round(line.top)));
     if (lines.size > 1) problems.push(`"${text.textContent}" is broken over ${lines.size} lines`);
   }
-  for (const button of document.querySelectorAll<HTMLElement>('main button')) {
+  for (const button of document.querySelectorAll<HTMLElement>('main button, main input')) {
     const name = button.getAttribute('aria-label') ?? button.textContent;
     const box = button.getBoundingClientRect();
     if (box.top < 0 || box.left < 0 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1)

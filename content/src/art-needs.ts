@@ -1,4 +1,5 @@
 import type { Activity, Item, ItemLabel, LessonPack } from '@dreamylearn/lesson-schema';
+import { authoringOf } from '@dreamylearn/lesson-schema/authoring';
 
 import { artSlug } from './art-slug';
 
@@ -24,17 +25,7 @@ export function collectArtNeeds(lesson: LessonPack): ArtNeed[] {
 }
 
 export function itemsOf(activity: Activity): Item[] {
-  switch (activity.type) {
-    case 'listen-and-pick':
-    case 'tap-choice':
-      return activity.choices;
-    case 'drag-match':
-      return activity.pairs.flatMap((pair) => [pair.item, pair.target]);
-    case 'sequence':
-      return activity.items;
-    case 'count-objects':
-      return [activity.object];
-  }
+  return authoringOf(activity.type).items(activity);
 }
 
 function toArtNeed(lessonId: string, activityId: string, item: Item): ArtNeed | undefined {

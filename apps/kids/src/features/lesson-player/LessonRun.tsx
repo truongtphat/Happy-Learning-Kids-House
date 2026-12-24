@@ -16,6 +16,8 @@ import { useNavigate } from 'react-router';
 import { drawnPose, poseUrl, preloadPictures } from '../../shared/ui/nunu';
 import { dressedPoseUrls } from '../../shared/ui/nunu-outfit/outfit-layers';
 import { getTemplate } from '../activities/registry';
+import { useViews } from '../activities/use-views';
+import { getLoadedView } from '../activities/views';
 import { contentLanguage, useAudio } from '../audio';
 import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
@@ -26,6 +28,7 @@ import { isTimeUpNow } from '../time-limit';
 import { CompletionView, useNextLesson } from './completion';
 import { LeaveQuestion } from './LeaveQuestion';
 import { LessonFrame } from './LessonFrame';
+import { LessonLoadError } from './LessonLoadError';
 import type { LoadedLesson } from './load-lesson';
 import { poseFor, posesAhead } from './nunu-acting';
 import { scoreLesson } from './scoring';
@@ -54,7 +57,15 @@ export type LessonRunProps = LoadedLesson & {
   banner?: ReactNode;
 };
 
-export function LessonRun({
+/** Starts only when every question can be shown, so nothing is recorded for a lesson that cannot. */
+export function LessonRun(props: LessonRunProps) {
+  const views = useViews(props.pack.activities);
+  if (views === 'loading') return <>{props.banner}</>;
+  if (views === 'error') return <LessonLoadError canRestart />;
+  return <RunningLesson {...props} />;
+}
+
+function RunningLesson({
   lessonRef,
   pack,
   sceneRef,
@@ -92,6 +103,7 @@ export function LessonRun({
   const [state, dispatch] = useReducer(session.reduce, session.initial);
   const activity = pack.activities[state.activityIndex];
   const template = activity ? getTemplate(activity.type) : undefined;
+  const loadedView = activity ? getLoadedView(activity.type) : undefined;
   const score = useMemo(
     () => scoreLesson(state.outcomes, pack.rewards),
     [state.outcomes, pack.rewards],
@@ -174,22 +186,23 @@ export function LessonRun({
     );
   }
 
-  if (!activity || !template) return null;
+  if (!activity || !template || !loadedView) return null;
+
+  const isOwnWords = template.isOwnWords?.(activity) ?? false;
 
   function goNext() {
-    if (!persistProgress || state.activityIndex >= pack.activities.length - 1) {
-      dispatch({ type: 'next' });
-      return;
-    }
-    if (timeUpRef.current) navigate('/time-up');
-    else dispatch({ type: 'next' });
+    const isLast = state.activityIndex >= pack.activities.length - 1;
+    if (persistProgress && !isLast && timeUpRef.current) navigate('/time-up');
+    else dispatch({ type: 'next', unscored: isOwnWords });
   }
 
   function check() {
-    if (!activity || !template) return;
-    const correct = template.isCorrect(activity, state.answer);
+    if (!activity || !template || state.result !== 'none') return;
+    if (!template.isComplete(activity, state.answer)) return;
+    const correct = template.isCorrect(activity, state.answer, content);
     dispatch({ type: 'check', correct });
-    if (!persistProgress) return;
+    // Own words are neither counted nor recorded, not even that there was an answer.
+    if (!persistProgress || isOwnWords) return;
     if (!correct) countMetric({ name: 'activity_retry', bucket: activity.type });
     recordEvent({
       lessonId: pack.lessonId,
@@ -203,6 +216,8 @@ export function LessonRun({
   const promptFiles = activity.promptAudio?.[content];
   const hasPromptAudio = promptFiles !== undefined && Object.keys(promptFiles).length > 0;
   const hint = showHint(state) ? activity.hint : undefined;
+  const help =
+    state.result === 'retry' ? template.retryHelp?.(activity, state.answer, content) : undefined;
   const pose = poseFor({
     activityType: activity.type,
     result: state.result,
@@ -223,18 +238,29 @@ export function LessonRun({
             disabled={!template.isComplete(activity, state.answer)}
             onClick={check}
           >
-            {t('lesson.check')}
+            {isOwnWords ? t('lesson.done') : t('lesson.check')}
           </Button>
         }
       />
     ) : (
       <BottomBar
         tone={state.result}
-        message={<span lang={content}>{localize(activity.feedback[state.result], content)}</span>}
+        message={
+          isOwnWords ? (
+            t('lesson.thankYou')
+          ) : (
+            <span lang={content}>{localize(activity.feedback[state.result], content)}</span>
+          )
+        }
         detail={
-          hint ? (
+          help || hint ? (
             <>
-              {t('lesson.hint')}: <span lang={content}>{localize(hint, content)}</span>
+              {help ? <>{t(`lesson.help.${help.kind}`, { ...help })} </> : null}
+              {hint ? (
+                <>
+                  {t('lesson.hint')}: <span lang={content}>{localize(hint, content)}</span>
+                </>
+              ) : null}
             </>
           ) : undefined
         }
@@ -257,6 +283,8 @@ export function LessonRun({
             <Button
               variant="secondary"
               icon={<Icon name="back" />}
+              // Leaves room for six steps beside it on a small phone, also in Vietnamese.
+              className="whitespace-nowrap max-md:px-4"
               onClick={() => setAskingToLeave(true)}
             >
               {t('nav.back')}
@@ -298,11 +326,12 @@ export function LessonRun({
         }}
         bottomBar={bottomBar}
       >
-        <template.View
+        <loadedView.View
           key={activity.id}
           activity={activity}
           answer={state.answer}
           onAnswerChange={(answer) => dispatch({ type: 'answer', answer })}
+          onSubmit={check}
           result={state.result}
           contentLanguage={content}
           uiLanguage={uiLanguage}

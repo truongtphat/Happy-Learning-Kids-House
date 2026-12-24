@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { itemSchema } from '../item';
-import { activityBaseShape } from './base';
+import { itemSchema } from '../../item';
+import { activityBaseShape } from '../base';
 
 export const countObjectsSchema = z.object({
   ...activityBaseShape,

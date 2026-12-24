@@ -15,7 +15,7 @@ export function ProgressSteps({ total, done, label, onPicture = false }: Progres
       <span className="sr-only">{label}</span>
       <ol
         aria-hidden="true"
-        className={`flex items-center gap-1.5 md:gap-2.5 ${onPicture ? 'rounded-full bg-card px-3 py-2' : ''}`}
+        className={`flex items-center gap-1 md:gap-2.5 ${onPicture ? 'rounded-full bg-card px-3 py-2' : ''}`}
       >
         {Array.from({ length: total }, (_, index) => {
           const state = index < done ? 'done' : index === done ? 'current' : 'ahead';

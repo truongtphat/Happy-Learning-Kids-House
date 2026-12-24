@@ -136,19 +136,22 @@
       "title": "Activities",
       "empty": "No activities yet. Add the first one below.",
       "item": "Activity {{number}}",
-      "addType": "Activity type",
-      "add": "Add activity",
+      "add": "Add question",
       "moveUp": "Move up",
       "moveDown": "Move down",
       "remove": "Remove",
       "confirmRemove": "Remove this activity?"
     },
     "activityTypes": {
-      "listen-and-pick": "Listen and pick",
-      "tap-choice": "Tap the answer",
-      "drag-match": "Match the pairs",
-      "count-objects": "Count the objects",
-      "sequence": "Put in order"
+      "tap-choice": "Single choice",
+      "multi-choice": "Multiple choice",
+      "drag-match": "Matching",
+      "sequence": "Put in order",
+      "sort-groups": "Sort into groups",
+      "fill-blank": "Fill in the blank",
+      "short-answer": "Short answer",
+      "listen-and-pick": "Listen and choose",
+      "count-objects": "Count"
     },
     "choice": {
       "choiceNumber": "Choice {{number}}",
@@ -166,7 +169,8 @@
       "targetCaption": "Target caption",
       "audioLater": "Audio is generated or uploaded later.",
       "audioFiles": "Existing audio files",
-      "noAudioFiles": "No audio files yet."
+      "noAudioFiles": "No audio files yet.",
+      "severalLimitHelp": "Use 3 to 6 choices: at least two right ones and one wrong."
     },
     "count": {
       "objectLabel": "Object name",
@@ -218,7 +222,17 @@
       "viMissing": "{{field}}: Vietnamese is missing",
       "enMissing": "{{field}}: English is missing",
       "missingCount": "The answers must include {{count}}",
-      "oneCorrect": "Pick one correct answer"
+      "oneCorrect": "Pick one correct answer",
+      "twoCorrect": "Pick at least two correct answers",
+      "oneWrong": "Leave at least one wrong answer",
+      "emptyGroup": "Every group needs at least one item",
+      "blankOnce": "Each blank must be in the sentence once, in every language",
+      "unknownBlank": "The sentence has a blank without an answer",
+      "tileCount": "Use 2 to 6 tiles: the answers and the wrong ones together",
+      "oneLetter": "Each tile must be one letter",
+      "numberRange": "The answer must be a number from 0 to 999",
+      "answerKind": "Give right answers or a possible answer, not both",
+      "needsRight": "Add a question with a right answer. Own words do not earn stars."
     },
     "sections": {
       "feedback": "Hint and feedback",
@@ -235,6 +249,74 @@
       "publishText": "Children get it the next time their device is online.",
       "noteTitle": "What should the author change?",
       "intro": "You are reviewing. Play it on the right, then decide."
+    },
+    "groups": {
+      "heading": "Groups and items",
+      "groupLabel": "Group {{number}} name",
+      "addGroup": "Add group",
+      "removeGroup": "Remove group {{number}}",
+      "itemNumber": "Item {{number}}",
+      "itemLabel": "Item {{number}} text",
+      "belongsTo": "Item {{number}} belongs to",
+      "groupNumber": "Group {{number}}",
+      "addItem": "Add item",
+      "removeItem": "Remove item {{number}}",
+      "limitHelp": "Use 2 or 3 groups and 3 to 8 items. No group stays empty."
+    },
+    "blanks": {
+      "input": "Children answer with",
+      "words": "Words",
+      "letters": "Letters",
+      "number": "A number",
+      "wordsHelp": "Use 1 to 3 blanks and 2 to 6 tiles. Keep the sentence short, so it fits a phone.",
+      "lettersHelp": "Use 1 to 3 blanks and 2 to 6 tiles with one letter each.",
+      "numberHelp": "One blank, from 0 to 999. Children use a number pad.",
+      "sentence": "Sentence",
+      "sentenceHelp": "Write the whole sentence, mark a word or letter in it, and make it a blank.",
+      "makeBlank": "Make it a blank",
+      "makeBlankEn": "Make it a blank (English)",
+      "makeBlankVi": "Make it a blank (Vietnamese)",
+      "blankNumber": "Blank {{number}}",
+      "answer": "Blank {{number}} answer",
+      "removeBlank": "Remove blank {{number}}",
+      "tileNumber": "Wrong tile {{number}}",
+      "tileText": "Wrong tile {{number}} text",
+      "addTile": "Add wrong tile",
+      "removeTile": "Remove wrong tile {{number}}"
+    },
+    "answers": {
+      "kind": "Kind of answer",
+      "kindRight": "There is a right answer",
+      "kindOwn": "Own words, no right or wrong",
+      "rightHelp": "Children type one or two words. List every answer that is right, for example with and without “a”. Capitals and a full stop do not matter; Vietnamese marks do.",
+      "ownHelp": "Children write freely and then see your possible answer. It does not count for stars.",
+      "title": "Right answers",
+      "titleEn": "Right answers (English)",
+      "titleVi": "Right answers (Vietnamese)",
+      "answer": "answer {{number}}",
+      "add": "Add answer",
+      "remove": "Remove answer {{number}}",
+      "sample": "Possible answer",
+      "notSaved": "The child’s text is not saved. You cannot read it."
+    },
+    "formats": {
+      "title": "Choose a format",
+      "about": {
+        "tap-choice": "Tap the one right answer.",
+        "multi-choice": "Tap all the right answers.",
+        "drag-match": "Bring together what belongs together.",
+        "sequence": "Put words, numbers or steps in the right order.",
+        "sort-groups": "Put each thing into its group.",
+        "fill-blank": "Put words, letters or a number into a sentence.",
+        "short-answer": "Type one or two words, or answer in own words.",
+        "listen-and-pick": "Hear a word and tap what it is.",
+        "count-objects": "Count the things and tap the number."
+      }
+    },
+    "advice": {
+      "title": "Advice",
+      "manyFormats": "This lesson has {{formats}} formats. Children find up to {{max}} easier.",
+      "typedEarly": "Activity {{number}}: typing is hard for children. Make it the last or second last question."
     }
   },
   "voices": {

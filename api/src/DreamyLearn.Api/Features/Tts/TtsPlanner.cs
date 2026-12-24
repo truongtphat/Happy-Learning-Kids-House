@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Languages;
+using DreamyLearn.Api.Features.Lessons;
 
 namespace DreamyLearn.Api.Features.Tts;
 
@@ -14,7 +15,6 @@ public static class TtsPlanner
     public const string PromptSlot = "prompt";
     public const string TargetSlot = "target";
 
-    private const string ListenAndPickType = "listen-and-pick";
     private const int TextHashLength = 8;
 
     public static IReadOnlyList<TtsJob> Plan(Guid versionId, string contentJson, IReadOnlyList<Voice> voices)
@@ -34,7 +34,7 @@ public static class TtsPlanner
                 continue;
             }
 
-            foreach (var (slot, propertyName) in SpokenFields(activity))
+            foreach (var (slot, propertyName) in ActivityTypes.SpokenFields(StringProperty(activity, "type")))
             {
                 foreach (var locale in SupportedLanguages.All)
                 {
@@ -57,15 +57,6 @@ public static class TtsPlanner
 
     public static string CreateKey(Guid versionId, string activityId, string slot, string locale, Guid voiceId, string text) =>
         $"media/audio/tts/{versionId:D}/{activityId}.{slot}.{locale}.{voiceId:D}.{TextHash(text)}.opus";
-
-    private static IEnumerable<(string Slot, string PropertyName)> SpokenFields(JsonElement activity)
-    {
-        yield return (PromptSlot, "prompt");
-        if (StringProperty(activity, "type") == ListenAndPickType)
-        {
-            yield return (TargetSlot, "targetCaption");
-        }
-    }
 
     private static string? LocalizedText(JsonElement activity, string propertyName, string locale)
     {

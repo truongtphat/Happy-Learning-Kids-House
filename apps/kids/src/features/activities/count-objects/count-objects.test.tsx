@@ -71,8 +71,8 @@ describe('CountObjectsView', () => {
   });
 
   it('checks the answer', () => {
-    expect(countObjectsTemplate.isCorrect(base, 3)).toBe(true);
-    expect(countObjectsTemplate.isCorrect(base, 4)).toBe(false);
+    expect(countObjectsTemplate.isCorrect(base, 3, 'en')).toBe(true);
+    expect(countObjectsTemplate.isCorrect(base, 4, 'en')).toBe(false);
     expect(countObjectsTemplate.isComplete(base, null)).toBe(false);
   });
 

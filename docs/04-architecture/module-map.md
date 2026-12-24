@@ -37,7 +37,7 @@ Apps never import each other. Packages never import an app.
 | Folder | What it does |
 |---|---|
 | `access` | Pass of a child, demo lessons, waiting and renewing, link a device |
-| `activities` | The five activity types and what they share |
+| `activities` | Each question format's view, and what they share |
 | `audio` | Chooses and plays a voice, falls back to text |
 | `daily-play` | Counts play time per day |
 | `eye-health` | Reminder to take a break |

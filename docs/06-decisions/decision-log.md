@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -14,6 +14,9 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-24 | **M21 is merged and M14 built without waiting for reviews in between.** Green GitHub checks are enough. Trying the typed answers on a real phone and iPad and reading the new texts follow after the merge | Said by the user for these two milestones; the [general rule](../08-delivery/execution-model.md#end-to-end-run-and-demos-for-the-user) stays | [M21-10](../08-delivery/tasks/m21/m21-10-milestone-review.md) |
+| 2026-12-24 | **A lesson has at most four question formats** (planned: three). `lang-words-06`, with five, stays as it is | Chosen by the user. With three, 7 of the 14 approved new questions would not fit, and 10 of the 83 lessons already had more | [Mix of formats](../03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson) |
+| 2026-12-24 | **M21 approved: more question formats,** with its new texts and the 14 new questions | Approved by the user | [M21 plan](../08-delivery/m21-plan.md) |
 | 2026-12-24 | **M20 approved: lessons with a language,** with its new texts and the four replaced questions, without a help button | Approved by the user | [M20 plan](../08-delivery/m20-plan.md) |
 | 2026-12-24 | **No help button in language lessons.** The question is shown only in the language taught. Replaces the help part of "a question and its answers are always in the same language"; that rule stays | Chosen by the user. Questions must be short and explained by pictures | [Bilingual model](../03-content/bilingual-model.md#questions-and-answers) |
 | 2026-12-24 | API tests run on Microsoft.Testing.Platform (`global.json`); the command is `dotnet test --solution api/DreamyLearn.slnx`. JwtBearer moves to 10.0.16 with `Microsoft.Bcl.Cryptography` pinned to 10.0.16. .NET packages stay on major version 10 | xunit 4 no longer runs with the old test runner. The pinned package has the fix for GHSA-jhxf-6qff-p2jg, which kept JwtBearer on 10.0.3. The stack is .NET 10 | [Tech stack](../04-architecture/tech-stack.md) |

@@ -1,10 +1,8 @@
-import type { TapChoiceActivity } from '@dreamylearn/lesson-schema';
+import type { ChoiceAnswer, TapChoiceActivity } from '@dreamylearn/lesson-schema';
 import { useTranslation } from 'react-i18next';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { ChoiceGrid } from '../shared/ChoiceGrid';
-
-export type ChoiceAnswer = string | null;
 
 export function TapChoiceView({
   activity,

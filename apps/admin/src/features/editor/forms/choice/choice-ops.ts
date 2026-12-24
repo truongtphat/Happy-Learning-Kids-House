@@ -2,6 +2,9 @@ import type { Choice } from '@dreamylearn/lesson-schema';
 
 export const MIN_CHOICES = 2;
 export const MAX_CHOICES = 4;
+/** When several choices are right. */
+export const MIN_SEVERAL_CHOICES = 3;
+export const MAX_SEVERAL_CHOICES = 6;
 export const MIN_CHOICE_NUMBER = 0;
 export const MAX_CHOICE_NUMBER = 20;
 
@@ -12,8 +15,8 @@ export function clampInteger(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, Math.round(value)));
 }
 
-export function addChoice(choices: Choice[]): Choice[] {
-  if (choices.length >= MAX_CHOICES) return choices;
+export function addChoice(choices: Choice[], max = MAX_CHOICES): Choice[] {
+  if (choices.length >= max) return choices;
   const usedIds = new Set(choices.map((choice) => choice.id));
   let number = choices.length + 1;
   while (usedIds.has(`c${number}`)) number += 1;
@@ -27,6 +30,12 @@ export function removeChoice(choices: Choice[], id: string): Choice[] {
   if (remaining.length === choices.length) return choices;
   if (remaining.some((choice) => choice.correct === true)) return remaining;
   return remaining.map((choice, index) => (index === 0 ? { ...choice, correct: true } : choice));
+}
+
+export function toggleCorrect(choices: Choice[], id: string): Choice[] {
+  return choices.map((choice) =>
+    choice.id === id ? { ...choice, correct: choice.correct !== true } : choice,
+  );
 }
 
 export function setCorrect(choices: Choice[], id: string): Choice[] {

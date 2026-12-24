@@ -1,10 +1,12 @@
 import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@dreamylearn/language';
 import {
+  type AcceptedAnswers,
   type Activity,
   type ItemLabel,
   type LocalizedText,
   validateLessonPack,
 } from '@dreamylearn/lesson-schema';
+import { authoringOf, PLACEHOLDER, type TextName } from '@dreamylearn/lesson-schema/authoring';
 
 import type { LessonDraft } from './draft-ops';
 import { parseIssue } from './schema-issue';
@@ -26,74 +28,46 @@ type TextField = {
   field: string;
   labelKey: string;
   number?: number;
-  value: ItemLabel | undefined;
+  value: ItemLabel | AcceptedAnswers | undefined;
 };
 
-// What a new activity starts with (activity-defaults.ts).
-const PLACEHOLDER = '…';
+const TEXT_LABELS: Record<TextName, string> = {
+  choice: 'editor.choice.choiceNumber',
+  'target-caption': 'editor.choice.targetCaption',
+  'counted-object': 'editor.count.objectLabel',
+  'pair-item': 'editor.pairs.itemLabel',
+  'pair-target': 'editor.pairs.targetLabel',
+  'sequence-item': 'editor.sequence.position',
+  group: 'editor.groups.groupLabel',
+  'group-item': 'editor.groups.itemNumber',
+  'blank-text': 'editor.blanks.sentence',
+  'blank-answer': 'editor.blanks.answer',
+  'extra-tile': 'editor.blanks.tileText',
+  'accepted-answers': 'editor.answers.title',
+  'sample-answer': 'editor.answers.sample',
+};
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have exactly one correct choice': 'editor.checks.oneCorrect',
+  'must have at least two correct choices': 'editor.checks.twoCorrect',
+  'must not have an empty group': 'editor.checks.emptyGroup',
+  'must have at least one wrong choice': 'editor.checks.oneWrong',
+  'must have either accepted answers or a sample': 'editor.checks.answerKind',
+  'must have a question with a right answer': 'editor.checks.needsRight',
+  'must have each blank once': 'editor.checks.blankOnce',
+  'has an unknown blank': 'editor.checks.unknownBlank',
+  'must have 2 to 6 tiles': 'editor.checks.tileCount',
+  'must be one letter': 'editor.checks.oneLetter',
+  'must be a number from 0 to 999': 'editor.checks.numberRange',
+  'must have one blank for a number': 'editor.blanks.numberHelp',
+  'must have no extra tiles for a number': 'editor.blanks.numberHelp',
 };
 const COUNT_MISSING = 'choices must include the count';
 
-function isMissing(text: string | undefined): boolean {
+function isMissing(text: string | string[] | undefined): boolean {
+  if (Array.isArray(text)) return text.length === 0 || text.some(isMissing);
   const trimmed = text?.trim() ?? '';
   return trimmed === '' || trimmed === PLACEHOLDER;
-}
-
-function numberedLabels(
-  items: { label: ItemLabel }[],
-  listName: string,
-  labelKey: string,
-): TextField[] {
-  return items.map((item, index) => ({
-    field: `${listName}.${index}.label`,
-    labelKey,
-    number: index + 1,
-    value: item.label,
-  }));
-}
-
-function templateTexts(activity: Activity): TextField[] {
-  switch (activity.type) {
-    case 'listen-and-pick':
-      return [
-        ...numberedLabels(activity.choices, 'choices', 'editor.choice.choiceNumber'),
-        {
-          field: 'targetCaption',
-          labelKey: 'editor.choice.targetCaption',
-          value: activity.targetCaption,
-        },
-      ];
-    case 'tap-choice':
-      return numberedLabels(activity.choices, 'choices', 'editor.choice.choiceNumber');
-    case 'count-objects':
-      return [
-        {
-          field: 'object.label',
-          labelKey: 'editor.count.objectLabel',
-          value: activity.object.label,
-        },
-      ];
-    case 'drag-match':
-      return activity.pairs.flatMap((pair, index) => [
-        {
-          field: `pairs.${index}.item.label`,
-          labelKey: 'editor.pairs.itemLabel',
-          number: index + 1,
-          value: pair.item.label,
-        },
-        {
-          field: `pairs.${index}.target.label`,
-          labelKey: 'editor.pairs.targetLabel',
-          number: index + 1,
-          value: pair.target.label,
-        },
-      ]);
-    case 'sequence':
-      return numberedLabels(activity.items, 'items', 'editor.sequence.position');
-  }
 }
 
 function activityTexts(activity: Activity): TextField[] {
@@ -104,7 +78,9 @@ function activityTexts(activity: Activity): TextField[] {
     ...(hint ? [{ field: 'hint', labelKey: 'editor.fields.hint', value: hint }] : []),
     { field: 'feedback.correct', labelKey: 'editor.fields.correct', value: feedback?.correct },
     { field: 'feedback.retry', labelKey: 'editor.fields.retry', value: feedback?.retry },
-    ...templateTexts(activity),
+    ...authoringOf(activity.type)
+      .texts(activity)
+      .map(({ name, ...text }) => ({ ...text, labelKey: TEXT_LABELS[name] })),
   ];
 }
 
@@ -129,7 +105,7 @@ function missingTexts(fields: TextField[], activityIndex?: number): LessonCheck[
     // A plain label is the same in every language.
     if (typeof value === 'string')
       return isMissing(value) ? [check(textField, DEFAULT_LANGUAGE)] : [];
-    const text: Partial<LocalizedText> = value ?? {};
+    const text: Partial<LocalizedText | AcceptedAnswers> = value ?? {};
     return LANGUAGES.filter((language) => isMissing(text[language])).map((language) =>
       check(textField, language),
     );

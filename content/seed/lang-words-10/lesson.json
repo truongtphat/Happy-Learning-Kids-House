@@ -237,6 +237,72 @@
           "vi": "Cứ từ từ, con thử lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "sort-groups",
+      "prompt": {
+        "en": "Put each one in its group.",
+        "vi": "Xếp vào đúng nhóm."
+      },
+      "hint": {
+        "en": "Animals can move from place to place.",
+        "vi": "Con vật tự đi lại được."
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "label": {
+            "en": "Animals",
+            "vi": "Con vật"
+          }
+        },
+        {
+          "id": "g2",
+          "label": {
+            "en": "Plants",
+            "vi": "Cây cối"
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "label": "bird",
+          "symbol": "🐦",
+          "image": "bird.webp",
+          "group": "g1"
+        },
+        {
+          "id": "i2",
+          "label": "flower",
+          "symbol": "🌸",
+          "image": "flower.webp",
+          "group": "g2"
+        },
+        {
+          "id": "i3",
+          "label": "frog",
+          "symbol": "🐸",
+          "group": "g1"
+        },
+        {
+          "id": "i4",
+          "label": "tree",
+          "symbol": "🌳",
+          "group": "g2"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
     }
   ],
   "rewards": {

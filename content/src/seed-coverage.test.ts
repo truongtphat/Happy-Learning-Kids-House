@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { type LessonPack, validateLessonPack } from '@dreamylearn/lesson-schema';
+import { ACTIVITY_TYPES, type LessonPack, validateLessonPack } from '@dreamylearn/lesson-schema';
 import { describe, expect, it } from 'vitest';
 
 const SEED_DIR = join(import.meta.dirname, '..', 'seed');
@@ -23,9 +23,7 @@ const activities = lessons.flatMap((lesson) => lesson.activities);
 describe('seed content covers the cases the apps must handle', () => {
   it('uses every activity template', () => {
     const types = new Set(activities.map((activity) => activity.type));
-    expect([...types].sort()).toEqual(
-      ['count-objects', 'drag-match', 'listen-and-pick', 'sequence', 'tap-choice'].sort(),
-    );
+    expect([...types].sort()).toEqual([...ACTIVITY_TYPES].sort());
   });
 
   it('has both islands, several levels and both frameworks', () => {

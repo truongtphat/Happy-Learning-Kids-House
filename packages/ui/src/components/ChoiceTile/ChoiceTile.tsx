@@ -14,6 +14,10 @@ export type ChoiceTileProps = {
   disabled?: boolean;
   /** In a grid the columns set the width, so four short answers fit on a phone. */
   fill?: boolean;
+  /** Set when several tiles can be chosen: shows a box, ticked or empty. */
+  ticked?: boolean;
+  /** For many tiles: lower on a phone held sideways, so two rows fit. */
+  flat?: boolean;
   /** Letters and numbers are the answer itself. In a set, give every tile the same value. */
   textSize?: 'normal' | 'medium' | 'large';
 };
@@ -38,6 +42,11 @@ const TEXT_SIZES = {
   large: 'text-[clamp(2.125rem,min(9cqw,16cqh),4.5rem)]',
 } as const;
 
+const FLAT =
+  'sideways-phone:min-h-16 sideways-phone:gap-0 sideways-phone:border-b-4 sideways-phone:p-0.5';
+
+const FLAT_BOX = 'sideways-phone:left-1 sideways-phone:top-1 sideways-phone:size-6';
+
 const LARGE_LABEL_LENGTH = 3;
 
 export function ChoiceTile({
@@ -49,19 +58,29 @@ export function ChoiceTile({
   onSelect,
   disabled = false,
   fill = false,
+  ticked,
+  flat = false,
   textSize = !icon && label.length <= LARGE_LABEL_LENGTH ? 'large' : 'normal',
 }: ChoiceTileProps) {
   const mark = STATE_MARKS[state];
   return (
     <button
       type="button"
-      aria-pressed={state === 'selected'}
+      aria-pressed={ticked ?? state === 'selected'}
       disabled={disabled}
       onClick={onSelect}
       className={`relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-3xl border-3 border-b-[7px] p-2 text-center font-heading leading-tight text-ink transition-transform active:translate-y-[3px] motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-3 ${
         fill ? 'min-w-14' : 'min-w-24'
-      } ${TEXT_SIZES[textSize]} ${STATE_CLASSES[state]}`}
+      } ${flat ? FLAT : ''} ${TEXT_SIZES[textSize]} ${STATE_CLASSES[state]}`}
     >
+      {ticked === undefined ? null : (
+        <span
+          aria-hidden="true"
+          className={`absolute left-2 top-2 grid size-7 place-items-center rounded-lg border-3 ${flat ? FLAT_BOX : ''} ${ticked ? 'border-primary bg-primary text-white' : 'border-ink-soft bg-card'}`}
+        >
+          {ticked ? <Icon name="check" size={20} /> : null}
+        </span>
+      )}
       {icon ? <span aria-hidden="true">{icon}</span> : null}
       <span className={labelHidden ? 'sr-only' : 'max-w-full break-words'}>{label}</span>
       {mark ? (

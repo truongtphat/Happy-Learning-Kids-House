@@ -1,5 +1,6 @@
 using System.Globalization;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Lessons;
 
 namespace DreamyLearn.Api.Features.Metrics;
 
@@ -21,7 +22,7 @@ public static class MetricRules
         ["session_start"] = [string.Empty],
         ["lesson_start"] = [string.Empty],
         ["lesson_complete"] = [string.Empty],
-        ["activity_retry"] = ["tap-choice", "listen-and-pick", "drag-match", "sequence", "count-objects"],
+        ["activity_retry"] = [.. ActivityTypes.All],
         ["load_time"] = ["<1s", "1-3s", "3-6s", ">6s"],
     };
 

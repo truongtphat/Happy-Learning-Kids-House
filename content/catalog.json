@@ -129,7 +129,7 @@
             },
             {
               "lessonId": "lang-sounds-02",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Sounds e, f, g, h",
                 "vi": "Âm e, f, g, h"
@@ -179,7 +179,7 @@
           "lessons": [
             {
               "lessonId": "viet-letters-01",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "a, b, c",
                 "vi": "a, b, c"
@@ -367,7 +367,7 @@
             },
             {
               "lessonId": "viet-read-01",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Read words",
                 "vi": "Đọc từ"
@@ -375,7 +375,7 @@
             },
             {
               "lessonId": "viet-read-02",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Read sentences",
                 "vi": "Đọc câu"
@@ -383,7 +383,7 @@
             },
             {
               "lessonId": "viet-read-03",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Read a short story",
                 "vi": "Đọc đoạn ngắn"
@@ -424,7 +424,7 @@
             },
             {
               "lessonId": "lang-words-10",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "In the garden",
                 "vi": "Trong vườn"
@@ -432,7 +432,7 @@
             },
             {
               "lessonId": "lang-words-11",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "In the park",
                 "vi": "Trong công viên"
@@ -440,7 +440,7 @@
             },
             {
               "lessonId": "lang-words-12",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "At the zoo",
                 "vi": "Ở sở thú"
@@ -448,7 +448,7 @@
             },
             {
               "lessonId": "lang-words-13",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "On the table",
                 "vi": "Trên bàn ăn"
@@ -456,7 +456,7 @@
             },
             {
               "lessonId": "lang-words-14",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "On the street",
                 "vi": "Trên đường phố"
@@ -536,7 +536,7 @@
             },
             {
               "lessonId": "math-compare-02",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Bigger and smaller",
                 "vi": "Lớn hơn và bé hơn"
@@ -585,7 +585,7 @@
             },
             {
               "lessonId": "math-add-03",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Make ten",
                 "vi": "Ghép thành mười"
@@ -692,7 +692,7 @@
             },
             {
               "lessonId": "math-hundred-02",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Compare to 100",
                 "vi": "So sánh đến 100"
@@ -758,7 +758,7 @@
             },
             {
               "lessonId": "math-sub-03",
-              "version": 1,
+              "version": 2,
               "title": {
                 "en": "Take away ones",
                 "vi": "Trừ số có một chữ số"

@@ -1,0 +1,210 @@
+{
+  "good": [
+    {
+      "name": "two answers",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "A"
+          },
+          {
+            "id": "c2",
+            "label": "B",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "four answers and a hint",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "A"
+          },
+          {
+            "id": "c2",
+            "label": "B",
+            "correct": true
+          },
+          {
+            "id": "c3",
+            "label": "C"
+          },
+          {
+            "id": "c4",
+            "label": "D"
+          }
+        ],
+        "hint": {
+          "en": "Look at the shape",
+          "vi": "Con nhìn hình chữ nhé"
+        },
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "no right answer",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "A"
+          },
+          {
+            "id": "c2",
+            "label": "C"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "two right answers",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "B",
+            "correct": true
+          },
+          {
+            "id": "c2",
+            "label": "b",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "one answer only",
+      "path": "choices",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "B",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "the same id twice",
+      "path": "choices.1.id",
+      "activity": {
+        "id": "a1",
+        "type": "tap-choice",
+        "prompt": {
+          "en": "Which one is B?",
+          "vi": "Đâu là chữ B?"
+        },
+        "choices": [
+          {
+            "id": "c1",
+            "label": "A"
+          },
+          {
+            "id": "c1",
+            "label": "B",
+            "correct": true
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}
