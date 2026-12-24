@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-04 Sorting into groups"
-status: todo
+status: in-progress
 updated: 2026-12-24
 related:
   - 08-delivery/m21-plan.md

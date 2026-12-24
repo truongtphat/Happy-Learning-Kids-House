@@ -19,9 +19,3 @@ export function removeFromTarget(answer: MatchAnswer, targetId: string): MatchAn
 export function itemOnTarget(answer: MatchAnswer, targetId: string): string | undefined {
   return Object.entries(answer).find(([, placedTarget]) => placedTarget === targetId)?.[0];
 }
-
-/** The drop target under a pointer, found by its data attribute. */
-export function targetIdAtPoint(x: number, y: number): string | undefined {
-  const element = document.elementFromPoint(x, y);
-  return element?.closest<HTMLElement>('[data-target-id]')?.dataset.targetId;
-}

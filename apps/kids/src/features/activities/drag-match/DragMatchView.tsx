@@ -1,5 +1,5 @@
 import type { DragMatchActivity, MatchAnswer } from '@dreamylearn/lesson-schema';
-import { type PointerEvent, useMemo, useRef, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ActivityViewProps } from '../../lesson-player/template';
@@ -9,17 +9,8 @@ import { labelSize } from '../shared/label-size';
 import { PLACE_MARK_CLASSES, placeMark, rowClasses, TILE_CLASSES } from '../shared/place-tile';
 import { PlaceMarkBadge } from '../shared/PlaceMarkBadge';
 import { seededShuffle } from '../shared/seeded-shuffle';
-import { itemOnTarget, placeItem, removeFromTarget, targetIdAtPoint } from './drag-match-answer';
-
-const DRAG_THRESHOLD_PX = 8;
-
-type DragState = {
-  itemId: string;
-  startX: number;
-  startY: number;
-  dx: number;
-  dy: number;
-};
+import { useDrag } from '../shared/use-drag';
+import { itemOnTarget, placeItem, removeFromTarget } from './drag-match-answer';
 
 export function DragMatchView({
   activity,
@@ -30,9 +21,6 @@ export function DragMatchView({
   assetUrl,
 }: ActivityViewProps<DragMatchActivity, MatchAnswer>) {
   const { t } = useTranslation();
-  const [heldId, setHeldId] = useState<string | null>(null);
-  const [drag, setDrag] = useState<DragState | null>(null);
-  const suppressClick = useRef(false);
   const locked = result === 'correct';
   const targets = useMemo(() => seededShuffle(activity.pairs, activity.id), [activity]);
   const pairById = useMemo(
@@ -49,52 +37,16 @@ export function DragMatchView({
     contentLanguage,
   );
 
-  function handleItemClick(itemId: string) {
-    if (suppressClick.current) {
-      suppressClick.current = false;
-      return;
-    }
-    setHeldId(heldId === itemId ? null : itemId);
-  }
+  const { heldId, isDragged, itemProps, placeHeld } = useDrag({
+    locked,
+    onPlace: (itemId, targetId) => onAnswerChange(placeItem(answer, itemId, targetId)),
+  });
 
   function handleTargetClick(targetId: string) {
-    if (heldId !== null) {
-      onAnswerChange(placeItem(answer, heldId, targetId));
-      setHeldId(null);
-      return;
-    }
+    if (placeHeld(targetId)) return;
     if (itemOnTarget(answer, targetId) !== undefined) {
       onAnswerChange(removeFromTarget(answer, targetId));
     }
-  }
-
-  function handleItemPointerDown(event: PointerEvent<HTMLButtonElement>, itemId: string) {
-    suppressClick.current = false;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDrag({ itemId, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0 });
-  }
-
-  function handleItemPointerMove(event: PointerEvent<HTMLButtonElement>, itemId: string) {
-    if (!drag || drag.itemId !== itemId) return;
-    setDrag({
-      ...drag,
-      dx: event.clientX - drag.startX,
-      dy: event.clientY - drag.startY,
-    });
-  }
-
-  function handleItemPointerUp(event: PointerEvent<HTMLButtonElement>, itemId: string) {
-    if (!drag || drag.itemId !== itemId) return;
-    const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
-    if (distance > DRAG_THRESHOLD_PX) {
-      suppressClick.current = true;
-      setHeldId(null);
-      const targetId = targetIdAtPoint(event.clientX, event.clientY);
-      if (targetId !== undefined && !locked) {
-        onAnswerChange(placeItem(answer, itemId, targetId));
-      }
-    }
-    setDrag(null);
   }
 
   return (
@@ -107,27 +59,15 @@ export function DragMatchView({
         {activity.pairs.map((pair) => {
           const isUsed = answer[pair.id] !== undefined;
           const isHeld = heldId === pair.id;
-          const dragOffset = drag && drag.itemId === pair.id ? drag : null;
           return (
             <button
               key={pair.id}
               type="button"
-              data-item-id={pair.id}
-              aria-pressed={isHeld}
+              {...itemProps(pair.id)}
               disabled={locked || isUsed}
               className={`${TILE_CLASSES} min-h-20 touch-none border-b-[7px] sideways-phone:min-h-14 sideways-phone:flex-row sideways-phone:border-b-4 ${
                 isHeld ? 'border-primary bg-primary-soft' : 'border-border bg-card'
-              } ${isUsed ? 'opacity-35' : ''} ${dragOffset ? 'z-10 shadow-soft' : ''}`}
-              style={
-                dragOffset
-                  ? { transform: `translate(${dragOffset.dx}px, ${dragOffset.dy}px)` }
-                  : undefined
-              }
-              onClick={() => handleItemClick(pair.id)}
-              onPointerDown={(event) => handleItemPointerDown(event, pair.id)}
-              onPointerMove={(event) => handleItemPointerMove(event, pair.id)}
-              onPointerUp={(event) => handleItemPointerUp(event, pair.id)}
-              onPointerCancel={() => setDrag(null)}
+              } ${isUsed ? 'opacity-35' : ''} ${isDragged(pair.id) ? 'z-10 shadow-soft' : ''}`}
             >
               <ItemFace
                 item={pair.item}
