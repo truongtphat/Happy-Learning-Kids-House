@@ -40,6 +40,8 @@ export {
 export type { ContentLanguage } from './content-language';
 export { type CurriculumTag, curriculumTagSchema } from './curriculum';
 export { type Item, type ItemLabel, itemLabelSchema, itemSchema } from './item';
+export { keepKnownFiles, keepKnownLevels } from './known-languages';
+export { languageSchema } from './language';
 export {
   type Activity,
   activitySchema,
@@ -49,10 +51,8 @@ export {
   type LessonPack,
   lessonPackSchema,
 } from './lesson-pack';
-export { type LocalizedText, localizedTextSchema } from './localized-text';
+export { localizedTextSchema } from './localized-text';
 export {
-  type Language,
-  languageSchema,
   type PackFile,
   packFilePathSchema,
   packFileSchema,
@@ -87,3 +87,4 @@ export {
   type ValidationResult,
 } from './validate';
 export { type Voice, voiceSchema } from './voice';
+export type { Language, LocalizedText } from '@dreamylearn/language';

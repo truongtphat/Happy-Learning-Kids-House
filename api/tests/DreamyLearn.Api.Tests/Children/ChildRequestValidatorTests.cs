@@ -46,6 +46,18 @@ public sealed class ChildRequestValidatorTests
         Assert.Contains(ChildRequestValidator.InvalidBirthYear, ChildRequestValidator.Validate(tooOld, CurrentYear));
     }
 
+    [Theory]
+    [InlineData("vi", true)]
+    [InlineData("VI", false)]
+    [InlineData(null, false)]
+    public void KnowsTheSupportedLanguages(string? locale, bool accepted)
+    {
+        var request = new CreateChildRequest("Mimi", "bear", CurrentYear - 7, locale, null, null, true);
+        string[] expected = accepted ? [] : [ChildRequestValidator.InvalidLocale];
+
+        Assert.Equal(expected, ChildRequestValidator.Validate(request, CurrentYear));
+    }
+
     [Fact]
     public void RejectsUnknownLocale()
     {

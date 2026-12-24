@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Languages mock-up (M18 to M20)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600&family=Nunito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#faf7f2;--card:#fffdf9;--muted:#f1ece3;--line:#ddd5c8;--ink:#2f3437;--soft:#5b6166;--blue:#3a7699;--blue2:#dceaf2;--gold:#f2cb6b;--ok:#4f8a5f;--ok2:#e3f0e5;--re:#b86e45;--re2:#f7e5d9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:600;line-height:1.15;margin:0}h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}p{margin:0}
+.note{color:var(--soft);max-width:68ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);align-items:center}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}legend{float:left;color:var(--soft);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;background:var(--muted);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;border-radius:10px;font-size:15px}.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+.about{padding:9px 16px;background:var(--muted);font-size:15px}
+#main{flex:1;min-height:0;display:flex;flex-direction:column}
+/* child */
+.desk{flex:1;min-height:560px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+.stage{position:relative;width:100%;height:100%;overflow:hidden;background:var(--blue2);display:flex;flex-direction:column;container-type:size;font-size:20px}
+.desk.phone{padding:18px;min-height:800px;background:var(--muted)}.desk.phone .stage{width:min(390px,100%);height:760px;border-radius:34px;box-shadow:0 0 0 8px var(--ink)}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;gap:12px;padding:14px;pointer-events:none}.top>*{pointer-events:auto}.top .push{margin-left:auto}
+.kb{min-height:56px;min-width:56px;padding:0 18px;border:2px solid var(--blue);border-radius:16px;background:var(--card);color:var(--blue);font:600 20px 'Baloo 2',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kb.main{background:var(--blue);color:#fff;padding:0 28px}.kb:disabled{background:var(--muted);color:var(--soft);border-color:var(--line);cursor:default}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.star{color:var(--gold);fill:var(--gold)!important}
+.sea{position:relative;flex:1;min-height:0;container-type:size;overflow:auto hidden;scrollbar-width:none}
+.world{position:relative;top:72%;translate:0 -72%;margin:0 auto;aspect-ratio:16/9;width:min(max(100cqw,177.8cqh),231cqh)}.world>img{width:100%;height:100%;display:block}
+.isle{position:absolute;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:36px}
+.isle>span{flex:none;white-space:nowrap;min-height:56px;display:flex;align-items:center;gap:8px;padding:4px 18px;border-radius:22px;background:var(--card);border:2px solid transparent;font:600 22px/1.1 'Baloo 2',sans-serif;box-shadow:0 2px 8px rgb(47 52 55/.08)}
+.isle .here{border-color:var(--blue)}.isle .soon{color:var(--soft)}.soon svg{color:var(--ok)}
+.nunu{position:absolute}.nunu img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.next{position:relative;z-index:4;flex:none;background:var(--card);border-radius:24px 24px 0 0;margin-top:-20px;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:16px 40px}.next p{font-size:18px;color:var(--soft)}.next b{display:block;font:600 24px/1.2 'Baloo 2',sans-serif;color:var(--ink)}
+.sheet{position:absolute;inset:0;z-index:8;background:rgb(47 52 55/.35);display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet>div,.oops{background:var(--card);border-radius:30px;padding:22px;width:min(440px,100%);display:grid;gap:12px;box-shadow:0 6px 20px rgb(47 52 55/.14)}
+.pick{min-height:68px;border:3px solid var(--line);border-radius:20px;background:var(--card);padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 24px 'Baloo 2',sans-serif;text-align:left}.pick[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}.pick:disabled{color:var(--soft);background:var(--muted);cursor:default}.pick small{font:600 18px Nunito,sans-serif}
+.oops{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,88%);text-align:center;justify-items:center}
+.say{position:absolute;z-index:6;left:50%;top:46%;transform:translate(-50%,-50%);background:var(--card);border-radius:22px;padding:14px 20px;text-align:center;width:min(320px,86%);box-shadow:0 6px 20px rgb(47 52 55/.14)}
+.ban{position:relative;z-index:9;flex:none;background:var(--ink);color:#fff;padding:6px 10px 6px 18px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.ban button{min-height:44px;border:1px solid #fff;border-radius:10px;background:none;padding:0 14px}
+.body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.ask{position:absolute;left:39cqw;right:7cqw;top:47%;transform:translateY(-50%);max-width:760px;background:var(--card);border-radius:30px;padding:24px;display:grid;gap:16px;box-shadow:0 6px 20px rgb(47 52 55/.14)}.ask h2{font-size:32px}
+.count{display:flex;justify-content:center;gap:16px;background:var(--muted);border-radius:22px;padding:12px}.count img{height:min(84px,14cqh)}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ans button{min-height:96px;border:3px solid var(--line);border-bottom-width:7px;border-radius:24px;background:var(--card);font:600 46px/1 'Baloo 2',sans-serif}.ans .sel{border-color:var(--blue);background:var(--blue2)}.ans .ok{border-color:var(--ok);background:var(--ok2)}.ans .re{border-color:var(--re);background:var(--re2)}
+.lbar{position:relative;z-index:4;flex:none;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(16px,7cqw,110px);background:var(--card);font:600 24px/1.2 'Baloo 2',sans-serif}.lbar.ok{background:var(--ok2)}.lbar.re{background:var(--re2)}.lbar p{display:flex;gap:10px;align-items:center}
+@container (max-width:700px){.top{padding:12px;gap:8px}.top .kb{padding:0 13px}.isle>span{font-size:20px;padding:4px 14px}.wide{display:none}.ask{left:14px;right:14px;top:84px;transform:none;padding:16px}.ask h2{font-size:28px}.next{justify-content:space-between}}
+/* adult and studio */
+.page{width:100%;max-width:820px;margin:0 auto;padding:26px 16px 48px;display:grid;gap:18px;align-content:start}
+.box{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:0 2px 8px rgb(47 52 55/.08)}
+.chk{display:flex;gap:14px;align-items:center;min-height:56px;border-top:1px solid var(--line);padding-top:8px}.chk:first-of-type{border:0}.chk input{width:26px;height:26px;accent-color:var(--blue);flex:none}.chk small{display:block;color:var(--soft);font-size:16px}
+.studio{flex:1;display:grid;grid-template-columns:197px minmax(0,1fr)}
+.side{background:var(--muted);padding:18px 10px;display:grid;gap:6px;align-content:start}.side b{font:600 17px/1.2 'Baloo 2',sans-serif;padding:0 10px 14px}.side span{padding:11px 14px;border-radius:12px;color:var(--soft)}.side button{border:0;background:none;text-align:left;min-height:44px;padding:11px 14px;border-radius:12px;color:var(--soft)}.side .on{background:var(--card);color:var(--ink)}
+.work{padding:26px 24px 48px;display:grid;gap:18px;align-content:start;max-width:1100px}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--card);color:var(--blue);padding:0 16px;font:600 16px 'Baloo 2',sans-serif}.btn.main{background:var(--blue);color:#fff}.btn:disabled{background:var(--muted);color:var(--soft);border-color:var(--line);cursor:default}
+.lrow{display:grid;grid-template-columns:minmax(130px,1.1fr) 112px minmax(130px,1.4fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgb(47 52 55/.08)}.lrow small{display:block;color:var(--soft);font-size:15px}
+.tag{display:inline-block;justify-self:start;background:var(--muted);border-radius:99px;padding:3px 12px;font-size:15px;white-space:nowrap}.tag.ok{background:var(--ok2)}.tag.re{background:var(--re2)}
+progress{width:100%;height:10px;accent-color:var(--blue);display:block}
+.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,.tr input{min-height:44px;border:1.5px solid #8b857b;border-radius:10px;background:#fff;padding:0 10px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 210px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tr:first-of-type{border:0}.tr small{display:block;color:var(--soft);font-size:14px}.tr input{width:100%}.bad{color:#8a4522!important}
+.helper{border:2px dashed #b9ad9a;border-radius:16px;padding:12px 16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}.two .stage{height:auto;aspect-ratio:16/9;border-radius:20px}.two h2{margin-bottom:8px}
+@media(max-width:760px){.studio{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap}.side b,.side span{display:none}.work{padding:20px 14px}.lrow,.tr{grid-template-columns:1fr}}
+</style></head><body>
+<div class="tools" id="tools"></div><p class="about" id="about"></p><div id="main"></div><div role="status" id="said" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ART='../../../apps/kids/public/art/',I=(d,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const BACK=I('m15 5-7 7 7 7'),GLOBE=I('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18'),STAR=I('m12 3 2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.500l-5.600 2.900 1.100-6.300L3 9.700l6.200-.9z','star'),SPROUT=I('M12 21v-9M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-6 8-6 0 4-3 6-8 6z'),TICK=I('m5 13 4 4L19 7'),AGAIN=I('M20 12a8 8 0 1 1-2.600-5.900M20 3v5h-5'),PLAY=I('M7 5v14l11-7z');
+/* Sample of the app's and one lesson's texts. EN and VI are the app's own, except those marked new (M19).
+   French and Spanish are sample drafts for this mock-up, not reviewed translations. */
+const T=[
+['back','app','Back','Quay lại','Retour','Atrás'],['stickers','app','Stickers','Hình dán','Autocollants','Pegatinas'],['nextUp','app','Next','Tiếp theo','Suite','Siguiente'],['play','app','Play','Chơi','Jouer','Jugar'],
+['language','app','Language','Ngôn ngữ','Langue','Lenguaje'],['math','app','Math','Toán','Maths','Mates'],['science','app','Science','Khoa học','Sciences','Ciencias'],['logic','app','Logic','Tư duy','Logique','Lógica'],['stories','app','Stories','Truyện','Histoires','Cuentos'],
+['soon','app','Nunu is still building this island!','Nunu vẫn đang xây hòn đảo này!','Nunu construit encore cette île !','¡Nunu aún está construyendo esta isla!'],
+['progress','app','{{current}} of {{total}}','{{current}} trên {{total}}','{{current}} sur {{total}}','{{current}} de {{total}}'],['check','app','Check','Kiểm tra','Vérifier','Comprobar'],
+['choose','app','Choose a language','Chọn ngôn ngữ','Choisis une langue','Elige un idioma'],['offline','app','Needs internet','Cần có mạng','Internet nécessaire','Necesita internet'],
+['title','lesson','Count up to 5','Đếm đến 5','Compter jusqu’à 5','Contar hasta 5'],['ask','lesson','How many apples?','Có mấy quả táo?','Combien de pommes ?','¿Cuántas manzanas hay?'],['right','lesson','Great job!','Giỏi lắm!','Bravo !','¡Muy bien!'],['retry','lesson','Let’s try again!','Mình thử lại nhé!','Essayons encore !','¡Vamos a intentarlo otra vez!']
+].map(([id,scope,en,vi,fr,es])=>({id,scope,en,vi,sample:{fr,es}})),by=Object.fromEntries(T.map(t=>[t.id,t]));
+const NAMES={en:['English','English'],vi:['Tiếng Việt','Vietnamese'],fr:['Français','French'],es:['Español','Spanish']},BUILT=['en','vi'];
+const PLACES={language:[4.500,27,21.500,41],math:[28,17,24,29],science:[35,54,28,32],logic:[60,26,21,23],stories:[69,52.500,26.500,36]};
+/* added: code -> {state, tr: id -> {text, reviewed, from}}; `from` is the English it was made from */
+const S={view:'child',screen:'full',net:'on',added:{},allowed:['en','vi'],device:['en','vi'],lang:'en',at:'map',sheet:false,soon:null,pick:null,res:'',open:null,scope:'app',french:'yes',preview:null,page:'langs',form:{teach:'language',lang:'en',who:'all',help:false,child:'vi'}};
+const word=(l,id)=>S.added[l]?.tr[id],fits=(t,x)=>(t.en.match(/{{\w+}}/g)||[]).sort().join()===((x||'').match(/{{\w+}}/g)||[]).sort().join();
+const status=(l,t)=>{const w=word(l,t.id);return !w?.text?'missing':/<|https?:/i.test(w.text)?'html':!fits(t,w.text)?'gap':w.from!==t.en?'stale':w.reviewed?'done':'draft'};
+const share=(l,scope)=>{const all=T.filter(t=>t.scope===scope);return [all.filter(t=>status(l,t)==='done').length,all.length]};
+/* "This text in this language": screens never know where it came from. Anything not reviewed falls back to English. */
+function tx(id,l=S.lang){const t=by[id];if(BUILT.includes(l))return t[l];const s=status(l,t);return s==='done'||(S.preview&&s==='draft')?word(l,id).text:t.en}
+const T_=(id,l=S.lang)=>`<span lang="${tx(id,l)===by[id].en?'en':l}">${esc(tx(id,l))}</span>`;
+const usable=()=>S.allowed.filter(l=>BUILT.includes(l)||S.added[l]&&S.added[l].state!=='draft');
+const download=()=>{if(S.net==='on')for(const l of usable())if(!S.device.includes(l))S.device.push(l)};
+
+const nunu=(pose,style)=>`<div class="nunu" style="${style}">${['','-scarf','-backpack'].slice(0,1).map(k=>`<img src="${ART}nunu/${pose}${k}-v1.webp" alt="">`).join('')}</div>`;
+function world(l,live){return `<div class="sea" data-sea><div class="world"><img src="${ART}world-map-v1-1600.webp" alt="">${live?nunu('point','left:5%;top:33%;width:7.500%;height:20%'):''}${live?Object.entries(PLACES).map(([id,[x,y,w,h]])=>{const on=id==='language'||id==='math';return `<button class="isle" id="isle-${id}" data-do="isle:${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><span class="${id==='language'?'here':''} ${on?'':'soon'}">${on?'':SPROUT}${T_(id,l)}${on?STAR+'0':''}</span></button>`}).join(''):''}</div></div>`}
+function child(){const l=S.lang,many=usable().length>1||S.preview;let b;
+ if(S.at==='lesson'){const r=S.res;b=`<div class="body"><img class="bg" src="../../../content/scenes/forest/background.webp" alt="">${nunu(r==='ok'?'clap':r==='re'?'thumb':'think','left:8cqw;bottom:5%;width:24cqw;height:min(54%,36cqw)')}
+  <div class="top"><button class="kb" id="back" data-do="map">${BACK}${T_('back')}</button><span class="kb push" style="border-color:transparent;color:var(--ink)">${esc(tx('progress').replace('{{current}}',1).replace('{{total}}',4))}</span></div>
+  <section class="ask"><h2>${T_('ask')}</h2><div class="count">${`<img src="../../../content/art/apple.webp" alt="">`.repeat(3)}</div><div class="ans">${[2,3,4].map(n=>`<button id="n${n}" data-do="pick:${n}" aria-pressed="${S.pick===n}" class="${S.pick===n?r||'sel':''}">${n}</button>`).join('')}</div></section></div>
+  <footer class="lbar ${r}"><p role="status">${r==='ok'?TICK+T_('right'):r==='re'?AGAIN+T_('retry'):''}</p><button class="kb main" id="go" data-do="${r==='ok'?'map':'check'}" ${S.pick===null?'disabled':''}>${T_(r==='ok'?'nextUp':'check')}</button></footer>`}
+ else b=`<div class="body">${world(l,true)}<div class="top"><button class="kb" id="back" data-do="none">${BACK}<span class="wide">${T_('back')}</span></button>${many?`<button class="kb push" id="lang" data-do="sheet">${GLOBE}<span lang="${l}">${NAMES[l][0]}</span></button>`:''}<button class="kb ${many?'':'push'}" id="stickers" data-do="none">${STAR}<span class="wide">${T_('stickers')}</span> 0</button></div>${S.soon?`<p class="say" role="status">${T_('soon')}</p>`:''}</div>
+  <footer class="next"><p>${T_('nextUp')} · ${T_('math')}<b>${T_('title')}</b></p><button class="kb main" id="play" data-do="lesson">${PLAY}${T_('play')}</button></footer>${S.sheet?sheet():''}`;
+ return `<div class="desk ${S.screen}"><main class="stage" lang="${l}">${S.preview?`<div class="ban">Preview of ${NAMES[l][1]}, drafts included. Only staff see this.<button id="endpre" data-do="endpreview">Close</button></div>`:''}${b}</main></div>`}
+const sheet=()=>`<div class="sheet"><div role="dialog" aria-modal="true" aria-label="${esc(tx('choose'))}"><h2>${T_('choose')}</h2>${(S.preview?[S.lang]:usable()).map(l=>{const here=S.device.includes(l)||S.preview;return `<button class="pick" id="pick-${l}" lang="${l}" data-do="lang:${l}" aria-pressed="${l===S.lang}" ${here?'':'disabled'}>${NAMES[l][0]}${l===S.lang?TICK:here?'':`<small>${T_('offline')}</small>`}</button>`}).join('')}<button class="kb" id="shut" data-do="sheet">${BACK}${T_('back')}</button></div></div>`;
+
+function adult(){const list=[...BUILT,...Object.keys(S.added).filter(l=>S.added[l].state==='published'||S.added[l].state==='hidden'&&S.allowed.includes(l))];
+ return `<main class="page"><h1>Settings for Mai</h1><section class="box"><h2>Languages</h2><p class="note">Mai can change between the languages you switch on here. Progress and stickers stay the same.</p>${list.map(l=>{const only=S.allowed.length===1&&S.allowed[0]===l,s=S.added[l]&&share(l,'lesson');return `<label class="chk"><input type="checkbox" id="al-${l}" data-allow="${l}" ${S.allowed.includes(l)?'checked':''} ${only?'disabled':''}><span>${NAMES[l][0]}${only?'<small>At least one language stays on.</small>':s?`<small>${Math.round(s[0]/s[1]*100)}% of lesson texts are translated.${s[0]<s[1]?' The rest is shown in English.':''}</small>`:''}${S.added[l]?.state==='hidden'?'<small>No longer offered. Stays until you switch it off.</small>':''}</span></label>`}).join('')}</section>${list.length===2?'<p class="note">No other language is published yet. Add and publish one in the Studio, and it appears here.</p>':''}</main>`}
+
+/* Levels as in content/catalog.json. WORDS: question about a word, question about a number, three answers. */
+const LEVELS={"en":["Letters","First words","Sounds","More words"],"vi":["Letters and marks","Rhymes","Spelling and reading"],"subject":["Counting","Adding","Taking away","Shapes and places","Numbers to 100","Length","Adding and taking away to 100","Clock and calendar","Review"]},WORDS={en:['What is this?','How many apples?','apple','fish','bird'],vi:['Đây là gì?','Có mấy quả táo?','quả táo','con cá','con chim'],fr:['Qu’est-ce que c’est ?','Combien de pommes ?','pomme','poisson','oiseau'],es:['¿Qué es esto?','¿Cuántas manzanas hay?','manzana','pez','pájaro']};
+const HELP={en:'Help in English',vi:'Xem bằng tiếng Việt',fr:'Aide en français',es:'Ayuda en español'};
+const LABEL={missing:'Missing',draft:'Draft',done:'Reviewed',stale:'Check again',gap:'Placeholder differs',html:'No HTML or links'};
+function studio(){return `<div class="studio"><nav class="side" aria-label="Studio (only two entries work in this mock-up)"><b>DreamyLearn Studio</b><span>Home</span>${[['lesson','New lesson'],['langs','Languages']].map(([k,v])=>`<button id="go-${k}" data-do="page:${k}" class="${S.page===k?'on':''}" ${S.page===k?'aria-current="page"':''}>${v}</button>`).join('')}<span>Media library</span><span>Voices</span></nav><main class="work">${S.page==='lesson'?lessonForm():S.open?translate(S.open):langs()}</main></div>`}
+function lessonForm(){const F=S.form,codes=[...BUILT,...Object.keys(S.added).filter(l=>S.added[l].state==='published')];if(!codes.includes(F.lang))F.lang='en';
+ const taught=F.teach==='subject'?null:F.lang,levels=LEVELS[taught||'subject']||[],own=F.who==='own',child=F.child,shown=taught||child,helps=taught&&taught!==child,ans=WORDS[taught||child],n=l=>NAMES[l][1];
+ const radio=(name,v,t,small)=>`<label class="chk"><input type="radio" name="${name}" id="${name}-${v}" data-form="${name}" value="${v}" ${F[name]===v?'checked':''}><span>${t}<small>${small}</small></span></label>`;
+ return `<h1>New lesson</h1><div class="two" style="align-items:start"><section class="box"><fieldset style="display:grid;gap:4px"><legend style="float:none"><h2>What does this lesson teach?</h2></legend>${radio('teach','subject','A subject, such as Math','Everything is in the child’s own language.')}${radio('teach','language','A language','Questions and answers are in that language.')}</fieldset>
+ ${taught?`<div class="flex"><label for="f-lang">Language</label><select id="f-lang" data-form="lang">${codes.map(l=>`<option value="${l}" ${l===F.lang?'selected':''}>${n(l)} (${NAMES[l][0]})</option>`).join('')}</select></div>${BUILT.includes(taught)?'':`<p><span class="tag re">No voice yet</span> Children who cannot read need sound. Without a ${n(taught)} voice they see text only.</p>`}`:''}
+ <h2>Where does it go?</h2>${levels.length?`<div class="flex"><label for="f-level">Level</label><select id="f-level">${levels.map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><p class="note">Only ${taught?`levels that teach ${n(taught)}`:'levels of a subject'} are offered, so the lesson cannot end up in the wrong path.</p>`:`<p class="note">There is no level that teaches ${n(taught)} yet. An admin creates the first one; it becomes its own path on Language Island.</p>`}
+ <fieldset style="display:grid;gap:4px"><legend style="float:none"><h2>Who is it for?</h2></legend>${radio('who','all','Everyone','Texts in English and Vietnamese, checked by a reviewer.')}${radio('who','own','My own child or class (later, not decided)','One language is enough. Then there is no help button.')}</fieldset>
+ <div><button class="btn main" id="f-go" data-do="none" ${levels.length?'':'disabled'}>Create the draft</button></div></section>
+ <section class="box"><h2>What the child sees</h2>${seg('child','Child’s language',Object.fromEntries(codes.map(l=>[l,NAMES[l][0]])),child)}<div style="background:var(--blue2);border-radius:18px;padding:18px;display:grid;gap:14px;font-size:20px"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><h2 lang="${shown}" id="f-ask">${WORDS[shown][taught?0:1]}</h2>${helps&&!own?`<button class="kb" id="f-help" data-do="help" aria-expanded="${F.help}">${GLOBE}<span lang="${child}">${HELP[child]}</span></button>`:''}</div>${helps&&!own&&F.help?`<p id="f-helped" lang="${child}" role="status" style="background:var(--card);border-radius:14px;padding:10px 14px">${WORDS[child][0]}</p>`:''}${taught?'<img src="../../../content/art/apple.webp" alt="An apple" style="height:110px;justify-self:center">':`<div class="count">${'<img src="../../../content/art/apple.webp" alt="">'.repeat(3)}</div>`}<div class="ans" id="f-ans" lang="${taught||child}">${(taught?ans.slice(2):[2,3,4]).map(x=>`<span class="kb" style="min-height:72px;padding:0 6px;border-color:var(--line);color:var(--ink)">${x}</span>`).join('')}</div></div><p class="note">${taught?`Question and answers in ${n(taught)}.${helps&&!own?` The button shows the question in ${n(child)}. Using it costs no stars.`:''}`:`Question and answers in ${n(child)}.`}${own&&helps?' The adult is told before giving this lesson to a child who uses another language.':''}</p></section></div>`}
+function langs(){const rest=Object.keys(NAMES).filter(l=>!BUILT.includes(l)&&!S.added[l]);
+ return `<h1>Languages</h1><div class="box"><h2>Add a language</h2><div class="flex"><label for="new">Language</label><select id="new" ${rest.length?'':'disabled'}>${rest.map(l=>`<option value="${l}">${NAMES[l][1]} (${NAMES[l][0]})</option>`).join('')||'<option>All added</option>'}</select><button class="btn main" id="add" data-do="add" ${rest.length?'':'disabled'}>Add as a draft</button></div><p class="note">The list has only languages our fonts can show. A draft is seen by staff only.</p></div>
+ ${[...BUILT,...Object.keys(S.added)].map(l=>{const a=S.added[l];if(!a)return `<div class="lrow"><div>${NAMES[l][1]}<small>${NAMES[l][0]}</small></div><span class="tag ok">Built in</span><small>${l==='en'?'Source of every translation':'Required in every lesson'}</small><span></span></div>`;
+ const p=share(l,'app'),q=share(l,'lesson');return `<div class="lrow"><div>${NAMES[l][1]}<small>${NAMES[l][0]}</small></div><span class="tag ${a.state==='published'?'ok':''}">${a.state[0].toUpperCase()+a.state.slice(1)}</span><div><small>App texts reviewed: ${p[0]} of ${p[1]}</small><progress value="${p[0]}" max="${p[1]}" aria-label="App texts"></progress><small>Lesson texts reviewed: ${q[0]} of ${q[1]}</small><progress value="${q[0]}" max="${q[1]}" aria-label="Lesson texts"></progress></div><button class="btn" id="open-${l}" data-do="open:${l}" aria-label="Translate ${NAMES[l][1]}">Translate</button></div>`}).join('')}`}
+function translate(l){const a=S.added[l],n=NAMES[l][1],p=share(l,'app'),ready=p[0]===p[1];
+ return `<div><button class="btn" id="tolist" data-do="open:">Back to languages</button></div><div class="flex"><h1>${n}</h1><span class="tag ${a.state==='published'?'ok':''}">${a.state[0].toUpperCase()+a.state.slice(1)}</span><button class="btn" id="preview" data-do="preview:${l}" style="margin-left:auto">Preview</button>${a.state==='published'?`<button class="btn" id="hide" data-do="state:hidden">Hide</button>`:`<button class="btn main" id="publish" data-do="state:published" ${ready?'':'disabled'}>Publish</button>`}</div>
+ <p class="note">${a.state==='published'?'Families can switch this language on. A text that is not reviewed is shown in English.':ready?'All app texts are reviewed, so it can be published. Lesson texts may follow later.':`To publish, review all app texts: ${p[1]-p[0]} left.`}</p>
+ <div class="helper flex"><b>Only in this mock-up:</b><button class="btn" id="fill" data-do="fill">Fill in sample drafts</button><button class="btn" id="all" data-do="all">Mark all drafts as reviewed</button><button class="btn" id="chg" data-do="change">Change the English of “${esc(by.ask.en)}”</button></div>
+ <div class="flex"><div class="seg">${['app','lesson'].map(s=>`<button id="sc-${s}" data-do="scope:${s}" aria-pressed="${S.scope===s}">${s==='app'?'App':'Lesson: Count up to 5'} (${share(l,s).join('/')})</button>`).join('')}</div></div>
+ <section class="box">${T.filter(t=>t.scope===S.scope).map(t=>{const s=status(l,t);return `<div class="tr"><div>${esc(t.en)}<small lang="vi">${esc(t.vi)}</small></div><div><input id="t-${t.id}" data-text="${t.id}" lang="${l}" aria-label="${n}: ${esc(t.en)}" value="${esc(word(l,t.id)?.text||'')}">${s==='gap'?`<small class="bad">Keep ${esc(t.en.match(/{{\w+}}/g)?.join(' and ')||'the text free of {{ }}')}</small>`:s==='stale'?`<small class="bad">Made from: “${esc(word(l,t.id).from)}”</small>`:''}</div><div class="flex"><span class="tag ${s==='done'?'ok':['stale','gap','html'].includes(s)?'re':''}">${LABEL[s]}</span>${s==='draft'||s==='stale'?`<button class="btn" id="ok-${t.id}" data-do="ok:${t.id}" aria-label="Mark as reviewed: ${esc(t.en)}">Mark reviewed</button>`:''}</div></div>`}).join('')}</section>`}
+
+function m18(){const bad=S.french==='yes',mini=(broken)=>`<div class="stage" inert>${`<div class="body">${world('en',!broken)}${broken?`<div class="oops"><p>We couldn’t open the map. Let’s try again.</p><span class="kb main">${AGAIN}Try again</span></div>`:''}</div>`}</div>`;
+ return `<main class="page" style="max-width:1240px"><h1>What M18 changes on screen: one thing</h1><p class="note">M18 moves all handling of English and Vietnamese into one place in the code. Every screen stays as it is. The only difference appears when an app that was not updated for a while meets a language it does not know (card M18-07).</p>
+ <fieldset><legend>The catalog has a level in a language this app does not know</legend><div class="seg">${[['yes','Yes'],['no','No, as now']].map(([k,v])=>`<button id="fr-${k}" data-do="french:${k}" aria-pressed="${S.french===k}">${v}</button>`).join('')}</div></fieldset>
+ <div class="two"><section><h2>Today</h2>${mini(bad)}<p class="note" style="margin-top:10px">${bad?'The whole catalog is refused, so no island opens.':'Everything works.'}</p></section><section><h2>After M18</h2>${mini(false)}<p class="note" style="margin-top:10px">${bad?'Only the unknown level is left out. All others work.':'Everything works, exactly as today.'}</p></section></div></main>`}
+
+const ABOUT={child:'<b>M19, proposal.</b> The language button on the map. Inside a lesson there is none, so a question never changes while the child thinks.',adult:'<b>M19, proposal.</b> The adult decides which languages the child may choose.',studio:'<b>M19, proposal.</b> Add a language, translate, review, publish: no code change. Then switch it on under Grown-ups and choose it under Child.',m18:'<b>M18, waiting for approval.</b>'};
+const seg=(id,label,o,cur)=>`<fieldset><legend>${label}</legend><div class="seg">${Object.entries(o).map(([k,v])=>`<button id="${id}-${k}" data-do="${id}:${k}" aria-pressed="${(cur??S[id])===k}">${v}</button>`).join('')}</div></fieldset>`;
+let shown;
+function draw(){const f=document.activeElement?.id,sea=document.querySelector('[data-sea]')?.scrollLeft,top=$('main').querySelector('.work')&&scrollY;
+ $('tools').innerHTML=seg('view','Show',{child:'Child',adult:'Grown-ups',studio:'Studio',m18:'M18: what changes'})+(S.view==='child'?seg('screen','Screen',{full:'Full size',phone:'Phone'})+seg('net','Internet',{on:'On',off:'Off'}):'');
+ $('about').innerHTML=S.view==='studio'&&S.page==='lesson'?'<b>M20, waiting for approval.</b> Whoever creates a lesson says which language it teaches. Question and answers are always in the same language.':ABOUT[S.view];$('main').innerHTML={child,adult,studio,m18}[S.view]();
+ const key=S.view+S.screen+S.at,n=document.querySelector('[data-sea]');if(n&&shown===key)n.scrollLeft=sea;shown=key;if(top)scrollTo(0,top);
+ if(f)$(f)?.focus({preventScroll:true});if(S.sheet&&!document.activeElement?.closest('.sheet'))$('pick-'+S.lang)?.focus()}
+const say=t=>{$('said').textContent=t};
+const DO={
+ view(v){if(S.preview)DO.endpreview();S.view=v;S.sheet=false;S.soon=null},screen(v){S.screen=v},net(v){S.net=v;download()},french(v){S.french=v},none(){},page(v){S.page=v;S.open=null},child(v){S.form.child=v;S.form.help=false},help(){S.form.help=!S.form.help},
+ isle(id){if(id==='math')return DO.lesson();S.soon=id==='language'?null:id},sheet(){S.sheet=!S.sheet},lang(l){S.lang=l;S.sheet=false},
+ lesson(){S.at='lesson';S.pick=null;S.res='';S.soon=null},map(){S.at='map'},pick(n){if(S.res!=='ok'){S.pick=+n;S.res=''}},check(){S.res=S.pick===3?'ok':'re'},
+ add(){const l=$('new').value;S.added[l]={state:'draft',tr:{}};S.open=l;S.scope='app'},open(l){S.open=l||null},scope(v){S.scope=v},
+ fill(){for(const t of T)if(!word(S.open,t.id)?.text)S.added[S.open].tr[t.id]={text:t.sample[S.open],reviewed:false,from:t.en};say('Sample drafts filled in')},
+ all(){for(const t of T)if(status(S.open,t)==='draft')word(S.open,t.id).reviewed=true},ok(id){const w=word(S.open,id);w.reviewed=true;w.from=by[id].en},
+ change(){by.ask.en=by.ask.en==='How many apples?'?'How many apples can you see?':'How many apples?';S.scope='lesson'},
+ state(v){S.added[S.open].state=v;download();say(NAMES[S.open][1]+': '+v)},
+ preview(l){S.preview={lang:S.lang};S.lang=l;S.view='child';S.at='map'},endpreview(){S.lang=S.preview.lang;S.preview=null;S.view='studio';S.at='map';S.sheet=false}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const [d,...v]=b.dataset.do.split(':');DO[d](v.join(':'));draw()});
+document.addEventListener('change',e=>{const {allow,text,form}=e.target.dataset;
+ if(form){S.form[form]=e.target.type==='checkbox'?e.target.checked:e.target.value;draw()}
+ if(allow){S.allowed=e.target.checked?[...S.allowed,allow]:S.allowed.filter(l=>l!==allow);if(!S.allowed.includes(S.lang))S.lang=S.allowed[0];download();draw()}
+ if(text){S.added[S.open].tr[text]={text:e.target.value.trim(),reviewed:false,from:by[text].en};/* after the click that ended the typing, so its button still exists */setTimeout(draw,200)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=false;draw();$('lang')?.focus()}});
+draw();
+}</script></body></html>

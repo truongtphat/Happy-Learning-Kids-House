@@ -35,6 +35,18 @@ public sealed class AuthRequestValidatorTests
         Assert.Equal([AuthRequestValidator.ConsentOutdated], AuthRequestValidator.ValidateRegistration(request));
     }
 
+    [Theory]
+    [InlineData("vi", true)]
+    [InlineData("VI", false)]
+    [InlineData(null, false)]
+    public void KnowsTheSupportedLanguages(string? locale, bool accepted)
+    {
+        var request = new RegisterRequest("parent@example.com", "a-long-enough-password", locale, true, ConsentVersions.Current);
+        string[] expected = accepted ? [] : [AuthRequestValidator.InvalidLocale];
+
+        Assert.Equal(expected, AuthRequestValidator.ValidateRegistration(request));
+    }
+
     [Fact]
     public void NormalizesEmail()
     {

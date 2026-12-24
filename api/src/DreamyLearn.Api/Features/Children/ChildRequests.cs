@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Children;
 
@@ -87,7 +88,7 @@ public static class ChildRequestValidator
             errors.Add(InvalidBirthYear);
         }
 
-        if (uiLocale is not ("en" or "vi"))
+        if (!SupportedLanguages.Contains(uiLocale))
         {
             errors.Add(InvalidLocale);
         }

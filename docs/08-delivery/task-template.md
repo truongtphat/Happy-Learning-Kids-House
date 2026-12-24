@@ -2,7 +2,7 @@
 category: delivery
 title: "Task card templates (build + test gate)"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-24
 related:
   - 08-delivery/execution-model.md
 ---
@@ -51,6 +51,9 @@ One or two sentences.
 ## Static checks (run these, all must pass)
 - `command` → expected result
 - Always include, for any card that changes code or config: `pnpm lint` → exit 0 · `pnpm format:check` → exit 0
+
+## Technical docs
+- Which document changes with this card ([table](07-engineering/technical-documentation.md#when-you-change-this-update-that)), or "none".
 
 ## Out of scope
 - ...

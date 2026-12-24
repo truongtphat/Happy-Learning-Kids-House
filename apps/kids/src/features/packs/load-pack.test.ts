@@ -1,10 +1,11 @@
-import type { PackFile } from '@dreamylearn/lesson-schema';
-import { buildCatalog, buildLessonPack } from '@dreamylearn/lesson-schema/testing';
+import type { Level, PackFile } from '@dreamylearn/lesson-schema';
+import { buildCatalog, buildLessonPack, buildManifest } from '@dreamylearn/lesson-schema/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   loadCatalog,
   loadLessonPack,
+  loadManifest,
   PackLoadError,
   prefetchFiles,
   shouldPrefetch,
@@ -38,6 +39,22 @@ describe('loadCatalog', () => {
     expect(catalog.islands.length).toBe(5);
   });
 
+  it('leaves out a level in a language this app does not know', async () => {
+    installMemoryCaches();
+    const complete = buildCatalog();
+    const withFrench = buildCatalog();
+    const french = {
+      id: 'fr-l1',
+      contentLanguage: 'fr',
+      title: { en: 'French' },
+      lessons: [{ lessonId: 'fr-01', version: 1, title: { en: 'Hello' } }],
+    };
+    withFrench.islands[0]?.levels.push(french as unknown as Level);
+    stubFetch(() => jsonResponse(withFrench));
+
+    expect(await loadCatalog()).toEqual(complete);
+  });
+
   it('rejects an invalid catalog', async () => {
     installMemoryCaches();
     stubFetch(() => jsonResponse({ schemaVersion: 2 }));
@@ -68,6 +85,17 @@ describe('loadLessonPack', () => {
     stubFetch(() => Promise.reject(new TypeError('offline')));
 
     await expect(loadLessonPack(REF)).rejects.toThrow('offline and not cached');
+  });
+});
+
+describe('loadManifest', () => {
+  it('leaves out a sound in a language this app does not know', async () => {
+    installMemoryCaches();
+    const complete = buildManifest();
+    const french = { path: 'fr.webm', bytes: 1, kind: 'audio', lang: 'fr', voiceId: 'chloe' };
+    stubFetch(() => jsonResponse({ ...complete, files: [...complete.files, french] }));
+
+    expect(await loadManifest(REF)).toEqual(complete);
   });
 });
 

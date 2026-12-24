@@ -1,4 +1,5 @@
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Media;
 
@@ -35,7 +36,7 @@ public static class MediaRequestValidator
             errors.Add(InvalidKind);
         }
 
-        if (request.Locale is not null && !IsSupportedLocale(request.Locale))
+        if (request.Locale is not null && !SupportedLanguages.Contains(request.Locale))
         {
             errors.Add(InvalidLocale);
         }
@@ -61,7 +62,7 @@ public static class MediaRequestValidator
             errors.Add(InvalidKind);
         }
 
-        if (query.Locale is not null && !IsSupportedLocale(query.Locale))
+        if (query.Locale is not null && !SupportedLanguages.Contains(query.Locale))
         {
             errors.Add(InvalidLocale);
         }
@@ -90,6 +91,4 @@ public static class MediaRequestValidator
     }
 
     public static string ToWireName(MediaKind kind) => kind == MediaKind.Image ? "image" : "audio";
-
-    private static bool IsSupportedLocale(string locale) => locale is "en" or "vi";
 }

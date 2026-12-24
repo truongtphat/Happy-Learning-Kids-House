@@ -151,4 +151,17 @@ describe('validateLessonPack', () => {
     if (result.ok) return;
     expect(result.errors.some((error) => error.includes('duplicate item id'))).toBe(true);
   });
+
+  it('drops an unknown language inside a text or a sound, and accepts the rest', () => {
+    const activity = {
+      ...SAMPLE_ACTIVITIES['tap-choice'],
+      prompt: { en: 'Which one?', vi: 'Con nào?', fr: 'Lequel ?' },
+      promptAudio: { en: { emma: 'p.webm' }, fr: { chloe: 'q.webm' } },
+    };
+    const result = validateLessonPack(buildLessonPack({ activities: [activity] }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.activities[0]?.prompt).toEqual({ en: 'Which one?', vi: 'Con nào?' });
+    expect(result.value.activities[0]?.promptAudio).toEqual({ en: { emma: 'p.webm' } });
+  });
 });

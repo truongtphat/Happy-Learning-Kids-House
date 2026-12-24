@@ -1,6 +1,6 @@
+import type { Language } from '@dreamylearn/language';
 import type { Choice } from '@dreamylearn/lesson-schema';
 
-import type { Language } from '../../../shared/i18n/i18n';
 import { itemName } from './item-name';
 
 const COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' } as const;

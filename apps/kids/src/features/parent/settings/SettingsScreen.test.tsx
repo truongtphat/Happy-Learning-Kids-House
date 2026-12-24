@@ -1,15 +1,15 @@
+import { changeLanguage } from '@dreamylearn/language/i18n';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { changeLanguage } from '../../../shared/i18n/i18n';
 import { type ChildProfile, saveTimeLimit } from '../children-api';
 import { deleteAccount, exportAccount } from './account-api';
 import { downloadJson } from './download-json';
 import { SettingsScreen } from './SettingsScreen';
 
-vi.mock('../../../shared/i18n/i18n', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../../shared/i18n/i18n')>()),
+vi.mock('@dreamylearn/language/i18n', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@dreamylearn/language/i18n')>()),
   changeLanguage: vi.fn(),
 }));
 vi.mock('../children-api', () => ({ saveTimeLimit: vi.fn() }));

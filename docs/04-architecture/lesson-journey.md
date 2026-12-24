@@ -1,0 +1,118 @@
+---
+category: architecture
+title: "The journey of a lesson: from creating to finishing"
+status: living
+updated: 2026-12-24
+related:
+  - 04-architecture/system-flows.md
+  - 03-content/content-workflow.md
+  - 01-product/child-access-spec.md
+  - 07-engineering/technical-documentation.md
+---
+
+
+# The journey of a lesson: from creating to finishing
+
+The whole way on one page: an author makes a lesson, a child learns with it and finishes it, an adult sees the result. Technical details of single steps are in [system flows](system-flows.md).
+
+**Solid = works today. Dashed = planned or missing.**
+
+## The whole journey
+```mermaid
+flowchart TB
+  subgraph studio["Studio: author and reviewer"]
+    s1["1. Create<br/>the lesson"] -.-> s2["2. Write and<br/>try it out"]
+    s2 --> s3["3. Review"]
+    s3 -->|"changes needed"| s2
+  end
+  subgraph server["Server"]
+    s4["4. Publish:<br/>build the pack"]
+  end
+  subgraph kids["Kids app: child"]
+    s5["5. Lesson appears<br/>on the island"] --> s6["6. Open the lesson"]
+    s6 --> s7["7. Learn, question<br/>by question"]
+    s7 --> s8["8. Finish:<br/>stars and stickers"]
+    s8 -->|"next lesson"| s6
+  end
+  subgraph after["Afterwards"]
+    s9["9. Save<br/>and sync"] --> s10["10. Adult sees<br/>the progress"]
+  end
+  s3 -->|"approved"| s4
+  s4 -. "missing until hosting, M3-11" .-> s5
+  s8 --> s9
+```
+
+**Two gaps today:** step 1 has no button in the Studio yet ([M20-03](../08-delivery/tasks/m20/m20-03-studio-new-lesson.md)); lessons come from the repository and the Studio makes new versions of them. And a pack published in the Studio does not reach children until hosting joins both sides ([M3-11](infrastructure.md#built-and-planned)). Until then children get the lessons [built from the repository](system-flows.md#content-from-the-repository).
+
+## Creating: steps 1 to 4
+```mermaid
+flowchart TB
+  new["Say what it teaches,<br/>choose the level"] -.-> draft["Draft"]
+  old["New version of<br/>a published lesson"] --> draft
+  draft --> edit["Write questions, pictures, hints"]
+  edit --> preview["Play it in the preview"]
+  preview --> ready{"All checks fine<br/>and saved?"}
+  ready -->|"no, the list shows what is missing"| edit
+  ready -->|"yes"| review["In review"]
+  review --> ok{"Reviewer or admin:<br/>good for children?"}
+  ok -->|"no, with a note"| edit
+  ok -->|"yes"| build{"Media complete,<br/>within 800 KB?"}
+  build -->|"no"| review
+  build -->|"yes"| pack["Published:<br/>pack and catalog"]
+```
+
+**Taking a lesson back:** an admin archives the published version; the version before it is offered again, or the lesson leaves the catalog if there is none.
+
+## Learning: steps 5 to 9
+```mermaid
+flowchart TB
+  tap["Child taps a lesson"] --> access{"Opened by an adult,<br/>time left today?"}
+  access -->|"no"| wait["Kind screen:<br/>ask your grown-up, or time for a break"]
+  access -->|"yes"| load["Lesson from the device,<br/>else from the internet"]
+  load --> ask["Question"]
+  ask --> check{"Right?"}
+  check -->|"no: try again,<br/>hint from the second time"| ask
+  check -->|"yes: praise"| more{"More questions?"}
+  more -->|"yes, and time left"| ask
+  more -->|"time is up"| wait
+  more -->|"no"| stars["1 to 3 stars,<br/>maybe a sticker"]
+  stars --> save["Saved on the device"]
+  save --> sync["Sent when online"]
+  stars --> next["Next lesson or map"]
+```
+
+- **Nobody fails:** a finished lesson always earns a star. Right at the first try in at least 80 % of the questions gives three, 50 % gives two.
+- **Leaving in the middle:** the app asks once. The next time the lesson starts from the beginning; finished lessons are never lost.
+- **Time runs out in the last question:** the lesson can still be finished.
+- **Demo lessons** without an account save nothing.
+
+## Step by step
+| Step | What happens | If it goes wrong | Code |
+|---|---|---|---|
+| 1. Create | Planned: title, what it teaches, level. Today: a new version of an existing lesson | – | `LessonDetailScreen.tsx`, `LessonEndpoints.cs` |
+| 2. Write and try | Questions as data, checks while typing, the real kids app as preview | Unsaved changes: the Studio warns | `LessonEditor.tsx`, `lesson-checks.ts`, `LivePreview.tsx` |
+| 3. Review | Someone else reads it. An admin may approve their own | Back to the author with a note | `ReviewDialogs.tsx`, `LessonTransitions.cs` |
+| 4. Publish | Pack with a fixed version number, new catalog | Everything is undone, the lesson stays in review | `LessonPublicationService.cs`, `PackBuilder.cs`, `CatalogPublisher.cs` |
+| 5. Appear | The app loads the catalog and fetches the next two lessons ahead | Offline: the last known catalog. A level in a language the app does not know is left out | `load-pack.ts`, `prefetch-next.ts`, `IslandScreen.tsx` |
+| 6. Open | Checks the adult's pass and the daily limit, loads the lesson | Not on the device and offline: back to the map | `LessonPlayerScreen.tsx`, `use-access-guard.ts`, `load-lesson.ts` |
+| 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen | `LessonRun.tsx`, `session.ts`, `registry.ts` |
+| 8. Finish | Stars, stickers, offer of the next lesson | – | `scoring.ts`, `complete-lesson.ts`, `CompletionView.tsx` |
+| 9. Save and sync | First on the device, then to the server, never counted twice | Tried again later by itself | `progress-store.ts`, `run-sync.ts`, `SyncEndpoints.cs` |
+| 10. See | Lessons, stars, skills and time of the child | Not synced yet: shown later | `SummaryBuilder.cs`, `DashboardScreen.tsx` |
+
+**On purpose, nothing flows back to the author:** there are no totals over all children ([decision log](../06-decisions/decision-log.md)). Authors learn what works from the pilot and from adults.
+
+## What will change this journey
+| Milestone | Step |
+|---|---|
+| [M20](../08-delivery/m20-plan.md) | 1: "New lesson". 7: question and answers in one language, help button |
+| [M21](../08-delivery/m21-plan.md) | 2 and 7: more question formats. 6: "This lesson needs the newest app" |
+| [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
+| [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |
+| M3-11 | 4 to 5: published lessons reach children |
+
+## Keeping it true
+- A change to a step changes this page in the same commit ([rule](../07-engineering/technical-documentation.md)).
+- `check_tech_docs.py` fails when a file named here no longer exists.
+- One automatic test walks steps 1 to 10 in this order, from [M20-TA](../08-delivery/tasks/m20/m20-ta-tests.md) on. If the journey changes, the test changes with it.
+- Each milestone review reads this page against the running app and removes finished rows from the table above.

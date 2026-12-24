@@ -2,7 +2,7 @@
 category: engineering
 title: "Coding standards"
 status: decided
-updated: 2026-12-22
+updated: 2026-12-24
 related:
   - 07-engineering/testing-and-refactoring.md
   - 04-architecture/tech-stack.md
@@ -41,14 +41,13 @@ apps/kids/src/
 ```
 
 ```
-api/DreamyLearn.Api/
+api/src/DreamyLearn.Api/
   Features/
     Auth/                 # endpoints, request/response records, service, validators
-    Profiles/
     Sync/
     Lessons/
-  Infrastructure/         # EF Core DbContext, R2 storage, TTS client, email
-  Common/                 # cross-cutting: errors, results, time
+    Hardening/            # cross-cutting: errors, rate limits, headers
+  Data/                   # EF Core context, entities, migrations
 ```
 
 ### Where reusable code lives
@@ -57,7 +56,7 @@ api/DreamyLearn.Api/
 | One feature | Inside that feature folder |
 | Several features of one app | `apps/<app>/src/shared/` |
 | Both apps (kids + admin) | `packages/ui` (components), `packages/lesson-schema` (types/validation), or a new `packages/<name>` |
-| Several API features | `api/.../Common/` or `Infrastructure/` |
+| Several API features | The feature that owns it, or `Features/Hardening/` for errors and limits |
 
 Features import each other only through their `index.ts` (frontend) or public service interface (backend), never deep internals.
 
@@ -67,8 +66,10 @@ Features import each other only through their `index.ts` (frontend) or public se
 - **Composition over configuration:** prefer `children` and small composable parts over components with many boolean flags.
 - **Activity templates** share one contract (`ActivityProps<TActivity>`), so the lesson player can render any template the same way.
 - **No user-facing strings in code:** use i18n keys.
+- **Languages live in one place:** `packages/language` (list, `Language`, `localize()`, `useLanguage()`), in the API `Features/Languages`. Everything else loops over the list.
+- **Refused by checks:** comparing with `'en'`/`'vi'`, listing languages, or a type of them (ESLint), and `"vi"` elsewhere in the API (`NoFixedLanguageTests`). Naming one language as a rule about content is fine: "Language Island teaches English".
 - **Styling:** Tailwind classes plus design tokens. No hard-coded colors.
-- **State:** local state first; Zustand only for truly global state; server data through TanStack Query.
+- **State:** local state first; a small store with `useSyncExternalStore` when several screens share it. No state library so far ([why](../04-architecture/tech-stack.md#decided-not-in-use)).
 
 ## 4. Backend (.NET)
 - **Vertical slices:** each feature has its endpoints (`MapSyncEndpoints`), request/response `record`s, a service and validation.

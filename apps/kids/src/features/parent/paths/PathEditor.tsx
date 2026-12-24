@@ -1,11 +1,11 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import type { Catalog } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useBlocker } from 'react-router';
 
-import type { Language } from '../../../shared/i18n/i18n';
-import { localize } from '../../../shared/i18n/localize';
 import { ADULT_INPUT } from '../../../shared/ui/adult-input';
 import { Field } from '../shared/Field';
 import { Panel } from '../shared/Panel';
@@ -27,8 +27,8 @@ type PathEditorProps = {
 };
 
 export function PathEditor({ catalog, path, onUnsavedChange, onSaved, onCancel }: PathEditorProps) {
-  const { t, i18n } = useTranslation();
-  const language: Language = i18n.language === 'vi' ? 'vi' : 'en';
+  const { t } = useTranslation();
+  const language = useLanguage();
   const groups = useMemo(() => lessonGroups(catalog), [catalog]);
   const lessons = useMemo(
     () =>

@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, LANGUAGES } from '@dreamylearn/language';
 import { Button } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,8 +9,6 @@ import { Notice } from '../../shared/ui/Notice';
 import { toVoiceRequest, validateVoiceForm, type VoiceFormValues } from './voice-form-rules';
 import { createVoice, updateVoice, type Voice } from './voices-api';
 
-const LOCALES = ['en', 'vi'];
-
 interface VoiceFormProps {
   voice?: Voice;
   onSaved: () => void;
@@ -19,7 +18,7 @@ interface VoiceFormProps {
 function initialValues(voice?: Voice): VoiceFormValues {
   return {
     name: voice?.name ?? '',
-    locale: voice?.locale ?? 'en',
+    locale: voice?.locale ?? DEFAULT_LANGUAGE,
     kind: voice?.kind === 'tts' ? 'tts' : 'human',
     ttsProviderVoice: voice?.ttsProviderVoice ?? '',
     accent: voice?.accent ?? '',
@@ -74,7 +73,7 @@ export function VoiceForm({ voice, onSaved, onCancel }: VoiceFormProps) {
           value={values.locale}
           onChange={(event) => update('locale', event.target.value)}
         >
-          {LOCALES.map((locale) => (
+          {LANGUAGES.map((locale) => (
             <option key={locale} value={locale}>
               {languageName(locale, i18n.language)}
             </option>

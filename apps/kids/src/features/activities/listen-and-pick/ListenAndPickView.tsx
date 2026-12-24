@@ -1,10 +1,9 @@
+import { type Language, localize } from '@dreamylearn/language';
 import type { ListenAndPickActivity } from '@dreamylearn/lesson-schema';
 import { Icon } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { Language } from '../../../shared/i18n/i18n';
-import { localize } from '../../../shared/i18n/localize';
 import type { ActivityViewProps } from '../../lesson-player/template';
 import { ChoiceGrid } from '../shared/ChoiceGrid';
 

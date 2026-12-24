@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@dreamylearn/api-client": "workspace:*",
+    "@dreamylearn/language": "workspace:*",
     "@dreamylearn/lesson-schema": "workspace:*",
     "@dreamylearn/ui": "workspace:*",
     "@fontsource/baloo-2": "^5.3.1",

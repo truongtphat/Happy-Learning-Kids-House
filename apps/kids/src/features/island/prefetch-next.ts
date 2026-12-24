@@ -1,3 +1,4 @@
+import type { Language } from '@dreamylearn/language';
 import {
   type Catalog,
   type LessonRef,
@@ -6,7 +7,6 @@ import {
   selectPackFiles,
 } from '@dreamylearn/lesson-schema';
 
-import type { Language } from '../../shared/i18n/i18n';
 import { preferredVoice, resolveAudio, VOICES } from '../audio';
 import {
   browserConnection,

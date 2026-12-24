@@ -1,6 +1,6 @@
+import type { Language } from '@dreamylearn/language';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { Language } from '../../shared/i18n/i18n';
 import { preferredVoice, VOICES } from './voice-catalog';
 import { type AudioFiles, resolveAudio } from './voice-resolver';
 

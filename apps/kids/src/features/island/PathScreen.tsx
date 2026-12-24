@@ -1,10 +1,9 @@
+import { type Language, localize } from '@dreamylearn/language';
 import type { LessonRef, Level } from '@dreamylearn/lesson-schema';
 import { Button, Icon } from '@dreamylearn/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { Language } from '../../shared/i18n/i18n';
-import { localize } from '../../shared/i18n/localize';
 import type { ArtAsset } from '../../shared/ui/art';
 import { ArtImage } from '../../shared/ui/ArtImage';
 import { NextLessonBar } from '../next-lesson';

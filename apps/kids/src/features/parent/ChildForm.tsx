@@ -1,8 +1,8 @@
+import { type Language, LANGUAGES, toLanguage } from '@dreamylearn/language';
 import { Button, ChoiceTile } from '@dreamylearn/ui';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type Language, SUPPORTED_LANGUAGES } from '../../shared/i18n/i18n';
 import { ADULT_INPUT } from '../../shared/ui/adult-input';
 import { AVATAR_EMOJI, AVATAR_IDS, type AvatarId } from './avatars';
 import { type ChildInput, type ChildProfile, createChild, updateChild } from './children-api';
@@ -25,9 +25,7 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
     (child?.avatarId as AvatarId | undefined) ?? AVATAR_IDS[0],
   );
   const [birthYear, setBirthYear] = useState(child?.birthYear ?? years[years.length - 1]);
-  const [uiLocale, setUiLocale] = useState<Language>(
-    (child?.uiLocale as Language | undefined) ?? 'en',
-  );
+  const [uiLocale, setUiLocale] = useState<Language>(toLanguage(child?.uiLocale));
   const [errorKey, setErrorKey] = useState<string>();
   const [saving, setSaving] = useState(false);
 
@@ -95,7 +93,7 @@ export function ChildForm({ child, onSaved, onCancel }: ChildFormProps) {
           value={uiLocale}
           onChange={(event) => setUiLocale(event.target.value as Language)}
         >
-          {SUPPORTED_LANGUAGES.map((language) => (
+          {LANGUAGES.map((language) => (
             <option key={language} value={language}>
               {t(`children.languageNames.${language}`)}
             </option>

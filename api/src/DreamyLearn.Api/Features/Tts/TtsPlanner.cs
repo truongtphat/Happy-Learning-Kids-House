@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Tts;
 
@@ -15,7 +16,6 @@ public static class TtsPlanner
 
     private const string ListenAndPickType = "listen-and-pick";
     private const int TextHashLength = 8;
-    private static readonly string[] _locales = ["en", "vi"];
 
     public static IReadOnlyList<TtsJob> Plan(Guid versionId, string contentJson, IReadOnlyList<Voice> voices)
     {
@@ -36,7 +36,7 @@ public static class TtsPlanner
 
             foreach (var (slot, propertyName) in SpokenFields(activity))
             {
-                foreach (var locale in _locales)
+                foreach (var locale in SupportedLanguages.All)
                 {
                     var text = LocalizedText(activity, propertyName, locale);
                     if (text is null)

@@ -1,0 +1,97 @@
+---
+category: architecture
+title: "Module map"
+status: living
+updated: 2026-12-24
+related:
+  - 04-architecture/overview.md
+  - 07-engineering/coding-standards.md
+---
+
+# Module map
+
+Which folder does what. `check_tech_docs.py` fails when a folder is missing here.
+
+```mermaid
+flowchart TB
+  kids["apps/kids"] --> ui["packages/ui"]
+  kids --> schema["packages/lesson-schema"]
+  kids --> language["packages/language"]
+  admin --> language
+  schema --> language
+  kids --> client["packages/api-client"]
+  admin["apps/admin (Studio)"] --> ui
+  admin --> schema
+  admin --> client
+  content["content"] --> schema
+  content --> images["packages/image-pipeline"]
+  api["api"] -. "OpenAPI, generated" .-> client
+  landing["apps/landing"]
+```
+
+Apps never import each other. Packages never import an app.
+
+`packages/language` is the one place that knows which languages exist. Its main entry has no dependencies, so the first screen can use it; `@dreamylearn/language/i18n` adds i18next and React. The API keeps its own list in `Features/Languages`, because its Docker build sees only `api/`; a test compares both.
+
+## Kids app: `apps/kids/src/features/`
+| Folder | What it does |
+|---|---|
+| `access` | Pass of a child, demo lessons, waiting and renewing, link a device |
+| `activities` | The five activity types and what they share |
+| `audio` | Chooses and plays a voice, falls back to text |
+| `daily-play` | Counts play time per day |
+| `eye-health` | Reminder to take a break |
+| `island` | Levels and lessons of an island, prefetch |
+| `lesson-player` | Runs a lesson: order, hints, stars, end screen |
+| `metrics` | Anonymous totals, no child or account |
+| `my-path` | Lessons a parent put in order |
+| `next-lesson` | Which lesson comes next |
+| `packs` | Loads, checks and keeps packs and scenes |
+| `parent` | Parent area: account, children, dashboard, paths, settings |
+| `preview` | `/preview` for the Studio |
+| `progress` | IndexedDB: events, results, settings |
+| `rewards` | Stickers |
+| `scene` | Backgrounds and friends behind a lesson |
+| `sync` | Sends and receives progress |
+| `time-limit` | Daily limit over all devices |
+| `welcome` | First screen |
+| `world-map` | Map with the islands |
+
+## Studio: `apps/admin/src/features/`
+| Folder | What it does |
+|---|---|
+| `dashboard` | What needs doing |
+| `editor` | Edit a lesson |
+| `lessons` | List, versions, review and publishing |
+| `media` | Pictures and recordings |
+| `preview` | The kids app inside the editor |
+| `session` | Staff sign-in |
+| `voices` | Voices |
+
+## API: `api/src/DreamyLearn.Api/Features/`
+| Folder | What it does |
+|---|---|
+| `Access` | Passes, grown-up PIN, link codes, linked devices |
+| `Account` | Download and delete an account |
+| `Auth` | Parent sign-in, tokens, slowdown of guessing |
+| `Catalog` | Published islands, levels and lessons |
+| `Children` | Child profiles and picture PIN |
+| `Curriculum` | Learning goals taken from lesson content |
+| `Drafting` | AI drafts (no provider connected) |
+| `Hardening` | Rate limits, headers, CORS, error format |
+| `Health` | `/health` |
+| `Languages` | The list of languages, and reading `{ en, vi }` from the database |
+| `Import` | `import-catalog`: repository → database |
+| `Lessons` | Versions, status changes |
+| `Media` | Upload and storage |
+| `Metrics` | Anonymous totals |
+| `Packs` | Builds packs and the catalog |
+| `Paths` | Learning paths of parents |
+| `Rewards` | Rules for stickers |
+| `StaffAuth` | Staff sign-in and roles |
+| `Summary` | Parent dashboard |
+| `Sync` | Progress from devices |
+| `Tts` | Sound from text (no provider connected) |
+| `Voices` | Voices |
+
+The database code is in `Data/` (context, entities, migrations).

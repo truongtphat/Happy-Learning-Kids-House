@@ -1,0 +1,185 @@
+---
+category: architecture
+title: "System flows"
+status: living
+updated: 2026-12-24
+related:
+  - 04-architecture/overview.md
+  - 04-architecture/data-model.md
+  - 05-policies/security.md
+  - 01-product/child-access-spec.md
+---
+
+# System flows
+
+How the important things happen, step by step. The whole way of a lesson on one page: [lesson journey](lesson-journey.md). When code changes a step, the diagram changes in the same commit ([rule](../07-engineering/technical-documentation.md)).
+
+## Playing a lesson
+Nothing here needs the API. Code: `features/packs`, `features/lesson-player`, `features/progress`.
+
+```mermaid
+sequenceDiagram
+  actor C as Child
+  participant K as Kids app
+  participant P as Cache Storage
+  participant W as Website or CDN
+  participant I as IndexedDB
+  C->>K: opens the island
+  K->>W: catalog.json (network first)
+  alt offline
+    K->>P: last saved catalog
+  end
+  C->>K: starts a lesson
+  K->>P: lesson.json (cache first)
+  opt not on the device yet
+    K->>W: load it and keep it
+  end
+  K->>K: check it against the lesson schema
+  loop every activity
+    C->>K: answers
+    K->>K: check the answer, give feedback
+    K->>I: event with its own UUID
+  end
+  K->>I: stars and completion, best result kept
+  K-->>W: load the next lessons in the background
+```
+
+- **Catalog network first, packs cache first:** the catalog changes, a pack version never does.
+- A file that is broken or missing never breaks play: no sound → text, no scene → plain screen.
+
+## Sync
+Runs in the background when the app starts, comes back online or becomes visible, and after a lesson; at most every 30 seconds. After a failure it waits 30 s, then 1 min, 2 min and so on up to 10 min. Code: `features/sync` and `Features/Sync`.
+
+```mermaid
+sequenceDiagram
+  participant I as IndexedDB
+  participant K as Kids app
+  participant A as API
+  participant D as PostgreSQL
+  K->>I: up to 100 events not sent yet
+  K->>A: POST /sync, or /device/sync on a linked device
+  A->>A: is this child yours? are the events valid?
+  A->>D: add only events with an unknown id
+  A->>D: merge into lesson_progress
+  A->>D: play time, stickers, renewals
+  A->>D: read what changed since the cursor
+  A-->>K: progress, stickers, access, path, new cursor
+  K->>I: mark as sent, merge, keep the cursor
+  Note over K,A: repeats until no event is left
+```
+
+- **Sending twice is harmless:** the device makes the id of each event, and the server skips known ones. So a lost answer is simply sent again.
+- **Nobody loses anything:** both sides keep the most stars and the earliest completion.
+- Refused events (for example an unknown lesson) also leave the queue, or they would block it for ever.
+- If two devices write the same row at the same moment, the server tries once more, then answers `sync_conflict`, and the device tries later.
+
+## Sign-in and sessions
+Parents and staff work the same way with separate cookies. Code: `Features/Auth`, `Features/StaffAuth`, `session.ts`.
+
+```mermaid
+sequenceDiagram
+  participant B as App
+  participant A as API
+  participant D as PostgreSQL
+  B->>A: email and password
+  A->>A: slowed down after 5 wrong tries
+  A->>D: password hash
+  A->>D: store the hash of a new refresh token
+  A-->>B: access token (15 min) and HttpOnly cookie (30 days)
+  Note over B: the access token stays in memory only
+  B->>A: request with the access token
+  A->>D: does the account still exist?
+  A-->>B: answer
+  Note over B,A: access token expired or app restarted
+  B->>A: POST /auth/refresh with the cookie
+  A->>D: mark the old token as used, in one step
+  alt valid
+    A-->>B: new pair
+  else used less than 10 s ago
+    A-->>B: refresh_superseded, another tab was faster, try again
+  else used before
+    A->>D: end the whole session, the token was copied
+    A-->>B: signed out
+  end
+```
+
+## A child's access
+Children never sign in. An adult opens the app for them ([spec](../01-product/child-access-spec.md)).
+
+```mermaid
+stateDiagram-v2
+  state "Demo lessons only" as demo
+  state "Open until a date" as open
+  state "Waiting for an adult" as closed
+  [*] --> demo
+  demo --> open: adult chooses a child
+  demo --> open: link code from an adult
+  open --> closed: date reached, or ended by an adult
+  closed --> open: adult renews, with password or grown-up PIN
+```
+
+Checked only when a screen opens, so a started lesson can be finished. It works offline; a renewal made offline is sent with the next sync, and a later decision of an adult wins.
+
+**A child's own device:**
+
+```mermaid
+sequenceDiagram
+  actor P as Parent
+  participant A as API
+  participant C as Child's device
+  P->>A: asks for a link code
+  A-->>P: 8 characters or QR code, 10 minutes, one use
+  P->>C: scans or types it
+  C->>A: POST /device/link
+  A->>A: delete the code, store the hash of a device token
+  A-->>C: HttpOnly device cookie, the child, access until
+  Note over C,A: this cookie can only sync this one child
+```
+
+## From draft to published lesson
+Code: `LessonTransitions.cs`, `LessonPublicationService.cs`, `PackBuilder.cs`.
+
+```mermaid
+stateDiagram-v2
+  state "in review" as review
+  [*] --> draft
+  draft --> review: author or admin
+  review --> draft: reviewer or admin, with a note
+  review --> published: admin, or a reviewer who is not the author
+  published --> archived: admin
+```
+
+```mermaid
+sequenceDiagram
+  participant S as Studio
+  participant A as API
+  participant D as PostgreSQL
+  participant F as Pack folder
+  S->>A: publish version 3
+  A->>D: begin transaction, status published
+  A->>A: all media there? within 800 KB?
+  A->>F: pictures, sound, lesson.json, manifest.json
+  A->>D: pack address and hash
+  A->>F: catalog.json, made new from the database
+  A->>D: commit
+  Note over A,D: any failure rolls back, the version stays in review
+```
+
+If the build fails after some files were written, they stay in the folder unused. The catalog is written before the commit, so a failure in exactly that moment would leave it ahead of the database until the next publishing.
+
+## Content from the repository
+The 83 lessons live in Git and take two ways.
+
+```mermaid
+flowchart LR
+  seed["content/seed<br/>content/catalog.json"] --> check["Validator<br/>lesson schema and content rules"]
+  check --> packs["build-packs"]
+  art["content/art"] --> packs
+  scenes["content/scenes"] --> packs
+  packs --> site["apps/kids/public/packs<br/>what children play today"]
+  seed --> import["import-catalog"]
+  art --> import
+  import --> db[("PostgreSQL<br/>for the Studio, sync, parent area")]
+```
+
+Both come from the same files, so lesson names and versions agree. The import can be repeated safely.

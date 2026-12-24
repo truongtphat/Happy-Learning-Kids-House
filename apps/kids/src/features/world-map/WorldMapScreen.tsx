@@ -1,8 +1,9 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { Button, Icon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { localize } from '../../shared/i18n/localize';
 import { useAccessGuard } from '../access';
 import {
   lessonInPathAddress,
@@ -22,9 +23,9 @@ import { WorldMap } from './WorldMap';
 export function WorldMapScreen() {
   useAccessGuard();
   useTimeUpRedirect();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const language = i18n.language === 'vi' ? 'vi' : 'en';
+  const language = useLanguage();
   const catalog = useCatalog();
   const { progress, ready } = useLessonProgress();
   const islands = catalog.status === 'ready' ? catalog.value : undefined;

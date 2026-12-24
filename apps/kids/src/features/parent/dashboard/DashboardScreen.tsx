@@ -1,8 +1,8 @@
+import { useLanguage } from '@dreamylearn/language/i18n';
 import { Button } from '@dreamylearn/ui';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { Language } from '../../../shared/i18n/i18n';
 import { useCatalog } from '../../packs';
 import { AccessSummary } from '../access/AccessSummary';
 import type { ChildProfile } from '../children-api';
@@ -24,11 +24,11 @@ type DashboardView = { status: 'error' } | { status: 'ready'; summary: ChildSumm
 type DashboardResult = { requestKey: string; view: DashboardView };
 
 export function DashboardScreen({ child }: DashboardScreenProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const catalog = useCatalog();
   const titles = lessonTitles(
     catalog.status === 'ready' ? catalog.value : undefined,
-    i18n.language === 'vi' ? 'vi' : ('en' satisfies Language),
+    useLanguage(),
   );
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<DashboardResult>();

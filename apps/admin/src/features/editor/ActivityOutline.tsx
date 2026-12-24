@@ -1,3 +1,5 @@
+import { localize } from '@dreamylearn/language';
+import { useLanguage } from '@dreamylearn/language/i18n';
 import type { Activity, ActivityType } from '@dreamylearn/lesson-schema';
 import { Button, ToolIcon } from '@dreamylearn/ui';
 import { type ReactNode, useId, useState } from 'react';
@@ -28,7 +30,8 @@ export function ActivityOutline({
   onSelect,
   onAdd,
 }: ActivityOutlineProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const language = useLanguage();
   const [newType, setNewType] = useState<ActivityType>(DEFAULT_ACTIVITY_TYPE);
   const typeSelectId = useId();
   const problemsAt = (index?: number) =>
@@ -54,7 +57,7 @@ export function ActivityOutline({
             <OutlineEntry
               mark={index + 1}
               title={
-                (i18n.language === 'vi' && activity.prompt?.vi) ||
+                localize(activity.prompt, language) ||
                 activity.prompt?.en ||
                 t('editor.activities.item', { number: index + 1 })
               }

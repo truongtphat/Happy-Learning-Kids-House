@@ -84,6 +84,7 @@ An **item** (a choice, a drag item or target, a sequence item, the counted objec
 ## Pack manifest and catalog
 - `packs/{lessonId}/v{n}/manifest.json`: `{ schemaVersion, lessonId, version, files: [{ path, bytes, kind: lesson|image|audio, lang?, voiceId? }] }`. Paths are flat file names (no folders, no `..`); audio files name their `lang` and `voiceId`, so the player downloads only its variants.
 - `packs/catalog.json`: islands in map order, each `{ id, status: live|coming_soon, levels: [{ id, title, lessons: [{ lessonId, version, title }] }] }`. Lessons are immutable, so a new version means a new folder and a catalog bump.
+- **Unknown language:** an app that was not updated leaves out a level (`contentLanguage`) or sound file (`lang`) in a language it does not know and keeps the rest; an island without any level left shows as coming soon. Only the kids app is tolerant: building packs, the Studio and the API refuse an unknown language.
 - An island or a lesson in the catalog may name a `scene`: `{ sceneId, version }`. The lesson's scene wins over the island's; without one the lesson has the plain screen. Changing a scene never changes a lesson pack.
 - Until the CMS publishes to R2, `pnpm --filter @dreamylearn/content build-packs` builds both from `content/seed/` and `content/catalog.json` into `apps/kids/public/packs/` (git-ignored).
 

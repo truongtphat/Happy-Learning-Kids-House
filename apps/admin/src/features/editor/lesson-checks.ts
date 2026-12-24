@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@dreamylearn/language';
 import {
   type Activity,
   type ItemLabel,
@@ -110,7 +111,7 @@ function activityTexts(activity: Activity): TextField[] {
 function missingTexts(fields: TextField[], activityIndex?: number): LessonCheck[] {
   const base = activityIndex === undefined ? '' : `activities.${activityIndex}.`;
 
-  function check({ field, labelKey, number }: TextField, language: 'en' | 'vi'): LessonCheck {
+  function check({ field, labelKey, number }: TextField, language: Language): LessonCheck {
     return {
       path: `${base}${field}.${language}`,
       activityIndex,
@@ -125,13 +126,13 @@ function missingTexts(fields: TextField[], activityIndex?: number): LessonCheck[
 
   return fields.flatMap((textField) => {
     const { value } = textField;
-    // A plain label is the same in both languages.
-    if (typeof value === 'string') return isMissing(value) ? [check(textField, 'en')] : [];
+    // A plain label is the same in every language.
+    if (typeof value === 'string')
+      return isMissing(value) ? [check(textField, DEFAULT_LANGUAGE)] : [];
     const text: Partial<LocalizedText> = value ?? {};
-    return [
-      ...(isMissing(text.en) ? [check(textField, 'en')] : []),
-      ...(isMissing(text.vi) ? [check(textField, 'vi')] : []),
-    ];
+    return LANGUAGES.filter((language) => isMissing(text[language])).map((language) =>
+      check(textField, language),
+    );
   });
 }
 

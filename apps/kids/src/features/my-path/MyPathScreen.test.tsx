@@ -96,6 +96,18 @@ describe('MyPathScreen', () => {
     ]);
   });
 
+  it('shows the other lessons when one is in a language this app does not know', async () => {
+    const catalog = buildCatalog();
+    Object.assign(catalog.islands[0]!.levels[0]!, { contentLanguage: 'fr' });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json(catalog)),
+    );
+    renderPath();
+    expect(await screen.findByRole('button', { name: /^1\. Count to 5/ })).toBeVisible();
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+  });
+
   it('says so kindly when every lesson is finished, and each can be played again', async () => {
     progress.current = {
       'math-count-01': finished(2),

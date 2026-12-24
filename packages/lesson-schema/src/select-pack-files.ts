@@ -1,4 +1,6 @@
-import type { Language, PackFile, PackManifest } from './pack-manifest';
+import type { Language } from '@dreamylearn/language';
+
+import type { PackFile, PackManifest } from './pack-manifest';
 
 /** Picks one voice from those available for a language (the app applies its fallback order). */
 export type PickVoice = (language: Language, voiceIds: string[]) => string | undefined;
