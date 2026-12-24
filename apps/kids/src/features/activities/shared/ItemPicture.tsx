@@ -11,7 +11,7 @@ export type ItemPictureProps = {
 // cqw/cqh: share of the activity area (LessonFrame), so pictures fit any phone, tablet or preview.
 const IMAGE_SIZE: Record<ItemPictureSize, string> = {
   // Beside its word, or above it in a low tile.
-  xxs: 'size-[clamp(1.75rem,min(9cqw,9cqh),4.5rem)] sideways-phone:size-6.5',
+  xxs: 'size-[clamp(1.75rem,min(9cqw,9cqh),4.5rem)] sideways-phone:size-6',
   // As `sm`, but low enough for two rows on a phone held sideways.
   xs: 'size-[clamp(2.75rem,min(12cqw,13cqh),6rem)] sideways-phone:size-8',
   sm: 'size-[clamp(2.75rem,min(12cqw,13cqh),6rem)]',

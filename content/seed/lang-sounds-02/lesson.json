@@ -169,6 +169,38 @@
           }
         }
       ]
+    },
+    {
+      "id": "a4",
+      "type": "fill-blank",
+      "prompt": {
+        "en": "Which letter is missing?",
+        "vi": "Còn thiếu chữ nào?"
+      },
+      "hint": {
+        "en": "Say the word slowly. What do you hear first?",
+        "vi": "Con đọc chậm từ này. Con nghe âm nào đầu tiên?"
+      },
+      "input": "letters",
+      "image": "hat.webp",
+      "text": "{b1}at",
+      "blanks": [
+        {
+          "id": "b1",
+          "answer": "h"
+        }
+      ],
+      "extra": ["g", "f"],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

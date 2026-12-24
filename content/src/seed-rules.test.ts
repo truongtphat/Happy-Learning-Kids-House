@@ -7,6 +7,7 @@ import {
   type LessonPack,
   lessonPackSchema,
 } from '@dreamylearn/lesson-schema';
+import { authoringOf } from '@dreamylearn/lesson-schema/authoring';
 import { describe, expect, it } from 'vitest';
 
 import { englishLabel, itemsOf } from './art-needs';
@@ -17,6 +18,9 @@ const MAX_PROMPT_WORDS = 12;
 const UNKIND = /\b(wrong|incorrect|bad|fail|stupid)\b|(^|\s)(sai|tệ|kém|dốt)(?=[\s.,!?]|$)/i;
 const FORBIDDEN = /https?:|www\.|<\w/i;
 const VIETNAMESE_LETTERS = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
+const MAX_FORMATS = 4;
+/** Older than the limit; it keeps its five formats. */
+const FORMAT_EXCEPTIONS: Record<string, number> = { 'lang-words-06': 5 };
 const SUM = /(\d+)(?: cm)? ([+−-]) (\d+)/;
 
 const lessons = readdirSync(SEED_DIR).map((lessonId): LessonPack => {
@@ -39,6 +43,12 @@ function solve(text: string): number | undefined {
 const valueOf = (label: ItemLabel) =>
   solve(englishLabel(label)) ?? parseInt(englishLabel(label), 10);
 
+/** What children read besides the question itself, in English. */
+function englishTexts(activity: Activity): string[] {
+  const fields = authoringOf(activity.type).texts(activity);
+  return fields.flatMap(({ value }) => (typeof value === 'string' ? value : (value?.en ?? [])));
+}
+
 /** Every calculation the activity asks for, with the answer the lesson accepts. */
 function calculations(activity: Activity): { question: string; accepted: number }[] {
   if (activity.type === 'tap-choice') {
@@ -50,6 +60,14 @@ function calculations(activity: Activity): { question: string; accepted: number 
       question: englishLabel(pair.item.label),
       accepted: valueOf(pair.target.label),
     }));
+  }
+  if (activity.type === 'fill-blank' && activity.input === 'number') {
+    const filled = activity.blanks.reduce(
+      (text, { id, answer }) => text.replace(`{${id}}`, englishLabel(answer)),
+      englishLabel(activity.text),
+    );
+    const [question = '', result = ''] = filled.split('=');
+    return [{ question, accepted: Number(result) }];
   }
   return [];
 }
@@ -78,12 +96,19 @@ describe.each(lessons.map((lesson) => [lesson.lessonId, lesson] as const))(
       }
       if (taught === 'vi') return;
       for (const activity of lesson.activities) {
-        const shown = [activity.prompt, activity.hint, ...itemsOf(activity).map((i) => i.label)];
-        for (const text of shown) {
-          const english = typeof text === 'string' ? text : (text?.en ?? '');
+        const shown = [activity.prompt.en, activity.hint?.en ?? '', ...englishTexts(activity)];
+        for (const english of shown) {
           expect(english, activity.id).not.toMatch(VIETNAMESE_LETTERS);
         }
       }
+    });
+
+    it('has few formats, and typing only once near the end', () => {
+      const types = lesson.activities.map(({ type }) => type);
+      const limit = FORMAT_EXCEPTIONS[lessonId] ?? MAX_FORMATS;
+      expect(new Set(types).size).toBeLessThanOrEqual(limit);
+      expect(types.filter((type) => type === 'short-answer').length).toBeLessThanOrEqual(1);
+      expect(types.slice(0, -2)).not.toContain('short-answer');
     });
 
     it('has enough hints and moves the correct choice around', () => {

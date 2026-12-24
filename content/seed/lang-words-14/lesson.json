@@ -222,6 +222,53 @@
           "vi": "Mình thử lại nhé!"
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "multi-choice",
+      "prompt": {
+        "en": "Which ones have wheels?",
+        "vi": "Cái nào có bánh xe?"
+      },
+      "hint": {
+        "en": "Wheels are round and they turn.",
+        "vi": "Bánh xe tròn và quay được."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "bus",
+          "symbol": "🚌",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "boat",
+          "symbol": "⛵"
+        },
+        {
+          "id": "c3",
+          "label": "car",
+          "symbol": "🚗",
+          "correct": true
+        },
+        {
+          "id": "c4",
+          "label": "bike",
+          "symbol": "🚲",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

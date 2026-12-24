@@ -16,4 +16,20 @@ Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson cont
 4. Add the lesson to `content/catalog.json` (island, level, order, version).
 5. Validate: `pnpm --filter @dreamylearn/content validate`, then `pnpm --filter @dreamylearn/content build-packs` (writes the git-ignored `apps/kids/public/packs/`). The validator also enforces the pack size budget and rejects orphan seed folders. `pnpm --filter @dreamylearn/content test` checks the content rules (prompt length, kind words, hints, correct sums, unique names).
 
+**Which format for which goal** (at most four in a lesson, [rule](../../../docs/03-content/lesson-pack-format.md#mix-of-formats-in-a-lesson)):
+
+| Goal | Format |
+|---|---|
+| Recognise one thing; the first question about something new | `tap-choice`, `listen-and-pick` |
+| Know a whole kind ("all the fruits") | `multi-choice` |
+| Tell two or three kinds apart | `sort-groups` |
+| Connect word and picture, sum and result | `drag-match` |
+| Build a sentence, order numbers or a story | `sequence` |
+| A word in its sentence, a missing letter, a result without choices | `fill-blank` (`words`, `letters`, `number`) |
+| Count | `count-objects` |
+| Remember and write a word | `short-answer` with `accepted`: list every right answer ("monkey", "a monkey") |
+| Talk about oneself | `short-answer` with `sample`: no star, never saved |
+
+Tiles and the number pad come before the keyboard: use `short-answer` only for a word the lesson has already practised, once per lesson, as the last or second last question. Its picture must be a file (`image`); an emoji is not possible.
+
 **Long words:** prefer answers of at most six letters when three or more stand in a row. Play a new lesson with `pnpm --filter kids e2e all-lessons --project=desktop --grep <lesson-id>`: it fails when a word breaks in the middle on a small phone.

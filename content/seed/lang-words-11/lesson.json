@@ -225,6 +225,28 @@
           "vi": "Mình thử lại nhé!"
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "short-answer",
+      "prompt": {
+        "en": "What do you like to do?",
+        "vi": "Con thích làm gì?"
+      },
+      "sample": {
+        "en": "I like to swim.",
+        "vi": "Con thích bơi."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
     }
   ],
   "rewards": {

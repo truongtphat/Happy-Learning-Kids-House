@@ -193,6 +193,28 @@
           "vi": "Mình thử lại nhé!"
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "short-answer",
+      "prompt": {
+        "en": "What do you like to eat?",
+        "vi": "Con thích ăn gì?"
+      },
+      "sample": {
+        "en": "I like to eat bananas.",
+        "vi": "Con thích ăn chuối."
+      },
+      "feedback": {
+        "correct": {
+          "en": "Well done!",
+          "vi": "Con làm tốt lắm!"
+        },
+        "retry": {
+          "en": "Almost! Look once more.",
+          "vi": "Gần đúng rồi! Con nhìn lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

@@ -224,6 +224,55 @@
           "vi": "Cứ từ từ, con thử lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "multi-choice",
+      "prompt": {
+        "en": "Tap all the fruits.",
+        "vi": "Chạm vào tất cả trái cây."
+      },
+      "hint": {
+        "en": "Fruits grow on plants. They are often sweet.",
+        "vi": "Trái cây mọc trên cây và thường có vị ngọt."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "apple",
+          "symbol": "🍎",
+          "image": "apple.webp",
+          "correct": true
+        },
+        {
+          "id": "c2",
+          "label": "rice",
+          "symbol": "🍚"
+        },
+        {
+          "id": "c3",
+          "label": "banana",
+          "symbol": "🍌",
+          "image": "banana.webp",
+          "correct": true
+        },
+        {
+          "id": "c4",
+          "label": "egg",
+          "symbol": "🥚",
+          "image": "egg.webp"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
     }
   ],
   "rewards": {

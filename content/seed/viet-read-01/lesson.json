@@ -239,6 +239,33 @@
           "vi": "Gần đúng rồi! Con nhìn lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "short-answer",
+      "prompt": {
+        "en": "What animal is this?",
+        "vi": "Đây là con gì?"
+      },
+      "hint": {
+        "en": "It swims in the water.",
+        "vi": "Con vật này bơi dưới nước."
+      },
+      "image": "fish.webp",
+      "accepted": {
+        "en": ["fish", "a fish"],
+        "vi": ["cá", "con cá"]
+      },
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

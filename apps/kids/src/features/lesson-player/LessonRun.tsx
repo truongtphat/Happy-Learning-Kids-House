@@ -283,6 +283,8 @@ function RunningLesson({
             <Button
               variant="secondary"
               icon={<Icon name="back" />}
+              // Leaves room for six steps beside it on a small phone, also in Vietnamese.
+              className="whitespace-nowrap max-md:px-4"
               onClick={() => setAskingToLeave(true)}
             >
               {t('nav.back')}

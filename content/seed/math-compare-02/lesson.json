@@ -181,6 +181,48 @@
           "vi": "Mình thử lại nhé!"
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "multi-choice",
+      "prompt": {
+        "en": "Tap all numbers bigger than 5.",
+        "vi": "Chạm vào các số lớn hơn 5."
+      },
+      "hint": {
+        "en": "Start at 5 and count up.",
+        "vi": "Con đếm tiếp từ 5 nhé."
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "3"
+        },
+        {
+          "id": "c2",
+          "label": "6",
+          "correct": true
+        },
+        {
+          "id": "c3",
+          "label": "8",
+          "correct": true
+        },
+        {
+          "id": "c4",
+          "label": "4"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "You did it!",
+          "vi": "Con làm được rồi!"
+        },
+        "retry": {
+          "en": "Take your time and try again.",
+          "vi": "Cứ từ từ, con thử lại nhé."
+        }
+      }
     }
   ],
   "rewards": {

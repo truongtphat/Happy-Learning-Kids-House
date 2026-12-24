@@ -196,6 +196,52 @@
           "vi": "Cứ từ từ, con thử lại nhé."
         }
       }
+    },
+    {
+      "id": "a6",
+      "type": "fill-blank",
+      "prompt": {
+        "en": "Choose the right word.",
+        "vi": "Chọn từ đúng."
+      },
+      "hint": {
+        "en": "Which animal lives in the water?",
+        "vi": "Con vật nào sống ở dưới nước?"
+      },
+      "input": "words",
+      "text": {
+        "en": "The {b1} swims in the water.",
+        "vi": "Con {b1} bơi dưới nước."
+      },
+      "blanks": [
+        {
+          "id": "b1",
+          "answer": {
+            "en": "fish",
+            "vi": "cá"
+          }
+        }
+      ],
+      "extra": [
+        {
+          "en": "chicken",
+          "vi": "gà"
+        },
+        {
+          "en": "cat",
+          "vi": "mèo"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "en": "Great job!",
+          "vi": "Giỏi lắm!"
+        },
+        "retry": {
+          "en": "Let's try again!",
+          "vi": "Mình thử lại nhé!"
+        }
+      }
     }
   ],
   "rewards": {
