@@ -105,7 +105,6 @@ flowchart TB
 ## What will change this journey
 | Milestone | Step |
 |---|---|
-| [M21](../08-delivery/m21-plan.md) | 2 and 7: more question formats |
 | [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
 | [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |
 | M3-11 | 4 to 5: published lessons reach children |

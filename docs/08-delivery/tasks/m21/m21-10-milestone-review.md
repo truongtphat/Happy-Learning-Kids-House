@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M21-10 Milestone review"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m21-plan.md
@@ -32,3 +32,12 @@ Close M21.
 8. Cleanup. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+
+Done 2026-12-25.
+1. Every suite passed in the [gate](m21-ta-tests.md); the code of the apps has not changed since. Demos in `demo-results/m21/` (not in git): the new formats in English and Vietnamese, and author, reviewer, child and parent of a new lesson, each on computer and phone.
+2. **Merged without the user's look at it, as the user said on 2026-12-24** ([decision log](../../../06-decisions/decision-log.md)). **Still open for the user:** typing an answer on a real phone and iPad (`run-local`, step 4); the new texts in the reports of M21-06, M21-07 and M21-08; the fish instead of the cow.
+3. README: nine formats and two pictures.
+4. Lesson journey, lesson format and patterns say what is built.
+5. `AGENTS.md` and both skills name nine formats.
+6. Pilot plan: two things to watch.
+7. M14 still fits: its record counts `answered` events, which own words do not send. M16-02 already names nine formats.

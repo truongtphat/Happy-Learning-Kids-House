@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -37,8 +37,8 @@ related:
 | M13 Lively lessons | ✅ merged 2026-12-24 (PR #53) with the security fixes of M16-15 ([plan](m13-plan.md)). Open: final pictures (M13-01, M13-02, M13-08) and the cleanup |
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
 | M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
-| M21 More question formats | 🚧 approved 2026-12-24, being built on `milestone/m21` ([plan](m21-plan.md)) |
-| M14 Art corner and learning record | 📝 approved 2026-12-23, starts after M21 ([plan](m14-plan.md)) |
+| M21 More question formats | ✅ done 2026-12-25 ([plan](m21-plan.md)). Open for the user: typed answers on a real phone and iPad, new texts |
+| M14 Art corner and learning record | 🚧 being built on `milestone/m14` ([plan](m14-plan.md)) |
 | M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
 | M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
@@ -56,6 +56,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-25 (M21 closed): gate and security review pass. The user said on 2026-12-24 to merge M21 and build M14 without asking in between. **For the user:** try a typed answer on a real phone and iPad, and read the new texts ([M21-10](tasks/m21/m21-10-milestone-review.md)). Next: the M14 cards.
 - 2026-12-24 (M21-07, M21-08): the Studio offers the nine formats as pictures and gives advice; 14 lessons have a new question. A lesson may have four formats, not three (the user). Next: gate M21-TA, with Docker and at most four browsers at a time. **For the user:** the fish instead of the cow in `viet-read-01`, and new texts in the reports of both cards.
 - 2026-12-24 (M21, all four formats built): sorting into groups (M21-04), fill in the blank (M21-05) and short answer (M21-06) work from the Studio to the child, on `milestone/m21`. Next: M21-07 (choose a format in the Studio) and M21-08 (14 new questions). **For the user:** new Studio texts are in the reports of the three cards; try typing an answer on a real phone and iPad before the merge. **Before the gate:** Docker must run, and `pnpm --filter kids exec playwright install chromium` is needed on this computer (or `PLAYWRIGHT_CHANNEL=msedge`).
 - 2026-12-24 (M20 built): questions and answers in one language, new lessons in the Studio, database indexes. Merged in PR #56 after the user's review. Next: M21. **For the user:** three added Studio texts ([plan](m20-plan.md#new-texts)); "Which one is the red?" and "Which one is the mum?" in lang-words-02 and -03 are not good English.

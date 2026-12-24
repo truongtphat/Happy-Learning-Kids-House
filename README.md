@@ -16,6 +16,10 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
+![A question to sort into groups: the cat is with the animals, the bread with the food, egg and bird are waiting](docs/readme-media/sort-into-groups.webp)
+
+![The Studio: choosing one of nine question formats, each with a picture and a sentence](docs/readme-media/question-formats.webp)
+
 ![The Studio: a new lesson says what it teaches, a subject or a language](docs/readme-media/new-lesson.webp)
 
 - **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 83 lessons, most of them for grade 1 (letters, words, sounds, numbers to 100, shapes, measuring, clocks and days), with original watercolor pictures and exactly drawn shapes, rulers and clocks; short lessons (≤ 5 minutes) with nine question formats: tap one or several answers, listen, match, put in order, sort into groups, fill in the blank with words, letters or numbers, count, and type a short answer. Children can also answer in their own words, which are never saved. All answers fit on the screen, and the next lesson is one tap away.
