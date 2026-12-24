@@ -5,13 +5,19 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { AUTHOR, REVIEWER, signIn } from '../../admin/e2e-stack/sign-in';
 import { linkDevice, openPass, syncOnReturn } from './child-device';
+import {
+  fill,
+  NEW_FORMAT_QUESTIONS,
+  type NewQuestion,
+  tapButton,
+  type Text,
+} from './new-questions';
 import { signUpWithChild } from './sign-up';
 
 // Follows docs/04-architecture/lesson-journey.md step by step.
 const STUDIO = process.env.ADMIN_URL ?? 'http://localhost:5174';
 const MEDIA_ROOT = process.env.Media__LocalRoot;
 
-type Text = { en: string; vi: string };
 type NewLesson = {
   title: Text;
   teaches: 'Vietnamese' | undefined;
@@ -19,9 +25,7 @@ type NewLesson = {
   island: string;
   /** The language a child with an English app must see. */
   shown: 'en' | 'vi';
-  question: Text;
-  right: Text;
-  wrong: Text;
+  questions: NewQuestion[];
 };
 
 const PRAISE: Text = { en: 'Well done.', vi: 'Giỏi lắm.' };
@@ -35,9 +39,17 @@ function newLessons(run: string): NewLesson[] {
       level: 'Rhymes',
       island: '/island/language?path=vi',
       shown: 'vi',
-      question: { en: 'Which word means mother?', vi: 'Ai là mẹ?' },
-      right: { en: 'mother', vi: 'mẹ' },
-      wrong: { en: 'father', vi: 'bố' },
+      questions: [
+        {
+          format: 'Single choice',
+          prompt: { en: 'Which word means mother?', vi: 'Ai là mẹ?' },
+          write: async (studio) => {
+            await fill(studio, 'choices.0.label', { en: 'mother', vi: 'mẹ' });
+            await fill(studio, 'choices.1.label', { en: 'father', vi: 'bố' });
+          },
+          answer: (child) => tapButton(child, 'mẹ'),
+        },
+      ],
     },
     {
       title: { en: `Big and small ${run}`, vi: `Lớn và bé ${run}` },
@@ -45,9 +57,7 @@ function newLessons(run: string): NewLesson[] {
       level: 'Counting',
       island: '/island/math',
       shown: 'en',
-      question: { en: 'Which is bigger?', vi: 'Số nào lớn hơn?' },
-      right: { en: 'nine', vi: 'chín' },
-      wrong: { en: 'two', vi: 'hai' },
+      questions: NEW_FORMAT_QUESTIONS,
     },
   ];
 }
@@ -95,10 +105,12 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
     const onIsland = child.getByRole('button', { name: new RegExp(lesson.title.en) });
     const question = child.getByRole('heading', { level: 1 });
 
+    const firstQuestion = lesson.questions[0]!.prompt[lesson.shown];
+
     await test.step(`5 and 6: "${lesson.title.en}" appears on its island and opens`, async () => {
       await child.goto(lesson.island);
       await onIsland.click();
-      await expect(question).toHaveText(lesson.question[lesson.shown]);
+      await expect(question).toHaveText(firstQuestion);
       await child.getByRole('button', { name: 'Back', exact: true }).click();
       await child.getByRole('button', { name: 'Leave', exact: true }).click();
       await expect(onIsland).toBeVisible();
@@ -108,12 +120,14 @@ test('a new lesson goes from the Studio to a child, who learns offline, and to t
       network.online = false;
       await child.context().setOffline(true);
       await onIsland.click();
-      await expect(question).toHaveText(lesson.question[lesson.shown]);
-      await expect(question).toHaveAttribute('lang', lesson.shown);
-      await child.getByRole('button', { name: lesson.right[lesson.shown], exact: true }).click();
-      await child.getByRole('button', { name: 'Check', exact: true }).click();
-      await expect(child.getByRole('status').getByText(PRAISE[lesson.shown])).toBeVisible();
-      await child.getByRole('button', { name: 'Next', exact: true }).click();
+      for (const { prompt, answer } of lesson.questions) {
+        await expect(question).toHaveText(prompt[lesson.shown]);
+        await expect(question).toHaveAttribute('lang', lesson.shown);
+        await answer(child);
+        await tapButton(child, 'Check');
+        await expect(child.getByRole('status').getByText(PRAISE[lesson.shown])).toBeVisible();
+        await tapButton(child, 'Next');
+      }
       await expect(child.getByRole('heading', { name: 'You did it!' })).toBeVisible();
       await child.getByRole('button', { name: 'Back to the island' }).click();
       await expect(onIsland).toHaveAccessibleName(/3 stars/);
@@ -151,24 +165,20 @@ async function createDraft(page: Page, lesson: NewLesson): Promise<void> {
 
 async function writeAndSend(page: Page, lesson: NewLesson): Promise<void> {
   await fill(page, 'objective', lesson.title);
-  await page.getByRole('button', { name: 'Add question' }).click();
-  await page.getByRole('button', { name: 'Single choice' }).click();
-  await fill(page, 'prompt', lesson.question);
-  await page.locator('details summary').first().click();
-  await fill(page, 'feedback.correct', PRAISE);
-  await fill(page, 'feedback.retry', RETRY);
-  await fill(page, 'choices.0.label', lesson.right);
-  await fill(page, 'choices.1.label', lesson.wrong);
+  for (const { format, prompt, write } of lesson.questions) {
+    await page.getByRole('button', { name: 'Add question' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: format }).click();
+    await fill(page, 'prompt', prompt);
+    await page.locator('details summary').first().click();
+    await fill(page, 'feedback.correct', PRAISE);
+    await fill(page, 'feedback.retry', RETRY);
+    await write(page);
+  }
 
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.getByText('Ready for review')).toBeVisible();
   await page.getByRole('button', { name: 'Submit for review' }).click();
   await expect(page.getByText('In review')).toBeVisible();
-}
-
-async function fill(page: Page, field: string, text: Text): Promise<void> {
-  await page.locator(`[data-field="${field}.en"]`).fill(text.en);
-  await page.locator(`[data-field="${field}.vi"]`).fill(text.vi);
 }
 
 async function publish(page: Page, lesson: NewLesson): Promise<void> {
