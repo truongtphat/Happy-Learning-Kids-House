@@ -58,11 +58,14 @@ test('matching: a picture can be dragged to its place', async ({ page, hasTouch 
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
 });
 
-test.describe('sorting into groups', () => {
+test.describe('newer formats', () => {
   // The service worker would fetch the lesson itself, past the changed one.
   test.use({ serviceWorkers: 'block' });
 
-  test('an item can be dragged into a group, and on to another one', async ({ page, hasTouch }) => {
+  test('sorting: an item can be dragged into a group, and on to another one', async ({
+    page,
+    hasTouch,
+  }) => {
     const activity = readExamples('sort-groups')[0]!;
     if (activity.type !== 'sort-groups') throw new Error('the example has another format');
     await openLessonWith(page, [activity], 'en');
@@ -82,5 +85,23 @@ test.describe('sorting into groups', () => {
     await page.getByRole('button', { name: 'Check', exact: true }).click();
     // Only a right answer locks the items.
     await expect(page.locator(`[data-item-id="${first!.id}"]`)).toBeDisabled();
+  });
+
+  test('blanks: a word can be dragged into its place', async ({ page, hasTouch }) => {
+    const activity = readExamples('fill-blank')[0]!;
+    if (activity.type !== 'fill-blank') throw new Error('the example has another format');
+    await openLessonWith(page, [activity], 'en');
+
+    const drag = hasTouch ? dragWithFinger : dragWithMouse;
+    for (const [id, word] of [
+      ['b1', 'bird'],
+      ['b2', 'fish'],
+    ] as const) {
+      const blank = page.locator(`[data-target-id="${id}"]`);
+      await drag(page, page.locator('[data-item-id]', { hasText: word }), blank);
+      await expect(blank).toHaveText(word);
+    }
+    await page.getByRole('button', { name: 'Check', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
   });
 });

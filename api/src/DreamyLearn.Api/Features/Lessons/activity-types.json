@@ -65,5 +65,14 @@
         "field": "prompt"
       }
     ]
+  },
+  {
+    "type": "fill-blank",
+    "spoken": [
+      {
+        "slot": "prompt",
+        "field": "prompt"
+      }
+    ]
   }
 ]

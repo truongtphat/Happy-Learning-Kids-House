@@ -81,8 +81,8 @@ describe('ListenAndPickView', () => {
   });
 
   it('checks the answer', () => {
-    expect(listenAndPickTemplate.isCorrect(activity, 'c2')).toBe(true);
-    expect(listenAndPickTemplate.isCorrect(activity, 'c1')).toBe(false);
+    expect(listenAndPickTemplate.isCorrect(activity, 'c2', 'en')).toBe(true);
+    expect(listenAndPickTemplate.isCorrect(activity, 'c1', 'en')).toBe(false);
     expect(listenAndPickTemplate.isComplete(activity, null)).toBe(false);
   });
 });

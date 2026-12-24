@@ -39,6 +39,24 @@ const FORMATS: Partial<Record<ActivityType, Format>> = {
       vi: 'Con xem lại cái được đánh dấu nhé.',
     },
   },
+  'fill-blank': {
+    answerWrong: async (page, language) => {
+      const { wrong, right, empty } = {
+        en: { wrong: 'lamp', right: 'fish', empty: 'Empty place' },
+        vi: { wrong: 'Đèn', right: 'Cá', empty: 'Chỗ trống' },
+      }[language];
+      for (const [index, name] of [wrong, right].entries()) {
+        await pressTile(page, name);
+        await page.locator(`[data-target-id="b${index + 1}"]`).focus();
+        await expect(page.locator(':focus')).toHaveAccessibleName(empty);
+        await page.keyboard.press('Space');
+      }
+    },
+    help: {
+      en: 'Look at the marked ones again.',
+      vi: 'Con xem lại cái được đánh dấu nhé.',
+    },
+  },
 };
 
 // The service worker would fetch the lesson itself, past the changed one.

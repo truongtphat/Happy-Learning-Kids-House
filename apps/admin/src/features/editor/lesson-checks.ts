@@ -39,6 +39,9 @@ const TEXT_LABELS: Record<TextName, string> = {
   'sequence-item': 'editor.sequence.position',
   group: 'editor.groups.groupLabel',
   'group-item': 'editor.groups.itemNumber',
+  'blank-text': 'editor.blanks.sentence',
+  'blank-answer': 'editor.blanks.answer',
+  'extra-tile': 'editor.blanks.tileText',
 };
 
 const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
@@ -46,6 +49,13 @@ const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
   'must have at least two correct choices': 'editor.checks.twoCorrect',
   'must not have an empty group': 'editor.checks.emptyGroup',
   'must have at least one wrong choice': 'editor.checks.oneWrong',
+  'must have each blank once': 'editor.checks.blankOnce',
+  'has an unknown blank': 'editor.checks.unknownBlank',
+  'must have 2 to 6 tiles': 'editor.checks.tileCount',
+  'must be one letter': 'editor.checks.oneLetter',
+  'must be a number from 0 to 999': 'editor.checks.numberRange',
+  'must have one blank for a number': 'editor.blanks.numberHelp',
+  'must have no extra tiles for a number': 'editor.blanks.numberHelp',
 };
 const COUNT_MISSING = 'choices must include the count';
 

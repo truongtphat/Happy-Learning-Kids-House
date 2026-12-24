@@ -150,7 +150,8 @@
       "count-objects": "Đếm vật",
       "sequence": "Sắp xếp theo thứ tự",
       "multi-choice": "Chọn nhiều",
-      "sort-groups": "Xếp nhóm"
+      "sort-groups": "Xếp nhóm",
+      "fill-blank": "Điền vào chỗ trống"
     },
     "choice": {
       "choiceNumber": "Lựa chọn {{number}}",
@@ -224,7 +225,12 @@
       "oneCorrect": "Hãy chọn một đáp án đúng",
       "twoCorrect": "Hãy chọn ít nhất hai đáp án đúng",
       "oneWrong": "Hãy để lại ít nhất một đáp án sai",
-      "emptyGroup": "Mỗi nhóm cần ít nhất một mục"
+      "emptyGroup": "Mỗi nhóm cần ít nhất một mục",
+      "blankOnce": "Mỗi chỗ trống phải có trong câu đúng một lần, ở mọi ngôn ngữ",
+      "unknownBlank": "Câu có một chỗ trống chưa có đáp án",
+      "tileCount": "Dùng từ 2 đến 6 thẻ, tính cả đáp án và thẻ sai",
+      "oneLetter": "Mỗi thẻ chỉ có một chữ cái",
+      "numberRange": "Đáp án phải là số từ 0 đến 999"
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",
@@ -254,6 +260,27 @@
       "addItem": "Thêm mục",
       "removeItem": "Xóa mục {{number}}",
       "limitHelp": "Dùng 2 hoặc 3 nhóm và từ 3 đến 8 mục. Không để nhóm nào trống."
+    },
+    "blanks": {
+      "input": "Bé trả lời bằng",
+      "words": "Từ",
+      "letters": "Chữ cái",
+      "number": "Số",
+      "wordsHelp": "Dùng từ 1 đến 3 chỗ trống và từ 2 đến 6 thẻ. Viết câu ngắn để vừa màn hình điện thoại.",
+      "lettersHelp": "Dùng từ 1 đến 3 chỗ trống và từ 2 đến 6 thẻ, mỗi thẻ một chữ cái.",
+      "numberHelp": "Một chỗ trống, từ 0 đến 999. Bé dùng bàn phím số.",
+      "sentence": "Câu",
+      "sentenceHelp": "Viết cả câu, bôi đen một từ hoặc chữ cái, rồi biến nó thành chỗ trống.",
+      "makeBlank": "Biến thành chỗ trống",
+      "makeBlankEn": "Biến thành chỗ trống (tiếng Anh)",
+      "makeBlankVi": "Biến thành chỗ trống (tiếng Việt)",
+      "blankNumber": "Chỗ trống {{number}}",
+      "answer": "Đáp án chỗ trống {{number}}",
+      "removeBlank": "Xóa chỗ trống {{number}}",
+      "tileNumber": "Thẻ sai {{number}}",
+      "tileText": "Nội dung thẻ sai {{number}}",
+      "addTile": "Thêm thẻ sai",
+      "removeTile": "Xóa thẻ sai {{number}}"
     }
   },
   "voices": {

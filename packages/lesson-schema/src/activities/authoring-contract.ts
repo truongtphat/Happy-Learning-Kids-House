@@ -2,6 +2,7 @@ import type { LocalizedText } from '@dreamylearn/language';
 
 import type { Item, ItemLabel } from '../item';
 import type { Choice } from './choice';
+import { PLACEHOLDER } from './placeholder';
 
 /** Which part of a question a text belongs to; the Studio has a label for each. */
 export type TextName =
@@ -12,7 +13,10 @@ export type TextName =
   | 'pair-target'
   | 'sequence-item'
   | 'group'
-  | 'group-item';
+  | 'group-item'
+  | 'blank-text'
+  | 'blank-answer'
+  | 'extra-tile';
 
 export type TextField = {
   /** Its place in the activity, for example `choices.0.label`. */
@@ -45,7 +49,7 @@ export type ActivityAuthoring<TActivity extends { type: string }> = {
 
 export const SPOKEN_PROMPT: SpokenField = { slot: 'prompt', field: 'prompt' };
 
-export const PLACEHOLDER = '…';
+export { PLACEHOLDER };
 
 // English only: the check list then reports the other language as missing.
 export function placeholder(): LocalizedText {

@@ -37,8 +37,8 @@ describe('tapChoiceTemplate', () => {
   });
 
   it('checks the answer', () => {
-    expect(tapChoiceTemplate.isCorrect(activity, 'c2')).toBe(true);
-    expect(tapChoiceTemplate.isCorrect(activity, 'c1')).toBe(false);
+    expect(tapChoiceTemplate.isCorrect(activity, 'c2', 'en')).toBe(true);
+    expect(tapChoiceTemplate.isCorrect(activity, 'c1', 'en')).toBe(false);
   });
 });
 

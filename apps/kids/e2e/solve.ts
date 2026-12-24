@@ -74,6 +74,21 @@ const SOLVERS: Solvers = {
         .click({ position: { x: 12, y: 12 } });
     }
   },
+  'fill-blank': async (page, { input, blanks }, language) => {
+    for (const { id, answer } of blanks) {
+      const text = labelText(answer, language);
+      if (input === 'number') {
+        for (const digit of text) await exactButton(page, digit).click();
+        continue;
+      }
+      // A filled blank has the name of its word, and there may be two equal tiles.
+      await page
+        .locator('[data-item-id]:enabled', { hasText: new RegExp(`^${text}$`) })
+        .first()
+        .click();
+      await page.locator(`[data-target-id="${id}"]`).click();
+    }
+  },
   'drag-match': async (page, { pairs }) => {
     for (const { id } of pairs) {
       await page.locator(`[data-item-id="${id}"]`).click();

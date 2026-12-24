@@ -24,6 +24,19 @@ export {
   type DragPair,
   dragPairSchema,
 } from './activities/drag-match/schema';
+export { fillBlankFormat } from './activities/fill-blank';
+export { type FillBlankAnswer, isBlankRight } from './activities/fill-blank/answer';
+export { blankIdsIn, splitBlanks, type TextPart } from './activities/fill-blank/blank-text';
+export {
+  type Blank,
+  type BlankInput,
+  blankSchema,
+  type FillBlankActivity,
+  fillBlankSchema,
+  MAX_BLANKS,
+  MAX_TILES,
+  MIN_TILES,
+} from './activities/fill-blank/schema';
 export { listenAndPickFormat } from './activities/listen-and-pick';
 export {
   type ListenAndPickActivity,

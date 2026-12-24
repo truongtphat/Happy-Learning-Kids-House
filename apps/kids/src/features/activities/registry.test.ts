@@ -26,7 +26,7 @@ describe('activity registry', () => {
     const activity = SAMPLE_ACTIVITIES[type];
     const nothingYet = template.emptyAnswer(activity);
     expect(template.isComplete(activity, nothingYet)).toBe(false);
-    expect(template.isCorrect(activity, nothingYet)).toBe(false);
+    expect(template.isCorrect(activity, nothingYet, 'en')).toBe(false);
     expect(template.pose).toBeTruthy();
     expect(await template.loadView()).toBeTypeOf('function');
   });

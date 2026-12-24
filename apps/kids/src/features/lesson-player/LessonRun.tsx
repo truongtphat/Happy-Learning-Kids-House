@@ -199,7 +199,7 @@ function RunningLesson({
 
   function check() {
     if (!activity || !template) return;
-    const correct = template.isCorrect(activity, state.answer);
+    const correct = template.isCorrect(activity, state.answer, content);
     dispatch({ type: 'check', correct });
     if (!persistProgress) return;
     if (!correct) countMetric({ name: 'activity_retry', bucket: activity.type });

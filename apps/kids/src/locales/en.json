@@ -83,7 +83,9 @@
     "sequenceHelp": "Tap the pictures in order.",
     "slot": "Place {{number}}",
     "emptySlot": "Empty",
-    "takeBack": "Take back {{item}}"
+    "takeBack": "Take back {{item}}",
+    "emptyBlank": "Empty place",
+    "delete": "Delete"
   },
   "completion": {
     "title": "You did it!",

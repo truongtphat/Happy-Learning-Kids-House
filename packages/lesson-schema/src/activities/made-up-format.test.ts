@@ -105,7 +105,7 @@ describe('a format defined only here', () => {
   it('knows a right answer', () => {
     const { isComplete, isCorrect } = oddOneOutFormat.answer;
     expect(isComplete(sample, null)).toBe(false);
-    expect(isCorrect(sample, 'c3')).toBe(true);
-    expect(isCorrect(sample, 'c1')).toBe(false);
+    expect(isCorrect(sample, 'c3', 'en')).toBe(true);
+    expect(isCorrect(sample, 'c1', 'en')).toBe(false);
   });
 });

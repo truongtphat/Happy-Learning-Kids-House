@@ -1,3 +1,4 @@
+import type { Language } from '@dreamylearn/language';
 import type { z } from 'zod';
 
 /** Reports a problem at a place inside the activity. */
@@ -12,7 +13,8 @@ export type RetryHelp =
 export type AnswerRules<TActivity, TAnswer> = {
   emptyAnswer: (activity: TActivity) => TAnswer;
   isComplete: (activity: TActivity, answer: TAnswer) => boolean;
-  isCorrect: (activity: TActivity, answer: TAnswer) => boolean;
+  /** The language is the one of the question and its answers. */
+  isCorrect: (activity: TActivity, answer: TAnswer, language: Language) => boolean;
   retryHelp?: (activity: TActivity, answer: TAnswer) => RetryHelp | undefined;
 };
 

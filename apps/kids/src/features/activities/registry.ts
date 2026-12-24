@@ -3,6 +3,7 @@ import type { ActivityType } from '@dreamylearn/lesson-schema';
 import type { RegisteredTemplate } from '../lesson-player/template';
 import { countObjectsTemplate } from './count-objects';
 import { dragMatchTemplate } from './drag-match';
+import { fillBlankTemplate } from './fill-blank';
 import { listenAndPickTemplate } from './listen-and-pick';
 import { multiChoiceTemplate } from './multi-choice';
 import { sequenceTemplate } from './sequence';
@@ -17,6 +18,7 @@ export const ACTIVITY_TEMPLATES: Record<ActivityType, RegisteredTemplate> = {
   sequence: sequenceTemplate,
   'multi-choice': multiChoiceTemplate,
   'sort-groups': sortGroupsTemplate,
+  'fill-blank': fillBlankTemplate,
 };
 
 export function getTemplate(type: string): RegisteredTemplate | undefined {

@@ -83,7 +83,9 @@
     "sequenceHelp": "Chạm vào các hình theo thứ tự.",
     "slot": "Vị trí {{number}}",
     "emptySlot": "Trống",
-    "takeBack": "Lấy lại {{item}}"
+    "takeBack": "Lấy lại {{item}}",
+    "emptyBlank": "Chỗ trống",
+    "delete": "Xóa"
   },
   "completion": {
     "title": "Con làm được rồi!",

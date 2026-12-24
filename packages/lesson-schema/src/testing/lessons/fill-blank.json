@@ -1,0 +1,440 @@
+{
+  "good": [
+    {
+      "name": "two words",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Put the words in the right place.",
+          "vi": "Đặt từ vào đúng chỗ."
+        },
+        "input": "words",
+        "text": {
+          "en": "The {b1} can fly. The {b2} can swim.",
+          "vi": "{b1} biết bay. {b2} biết bơi."
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "bird",
+              "vi": "Chim"
+            }
+          },
+          {
+            "id": "b2",
+            "answer": {
+              "en": "fish",
+              "vi": "Cá"
+            }
+          }
+        ],
+        "extra": [
+          {
+            "en": "lamp",
+            "vi": "Đèn"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a letter with a picture",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which letter is missing?",
+          "vi": "Còn thiếu chữ nào?"
+        },
+        "input": "letters",
+        "image": "apple.webp",
+        "text": {
+          "en": "appl{b1}",
+          "vi": "quả t{b1}o"
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "e",
+              "vi": "á"
+            }
+          }
+        ],
+        "extra": [
+          {
+            "en": "a",
+            "vi": "à"
+          },
+          {
+            "en": "o",
+            "vi": "ạ"
+          },
+          {
+            "en": "i",
+            "vi": "a"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "two equal letters",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which letter is missing?",
+          "vi": "Còn thiếu chữ nào?"
+        },
+        "input": "letters",
+        "text": "b{b1}n{b2}na",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "a"
+          },
+          {
+            "id": "b2",
+            "answer": "a"
+          }
+        ],
+        "extra": ["o", "e"],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a number at the end",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which number is missing?",
+          "vi": "Còn thiếu số nào?"
+        },
+        "input": "number",
+        "text": "28 − 5 = {b1}",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "23"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a number in the middle",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which number is missing?",
+          "vi": "Còn thiếu số nào?"
+        },
+        "input": "number",
+        "text": "700 + {b1} = 1000",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "300"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "three words and six tiles",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Put the words in the right place.",
+          "vi": "Đặt từ vào đúng chỗ."
+        },
+        "input": "words",
+        "text": {
+          "en": "I {b1} a {b2} and a {b3}.",
+          "vi": "Con {b1} ăn {b2} và {b3}."
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "see",
+              "vi": "mèo"
+            }
+          },
+          {
+            "id": "b2",
+            "answer": {
+              "en": "cat",
+              "vi": "cá"
+            }
+          },
+          {
+            "id": "b3",
+            "answer": {
+              "en": "dog",
+              "vi": "cơm"
+            }
+          }
+        ],
+        "extra": [
+          {
+            "en": "sun",
+            "vi": "bàn"
+          },
+          {
+            "en": "hat",
+            "vi": "đèn"
+          },
+          {
+            "en": "bus",
+            "vi": "ghế"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "name": "a blank that is not in the text",
+      "path": "text.vi",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Put the words in the right place.",
+          "vi": "Đặt từ vào đúng chỗ."
+        },
+        "input": "words",
+        "text": {
+          "en": "The {b1} can fly.",
+          "vi": "Chim biết bay."
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "bird",
+              "vi": "Chim"
+            }
+          }
+        ],
+        "extra": [
+          {
+            "en": "lamp",
+            "vi": "Đèn"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a blank nobody knows",
+      "path": "text.en",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Put the words in the right place.",
+          "vi": "Đặt từ vào đúng chỗ."
+        },
+        "input": "words",
+        "text": {
+          "en": "The {b1} can {b7}.",
+          "vi": "{b1} biết bay."
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "bird",
+              "vi": "Chim"
+            }
+          }
+        ],
+        "extra": [
+          {
+            "en": "lamp",
+            "vi": "Đèn"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "only one tile",
+      "path": "extra",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Put the words in the right place.",
+          "vi": "Đặt từ vào đúng chỗ."
+        },
+        "input": "words",
+        "text": {
+          "en": "The {b1} can fly.",
+          "vi": "{b1} biết bay."
+        },
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": {
+              "en": "bird",
+              "vi": "Chim"
+            }
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "two letters on one tile",
+      "path": "extra.0",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which letter is missing?",
+          "vi": "Còn thiếu chữ nào?"
+        },
+        "input": "letters",
+        "text": "m{b1}o",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "è"
+          }
+        ],
+        "extra": ["ch"],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    },
+    {
+      "name": "a number that is too large",
+      "path": "blanks.0.answer",
+      "activity": {
+        "id": "a1",
+        "type": "fill-blank",
+        "prompt": {
+          "en": "Which number is missing?",
+          "vi": "Còn thiếu số nào?"
+        },
+        "input": "number",
+        "text": "{b1}",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "1000"
+          }
+        ],
+        "feedback": {
+          "correct": {
+            "en": "Great job!",
+            "vi": "Giỏi lắm!"
+          },
+          "retry": {
+            "en": "Try again",
+            "vi": "Thử lại nhé"
+          }
+        }
+      }
+    }
+  ]
+}
