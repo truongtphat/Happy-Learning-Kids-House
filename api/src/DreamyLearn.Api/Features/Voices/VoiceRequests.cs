@@ -1,4 +1,5 @@
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Voices;
 
@@ -30,16 +31,13 @@ public static class VoiceRequestValidator
     private const int MaxSampleUrlLength = 500;
     private const string HttpsScheme = "https";
 
-    private static readonly string[] _supportedLocales = ["en", "vi"];
-
     public static IReadOnlyList<string> Validate(VoiceRequest request, Func<Uri, bool> isAllowedSampleHost) =>
         IsValid(request, isAllowedSampleHost) ? [] : [InvalidVoice];
 
     public static bool IsValid(VoiceRequest request, Func<Uri, bool> isAllowedSampleHost)
     {
         if (!IsLength(request.Name, 1, MaxNameLength)
-            || request.Locale is null
-            || !_supportedLocales.Contains(request.Locale)
+            || !SupportedLanguages.Contains(request.Locale)
             || !TryParseKind(request.Kind, out var kind))
         {
             return false;

@@ -65,17 +65,4 @@ public static class LessonResponseMapper
         version.ReviewNote,
         version.PublishedAt,
         JsonSerializer.Deserialize<JsonElement>(version.ContentJson, _jsonOptions));
-
-    public static LocalizedTextResponse ParseTitle(string titleJson, Guid lessonId)
-    {
-        try
-        {
-            return JsonSerializer.Deserialize<LocalizedTextResponse>(titleJson, _jsonOptions)
-                ?? throw new InvalidOperationException($"A title or name for lesson {lessonId} is empty.");
-        }
-        catch (JsonException exception)
-        {
-            throw new InvalidOperationException($"A title or name for lesson {lessonId} is not valid JSON.", exception);
-        }
-    }
 }

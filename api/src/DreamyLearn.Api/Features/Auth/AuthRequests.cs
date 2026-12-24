@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Auth;
 
@@ -40,7 +41,7 @@ public static class AuthRequestValidator
             errors.Add(WeakPassword);
         }
 
-        if (request.UiLocale is not ("en" or "vi"))
+        if (!SupportedLanguages.Contains(request.UiLocale))
         {
             errors.Add(InvalidLocale);
         }

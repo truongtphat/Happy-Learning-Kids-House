@@ -1,5 +1,5 @@
-using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Languages;
 
 namespace DreamyLearn.Api.Features.Catalog;
 
@@ -42,7 +42,7 @@ public static class CatalogMapper
             .Select(lesson => new CatalogLessonResponse(
                 lesson.Slug,
                 lesson.CurrentPublishedVersion!.Value,
-                ParseLocalizedText(lesson.TitleJson, lesson.Id)))
+                LocalizedTextJson.Parse(lesson.TitleJson, $"lesson {lesson.Id}")))
             .ToList();
 
         if (lessons.Count == 0)
@@ -52,23 +52,8 @@ public static class CatalogMapper
 
         return new CatalogLevelResponse(
             level.Id.ToString("N"),
-            ParseLocalizedText(level.TitleJson, level.Id),
+            LocalizedTextJson.Parse(level.TitleJson, $"level {level.Id}"),
             lessons,
             level.ContentLanguage);
     }
-
-    private static LocalizedTextResponse ParseLocalizedText(string json, Guid entityId)
-    {
-        try
-        {
-            var text = JsonSerializer.Deserialize<LocalizedTextResponse>(json, _jsonOptions);
-            return text ?? throw new InvalidOperationException($"Title of entity {entityId} is empty.");
-        }
-        catch (JsonException exception)
-        {
-            throw new InvalidOperationException($"Title of entity {entityId} is not valid JSON.", exception);
-        }
-    }
-
-    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
 }

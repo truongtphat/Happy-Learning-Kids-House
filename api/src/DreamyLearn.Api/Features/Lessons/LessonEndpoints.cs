@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Curriculum;
 using DreamyLearn.Api.Features.Hardening;
+using DreamyLearn.Api.Features.Languages;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -106,14 +107,14 @@ public static class LessonEndpoints
                 lesson.Id,
                 lesson.Slug,
                 lesson.LevelId,
-                LessonResponseMapper.ParseTitle(lesson.TitleJson, lesson.Id),
+                LocalizedTextJson.Parse(lesson.TitleJson, $"lesson {lesson.Id}"),
                 lesson.CurrentPublishedVersion,
                 lesson.Latest?.Version,
                 lesson.Latest is null ? null : LessonVersionStatusNames.ToWireName(lesson.Latest.Status),
                 lesson.Latest?.AuthorId,
                 lesson.IslandSlug,
-                LessonResponseMapper.ParseTitle(lesson.IslandNameJson, lesson.Id),
-                LessonResponseMapper.ParseTitle(lesson.LevelTitleJson, lesson.Id),
+                LocalizedTextJson.Parse(lesson.IslandNameJson, $"lesson {lesson.Id}"),
+                LocalizedTextJson.Parse(lesson.LevelTitleJson, $"lesson {lesson.Id}"),
                 lesson.IslandSort,
                 lesson.LevelSort,
                 lesson.LessonSort))
@@ -146,7 +147,7 @@ public static class LessonEndpoints
             lesson.Id,
             lesson.Slug,
             lesson.LevelId,
-            LessonResponseMapper.ParseTitle(lesson.TitleJson, lesson.Id),
+            LocalizedTextJson.Parse(lesson.TitleJson, $"lesson {lesson.Id}"),
             lesson.CurrentPublishedVersion,
             versions.Select(LessonResponseMapper.ToSummary).ToList()));
     }
