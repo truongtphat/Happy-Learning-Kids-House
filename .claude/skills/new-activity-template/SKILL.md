@@ -1,6 +1,6 @@
 ---
 name: new-activity-template
-description: Add a new lesson activity type (schema, player view, template registration, tests). Use only when the existing five templates cannot express a lesson; also when changing how an activity template is built.
+description: Add a new lesson activity type (schema, player view, template registration, tests). Use only when the existing nine templates cannot express a lesson; also when changing how an activity template is built.
 ---
 
 # New activity template

@@ -2,7 +2,7 @@
 category: delivery
 title: "M7 pilot plan, observation guide and parent feedback form"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 01-product/mvp-scope-and-roadmap.md
   - 08-delivery/roadmap-tasks.md
@@ -45,7 +45,8 @@ Note facts, not opinions. One line per event, with a timestamp.
 |---|---|
 | First screen | Does the child know what to tap without help? Do they tap Nunu or the island? |
 | Navigation | Can they get from map to island to lesson and back? Do they get lost? |
-| Activities | Which of the five templates cause hesitation, mis-taps, or repeated failures? |
+| Activities | Which of the nine formats does a child understand alone, and which cause hesitation, mis-taps or repeated failures? |
+| Typed answers | Can the child find the letters and marks on the keyboard? Does a right answer ever count as wrong? Write it down word for word. |
 | Scenes | Does the child look at the question or at the scenery? Do they wait for the celebration to end, or tap Next? |
 | Language lessons | Does the child understand the question? It is in the language being taught, without a translation. Do the pictures help, or does an adult explain it? |
 | Audio | Do they tap to hear it? Missing or unclear voice? |

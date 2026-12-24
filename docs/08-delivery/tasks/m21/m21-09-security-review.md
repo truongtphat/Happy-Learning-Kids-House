@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M21-09 Security review"
-status: todo
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m21-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -30,3 +30,10 @@ Close M21 without an open finding above low.
 6. A new row in the security log.
 
 ## Report
+Done 2026-12-25. No open finding ([security log](../../../05-policies/security.md)).
+1. Own words: `own-words.spec.ts` searches storage, requests, console and address. A typed answer with right or wrong was looked at the same way in a browser: the stored and sent event has only `correct` and `attempt`.
+2. A lesson with `<img onerror>` and `<b>` as answers shows them as text; no script runs. No place in either app inserts HTML.
+3. Lessons with 50,000 `{`, a text of 80,000 characters and answers of only signs open in the usual time. What a child types is limited to 40 letters, own words to 120.
+4. The list of formats is built into the API; no address or setting changes it.
+5. No new field, event or table; the privacy notice stays right.
+6. Scanners 4 of 4 clean, no new dependency.

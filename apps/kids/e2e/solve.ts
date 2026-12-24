@@ -4,6 +4,7 @@ import type {
   Activity,
   ActivityOf,
   ActivityType,
+  Catalog,
   Choice,
   ItemLabel,
   LessonPack,
@@ -27,6 +28,14 @@ export function readSeedLesson(lessonId: string): LessonPack {
     'utf8',
   );
   return JSON.parse(json) as LessonPack;
+}
+
+/** The version in the catalog, which is part of the address of the lesson's files. */
+export function readLessonVersion(lessonId: string): number {
+  const file = new URL('../../../content/catalog.json', import.meta.url);
+  const { islands } = JSON.parse(readFileSync(file, 'utf8')) as Catalog;
+  const lessons = islands.flatMap(({ levels }) => levels.flatMap((level) => level.lessons));
+  return lessons.find((lesson) => lesson.lessonId === lessonId)!.version;
 }
 
 /** A language lesson is all in the language it teaches; any other follows the child. */

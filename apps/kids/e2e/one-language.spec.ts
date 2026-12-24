@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 import { openForChild } from './open-child';
-import { readSeedLesson, solveActivity, textIn } from './solve';
+import { readLessonVersion, readSeedLesson, solveActivity, textIn } from './solve';
 
 const CASES = [
   { child: 'vi', lessonId: 'lang-letters-01', taught: 'en', path: undefined },
@@ -44,6 +44,7 @@ for (const { child, lessonId, taught, path } of CASES) {
 
 /** The island downloads its next lesson ahead: the lesson and every picture in it. */
 async function isDownloaded(page: Page, lessonId: string): Promise<boolean> {
+  const version = readLessonVersion(lessonId);
   const pictures = JSON.stringify(readSeedLesson(lessonId)).match(/[\w-]+\.webp/g) ?? [];
   return page.evaluate(
     async (paths) => {
@@ -51,6 +52,6 @@ async function isDownloaded(page: Page, lessonId: string): Promise<boolean> {
       const found = await Promise.all(paths.map((path) => cache.match(path)));
       return found.every(Boolean);
     },
-    ['lesson.json', ...pictures].map((file) => `/packs/${lessonId}/v1/${file}`),
+    ['lesson.json', ...pictures].map((file) => `/packs/${lessonId}/v${version}/${file}`),
   );
 }

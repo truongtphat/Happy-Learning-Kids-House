@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M21-10 Milestone review"
-status: todo
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m21-plan.md
   - 08-delivery/roadmap-tasks.md
