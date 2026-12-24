@@ -1,9 +1,7 @@
 import type { components } from '@dreamylearn/api-client';
 
 import { getApiClient } from '../../shared/api/api-client';
-import { describeApiError } from '../../shared/api/error-codes';
-import { readProblemCodes } from '../../shared/api/problem';
-import { withSession } from '../session/session';
+import { staffCall, type StaffResult } from '../session/staff-call';
 import type { MediaKind } from './upload-rules';
 
 export type MediaAsset = components['schemas']['MediaAssetResponse'];
@@ -21,18 +19,10 @@ export interface MediaUpload {
   locale?: string;
 }
 
-export type MediaApiResult<T> = { ok: true; data: T } | { ok: false; errorKey: string };
-
-type ApiCall<T> = { data?: T; error?: unknown; response: Response };
-
-async function settle<T>(call: () => Promise<ApiCall<T>>): Promise<MediaApiResult<T>> {
-  const { data, error, response } = await withSession(call);
-  if (data !== undefined) return { ok: true, data };
-  return { ok: false, errorKey: describeApiError(response.status, readProblemCodes(error)) };
-}
+export type MediaApiResult<T> = StaffResult<T>;
 
 export function listMedia(filters: MediaFilters): Promise<MediaApiResult<MediaAsset[]>> {
-  return settle(() =>
+  return staffCall(() =>
     getApiClient().GET('/staff/media', {
       params: { query: { Kind: filters.kind, Locale: filters.locale } },
     }),
@@ -41,7 +31,7 @@ export function listMedia(filters: MediaFilters): Promise<MediaApiResult<MediaAs
 
 // Files need the access token, so an <img> or <audio> cannot load them by address.
 export function getMediaFile(mediaId: string): Promise<MediaApiResult<Blob>> {
-  return settle<Blob>(async () => {
+  return staffCall<Blob>(async () => {
     const result = await getApiClient().GET('/staff/media/{mediaId}/content', {
       params: { path: { mediaId } },
       parseAs: 'blob',
@@ -61,5 +51,5 @@ export function uploadMedia(upload: MediaUpload): Promise<MediaApiResult<MediaAs
   body.append('name', upload.name);
   if (upload.locale) body.append('locale', upload.locale);
   body.append('file', upload.file);
-  return settle(() => getApiClient().POST('/staff/media', { body: body as never }));
+  return staffCall(() => getApiClient().POST('/staff/media', { body: body as never }));
 }

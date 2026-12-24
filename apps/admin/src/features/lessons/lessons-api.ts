@@ -2,9 +2,7 @@ import type { components } from '@dreamylearn/api-client';
 import type { LocalizedText } from '@dreamylearn/language';
 
 import { getApiClient } from '../../shared/api/api-client';
-import { describeApiError } from '../../shared/api/error-codes';
-import { readProblemCodes } from '../../shared/api/problem';
-import { withSession } from '../session/session';
+import { staffCall, type StaffResult } from '../session/staff-call';
 import type { LessonStatus } from './lesson-actions';
 
 export type LessonListItem = components['schemas']['LessonListItemResponse'];
@@ -15,9 +13,7 @@ export type LessonVersionSummary = components['schemas']['LessonVersionSummaryRe
 export type LessonVersion = components['schemas']['LessonVersionResponse'];
 export type LessonTransitionTarget = 'draft' | 'in_review' | 'published' | 'archived';
 
-export type ApiResult<T> = { ok: true; data: T } | { ok: false; errorKey: string };
-
-type ApiCall<T> = { data?: T; error?: unknown; response: Response };
+export type ApiResult<T> = StaffResult<T>;
 
 // Error codes the lesson endpoints return; anything else falls back to the shared mapping.
 const LESSON_ERROR_KEYS: Record<string, string> = {
@@ -33,17 +29,7 @@ const LESSON_ERROR_KEYS: Record<string, string> = {
   invalid_title: 'lessons.errors.invalidTitle',
 };
 
-function errorKeyFor(status: number, error: unknown): string {
-  const codes = readProblemCodes(error) ?? [];
-  const lessonKey = codes.map((code) => LESSON_ERROR_KEYS[code]).find(Boolean);
-  return lessonKey ?? describeApiError(status, codes);
-}
-
-async function settle<T>(call: () => Promise<ApiCall<T>>): Promise<ApiResult<T>> {
-  const { data, error, response } = await withSession(call);
-  if (data !== undefined) return { ok: true, data };
-  return { ok: false, errorKey: errorKeyFor(response.status, error) };
-}
+const settle = <T>(call: Parameters<typeof staffCall<T>>[0]) => staffCall(call, LESSON_ERROR_KEYS);
 
 export function listLessons(): Promise<ApiResult<LessonList>> {
   return settle(() => getApiClient().GET('/staff/lessons'));
