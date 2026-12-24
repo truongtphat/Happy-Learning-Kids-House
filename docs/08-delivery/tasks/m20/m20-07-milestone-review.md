@@ -22,7 +22,7 @@ owns: []
 Close M20.
 
 ## Steps
-1. **Full end-to-end run and demos** ([rule](../../execution-model.md#end-to-end-run-and-demos-for-the-user)): a Vietnamese child in an English lesson with help; an English child in a Tiếng Việt lesson; a new lesson from the form to the map. Then stop for the user's review.
+1. **Full end-to-end run and demos** ([rule](../../execution-model.md#end-to-end-run-and-demos-for-the-user)): a Vietnamese child in an English lesson; an English child in a Tiếng Việt lesson; a new lesson from the form to the map. Then stop for the user's review.
 2. README: Highlights and a recording of a language lesson.
 3. Skills and project-rules check: `author-lesson`, `api-feature`, `new-activity-template`.
 4. [Technical documents](../../execution-model.md#technical-documents-at-every-milestone-end): playing a lesson, publishing, data model, database findings.
