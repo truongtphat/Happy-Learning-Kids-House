@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "islands": [
+    {
+      "id": "language",
+      "status": "live",
+      "levels": [
+        {
+          "id": "0193f3a0000070008000000000000001",
+          "title": { "en": "Level one", "vi": "Cấp một" },
+          "lessons": [
+            {
+              "lessonId": "own-scene",
+              "version": 1,
+              "title": { "en": "Words", "vi": "Từ" },
+              "scene": { "sceneId": "farm", "version": 2 }
+            },
+            { "lessonId": "island-scene", "version": 1, "title": { "en": "Words", "vi": "Từ" } }
+          ]
+        }
+      ],
+      "scene": { "sceneId": "forest", "version": 5 }
+    },
+    { "id": "math", "status": "coming_soon", "levels": [] }
+  ]
+}

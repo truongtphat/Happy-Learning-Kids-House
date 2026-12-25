@@ -32,7 +32,9 @@ export function SceneLessonFrame({
     <main className="flex h-[calc(var(--visible-height,100dvh)-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col bg-paper">
       {banner}
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-        {scene ? <SceneBackdrop src={pictureUrl(scene.background)} /> : null}
+        {scene?.background ? (
+          <SceneBackdrop key={scene.background} src={pictureUrl(scene.background)} />
+        ) : null}
         <div
           data-lesson-top
           className="relative flex items-center gap-2 px-3 pb-2 pt-4 md:gap-4 md:px-5 short:pb-1.5 short:pt-2"
@@ -40,7 +42,13 @@ export function SceneLessonFrame({
           {topBar}
         </div>
         <div ref={playArea} data-play-area className="scene-play-area relative min-h-0 flex-1">
-          {scene && celebrating ? <SceneCheer cheer={scene.cheer} pictureUrl={pictureUrl} /> : null}
+          {scene && celebrating ? (
+            <SceneCheer
+              cheer={scene.cheer}
+              pictureUrl={pictureUrl}
+              movingFriends={scene.friends.filter(({ move }) => move !== 'none').length}
+            />
+          ) : null}
           {scene ? (
             <SceneFriends
               friends={scene.friends}
@@ -70,6 +78,7 @@ export function SceneLessonFrame({
             className="scene-card grid grid-rows-[auto_minmax(0,1fr)]"
           >
             <div
+              data-card-face
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-(--card-height,100%) rounded-[30px] bg-card shadow-[0_6px_20px_rgb(47_52_55/0.14)]"
             />

@@ -5,6 +5,7 @@ export {
   type ActivityOf,
   type ActivityType,
 } from './activities';
+export { THINKING_POSES, type ThinkingPose } from './activities/base';
 export { type Choice, choiceSchema } from './activities/choice';
 export type { ChoiceAnswer } from './activities/choice-answer';
 export {
@@ -147,6 +148,8 @@ export {
   type Outfit,
   SCARF_COLORS,
   type Scene,
+  type SceneDraft,
+  sceneDraftSchema,
   type SceneFriend,
   sceneImages,
   type ScenePlace,
@@ -163,6 +166,7 @@ export {
   validateLessonPack,
   validateManifest,
   validateScene,
+  validateSceneDraft,
   type ValidationResult,
 } from './validate';
 export { type Voice, voiceSchema } from './voice';

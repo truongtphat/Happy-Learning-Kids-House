@@ -3,7 +3,7 @@ using System.Text;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
-// The name of a lesson in addresses, files and children's progress. It is made once and never changes.
+// The name of a lesson in addresses, files and children's progress; scenes get theirs the same way. It is made once and never changes.
 public static class LessonSlugMaker
 {
     public const int MaxLength = 60;
@@ -13,7 +13,7 @@ public static class LessonSlugMaker
     // Same list as packages/lesson-schema/src/reserved-ids.ts: these names belong to the packs/ folder itself.
     private static readonly string[] _reserved = ["scenes", "art-corner", "catalog"];
 
-    public static string BaseFrom(string englishTitle)
+    public static string BaseFrom(string englishTitle, string fallback = Fallback, int maxLength = MaxLength)
     {
         var slug = new StringBuilder();
         foreach (var letter in englishTitle.Normalize(NormalizationForm.FormD).ToLowerInvariant())
@@ -32,10 +32,10 @@ public static class LessonSlugMaker
             }
         }
 
-        return slug.Length == 0 ? Fallback : Shorten(slug.ToString(), MaxLength);
+        return slug.Length == 0 ? fallback : Shorten(slug.ToString(), maxLength);
     }
 
-    public static string FirstFree(string baseSlug, IReadOnlySet<string> taken)
+    public static string FirstFree(string baseSlug, IReadOnlySet<string> taken, int maxLength = MaxLength)
     {
         if (!_reserved.Contains(baseSlug) && !taken.Contains(baseSlug))
         {
@@ -45,7 +45,7 @@ public static class LessonSlugMaker
         for (var number = 2; ; number++)
         {
             var ending = $"-{number}";
-            var candidate = Shorten(baseSlug, MaxLength - ending.Length) + ending;
+            var candidate = Shorten(baseSlug, maxLength - ending.Length) + ending;
             if (!taken.Contains(candidate))
             {
                 return candidate;

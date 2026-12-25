@@ -398,7 +398,7 @@ Approved 2026-12-23, **on hold until the user says to start** ([plan](m12-plan.m
 | M15-11 | Studio: checks and publishing | 7 | M15-09 | M | [card](tasks/m15/m15-11-checks-publish.md) |
 | M15-TB | Gate: from an empty scene to the child's lesson | 8 | M15-TA, M15-04, M15-10, M15-11 | M | [card](tasks/m15/m15-tb-studio-tests.md) |
 | M15-12 | Templates with the final art | 9 | M15-01, M15-TB | M | [card](tasks/m15/m15-12-templates.md) |
-| M15-13 | Security review | 10 | M15-12 | M | [card](tasks/m15/m15-13-security-review.md) |
+| M15-13 | Security review | 10 | M15-TB | M | [card](tasks/m15/m15-13-security-review.md) |
 | M15-14 | Milestone review | 11 | M15-13 | M | [card](tasks/m15/m15-14-milestone-review.md) |
 
 ## M16: AI access (MCP)

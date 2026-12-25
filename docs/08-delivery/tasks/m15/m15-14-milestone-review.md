@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-14 Milestone review"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -32,3 +32,9 @@ Close M15.
 8. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+2026-12-25, merged on the user's [standing approval](../../../06-decisions/decision-log.md).
+- **Step 1 is open:** the user makes a scene alone after the merge; what they miss becomes a fix.
+- README with a clip of the editor; [guide](../../../03-content/making-scenes.md) written; `brand-art` points to the Studio.
+- End-to-end runs: [M15-TB](m15-tb-studio-tests.md). Demo: `SLOW_MO=200 pnpm --filter admin e2e:stack scenes.spec`.
+- The M16 plan was compared with the code and still fits.
+- The four new themes wait for their pictures ([M15-12](m15-12-templates.md)).

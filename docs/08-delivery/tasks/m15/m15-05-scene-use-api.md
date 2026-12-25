@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-05 API: where scenes are used, catalog and import"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -52,3 +52,11 @@ An island or a lesson points to a scene, and children get it with the next catal
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+Done 2026-12-25. 677 API tests and 306 schema tests pass.
+- `usedBy` (`kind`, `id`, `name`) is in the list and in a single scene. M15-10 finds the scene of a lesson there; the lesson endpoints are unchanged. Islands come with `sceneId`.
+- Choosing answers `{ sceneId }`. A request without the field is refused, so a mistake never clears a choice.
+- Archived, unpublished and unknown scenes all answer 400 `scene_not_published`; `scene_in_use` is 409.
+- Two people at once: a scene is never archived while it is being chosen, and the catalog holds both changes (also for lessons, where the later file could miss the earlier change before).
+- Imported pictures are renamed (`scene-forest-background.webp`), because every scene has a `background.webp` and the media library is one folder.
+- Beside the card: `CatalogReader.cs`, because `/catalog` and the published file had the same query twice; the shared example `packages/lesson-schema/src/testing/catalogs/from-the-api.json`, which the API must write and `validateCatalog` must accept.
+- An existing database needs the migration `AddSceneUse`; run the import again to bring in the two scenes.

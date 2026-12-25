@@ -1,6 +1,5 @@
 using DreamyLearn.Api.Data;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Catalog;
 
@@ -13,14 +12,10 @@ public static class CatalogEndpoints
                 HttpContext httpContext,
                 CancellationToken cancellationToken) =>
             {
-                var islands = await db.Islands
-                    .AsNoTracking()
-                    .Include(island => island.Levels)
-                    .ThenInclude(level => level.Lessons)
-                    .ToListAsync(cancellationToken);
+                var catalog = await CatalogReader.ReadAsync(db, cancellationToken);
 
                 httpContext.Response.Headers.CacheControl = "public, max-age=300";
-                return TypedResults.Ok(CatalogMapper.ToResponse(islands));
+                return TypedResults.Ok(catalog);
             })
             .WithName("GetCatalog")
             .WithTags("Catalog")

@@ -35,6 +35,14 @@ describe('poseFor', () => {
     expect(poseFor(thinking, () => false)).toBe('think');
   });
 
+  it('prefers the pose chosen for the activity, if it has a picture', () => {
+    const thinking = moment({ activityType: 'count-objects', thinkingPose: 'point' });
+    expect(poseFor(thinking, everyPicture)).toBe('point');
+    expect(poseFor(thinking, missing('point'))).toBe('count');
+    expect(poseFor({ ...thinking, result: 'correct' }, everyPicture)).toBe('clap');
+    expect(posesAhead({ type: 'count-objects', thinkingPose: 'point' }, 0)).toContain('point');
+  });
+
   it('shows four different poses for four right answers', () => {
     const poses = [0, 1, 2, 3, 4].map((rightCount) =>
       poseFor(moment({ result: 'correct', rightCount }), everyPicture),
@@ -67,7 +75,7 @@ describe('poseFor', () => {
 
 describe('posesAhead', () => {
   it('lists each pose this activity can show once', () => {
-    const poses = posesAhead('count-objects', 1);
+    const poses = posesAhead({ type: 'count-objects' }, 1);
     expect(new Set(poses).size).toBe(poses.length);
     expect(poses).toContain(poseFor(moment({ activityType: 'count-objects' })));
     expect(poses).toContain(poseFor(moment({ result: 'correct', rightCount: 1 })));

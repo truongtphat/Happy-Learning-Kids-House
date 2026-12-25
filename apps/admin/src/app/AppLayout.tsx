@@ -18,6 +18,13 @@ const NAV_ITEMS = [
     end: false,
     adminsOnly: true,
   },
+  {
+    to: '/scenes',
+    labelKey: 'nav.scenes',
+    icon: <ToolIcon name="scene" />,
+    end: false,
+    adminsOnly: true,
+  },
 ];
 
 const MENU_ENTRY_CLASSES =

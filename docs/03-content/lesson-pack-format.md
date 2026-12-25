@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -79,7 +79,7 @@ New content means new data, not new code. Add a template only when a lesson trul
 The content tests enforce both for our lessons; the Studio only advises, and never blocks a review.
 
 ## Template fields (schema v1)
-Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
+Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try), optional `thinkingPose` (what Nunu does while the child thinks: `think`, `listen`, `look`, `count`, `carry`, `arrange`, `point`; left out, or without a picture yet, Nunu does what fits the activity) and `feedback.correct` / `feedback.retry`.
 
 An **item** (a choice, a drag item or target, a sequence item, the counted object) has a `label` (plain text for target content such as "B", or `{en, vi}`), plus an optional `image` (a file in the pack) or `symbol` (one emoji, or a group to count such as `🍎🍎`; a space starts a new line: `🐟 🐟🐟🐟`; for seed content without art). The label is the accessible name; `hideLabel: true` shows only the picture.
 
@@ -109,10 +109,12 @@ A scene is the calm picture around a lesson: data, never code. It lives in `pack
 |---|---|
 | `sceneId`, `name` | Lowercase letters, digits, hyphens, up to 40; name `{ en, vi }` |
 | `background` | One flat `.webp` file, as all pictures here |
-| `outfit` | Nunu's `head` item, `scarf` and `backpack` color, from fixed lists |
+| `outfit` | Nunu's `head` item (`none`, `leaf-crown`, `diving-mask`, `astronaut-visor`, `flower-wreath`, `straw-hat`, `explorer-hat`, `glasses`, `party-hat`), `scarf` and `backpack` color, from fixed lists |
 | `friends` | Up to 6: `image`, `place`, optional `phonePlace` (left out: hidden on phones), `turn`, `flip`, `move` |
-| `cheer` | After a right answer: `kind`, and optionally `crossing`, a picture that crosses the screen |
+| `cheer` | After a right answer: `kind` (`none`, `petals`, `bubbles`, `stars`, `leaves`), and optionally `crossing`, a picture that crosses the screen |
 
 A place is `{ x, bottom, width }` in percent of the play area between the top and bottom bars. `bottom` is measured from the ground, so feet stay on it on every screen.
+
+**A value the app does not know:** an app that was not updated treats the whole scene as missing and shows the lesson on its plain screen. The lesson itself is not affected.
 
 `scenes`, `art-corner` and `catalog` cannot be lesson or scene ids, because they are names in the `packs/` folder.

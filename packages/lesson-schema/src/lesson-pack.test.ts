@@ -105,6 +105,18 @@ describe('validateLessonPack', () => {
     expect(result.errors.some((error) => error.includes('targetCaption'))).toBe(true);
   });
 
+  it('accepts a known pose for Nunu only', () => {
+    const withPose = (thinkingPose: unknown) =>
+      validateLessonPack({
+        ...buildLessonPack(),
+        activities: [{ ...SAMPLE_ACTIVITIES['tap-choice'], thinkingPose }],
+      });
+    const result = withPose('count');
+    expect(result.ok && result.value.activities[0]?.thinkingPose).toBe('count');
+    expect(withPose(undefined).ok).toBe(true);
+    expect(withPose('sleep').ok).toBe(false);
+  });
+
   it('accepts a hint', () => {
     const activity = { ...SAMPLE_ACTIVITIES['tap-choice'], hint: { en: 'Look at the shape' } };
     expect(validateLessonPack(buildLessonPack({ activities: [activity] })).ok).toBe(true);

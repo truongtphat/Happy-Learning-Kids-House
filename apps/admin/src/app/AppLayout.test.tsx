@@ -39,10 +39,11 @@ describe('AppLayout', () => {
     expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Lessons');
   });
 
-  it('offers the Art corner to admins only', () => {
+  it('offers scenes and the Art corner to admins only', () => {
     vi.mocked(useSession).mockReturnValue({ status: 'signedIn', role: 'admin' });
     renderAt('/art-corner');
     expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Art corner');
+    expect(screen.getByRole('link', { name: 'Scenes' })).toHaveAttribute('href', '/scenes');
   });
 
   it('shows the role and switches the language', async () => {

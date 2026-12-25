@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-02 API: scenes, drafts and versions"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -60,3 +60,10 @@ public sealed record SceneListItem(Guid Id, string Slug, LocalizedTextResponse N
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+Done 2026-12-25. 665 API tests and 305 schema tests pass.
+- **Moved to M15-05**, which adds the first link to a scene: `usedBy`, `scene_in_use` and writing the catalog after publishing.
+- `sceneDraftSchema` in `packages/lesson-schema` describes what is edited: no id, no name, background optional. 36 shared examples in `src/testing/scenes/` say for each scene whether it can be published, only saved, or is refused.
+- The version row is written before the files and committed after them, in one transaction. So two people publishing at once never write into the same folder.
+- `POST …/publish` answers 400 with all problems at once, and `missingMedia` names the pictures that are not in the media library.
+- One more code: `name_too_long` (40 letters). A draft may still wait for a name; a new scene needs both.
+- Unknown fields are dropped when a draft is saved.

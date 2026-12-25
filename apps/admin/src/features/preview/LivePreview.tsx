@@ -1,6 +1,6 @@
 import { type Language, LANGUAGES } from '@dreamylearn/language';
 import { useLanguage } from '@dreamylearn/language/i18n';
-import { validateLessonPack } from '@dreamylearn/lesson-schema';
+import { type SceneDraft, validateLessonPack } from '@dreamylearn/lesson-schema';
 import { Button } from '@dreamylearn/ui';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,11 +17,19 @@ type LivePreviewProps = {
   content: unknown;
   /** Where the preview starts; the first activity when left out. */
   activityId?: string;
+  /** Shown behind the lesson, as children see it. */
+  scene?: SceneDraft;
   loadPictures: LoadPictures;
 };
 
 /** The kids app inside the editor: it plays the lesson and saves nothing. */
-export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: LivePreviewProps) {
+export function LivePreview({
+  kidsOrigin,
+  content,
+  activityId,
+  scene,
+  loadPictures,
+}: LivePreviewProps) {
   const { t } = useTranslation();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const lastGoodContent = useRef<string>(undefined);
@@ -55,10 +63,10 @@ export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: L
       if (validateLessonPack(JSON.parse(contentJson)).ok) lastGoodContent.current = contentJson;
       if (lastGoodContent.current === undefined) return;
       const lesson: unknown = JSON.parse(lastGoodContent.current);
-      const pictures = await loadPictures(lesson);
+      const pictures = await loadPictures([lesson, scene]);
       if (!active) return;
       frameRef.current?.contentWindow?.postMessage(
-        { type: PREVIEW_LESSON_MESSAGE, content: lesson, language, activityId, pictures },
+        { type: PREVIEW_LESSON_MESSAGE, content: lesson, scene, language, activityId, pictures },
         kidsOrigin,
       );
     }, PREVIEW_DELAY_MS);
@@ -66,7 +74,7 @@ export function LivePreview({ kidsOrigin, content, activityId, loadPictures }: L
       active = false;
       clearTimeout(timer);
     };
-  }, [readyCount, contentJson, language, activityId, round, kidsOrigin, loadPictures]);
+  }, [readyCount, contentJson, scene, language, activityId, round, kidsOrigin, loadPictures]);
 
   return (
     <section aria-labelledby="live-preview-heading" className="flex flex-col gap-3">

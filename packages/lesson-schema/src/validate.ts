@@ -4,7 +4,7 @@ import { type ArtCorner, artCornerSchema } from './art-corner';
 import { type Catalog, catalogSchema } from './catalog';
 import { type LessonPack, lessonPackSchema } from './lesson-pack';
 import { type PackManifest, packManifestSchema } from './pack-manifest';
-import { type Scene, sceneSchema } from './scene';
+import { type Scene, type SceneDraft, sceneDraftSchema, sceneSchema } from './scene';
 
 export type Validated<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
@@ -25,5 +25,7 @@ export const validateManifest = (data: unknown): Validated<PackManifest> =>
 export const validateCatalog = (data: unknown): Validated<Catalog> =>
   validateWith(catalogSchema, data);
 export const validateScene = (data: unknown): Validated<Scene> => validateWith(sceneSchema, data);
+export const validateSceneDraft = (data: unknown): Validated<SceneDraft> =>
+  validateWith(sceneDraftSchema, data);
 export const validateArtCorner = (data: unknown): Validated<ArtCorner> =>
   validateWith(artCornerSchema, data);

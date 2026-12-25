@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-09 Studio: pictures, movement, celebration, outfit"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -50,3 +50,9 @@ The rest of the editor: everything that is chosen instead of dragged.
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `i18n-check` skill.
 
 ## Report
+Done 2026-12-25. Tried in the browser with the real API: a drawing with white eyes uploaded, white around it removed and the eyes kept, placed, set to hop.
+- **The library opens in a window** instead of standing at the left, so the scene keeps its size.
+- A friend picture fits into 512 × 512; `encodeWithin` tries the three qualities.
+- A new friend takes a free place beside Nunu and is chosen at once.
+- `MediaPicture` cut pictures off at the bottom, in the media library too. Fixed.
+- **New texts to read:** `scenes.panel`, `scenes.colors` and three errors (`cannotPrepare`, `tooDetailed`, `wrongFile`).

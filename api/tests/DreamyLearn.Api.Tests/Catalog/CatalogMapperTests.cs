@@ -1,12 +1,16 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Tests.Languages;
 
 namespace DreamyLearn.Api.Tests.Catalog;
 
 public sealed class CatalogMapperTests
 {
     private const string EnglishViTitle = """{"en":"Words","vi":"Tu"}""";
+
+    private static readonly Dictionary<Guid, CatalogSceneResponse> _noScenes = [];
 
     [Fact]
     public void OrdersIslandsLevelsAndLessonsBySort()
@@ -22,7 +26,7 @@ public sealed class CatalogMapperTests
         laterIsland.Levels.Add(earlierLevel);
         earlierIsland.Levels.Add(CreateLevel(sort: 1, lessonSlug: "first-island"));
 
-        var response = CatalogMapper.ToResponse([laterIsland, earlierIsland]);
+        var response = CatalogMapper.ToResponse([laterIsland, earlierIsland], _noScenes);
 
         Assert.Equal(["earlier", "later"], response.Islands.Select(island => island.Id));
         Assert.Equal(
@@ -41,10 +45,36 @@ public sealed class CatalogMapperTests
         island.Levels.Add(english);
         island.Levels.Add(vietnamese);
 
-        var levels = CatalogMapper.ToResponse([island]).Islands[0].Levels;
+        var levels = CatalogMapper.ToResponse([island], _noScenes).Islands[0].Levels;
 
         Assert.Equal("vi", levels[1].ContentLanguage);
         Assert.DoesNotContain("contentLanguage", JsonSerializer.Serialize(levels[0], JsonSerializerOptions.Web), StringComparison.Ordinal);
+    }
+
+    // packages/lesson-schema/src/catalog-examples.test.ts proves that the apps accept the same file.
+    [Fact]
+    public void WritesTheScenesAsTheAppsReadThem()
+    {
+        const string title = """{"en":"Words","vi":"Từ"}""";
+        var forest = Guid.NewGuid();
+        var farm = Guid.NewGuid();
+        var level = CreateLevel(sort: 1, titleJson: """{"en":"Level one","vi":"Cấp một"}""");
+        level.Id = Guid.Parse("0193f3a0000070008000000000000001");
+        var lesson = CreateLesson("own-scene", sort: 1, version: 1, title);
+        lesson.SceneId = farm;
+        level.Lessons.Add(lesson);
+        level.Lessons.Add(CreateLesson("island-scene", sort: 2, version: 1, title));
+        var island = CreateIsland("language", sort: 1);
+        island.SceneId = forest;
+        island.Levels.Add(level);
+
+        var response = CatalogMapper.ToResponse(
+            [island, CreateIsland("math", sort: 2, IslandStatus.ComingSoon)],
+            new Dictionary<Guid, CatalogSceneResponse> { [forest] = new("forest", 5), [farm] = new("farm", 2) });
+
+        var expected = File.ReadAllText(Path.Combine(
+            RepositoryFolder.Root(), "packages", "lesson-schema", "src", "testing", "catalogs", "from-the-api.json"));
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected), JsonSerializer.SerializeToNode(response, JsonSerializerOptions.Web)));
     }
 
     [Fact]
@@ -56,7 +86,7 @@ public sealed class CatalogMapperTests
         level.Lessons.Add(CreateLesson("published", sort: 2, version: 3));
         island.Levels.Add(level);
 
-        var response = CatalogMapper.ToResponse([island]);
+        var response = CatalogMapper.ToResponse([island], _noScenes);
 
         var lesson = Assert.Single(response.Islands[0].Levels[0].Lessons);
         Assert.Equal("published", lesson.LessonId);
@@ -73,7 +103,7 @@ public sealed class CatalogMapperTests
         island.Levels.Add(emptyLevel);
         island.Levels.Add(publishedLevel);
 
-        var response = CatalogMapper.ToResponse([island]);
+        var response = CatalogMapper.ToResponse([island], _noScenes);
 
         var level = Assert.Single(response.Islands[0].Levels);
         Assert.Equal(publishedLevel.Id.ToString("N"), level.Id);
@@ -85,7 +115,7 @@ public sealed class CatalogMapperTests
         var island = CreateIsland("math", sort: 1, status: IslandStatus.ComingSoon);
         island.Levels.Add(CreateLevel(sort: 1, lessonSlug: "hidden"));
 
-        var response = CatalogMapper.ToResponse([island]);
+        var response = CatalogMapper.ToResponse([island], _noScenes);
 
         var result = Assert.Single(response.Islands);
         Assert.Equal("coming_soon", result.Status);
@@ -100,7 +130,7 @@ public sealed class CatalogMapperTests
         level.Lessons.Add(CreateLesson("hello", sort: 1, version: 1, titleJson: EnglishViTitle));
         island.Levels.Add(level);
 
-        var response = CatalogMapper.ToResponse([island]);
+        var response = CatalogMapper.ToResponse([island], _noScenes);
 
         var mappedLevel = Assert.Single(response.Islands[0].Levels);
         Assert.Equal("Level one", mappedLevel.Title.En);
@@ -118,13 +148,13 @@ public sealed class CatalogMapperTests
         level.Lessons.Add(CreateLesson("broken", sort: 1, version: 1, titleJson: "not json"));
         island.Levels.Add(level);
 
-        Assert.Throws<InvalidOperationException>(() => CatalogMapper.ToResponse([island]));
+        Assert.Throws<InvalidOperationException>(() => CatalogMapper.ToResponse([island], _noScenes));
     }
 
     [Fact]
     public void AlwaysSchemaVersionOne()
     {
-        var response = CatalogMapper.ToResponse([]);
+        var response = CatalogMapper.ToResponse([], _noScenes);
 
         Assert.Equal(1, response.SchemaVersion);
     }

@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `main` (M20 merged in PR #56; M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `milestone/m15` (M14 merged in PR #58; M21 merged in PR #57; M20 merged in PR #56; M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -38,8 +38,8 @@ related:
 | M18 One place for languages | ✅ merged 2026-12-24 (PR #54) ([plan](m18-plan.md)) |
 | M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
 | M21 More question formats | ✅ done 2026-12-25 ([plan](m21-plan.md)). Open for the user: typed answers on a real phone and iPad, new texts |
-| M14 Art corner and learning record | 🚧 built 2026-12-25 on `milestone/m14`, waits for the user's review ([plan](m14-plan.md)) |
-| M15 Scene maker | 📝 approved 2026-12-23, starts after M14 ([plan](m15-plan.md)) |
+| M14 Art corner and learning record | ✅ merged 2026-12-25 (PR #58) ([plan](m14-plan.md)). Open for the user: coloring on a real tablet and iPad, final pictures |
+| M15 Scene maker | ✅ done 2026-12-25 ([plan](m15-plan.md), [guide](../03-content/making-scenes.md)). Open for the user: make one scene alone, four new themes (pictures), new texts |
 | M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
@@ -50,13 +50,18 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- **M14:** watch the demos in `demo-results/m14/`, then say whether to merge. Try the crayon on a real tablet and iPad with finger, pen and a resting hand ([M14-13](tasks/m14/m14-13-milestone-review.md)). Final coloring pictures and raft ([M14-01](tasks/m14/m14-01-coloring-pictures.md)).
+- **M15, after the merge:** make one scene alone in the Studio ([guide](../03-content/making-scenes.md)); read the new texts under `scenes` in the Studio's `en.json` and `vi.json`; look at Nunu's clothes. Pictures for four themes ([M15-01](tasks/m15/m15-01-theme-art.md)). A local database needs the migrations `AddScenes` and `AddSceneUse` and one `import-catalog`.
+- **M14, after the merge:** try the crayon on a real tablet and iPad with finger, pen and a resting hand ([M14-13](tasks/m14/m14-13-milestone-review.md)). Final coloring pictures and raft ([M14-01](tasks/m14/m14-01-coloring-pictures.md)).
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
 - Lawyer review; do not choose a server before it (data outside Vietnam may need a filing).
 - M3-10 accounts, privacy notice details and lawyer review, real-device pass (M6-05, M6-06).
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-25 (M15 closed): the scene maker is complete, from an empty scene to the child's lesson, also offline. All suites and the security review pass. The user approved all remaining milestones: pull request, green checks, merge, next. Next: M16, starting with M16-01.
+- 2026-12-25 (M15-05, gate M15-TA): an island or a lesson can be given a scene, children get it with the next catalog, and the import brings in the two shipped scenes. The gate passes. An existing database needs the migration `AddSceneUse` and one more import. Next: M15-04, M15-06 and M15-07, then M15-10 and M15-08; after M15-08 the user tries the editor. Still not pushed.
+- 2026-12-25 (M15-02, M15-03): the scenes API (drafts, versions, publishing) and the scene preview in the kids app are built on `milestone/m15`, not pushed yet. An existing database needs the migration `AddScenes`. **On this computer** Playwright's own browser is missing after the last update: use `PLAYWRIGHT_CHANNEL=msedge`, or run `pnpm --filter kids exec playwright install chromium`.
+- 2026-12-25 (M14 merged, M15 started): the user approved M14 (PR #58) and the start of M15. The M15 cards were compared with the code and fit; two points moved between cards: where a scene is used, and the new catalog after publishing, come with M15-05, because nothing points to a scene before it. After M15-08 the user tries the editor.
 - 2026-12-25 (M14 built): Art corner, a record of time and first tries per lesson, and the Studio page for pictures and crayons. Gate and security review pass. An existing database needs the migrations `AddLearningRecord` and `AddArtCorner`. After a pen was used, fingers do not draw until the drawing is opened again: watch this on a real tablet. Next: the user's review, then M15.
 - 2026-12-25 (M21 closed): gate and security review pass. The user said on 2026-12-24 to merge M21 and build M14 without asking in between. **For the user:** try a typed answer on a real phone and iPad, and read the new texts ([M21-10](tasks/m21/m21-10-milestone-review.md)). Next: the M14 cards.
 - 2026-12-24 (M21-07, M21-08): the Studio offers the nine formats as pictures and gives advice; 14 lessons have a new question. A lesson may have four formats, not three (the user). Next: gate M21-TA, with Docker and at most four browsers at a time. **For the user:** the fish instead of the cow in `viet-read-01`, and new texts in the reports of both cards.

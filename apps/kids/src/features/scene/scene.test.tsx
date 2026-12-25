@@ -1,3 +1,4 @@
+import { CHEER_KINDS, MAX_FRIENDS } from '@dreamylearn/lesson-schema';
 import { buildScene } from '@dreamylearn/lesson-schema/testing/scene';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,10 +49,25 @@ describe('SceneCheer', () => {
   it.each([
     ['petals', undefined, 22],
     ['bubbles', 'fish.webp', 24],
+    ['stars', 'rocket.webp', 24],
+    ['leaves', undefined, 22],
     ['none', undefined, 0],
-  ] as const)('%s has at most 30 moving parts', (kind, crossing, parts) => {
+  ] as const)('%s has its parts', (kind, crossing, parts) => {
     const { container } = render(<SceneCheer cheer={{ kind, crossing }} pictureUrl={pictureUrl} />);
     expect(container.firstElementChild!.children).toHaveLength(parts);
+  });
+
+  it.each(CHEER_KINDS)('%s leaves parts out when many friends move', (kind) => {
+    const { container } = render(
+      <SceneCheer
+        cheer={{ kind, crossing: 'fish.webp' }}
+        pictureUrl={pictureUrl}
+        movingFriends={MAX_FRIENDS}
+      />,
+    );
+    const parts = container.firstElementChild!.children.length;
+    expect(parts + MAX_FRIENDS).toBeLessThanOrEqual(30);
+    if (kind !== 'none') expect(parts).toBe(24);
   });
 
   it('is silent for screen readers and gone with reduced motion', () => {

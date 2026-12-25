@@ -16,6 +16,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
+![The scene maker: a bird is moved, Nunu gets a party hat, a right answer is celebrated, then the scene on a phone](docs/readme-media/scene-maker.gif)
+
 ![A question to sort into groups: the cat is with the animals, the bread with the food, egg and bird are waiting](docs/readme-media/sort-into-groups.webp)
 
 ![The Studio: choosing one of nine question formats, each with a picture and a sentence](docs/readme-media/question-formats.webp)
@@ -24,6 +26,7 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 - **World map → island → lesson.** Children tap the islands on the map, and lessons are stones on a winding path; one bar always offers the next lesson. Language and Math islands in the free MVP; 83 lessons, most of them for grade 1 (letters, words, sounds, numbers to 100, shapes, measuring, clocks and days), with original watercolor pictures and exactly drawn shapes, rulers and clocks; short lessons (≤ 5 minutes) with nine question formats: tap one or several answers, listen, match, put in order, sort into groups, fill in the blank with words, letters or numbers, count, and type a short answer. Children can also answer in their own words, which are never saved. All answers fit on the screen, and the next lesson is one tap away.
 - **Lively lessons, calm thinking.** Language lessons play in a forest and Math lessons under water, and Nunu dresses for the place. While the child thinks, nothing moves; Nunu thinks along, cheers after a wrong answer, and after a right one the whole scene celebrates for about four seconds. Works offline, and stays still for families who switch movement off.
+- **Scene maker.** In the Studio, an admin builds the place where a lesson plays: background, friends, Nunu's outfit and the celebration. The real kids app shows every change at once on computer, tablet and phone. Before publishing, it checks that nothing hides behind the question; every earlier version can come back.
 - **Art corner.** From a raft on the map, a child draws freely or colors a picture with a waxy crayon, with undo and zoom, also offline. Color goes exactly where the hand goes; nothing snaps, fills or corrects. Drawings stay on the device; the parent sees only minutes and how many.
 - **English and Vietnamese.** English is the default; every screen is bilingual. Language Island has two paths: English, and Tiếng Việt with 24 reading lessons from the first letters to short texts. A lesson that teaches a language speaks only that language, so the question and its answers always match; Math follows the child's language.
 - **Offline-first.** Lessons are downloaded packs; progress is saved on the device first and synced when a connection exists. Gameplay never waits on the network.

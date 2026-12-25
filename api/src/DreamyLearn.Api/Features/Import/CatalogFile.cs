@@ -9,7 +9,8 @@ public sealed record CatalogFile(
 public sealed record CatalogFileIsland(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("status")] string Status,
-    [property: JsonPropertyName("levels")] IReadOnlyList<CatalogFileLevel>? Levels);
+    [property: JsonPropertyName("levels")] IReadOnlyList<CatalogFileLevel>? Levels,
+    [property: JsonPropertyName("scene")] CatalogFileScene? Scene = null);
 
 public sealed record CatalogFileLevel(
     [property: JsonPropertyName("id")] string Id,
@@ -20,4 +21,7 @@ public sealed record CatalogFileLevel(
 public sealed record CatalogFileLesson(
     [property: JsonPropertyName("lessonId")] string LessonId,
     [property: JsonPropertyName("version")] int Version,
-    [property: JsonPropertyName("title")] JsonElement Title);
+    [property: JsonPropertyName("title")] JsonElement Title,
+    [property: JsonPropertyName("scene")] CatalogFileScene? Scene = null);
+
+public sealed record CatalogFileScene([property: JsonPropertyName("sceneId")] string SceneId);

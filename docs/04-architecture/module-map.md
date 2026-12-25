@@ -49,7 +49,7 @@ Apps never import each other. Packages never import an app.
 | `next-lesson` | Which lesson comes next |
 | `packs` | Loads, checks and keeps packs and scenes |
 | `parent` | Parent area: account, children, dashboard, paths, settings |
-| `preview` | `/preview` for the Studio: a lesson, or a coloring picture on the drawing desk. Nothing is saved |
+| `preview` | `/preview` for the Studio: a lesson, a coloring picture on the drawing desk, or a scene behind a sample question. `use-report-layout.ts` tells the Studio where play area, card and Nunu are. Nothing is saved |
 | `progress` | IndexedDB: events, results, settings, drawings |
 | `rewards` | Stickers |
 | `scene` | Backgrounds and friends behind a lesson |
@@ -67,6 +67,7 @@ Apps never import each other. Packages never import an app.
 | `media` | Pictures and recordings |
 | `art-corner` | Coloring pictures and crayons, for admins only. `clean-lines.ts` turns a scan into see-through line art, `kit-draft.ts` holds the crayon limits, `unpublished-changes.ts` names what changes for children. Pictures save each change by itself, crayons are saved together |
 | `preview` | The kids app inside the editor, and the drawing desk in its own window |
+| `scenes` | Scenes behind lessons, for admins only. `list` is the page with all scenes, `editor` the scene editor, `use` chooses the scene of an island or lesson, `scenes-api.ts` has every call. Loaded only when opened |
 | `session` | Staff sign-in |
 | `voices` | Voices |
 
@@ -76,6 +77,7 @@ Apps never import each other. Packages never import an app.
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
+| `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneUseEndpoints.cs` chooses the scene of an island or lesson. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
@@ -84,7 +86,7 @@ Apps never import each other. Packages never import an app.
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
-| `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty |
+| `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty, and adds a scene only when its short name is new |
 | `Lessons` | New lessons, versions, status changes, the list of levels |
 | `Media` | Upload and storage |
 | `Metrics` | Anonymous totals |

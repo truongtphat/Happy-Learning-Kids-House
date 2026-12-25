@@ -13,7 +13,7 @@ related:
 
 # M15 plan: scene maker in the Studio
 
-**Approved on 2026-12-23. Nothing is built; it starts after M14.** Written before M13, at the user's wish. M15-00 checks these cards against the real code; [what M14 left to use](#what-m13-and-m14-left-to-use) is known already.
+**Approved on 2026-12-23, started on 2026-12-25.** Written before M13, at the user's wish. M15-00 checked these cards against the real code; [what M14 left to use](#what-m13-and-m14-left-to-use) is known already.
 
 ## Goal
 You make, change, publish and reuse lesson scenes in the Studio, without code ([design](../01-product/scene-maker-spec.md)). Six templates are ready: forest, underwater, space station, magical garden, farm, dinosaur island.

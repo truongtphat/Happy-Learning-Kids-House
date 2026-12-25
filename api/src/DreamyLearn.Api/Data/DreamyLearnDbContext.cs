@@ -16,6 +16,8 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
     public DbSet<ColoringPage> ColoringPages => Set<ColoringPage>();
     public DbSet<ArtKit> ArtKits => Set<ArtKit>();
+    public DbSet<Scene> Scenes => Set<Scene>();
+    public DbSet<SceneVersion> SceneVersions => Set<SceneVersion>();
     public DbSet<Voice> Voices => Set<Voice>();
     public DbSet<CurriculumTag> CurriculumTags => Set<CurriculumTag>();
     public DbSet<LessonCurriculum> LessonCurriculums => Set<LessonCurriculum>();
@@ -42,6 +44,33 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureAccess(modelBuilder);
         ConfigureMetrics(modelBuilder);
         ConfigureArtCorner(modelBuilder);
+        ConfigureScenes(modelBuilder);
+    }
+
+    private static void ConfigureScenes(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Scene>(entity =>
+        {
+            entity.ToTable("scene");
+            entity.HasKey(scene => scene.Id);
+            entity.Property(scene => scene.Id).ValueGeneratedNever();
+            entity.Property(scene => scene.Slug).HasMaxLength(40);
+            entity.HasIndex(scene => scene.Slug).IsUnique();
+            entity.Property(scene => scene.NameJson).HasColumnType("jsonb");
+            entity.Property(scene => scene.DraftJson).HasColumnType("jsonb");
+            entity.Property(scene => scene.RowVersion).HasColumnName("xmin").IsRowVersion();
+            entity.HasMany(scene => scene.Versions)
+                .WithOne()
+                .HasForeignKey(version => version.SceneId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<SceneVersion>(entity =>
+        {
+            entity.ToTable("scene_version");
+            entity.HasKey(version => new { version.SceneId, version.Version });
+            entity.Property(version => version.ContentJson).HasColumnType("jsonb");
+        });
     }
 
     private static void ConfigureArtCorner(ModelBuilder modelBuilder)
@@ -226,6 +255,10 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasIndex(island => island.Slug).IsUnique();
             entity.Property(island => island.NameJson).HasColumnType("jsonb");
             entity.Property(island => island.Status).HasConversion<string>();
+            entity.HasOne<Scene>()
+                .WithMany()
+                .HasForeignKey(island => island.SceneId)
+                .OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(island => island.Levels)
                 .WithOne()
                 .HasForeignKey(level => level.IslandId)
@@ -252,6 +285,10 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasIndex(lesson => lesson.Slug).IsUnique();
             entity.HasIndex(lesson => lesson.LevelId);
             entity.Property(lesson => lesson.TitleJson).HasColumnType("jsonb");
+            entity.HasOne<Scene>()
+                .WithMany()
+                .HasForeignKey(lesson => lesson.SceneId)
+                .OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(lesson => lesson.Versions)
                 .WithOne()
                 .HasForeignKey(version => version.LessonId)

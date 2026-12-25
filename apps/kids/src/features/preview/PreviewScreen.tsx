@@ -5,13 +5,16 @@ import { useTranslation } from 'react-i18next';
 
 import { Desk } from '../art-corner/desk/DrawingScreen';
 import { LessonRun } from '../lesson-player/LessonRun';
+import { ScenePreview } from './ScenePreview';
+import { isEmbedded } from './studio-window';
 import { usePictureUrls } from './use-picture-urls';
-import { isEmbedded, type PreviewState, usePreviewLesson } from './use-preview-lesson';
+import { type PreviewState, usePreviewLesson } from './use-preview-lesson';
 
-// Plays a lesson sent from the Studio's editor. Progress is never written here.
+// Shows what the Studio sends: a lesson, a coloring picture or a scene. Progress is never written here.
 export function PreviewScreen() {
   const { t } = useTranslation();
   const preview = usePreviewLesson();
+  usePreviewLanguage('language' in preview ? preview.language : undefined);
 
   if (preview.status === 'waiting') {
     return (
@@ -42,6 +45,9 @@ export function PreviewScreen() {
     return <ColoringPreview key={preview.receivedAt} preview={preview} />;
   }
 
+  // Without a key: a changed scene must not start the page again.
+  if (preview.status === 'scene') return <ScenePreview preview={preview} />;
+
   return <PreviewRun key={preview.receivedAt} preview={preview} />;
 }
 
@@ -56,7 +62,6 @@ function usePreviewLanguage(language: Language | undefined): void {
 type ColoringPreviewProps = { preview: Extract<PreviewState, { status: 'coloring' }> };
 
 function ColoringPreview({ preview }: ColoringPreviewProps) {
-  usePreviewLanguage(preview.language);
   return <Desk {...preview.desk} isPreview onBack={() => window.close()} />;
 }
 
@@ -64,12 +69,14 @@ type PreviewRunProps = { preview: Extract<PreviewState, { status: 'ready' }> };
 
 function PreviewRun({ preview }: PreviewRunProps) {
   const { t } = useTranslation();
-  const { pack, startAt, language, pictures } = preview;
+  const { pack, startAt, pictures, scene } = preview;
   const fileUrls = usePictureUrls(pictures);
   const [round, setRound] = useState(0);
 
-  usePreviewLanguage(language);
-
+  const previewScene = useMemo(
+    () => scene && { scene, pictureUrl: (file: string) => fileUrls?.[file] },
+    [scene, fileUrls],
+  );
   const lessonRef = useMemo(
     () => ({ lessonId: pack.lessonId, version: 1, title: pack.objective }),
     [pack],
@@ -83,6 +90,7 @@ function PreviewRun({ preview }: PreviewRunProps) {
       pack={pack}
       startAt={startAt}
       fileUrls={fileUrls}
+      previewScene={previewScene}
       onExit={() => (isEmbedded() ? setRound((current) => current + 1) : window.close())}
       persistProgress={false}
       banner={

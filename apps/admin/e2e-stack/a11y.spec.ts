@@ -10,6 +10,8 @@ const SIZES = [
   { width: 375, height: 667 },
 ];
 
+// The embedded kids app would install its own, and the network then never counts as quiet.
+test.use({ serviceWorkers: 'block' });
 test.skip(({ viewport }) => viewport?.width !== 1366, 'This test sets every screen size itself.');
 
 for (const language of ['en', 'vi'] as const) {
@@ -28,6 +30,7 @@ for (const language of ['en', 'vi'] as const) {
       ['media', '/media'],
       ['voices', '/voices'],
       ['art corner', '/art-corner'],
+      ['scenes', '/scenes'],
       ['new lesson', '/lessons/new'],
       ['lessons', '/lessons'],
     ] as const) {
@@ -42,6 +45,23 @@ for (const language of ['en', 'vi'] as const) {
         await page.locator('main [role=group] button').last().click();
         await expect(page.locator('input[type=color]').first()).toBeVisible();
         await checkEverySize(page, 'art corner, crayons');
+      }
+      if (path === '/scenes') {
+        await page.locator('main button').first().click();
+        await expect(page.getByRole('dialog').getByRole('radio').first()).toBeVisible();
+        await checkEverySize(page, 'scenes, new scene');
+        await page.keyboard.press('Escape');
+        // Not a copy from another test, where friends may lie on each other.
+        await page
+          .getByRole('listitem', { name: /^(Forest|Khu rừng)$/ })
+          .getByRole('link')
+          .click();
+        await expect(page.locator('[data-friend-handle]').first()).toBeVisible();
+        await checkEverySize(page, 'scene editor');
+        await page.setViewportSize(SIZES[0]!);
+        await page.locator('header button').last().click();
+        await expect(page.getByRole('dialog').locator('button').last()).toBeEnabled();
+        await checkEverySize(page, 'scene editor, publishing');
       }
     }
 
@@ -66,7 +86,8 @@ async function setLanguage(page: Page, language: string): Promise<void> {
 
 async function checkEverySize(page: Page, screen: string): Promise<void> {
   await expect(page.locator('h1').first()).toBeVisible();
-  await page.waitForLoadState('networkidle');
+  // Best effort: with frames inside, the browser sometimes never reports a quiet network.
+  await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
   for (const size of SIZES) {
     await page.setViewportSize(size);
     const place = `${screen} at ${size.width}×${size.height}`;

@@ -67,6 +67,9 @@ erDiagram
   curriculum_tag ||--o{ lesson_curriculum : "is taught by"
   voice |o--o{ media_asset : speaks
   media_asset ||--o{ coloring_page : "is the picture of"
+  scene ||--o{ scene_version : "published as"
+  scene |o--o{ island : "is shown on"
+  scene |o--o{ lesson : "is shown in"
   voice |o--o{ child_profile : "is chosen by"
 ```
 
@@ -84,15 +87,17 @@ child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
 staff_user        (id, email, password_hash, role: admin|author|reviewer)
 
 -- Content structure
-island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon)
+island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon, scene_id?)
 level             (id, island_id, sort, title jsonb, content_language: en|vi|null)
-lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
+lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?, scene_id?)  -- title feeds the public catalog; scene_id empty: the scene of the island
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
 art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
+scene             (id, slug [unique], name jsonb {en,vi}, archived, current_published_version?, draft jsonb, draft_updated_at, created_at)   -- one draft per scene; at most 200
+scene_version     (scene_id, version, content jsonb, published_at)   -- key: scene_id, version; the published scene.json, never changed. "Changed since publishing" is not stored: the draft differs from the current version
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
 curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
 lesson_curriculum (lesson_id, curriculum_tag_id)

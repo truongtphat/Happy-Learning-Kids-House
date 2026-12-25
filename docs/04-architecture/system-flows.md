@@ -187,6 +187,37 @@ sequenceDiagram
 
 If the build fails after some files were written, they stay in the folder unused. The catalog is written before the commit, so a failure in exactly that moment would leave it ahead of the database until the next publishing.
 
+## Publishing a scene
+Scenes are made by admins in the Studio (`Features/Scenes`). A scene has one draft; publishing makes the next numbered version.
+
+```mermaid
+sequenceDiagram
+  participant S as Studio
+  participant A as API
+  participant D as PostgreSQL
+  participant F as Files (packs)
+  S->>A: publish, with the time of the draft it shows
+  A->>A: other time: 409 scene_changed. Names, pictures, size
+  A->>D: begin, add scene_version n, scene points to n
+  A->>F: pictures, files.json, scene.json in packs/scenes/{slug}/v{n}
+  A->>F: new packs/catalog.json
+  A->>D: commit
+  Note over A,D: any failure rolls back, children keep the old version
+```
+
+The new row comes before the files on purpose: of two people publishing at once only one gets the number `n`, so nobody writes into the folder of someone else. Trying again after a failure uses the same number and overwrites the unfinished folder.
+
+### Choosing where a scene is shown
+An admin gives an island or a single lesson a scene (`PUT /staff/islands/{id}/scene`, `PUT /staff/lessons/{id}/scene`; `null` takes it away). It reaches children with the next catalog, without publishing a lesson. The catalog always names the scene's current version; a lesson without its own scene uses the one of its island.
+
+| Case | What happens | Why |
+|---|---|---|
+| Scene is a draft, archived or unknown | 400 `scene_not_published` | Children could not load it |
+| Archiving a scene that is in use | 409 `scene_in_use` | An island would lose its scene unnoticed |
+| The catalog cannot be written | The choice is taken back | The Studio must not show something children do not get |
+| Choosing and archiving at once | The choice locks the scene row (`FOR SHARE`); archiving saves first, then asks who uses it | Otherwise both could succeed |
+| Two changes of the catalog at once | The second waits (`pg_advisory_xact_lock` in `CatalogPublisher`) | Otherwise the later file could miss the earlier change |
+
 ## Content from the repository
 The 83 lessons live in Git and take two ways.
 
@@ -196,6 +227,7 @@ flowchart LR
   check --> packs["build-packs"]
   art["content/art"] --> packs
   scenes["content/scenes"] --> packs
+  scenes -- "only new ones" --> import
   coloring["content/art-corner"] --> packs
   coloring -- "only when empty" --> import
   packs --> site["apps/kids/public/packs<br/>what children play today"]
@@ -204,4 +236,4 @@ flowchart LR
   import --> db[("PostgreSQL<br/>for the Studio, sync, parent area")]
 ```
 
-Both come from the same files, so lesson names and versions agree. The import can be repeated safely. The Art corner is filled once; then the Studio owns it and publishes `packs/art-corner/art-corner.json` itself: pictures first, the file last, so a failed copy leaves the old one complete.
+Both come from the same files, so lesson names and versions agree. The import can be repeated safely. The Art corner is filled once; then the Studio owns it and publishes `packs/art-corner/art-corner.json` itself: pictures first, the file last, so a failed copy leaves the old one complete. A scene is imported once, published and in use as in `content/catalog.json`; its pictures get names like `scene-forest-background.webp`, because the media library is one folder. Later imports change neither the scene nor where it is used.

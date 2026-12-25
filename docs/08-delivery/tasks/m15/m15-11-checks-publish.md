@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-11 Studio: checks and publishing"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -56,3 +56,8 @@ Nothing broken reaches a child, and every earlier version can come back.
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+Done 2026-12-25. `SceneEditor.tsx` now keeps only the page; saving, versions and publishing moved to `use-scene-document.ts`.
+- Restoring and undoing is tested in `SceneEditorScreen.test.tsx`, because undo belongs to the editor and not to the list.
+- **Found by measuring:** Nunu was dressed again at every step of a drag, because each message brings a new outfit object. The preview keeps an equal outfit now.
+- **Dragging, 4× slower CPU, 10 s:** 99 % within 34 ms (limit 50 ms), measured without the graphics card. With it, Edge on this computer (Intel Iris Xe) sometimes pauses once for 0.1 to 0.5 s while painting. The pause is in the browser's graphics process, not in our code; worth a look on another computer.
+- **New texts to read:** `scenes.publishing`.

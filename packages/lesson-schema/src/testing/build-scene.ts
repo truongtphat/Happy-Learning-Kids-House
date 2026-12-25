@@ -1,4 +1,4 @@
-import type { Scene } from '../scene';
+import type { Scene, SceneDraft } from '../scene';
 
 export function buildScene(overrides: Partial<Scene> = {}): Scene {
   const scene: Scene = {
@@ -21,4 +21,10 @@ export function buildScene(overrides: Partial<Scene> = {}): Scene {
     cheer: { kind: 'petals' },
   };
   return { ...scene, ...overrides };
+}
+
+/** The same scene as the Studio's editor holds it. */
+export function buildSceneDraft(overrides: Partial<SceneDraft> = {}): SceneDraft {
+  const { schemaVersion, background, outfit, friends, cheer } = buildScene();
+  return { schemaVersion, background, outfit, friends, cheer, ...overrides };
 }

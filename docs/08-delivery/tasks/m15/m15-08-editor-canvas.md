@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-08 Studio: editor canvas"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -61,4 +61,16 @@ Open a copy of the forest. Move the bird, make it larger, look at the phone, pla
 ## Static checks
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
+## From M15-03
+- Send `moment` only when a moment button is pressed; leave it out while dragging.
+- An upright tablet shows `phonePlace`. Decide by `preview-layout`: card above Nunu → `phonePlace`, card beside Nunu → `place`.
+- Send each picture once; the preview keeps it.
+
 ## Report
+Done 2026-12-25. 386 Studio and 12 import tests pass; the editor has no WCAG A/AA violations in both languages at three sizes. Tried in the browser with the real API: drag, resize, turn, phone, tablet, right answer. Handles are within 0.1 px of the friend the kids app draws.
+- `SceneEditorScreen.tsx` loads; `SceneEditor.tsx` holds undo, saving and the question after a change in another window.
+- `handle-math.ts` has the sums for resizing and turning a friend that is already turned.
+- Cancelling a drag puts the old place back (`cancelGesture` in the history). Holding an arrow key is one undo step.
+- Imported pictures have readable names now ("bird (Forest)"), because the editor reads them aloud. **A database imported earlier keeps the old names.**
+- **Your try follows after the merge** ([decision](../../../06-decisions/decision-log.md)); it is on the list in the status.
+- **New texts to read:** `scenes.canvas` and `scenes.conflict`.

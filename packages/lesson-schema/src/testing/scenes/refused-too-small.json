@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "background": "background.webp",
+  "outfit": {
+    "head": "leaf-crown",
+    "scarf": "mustard",
+    "backpack": "green"
+  },
+  "friends": [
+    {
+      "id": "f1",
+      "image": "bird.webp",
+      "place": {
+        "x": 0,
+        "bottom": 0,
+        "width": 1.9
+      },
+      "phonePlace": {
+        "x": 64,
+        "bottom": 5,
+        "width": 21.5
+      },
+      "turn": 0,
+      "flip": false,
+      "move": "hop"
+    }
+  ],
+  "cheer": {
+    "kind": "petals"
+  }
+}

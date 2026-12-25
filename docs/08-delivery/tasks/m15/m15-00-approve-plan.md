@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-00 Approve the M15 plan"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -34,3 +34,4 @@ Compare the cards with what M13 and M14 really built: the scene format, `LessonF
 Log it, create `milestone/m15`, commit the plan.
 
 ## Report
+2026-12-25: the user gave the word to start. The cards fit the code. Only the order changed: `usedBy`, refusing to archive a scene in use and writing the catalog after publishing move from M15-02 to M15-05, which adds the first link to a scene. Nothing the user would notice.

@@ -4,7 +4,7 @@ import { SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { FeedbackFields } from './CommonActivityFields';
+import { FeedbackFields, ThinkingPoseField } from './CommonActivityFields';
 
 const tap = SAMPLE_ACTIVITIES['tap-choice'];
 
@@ -17,6 +17,24 @@ function renderHint(hint: { en: string; vi?: string }) {
 function empty(label: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value: '' } });
 }
+
+describe('ThinkingPoseField', () => {
+  it('sets a pose, and leaves it out for "Automatic"', () => {
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <ThinkingPoseField activity={tap} readOnly={false} onChange={onChange} />,
+    );
+    const field = screen.getByLabelText('Nunu while thinking');
+    expect(field).toHaveDisplayValue('Automatic');
+    fireEvent.change(field, { target: { value: 'count' } });
+    expect(onChange).toHaveBeenLastCalledWith({ thinkingPose: 'count' });
+
+    const counting = { ...tap, thinkingPose: 'count' as const };
+    rerender(<ThinkingPoseField activity={counting} readOnly={false} onChange={onChange} />);
+    fireEvent.change(field, { target: { value: '' } });
+    expect(onChange).toHaveBeenLastCalledWith({ thinkingPose: undefined });
+  });
+});
 
 describe('FeedbackFields hint', () => {
   it('is removed once its last text is emptied', () => {

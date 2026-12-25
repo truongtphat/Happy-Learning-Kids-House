@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '../../shared/ui/ConfirmDialog';
 import { IconButton } from '../../shared/ui/IconButton';
 import { activityForms } from './activity-forms';
-import { FeedbackFields, PromptField } from './CommonActivityFields';
+import { FeedbackFields, PromptField, ThinkingPoseField } from './CommonActivityFields';
 import type { MoveDirection } from './draft-ops';
 import { UnsupportedActivityForm } from './UnsupportedActivityForm';
 
@@ -64,6 +64,7 @@ export function ActivityEditor({
       </header>
       <PromptField activity={activity} readOnly={readOnly} onChange={onUpdate} />
       <Form activity={activity} readOnly={readOnly} onChange={onUpdate} />
+      <ThinkingPoseField activity={activity} readOnly={readOnly} onChange={onUpdate} />
       <FeedbackFields activity={activity} readOnly={readOnly} onChange={onUpdate} />
       {confirmingRemove ? (
         <ConfirmDialog

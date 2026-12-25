@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M14-13 Milestone review"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
@@ -34,7 +34,7 @@ Close M14.
 
 ## Report
 
-Everything the agent can do is done, 2026-12-25. **Open: the user's review of the demos, then the pull request is merged.**
+Everything the agent can do is done, 2026-12-25. **The user approved it on 2026-12-25; PR #58 is merged.** Still open, not blocking: step 1.
 1. **Open, the user:** ten minutes of coloring on a real tablet and an iPad, with finger and pen; reading the record of a real lesson day.
 2. The five first pictures stay for now ([M14-01](m14-01-coloring-pictures.md)).
 3. README: Art corner, lesson record, coloring pictures in the Studio, and a recording.

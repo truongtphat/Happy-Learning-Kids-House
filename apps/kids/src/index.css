@@ -223,6 +223,18 @@ html[data-keyboard='tight'] {
     transform: translate(115cqw, 2cqh);
   }
 }
+@keyframes cheer-shine {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  40%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+}
 @utility animate-scene-jump {
   animation: scene-jump 800ms ease-in-out 4;
 }
@@ -240,6 +252,9 @@ html[data-keyboard='tight'] {
 }
 @utility animate-cheer-rise {
   animation: cheer-rise 2.6s ease-out both;
+}
+@utility animate-cheer-shine {
+  animation: cheer-shine 2.4s ease-in-out both;
 }
 @utility animate-cheer-cross {
   animation: cheer-cross 3.2s ease-in-out both;

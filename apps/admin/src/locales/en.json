@@ -8,7 +8,8 @@
     "voices": "Voices",
     "media": "Media library",
     "home": "Home",
-    "artCorner": "Art corner"
+    "artCorner": "Art corner",
+    "scenes": "Scenes"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -499,6 +500,194 @@
       "tooManyPictures": "There is room for 60 pictures. Remove one first.",
       "changedElsewhere": "Someone changed this a moment ago. This is the newest state; try again.",
       "wrongFile": "Not added: {{names}}. Use PNG, JPG or WebP files up to 12 MB."
+    }
+  },
+  "scenes": {
+    "title": "Scenes",
+    "new": "New scene",
+    "name": "Name",
+    "create": "Create",
+    "adminsOnly": "Only admins manage scenes.",
+    "empty": "No scenes here yet.",
+    "blank": "Blank",
+    "fromTemplate": "From a template",
+    "copy": "Copy",
+    "state": {
+      "draft": "Draft",
+      "published": "Published",
+      "changed": "Changed since publishing",
+      "archived": "Archived"
+    },
+    "usedOn": "Used on: {{places}}",
+    "unused": "Not used yet",
+    "archive": "Archive",
+    "bringBack": "Bring back",
+    "inUse": "This scene is in use. Choose another one there first.",
+    "screens": {
+      "wide": "Computer",
+      "tablet": "Tablet",
+      "phone": "Phone"
+    },
+    "moments": {
+      "thinking": "Thinking",
+      "right": "Right answer",
+      "wrong": "Wrong answer"
+    },
+    "pictures": {
+      "title": "Pictures",
+      "addFriend": "Add a friend",
+      "upload": "Upload",
+      "removeWhite": "Make the white background see-through"
+    },
+    "friend": {
+      "size": "Size",
+      "turn": "Turn",
+      "mirror": "Mirror",
+      "movement": "Movement",
+      "inFront": "In front",
+      "behind": "Behind",
+      "hideOnPhones": "Hide on phones",
+      "showOnPhones": "Show on phones"
+    },
+    "moves": {
+      "none": "None",
+      "hop": "Hop",
+      "swim": "Swim",
+      "crawl": "Crawl"
+    },
+    "cheer": {
+      "title": "Celebration",
+      "crossing": "Picture that crosses",
+      "none": "None",
+      "petals": "Petals",
+      "bubbles": "Bubbles",
+      "stars": "Stars",
+      "leaves": "Leaves"
+    },
+    "outfit": {
+      "title": "Nunu wears",
+      "scarf": "Scarf",
+      "backpack": "Backpack"
+    },
+    "head": {
+      "none": "Nothing",
+      "leaf-crown": "Leaf crown",
+      "diving-mask": "Diving mask",
+      "astronaut-visor": "Astronaut visor",
+      "flower-wreath": "Flower wreath",
+      "straw-hat": "Straw hat",
+      "explorer-hat": "Explorer hat",
+      "glasses": "Glasses",
+      "party-hat": "Party hat"
+    },
+    "undo": "Undo",
+    "redo": "Do again",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "notSaved": "Not saved. Trying again.",
+    "changedElsewhere": "This scene was changed in another window. Load the newer one?",
+    "partlyBehindCard": "Partly behind the question card",
+    "publish": "Check and publish",
+    "reachesChildren": "Children see it the next time they are online.",
+    "earlierVersions": "Earlier versions",
+    "useVersionAgain": "Use this version again",
+    "use": {
+      "island": "Scene of this island",
+      "lesson": "Scene of this lesson",
+      "sameAsIsland": "Same as the island",
+      "none": "No scene",
+      "choose": "Choose a scene",
+      "islands": "Scenes of the islands"
+    },
+    "pose": {
+      "title": "Nunu while thinking",
+      "automatic": "Automatic",
+      "think": "Think",
+      "listen": "Listen",
+      "look": "Look",
+      "count": "Count",
+      "carry": "Carry",
+      "arrange": "Put in order",
+      "point": "Point"
+    },
+    "needsKidsAddress": "The editor needs the address of the kids app.",
+    "checks": {
+      "missingName": "Give the scene a name in both languages.",
+      "missingBackground": "Choose a background.",
+      "missingPicture": "{{name}} is missing. Choose another picture.",
+      "tooLarge": "The pictures are too large together: {{size}} of 200 KB.",
+      "outside": "{{name}} is outside the picture on {{screen}}.",
+      "hidden": "{{name}} is hidden behind the question on {{screen}}.",
+      "partlyHidden": "{{name}} is partly behind the question on {{screen}}.",
+      "coversNunu": "{{name}} covers Nunu on {{screen}}.",
+      "tooManyOnPhones": "Show at most two friends on phones.",
+      "nothingMoves": "Nothing moves after a right answer."
+    },
+    "errors": {
+      "invalid": "The scene could not be saved. Undo the last change and try again.",
+      "nameTooLong": "A name has at most 40 letters.",
+      "notFound": "This scene or place was not found.",
+      "notPublished": "Publish this scene first.",
+      "tooMany": "There is room for 200 scenes.",
+      "cannotPrepare": "This browser cannot prepare pictures. Use Chrome or Edge.",
+      "tooDetailed": "This picture has too much detail. Use a simpler one.",
+      "wrongFile": "This file cannot be used. Choose PNG, JPG or WebP, at most 12 MB."
+    },
+    "canvas": {
+      "screen": "Screen",
+      "moment": "Moment",
+      "help": "Drag a friend to move it. Pull the corner to change its size, and the round handle to turn it.",
+      "friends": "Friends in the scene",
+      "friend": "{{name}}, friend {{number}} of {{total}}",
+      "placed": "{{name}}: {{x}}% from the left, {{bottom}}% from the ground",
+      "sized": "{{name}}: size {{width}}%",
+      "ordered": "{{name}}: now {{number}} of {{total}}, the last one is in front",
+      "removed": "{{name}} removed",
+      "motionOff": "Nothing moves because this device is set to reduced motion.",
+      "tryAgain": "Try again"
+    },
+    "conflict": {
+      "loadNewer": "Load the newer one",
+      "keepMine": "Keep mine as a copy"
+    },
+    "panel": {
+      "back": "Back to the whole scene",
+      "chooseBackground": "Choose a background",
+      "choosePicture": "Choose a picture",
+      "remove": "Remove",
+      "search": "Find a picture",
+      "noPictures": "No picture found.",
+      "uploadHelp": "PNG, JPG or WebP, at most 12 MB",
+      "pictureName": "Name of the picture",
+      "before": "Before",
+      "after": "After",
+      "preparing": "Preparing the picture…",
+      "totalSize": "All pictures: {{size}} of 200 KB",
+      "percent": "{{label}} (%)",
+      "degrees": "{{label}} (°)",
+      "full": "A scene has room for six friends.",
+      "order": "Order",
+      "hiddenHere": "Hidden on phones, so it has no place here."
+    },
+    "colors": {
+      "mustard": "Mustard",
+      "coral": "Coral",
+      "teal": "Teal",
+      "lilac": "Lilac",
+      "cream": "Cream",
+      "blue": "Blue",
+      "green": "Green",
+      "rose": "Rose",
+      "plum": "Plum",
+      "sand": "Sand"
+    },
+    "publishing": {
+      "looking": "Looking at every screen…",
+      "allGood": "Everything looks right.",
+      "error": "Fix first:",
+      "warning": "Please check:",
+      "publish": "Publish",
+      "saveFirst": "The newest changes are not saved yet, so nothing was done. Try again in a moment."
     }
   }
 }

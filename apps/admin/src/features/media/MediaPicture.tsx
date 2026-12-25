@@ -29,7 +29,10 @@ export function MediaPicture({ mediaId, name, className = '' }: MediaPictureProp
   }, [visible]);
 
   return (
-    <div ref={frameRef} className={`grid shrink-0 place-items-center overflow-hidden ${className}`}>
+    <div
+      ref={frameRef}
+      className={`grid shrink-0 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden ${className}`}
+    >
       {file.status === 'ready' ? (
         <img src={file.url} alt="" className="size-full object-contain" />
       ) : null}

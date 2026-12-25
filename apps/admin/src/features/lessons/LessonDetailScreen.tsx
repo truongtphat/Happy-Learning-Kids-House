@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { Notice } from '../../shared/ui/Notice';
+import { LessonScene } from '../scenes/use/LessonScene';
 import { useSession } from '../session/session';
 import { canCreateDraft } from './lesson-actions';
 import { useLesson } from './lesson-hooks';
@@ -72,6 +73,7 @@ export function LessonDetailScreen() {
           ))}
         </ul>
       )}
+      {role === 'admin' ? <LessonScene lessonId={lesson.id} /> : null}
     </section>
   );
 }
