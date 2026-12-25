@@ -118,6 +118,16 @@ public static class ContentPath
 
     public static string Join(string parent, int index) => $"{parent}.{index}";
 
+    /// <summary>The texts of every field with this name.</summary>
+    public static IEnumerable<string> ValuesOf(JsonElement value, string field) => value.ValueKind switch
+    {
+        JsonValueKind.Object => value.EnumerateObject().SelectMany(property => property.Name == field && property.Value.ValueKind == JsonValueKind.String
+            ? [property.Value.GetString()!]
+            : ValuesOf(property.Value, field)),
+        JsonValueKind.Array => value.EnumerateArray().SelectMany(entry => ValuesOf(entry, field)),
+        _ => [],
+    };
+
     /// <summary>Every place where exactly this text stands.</summary>
     public static IEnumerable<string> Find(JsonElement value, string text, string path = "") => value.ValueKind switch
     {

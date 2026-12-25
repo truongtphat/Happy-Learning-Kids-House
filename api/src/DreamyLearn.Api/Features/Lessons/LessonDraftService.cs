@@ -270,6 +270,7 @@ public sealed class LessonDraftService(DreamyLearnDbContext db, LessonReadiness 
         }
 
         stored.Status = LessonVersionStatus.InReview;
+        stored.SentAt = DateTimeOffset.UtcNow;
         stored.ReviewNote = note ?? stored.ReviewNote;
         try
         {

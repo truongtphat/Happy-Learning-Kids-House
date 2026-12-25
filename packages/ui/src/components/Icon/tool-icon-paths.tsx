@@ -50,6 +50,7 @@ export const TOOL_ICON_PATHS = {
       <path d="M12 8v4l3 2" />
     </>
   ),
+  inbox: <path d="M4 13l3-8h10l3 8v6H4zM4 13h5a3 3 0 0 0 6 0h5" />,
   plug: <path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   up: <path d="M6 15l6-6 6 6" />,

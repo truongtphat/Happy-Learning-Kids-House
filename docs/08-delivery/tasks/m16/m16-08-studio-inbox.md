@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M16-08 Studio: inbox"
-status: todo
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
@@ -49,3 +49,15 @@ You see everything that waits for you in one place and decide quickly.
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `i18n-check` skill.
 
 ## Report
+**Built (2026-12-25).**
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Contributors open their lesson at `/inbox/lessons/…`, staff are sent on to the editor. `GET` of a version and of a picture now also answer contributors, for their own work and what children have | They could not see their own lesson at all |
+| New address `GET /staff/inbox/lessons`, new column `sent_at` | "Oldest first" needs the time a lesson was sent |
+| A version names its pictures with ids | The preview shows pictures that are not in the library yet |
+| "All texts" lists every field except fixed ones, also a field nobody knows | A text hidden in an unexpected place must be seen |
+| The test for D12 checks that only single proposals have addresses to decide; the Studio's part is in `InboxScreen.test.tsx` | |
+| The source of uploaded pictures is not shown yet | `media_asset` gets it with M16-06 |
+| A new order of levels says "Use this order", not "Accept as draft" | The catalog is read live, so children get the order at once |
+| Unapproved contributors have no inbox | The server refuses it |

@@ -10,6 +10,7 @@ import { useWideScreen } from '../../shared/ui/use-wide-screen';
 import type { LessonDraft } from '../editor/draft-ops';
 import { LessonEditor } from '../editor/LessonEditor';
 import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
+import { MadeWith } from '../inbox/MadeWith';
 import { LivePreview } from '../preview/LivePreview';
 import { openPreview } from '../preview/open-preview';
 import { createPictureLoader } from '../preview/preview-pictures';
@@ -37,6 +38,7 @@ import {
   saveContent,
   transitionVersion,
 } from './lessons-api';
+import { ReviewDetails } from './review/ReviewDetails';
 import { PublishDialog, SendBackDialog } from './ReviewDialogs';
 import { StatusBadge } from './StatusBadge';
 
@@ -141,7 +143,7 @@ function VersionBody({
   const [problems, setProblems] = useState<ContentProblem[]>([]);
   const [doneKey, setDoneKey] = useState<string>();
   const [busy, setBusy] = useState(false);
-  const [loadPictures] = useState(createPictureLoader);
+  const [loadPictures] = useState(() => createPictureLoader(version.pictures));
   const scene = useSceneOfLesson(lessonId, lesson?.levelId, role === 'admin');
   const isWideScreen = useWideScreen();
   const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
@@ -339,6 +341,14 @@ function VersionBody({
                 <p>{t('editor.review.pleaseCheck')}</p>
                 <ContentProblemList problems={version.reviewNotes} />
               </Notice>
+            ) : null}
+            {version.madeWith ? (
+              <p className="text-ink-soft">
+                <MadeWith tool={version.madeWith} person={version.madeBy} />
+              </p>
+            ) : null}
+            {status === 'in_review' ? (
+              <ReviewDetails lessonId={lessonId} version={version} content={draft} />
             ) : null}
             {status === 'draft' && version.reviewNote ? (
               <Notice tone="warning">

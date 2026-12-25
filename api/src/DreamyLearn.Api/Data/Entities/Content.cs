@@ -50,6 +50,7 @@ public sealed class LessonVersion
     public Guid? AuthorId { get; set; }
     public Guid? ReviewerId { get; set; }
     public string? ReviewNote { get; set; }
+    public DateTimeOffset? SentAt { get; set; }
 
     // Name of the AI tool that worked on this or an earlier version. Empty: made by hand.
     public string? MadeWith { get; set; }

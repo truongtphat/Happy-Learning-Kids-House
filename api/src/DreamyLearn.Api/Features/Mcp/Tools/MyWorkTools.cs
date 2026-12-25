@@ -56,7 +56,7 @@ public sealed class MyWorkTools(DreamyLearnDbContext db, AiSignInOptions options
             row.Id,
             "lesson",
             LessonVersionStatusNames.ToWireName(row.Status),
-            $"{options.StudioOrigin}/lessons/{row.LessonId}/versions/{row.Version}",
+            $"{options.StudioOrigin}/inbox/lessons/{row.LessonId}/{row.Version}",
             new WorkContent($"{row.Slug}, version {row.Version}", row.ReviewNote)));
     }
 

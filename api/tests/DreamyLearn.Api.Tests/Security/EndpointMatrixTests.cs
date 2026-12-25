@@ -115,12 +115,13 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["GET /staff/lessons"] = Callers.Staff,
         ["GET /staff/levels"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
-        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff,
+        ["GET /staff/inbox/lessons"] = Callers.Staff | Callers.ContributorApproved,
+        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/pack-check"] = Callers.Staff,
         ["POST /staff/lessons/{lessonId:guid}/versions/{version:int}/transition"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/tts/plan"] = Callers.Staff,
         ["GET /staff/media"] = Callers.Staff,
-        ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff,
+        ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/voices"] = Callers.Staff,
         ["POST /staff/lessons"] = Callers.Author | Callers.Admin,
         ["POST /staff/lessons/draft"] = Callers.Author | Callers.Admin,
@@ -165,6 +166,17 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
 
         Assert.Empty(addresses.Except(_allowed.Keys));
         Assert.Empty(_allowed.Keys.Except(addresses));
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "D12")]
+    public void ProposalsAreDecidedOneByOne()
+    {
+        var deciding = Addresses().Where(address => address.Contains("/proposals", StringComparison.Ordinal) && !address.StartsWith("GET ", StringComparison.Ordinal));
+
+        Assert.Equal(
+            ["POST /staff/proposals/{id:guid}/accept", "POST /staff/proposals/{id:guid}/decline"],
+            deciding.Order(StringComparer.Ordinal));
     }
 
     [Theory]

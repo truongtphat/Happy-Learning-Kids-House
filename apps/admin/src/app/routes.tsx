@@ -47,6 +47,27 @@ export const appRoutes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <DashboardScreen /> },
+      {
+        path: 'inbox',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/inbox/InboxScreen')).InboxScreen,
+        }),
+      },
+      {
+        path: 'inbox/:proposalId',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/inbox/ProposalScreen')).ProposalScreen,
+        }),
+      },
+      {
+        path: 'inbox/lessons/:lessonId/:version',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/inbox/InboxLessonScreen')).InboxLessonScreen,
+        }),
+      },
       { path: 'lessons', element: <LessonListScreen /> },
       { path: 'lessons/new', element: <NewLessonScreen /> },
       { path: 'lessons/:lessonId', element: <LessonDetailScreen /> },

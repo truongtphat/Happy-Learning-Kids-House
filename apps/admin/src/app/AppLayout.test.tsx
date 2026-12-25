@@ -32,6 +32,7 @@ describe('AppLayout', () => {
 
     expect(links.map((link) => link.textContent)).toEqual([
       'Home',
+      'Inbox',
       'Lessons',
       'Media library',
       'Voices',
@@ -47,7 +48,7 @@ describe('AppLayout', () => {
     expect(screen.getByRole('link', { name: 'Scenes' })).toHaveAttribute('href', '/scenes');
   });
 
-  it.each(['waiting', 'approved', 'declined', 'paused'])(
+  it.each(['waiting', 'declined', 'paused'])(
     'a contributor (%s) sees only AI access, also at another address',
     (accessState) => {
       vi.mocked(useSession).mockReturnValue({
@@ -63,6 +64,19 @@ describe('AppLayout', () => {
       expect(screen.queryByRole('link', { name: 'Sign-in safety' })).not.toBeInTheDocument();
     },
   );
+
+  it('an approved contributor also has the inbox', () => {
+    vi.mocked(useSession).mockReturnValue({
+      status: 'signedIn',
+      role: 'contributor',
+      accessState: 'approved',
+    });
+    renderAt('/inbox/p1');
+
+    const links = within(screen.getByRole('navigation')).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Inbox', 'AI access']);
+    expect(links[0]).toHaveAttribute('aria-current', 'page');
+  });
 
   it('shows the role and switches the language', async () => {
     renderAt('/');

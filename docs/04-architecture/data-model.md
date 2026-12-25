@@ -107,7 +107,7 @@ level             (id, island_id, sort, title jsonb, content_language: en|vi|nul
 lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?, scene_id?)  -- title feeds the public catalog; scene_id empty: the scene of the island
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
-                   author_id, reviewer_id?, review_note?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
+                   author_id, reviewer_id?, review_note?, sent_at?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?, owner_id?, uploaded_at?, made_with?)   -- owner_id: an upload by an AI tool that only its maker may use; empty: it is in the library
 content_proposal  (id, kind: scene|coloring-picture|crayons|level|idea, title, content_json jsonb, based_on?, status: open|accepted|declined|withdrawn, note?, staff_id, made_with, created_at, updated_at, decided_at?, made_id?)   -- everything an AI tool makes except lessons. based_on: what its maker saw (version, time or order), to notice something newer; made_id: the draft it became
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60

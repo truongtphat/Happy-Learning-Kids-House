@@ -14,7 +14,7 @@ import { SceneEditorScreen } from './SceneEditorScreen';
 vi.mock('../scenes-api');
 vi.mock('../../media/media-api', () => ({ listMedia: vi.fn() }));
 vi.mock('./canvas/SceneFrame', () => ({
-  SceneFrame: ({ change }: HandleActions) => (
+  SceneFrame: ({ handles: { change } }: { handles: HandleActions }) => (
     <button onClick={() => change((scene) => moveFriend(scene, 'f1', { x: 5, bottom: 5 }, 'wide'))}>
       Move the bird
     </button>

@@ -57,8 +57,10 @@ public static class LessonEndpoints
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
-        group.MapGet("/{lessonId:guid}/versions/{version:int}", GetVersion)
+        endpoints.MapGet("/staff/lessons/{lessonId:guid}/versions/{version:int}", GetVersion)
             .WithName("GetStaffLessonVersion")
+            .WithTags("Staff Lessons")
+            .RequireAuthorization(StaffPolicies.OwnWork)
             .Produces<LessonVersionResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -108,7 +110,7 @@ public static class LessonEndpoints
                 lesson.CurrentPublishedVersion,
                 Latest = lesson.Versions
                     .OrderByDescending(version => version.Version)
-                    .Select(version => new { version.Version, version.Status, version.AuthorId })
+                    .Select(version => new { version.Version, version.Status, version.AuthorId, version.MadeWith })
                     .FirstOrDefault(),
                 IslandSlug = island.Slug,
                 IslandNameJson = island.NameJson,
@@ -137,7 +139,8 @@ public static class LessonEndpoints
                 lesson.IslandSort,
                 lesson.LevelSort,
                 lesson.LessonSort,
-                lesson.ContentLanguage))
+                lesson.ContentLanguage,
+                lesson.Latest?.MadeWith))
             .ToList();
 
         return TypedResults.Ok(new LessonListResponse(responses, HasMore: lessons.Count > MaxListedLessons));
@@ -210,19 +213,22 @@ public static class LessonEndpoints
     private static async Task<IResult> GetVersion(
         Guid lessonId,
         int version,
+        ClaimsPrincipal user,
         DreamyLearnDbContext db,
+        LessonVersionReader reader,
         CancellationToken cancellationToken)
     {
         var stored = await FindVersionAsync(db, lessonId, version, cancellationToken);
-        return stored is null
+        return stored is null || !MaySee(stored, user)
             ? VersionNotFound()
-            : TypedResults.Ok(LessonResponseMapper.ToVersionResponse(stored));
+            : TypedResults.Ok(await reader.ReadAsync(stored, cancellationToken));
     }
 
     private static async Task<IResult> CreateVersion(
         Guid lessonId,
         ClaimsPrincipal user,
         LessonDraftService drafts,
+        LessonVersionReader reader,
         CancellationToken cancellationToken)
     {
         var result = await drafts.StartVersionAsync(lessonId, WriterOf(user), cancellationToken);
@@ -230,7 +236,7 @@ public static class LessonEndpoints
             ? DraftNotPossible(result)
             : TypedResults.Created(
                 $"/staff/lessons/{lessonId}/versions/{created.Version}",
-                LessonResponseMapper.ToVersionResponse(created));
+                await reader.ReadAsync(created, cancellationToken));
     }
 
     private static async Task<IResult> UpdateVersionContent(
@@ -239,6 +245,7 @@ public static class LessonEndpoints
         LessonVersionContentRequest request,
         ClaimsPrincipal user,
         LessonDraftService drafts,
+        LessonVersionReader reader,
         CancellationToken cancellationToken)
     {
         var errors = LessonRequestValidator.ValidateContent(request.Content);
@@ -250,7 +257,7 @@ public static class LessonEndpoints
         var result = await drafts.SaveAsync(lessonId, version, request.Content, WriterOf(user), cancellationToken);
         return result.Version is not { } saved
             ? DraftNotPossible(result)
-            : TypedResults.Ok(LessonResponseMapper.ToVersionResponse(saved));
+            : TypedResults.Ok(await reader.ReadAsync(saved, cancellationToken));
     }
 
     private static async Task<IResult> TransitionVersion(
@@ -385,6 +392,12 @@ public static class LessonEndpoints
         where candidate.LessonId == version.LessonId && candidate.Version <= version.Version
             && (candidate.MadeWith != null || author.Role == StaffRole.Contributor || author.Role == StaffRole.Guest)
         select candidate.Id).AnyAsync(cancellationToken);
+
+    // A contributor finds their own work and what children already have; anything else answers like an unknown one.
+    private static bool MaySee(LessonVersion version, ClaimsPrincipal user) =>
+        StaffPolicies.Allows(user.GetStaffRole(), StaffPolicies.StaffOnly)
+        || version.AuthorId == user.GetStaffId()
+        || version.Status == LessonVersionStatus.Published;
 
     private static DraftWriter WriterOf(ClaimsPrincipal user) => new(user.GetStaffId(), user.GetStaffRole());
 

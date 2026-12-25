@@ -7,9 +7,11 @@ import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { logout, useSession } from '../features/session/session';
 
 const AI_ACCESS = '/ai-access';
+const INBOX = '/inbox';
 
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: <Icon name="home" />, end: true },
+  { to: INBOX, labelKey: 'nav.inbox', icon: <ToolIcon name="inbox" />, end: false },
   { to: '/lessons', labelKey: 'nav.lessons', icon: <ToolIcon name="book" />, end: false },
   { to: '/media', labelKey: 'nav.media', icon: <ToolIcon name="image" />, end: false },
   { to: '/voices', labelKey: 'nav.voices', icon: <ToolIcon name="voice" />, end: false },
@@ -39,14 +41,20 @@ export function AppLayout() {
   const session = useSession();
   const isAdmin = session.status === 'signedIn' && session.role === 'admin';
   const isContributor = session.status === 'signedIn' && session.role === 'contributor';
+  // Before approval there is nothing to look at, and the server refuses the inbox.
+  const forContributors =
+    session.status === 'signedIn' && session.accessState === 'approved'
+      ? [INBOX, AI_ACCESS]
+      : [AI_ACCESS];
   const nextLanguage = otherLanguage(useLanguage());
   const { pathname } = useLocation();
   const items = NAV_ITEMS.filter((item) =>
-    isContributor ? item.to === AI_ACCESS : isAdmin || !item.adminsOnly,
+    isContributor ? forContributors.includes(item.to) : isAdmin || !item.adminsOnly,
   );
 
   // The server refuses contributors everywhere else, so other pages would only show errors.
-  if (isContributor && !pathname.startsWith(AI_ACCESS)) return <Navigate to={AI_ACCESS} replace />;
+  if (isContributor && !forContributors.some((path) => pathname.startsWith(path)))
+    return <Navigate to={AI_ACCESS} replace />;
 
   return (
     <div className="flex min-h-dvh flex-col min-[900px]:flex-row">

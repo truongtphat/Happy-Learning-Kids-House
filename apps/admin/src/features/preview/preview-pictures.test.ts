@@ -36,6 +36,12 @@ describe('preview pictures', () => {
     expect(getMediaFile).toHaveBeenCalledExactlyOnceWith('cat-id');
   });
 
+  it('takes a picture that is not in the library from the names it was given', async () => {
+    const load = createPictureLoader([{ file: 'cat.png', mediaId: 'waiting-id' }]);
+    expect(Object.keys(await load(lesson))).toEqual(['cat.png']);
+    expect(getMediaFile).toHaveBeenCalledExactlyOnceWith('waiting-id');
+  });
+
   it('leaves out a picture that fails, and tries it again', async () => {
     vi.mocked(getMediaFile).mockResolvedValueOnce({ ok: false, errorKey: 'errors.offline' });
     const load = createPictureLoader();
