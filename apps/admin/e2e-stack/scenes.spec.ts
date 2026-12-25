@@ -7,7 +7,8 @@ import { type Box, boxOf, copyForest, handle } from './scene-editor';
 import { REVIEWER, signIn } from './sign-in';
 
 const KIDS = process.env.KIDS_URL ?? 'http://localhost:5173';
-const LESSON = { id: 'lang-letters-01', title: 'Letters A to E' };
+// No other test makes a draft of it, which would open the lesson differently.
+const LESSON = { id: 'lang-letters-04', title: 'Letters P to T' };
 const ISLAND = { name: 'Math', lessonId: 'math-count-01' };
 const SCREENS = {
   Computer: { width: 1366, height: 768 },

@@ -16,6 +16,8 @@ DreamyLearn (working name): a bilingual, offline-first learning app for children
 
 ![The Studio: editing a question in two languages while the lesson plays next to it](docs/readme-media/studio-editor.webp)
 
+![The scene maker: a bird is moved, Nunu gets a party hat, a right answer is celebrated, then the scene on a phone](docs/readme-media/scene-maker.gif)
+
 ![A question to sort into groups: the cat is with the animals, the bread with the food, egg and bird are waiting](docs/readme-media/sort-into-groups.webp)
 
 ![The Studio: choosing one of nine question formats, each with a picture and a sentence](docs/readme-media/question-formats.webp)

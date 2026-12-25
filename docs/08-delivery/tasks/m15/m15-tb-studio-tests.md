@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M15-TB Gate: from an empty scene to the child's lesson"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
@@ -41,3 +41,16 @@ Prove the whole way in a real browser.
 | 6 | `i18n-check` and `ux-review` skills | clean |
 
 ## Report
+2026-12-25: **pass.**
+
+| # | Result |
+|---|---|
+| 1 | 2186 tests pass; the API suite too, 683 |
+| 2 | 139.2 of 150 KB |
+| 3 | 446 pass, 570 skipped on purpose, 1 failed: the celebration in the sea had a task of 109 ms (limit 100) while other browsers ran. Alone it passes 3 of 3 |
+| 4 | Kids 20 of 20; Studio 10 of 10 on a computer (6 are skipped on a phone: the editor is made for a computer) |
+| 5 | 99 % within 34 ms, see [M15-11](m15-11-checks-publish.md) |
+| 6 | Texts: both languages match, none unused. Accessibility: no findings in English and Vietnamese, on three sizes, with the editor and the publish window |
+
+- `servePublishedPacks` now also answers the service worker, or the offline part tests nothing.
+- The offline steps need the **built** kids app on 5173; the development server has no service worker.
