@@ -63,12 +63,14 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `dashboard` | What needs doing |
 | `editor` | Edit a lesson |
-| `lessons` | List, new lesson, versions, review and publishing |
+| `lessons` | List, new lesson, versions, review and publishing. `review/` lists all texts with the right answers and compares with the published version |
 | `media` | Pictures and recordings |
 | `art-corner` | Coloring pictures and crayons, for admins only. `clean-lines.ts` turns a scan into see-through line art, `kit-draft.ts` holds the crayon limits, `unpublished-changes.ts` names what changes for children. Pictures save each change by itself, crayons are saved together |
 | `preview` | The kids app inside the editor, and the drawing desk in its own window |
 | `scenes` | Scenes behind lessons, for admins only. `list` is the page with all scenes, `editor` the scene editor, `use` chooses the scene of an island or lesson, `scenes-api.ts` has every call. Loaded only when opened |
-| `session` | Staff sign-in |
+| `inbox` | What waits for a decision: lessons in review and proposals, one view per kind in `kinds/`. Contributors follow their own work here |
+| `ai-access` | Asking for access, deciding, guests, connecting AI tools (`/connect`), security log |
+| `session` | Staff sign-in, second step, `usePasswordAgain` for sensitive actions |
 | `voices` | Voices |
 
 ## API: `api/src/DreamyLearn.Api/Features/`
@@ -76,24 +78,28 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
+| `AiAccess` | Who may work with an AI tool and on what: areas, state, guest keys, check word, main switch |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
 | `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneUseEndpoints.cs` chooses the scene of an island or lesson. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
-| `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
+| `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions, old requests and unused uploads |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
-| `Curriculum` | Learning goals taken from lesson content |
+| `Curriculum` | Learning goals: their list for the Studio, and the links from lessons |
+| `AiSignIn` | Sign-in for AI tools: known tools, "Allow", connections, tokens for `/mcp` |
 | `Drafting` | AI drafts (no provider connected) |
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
 | `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty, and adds a scene only when its short name is new |
-| `Lessons` | New lessons, versions, status changes, the list of levels |
-| `Media` | Upload and storage |
+| `Lessons` | New lessons, versions, status changes, levels. `Checks/` judges the content without the database, `LessonReadiness.cs` adds goals and files; every way to review or publish asks it |
+| `Mcp` | What AI tools call: `ToolGuard.cs` stands around every tool (limits, rights, our mistakes, numbers), `Tools/` has the tools (`Tools/Lessons/`: goals, levels, lessons, missing recordings; `LessonFinder.cs` decides what a person may read there; `Tools/Design/`: pictures, Art corner, scenes, ideas; `ProposalWriter.cs` turns arguments into a proposal), `Guides/` the texts they can read, also as MCP resources, with limits filled in by `GuideFacts.cs`, and three ready-made prompts, `Usage/` the numbers. `McpLoginCommand.cs` lists what their database login may do. Never uses types about families (tested) |
+| `Media` | Upload and storage. `WaitingUploads.cs`: uploads that belong to their maker until something with them is accepted. `Uploads/`: one-time addresses for AI tools. `Pictures/`: draws an upload again in the size of its use, with the same rules as the Studio (`clean-lines.ts`, `remove-white.ts`) |
 | `Metrics` | Anonymous totals |
 | `Packs` | Builds packs and the catalog |
 | `Paths` | Learning paths of parents |
+| `Proposals` | The inbox for what AI tools make, except lessons. One class per kind in `Kinds/`; checks and creation are those of the Studio |
 | `Rewards` | Rules for stickers |
-| `StaffAuth` | Staff sign-in and roles |
+| `StaffAuth` | Staff sign-in, roles, sessions, second step, password again for sensitive actions |
 | `Summary` | Parent dashboard |
 | `Sync` | Progress from devices |
 | `Tts` | Sound from text (no provider connected) |

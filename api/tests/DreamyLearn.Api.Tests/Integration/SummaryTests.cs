@@ -105,26 +105,28 @@ public sealed class SummaryTests(PostgresApiFactory factory)
         var code = $"IT-{Guid.NewGuid():N}";
         using var parent = await ApiTestClient.RegisterAsync(factory, ApiTestClient.NewEmail());
         var child = await ApiTestClient.CreateChildAsync(parent, "Mia");
-        var versions = $"/staff/lessons/{await LessonTestData.SeedLessonAsync(factory)}/versions";
+        var lessonId = await LessonTestData.SeedLessonAsync(factory);
         using var author = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Author));
         using var reviewer = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Reviewer));
         using var admin = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Admin));
-        using var created = await author.PostAsync(versions, null, TestContext.Current.CancellationToken);
-        var content = new { curriculum = new[] { new { framework = "vn-gdpt-2018", level = "grade-1", code } } };
-        using var edited = await author.PutAsJsonAsync($"{versions}/1", new { content }, TestContext.Current.CancellationToken);
+        await LessonTestClient.StartVersionAsync(author, lessonId);
+        await LessonTestClient.AddGoalAsync(factory, code);
+        var content = await LessonTestClient.ReadyContentAsync(factory, lessonId);
+        content["curriculum"] = LessonTestClient.Goals(code);
+        using var edited = await LessonTestClient.SaveAsync(author, lessonId, content);
         Assert.DoesNotContain((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
 
-        await MoveAsync(author, versions, "in_review");
-        await MoveAsync(reviewer, versions, "published");
+        await MoveAsync(author, lessonId, "in_review");
+        await MoveAsync(reviewer, lessonId, "published");
         Assert.Contains((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
 
-        await MoveAsync(admin, versions, "archived");
+        await MoveAsync(admin, lessonId, "archived");
         Assert.DoesNotContain((await GetSummaryAsync(parent, child.Id)).Skills, skill => skill.Code == code);
     }
 
-    private static async Task MoveAsync(HttpClient staff, string versions, string to)
+    private static async Task MoveAsync(HttpClient staff, Guid lessonId, string to)
     {
-        using var response = await staff.PostAsJsonAsync($"{versions}/1/transition", new { to, note = (string?)null }, TestContext.Current.CancellationToken);
+        using var response = await LessonTestClient.MoveAsync(staff, lessonId, to);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 

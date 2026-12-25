@@ -15,6 +15,8 @@ export type LessonTransitionTarget = 'draft' | 'in_review' | 'published' | 'arch
 
 export type ApiResult<T> = StaffResult<T>;
 
+export const CHANGED_SINCE = 'lessons.errors.changedSince';
+
 // Error codes the lesson endpoints return; anything else falls back to the shared mapping.
 const LESSON_ERROR_KEYS: Record<string, string> = {
   invalid_transition: 'lessons.errors.invalidTransition',
@@ -27,6 +29,9 @@ const LESSON_ERROR_KEYS: Record<string, string> = {
   version_conflict: 'lessons.errors.versionConflict',
   lesson_place_mismatch: 'lessons.errors.placeMismatch',
   invalid_title: 'lessons.errors.invalidTitle',
+  lesson_not_ready: 'lessons.errors.notReady',
+  changed_since: CHANGED_SINCE,
+  admin_needed: 'lessons.errors.adminNeeded',
 };
 
 const settle = <T>(call: Parameters<typeof staffCall<T>>[0]) => staffCall(call, LESSON_ERROR_KEYS);
@@ -45,7 +50,7 @@ export function createLesson(
 ): Promise<ApiResult<LessonDetail>> {
   return settle(() =>
     getApiClient().POST('/staff/lessons', {
-      body: { levelId, title: { en: title.en, vi: title.vi ?? null } },
+      body: { levelId, title: { en: title.en, vi: title.vi ?? null }, slug: null },
     }),
   );
 }
@@ -87,12 +92,12 @@ export function transitionVersion(
   lessonId: string,
   version: number,
   to: LessonTransitionTarget,
-  note?: string,
+  { note, contentHash }: { note?: string; contentHash?: string } = {},
 ): Promise<ApiResult<components['schemas']['LessonVersionSummaryResponse']>> {
   return settle(() =>
     getApiClient().POST('/staff/lessons/{lessonId}/versions/{version}/transition', {
       params: { path: { lessonId, version } },
-      body: { to, note: note ?? null },
+      body: { to, note: note ?? null, contentHash: contentHash ?? null },
     }),
   );
 }

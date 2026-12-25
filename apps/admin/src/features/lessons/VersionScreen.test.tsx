@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useSession } from '../session/session';
 import {
+  CHANGED_SINCE,
   createDraft,
   getCurrentStaffId,
   getLesson,
@@ -16,6 +17,8 @@ import {
   transitionVersion,
 } from './lessons-api';
 import { VersionScreen } from './VersionScreen';
+
+vi.mock('../editor/goals-api');
 
 vi.mock('../session/session', () => ({ useSession: vi.fn() }));
 vi.mock('./lessons-api', async (importOriginal) => ({
@@ -37,8 +40,12 @@ function version(status: string, authorId: string, content: unknown = { title: '
     authorId,
     reviewerId: null,
     reviewNote: null,
+    pictures: [],
     publishedAt: null,
     content,
+    contentHash: `hash of ${JSON.stringify(content)}`,
+    madeWith: null,
+    reviewNotes: [],
   };
 }
 
@@ -110,7 +117,7 @@ describe('VersionScreen', () => {
     expect(send).toBeEnabled();
     await userEvent.click(send);
 
-    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'draft', 'Add a hint');
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'draft', { note: 'Add a hint' });
     expect(await screen.findByText('Sent back to the author')).toBeInTheDocument();
   });
 
@@ -124,7 +131,9 @@ describe('VersionScreen', () => {
     const dialog = screen.getByRole('dialog', { name: 'Publish this lesson?' });
     await userEvent.click(within(dialog).getByRole('button', { name: 'Approve and publish' }));
 
-    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'published', undefined);
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'published', {
+      contentHash: 'hash of {"title":"Counting"}',
+    });
   });
 
   it('shows a reviewer the lesson, read-only', async () => {
@@ -202,6 +211,70 @@ describe('VersionScreen', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Submit for review' }));
 
-    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'in_review', undefined);
+    expect(transitionVersion).toHaveBeenCalledWith('lesson-1', 2, 'in_review', {});
+  });
+
+  it('publishes what is on the screen, and shows the newest when it changed meanwhile', async () => {
+    givenSession('admin', 'in_review', 'other-author', { title: 'Old' });
+    vi.mocked(transitionVersion).mockResolvedValue({ ok: false, errorKey: CHANGED_SINCE });
+    renderScreen();
+    await screen.findByRole('button', { name: 'Approve and publish' });
+    vi.mocked(getVersion).mockResolvedValue({
+      ok: true,
+      data: version('in_review', 'other-author', { title: 'New' }) as never,
+    });
+
+    const publish = async () => {
+      await userEvent.click(screen.getByRole('button', { name: 'Approve and publish' }));
+      const dialog = within(screen.getByRole('dialog'));
+      await userEvent.click(dialog.getByRole('button', { name: 'Approve and publish' }));
+    };
+    await publish();
+    expect(transitionVersion).toHaveBeenLastCalledWith('lesson-1', 2, 'published', {
+      note: undefined,
+      contentHash: 'hash of {"title":"Old"}',
+    });
+    expect(await screen.findByText(/This changed since you opened it/)).toBeInTheDocument();
+
+    await publish();
+    expect(transitionVersion).toHaveBeenLastCalledWith('lesson-1', 2, 'published', {
+      note: undefined,
+      contentHash: 'hash of {"title":"New"}',
+    });
+  });
+
+  it('lists what the server found, with its place', async () => {
+    givenSession('admin', 'in_review', 'other-author');
+    vi.mocked(transitionVersion).mockResolvedValue({
+      ok: false,
+      errorKey: 'lessons.errors.notReady',
+      problems: [
+        { code: 'link', path: 'activities.1.prompt.vi', text: 'x' },
+        { code: 'new_code', path: 'objective.en', text: 'Words of the server.' },
+      ],
+    });
+    renderScreen();
+    await userEvent.click(await screen.findByRole('button', { name: 'Approve and publish' }));
+    const dialog = within(screen.getByRole('dialog'));
+    await userEvent.click(dialog.getByRole('button', { name: 'Approve and publish' }));
+
+    const list = await screen.findByText(/Web addresses are not possible/);
+    expect(list).toHaveTextContent(/2 · Web addresses/);
+    expect(screen.getByText(/Words of the server\. \(objective\.en\)/)).toBeInTheDocument();
+  });
+
+  it('points the reviewer to unclear places', async () => {
+    givenSession('reviewer', 'in_review', 'other-author');
+    vi.mocked(getVersion).mockResolvedValue({
+      ok: true,
+      data: {
+        ...version('in_review', 'other-author'),
+        reviewNotes: [{ code: 'maybe_phone', path: 'activities.0.hint.en', text: 'x' }],
+      } as never,
+    });
+    renderScreen();
+
+    expect(await screen.findByText('Please look at these places:')).toBeInTheDocument();
+    expect(screen.getByText(/This could be a phone number/)).toBeInTheDocument();
   });
 });

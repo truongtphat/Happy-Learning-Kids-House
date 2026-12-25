@@ -2,27 +2,37 @@ using System.Security.Cryptography;
 using System.Text;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Account;
 using DreamyLearn.Api.Features.ArtCorner;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Features.Curriculum;
 using DreamyLearn.Api.Features.Children;
 using DreamyLearn.Api.Features.Drafting;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Mcp;
+using DreamyLearn.Api.Features.Mcp.Usage;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Media.Pictures;
+using DreamyLearn.Api.Features.Media.Uploads;
 using DreamyLearn.Api.Features.Metrics;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.Paths;
+using DreamyLearn.Api.Features.Proposals;
 using DreamyLearn.Api.Features.Scenes;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using DreamyLearn.Api.Features.Summary;
 using DreamyLearn.Api.Features.Sync;
 using DreamyLearn.Api.Features.Tts;
 using DreamyLearn.Api.Features.Voices;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -41,6 +51,8 @@ builder.WebHost.ConfigureKestrel(options =>
 });
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+// A request that cannot be read is the caller's mistake (400), in development too: tests and production then see the same.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 
 // Only the Cloudflare Tunnel container can reach the API port (the deploy keeps it unpublished), so its forwarded client IP is trusted.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
@@ -62,12 +74,11 @@ if (corsOrigins.Count > 0)
     builder.Services.AddKidsCors(corsOrigins);
 }
 
-var connectionString = builder.Configuration.GetConnectionString("Default")
-    ?? (builder.Environment.IsDevelopment()
-        ? "Host=localhost;Database=dreamylearn"
-        : throw new InvalidOperationException("ConnectionStrings:Default is not configured."));
-builder.Services.AddDbContext<DreamyLearnDbContext>(options =>
-    options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
+builder.Services.AddSingleton(DatabaseLogins.Read(builder.Configuration, builder.Environment.IsDevelopment()));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDbContext<DreamyLearnDbContext>((services, options) => options
+    .UseNpgsql(services.GetRequiredService<DatabaseLogins>().For(services.GetRequiredService<IHttpContextAccessor>().HttpContext))
+    .UseSnakeCaseNamingConvention());
 
 var authOptions = builder.Configuration.GetSection(AuthOptions.SectionName).Get<AuthOptions>() ?? new AuthOptions();
 if (string.IsNullOrEmpty(authOptions.SigningKey))
@@ -82,6 +93,19 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 }
 
 builder.Services.AddSingleton(Options.Create(authOptions));
+var secondStepOptions = builder.Configuration.GetSection(SecondStepOptions.SectionName).Get<SecondStepOptions>() ?? new SecondStepOptions();
+secondStepOptions.Required |= !builder.Environment.IsDevelopment();
+if (secondStepOptions.Required && string.IsNullOrEmpty(secondStepOptions.Key))
+{
+    throw new InvalidOperationException("SecondStep:Key is not configured.");
+}
+
+builder.Services.AddSingleton(Options.Create(secondStepOptions));
+// Made here, so a wrong key stops the start and not the first sign-in.
+builder.Services.AddSingleton(new SecretBox(Options.Create(secondStepOptions)));
+builder.Services.AddSingleton<SecondStepTickets>();
+builder.Services.AddScoped<SecondStepStore>();
+builder.Services.AddScoped<StaffSessions>();
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<SignInLimiter>();
 builder.Services.AddHostedService<ExpiredSessionCleanup>();
@@ -97,8 +121,13 @@ builder.Services.AddScoped<PackBuilder>();
 builder.Services.AddScoped<CatalogPublisher>();
 builder.Services.AddScoped<ArtCornerPublisher>();
 builder.Services.AddScoped<ScenePublisher>();
+builder.Services.AddScoped<AiAccessCheck>();
 builder.Services.AddScoped<LessonPublicationService>();
 builder.Services.AddScoped<LessonDraftService>();
+builder.Services.AddScoped<LessonReadiness>();
+builder.Services.AddScoped<LessonVersionReader>();
+builder.Services.AddScoped<LevelService>();
+builder.Services.AddProposals();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();
@@ -117,8 +146,28 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
         };
-        options.Events = new JwtBearerEvents { OnTokenValidated = AccountExistsValidator.ValidateAsync };
-    });
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                // Sessions of parents and staff mean nothing there, and that database login cannot check them.
+                if (AiSignInOptions.IsForAiTools(context.Request.Path))
+                {
+                    context.NoResult();
+                }
+
+                return Task.CompletedTask;
+            },
+            OnTokenValidated = AccountExistsValidator.ValidateAsync,
+        };
+    })
+    .AddScheme<AuthenticationSchemeOptions, GuestKeyAuthentication>(GuestKeyAuthentication.SchemeName, configureOptions: null);
+
+var aiSignInOptions = AiSignInOptions.Read(builder.Configuration, builder.Environment.IsDevelopment());
+builder.Services.AddAiSignIn(aiSignInOptions, builder.Environment.IsDevelopment());
+builder.Services.AddAiTools();
+builder.Services.AddSingleton<PictureCleaner>();
+builder.Services.AddScoped<PictureUploads>();
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
 builder.Services.AddAuthorization(StaffPolicies.Configure);
@@ -135,6 +184,16 @@ if (args is [CreateStaffCommand.Name, var staffEmail, var staffRole])
     return await CreateStaffCommand.RunAsync(app.Services, staffEmail, staffRole);
 }
 
+if (args is [ResetSecondStepCommand.Name, var resetEmail])
+{
+    return await ResetSecondStepCommand.RunAsync(app.Services, resetEmail);
+}
+
+if (args is [McpLoginCommand.Name])
+{
+    return await McpLoginCommand.RunAsync(app.Services);
+}
+
 app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
@@ -144,6 +203,7 @@ if (corsOrigins.Count > 0)
     app.UseCors(CorsSettings.PolicyName);
 }
 
+app.UseMcpGate();
 app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
@@ -157,8 +217,11 @@ app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapStaffAuthEndpoints();
+app.MapSecondStepEndpoints();
 app.MapLessonEndpoints();
+app.MapLessonInboxEndpoints();
 app.MapLevelEndpoints();
+app.MapGoalEndpoints();
 app.MapVoiceEndpoints();
 app.MapChildEndpoints();
 app.MapAccessEndpoints();
@@ -175,6 +238,17 @@ app.MapMetricsEndpoints();
 app.MapArtCornerEndpoints();
 app.MapSceneEndpoints();
 app.MapSceneUseEndpoints();
+app.MapProposalEndpoints();
+app.MapAccessRequestEndpoints();
+app.MapPeopleEndpoints();
+app.MapPasswordResetEndpoints();
+app.MapGuestEndpoints();
+app.MapAiSettingsEndpoints();
+app.MapAuthorizeEndpoints();
+app.MapConnectionEndpoints();
+app.MapUsageEndpoints();
+app.MapAiTools();
+app.MapPictureUploads();
 
 app.Run();
 return 0;

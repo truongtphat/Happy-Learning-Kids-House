@@ -25,18 +25,18 @@ public sealed class LessonFlowTests(PostgresApiFactory factory)
         using var created = await authorClient.PostAsync(versionsPath, null, cancellationToken);
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
 
-        using var edited = await authorClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { title = "Counting" } }, cancellationToken);
+        using var edited = await LessonTestClient.SaveAsync(authorClient, lessonId, await LessonTestClient.ReadyContentAsync(factory, lessonId));
         Assert.Equal(HttpStatusCode.OK, edited.StatusCode);
         var editedVersion = await ApiTestClient.ReadAsync<LessonVersionResponse>(edited);
 
-        using var submitted = await authorClient.PostAsJsonAsync($"{versionsPath}/1/transition", new { to = "in_review", note = (string?)null }, cancellationToken);
+        using var submitted = await LessonTestClient.MoveAsync(authorClient, lessonId, "in_review");
         Assert.Equal(HttpStatusCode.OK, submitted.StatusCode);
 
-        using var published = await reviewerClient.PostAsJsonAsync($"{versionsPath}/1/transition", new { to = "published", note = "Looks good." }, cancellationToken);
+        using var published = await LessonTestClient.MoveAsync(reviewerClient, lessonId, "published", note: "Looks good.");
         Assert.Equal(HttpStatusCode.OK, published.StatusCode);
         Assert.Equal(1, await LessonTestData.CurrentPublishedVersionAsync(factory, lessonId));
 
-        using var editPublished = await authorClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { title = "Changed" } }, cancellationToken);
+        using var editPublished = await authorClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { } }, cancellationToken);
         Assert.Equal(HttpStatusCode.Conflict, editPublished.StatusCode);
         Assert.Contains("not_draft", await ApiTestClient.ErrorCodesAsync(editPublished));
 
@@ -44,6 +44,6 @@ public sealed class LessonFlowTests(PostgresApiFactory factory)
         Assert.Equal(HttpStatusCode.Created, secondDraft.StatusCode);
         var copied = await ApiTestClient.ReadAsync<LessonVersionResponse>(secondDraft);
         Assert.Equal(2, copied.Version);
-        Assert.Equal(editedVersion.Content.GetRawText(), copied.Content.GetRawText());
+        Assert.Equal(editedVersion.ContentHash, copied.ContentHash);
     }
 }

@@ -40,6 +40,8 @@ public sealed class Lesson
 
 public sealed class LessonVersion
 {
+    public const int MaxToolNameLength = 60;
+
     public required Guid Id { get; set; }
     public required Guid LessonId { get; set; }
     public required int Version { get; set; }
@@ -48,6 +50,10 @@ public sealed class LessonVersion
     public Guid? AuthorId { get; set; }
     public Guid? ReviewerId { get; set; }
     public string? ReviewNote { get; set; }
+    public DateTimeOffset? SentAt { get; set; }
+
+    // Name of the AI tool that worked on this or an earlier version. Empty: made by hand.
+    public string? MadeWith { get; set; }
     public string? PackUrl { get; set; }
     public string? PackHash { get; set; }
     public DateTimeOffset? PublishedAt { get; set; }
@@ -67,6 +73,15 @@ public sealed class MediaAsset
     public Guid? VoiceId { get; set; }
     public required long Bytes { get; set; }
     public int? DurationMs { get; set; }
+
+    // Set while an upload by an AI tool waits: only its maker may use it. Empty: it is in the library.
+    public Guid? OwnerId { get; set; }
+    public DateTimeOffset? UploadedAt { get; set; }
+    public string? MadeWith { get; set; }
+
+    // Where the picture comes from and what drew it, as the maker says. For the review.
+    public string? Source { get; set; }
+    public string? DrawnWith { get; set; }
 }
 
 public sealed class Voice

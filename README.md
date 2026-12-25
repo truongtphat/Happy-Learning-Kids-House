@@ -2,6 +2,26 @@
 
 DreamyLearn (working name): a bilingual, offline-first learning app for children aged 6–8, guided by Nunu the capybara.
 
+## AI factor
+
+AI does much of the work, and a person decides what children see.
+
+**Design with your own AI tool.** Connect Claude Code or Codex to the Studio and ask, for example, "Find a grade 1 math goal with few lessons and make one lesson for it". The tool finds the goal, writes the lesson in English and Vietnamese and sends it to the inbox. A person reads every text, an admin publishes, and a child plays it.
+
+![Connecting an AI tool, its lesson in the inbox, all texts with the right answers, publishing, and a child playing the lesson on a phone](docs/readme-media/design-with-ai.gif)
+
+**A person has the last word.** AI tools can also propose coloring pictures, crayons, scenes, levels and ideas. Each one is accepted as a draft or declined with a reason, which the tool reads to do better next time.
+
+![A coloring picture accepted as a hidden draft, a scene with a party hat declined with a reason, and the reason in the maker's inbox](docs/readme-media/review-ai-work.gif)
+
+*Both recordings show the real app. A small test program takes the place of the AI tool: it signs in and uses the same tools.*
+
+- **An open door with a guard.** Tools connect through [MCP](https://modelcontextprotocol.io), an open standard: Claude Code and Codex by signing in, others with a guest key ([guide](docs/03-content/designing-with-ai.md)). There is no tool to publish or delete, the database login of AI tools cannot open family data, and one switch ends all access at once. [50 ways to cheat](docs/05-policies/ai-access-security.md#attack-list) are written down, each with a test.
+- **AI pictures, finished by hand.** Nunu, the islands and the lesson pictures began as AI prompts; each was cropped and reviewed by a person, and every prompt is logged ([art README](content/art/README.md)).
+- **Built with AI agents.** One developer works with Claude, Gemini and Codex under shared rules ([AGENTS.md](AGENTS.md)) and reusable skills.
+- **No child data for AI.** AI sees lesson content only, never anything about a child or a family.
+- **Planned:** AI inside the Studio, for people without their own tool, and AI voices. The server is prepared for both, but no provider is connected yet.
+
 ## Highlights
 
 ![The world map: Nunu stands on the Language island, and a bar offers the next lesson](docs/readme-media/world-map.webp)
@@ -68,16 +88,6 @@ Key moments from the running app, with made-up families and seed lessons.
 **The Studio.** An author drafts a new version, sees every change in the live preview and what is missing, and sends it; a second person publishes it.
 
 ![The Studio: finding a lesson, editing it in two languages with a live preview, fixing a missing text, review and publishing](docs/readme-media/admin-studio.gif)
-
-## AI factor
-
-AI speeds up the work, and a person stays in charge of what children see.
-
-- **AI-assisted lesson drafting.** The CMS asks an LLM for a draft lesson from a topic, island, level and activity types. The output is validated against the lesson schema, filtered (no links or markup) and never saved automatically; a human edits, reviews and publishes it.
-- **AI text-to-speech voices.** Missing audio is generated per voice and accent and converted to small Opus files; the kids app falls back from the preferred voice to another voice to plain text, so a missing file never breaks a lesson. Human-recorded voices can be added alongside.
-- **AI-generated art with manual cleanup.** Nunu the mascot, islands, icons and the lesson pictures start from AI image prompts; the pictures are cropped, sized and reviewed by hand. Small tools in `content/` help: `cloudflare-art` generates simple pictures on Cloudflare Workers AI's free tier, `gemini-art` and `convert-art` turn Gemini results into lesson-ready 512 px pictures, and every prompt is logged ([art README](content/art/README.md)).
-- **Built with AI agents.** One developer works with Claude, Gemini and Codex under shared rules ([AGENTS.md](AGENTS.md)) and reusable skills.
-- **Child safety.** No child data is ever sent to an AI provider; AI only sees lesson text the staff entered.
 
 ## Documentation
 

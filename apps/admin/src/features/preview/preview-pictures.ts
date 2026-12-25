@@ -5,6 +5,7 @@ import { mediaFileName } from '../media/media-name';
 const PICTURE_KEYS = ['image', 'background', 'crossing'];
 
 export type PreviewPictures = Record<string, Blob>;
+export type KnownPicture = { file: string; mediaId: string };
 export type LoadPictures = (content: unknown) => Promise<PreviewPictures>;
 
 /** File names of every picture used anywhere in the lesson or scene. */
@@ -20,19 +21,27 @@ export function pictureNames(content: unknown): string[] {
 /**
  * The kids app cannot load stored pictures itself: they need a staff sign-in. Each one is loaded
  * once per editor. A picture that is missing or fails is left out, and tried again next time.
+ * `known`: pictures that are not in the library yet, because they wait for a decision.
  */
-export function createPictureLoader(): LoadPictures {
+export function createPictureLoader(known: readonly KnownPicture[] = []): LoadPictures {
   const files = new Map<string, Blob>();
 
   return async (content) => {
     const names = pictureNames(content);
     const missing = names.filter((name) => !files.has(name));
-    const listed = missing.length > 0 ? await listMedia({ kind: 'image' }) : undefined;
-    const assets = listed?.ok ? listed.data : [];
+    const idOf = new Map(known.map(({ file, mediaId }) => [file, mediaId]));
+    if (missing.some((name) => !idOf.has(name))) {
+      const listed = await listMedia({ kind: 'image' });
+      const assets = listed.ok ? listed.data : [];
+      for (const asset of assets) {
+        const name = mediaFileName(asset);
+        if (!idOf.has(name)) idOf.set(name, asset.id);
+      }
+    }
     await Promise.all(
       missing.map(async (name) => {
-        const asset = assets.find((candidate) => mediaFileName(candidate) === name);
-        const file = asset ? await getMediaFile(asset.id) : undefined;
+        const id = idOf.get(name);
+        const file = id ? await getMediaFile(id) : undefined;
         if (file?.ok) files.set(name, file.data);
       }),
     );

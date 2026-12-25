@@ -60,6 +60,23 @@ public sealed class MediaUploadTests(PostgresApiFactory factory)
         Assert.Contains("file_too_large", await ApiTestClient.ErrorCodesAsync(response));
     }
 
+    [Theory]
+    [InlineData("application/json", "{}")]
+    [InlineData("multipart/form-data; boundary=x", "--x\r\nContent-Disposition: form-data; name=\"kind\"\r\n\r\nima")]
+    [InlineData("multipart/form-data", "no boundary")]
+    public async Task ABodyThatIsNoCompleteFormIsRefused(string contentType, string body)
+    {
+        var author = await StaffTestAccounts.SeedAsync(factory, StaffRole.Author);
+        using var client = await StaffTestAccounts.SignInAsync(factory, author);
+        using var content = new StringContent(body);
+        content.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse(contentType);
+
+        using var response = await client.PostAsync(MediaPath, content, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["unsupported_media"], await ApiTestClient.ErrorCodesAsync(response));
+    }
+
     [Fact]
     public async Task HtmlNamedAsPngIsRefused()
     {

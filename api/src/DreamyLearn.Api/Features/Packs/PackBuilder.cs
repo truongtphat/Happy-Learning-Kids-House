@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Packs;
 
-public sealed record PackBuildResult(string PackUrl, string PackHash);
+public sealed record PackBuildResult(string PackUrl, string PackHash, IReadOnlyList<string> MediaKeys);
 
 public sealed class PackBuilder(DreamyLearnDbContext db, IMediaStorage storage, IPackSourceReader sourceReader)
 {
@@ -17,8 +17,14 @@ public sealed class PackBuilder(DreamyLearnDbContext db, IMediaStorage storage, 
     public async Task<PackPlan> CheckAsync(Lesson lesson, LessonVersion version, CancellationToken cancellationToken)
     {
         var voices = await db.Voices.AsNoTracking().ToListAsync(cancellationToken);
-        var images = await db.MediaAssets.AsNoTracking().Where(asset => asset.Kind == MediaKind.Image).ToListAsync(cancellationToken);
-        var audio = await db.MediaAssets.AsNoTracking().Where(asset => asset.Kind == MediaKind.Audio).ToListAsync(cancellationToken);
+        // Whoever worked on this lesson may use their own uploads in it, nobody else's.
+        var makers = await db.LessonVersions
+            .Where(earlier => earlier.LessonId == lesson.Id && earlier.Version <= version.Version && earlier.AuthorId != null)
+            .Select(earlier => earlier.AuthorId!.Value)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+        var images = await db.MediaAssets.AsNoTracking().UsableBy(makers).Where(asset => asset.Kind == MediaKind.Image).ToListAsync(cancellationToken);
+        var audio = await db.MediaAssets.AsNoTracking().UsableBy(makers).Where(asset => asset.Kind == MediaKind.Audio).ToListAsync(cancellationToken);
 
         return PackPlanner.Plan(lesson.Slug, version.Id, version.ContentJson, voices, images, audio);
     }
@@ -53,7 +59,7 @@ public sealed class PackBuilder(DreamyLearnDbContext db, IMediaStorage storage, 
         var manifest = PackManifestWriter.Write(lesson.Slug, version.Version, ManifestEntries(plan));
         await SaveAsync($"{folder}/{ManifestFileName}", manifest, cancellationToken);
 
-        return new PackBuildResult($"{folder}/{ManifestFileName}", PackManifestWriter.Hash(manifest));
+        return new PackBuildResult($"{folder}/{ManifestFileName}", PackManifestWriter.Hash(manifest), plan.Files.Select(file => file.SourceKey).OfType<string>().ToList());
     }
 
     private static IEnumerable<PackManifestFile> ManifestEntries(PackPlan plan) =>

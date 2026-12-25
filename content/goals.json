@@ -1,0 +1,382 @@
+[
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-ALPHABET",
+    "name": {
+      "en": "Letters of the alphabet",
+      "vi": "Nhận biết và viết các chữ cái"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-NUMBERS-1-20",
+    "name": {
+      "en": "Numbers 1 to 20",
+      "vi": "Nhận biết và viết các số 1–20"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-ANIMALS",
+    "name": {
+      "en": "Animals (cat, dog, fish, bird, frog)",
+      "vi": "Động vật"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-COLOURS",
+    "name": {
+      "en": "Colours (red, blue, green, yellow)",
+      "vi": "Màu sắc"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-FAMILY-FRIENDS",
+    "name": {
+      "en": "Family and friends (mum, dad, sister, brother)",
+      "vi": "Gia đình và bạn bè"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-BODY-FACE",
+    "name": {
+      "en": "The body and the face (arm, ear, eye, head)",
+      "vi": "Cơ thể và khuôn mặt"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-FOOD-DRINK",
+    "name": {
+      "en": "Food and drink (apple, banana, bread, milk)",
+      "vi": "Đồ ăn thức uống"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-SCHOOL",
+    "name": {
+      "en": "School (book, pen, ruler)",
+      "vi": "Trường học"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-TOYS",
+    "name": {
+      "en": "Toys (ball, doll, robot)",
+      "vi": "Đồ chơi"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-HOME",
+    "name": {
+      "en": "The home (bed, door, clock)",
+      "vi": "Ngôi nhà"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-WORLD",
+    "name": {
+      "en": "The world around us (tree, flower, sun)",
+      "vi": "Thế giới quanh ta"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-SPORTS",
+    "name": {
+      "en": "Sports and leisure (run, swim, sing)",
+      "vi": "Thể thao và giải trí"
+    }
+  },
+  {
+    "framework": "cambridge-yle",
+    "subject": "english",
+    "level": "pre-a1-starters",
+    "code": "YLE-STA-TRANSPORT",
+    "name": {
+      "en": "Transport (bus, train, plane)",
+      "vi": "Phương tiện đi lại"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-COUNT-10",
+    "name": {
+      "en": "Count, read and write numbers up to 10",
+      "vi": "Đếm, đọc, viết các số trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-RECOGNISE-10",
+    "name": {
+      "en": "Recognise numbers up to 10 and match them to quantities",
+      "vi": "Nhận biết số và lượng trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-COMPARE-10",
+    "name": {
+      "en": "Compare numbers up to 10: more, fewer, equal (>, <, =)",
+      "vi": "So sánh các số trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-ORDER-10",
+    "name": {
+      "en": "Put numbers up to 10 in order",
+      "vi": "Sắp xếp thứ tự các số trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-ADD-10",
+    "name": {
+      "en": "Addition within 10",
+      "vi": "Phép cộng trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-SUB-10",
+    "name": {
+      "en": "Subtraction within 10 (take away)",
+      "vi": "Phép trừ trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-PAIRS-10",
+    "name": {
+      "en": "Split numbers up to 10 into two parts",
+      "vi": "Tách và gộp các số trong phạm vi 10"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-GEO-FLAT",
+    "name": {
+      "en": "Flat shapes: circle, square, triangle, rectangle",
+      "vi": "Hình tròn, hình vuông, hình tam giác, hình chữ nhật"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-GEO-SOLID",
+    "name": {
+      "en": "Solid shapes: cube and rectangular box",
+      "vi": "Khối lập phương, khối hộp chữ nhật"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-GEO-PLACE",
+    "name": {
+      "en": "Positions: on, under, left, right, in front, behind, between",
+      "vi": "Vị trí: trên, dưới, trái, phải, trước, sau, giữa"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-100",
+    "name": {
+      "en": "Count, read and write numbers up to 100; tens and ones",
+      "vi": "Đếm, đọc, viết các số đến 100; chục và đơn vị"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-COMPARE-100",
+    "name": {
+      "en": "Compare numbers up to 100",
+      "vi": "So sánh các số trong phạm vi 100"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-NUM-ORDER-100",
+    "name": {
+      "en": "Put numbers up to 100 in order",
+      "vi": "Sắp xếp thứ tự các số trong phạm vi 100"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-LENGTH",
+    "name": {
+      "en": "Compare lengths: longer, shorter",
+      "vi": "So sánh độ dài: dài hơn, ngắn hơn"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-LENGTH-CM",
+    "name": {
+      "en": "Measure in centimetres",
+      "vi": "Đo độ dài theo xăng-ti-mét"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-ADD-100",
+    "name": {
+      "en": "Addition within 100, no carrying",
+      "vi": "Phép cộng không nhớ trong phạm vi 100"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-SUB-100",
+    "name": {
+      "en": "Subtraction within 100, no borrowing",
+      "vi": "Phép trừ không nhớ trong phạm vi 100"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-TIME-CLOCK",
+    "name": {
+      "en": "Read o'clock times",
+      "vi": "Xem giờ đúng trên đồng hồ"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "math",
+    "level": "grade-1",
+    "code": "GDPT-M1-TIME-WEEK",
+    "name": {
+      "en": "Days of the week and the calendar",
+      "vi": "Các ngày trong tuần, xem lịch"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-LETTERS",
+    "name": {
+      "en": "Read the letters and sounds, also ch, gh, ngh and similar",
+      "vi": "Đọc chữ cái và âm, cả ch, gh, ngh …"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-TONES",
+    "name": {
+      "en": "Read the five tone marks",
+      "vi": "Đọc các dấu thanh"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-RHYMES",
+    "name": {
+      "en": "Read rhymes (vần), such as an, ôm, uyên",
+      "vi": "Đọc các vần, như an, ôm, uyên"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-WORDS",
+    "name": {
+      "en": "Read words and match them to pictures",
+      "vi": "Đọc từ và nối với hình"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-SPELLING",
+    "name": {
+      "en": "Spelling: c or k, g or gh, ng or ngh; capital letters",
+      "vi": "Chính tả: c/k, g/gh, ng/ngh; viết hoa"
+    }
+  },
+  {
+    "framework": "vn-gdpt-2018",
+    "subject": "vietnamese",
+    "level": "grade-1",
+    "code": "GDPT-V1-READ",
+    "name": {
+      "en": "Read and understand sentences and short texts",
+      "vi": "Đọc hiểu câu và đoạn ngắn"
+    }
+  }
+]

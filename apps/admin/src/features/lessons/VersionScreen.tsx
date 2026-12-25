@@ -10,11 +10,14 @@ import { useWideScreen } from '../../shared/ui/use-wide-screen';
 import type { LessonDraft } from '../editor/draft-ops';
 import { LessonEditor } from '../editor/LessonEditor';
 import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
+import { MadeWith } from '../inbox/MadeWith';
 import { LivePreview } from '../preview/LivePreview';
 import { openPreview } from '../preview/open-preview';
 import { createPictureLoader } from '../preview/preview-pictures';
 import { useSceneOfLesson } from '../scenes/use/use-scene-of-lesson';
 import { useSession } from '../session/session';
+import type { ContentProblem, StaffResult } from '../session/staff-call';
+import { ContentProblemList } from './ContentProblemList';
 import {
   availableActions,
   canCreateDraft,
@@ -25,7 +28,9 @@ import {
 import { useCurrentStaffId, useLesson, useVersion } from './lesson-hooks';
 import { readBackTo } from './lesson-list-address';
 import {
+  CHANGED_SINCE,
   createDraft,
+  getVersion,
   isStatus,
   type LessonDetail,
   type LessonTransitionTarget,
@@ -33,6 +38,7 @@ import {
   saveContent,
   transitionVersion,
 } from './lessons-api';
+import { ReviewDetails } from './review/ReviewDetails';
 import { PublishDialog, SendBackDialog } from './ReviewDialogs';
 import { StatusBadge } from './StatusBadge';
 
@@ -131,10 +137,13 @@ function VersionBody({
   const [draft, setDraft] = useState<LessonDraft>(() => version.content as LessonDraft);
   const [savedJson, setSavedJson] = useState(() => JSON.stringify(version.content));
   const [openDialog, setOpenDialog] = useState<'publish' | 'requestChanges'>();
+  // Publishing names exactly the content that is on the screen.
+  const [shownHash, setShownHash] = useState(version.contentHash);
   const [errorKey, setErrorKey] = useState<string>();
+  const [problems, setProblems] = useState<ContentProblem[]>([]);
   const [doneKey, setDoneKey] = useState<string>();
   const [busy, setBusy] = useState(false);
-  const [loadPictures] = useState(createPictureLoader);
+  const [loadPictures] = useState(() => createPictureLoader(version.pictures));
   const scene = useSceneOfLesson(lessonId, lesson?.levelId, role === 'admin');
   const isWideScreen = useWideScreen();
   const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
@@ -155,25 +164,43 @@ function VersionBody({
   const canStartDraft =
     canCreateDraft(role) && isLatest && (status === 'published' || status === 'archived');
 
-  async function run(
-    call: () => Promise<{ ok: true } | { ok: false; errorKey: string }>,
-    successKey?: string,
-  ) {
+  async function run(call: () => Promise<StaffResult<unknown>>, successKey?: string) {
     setBusy(true);
     setErrorKey(undefined);
+    setProblems([]);
     setDoneKey(undefined);
     const result = await call();
     setBusy(false);
     if (result.ok) {
       setDoneKey(successKey);
       onChanged();
-    } else setErrorKey(result.errorKey);
+    } else {
+      setErrorKey(result.errorKey);
+      setProblems(result.problems ?? []);
+      if (result.errorKey === CHANGED_SINCE) await showNewest();
+    }
+  }
+
+  async function showNewest() {
+    const newest = await getVersion(lessonId, versionNumber);
+    if (!newest.ok) return;
+    show(newest.data);
+    onChanged();
+  }
+
+  function show(newest: LessonVersion) {
+    setDraft(newest.content as LessonDraft);
+    setSavedJson(JSON.stringify(newest.content));
+    setShownHash(newest.contentHash);
   }
 
   function saveDraft(nextDraft: LessonDraft) {
     void run(async () => {
       const result = await saveContent(lessonId, versionNumber, nextDraft);
-      if (result.ok) setSavedJson(JSON.stringify(nextDraft));
+      if (result.ok) {
+        setSavedJson(JSON.stringify(nextDraft));
+        setShownHash(result.data.contentHash);
+      }
       return result;
     }, 'editor.done.saved');
   }
@@ -181,7 +208,11 @@ function VersionBody({
   function transition(action: LessonAction, note?: string) {
     setOpenDialog(undefined);
     void run(
-      () => transitionVersion(lessonId, versionNumber, ACTION_TARGETS[action], note),
+      () =>
+        transitionVersion(lessonId, versionNumber, ACTION_TARGETS[action], {
+          note,
+          contentHash: action === 'publish' ? shownHash : undefined,
+        }),
       DONE_KEYS[action],
     );
   }
@@ -295,10 +326,29 @@ function VersionBody({
         }
         messages={
           <>
-            {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
+            {errorKey ? (
+              <Notice tone="error">
+                <p>{t(errorKey)}</p>
+                <ContentProblemList problems={problems} />
+              </Notice>
+            ) : null}
             {doneKey ? <Notice tone="success">{t(doneKey)}</Notice> : null}
             {status === 'in_review' && actions.length > 0 && showsLivePreview ? (
               <p>{t('editor.review.intro')}</p>
+            ) : null}
+            {status === 'in_review' && version.reviewNotes.length > 0 ? (
+              <Notice tone="warning">
+                <p>{t('editor.review.pleaseCheck')}</p>
+                <ContentProblemList problems={version.reviewNotes} />
+              </Notice>
+            ) : null}
+            {version.madeWith ? (
+              <p className="text-ink-soft">
+                <MadeWith tool={version.madeWith} person={version.madeBy} />
+              </p>
+            ) : null}
+            {status === 'in_review' ? (
+              <ReviewDetails lessonId={lessonId} version={version} content={draft} />
             ) : null}
             {status === 'draft' && version.reviewNote ? (
               <Notice tone="warning">

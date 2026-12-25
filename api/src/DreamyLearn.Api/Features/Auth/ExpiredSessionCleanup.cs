@@ -1,4 +1,9 @@
 using DreamyLearn.Api.Data;
+using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.AiSignIn;
+using DreamyLearn.Api.Features.Mcp.Usage;
+using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Media.Uploads;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Auth;
@@ -51,6 +56,15 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
             var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
             var deleted = await DeleteExpiredAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeleted(deleted);
+            await db.KnownComputers.Where(computer => computer.ExpiresAt < DateTimeOffset.UtcNow).ExecuteDeleteAsync(cancellationToken);
+            await AiSignInCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
+            await UsageCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
+            var deletedRequests = await AiAccessCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
+            LogDeletedRequests(deletedRequests);
+            var storage = scope.ServiceProvider.GetRequiredService<IMediaStorage>();
+            var deletedUploads = await WaitingUploads.DeleteUnusedAsync(db, storage, DateTimeOffset.UtcNow, cancellationToken);
+            LogDeletedUploads(deletedUploads);
+            await PictureUploads.DeleteOldAddressesAsync(db, DateTimeOffset.UtcNow, cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -62,6 +76,12 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
     [LoggerMessage(Level = LogLevel.Information, Message = "Deleted {Count} expired sessions")]
     private partial void LogDeleted(int count);
 
-    [LoggerMessage(Level = LogLevel.Error, Message = "Deleting expired sessions failed")]
+    [LoggerMessage(Level = LogLevel.Information, Message = "Deleted {Count} old access requests")]
+    private partial void LogDeletedRequests(int count);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Deleted {Count} unused uploads")]
+    private partial void LogDeletedUploads(int count);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "The daily cleanup failed")]
     private partial void LogFailed(Exception exception);
 }

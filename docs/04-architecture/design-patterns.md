@@ -2,7 +2,7 @@
 category: architecture
 title: "Design patterns and techniques"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 04-architecture/system-flows.md
@@ -21,6 +21,8 @@ What we use, where, which problem it solves, and what it costs. Database techniq
 | **Outbox queue** | `progressEvents` in IndexedDB, `features/sync` | A result must survive a closed app and a lost connection | Results reach the parent page a little later |
 | **Idempotent writes** | Event ids made on the device | Sending again after a lost answer would count twice | The server looks up each id |
 | **Merge that never loses** | `ProgressMerge.cs`, `merge-server-progress.ts` | Two devices, any order of arrival | A result cannot be taken back |
+| **One class per kind** | `Features/Proposals/IProposalKind.cs`, listed in `ProposalSetup.cs` | A growing `switch` in every step of deciding | Kinds must fit one contract |
+| **Name what you saw** | `contentHash` when publishing and accepting | Someone changes the content after the admin looked at it | One more question when it did change |
 | **Unchangeable versions** | Lesson packs `v1`, `v2` | Old files in a cache; a lesson changing while a child plays | A small correction needs a new version |
 | **Content is data** | `packages/lesson-schema` | A new lesson needs no app release | The schema must stay compatible |
 | **One schema for everyone** | Zod in the apps, Studio and content tools | Four places that understand a lesson differently | The .NET API does not have it and checks little until [M16-02](../08-delivery/tasks/m16/m16-02-lessons-api.md) |

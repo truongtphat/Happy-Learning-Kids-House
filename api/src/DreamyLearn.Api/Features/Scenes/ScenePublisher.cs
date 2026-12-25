@@ -11,17 +11,15 @@ public sealed record ScenePictures(IReadOnlyList<MediaAsset> Found, IReadOnlyLis
 
 public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storage, CatalogPublisher catalog)
 {
-    private const string MediaFolder = "media/image";
-
     public static string FolderOf(string slug, int version) => $"packs/scenes/{slug}/v{version}";
 
     public async Task<ScenePictures> FindPicturesAsync(SceneContent content, CancellationToken cancellationToken)
     {
-        var keys = SceneContentRules.Pictures(content).Select(name => $"{MediaFolder}/{name}").ToList();
+        var keys = SceneContentRules.Pictures(content).Select(name => PictureFiles.KeyOf(name)).ToList();
         var found = await db.MediaAssets.AsNoTracking()
             .Where(asset => asset.Kind == MediaKind.Image && keys.Contains(asset.R2Key))
             .ToListAsync(cancellationToken);
-        var missing = keys.Except(found.Select(asset => asset.R2Key), StringComparer.Ordinal).Select(NameOf).ToList();
+        var missing = keys.Except(found.Select(asset => asset.R2Key), StringComparer.Ordinal).Select(PictureFiles.NameOf).ToList();
         return new ScenePictures(found, missing);
     }
 
@@ -60,7 +58,7 @@ public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storag
         }
 
         var entries = pictures
-            .Select(picture => new SceneFileEntry(NameOf(picture.R2Key), picture.Bytes))
+            .Select(picture => new SceneFileEntry(PictureFiles.NameOf(picture.R2Key), picture.Bytes))
             .Prepend(new SceneFileEntry("scene.json", Encoding.UTF8.GetByteCount(json)))
             .ToList();
         await SaveJsonAsync($"{folder}/files.json", SceneJson.Write(new SceneFileList(entries)), cancellationToken);
@@ -71,7 +69,7 @@ public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storag
     {
         await using var content = await storage.OpenReadAsync(picture.R2Key, cancellationToken)
             ?? throw new FileNotFoundException("A scene picture is missing in the media storage.", picture.R2Key);
-        await storage.SaveAsync($"{folder}/{NameOf(picture.R2Key)}", content, "image/webp", cancellationToken);
+        await storage.SaveAsync($"{folder}/{PictureFiles.NameOf(picture.R2Key)}", content, "image/webp", cancellationToken);
     }
 
     private async Task SaveJsonAsync(string key, string json, CancellationToken cancellationToken)
@@ -79,6 +77,4 @@ public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storag
         using var content = new MemoryStream(Encoding.UTF8.GetBytes(json));
         await storage.SaveAsync(key, content, "application/json", cancellationToken);
     }
-
-    private static string NameOf(string key) => key[(MediaFolder.Length + 1)..];
 }

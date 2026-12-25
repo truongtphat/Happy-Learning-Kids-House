@@ -9,7 +9,10 @@
     "media": "Media library",
     "home": "Home",
     "artCorner": "Art corner",
-    "scenes": "Scenes"
+    "scenes": "Scenes",
+    "signInSafety": "Sign-in safety",
+    "aiAccess": "AI access",
+    "inbox": "Inbox"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -29,12 +32,17 @@
     "missing_file": "Choose a file to upload.",
     "invalid_kind": "Choose a valid kind.",
     "invalid_locale": "Choose a valid language.",
-    "voice_not_found": "The selected voice no longer exists."
+    "voice_not_found": "The selected voice no longer exists.",
+    "wrong_code": "This code is not right or was already used. Wait for the next one and try again.",
+    "wrong_password": "The password is not right.",
+    "password_needed": "Enter your password again to do this.",
+    "ticket_not_valid": "That took too long. Enter your email and password again."
   },
   "roles": {
     "admin": "Admin",
     "author": "Author",
-    "reviewer": "Reviewer"
+    "reviewer": "Reviewer",
+    "contributor": "Contributor"
   },
   "lessons": {
     "title": "Lessons",
@@ -74,17 +82,38 @@
       "reviewerIsAuthor": "A reviewer cannot publish a version they wrote.",
       "notDraft": "Only drafts can be edited.",
       "noteRequired": "Add a note for the author.",
-      "invalidContent": "The content must be a JSON object.",
+      "invalidContent": "The content cannot be saved like this.",
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
       "versionConflict": "Someone else changed this lesson at the same time. Reload and try again.",
       "placeMismatch": "The lesson no longer matches its level. Its place and language cannot be changed.",
-      "invalidTitle": "Write a title in both languages: one line, up to 80 characters, without \"<\"."
+      "invalidTitle": "Write a title in both languages: one line, up to 80 characters, without \"<\".",
+      "notReady": "The lesson is not ready yet.",
+      "changedSince": "This changed since you opened it. You now see the newest version; look again.",
+      "adminNeeded": "An AI tool worked on this lesson, so only an admin can publish it."
     },
     "search": "Find a lesson",
     "noMatch": "No lesson matches. Try another word or status.",
     "teaches": "Teaches",
-    "onlyFirst": "The list shows the first {{count}} lessons only."
+    "onlyFirst": "The list shows the first {{count}} lessons only.",
+    "problems": {
+      "unreadable_json": "The JSON has a field twice or is nested too deeply.",
+      "odd_number": "Use plain whole numbers.",
+      "unknown_field": "There is a field that does not belong here.",
+      "hidden_character": "There is an invisible or unusual character. Type this text again.",
+      "foreign_letter": "Only letters and digits of English and Vietnamese are possible.",
+      "missing_text": "A text is missing in one language.",
+      "markup": "Code such as HTML is not possible.",
+      "link": "Web addresses are not possible.",
+      "contact": "Email addresses and phone numbers are not possible.",
+      "wrong_sum": "The answer marked as right does not solve the sum.",
+      "bad_file_name": "A picture or sound has an impossible file name.",
+      "missing_media": "A picture or sound is not uploaded.",
+      "unknown_goal": "Add at least one learning goal that we know.",
+      "maybe_link": "This could be a web address or another app.",
+      "maybe_phone": "This could be a phone number.",
+      "check_sum": "Please check the sum."
+    }
   },
   "newLesson": {
     "title": "New lesson",
@@ -118,21 +147,18 @@
       "minutes": "Estimated minutes",
       "stars": "Stars",
       "xp": "XP reward",
-      "curriculum": "Curriculum",
-      "framework": "Framework",
-      "code": "Code",
-      "addTag": "Add curriculum tag",
-      "removeTag": "Remove tag",
       "prompt": "Prompt",
       "hint": "Hint",
       "correct": "Feedback when correct",
       "retry": "Feedback to try again",
       "enLabel": "{{label}} (English)",
-      "viLabel": "{{label}} (Vietnamese)"
-    },
-    "frameworks": {
-      "cambridge-yle": "Cambridge YLE",
-      "vn-gdpt-2018": "Vietnam GDPT 2018"
+      "viLabel": "{{label}} (Vietnamese)",
+      "goals": "Learning goals",
+      "addGoal": "Add a learning goal",
+      "chooseGoal": "Choose a goal",
+      "noGoal": "No goal",
+      "removeGoal": "Remove: {{name}}",
+      "remove": "Remove"
     },
     "activities": {
       "title": "Activities",
@@ -234,7 +260,8 @@
       "oneLetter": "Each tile must be one letter",
       "numberRange": "The answer must be a number from 0 to 999",
       "answerKind": "Give right answers or a possible answer, not both",
-      "needsRight": "Add a question with a right answer. Own words do not earn stars."
+      "needsRight": "Add a question with a right answer. Own words do not earn stars.",
+      "goalMissing": "Choose at least one learning goal"
     },
     "sections": {
       "feedback": "Hint and feedback",
@@ -250,7 +277,8 @@
       "publishTitle": "Publish this lesson?",
       "publishText": "Children get it the next time their device is online.",
       "noteTitle": "What should the author change?",
-      "intro": "You are reviewing. Play it on the right, then decide."
+      "intro": "You are reviewing. Play it on the right, then decide.",
+      "pleaseCheck": "Please look at these places:"
     },
     "groups": {
       "heading": "Groups and items",
@@ -390,7 +418,13 @@
       "choose": "Choose files",
       "name": "Picture name"
     },
-    "search": "Find a picture"
+    "search": "Find a picture",
+    "origins": {
+      "title": "Where the pictures come from",
+      "check": "Look whether you know the picture or a figure in it from somewhere else.",
+      "source": "Source: {{source}}",
+      "drawnWith": "Drawn with: {{tool}}"
+    }
   },
   "common": {
     "cancel": "Cancel",
@@ -401,14 +435,19 @@
     "edit": "Edit",
     "all": "All",
     "listen": "Listen",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the text and copy it by hand."
   },
   "home": {
     "title": "What needs you",
     "waiting": "Waiting for your review",
     "drafts": "Drafts to finish",
     "coverage": "Live lessons by island",
-    "nothing": "Nothing is waiting for you."
+    "nothing": "Nothing is waiting for you.",
+    "proposals": "Proposals from AI tools",
+    "openInbox": "Open inbox"
   },
   "artCorner": {
     "title": "Art corner",
@@ -688,6 +727,407 @@
       "warning": "Please check:",
       "publish": "Publish",
       "saveFirst": "The newest changes are not saved yet, so nothing was done. Try again in a moment."
+    }
+  },
+  "secondStep": {
+    "screenTitle": "Sign-in safety",
+    "title": "Second step",
+    "explain": "After your password you also type 6 digits from an app on your phone. Then a stolen password alone is not enough.",
+    "required": "Your account can publish to children, so it needs a second step. This takes about two minutes.",
+    "scan": "Open an authenticator app on your phone and scan this picture. Any such app works, and it is free.",
+    "qrLabel": "Code picture for the authenticator app",
+    "typeSecret": "No camera? Type this key into the app:",
+    "enterCode": "Enter the 6 digits from your app",
+    "finish": "Turn on",
+    "isOn": "The second step is on.",
+    "isOff": "The second step is off.",
+    "codesLeft_one": "{{count}} recovery code left.",
+    "codesLeft_other": "{{count}} recovery codes left.",
+    "setUp": "Set up",
+    "setUpAgain": "New phone or new recovery codes",
+    "notAvailable": "The second step is not available here: the server has no key for it.",
+    "recoveryCode": "Recovery code",
+    "recoveryCodes": "Recovery codes",
+    "saveCodes": "Save these recovery codes now, not on the same phone. Each one signs you in once if you lose your phone. They are not shown again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "saved": "I saved them",
+    "useRecoveryCode": "Use a recovery code",
+    "useApp": "Use the app",
+    "remember": "Remember this computer for 30 days",
+    "passwordAgain": "Enter your password again",
+    "passwordAgainWhy": "This is a sensitive step, so we check that it is really you.",
+    "continue": "Continue"
+  },
+  "aiAccess": {
+    "title": "AI access",
+    "areasLabel": "Areas",
+    "noAreas": "none",
+    "done": "Done",
+    "toSignIn": "To the sign-in page",
+    "mayMake": "With an AI tool you can make drafts for: {{areas}}. Only an admin publishes them.",
+    "tabs": {
+      "connect": "Connected tools",
+      "people": "People",
+      "guests": "Guests",
+      "log": "Security log",
+      "usage": "Usage"
+    },
+    "areas": {
+      "lessons": "Lessons",
+      "curriculum": "Learning goals",
+      "levels": "Levels",
+      "coloring": "Art corner",
+      "scenes": "Scenes",
+      "pictures": "Pictures",
+      "sound": "Sound",
+      "ideas": "Ideas"
+    },
+    "states": {
+      "waiting": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined",
+      "paused": "Paused"
+    },
+    "request": {
+      "title": "Request access",
+      "explain": "Help make lessons, scenes and pictures with your own AI tool. A person reads every request.",
+      "name": "Your name",
+      "reason": "What would you like to make?",
+      "send": "Send request",
+      "closed": "We are not taking requests now.",
+      "thanks": "Thank you. Sign in with this email to see the answer."
+    },
+    "terms": {
+      "title": "Contributor terms",
+      "accept": "I accept the contributor terms.",
+      "ownWork": "Only your own work, or work that anyone may use. No copied characters or brands.",
+      "noPersonalData": "No personal data and no photos of children.",
+      "mayUse": "DreamyLearn may use, change and publish what you make.",
+      "isRecorded": "We record when a tool was used and by whom, not what was written."
+    },
+    "newPassword": {
+      "title": "New password",
+      "label": "Password, at least 10 characters",
+      "save": "Save password",
+      "done": "Your new password is saved. Your AI tools must be connected again.",
+      "linkEnded": "This link does not work any more. Ask for a new one."
+    },
+    "state": {
+      "waiting": "Your request is waiting.",
+      "checkWord": "Your check word: {{word}}. Tell it to the person who approves you, by phone or in person.",
+      "declined": "Your request was declined.",
+      "reason": "Reason: {{reason}}",
+      "paused": "Your access is paused. Your work is kept."
+    },
+    "connect": {
+      "title": "Connect an AI tool",
+      "signInFirst": "An AI tool wants to connect. Sign in first.",
+      "wants": "{{tool}} wants to use your DreamyLearn account",
+      "account": "Account: {{email}}",
+      "notYou": "Not you? Sign out",
+      "may": "It can: read published content, and make drafts for {{areas}}. It cannot publish, delete, or see families.",
+      "onlyIfYou": "Allow only if you started this yourself.",
+      "goesToComputer": "The answer goes to a program on this computer ({{address}}). We cannot check which program it is.",
+      "goesTo": "The answer goes to {{address}}.",
+      "allow": "Allow",
+      "refuse": "Don't allow",
+      "noAccess": "Your account has no AI access now. Ask an admin.",
+      "unknownTool": "This AI tool cannot connect. Tools we know: Claude Code, Codex and Claude. Update your tool and try again.",
+      "ended": "This request has ended. Start again in your AI tool."
+    },
+    "connections": {
+      "title": "Connected tools",
+      "none": "No AI tool is connected.",
+      "disconnect": "Disconnect"
+    },
+    "help": {
+      "title": "How to connect",
+      "claudeCode": "Type this in a terminal. Then type /mcp in Claude Code, choose dreamylearn and sign in.",
+      "codex": "Type both lines in a terminal. Codex must be version 0.180.0 or later.",
+      "claudeWeb": "Claude website and apps",
+      "claudeWebSteps": "Add a custom connector with this address in the settings. It works only when DreamyLearn is online."
+    },
+    "switch": {
+      "isOn": "AI access is on",
+      "isOff": "AI access is off",
+      "turnOn": "Turn on AI access",
+      "turnOff": "Turn off all AI access",
+      "turnOffNow": "Turn off",
+      "turnOffExplain": "Every AI tool and guest is stopped at once. Drafts are kept, and you can turn it on again.",
+      "requests": "New people may request access"
+    },
+    "people": {
+      "requests": "Requests",
+      "emailNotChecked": "The email is not checked. Approve only people you know.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "reason": "Reason",
+      "enterCheckWord": "Enter the check word the person told you.",
+      "changeAreas": "Change areas",
+      "save": "Save",
+      "pause": "Pause access",
+      "resume": "Resume",
+      "passwordLink": "New password link",
+      "passwordLinkExplain": "Send this link only to this person. It works once, for 24 hours.",
+      "nobodyWaits": "Nobody is waiting."
+    },
+    "guests": {
+      "explain": "For people without an account. A guest gets a key that ends by itself.",
+      "new": "New guest access",
+      "name": "Name of the guest",
+      "duration": "How long",
+      "validFor": "Valid for {{count}} days",
+      "acceptedTerms": "This person accepted the contributor terms.",
+      "make": "Make key",
+      "keyTitle": "Guest key",
+      "copyNow": "Copy this key now. It cannot be shown again.",
+      "steps": "Steps for the guest, without the key",
+      "stepsIntro": "Save the key you get separately as the environment variable DREAMYLEARN_KEY. Then add DreamyLearn to your AI tool:",
+      "keySaved": "I copied the key",
+      "until": "Until {{date}}",
+      "lastUsed": "Last used {{date}}",
+      "neverUsed": "Never used",
+      "expired": "Expired",
+      "ended": "Ended",
+      "end": "End access",
+      "endExplain": "The key stops working at once. The work of the guest is kept."
+    },
+    "log": {
+      "explain": "What happened with accounts and access in the last 180 days.",
+      "by": "by {{name}}",
+      "deletedAccount": "deleted account",
+      "kinds": {
+        "access_requested": "Access requested",
+        "request_for_existing_account": "Request with an email that already has an account",
+        "check_word_wrong": "Wrong check word",
+        "access_approved": "Approved",
+        "access_declined": "Declined",
+        "areas_changed": "Areas changed",
+        "access_paused": "Access paused",
+        "access_resumed": "Access resumed",
+        "password_link_made": "Password link made",
+        "password_reset": "New password set",
+        "guest_added": "Guest added",
+        "guest_ended": "Guest access ended",
+        "ai_tool_connected": "AI tool connected",
+        "ai_tool_disconnected": "AI tool disconnected",
+        "settings_changed": "AI access settings changed",
+        "admin_signed_in": "Admin signed in",
+        "second_step_set_up": "Second step set up",
+        "second_step_wrong": "Wrong code at sign-in",
+        "second_step_reset": "Second step reset"
+      }
+    },
+    "errors": {
+      "tooManyWaiting": "Too many requests are waiting. Try again in a few days.",
+      "name": "Enter a name, up to 80 characters.",
+      "email": "Check the email.",
+      "password": "Choose a password with at least 10 characters.",
+      "text": "Write a short text, up to 500 characters.",
+      "areas": "Choose at least one area.",
+      "terms": "Please accept the contributor terms.",
+      "checkWord": "This is not the check word. After five wrong words the request is declined.",
+      "changed": "This changed since you opened it. Look again."
+    },
+    "usage": {
+      "period": "Time",
+      "days": "{{days}} days",
+      "onlyYours": "These are your own numbers.",
+      "empty": "No AI tool was used in this time.",
+      "notRecorded": "We never record what was asked or written. What the AI costs is in the account of the person who uses it. Days are counted in UTC.",
+      "tiles": {
+        "calls": "Calls",
+        "errors": "Calls with an error",
+        "made": "Drafts and proposals made",
+        "accepted": "Accepted, of those decided"
+      },
+      "withdrawnToo": "{{number}} of them taken back",
+      "partOf": "{{part}} of {{whole}}",
+      "seconds": "{{value}} s",
+      "perDay": "Calls per day",
+      "callsInAll_one": "{{number}} call in all",
+      "callsInAll_other": "{{number}} calls in all",
+      "callsOnDay_one": "{{number}} call on {{day}}",
+      "callsOnDay_other": "{{number}} calls on {{day}}",
+      "barsHint": "{{name}}: choose a day with the arrow keys",
+      "asTable": "Show as a table",
+      "otherTools": "Other tools",
+      "saidByTool": "{{name}} (says the tool itself)",
+      "tools": "Tools",
+      "people": "People",
+      "problems": "Most frequent problems",
+      "problemsHint": "The first problem of each answer. The same one again and again means that the guide is not clear.",
+      "columns": {
+        "day": "Day",
+        "tool": "Tool",
+        "calls": "Calls",
+        "errors": "Errors",
+        "time": "Average time",
+        "last": "Last used",
+        "person": "Person",
+        "made": "Made",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "withdrawn": "Taken back",
+        "waiting": "Waiting",
+        "rounds": "Rounds until accepted",
+        "problem": "Problem",
+        "guide": "Guide",
+        "count": "Times"
+      },
+      "codes": {
+        "area_missing": "Not allowed in this area",
+        "limit_reached": "Too many calls in a minute",
+        "day_limit_reached": "Calls for the day used up",
+        "connection_paused": "Paused after many refused calls",
+        "unknown_tool": "This tool does not exist",
+        "invalid_arguments": "Wrong or missing arguments",
+        "not_found": "Does not exist, or is not theirs",
+        "internal_error": "Our mistake",
+        "changed_since": "Changed since it was read"
+      }
+    }
+  },
+  "inbox": {
+    "title": "Inbox",
+    "intro": "Lessons and proposals that wait for a decision. The oldest comes first.",
+    "introOwn": "What you made with your AI tool, and what became of it.",
+    "empty": "Nothing is waiting for a decision.",
+    "emptyOwn": "You have not made anything yet. Connect your AI tool under AI access.",
+    "nothingHere": "Nothing fits these filters.",
+    "back": "Back to the inbox",
+    "kind": "Kind",
+    "person": "Made by",
+    "kinds": {
+      "lesson": "Lesson",
+      "scene": "Scene",
+      "coloring-picture": "Coloring picture",
+      "crayons": "Crayons",
+      "level": "Level",
+      "idea": "Idea"
+    },
+    "states": {
+      "open": "Waiting",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "withdrawn": "Withdrawn",
+      "draft": "Draft",
+      "in_review": "In review",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "madeWith": "Made with {{tool}}",
+    "madeWithBy": "Made with {{tool}} by {{person}}",
+    "madeBy": "Made by {{person}}",
+    "noteForYou": "Note for you: {{note}}",
+    "reason": "Reason: {{note}}",
+    "decision": "Your decision",
+    "accept": "Accept as draft",
+    "acceptIdea": "Keep this idea",
+    "decline": "Decline",
+    "declineTitle": "Decline this proposal?",
+    "declineReason": "Why? The AI tool reads this and can do better.",
+    "newerTitle": "Something newer exists",
+    "newer": "What this builds on has changed since it was made. Look at both before you accept.",
+    "cannotAccept": "This cannot be accepted now:",
+    "openMade": "Open what it became",
+    "whatHappens": {
+      "scene": "Becomes a scene draft. Children do not see it yet.",
+      "coloring-picture": "Joins the Art corner as a hidden picture.",
+      "crayons": "Replaces the crayons in the Studio. Children get them after you publish the Art corner.",
+      "level": "Adds the level in the Studio. It is empty, so children do not see it yet.",
+      "idea": "Only marks it as wanted. Nothing else changes.",
+      "level-order": "Changes the order in the Studio. Only levels without lessons can move, so children do not notice."
+    },
+    "before": "Now",
+    "after": "After accepting",
+    "newOrder": "A new order of the levels",
+    "teaches": "Teaches only this language: {{language}}",
+    "sizes": "Crayon sizes",
+    "tryPicture": "Try it on the desk",
+    "sceneCopy": "Based on a scene you already have. That one stays as it is.",
+    "friend": "Friend {{number}}",
+    "errors": {
+      "notFound": "This proposal was not found.",
+      "invalidNote": "Write a reason of at most 500 letters.",
+      "notOpen": "Someone already decided this.",
+      "notReady": "This cannot be accepted now.",
+      "changedSince": "The proposal changed while you were looking. This is the newest one: please look again.",
+      "newerState": "Something changed at the same moment. Please look again."
+    },
+    "problems": {
+      "missing_media": "A picture is not there any more.",
+      "missing_picture": "The scene has no background.",
+      "invalid_scene": "This scene cannot be shown.",
+      "scene_too_large": "The pictures of the scene are too large together.",
+      "too_many_scenes": "There is no room for another scene.",
+      "too_many_pictures": "The Art corner is full. Remove a picture first.",
+      "picture_too_large": "This picture has too much detail.",
+      "unknown_island": "This island does not exist.",
+      "unknown_scene": "The scene it is based on is not published any more.",
+      "level_order_mismatch": "The order does not name every level of the island once. A level may have been added since.",
+      "level_has_lessons": "A level that has lessons cannot move."
+    },
+    "acceptOrder": "Use this order"
+  },
+  "review": {
+    "allTexts": "All texts and right answers",
+    "changesSince": "What changed since version {{version}}",
+    "noChanges": "Nothing is different.",
+    "place": "Place",
+    "missing": "Missing",
+    "rightAnswer": "Right answer:",
+    "ownWords": "any answer in own words",
+    "before": "before:",
+    "after": "now:",
+    "kinds": {
+      "added": "new",
+      "removed": "removed",
+      "changed": "changed",
+      "moved": "other place, same content"
+    },
+    "fields": {
+      "objective": "Objective",
+      "title": "Title",
+      "estimatedMinutes": "Estimated minutes",
+      "rewards_stars": "Stars",
+      "curriculum_subject": "Subject of the goal",
+      "rewards_xp": "XP reward",
+      "level": "Level",
+      "type": "Format",
+      "prompt": "Question",
+      "hint": "Hint",
+      "feedback_correct": "Feedback when correct",
+      "feedback_retry": "Feedback to try again",
+      "targetCaption": "Word to hear",
+      "choices_label": "Choice",
+      "choices_correct": "Is right, choice",
+      "choices_image": "Picture of choice",
+      "choices_symbol": "Symbol of choice",
+      "choices": "Number to choose",
+      "object_label": "Thing to count",
+      "object_symbol": "Symbol to count",
+      "object_image": "Picture to count",
+      "count": "How many",
+      "pairs_item_label": "Pair, left side",
+      "pairs_target_label": "Pair, right side",
+      "pairs_item_symbol": "Symbol, left side",
+      "pairs_target_symbol": "Symbol, right side",
+      "pairs_item_image": "Picture, left side",
+      "pairs_target_image": "Picture, right side",
+      "items_label": "Item",
+      "items_symbol": "Symbol of item",
+      "items_image": "Picture of item",
+      "items_group": "Group of item",
+      "groups_label": "Group",
+      "text": "Sentence",
+      "blanks_answer": "Answer for blank",
+      "extra": "Extra tile",
+      "accepted": "Accepted answers",
+      "sample": "Sample answer",
+      "image": "Picture",
+      "thinkingPose": "Nunu while thinking"
     }
   }
 }

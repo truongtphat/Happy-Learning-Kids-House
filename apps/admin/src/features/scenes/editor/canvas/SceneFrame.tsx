@@ -20,26 +20,26 @@ import { type Moment, useSceneFrame } from './use-scene-frame';
 /** The kids app celebrates this long, plus a moment to look at it. */
 const CELEBRATION_MS = 4_500;
 
-type SceneFrameProps = HandleActions & {
+type SceneFrameProps = {
   kidsOrigin: string;
   scene: SceneDraft;
   size: ScreenSize;
   onSize: (size: ScreenSize) => void;
-  selectedId: string | undefined;
+  /** Left out: the scene is only shown. */
+  handles?: HandleActions & { selectedId: string | undefined };
   nameOf: (friend: SceneFriend) => string;
   loadPictures: LoadPictures;
 };
 
-/** The real kids app with a sample question, shown smaller so that it fits, and handles over it. */
+/** The real kids app with a sample question, shown smaller so that it fits. */
 export function SceneFrame({
   kidsOrigin,
   scene,
   size,
   onSize,
-  selectedId,
+  handles,
   nameOf,
   loadPictures,
-  ...actions
 }: SceneFrameProps) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -113,15 +113,8 @@ export function SceneFrame({
             className="pointer-events-none absolute top-0 left-0 origin-top-left rounded-3xl bg-card"
             style={{ width, height, transform: `scale(${scale})` }}
           />
-          {isReady && layout && !isCelebrating ? (
-            <HandleLayer
-              scene={scene}
-              layout={layout}
-              scale={scale}
-              selectedId={selectedId}
-              nameOf={nameOf}
-              {...actions}
-            />
+          {handles && isReady && layout && !isCelebrating ? (
+            <HandleLayer scene={scene} layout={layout} scale={scale} nameOf={nameOf} {...handles} />
           ) : null}
         </div>
       </div>
@@ -136,7 +129,7 @@ export function SceneFrame({
               })}
         </Notice>
       ))}
-      <p className="text-ink-soft">{t('scenes.canvas.help')}</p>
+      {handles ? <p className="text-ink-soft">{t('scenes.canvas.help')}</p> : null}
     </section>
   );
 }

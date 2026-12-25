@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.StaffAuth;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -44,14 +46,34 @@ public static class MediaEndpoints
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
-        group.MapGet("/{mediaId:guid}/content", GetMediaContent)
+        endpoints.MapGet("/staff/media/{mediaId:guid}/content", GetMediaContent)
             .WithName("GetStaffMediaContent")
+            .WithTags("Staff Media")
+            .RequireAuthorization(StaffPolicies.OwnWork)
             .Produces<Stream>(StatusCodes.Status200OK, "application/octet-stream")
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return endpoints;
+    }
+
+    // Null for another kind of body, or a form that breaks off.
+    private static async Task<IFormCollection?> ReadFormAsync(HttpRequest request, CancellationToken cancellationToken)
+    {
+        if (!request.HasFormContentType)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await request.ReadFormAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is InvalidDataException or IOException and not BadHttpRequestException)
+        {
+            return null;
+        }
     }
 
     private static async Task<IResult> UploadMedia(
@@ -72,7 +94,11 @@ public static class MediaEndpoints
             bodySizeFeature.MaxRequestBodySize = MediaRequestValidator.MaxUploadBodyBytes;
         }
 
-        var form = await request.ReadFormAsync(cancellationToken);
+        if (await ReadFormAsync(request, cancellationToken) is not { } form)
+        {
+            return Problem(StatusCodes.Status400BadRequest, "Send the file as a form.", UnsupportedMediaCode);
+        }
+
         var fields = new MediaUploadRequest(FormValue(form, "kind"), FormValue(form, "locale"), FormValue(form, "voiceId"), FormValue(form, "name")?.Trim());
         var file = form.Files.GetFile(FormFileName);
         var errors = MediaRequestValidator.ValidateUpload(fields, file is not null);
@@ -147,7 +173,7 @@ public static class MediaEndpoints
             return InvalidRequest(errors);
         }
 
-        var assets = db.MediaAssets.AsNoTracking();
+        var assets = db.MediaAssets.AsNoTracking().InLibrary();
         if (MediaRequestValidator.TryParseKind(query.Kind, out var kind))
         {
             assets = assets.Where(asset => asset.Kind == kind);
@@ -169,12 +195,16 @@ public static class MediaEndpoints
 
     private static async Task<IResult> GetMediaContent(
         Guid mediaId,
+        ClaimsPrincipal user,
         HttpResponse response,
         DreamyLearnDbContext db,
         IMediaStorage storage,
         CancellationToken cancellationToken)
     {
-        var asset = await db.MediaAssets.AsNoTracking().FirstOrDefaultAsync(candidate => candidate.Id == mediaId, cancellationToken);
+        var assets = db.MediaAssets.AsNoTracking();
+        // Staff review waiting uploads of others; contributors see the library and their own.
+        var visible = StaffPolicies.Allows(user.GetStaffRole(), StaffPolicies.StaffOnly) ? assets : assets.UsableBy(user.GetStaffId());
+        var asset = await visible.FirstOrDefaultAsync(candidate => candidate.Id == mediaId, cancellationToken);
         var contentType = asset is null ? null : MediaSniffer.ContentTypeOf(asset.Kind, asset.R2Key);
         var content = asset is null || contentType is null ? null : await storage.OpenReadAsync(asset.R2Key, cancellationToken);
         if (content is null)

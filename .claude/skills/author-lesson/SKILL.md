@@ -5,6 +5,8 @@ description: Write or edit a DreamyLearn lesson pack (EN and VI text, activities
 
 # Author a lesson
 
+**Files or tools?** Lessons that every new database starts with are files, made with the steps below: this is the main way for work in this repository. A lesson for a running DreamyLearn is made in the Studio or with its AI tools ([guide](../../../docs/03-content/designing-with-ai.md)); do not copy it back into files unless the user asks.
+
 Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson content is data validated by `packages/lesson-schema`.
 
 1. Copy the closest folder in `content/seed/<lesson-id>/lesson.json`; `lessonId` equals the folder name. Short lessons: ≤ 5 minutes, 3–6 activities.
@@ -31,5 +33,7 @@ Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson cont
 | Talk about oneself | `short-answer` with `sample`: no star, never saved |
 
 Tiles and the number pad come before the keyboard: use `short-answer` only for a word the lesson has already practised, once per lesson, as the last or second last question. Its picture must be a file (`image`); an emoji is not possible.
+
+**AI tools of other people** read `api/src/DreamyLearn.Api/Features/Mcp/Guides/{lessons,vietnamese,curriculum}.md`. When a rule here changes, change it there in the same commit ([how](../../../docs/03-content/content-workflow.md#guides-for-ai-tools)).
 
 **Long words:** prefer answers of at most six letters when three or more stand in a row. Play a new lesson with `pnpm --filter kids e2e all-lessons --project=desktop --grep <lesson-id>`: it fails when a word breaks in the middle on a small phone.

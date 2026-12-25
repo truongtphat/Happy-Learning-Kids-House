@@ -85,6 +85,21 @@ describe('seed content covers the cases the apps must handle', () => {
     expect(activities.every((activity) => (activity.prompt.vi ?? '').length > 0)).toBe(true);
   });
 
+  it('names every goal it teaches in goals.json, in both languages', () => {
+    const goals = JSON.parse(readFileSync(join(SEED_DIR, '..', 'goals.json'), 'utf8')) as {
+      framework: string;
+      code: string;
+      name: { en: string; vi: string };
+    }[];
+    const listed = goals.map(({ framework, code }) => `${framework} ${code}`);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(goals.every(({ name }) => name.en && name.vi)).toBe(true);
+    const taught = lessons.flatMap(({ curriculum }) =>
+      curriculum.map(({ framework, code }) => `${framework} ${code}`),
+    );
+    expect(taught.filter((goal) => !listed.includes(goal))).toEqual([]);
+  });
+
   it('uses unique lesson ids and tags every lesson to a curriculum code', () => {
     const ids = lessons.map((lesson) => lesson.lessonId);
     expect(new Set(ids).size).toBe(ids.length);

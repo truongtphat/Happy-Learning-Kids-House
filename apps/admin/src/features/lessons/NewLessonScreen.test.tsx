@@ -19,6 +19,7 @@ vi.mock('./lessons-api', async (importOriginal) => ({
 function level(id: string, islandSlug: string, contentLanguage: string | null): StaffLevel {
   return {
     id,
+    islandId: islandSlug,
     islandSlug,
     islandName: { en: islandSlug, vi: islandSlug },
     title: { en: id, vi: id },

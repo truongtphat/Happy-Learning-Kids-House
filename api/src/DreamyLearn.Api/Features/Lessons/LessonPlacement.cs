@@ -47,6 +47,22 @@ public static class LessonPlacement
         return content.ToJsonString();
     }
 
+    /// <summary>Adds the place where the content does not name one.</summary>
+    public static JsonElement WithPlace(JsonElement content, LessonPlace place)
+    {
+        var filled = JsonObject.Create(content)!;
+        filled.TryAdd("schemaVersion", 1);
+        filled.TryAdd(LessonIdKey, place.LessonId);
+        filled.TryAdd(IslandKey, place.Island);
+        filled.TryAdd(LevelKey, place.Level);
+        if (place.ContentLanguage is not null)
+        {
+            filled.TryAdd(ContentLanguageKey, place.ContentLanguage);
+        }
+
+        return JsonSerializer.SerializeToElement(filled);
+    }
+
     private static bool SaysNothingElse(JsonElement content, string key, Func<JsonElement, bool> matches) =>
         !content.TryGetProperty(key, out var value) || matches(value);
 

@@ -66,6 +66,7 @@ erDiagram
   lesson ||--o{ lesson_curriculum : teaches
   curriculum_tag ||--o{ lesson_curriculum : "is taught by"
   voice |o--o{ media_asset : speaks
+  staff_user ||--o{ picture_upload : "may send"
   media_asset ||--o{ coloring_page : "is the picture of"
   scene ||--o{ scene_version : "published as"
   scene |o--o{ island : "is shown on"
@@ -84,7 +85,22 @@ refresh_token     (id, parent_id [account id], account_kind: parent|staff, famil
                    created_at, expires_at, used_at?, revoked_at?)
 child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
                    voice_en_id?, voice_vi_id?, auto_voice bool, daily_limit_minutes, picture_pin_hash?, created_at)
-staff_user        (id, email, password_hash, role: admin|author|reviewer)
+staff_user        (id, email?, password_hash?, role: admin|author|reviewer|contributor|guest, session_round, name?, areas text[], access_state?: waiting|approved|declined|paused, reason?, note?, terms_version?, check_word?, check_misses, requested_at?, decided_at?)   -- `session_round` goes up when all sessions end, so older access tokens stop working at once; only a guest has no email and password; contributors and guests always have a state (both checked by the database)
+guest_key         (id, staff_id, hash, created_at, expires_at, last_used_at?, ended_at?)   -- SHA-256 of the key, which is shown once
+password_reset    (hash, staff_id, expires_at, used_at?)   -- one-time link for contributors
+security_event    (id, at, kind, staff_id?, by_id?, detail?)   -- codes only; no foreign keys, so the log outlives an account
+second_step       (staff_id, secret?, pending_secret?, last_used_step)   -- secrets encrypted (AES-GCM) with a key that is not in the database; pending until a first code was typed
+recovery_code     (hash, staff_id)   -- deleted when used
+known_computer    (hash, staff_id, expires_at)   -- "remember this computer", 30 days
+ai_connect_request (id, tool_id, query, expires_at, staff_id?, is_allowed?, answer_hash?, used_at?)   -- an AI tool waits for "Allow": 10 minutes, one answer, used once
+ai_tool           (id, client_id [unique], display_name, redirect_uris, permissions, …)   -- copy of the fixed list `KnownAiTools`. This and the next three are the tables of OpenIddict under our names
+ai_connection     (id, application_id, subject [staff id], status, creation_date, …)   -- one per "Allow"; every token belongs to one and ends with it
+ai_token          (id, application_id, authorization_id, reference_id [unique, hashed], payload [encrypted], status, expiration_date, …)
+ai_scope          (id, name, …)   -- comes with the package, stays empty
+ai_call           (id, at, staff_id, client, tool, outcome: Done|Problem|Refused|Failed, code?, duration_ms, request_bytes, answer_bytes, item_id?)   -- one per call, 90 days. code: the first problem in the content, else of the call. Never what was written or asked
+ai_usage_day      (day, staff_id, client, tool, calls, problems, refused, failed, total_ms)   -- key: the first four; totals, 400 days
+ai_call_count     (who, window: Minute|Day|Refused, starts_at, calls)   -- key: the first three; only for limits, 2 days. who: person, connection, or zeros for everyone together
+ai_settings       (id, access_on, requests_on)   -- one row; without it AI access is off
 
 -- Content structure
 island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon, scene_id?)
@@ -92,14 +108,16 @@ level             (id, island_id, sort, title jsonb, content_language: en|vi|nul
 lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?, scene_id?)  -- title feeds the public catalog; scene_id empty: the scene of the island
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
-                   author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
-media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
+                   author_id, reviewer_id?, review_note?, sent_at?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
+media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?, owner_id?, uploaded_at?, made_with?, source?, drawn_with?)   -- source, drawn_with: where an upload comes from and what drew it, in the words of its maker, for the review; owner_id: an upload by an AI tool that only its maker may use; empty: it is in the library
+picture_upload    (id, hash [unique], staff_id, name, use: Lesson|Coloring|Background|Friend, source, drawn_with, made_with, expires_at, used_at?)   -- permission for one picture, 10 minutes, one use; only the hash of its address is stored
+content_proposal  (id, kind: scene|coloring-picture|crayons|level|idea, title, content_json jsonb, based_on?, status: open|accepted|declined|withdrawn, note?, staff_id, made_with, created_at, updated_at, decided_at?, made_id?)   -- everything an AI tool makes except lessons. based_on: what its maker saw (version, time or order), to notice something newer; made_id: the draft it became
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
 art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
 scene             (id, slug [unique], name jsonb {en,vi}, archived, current_published_version?, draft jsonb, draft_updated_at, created_at)   -- one draft per scene; at most 200
 scene_version     (scene_id, version, content jsonb, published_at)   -- key: scene_id, version; the published scene.json, never changed. "Changed since publishing" is not stored: the draft differs from the current version
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
-curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
+curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb: name {en, vi})  -- unique: framework, code; from content/goals.json
 lesson_curriculum (lesson_id, curriculum_tag_id)
 
 -- Progress & rewards
@@ -134,6 +152,8 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 | `metric_counter` | After 400 days |
 | `progress_event` | Never, not decided ([question 10](../01-product/open-questions.md)) |
 | `lesson_version` | Never: progress refers to its number |
+| `picture_upload` | By the daily cleanup after they expire |
+| `media_asset` | Uploads by AI tools that nothing uses, after 30 days, with their file. The library never |
 
 ## Sync contract
 - `POST /sync` stores a batch of `progress_event`s for one child, merges them into `lesson_progress`, and returns that child's `lesson_progress` and `child_reward` rows changed since a `since` cursor.

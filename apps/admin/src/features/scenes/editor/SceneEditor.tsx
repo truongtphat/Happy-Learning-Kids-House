@@ -160,13 +160,15 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
             scene={edited.content}
             size={size}
             onSize={setSize}
-            selectedId={selectedId}
             nameOf={nameOf}
             loadPictures={loadPictures}
-            change={changeScene}
-            endGesture={endGesture}
-            cancelGesture={cancelGesture}
-            select={setSelectedId}
+            handles={{
+              selectedId,
+              change: changeScene,
+              endGesture,
+              cancelGesture,
+              select: setSelectedId,
+            }}
           />
         ) : (
           <Notice tone="warning">{t('scenes.needsKidsAddress')}</Notice>

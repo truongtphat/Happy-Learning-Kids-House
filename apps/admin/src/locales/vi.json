@@ -9,7 +9,10 @@
     "media": "Thư viện đa phương tiện",
     "home": "Trang chính",
     "artCorner": "Góc vẽ",
-    "scenes": "Cảnh"
+    "scenes": "Cảnh",
+    "signInSafety": "An toàn đăng nhập",
+    "aiAccess": "Quyền dùng AI",
+    "inbox": "Hộp duyệt"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -29,12 +32,17 @@
     "missing_file": "Hãy chọn tệp để tải lên.",
     "invalid_kind": "Hãy chọn loại tệp hợp lệ.",
     "invalid_locale": "Hãy chọn ngôn ngữ hợp lệ.",
-    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại."
+    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại.",
+    "wrong_code": "Mã này chưa đúng hoặc đã được dùng. Hãy đợi mã tiếp theo rồi thử lại.",
+    "wrong_password": "Mật khẩu chưa đúng.",
+    "password_needed": "Hãy nhập lại mật khẩu để làm việc này.",
+    "ticket_not_valid": "Đã quá thời gian. Hãy nhập lại email và mật khẩu."
   },
   "roles": {
     "admin": "Quản trị viên",
     "author": "Tác giả",
-    "reviewer": "Người duyệt"
+    "reviewer": "Người duyệt",
+    "contributor": "Người đóng góp"
   },
   "lessons": {
     "title": "Bài học",
@@ -74,17 +82,38 @@
       "reviewerIsAuthor": "Người duyệt không thể xuất bản phiên bản do chính mình viết.",
       "notDraft": "Chỉ có thể sửa bản nháp.",
       "noteRequired": "Hãy thêm ghi chú cho tác giả.",
-      "invalidContent": "Nội dung phải là một đối tượng JSON.",
+      "invalidContent": "Không thể lưu nội dung như thế này.",
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
       "versionConflict": "Có người vừa sửa bài học này cùng lúc. Hãy tải lại và thử lần nữa.",
       "placeMismatch": "Bài học không còn khớp với cấp độ. Không thể đổi vị trí và ngôn ngữ của bài học.",
-      "invalidTitle": "Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có \"<\"."
+      "invalidTitle": "Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có \"<\".",
+      "notReady": "Bài học chưa sẵn sàng.",
+      "changedSince": "Nội dung đã thay đổi từ khi bạn mở. Bạn đang xem bản mới nhất; hãy xem lại.",
+      "adminNeeded": "Công cụ AI đã tham gia soạn bài học này nên chỉ quản trị viên mới được xuất bản."
     },
     "search": "Tìm bài học",
     "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác.",
     "teaches": "Dạy",
-    "onlyFirst": "Danh sách chỉ hiện {{count}} bài học đầu tiên."
+    "onlyFirst": "Danh sách chỉ hiện {{count}} bài học đầu tiên.",
+    "problems": {
+      "unreadable_json": "JSON có trường bị lặp hoặc lồng quá sâu.",
+      "odd_number": "Hãy dùng số nguyên đơn giản.",
+      "unknown_field": "Có một trường không thuộc về đây.",
+      "hidden_character": "Có ký tự ẩn hoặc lạ. Hãy gõ lại đoạn chữ này.",
+      "foreign_letter": "Chỉ dùng được chữ cái và chữ số tiếng Anh và tiếng Việt.",
+      "missing_text": "Thiếu đoạn chữ ở một ngôn ngữ.",
+      "markup": "Không dùng được mã như HTML.",
+      "link": "Không được có địa chỉ trang web.",
+      "contact": "Không được có email hay số điện thoại.",
+      "wrong_sum": "Đáp án được đánh dấu đúng không khớp với phép tính.",
+      "bad_file_name": "Tên tệp hình ảnh hoặc âm thanh không hợp lệ.",
+      "missing_media": "Hình ảnh hoặc âm thanh chưa được tải lên.",
+      "unknown_goal": "Hãy thêm ít nhất một mục tiêu học tập đã có.",
+      "maybe_link": "Đây có thể là địa chỉ trang web hoặc ứng dụng khác.",
+      "maybe_phone": "Đây có thể là số điện thoại.",
+      "check_sum": "Hãy kiểm tra lại phép tính."
+    }
   },
   "newLesson": {
     "title": "Bài học mới",
@@ -118,21 +147,18 @@
       "minutes": "Thời gian ước tính (phút)",
       "stars": "Số sao",
       "xp": "Điểm kinh nghiệm",
-      "curriculum": "Chương trình học",
-      "framework": "Khung chương trình",
-      "code": "Mã",
-      "addTag": "Thêm mã chương trình",
-      "removeTag": "Xóa mã",
       "prompt": "Câu hỏi",
       "hint": "Gợi ý",
       "correct": "Phản hồi khi đúng",
       "retry": "Phản hồi khi cần thử lại",
       "enLabel": "{{label}} (tiếng Anh)",
-      "viLabel": "{{label}} (tiếng Việt)"
-    },
-    "frameworks": {
-      "cambridge-yle": "Cambridge YLE",
-      "vn-gdpt-2018": "GDPT Việt Nam 2018"
+      "viLabel": "{{label}} (tiếng Việt)",
+      "goals": "Mục tiêu học tập",
+      "addGoal": "Thêm mục tiêu học tập",
+      "chooseGoal": "Chọn một mục tiêu",
+      "noGoal": "Chưa có mục tiêu",
+      "removeGoal": "Xóa: {{name}}",
+      "remove": "Xóa"
     },
     "activities": {
       "title": "Hoạt động",
@@ -234,7 +260,8 @@
       "oneLetter": "Mỗi thẻ chỉ có một chữ cái",
       "numberRange": "Đáp án phải là số từ 0 đến 999",
       "answerKind": "Hãy nhập đáp án đúng hoặc câu trả lời mẫu, không dùng cả hai",
-      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao."
+      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao.",
+      "goalMissing": "Chọn ít nhất một mục tiêu học tập"
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",
@@ -250,7 +277,8 @@
       "publishTitle": "Xuất bản bài học này?",
       "publishText": "Các bé sẽ nhận bài khi thiết bị có mạng lần tới.",
       "noteTitle": "Tác giả cần sửa gì?",
-      "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định."
+      "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định.",
+      "pleaseCheck": "Hãy xem kỹ những chỗ này:"
     },
     "groups": {
       "heading": "Nhóm và mục",
@@ -390,7 +418,13 @@
       "choose": "Chọn tệp",
       "name": "Tên hình ảnh"
     },
-    "search": "Tìm hình ảnh"
+    "search": "Tìm hình ảnh",
+    "origins": {
+      "title": "Nguồn của các hình",
+      "check": "Hãy xem bạn có từng thấy hình này hoặc nhân vật trong hình ở nơi khác không.",
+      "source": "Nguồn: {{source}}",
+      "drawnWith": "Vẽ bằng: {{tool}}"
+    }
   },
   "common": {
     "cancel": "Hủy",
@@ -401,14 +435,19 @@
     "edit": "Sửa",
     "all": "Tất cả",
     "listen": "Nghe thử",
-    "clearFilters": "Xóa bộ lọc"
+    "clearFilters": "Xóa bộ lọc",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Hãy chọn đoạn chữ và sao chép thủ công."
   },
   "home": {
     "title": "Việc cần làm",
     "waiting": "Đang chờ bạn duyệt",
     "drafts": "Bản nháp cần hoàn thành",
     "coverage": "Bài đã xuất bản theo đảo",
-    "nothing": "Hiện không có việc nào đang chờ."
+    "nothing": "Hiện không có việc nào đang chờ.",
+    "proposals": "Đề xuất từ công cụ AI",
+    "openInbox": "Mở hộp duyệt"
   },
   "artCorner": {
     "title": "Góc vẽ",
@@ -688,6 +727,407 @@
       "warning": "Nên xem lại:",
       "publish": "Xuất bản",
       "saveFirst": "Các thay đổi mới nhất chưa được lưu nên chưa có gì được thực hiện. Hãy thử lại sau giây lát."
+    }
+  },
+  "secondStep": {
+    "screenTitle": "An toàn đăng nhập",
+    "title": "Bước xác minh thứ hai",
+    "explain": "Sau mật khẩu, bạn nhập thêm 6 số từ một ứng dụng trên điện thoại. Khi đó, chỉ có mật khẩu bị lộ thì vẫn chưa đủ để đăng nhập.",
+    "required": "Tài khoản của bạn có thể xuất bản nội dung cho trẻ em, nên cần bước xác minh thứ hai. Việc này mất khoảng hai phút.",
+    "scan": "Mở một ứng dụng xác thực trên điện thoại và quét hình này. Ứng dụng xác thực nào cũng được, và miễn phí.",
+    "qrLabel": "Hình mã cho ứng dụng xác thực",
+    "typeSecret": "Không có máy ảnh? Hãy nhập khóa này vào ứng dụng:",
+    "enterCode": "Nhập 6 số trong ứng dụng của bạn",
+    "finish": "Bật",
+    "isOn": "Bước xác minh thứ hai đang bật.",
+    "isOff": "Bước xác minh thứ hai đang tắt.",
+    "codesLeft_one": "Còn {{count}} mã khôi phục.",
+    "codesLeft_other": "Còn {{count}} mã khôi phục.",
+    "setUp": "Thiết lập",
+    "setUpAgain": "Điện thoại mới hoặc mã khôi phục mới",
+    "notAvailable": "Chưa dùng được bước xác minh thứ hai ở đây: máy chủ chưa có khóa cho việc này.",
+    "recoveryCode": "Mã khôi phục",
+    "recoveryCodes": "Các mã khôi phục",
+    "saveCodes": "Hãy lưu các mã khôi phục này ngay, không lưu trên cùng điện thoại. Mỗi mã giúp bạn đăng nhập một lần nếu mất điện thoại. Các mã sẽ không hiện lại.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "saved": "Tôi đã lưu",
+    "useRecoveryCode": "Dùng mã khôi phục",
+    "useApp": "Dùng ứng dụng",
+    "remember": "Ghi nhớ máy này trong 30 ngày",
+    "passwordAgain": "Nhập lại mật khẩu",
+    "passwordAgainWhy": "Đây là việc quan trọng, nên chúng tôi kiểm tra xem có đúng là bạn không.",
+    "continue": "Tiếp tục"
+  },
+  "aiAccess": {
+    "title": "Quyền dùng AI",
+    "areasLabel": "Phạm vi",
+    "noAreas": "chưa có",
+    "done": "Xong",
+    "toSignIn": "Đến trang đăng nhập",
+    "mayMake": "Với công cụ AI, bạn có thể tạo bản nháp cho: {{areas}}. Chỉ quản trị viên mới xuất bản.",
+    "tabs": {
+      "connect": "Công cụ đã kết nối",
+      "people": "Mọi người",
+      "guests": "Khách",
+      "log": "Nhật ký bảo mật",
+      "usage": "Mức sử dụng"
+    },
+    "areas": {
+      "lessons": "Bài học",
+      "curriculum": "Mục tiêu học tập",
+      "levels": "Cấp độ",
+      "coloring": "Góc vẽ",
+      "scenes": "Cảnh",
+      "pictures": "Hình ảnh",
+      "sound": "Âm thanh",
+      "ideas": "Ý tưởng"
+    },
+    "states": {
+      "waiting": "Đang chờ",
+      "approved": "Đã duyệt",
+      "declined": "Bị từ chối",
+      "paused": "Đã tạm dừng"
+    },
+    "request": {
+      "title": "Xin quyền truy cập",
+      "explain": "Cùng tạo bài học, cảnh và hình ảnh bằng công cụ AI của bạn. Mỗi yêu cầu đều có người đọc.",
+      "name": "Tên của bạn",
+      "reason": "Bạn muốn tạo nội dung gì?",
+      "send": "Gửi yêu cầu",
+      "closed": "Hiện chúng tôi chưa nhận yêu cầu.",
+      "thanks": "Cảm ơn bạn. Hãy đăng nhập bằng email này để xem câu trả lời."
+    },
+    "terms": {
+      "title": "Điều khoản đóng góp",
+      "accept": "Tôi đồng ý với điều khoản đóng góp.",
+      "ownWork": "Chỉ dùng tác phẩm của bạn hoặc tác phẩm được phép dùng tự do. Không sao chép nhân vật hay thương hiệu.",
+      "noPersonalData": "Không có dữ liệu cá nhân và không có ảnh trẻ em.",
+      "mayUse": "DreamyLearn được dùng, chỉnh sửa và xuất bản nội dung bạn tạo.",
+      "isRecorded": "Chúng tôi ghi lại thời điểm và người dùng công cụ, không ghi nội dung đã viết."
+    },
+    "newPassword": {
+      "title": "Mật khẩu mới",
+      "label": "Mật khẩu, ít nhất 10 ký tự",
+      "save": "Lưu mật khẩu",
+      "done": "Mật khẩu mới đã được lưu. Bạn cần kết nối lại các công cụ AI.",
+      "linkEnded": "Liên kết này không còn dùng được. Hãy xin liên kết mới."
+    },
+    "state": {
+      "waiting": "Yêu cầu của bạn đang chờ.",
+      "checkWord": "Từ kiểm tra của bạn: {{word}}. Hãy nói từ này cho người duyệt, qua điện thoại hoặc gặp trực tiếp.",
+      "declined": "Yêu cầu của bạn đã bị từ chối.",
+      "reason": "Lý do: {{reason}}",
+      "paused": "Quyền của bạn đang tạm dừng. Nội dung bạn đã tạo vẫn được giữ."
+    },
+    "connect": {
+      "title": "Kết nối công cụ AI",
+      "signInFirst": "Một công cụ AI muốn kết nối. Hãy đăng nhập trước.",
+      "wants": "{{tool}} muốn dùng tài khoản DreamyLearn của bạn",
+      "account": "Tài khoản: {{email}}",
+      "notYou": "Không phải bạn? Đăng xuất",
+      "may": "Công cụ có thể: đọc nội dung đã xuất bản và tạo bản nháp cho {{areas}}. Công cụ không thể xuất bản, xóa hay xem thông tin gia đình.",
+      "onlyIfYou": "Chỉ cho phép nếu chính bạn đã bắt đầu việc này.",
+      "goesToComputer": "Câu trả lời sẽ được gửi đến một chương trình trên máy tính này ({{address}}). Chúng tôi không thể kiểm tra đó là chương trình nào.",
+      "goesTo": "Câu trả lời sẽ được gửi đến {{address}}.",
+      "allow": "Cho phép",
+      "refuse": "Không cho phép",
+      "noAccess": "Tài khoản của bạn hiện chưa có quyền dùng AI. Hãy hỏi quản trị viên.",
+      "unknownTool": "Công cụ AI này không thể kết nối. Các công cụ được hỗ trợ: Claude Code, Codex và Claude. Hãy cập nhật công cụ rồi thử lại.",
+      "ended": "Yêu cầu này đã hết hạn. Hãy bắt đầu lại trong công cụ AI của bạn."
+    },
+    "connections": {
+      "title": "Công cụ đã kết nối",
+      "none": "Chưa có công cụ AI nào được kết nối.",
+      "disconnect": "Ngắt kết nối"
+    },
+    "help": {
+      "title": "Cách kết nối",
+      "claudeCode": "Nhập lệnh này trong cửa sổ dòng lệnh. Sau đó gõ /mcp trong Claude Code, chọn dreamylearn và đăng nhập.",
+      "codex": "Nhập cả hai dòng trong cửa sổ dòng lệnh. Codex phải từ phiên bản 0.180.0 trở lên.",
+      "claudeWeb": "Trang web và ứng dụng Claude",
+      "claudeWebSteps": "Thêm trình kết nối tùy chỉnh với địa chỉ này trong phần cài đặt. Chỉ dùng được khi DreamyLearn đã trực tuyến."
+    },
+    "switch": {
+      "isOn": "Quyền dùng AI đang bật",
+      "isOff": "Quyền dùng AI đang tắt",
+      "turnOn": "Bật quyền dùng AI",
+      "turnOff": "Tắt toàn bộ quyền dùng AI",
+      "turnOffNow": "Tắt",
+      "turnOffExplain": "Mọi công cụ AI và khách sẽ bị dừng ngay. Bản nháp vẫn được giữ và bạn có thể bật lại.",
+      "requests": "Người mới có thể xin quyền truy cập"
+    },
+    "people": {
+      "requests": "Yêu cầu",
+      "emailNotChecked": "Email chưa được xác minh. Chỉ duyệt người bạn quen biết.",
+      "approve": "Duyệt",
+      "decline": "Từ chối",
+      "reason": "Lý do",
+      "enterCheckWord": "Nhập từ kiểm tra mà người đó đã nói với bạn.",
+      "changeAreas": "Đổi phạm vi",
+      "save": "Lưu",
+      "pause": "Tạm dừng quyền",
+      "resume": "Tiếp tục",
+      "passwordLink": "Liên kết đặt lại mật khẩu",
+      "passwordLinkExplain": "Chỉ gửi liên kết này cho đúng người đó. Liên kết dùng được một lần, trong 24 giờ.",
+      "nobodyWaits": "Không có ai đang chờ."
+    },
+    "guests": {
+      "explain": "Dành cho người không có tài khoản. Khách nhận một khóa tự hết hạn.",
+      "new": "Thêm quyền cho khách",
+      "name": "Tên của khách",
+      "duration": "Thời hạn",
+      "validFor": "Có hiệu lực {{count}} ngày",
+      "acceptedTerms": "Người này đã đồng ý với điều khoản đóng góp.",
+      "make": "Tạo khóa",
+      "keyTitle": "Khóa của khách",
+      "copyNow": "Hãy sao chép khóa ngay. Khóa sẽ không hiện lại.",
+      "steps": "Các bước cho khách, không kèm khóa",
+      "stepsIntro": "Lưu khóa bạn nhận riêng vào biến môi trường DREAMYLEARN_KEY. Sau đó thêm DreamyLearn vào công cụ AI của bạn:",
+      "keySaved": "Tôi đã sao chép khóa",
+      "until": "Đến {{date}}",
+      "lastUsed": "Dùng lần cuối {{date}}",
+      "neverUsed": "Chưa dùng",
+      "expired": "Đã hết hạn",
+      "ended": "Đã kết thúc",
+      "end": "Kết thúc quyền",
+      "endExplain": "Khóa ngừng hoạt động ngay. Nội dung khách đã tạo vẫn được giữ."
+    },
+    "log": {
+      "explain": "Những gì đã xảy ra với tài khoản và quyền truy cập trong 180 ngày qua.",
+      "by": "bởi {{name}}",
+      "deletedAccount": "tài khoản đã xóa",
+      "kinds": {
+        "access_requested": "Đã xin quyền",
+        "request_for_existing_account": "Yêu cầu bằng email đã có tài khoản",
+        "check_word_wrong": "Sai từ kiểm tra",
+        "access_approved": "Đã duyệt",
+        "access_declined": "Đã từ chối",
+        "areas_changed": "Đã đổi phạm vi",
+        "access_paused": "Đã tạm dừng quyền",
+        "access_resumed": "Đã tiếp tục quyền",
+        "password_link_made": "Đã tạo liên kết mật khẩu",
+        "password_reset": "Đã đặt mật khẩu mới",
+        "guest_added": "Đã thêm khách",
+        "guest_ended": "Đã kết thúc quyền của khách",
+        "ai_tool_connected": "Đã kết nối công cụ AI",
+        "ai_tool_disconnected": "Đã ngắt kết nối công cụ AI",
+        "settings_changed": "Đã đổi cài đặt quyền dùng AI",
+        "admin_signed_in": "Quản trị viên đã đăng nhập",
+        "second_step_set_up": "Đã thiết lập bước xác minh thứ hai",
+        "second_step_wrong": "Sai mã khi đăng nhập",
+        "second_step_reset": "Đã đặt lại bước xác minh thứ hai"
+      }
+    },
+    "errors": {
+      "tooManyWaiting": "Có quá nhiều yêu cầu đang chờ. Hãy thử lại sau vài ngày.",
+      "name": "Hãy nhập tên, tối đa 80 ký tự.",
+      "email": "Hãy kiểm tra email.",
+      "password": "Hãy chọn mật khẩu có ít nhất 10 ký tự.",
+      "text": "Hãy viết một đoạn ngắn, tối đa 500 ký tự.",
+      "areas": "Hãy chọn ít nhất một phạm vi.",
+      "terms": "Vui lòng đồng ý với điều khoản đóng góp.",
+      "checkWord": "Từ kiểm tra chưa đúng. Sau năm lần sai, yêu cầu sẽ bị từ chối.",
+      "changed": "Nội dung đã thay đổi từ khi bạn mở. Hãy xem lại."
+    },
+    "usage": {
+      "period": "Thời gian",
+      "days": "{{days}} ngày",
+      "onlyYours": "Đây là số liệu của riêng bạn.",
+      "empty": "Không có công cụ AI nào được dùng trong thời gian này.",
+      "notRecorded": "Chúng tôi không bao giờ ghi lại nội dung đã hỏi hay đã viết. Chi phí của AI nằm trong tài khoản của người dùng nó. Ngày được tính theo giờ UTC.",
+      "tiles": {
+        "calls": "Lượt gọi",
+        "errors": "Lượt gọi bị lỗi",
+        "made": "Bản nháp và đề xuất đã tạo",
+        "accepted": "Được duyệt, trong số đã quyết định"
+      },
+      "withdrawnToo": "trong đó {{number}} đã rút lại",
+      "partOf": "{{part}} trên {{whole}}",
+      "seconds": "{{value}} giây",
+      "perDay": "Lượt gọi mỗi ngày",
+      "callsInAll_one": "Tổng cộng {{number}} lượt gọi",
+      "callsInAll_other": "Tổng cộng {{number}} lượt gọi",
+      "callsOnDay_one": "{{number}} lượt gọi ngày {{day}}",
+      "callsOnDay_other": "{{number}} lượt gọi ngày {{day}}",
+      "barsHint": "{{name}}: chọn ngày bằng phím mũi tên",
+      "asTable": "Xem dạng bảng",
+      "otherTools": "Công cụ khác",
+      "saidByTool": "{{name}} (công cụ tự xưng)",
+      "tools": "Công cụ",
+      "people": "Mọi người",
+      "problems": "Vấn đề thường gặp nhất",
+      "problemsHint": "Vấn đề đầu tiên của mỗi câu trả lời. Nếu cùng một vấn đề lặp lại nhiều lần thì hướng dẫn chưa rõ.",
+      "columns": {
+        "day": "Ngày",
+        "tool": "Công cụ",
+        "calls": "Lượt gọi",
+        "errors": "Lỗi",
+        "time": "Thời gian trung bình",
+        "last": "Dùng lần cuối",
+        "person": "Người",
+        "made": "Đã tạo",
+        "accepted": "Được duyệt",
+        "declined": "Bị từ chối",
+        "withdrawn": "Đã rút lại",
+        "waiting": "Đang chờ",
+        "rounds": "Số lần gửi đến khi được duyệt",
+        "problem": "Vấn đề",
+        "guide": "Hướng dẫn",
+        "count": "Số lần"
+      },
+      "codes": {
+        "area_missing": "Không được phép trong phạm vi này",
+        "limit_reached": "Quá nhiều lượt gọi trong một phút",
+        "day_limit_reached": "Đã hết lượt gọi trong ngày",
+        "connection_paused": "Tạm dừng sau nhiều lượt bị từ chối",
+        "unknown_tool": "Công cụ này không tồn tại",
+        "invalid_arguments": "Thông số sai hoặc bị thiếu",
+        "not_found": "Không tồn tại hoặc không thuộc về họ",
+        "internal_error": "Lỗi của chúng tôi",
+        "changed_since": "Đã thay đổi từ khi đọc"
+      }
+    }
+  },
+  "inbox": {
+    "title": "Hộp duyệt",
+    "intro": "Bài học và đề xuất đang chờ quyết định. Mục cũ nhất ở trên cùng.",
+    "introOwn": "Những gì bạn đã làm bằng công cụ AI và kết quả.",
+    "empty": "Không có gì đang chờ quyết định.",
+    "emptyOwn": "Bạn chưa làm gì. Hãy kết nối công cụ AI trong mục Quyền dùng AI.",
+    "nothingHere": "Không có mục nào khớp bộ lọc.",
+    "back": "Về hộp duyệt",
+    "kind": "Loại",
+    "person": "Người làm",
+    "kinds": {
+      "lesson": "Bài học",
+      "scene": "Cảnh",
+      "coloring-picture": "Tranh tô màu",
+      "crayons": "Bút màu",
+      "level": "Cấp độ",
+      "idea": "Ý tưởng"
+    },
+    "states": {
+      "open": "Đang chờ",
+      "accepted": "Đã nhận",
+      "declined": "Bị từ chối",
+      "withdrawn": "Đã rút lại",
+      "draft": "Bản nháp",
+      "in_review": "Đang duyệt",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    },
+    "madeWith": "Làm bằng {{tool}}",
+    "madeWithBy": "{{person}} làm bằng {{tool}}",
+    "madeBy": "Người làm: {{person}}",
+    "noteForYou": "Ghi chú cho bạn: {{note}}",
+    "reason": "Lý do: {{note}}",
+    "decision": "Quyết định của bạn",
+    "accept": "Nhận làm bản nháp",
+    "acceptIdea": "Giữ ý tưởng này",
+    "decline": "Từ chối",
+    "declineTitle": "Từ chối đề xuất này?",
+    "declineReason": "Vì sao? Công cụ AI sẽ đọc và làm tốt hơn.",
+    "newerTitle": "Đã có bản mới hơn",
+    "newer": "Nội dung gốc đã thay đổi từ khi đề xuất này được làm. Hãy xem cả hai trước khi nhận.",
+    "cannotAccept": "Chưa thể nhận đề xuất này:",
+    "openMade": "Mở nội dung đã tạo",
+    "whatHappens": {
+      "scene": "Trở thành bản nháp cảnh. Trẻ chưa nhìn thấy.",
+      "coloring-picture": "Vào Góc vẽ dưới dạng tranh ẩn.",
+      "crayons": "Thay bộ bút màu trong Studio. Trẻ nhận được sau khi bạn xuất bản Góc vẽ.",
+      "level": "Thêm cấp độ trong Studio. Cấp độ còn trống nên trẻ chưa nhìn thấy.",
+      "idea": "Chỉ đánh dấu là muốn làm. Không có gì khác thay đổi.",
+      "level-order": "Thay đổi thứ tự trong Studio. Chỉ cấp độ chưa có bài học mới đổi chỗ được, nên trẻ không nhận thấy."
+    },
+    "before": "Hiện tại",
+    "after": "Sau khi nhận",
+    "newOrder": "Thứ tự mới của các cấp độ",
+    "teaches": "Chỉ dạy ngôn ngữ này: {{language}}",
+    "sizes": "Cỡ bút",
+    "tryPicture": "Thử trên bàn vẽ",
+    "sceneCopy": "Dựa trên một cảnh đã có. Cảnh đó giữ nguyên.",
+    "friend": "Bạn {{number}}",
+    "errors": {
+      "notFound": "Không tìm thấy đề xuất này.",
+      "invalidNote": "Hãy viết lý do, tối đa 500 ký tự.",
+      "notOpen": "Đề xuất này đã được quyết định.",
+      "notReady": "Chưa thể nhận đề xuất này.",
+      "changedSince": "Đề xuất đã thay đổi khi bạn đang xem. Đây là bản mới nhất, hãy xem lại.",
+      "newerState": "Có thay đổi cùng lúc. Hãy xem lại."
+    },
+    "problems": {
+      "missing_media": "Một bức tranh không còn nữa.",
+      "missing_picture": "Cảnh chưa có nền.",
+      "invalid_scene": "Không thể hiển thị cảnh này.",
+      "scene_too_large": "Tổng dung lượng tranh của cảnh quá lớn.",
+      "too_many_scenes": "Không còn chỗ cho cảnh mới.",
+      "too_many_pictures": "Góc vẽ đã đầy. Hãy xóa một tranh trước.",
+      "picture_too_large": "Tranh này quá nhiều chi tiết.",
+      "unknown_island": "Đảo này không tồn tại.",
+      "unknown_scene": "Cảnh gốc không còn được xuất bản.",
+      "level_order_mismatch": "Thứ tự không nêu mỗi cấp độ của đảo đúng một lần. Có thể vừa có cấp độ mới.",
+      "level_has_lessons": "Không thể đổi chỗ cấp độ đã có bài học."
+    },
+    "acceptOrder": "Dùng thứ tự này"
+  },
+  "review": {
+    "allTexts": "Tất cả nội dung chữ và đáp án",
+    "changesSince": "Thay đổi so với phiên bản {{version}}",
+    "noChanges": "Không có gì khác.",
+    "place": "Vị trí",
+    "missing": "Thiếu",
+    "rightAnswer": "Đáp án đúng:",
+    "ownWords": "câu trả lời tự do",
+    "before": "trước:",
+    "after": "nay:",
+    "kinds": {
+      "added": "mới",
+      "removed": "đã xóa",
+      "changed": "đã sửa",
+      "moved": "đổi vị trí, nội dung giữ nguyên"
+    },
+    "fields": {
+      "objective": "Mục tiêu",
+      "title": "Tiêu đề",
+      "estimatedMinutes": "Số phút dự kiến",
+      "rewards_stars": "Số sao",
+      "curriculum_subject": "Môn học của mục tiêu",
+      "rewards_xp": "Điểm XP",
+      "level": "Cấp độ",
+      "type": "Dạng câu hỏi",
+      "prompt": "Câu hỏi",
+      "hint": "Gợi ý",
+      "feedback_correct": "Phản hồi khi đúng",
+      "feedback_retry": "Phản hồi khi thử lại",
+      "targetCaption": "Từ cần nghe",
+      "choices_label": "Lựa chọn",
+      "choices_correct": "Là đáp án đúng, lựa chọn",
+      "choices_image": "Tranh của lựa chọn",
+      "choices_symbol": "Biểu tượng của lựa chọn",
+      "choices": "Số để chọn",
+      "object_label": "Vật cần đếm",
+      "object_symbol": "Biểu tượng cần đếm",
+      "object_image": "Tranh cần đếm",
+      "count": "Số lượng",
+      "pairs_item_label": "Cặp, bên trái",
+      "pairs_target_label": "Cặp, bên phải",
+      "pairs_item_symbol": "Biểu tượng, bên trái",
+      "pairs_target_symbol": "Biểu tượng, bên phải",
+      "pairs_item_image": "Tranh, bên trái",
+      "pairs_target_image": "Tranh, bên phải",
+      "items_label": "Mục",
+      "items_symbol": "Biểu tượng của mục",
+      "items_image": "Tranh của mục",
+      "items_group": "Nhóm của mục",
+      "groups_label": "Nhóm",
+      "text": "Câu",
+      "blanks_answer": "Đáp án cho chỗ trống",
+      "extra": "Ô thừa",
+      "accepted": "Câu trả lời được chấp nhận",
+      "sample": "Câu trả lời mẫu",
+      "image": "Tranh",
+      "thinkingPose": "Nunu khi suy nghĩ"
     }
   }
 }

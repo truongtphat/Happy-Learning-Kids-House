@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-01 API: accounts, requests and guests"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -61,3 +61,18 @@ People can ask for access by making an account, you decide, and you can let in g
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Done (2026-12-25).** All endpoints of the table, the policies `StudioAccount` (sees only its own state) and `Contributor`, `GuestKeyAuthentication`, the security log and the clean-up. 776 API tests pass. Attack tests A1, A2, A4 to A7 and C1 pass; C1 checks every address for contributors in all four states and for guests.
+
+**More than planned**
+- Table `ai_settings` for the two switches; without its row everything is off.
+- `GET /ai-access/requests` (public): are requests open, and which version of the terms. The sign-in page of M16-07 needs it.
+- `GET /staff/ai-access/log`: the newest 200 entries of the security log, for M16-07.
+- `staff_user.session_round`: a new password also ends access tokens that are already out.
+- `create-staff` accepts only admin, author and reviewer; it would have taken the new roles by name.
+- A request that cannot be read is answered with 400 in development too, as in production.
+
+**To know**
+- Authors and reviewers have only the areas they are given; the admin has all. Pausing them stops AI tools, not their work in the Studio.
+- The terms have the version `2026-12-25-draft` until the lawyer has seen them. Requests stay off until then.
+- The guest key is tested directly at the sign-in, because `/mcp/guest` comes with M16-04.
+- A new password must also end connections: M16-14 adds that to `StaffSessions.EndAllAsync`.

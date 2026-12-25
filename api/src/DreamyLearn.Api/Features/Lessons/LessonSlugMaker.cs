@@ -1,10 +1,11 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
 // The name of a lesson in addresses, files and children's progress; scenes get theirs the same way. It is made once and never changes.
-public static class LessonSlugMaker
+public static partial class LessonSlugMaker
 {
     public const int MaxLength = 60;
 
@@ -12,6 +13,11 @@ public static class LessonSlugMaker
 
     // Same list as packages/lesson-schema/src/reserved-ids.ts: these names belong to the packs/ folder itself.
     private static readonly string[] _reserved = ["scenes", "art-corner", "catalog"];
+
+    public static bool IsReserved(string slug) => _reserved.Contains(slug);
+
+    /// <summary>For a name somebody chose.</summary>
+    public static bool IsPossible(string slug) => slug.Length <= MaxLength && !IsReserved(slug) && Pattern().IsMatch(slug);
 
     public static string BaseFrom(string englishTitle, string fallback = Fallback, int maxLength = MaxLength)
     {
@@ -37,7 +43,7 @@ public static class LessonSlugMaker
 
     public static string FirstFree(string baseSlug, IReadOnlySet<string> taken, int maxLength = MaxLength)
     {
-        if (!_reserved.Contains(baseSlug) && !taken.Contains(baseSlug))
+        if (!IsReserved(baseSlug) && !taken.Contains(baseSlug))
         {
             return baseSlug;
         }
@@ -52,6 +58,9 @@ public static class LessonSlugMaker
             }
         }
     }
+
+    [GeneratedRegex(@"\A[a-z0-9]+(-[a-z0-9]+)*\z")]
+    private static partial Regex Pattern();
 
     private static string Shorten(string slug, int length) =>
         (slug.Length > length ? slug[..length] : slug).TrimEnd('-');

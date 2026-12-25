@@ -2,8 +2,10 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +15,6 @@ namespace DreamyLearn.Api.Features.StaffAuth;
 
 public static class StaffAuthEndpoints
 {
-    private const string RefreshCookieName = "dl_staff_refresh";
-    private const string RefreshCookiePath = "/staff";
     private static readonly string[] _invalidCredentialsErrors = ["invalid_credentials"];
 
     // Verified against when the email is unknown so both login paths cost about one password hash.
@@ -30,7 +30,7 @@ public static class StaffAuthEndpoints
             .WithName("StaffLogin")
             .AllowAnonymous()
             .RequireRateLimiting(StaffPolicies.StaffLoginRateLimit)
-            .Produces<AuthResponse>(StatusCodes.Status200OK)
+            .Produces<StaffLoginResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
@@ -49,7 +49,7 @@ public static class StaffAuthEndpoints
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
         group.MapGet("/me", Me)
             .WithName("GetStaffMe")
-            .RequireAuthorization(StaffPolicies.StaffOnly)
+            .RequireAuthorization(StaffPolicies.StudioAccount)
             .Produces<StaffMeResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
@@ -62,7 +62,10 @@ public static class StaffAuthEndpoints
         DreamyLearnDbContext db,
         PasswordHasher<StaffUser> passwordHasher,
         TokenService tokenService,
-        IOptions<AuthOptions> authOptions,
+        StaffSessions sessions,
+        SecondStepStore secondStep,
+        SecondStepTickets tickets,
+        IOptions<SecondStepOptions> secondStepOptions,
         SignInLimiter signInLimiter,
         HttpContext httpContext,
         CancellationToken cancellationToken)
@@ -76,7 +79,7 @@ public static class StaffAuthEndpoints
         var email = AuthRequestValidator.NormalizeEmail(request.Email);
         var password = request.Password!;
         var now = DateTimeOffset.UtcNow;
-        var cookie = httpContext.Request.Cookies[RefreshCookieName];
+        var cookie = httpContext.Request.Cookies[StaffSessions.RefreshCookieName];
         var cookieHash = string.IsNullOrEmpty(cookie) ? null : tokenService.HashRefreshToken(cookie);
         var limitKey = await SignInLimiter.KeyAsync(db, AccountKind.Staff, email, cookieHash, now, cancellationToken);
         if (signInLimiter.WaitBeforeTry(limitKey, now) is { } wait)
@@ -85,7 +88,7 @@ public static class StaffAuthEndpoints
         }
 
         var staff = await db.StaffUsers.FirstOrDefaultAsync(user => user.Email == email, cancellationToken);
-        if (staff is null)
+        if (staff?.PasswordHash is null)
         {
             passwordHasher.VerifyHashedPassword(ThrowAwayStaff(), _dummyHash, password);
             return InvalidCredentials();
@@ -103,20 +106,38 @@ public static class StaffAuthEndpoints
         }
 
         signInLimiter.Succeeded(limitKey);
-        var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, Guid.NewGuid(), now);
-        await db.SaveChangesAsync(cancellationToken);
+        // A new password may be saved while this one is checked: then this sign-in must not survive it.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var checkedRound = staff.SessionRound;
+        await StaffAccountLock.TakeAsync(db, staff.Id, cancellationToken);
+        if (await db.StaffUsers.CountAsync(user => user.Id == staff.Id && user.SessionRound == checkedRound, cancellationToken) == 0)
+        {
+            return InvalidCredentials();
+        }
 
-        return TypedResults.Ok(session);
+        var next = SecondStepRules.NextAfterPassword(
+            staff.Role,
+            await secondStep.IsSetUpAsync(staff.Id, cancellationToken),
+            await secondStep.IsKnownComputerAsync(staff.Id, httpContext.Request, now, cancellationToken),
+            secondStepOptions.Value.Required);
+        var session = next is null ? sessions.Start(staff, httpContext.Response, now) : null;
+        await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        return TypedResults.Ok(session is null
+            ? new StaffLoginResponse(null, null, tickets.Create(staff, next!, now), next)
+            : new StaffLoginResponse(session.AccessToken, session.ExpiresInSeconds, null, null));
     }
 
     private static async Task<IResult> Refresh(
         DreamyLearnDbContext db,
         TokenService tokenService,
+        StaffSessions sessions,
         IOptions<AuthOptions> authOptions,
         HttpContext httpContext,
         CancellationToken cancellationToken)
     {
-        var presentedToken = httpContext.Request.Cookies[RefreshCookieName];
+        var presentedToken = httpContext.Request.Cookies[StaffSessions.RefreshCookieName];
         if (string.IsNullOrEmpty(presentedToken))
         {
             return InvalidCredentials();
@@ -133,7 +154,7 @@ public static class StaffAuthEndpoints
                 var staff = await db.StaffUsers.FirstOrDefaultAsync(user => user.Id == stored.ParentId, cancellationToken);
                 return staff is null
                     ? null
-                    : IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, stored.FamilyId, now);
+                    : sessions.Continue(staff, stored.FamilyId, httpContext.Response, now);
             },
             cancellationToken);
     }
@@ -144,7 +165,7 @@ public static class StaffAuthEndpoints
         HttpContext httpContext,
         CancellationToken cancellationToken)
     {
-        var presentedToken = httpContext.Request.Cookies[RefreshCookieName];
+        var presentedToken = httpContext.Request.Cookies[StaffSessions.RefreshCookieName];
         if (!string.IsNullOrEmpty(presentedToken))
         {
             var hash = tokenService.HashRefreshToken(presentedToken);
@@ -157,50 +178,24 @@ public static class StaffAuthEndpoints
             }
         }
 
-        httpContext.Response.Cookies.Delete(RefreshCookieName, RefreshCookieOptions(DateTimeOffset.UnixEpoch));
+        httpContext.Response.Cookies.Delete(StaffSessions.RefreshCookieName, StaffSessions.CookieOptions(DateTimeOffset.UnixEpoch));
         return TypedResults.NoContent();
     }
 
-    private static Ok<StaffMeResponse> Me(ClaimsPrincipal user) =>
-        TypedResults.Ok(new StaffMeResponse(user.GetStaffId(), AccountClaims.ValueOf(user.GetStaffRole())));
-
-    private static AuthResponse IssueSession(
-        DreamyLearnDbContext db,
-        TokenService tokenService,
-        AuthOptions options,
-        HttpResponse response,
-        StaffUser staff,
-        Guid familyId,
-        DateTimeOffset now)
+    private static async Task<Ok<StaffMeResponse>> Me(ClaimsPrincipal user, DreamyLearnDbContext db, CancellationToken cancellationToken)
     {
-        var issued = tokenService.CreateRefreshToken();
-        var expiresAt = now.AddDays(options.RefreshTokenDays);
-        db.RefreshTokens.Add(new RefreshToken
-        {
-            Id = Guid.NewGuid(),
-            ParentId = staff.Id,
-            AccountKind = AccountKind.Staff,
-            FamilyId = familyId,
-            TokenHash = issued.Hash,
-            CreatedAt = now,
-            ExpiresAt = expiresAt,
-        });
-
-        response.Cookies.Append(RefreshCookieName, issued.Token, RefreshCookieOptions(expiresAt));
-
-        return new AuthResponse(
-            tokenService.CreateAccessToken(staff.Id, now, AccountKind.Staff, staff.Role),
-            options.AccessTokenMinutes * 60);
+        var staffId = user.GetStaffId();
+        var staff = await db.StaffUsers.AsNoTracking().FirstAsync(person => person.Id == staffId, cancellationToken);
+        return TypedResults.Ok(new StaffMeResponse(
+            staff.Id,
+            staff.Name,
+            staff.Email,
+            AccountClaims.ValueOf(staff.Role),
+            staff.AccessState is { } state ? AccountClaims.ValueOf(state) : null,
+            AiAccessCheck.AreasOf(staff.Role, staff.AccessState, staff.Areas),
+            staff.Note,
+            staff.AccessState == AccessState.Waiting ? staff.CheckWord : null));
     }
-
-    private static CookieOptions RefreshCookieOptions(DateTimeOffset expires) => new()
-    {
-        HttpOnly = true,
-        Secure = true,
-        SameSite = SameSiteMode.Strict,
-        Path = RefreshCookiePath,
-        Expires = expires,
-    };
 
     private static ProblemHttpResult InvalidRequest(IReadOnlyList<string> errors) =>
         TypedResults.Problem(

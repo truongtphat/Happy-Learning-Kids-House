@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-16 Second step for the admin sign-in"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 05-policies/ai-access-security.md
@@ -44,3 +44,11 @@ A8 in full: password only; code used twice, old, guessed; ticket used elsewhere;
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client. `pnpm typecheck`, `pnpm lint`, `i18n-check` skill.
 
 ## Report
+**Done (2026-12-25).** Everything of the card. Attack tests A8 pass, with the numbers of RFC 6238. Walked through in a browser with a real server: setup, recovery code, remembered computer, new phone, both languages; no call to another host.
+
+- In the Studio: "Sign-in safety" in the menu, for all staff. `usePasswordAgain` asks for the password and repeats the call; M16-07 uses it for approving, guests, links and settings.
+- Setting it up ends all other sessions, because they had only a password.
+- Wrong codes and admin sign-ins are in the security log.
+- **Limit:** until the first setup the password alone is enough to do it. Set it up right after creating an account ([flow](../../../04-architecture/system-flows.md#second-step-for-staff)).
+- **Before going online:** make `SecondStep__Key` and keep a copy outside the server.
+- Vietnamese texts are drafts: `TODO(review-vi)`.

@@ -43,6 +43,16 @@ public sealed class LessonTransitionsTests
     }
 
     [Theory]
+    [InlineData(StaffRole.Reviewer, false, LessonTransitionDecision.AdminNeeded)]
+    [InlineData(StaffRole.Author, true, LessonTransitionDecision.InvalidTransition)]
+    [InlineData(StaffRole.Contributor, true, LessonTransitionDecision.InvalidTransition)]
+    [InlineData(StaffRole.Admin, false, LessonTransitionDecision.Allowed)]
+    public void WorkOfAnAiToolIsPublishedByAnAdminOnly(StaffRole role, bool isAuthor, LessonTransitionDecision expected)
+    {
+        Assert.Equal(expected, LessonTransitions.Allowed(InReview, Published, role, isAuthor, needsAdmin: true));
+    }
+
+    [Theory]
     [InlineData(LessonVersionStatus.Draft, "draft")]
     [InlineData(LessonVersionStatus.InReview, "in_review")]
     [InlineData(LessonVersionStatus.Published, "published")]

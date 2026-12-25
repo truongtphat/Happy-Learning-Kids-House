@@ -58,38 +58,8 @@ public static class ArtCornerEndpoints
 
     private static async Task<IResult> AddPicture(AddColoringPictureRequest request, DreamyLearnDbContext db, CancellationToken cancellationToken)
     {
-        var name = Trim(request.Name);
-        var errors = ArtCornerRules.CheckPicture(name, request.Theme, shown: false);
-        if (await CheckMediaAsync(db, request.MediaId, cancellationToken) is { } mediaError)
-        {
-            errors.Add(mediaError);
-        }
-
-        if (await db.ColoringPages.CountAsync(cancellationToken) >= ArtCornerRules.MaxPictures)
-        {
-            errors.Add(ArtCornerRules.TooManyPictures);
-        }
-
-        if (errors.Count > 0)
-        {
-            return InvalidRequest(errors);
-        }
-
-        var last = await db.ColoringPages.MaxAsync(page => (int?)page.Sort, cancellationToken);
-        var added = new ColoringPage
-        {
-            Id = Guid.CreateVersion7(),
-            NameJson = ArtCornerJson.Write(name),
-            Theme = request.Theme!,
-            MediaId = request.MediaId,
-            Shown = false,
-            Sort = (last ?? 0) + 1,
-            UpdatedAt = DateTimeOffset.UtcNow,
-        };
-        db.ColoringPages.Add(added);
-        await db.SaveChangesAsync(cancellationToken);
-
-        return TypedResults.Created((string?)null, ToResponse(added));
+        var (added, errors) = await ColoringPictures.AddAsync(db, Trim(request.Name), request.Theme, request.MediaId, cancellationToken);
+        return added is null ? InvalidRequest(errors) : TypedResults.Created((string?)null, ToResponse(added));
     }
 
     private static async Task<IResult> ChangePicture(
@@ -108,7 +78,7 @@ public static class ArtCornerEndpoints
         var theme = request.Theme ?? page.Theme;
         var shown = request.Shown ?? page.Shown;
         var errors = ArtCornerRules.CheckPicture(name, theme, shown);
-        if (request.MediaId is { } mediaId && await CheckMediaAsync(db, mediaId, cancellationToken) is { } mediaError)
+        if (request.MediaId is { } mediaId && await ColoringPictures.CheckMediaAsync(db, mediaId, cancellationToken) is { } mediaError)
         {
             errors.Add(mediaError);
         }
@@ -200,9 +170,6 @@ public static class ArtCornerEndpoints
         await publisher.PublishAsync(stored, cancellationToken);
         return TypedResults.Ok(ToResponse(stored));
     }
-
-    private static async Task<string?> CheckMediaAsync(DreamyLearnDbContext db, Guid mediaId, CancellationToken cancellationToken) =>
-        ArtCornerRules.CheckMedia(await db.MediaAssets.AsNoTracking().FirstOrDefaultAsync(asset => asset.Id == mediaId, cancellationToken));
 
     private static ArtCornerResponse ToResponse(StoredArtCorner stored) => new(
         stored.Pictures.Select(picture => ToResponse(picture.Page)).ToList(),

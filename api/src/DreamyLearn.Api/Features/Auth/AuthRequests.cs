@@ -26,6 +26,9 @@ public static class AuthRequestValidator
 
     public static string NormalizeEmail(string? email) => (email ?? string.Empty).Trim().ToLowerInvariant();
 
+    public static bool IsValidPassword(string? password) =>
+        password?.Length is >= MinPasswordLength and <= MaxPasswordLength;
+
     public static IReadOnlyList<string> ValidateRegistration(RegisterRequest request)
     {
         var errors = new List<string>();
@@ -35,8 +38,7 @@ public static class AuthRequestValidator
             errors.Add(InvalidEmail);
         }
 
-        var passwordLength = request.Password?.Length ?? 0;
-        if (passwordLength < MinPasswordLength || passwordLength > MaxPasswordLength)
+        if (!IsValidPassword(request.Password))
         {
             errors.Add(WeakPassword);
         }

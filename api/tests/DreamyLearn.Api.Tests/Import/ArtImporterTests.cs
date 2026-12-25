@@ -60,6 +60,7 @@ public sealed class ArtImporterTests(PostgresApiFactory factory)
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
         return await db.MediaAssets
+            .InLibrary()
             .Where(asset => asset.Name != null && asset.R2Key.EndsWith(".webp"))
             .OrderBy(asset => asset.Id)
             .Select(asset => asset.Id)

@@ -1,14 +1,9 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
+import { checkEverySize, SIZES } from './accessibility';
 import { REVIEWER, signIn } from './sign-in';
 
 const LANGUAGE_STORAGE_KEY = 'dreamylearn.language';
-const SIZES = [
-  { width: 1366, height: 768 },
-  { width: 1180, height: 820 },
-  { width: 375, height: 667 },
-];
 
 // The embedded kids app would install its own, and the network then never counts as quiet.
 test.use({ serviceWorkers: 'block' });
@@ -16,7 +11,7 @@ test.skip(({ viewport }) => viewport?.width !== 1366, 'This test sets every scre
 
 for (const language of ['en', 'vi'] as const) {
   test(`every Studio screen has no WCAG A/AA violations in ${language}`, async ({ page }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     await page.goto('/sign-in');
     await setLanguage(page, language);
     await checkEverySize(page, 'sign-in');
@@ -32,6 +27,14 @@ for (const language of ['en', 'vi'] as const) {
       ['art corner', '/art-corner'],
       ['scenes', '/scenes'],
       ['new lesson', '/lessons/new'],
+      ['inbox', '/inbox'],
+      ['connected tools', '/ai-access'],
+      ['people', '/ai-access/people'],
+      ['guests', '/ai-access/guests'],
+      ['usage', '/ai-access/usage'],
+      ['security log', '/ai-access/log'],
+      ['sign-in safety', '/sign-in-safety'],
+      ['request access', '/request-access'],
       ['lessons', '/lessons'],
     ] as const) {
       await page.goto(path);
@@ -82,25 +85,4 @@ async function setLanguage(page: Page, language: string): Promise<void> {
     language,
   ] as const);
   await page.reload();
-}
-
-async function checkEverySize(page: Page, screen: string): Promise<void> {
-  await expect(page.locator('h1').first()).toBeVisible();
-  // Best effort: with frames inside, the browser sometimes never reports a quiet network.
-  await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
-  for (const size of SIZES) {
-    await page.setViewportSize(size);
-    const place = `${screen} at ${size.width}×${size.height}`;
-    // The lesson preview is the kids app; its own tests cover it.
-    const results = await new AxeBuilder({ page })
-      .exclude('iframe')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    const found = results.violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`);
-    expect(found, place).toEqual([]);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow, `${place} scrolls sideways`).toBeLessThanOrEqual(0);
-  }
 }

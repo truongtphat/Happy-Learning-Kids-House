@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-07 Studio: accounts, guests and connecting"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -64,3 +64,16 @@ A key is never part of a command, because commands stay in the history of the te
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `i18n-check` skill.
 
 ## Report
+**Built (2026-12-25).** All 462 Studio tests passed before three last small fixes; the tests of the changed parts passed again after them.
+
+**Tried on a real server, in the browser:** ask on a phone-sized screen, tell the check word, approve, connect with the real Claude Code 2.1.354 and Codex 0.180.0 ("Don't allow" and "Allow"), guest key, log, Vietnamese. Claude Code then lists the server as connected.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Contributor terms are a short list of four points, a draft | The exact text waits for the lawyer |
+| Only the texts used here are in the language files | Texts of the inbox and usage come with M16-05 and M16-08; unused texts fail the check |
+| `/staff/me` also returns name and email | The connect page must show the account |
+| Sign-in is now `SignInSteps`, used by two pages | So the request stays in the address while the person signs in |
+| Contributors are sent to "AI access" from every other page; their own work follows with M16-08 | The server refuses them there anyway |
+
+**Not tried:** Claude's website and apps (needs the app online), and the guest's commands (M16-04 brings the address).

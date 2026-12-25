@@ -11,7 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 ROOT = Path(__file__).resolve().parents[4]
 SECRET_PATTERNS = re.compile(
     r"(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}"
-    r"|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    r"|xox[baprs]-[A-Za-z0-9-]{10,}|dlk_[A-Za-z0-9_-]{43}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
     r"|(?i:(password|secret|api[_-]?key|token)\s*[:=]\s*['\"][^'\"\s]{12,}['\"]))")
 ALLOWED_VALUES = ("change-me", "example", "placeholder", "dummy", "your-")
 

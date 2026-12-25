@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { LinkButton } from '../../shared/ui/LinkButton';
 import { Notice } from '../../shared/ui/Notice';
 import { Panel } from '../../shared/ui/Panel';
+import { MadeWith } from '../inbox/MadeWith';
+import { useOpenProposals } from '../inbox/use-open-proposals';
 import { type LessonsForStaff, useLessonsForStaff } from '../lessons/lesson-hooks';
 import { latestVersionPath } from '../lessons/lesson-next-step';
 import type { LessonListItem } from '../lessons/lessons-api';
@@ -32,6 +34,7 @@ export function DashboardScreen() {
 
 function HomePanels({ lessons, staffId }: LessonsForStaff) {
   const { t } = useTranslation();
+  const proposals = useOpenProposals();
   const session = useSession();
   const viewer = { role: session.status === 'signedIn' ? session.role : '', staffId };
   const toReview = lessonsToReview(lessons, viewer);
@@ -51,7 +54,12 @@ function HomePanels({ lessons, staffId }: LessonsForStaff) {
             <TaskList lessons={drafts} actionLabel={t('common.continue')} />
           </Panel>
         ) : null}
-        {toReview.length + drafts.length === 0 ? (
+        {proposals > 0 ? (
+          <Panel title={`${t('home.proposals')} (${proposals})`}>
+            <LinkButton to="/inbox">{t('home.openInbox')}</LinkButton>
+          </Panel>
+        ) : null}
+        {toReview.length + drafts.length + proposals === 0 ? (
           <Panel>
             <p>{t('home.nothing')}</p>
           </Panel>
@@ -87,6 +95,9 @@ function TaskList({ lessons, actionLabel, primary = false }: TaskListProps) {
               <p className="font-bold">{title}</p>
               <p className="text-ink-soft">
                 {localize(lesson.islandName, language)} · {localize(lesson.levelTitle, language)}
+              </p>
+              <p className="text-ink-soft">
+                <MadeWith tool={lesson.latestMadeWith} />
               </p>
             </div>
             <LinkButton

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Options;
 using DreamyLearn.Api.Features.Hardening;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Tests.Integration;
@@ -19,8 +20,14 @@ public enum Callers
     Author = 4,
     Reviewer = 8,
     Admin = 16,
+    ContributorWaiting = 32,
+    ContributorApproved = 64,
+    ContributorDeclined = 128,
+    ContributorPaused = 256,
+    Guest = 512,
     Staff = Author | Reviewer | Admin,
-    Everyone = Anonymous | Parent | Staff,
+    Contributors = ContributorWaiting | ContributorApproved | ContributorDeclined | ContributorPaused,
+    Everyone = Anonymous | Parent | Staff | Contributors | Guest,
 }
 
 // Who may call which address. The addresses come from the running app: a new one without a row here fails.
@@ -72,16 +79,56 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["DELETE /paths/{id:guid}"] = Callers.Parent,
         ["POST /sync"] = Callers.Parent,
 
-        ["GET /staff/me"] = Callers.Staff,
+        ["GET /ai-access/requests"] = Callers.Everyone,
+        ["POST /ai-access/requests"] = Callers.Everyone,
+        ["POST /staff/password-reset"] = Callers.Everyone,
+        // These three check the ticket or the session themselves; see SecondStepTests.
+        ["POST /staff/second-step"] = Callers.Everyone,
+        ["POST /staff/second-step/setup"] = Callers.Everyone,
+        ["POST /staff/second-step/setup/confirm"] = Callers.Everyone,
+
+        ["GET /staff/me"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/second-step"] = Callers.Staff,
+        ["POST /staff/confirm-password"] = Callers.Staff,
+        // The package checks tool, way back and code; see AiSignInTests.
+        ["GET /connect/authorize"] = Callers.Everyone,
+        ["POST /connect/token"] = Callers.Everyone,
+        // Only a connection of an AI tool gets in, and none of these callers is one; see AiTokenTests.
+        ["POST /mcp"] = Callers.None,
+        ["GET /mcp"] = Callers.None,
+        ["DELETE /mcp"] = Callers.None,
+        ["POST /mcp/guest"] = Callers.Guest,
+        ["GET /mcp/guest"] = Callers.Guest,
+        ["DELETE /mcp/guest"] = Callers.Guest,
+        // The secret in the address is the permission.
+        ["PUT /mcp/uploads/{secret}"] = Callers.Everyone,
+        ["GET /staff/ai-usage"] = Callers.Staff | Callers.ContributorApproved,
+        ["GET /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
+        ["POST /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/ai-connections"] = Callers.Staff | Callers.Contributors,
+        ["DELETE /staff/ai-connections/{id:guid}"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/ai-access/people"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/approve"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/decline"] = Callers.Admin,
+        ["PATCH /staff/ai-access/people/{id:guid}"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/password-link"] = Callers.Admin,
+        ["GET /staff/ai-access/guests"] = Callers.Admin,
+        ["POST /staff/ai-access/guests"] = Callers.Admin,
+        ["DELETE /staff/ai-access/guests/{id:guid}"] = Callers.Admin,
+        ["GET /staff/ai-access/settings"] = Callers.Admin,
+        ["PUT /staff/ai-access/settings"] = Callers.Admin,
+        ["GET /staff/ai-access/log"] = Callers.Admin,
         ["GET /staff/lessons"] = Callers.Staff,
         ["GET /staff/levels"] = Callers.Staff,
+        ["GET /staff/goals"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
-        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff,
+        ["GET /staff/inbox/lessons"] = Callers.Staff | Callers.ContributorApproved,
+        ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/pack-check"] = Callers.Staff,
         ["POST /staff/lessons/{lessonId:guid}/versions/{version:int}/transition"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}/tts/plan"] = Callers.Staff,
         ["GET /staff/media"] = Callers.Staff,
-        ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff,
+        ["GET /staff/media/{mediaId:guid}/content"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/voices"] = Callers.Staff,
         ["POST /staff/lessons"] = Callers.Author | Callers.Admin,
         ["POST /staff/lessons/draft"] = Callers.Author | Callers.Admin,
@@ -98,6 +145,12 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["POST /staff/art-corner/publish"] = Callers.Admin,
         ["GET /staff/islands"] = Callers.Admin,
         ["PUT /staff/islands/{id:guid}/scene"] = Callers.Admin,
+        ["PUT /staff/islands/{id:guid}/levels/order"] = Callers.Admin,
+        ["POST /staff/levels"] = Callers.Admin,
+        ["GET /staff/proposals"] = Callers.Staff | Callers.ContributorApproved,
+        ["GET /staff/proposals/{id:guid}"] = Callers.Staff | Callers.ContributorApproved,
+        ["POST /staff/proposals/{id:guid}/accept"] = Callers.Admin,
+        ["POST /staff/proposals/{id:guid}/decline"] = Callers.Admin,
         ["PUT /staff/lessons/{id:guid}/scene"] = Callers.Admin,
         ["GET /staff/scenes"] = Callers.Admin,
         ["POST /staff/scenes"] = Callers.Admin,
@@ -113,6 +166,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
     };
 
     [Fact]
+    [Trait(Attack.Number, "C1")]
     public void EveryAddressHasADecidedRule()
     {
         var addresses = Addresses();
@@ -121,12 +175,29 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         Assert.Empty(_allowed.Keys.Except(addresses));
     }
 
+    [Fact]
+    [Trait(Attack.Number, "D12")]
+    public void ProposalsAreDecidedOneByOne()
+    {
+        var deciding = Addresses().Where(address => address.Contains("/proposals", StringComparison.Ordinal) && !address.StartsWith("GET ", StringComparison.Ordinal));
+
+        Assert.Equal(
+            ["POST /staff/proposals/{id:guid}/accept", "POST /staff/proposals/{id:guid}/decline"],
+            deciding.Order(StringComparer.Ordinal));
+    }
+
     [Theory]
+    [Trait(Attack.Number, "C1")]
     [InlineData(Callers.Anonymous)]
     [InlineData(Callers.Parent)]
     [InlineData(Callers.Author)]
     [InlineData(Callers.Reviewer)]
     [InlineData(Callers.Admin)]
+    [InlineData(Callers.ContributorWaiting)]
+    [InlineData(Callers.ContributorApproved)]
+    [InlineData(Callers.ContributorDeclined)]
+    [InlineData(Callers.ContributorPaused)]
+    [InlineData(Callers.Guest)]
     public async Task EachKindOfPersonReachesOnlyTheirAddresses(Callers caller)
     {
         using var client = await ClientAsync(caller);
@@ -172,11 +243,26 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         Callers.Author => await StaffAsync(StaffRole.Author),
         Callers.Reviewer => await StaffAsync(StaffRole.Reviewer),
         Callers.Admin => await StaffAsync(StaffRole.Admin),
+        Callers.ContributorWaiting => await StaffAsync(StaffRole.Contributor, AccessState.Waiting),
+        Callers.ContributorApproved => await StaffAsync(StaffRole.Contributor, AccessState.Approved),
+        Callers.ContributorDeclined => await StaffAsync(StaffRole.Contributor, AccessState.Declined),
+        Callers.ContributorPaused => await StaffAsync(StaffRole.Contributor, AccessState.Paused),
+        Callers.Guest => await GuestAsync(),
         _ => throw new ArgumentOutOfRangeException(nameof(caller)),
     };
 
-    private async Task<HttpClient> StaffAsync(StaffRole role) =>
-        await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, role));
+    private async Task<HttpClient> StaffAsync(StaffRole role, AccessState? state = null) =>
+        await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, role, state));
+
+    private async Task<HttpClient> GuestAsync()
+    {
+        using var admin = await StaffAsync(StaffRole.Admin);
+        await AiAccessClient.SetAsync(admin, accessOn: true, requestsOn: false);
+        var guest = await AiAccessClient.AddGuestAsync(admin);
+        var client = ApiTestClient.CreateAnonymousClient(factory);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", guest.Key);
+        return client;
+    }
 
     // Ids are random and bodies are empty, so an allowed call ends in "not found" or "invalid" and changes nothing.
     private static async Task<bool> ReachesAsync(HttpClient client, string address)
@@ -197,6 +283,12 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
 
         Attack.FromAnotherAddress(request);
         using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        // Sent on to a page of the Studio, which this server does not have.
+        if (response.RequestMessage!.RequestUri!.Host != client.BaseAddress!.Host)
+        {
+            return true;
+        }
 
         // Sign-in itself also answers 401 or 403, but only the access check sends no body.
         var refused = response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden

@@ -5,7 +5,7 @@ import { groupByIsland, languagesWithLevels, levelsFor } from './level-choice';
 
 function level(id: string, islandSlug: string, contentLanguage: string | null = null): StaffLevel {
   const text = { en: id, vi: id };
-  return { id, islandSlug, islandName: text, title: text, contentLanguage };
+  return { id, islandId: islandSlug, islandSlug, islandName: text, title: text, contentLanguage };
 }
 
 const levels = [

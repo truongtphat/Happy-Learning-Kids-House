@@ -6,9 +6,17 @@ import { readProblemCodes } from '../../shared/api/problem';
 import { setAccessToken } from './session-token';
 
 export type SessionState =
-  { status: 'unknown' } | { status: 'signedOut' } | { status: 'signedIn'; role: string };
+  | { status: 'unknown' }
+  | { status: 'signedOut' }
+  | { status: 'signedIn'; role: string; accessState?: string };
 
-export type SessionResult = { ok: true } | { ok: false; errorKey: string };
+type Failure = { ok: false; errorKey: string };
+export type SessionResult = { ok: true } | Failure;
+
+/** `next`: the password was right, and this is still missing. */
+export type LoginResult = { ok: true; next?: { step: 'code' | 'setup'; ticket: string } } | Failure;
+
+export const TICKET_ENDED = 'errors.ticket_not_valid';
 
 type Listener = () => void;
 
@@ -37,7 +45,7 @@ export function getSessionState(): SessionState {
   return state;
 }
 
-function failure(status: number, error: unknown): SessionResult {
+export function failure(status: number, error: unknown): Failure {
   return { ok: false, errorKey: describeApiError(status, readProblemCodes(error)) };
 }
 
@@ -52,22 +60,30 @@ function keepsSession(response: Response | undefined): boolean {
 }
 
 // The server is the authority on roles; the client only shows what /staff/me reports.
-async function loadRole(): Promise<SessionResult> {
+export async function loadRole(): Promise<SessionResult> {
   const { data, error, response } = await getApiClient().GET('/staff/me');
   if (!data) {
     if (!keepsSession(response)) signOutLocally();
     return failure(response?.status ?? 0, error);
   }
-  setState({ status: 'signedIn', role: data.role });
+  setState({
+    status: 'signedIn',
+    role: data.role,
+    accessState: data.accessState ?? undefined,
+  });
   return { ok: true };
 }
 
-export async function login(email: string, password: string): Promise<SessionResult> {
+export async function login(email: string, password: string): Promise<LoginResult> {
   const { data, error, response } = await getApiClient().POST('/staff/login', {
     body: { email, password },
   });
   if (!data) return failure(response?.status ?? 0, error);
-  setAccessToken(data.accessToken);
+  if (data.ticket) {
+    const step = data.next === 'setup' ? 'setup' : 'code';
+    return { ok: true, next: { step, ticket: data.ticket } };
+  }
+  setAccessToken(data.accessToken ?? undefined);
   return loadRole();
 }
 

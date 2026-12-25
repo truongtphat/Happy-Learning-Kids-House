@@ -1,6 +1,8 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Features.Lessons.Checks;
+using DreamyLearn.Api.Features.Media;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
@@ -19,7 +21,8 @@ public sealed record LessonListItemResponse(
     int IslandSort,
     int LevelSort,
     int LessonSort,
-    string? ContentLanguage);
+    string? ContentLanguage,
+    string? LatestMadeWith);
 
 public sealed record LessonListResponse(IReadOnlyList<LessonListItemResponse> Lessons, bool HasMore);
 
@@ -28,7 +31,8 @@ public sealed record StaffLevelResponse(
     string IslandSlug,
     LocalizedTextResponse IslandName,
     LocalizedTextResponse Title,
-    string? ContentLanguage);
+    string? ContentLanguage,
+    Guid IslandId);
 
 public sealed record LessonDetailResponse(
     Guid Id,
@@ -47,6 +51,11 @@ public sealed record LessonVersionSummaryResponse(
     string? ReviewNote,
     DateTimeOffset? PublishedAt);
 
+/// <param name="ContentHash">Sent back when publishing, so that only what was shown is published.</param>
+/// <param name="MadeWith">The AI tool that worked on it, if any.</param>
+/// <param name="ReviewNotes">During review: what a person should look at.</param>
+/// <param name="PublishedVersion">What children have now.</param>
+/// <param name="Pictures">Also those not in the library yet.</param>
 public sealed record LessonVersionResponse(
     int Version,
     string Status,
@@ -54,12 +63,16 @@ public sealed record LessonVersionResponse(
     Guid? ReviewerId,
     string? ReviewNote,
     DateTimeOffset? PublishedAt,
-    JsonElement Content);
+    JsonElement Content,
+    string ContentHash,
+    string? MadeWith,
+    IReadOnlyList<ContentProblem> ReviewNotes,
+    string? MadeBy,
+    int? PublishedVersion,
+    IReadOnlyList<ContentPicture> Pictures);
 
 public static class LessonResponseMapper
 {
-    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
-
     public static LessonVersionSummaryResponse ToSummary(LessonVersion version) => new(
         version.Version,
         LessonVersionStatusNames.ToWireName(version.Status),
@@ -67,13 +80,4 @@ public static class LessonResponseMapper
         version.ReviewerId,
         version.ReviewNote,
         version.PublishedAt);
-
-    public static LessonVersionResponse ToVersionResponse(LessonVersion version) => new(
-        version.Version,
-        LessonVersionStatusNames.ToWireName(version.Status),
-        version.AuthorId,
-        version.ReviewerId,
-        version.ReviewNote,
-        version.PublishedAt,
-        JsonSerializer.Deserialize<JsonElement>(version.ContentJson, _jsonOptions));
 }

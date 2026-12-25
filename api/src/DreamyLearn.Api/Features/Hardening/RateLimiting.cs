@@ -14,6 +14,7 @@ public static class RateLimiting
     public const string PasswordPolicy = "password";
     public const string PinPolicy = "pin";
     public const string MetricsPolicy = "metrics";
+    public const string AccessRequestPolicy = "access-request";
 
     private const string GlobalPermitsSetting = "RateLimiting:GlobalPermitPerMinute";
     private const int GlobalPermitsPerMinute = 300;
@@ -21,6 +22,7 @@ public static class RateLimiting
     private const int AuthPermitsPerMinute = 10;
     private const int PinPermitsPerMinute = 5;
     private const int MetricsPermitsPerMinute = 10;
+    private const int AccessRequestsPerHour = 3;
     private const int RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     private const string UnknownClientKey = "unknown";
 
@@ -47,15 +49,16 @@ public static class RateLimiting
             options.AddPolicy<string>(PasswordPolicy, context => FixedWindow(AccountKey(context), ConfiguredPermits(context, AuthPermitsSetting, AuthPermitsPerMinute)));
             options.AddPolicy<string>(PinPolicy, context => FixedWindow(PinKey(context), PinPermitsPerMinute));
             options.AddPolicy<string>(MetricsPolicy, context => FixedWindow(ClientIpKey(context), MetricsPermitsPerMinute));
+            options.AddPolicy<string>(AccessRequestPolicy, context => FixedWindow(ClientIpKey(context), AccessRequestsPerHour, TimeSpan.FromHours(1)));
         });
 
     public static string PinKey(Guid parentId, Guid childId) => $"{parentId}:{childId}";
 
-    private static RateLimitPartition<string> FixedWindow(string partitionKey, int permitLimit) =>
+    private static RateLimitPartition<string> FixedWindow(string partitionKey, int permitLimit, TimeSpan? window = null) =>
         RateLimitPartition.GetFixedWindowLimiter(partitionKey, _ => new FixedWindowRateLimiterOptions
         {
             PermitLimit = permitLimit,
-            Window = TimeSpan.FromMinutes(1),
+            Window = window ?? TimeSpan.FromMinutes(1),
             QueueLimit = 0,
         });
 

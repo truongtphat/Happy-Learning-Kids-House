@@ -21,6 +21,13 @@ services:
         condition: service_healthy
     environment:
       ConnectionStrings__Default: ${ConnectionStrings__Default}
+      ConnectionStrings__Mcp: ${ConnectionStrings__Mcp}
+      Jwt__SigningKey: ${Jwt__SigningKey}
+      SecondStep__Key: ${SecondStep__Key}
+      AiSignIn__PublicOrigin: ${AiSignIn__PublicOrigin}
+      AiSignIn__StudioOrigin: ${AiSignIn__StudioOrigin}
+      AiSignIn__SigningKey: ${AiSignIn__SigningKey}
+      AiSignIn__EncryptionKey: ${AiSignIn__EncryptionKey}
     ports:
       - "127.0.0.1:8080:8080"
 volumes:

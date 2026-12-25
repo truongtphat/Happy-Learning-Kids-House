@@ -20,7 +20,7 @@ public static class StaffTestAccounts
     // The staff login limit is per client IP; a fresh forwarded address per call keeps the suite from sharing one bucket.
     private const string ForwardedForHeader = "X-Forwarded-For";
 
-    public static async Task<StaffAccount> SeedAsync(PostgresApiFactory factory, StaffRole role)
+    public static async Task<StaffAccount> SeedAsync(PostgresApiFactory factory, StaffRole role, AccessState? state = null)
     {
         using var scope = factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
@@ -31,6 +31,7 @@ public static class StaffTestAccounts
             Email = ApiTestClient.NewEmail(),
             PasswordHash = string.Empty,
             Role = role,
+            AccessState = state,
         };
         staff.PasswordHash = hasher.HashPassword(staff, Password);
         db.StaffUsers.Add(staff);

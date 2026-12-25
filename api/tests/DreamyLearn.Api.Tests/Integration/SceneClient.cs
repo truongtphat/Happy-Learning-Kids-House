@@ -22,7 +22,7 @@ internal sealed class SceneClient(HttpClient admin, WebApplicationFactory<Progra
     public void Dispose() => admin.Dispose();
 
     // Names are new for each test, because the tests share one database.
-    public static object NewName(string start = "Forest") => new { en = $"{start} {Guid.NewGuid():N}"[..30], vi = "Khu rừng" };
+    public static object NewName(string start = "Forest") => new { en = $"{start} {UniqueText.Letters()}"[..30], vi = "Khu rừng" };
 
     public async Task<SceneResponse> CreateAsync(object? name = null, Guid? copyOf = null) =>
         await ReadAsync(await SendAsync(HttpMethod.Post, "", new { name = name ?? NewName(), copyOf }, HttpStatusCode.Created));

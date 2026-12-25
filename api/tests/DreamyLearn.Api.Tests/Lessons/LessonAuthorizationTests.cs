@@ -46,7 +46,7 @@ public sealed class LessonAuthorizationTests(PostgresApiFactory factory)
         await CreateDraftAsync(authorClient, versionsPath);
 
         using var create = await reviewerClient.PostAsync(versionsPath, null, cancellationToken);
-        using var edit = await reviewerClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { title = "Edited" } }, cancellationToken);
+        using var edit = await reviewerClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { } }, cancellationToken);
 
         Assert.Equal(HttpStatusCode.Forbidden, create.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, edit.StatusCode);
@@ -60,11 +60,7 @@ public sealed class LessonAuthorizationTests(PostgresApiFactory factory)
         using var authorClient = await StaffTestAccounts.SignInAsync(factory, author);
         var versionsPath = $"/staff/lessons/{lessonId}/versions";
         var cancellationToken = TestContext.Current.CancellationToken;
-        await CreateDraftAsync(authorClient, versionsPath);
-        using (var submitted = await authorClient.PostAsJsonAsync($"{versionsPath}/1/transition", new { to = "in_review", note = (string?)null }, cancellationToken))
-        {
-            Assert.Equal(HttpStatusCode.OK, submitted.StatusCode);
-        }
+        await LessonTestClient.SendReadyLessonAsync(factory, authorClient, lessonId);
 
         using var publish = await authorClient.PostAsJsonAsync($"{versionsPath}/1/transition", new { to = "published", note = (string?)null }, cancellationToken);
 
@@ -83,7 +79,7 @@ public sealed class LessonAuthorizationTests(PostgresApiFactory factory)
         var versionsPath = $"/staff/lessons/{lessonId}/versions";
         await CreateDraftAsync(ownerClient, versionsPath);
 
-        using var edit = await otherClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { title = "Mine now" } }, TestContext.Current.CancellationToken);
+        using var edit = await otherClient.PutAsJsonAsync($"{versionsPath}/1", new { content = new { } }, TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.Forbidden, edit.StatusCode);
         Assert.Contains("not_version_author", await ApiTestClient.ErrorCodesAsync(edit));

@@ -11,6 +11,11 @@ const CODE_KEYS: Record<string, string> = {
   invalid_kind: 'errors.invalid_kind',
   invalid_locale: 'errors.invalid_locale',
   voice_not_found: 'errors.voice_not_found',
+  wrong_code: 'errors.wrong_code',
+  wrong_password: 'errors.wrong_password',
+  password_needed: 'errors.password_needed',
+  ticket_not_valid: 'errors.ticket_not_valid',
+  second_step_not_available: 'secondStep.notAvailable',
 };
 
 // Maps a failed call to an i18n key; raw server text is never shown.

@@ -10,10 +10,15 @@ public sealed class ModelTests
     private static readonly string[] _expectedTables =
     [
         "parent_account", "child_profile", "staff_user", "island", "level", "lesson", "lesson_version",
-        "media_asset", "coloring_page", "art_kit", "scene", "scene_version", "voice", "curriculum_tag", "lesson_curriculum", "progress_event", "lesson_practice",
+        "media_asset", "picture_upload", "coloring_page", "art_kit", "scene", "scene_version", "voice", "content_proposal",
+ "curriculum_tag", "lesson_curriculum", "progress_event", "lesson_practice",
             "lesson_progress",
         "reward", "child_reward", "refresh_token", "child_play_day", "metric_counter",
         "access_pass", "device_link", "device_link_code",
+        "guest_key", "password_reset", "security_event", "ai_settings",
+        "second_step", "recovery_code", "known_computer",
+        "ai_call", "ai_call_count", "ai_usage_day",
+        "ai_connect_request", "ai_tool", "ai_connection", "ai_token", "ai_scope",
         "learning_path", "learning_path_item", "learning_path_child",
     ];
 

@@ -7,6 +7,7 @@ public enum LessonTransitionDecision
     Allowed,
     InvalidTransition,
     ReviewerIsAuthor,
+    AdminNeeded,
 }
 
 public static class LessonTransitions
@@ -15,11 +16,12 @@ public static class LessonTransitions
         LessonVersionStatus from,
         LessonVersionStatus to,
         StaffRole role,
-        bool isAuthor) => (from, to) switch
+        bool isAuthor,
+        bool needsAdmin = false) => (from, to) switch
         {
             (LessonVersionStatus.Draft, LessonVersionStatus.InReview) => Permit(isAuthor || role == StaffRole.Admin),
             (LessonVersionStatus.InReview, LessonVersionStatus.Draft) => Permit(IsReviewer(role)),
-            (LessonVersionStatus.InReview, LessonVersionStatus.Published) => Publish(role, isAuthor),
+            (LessonVersionStatus.InReview, LessonVersionStatus.Published) => Publish(role, isAuthor, needsAdmin),
             (LessonVersionStatus.Published, LessonVersionStatus.Archived) => Permit(role == StaffRole.Admin),
             _ => LessonTransitionDecision.InvalidTransition,
         };
@@ -27,7 +29,7 @@ public static class LessonTransitions
     private static LessonTransitionDecision Permit(bool condition) =>
         condition ? LessonTransitionDecision.Allowed : LessonTransitionDecision.InvalidTransition;
 
-    private static LessonTransitionDecision Publish(StaffRole role, bool isAuthor)
+    private static LessonTransitionDecision Publish(StaffRole role, bool isAuthor, bool needsAdmin)
     {
         if (role == StaffRole.Admin)
         {
@@ -37,6 +39,11 @@ public static class LessonTransitions
         if (role != StaffRole.Reviewer)
         {
             return LessonTransitionDecision.InvalidTransition;
+        }
+
+        if (needsAdmin)
+        {
+            return LessonTransitionDecision.AdminNeeded;
         }
 
         return isAuthor ? LessonTransitionDecision.ReviewerIsAuthor : LessonTransitionDecision.Allowed;

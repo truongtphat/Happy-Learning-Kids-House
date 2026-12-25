@@ -16,6 +16,7 @@ public static class ImportCommand
 
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
+        var goals = await GoalImporter.ImportAsync(db, Path.Combine(contentDirectory, "goals.json"), CancellationToken.None);
         var summary = await CatalogImporter.ImportAsync(
             db,
             catalog,
@@ -42,7 +43,7 @@ public static class ImportCommand
             Path.Combine(contentDirectory, "scenes"),
             CancellationToken.None);
 
-        Console.WriteLine($"Imported {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons, {pictures} pictures, {coloringPictures} coloring pictures, {scenes} new scenes.");
+        Console.WriteLine($"Imported {goals} learning goals, {summary.Islands} islands, {summary.Levels} levels, {summary.Lessons} lessons, {pictures} pictures, {coloringPictures} coloring pictures, {scenes} new scenes.");
         return 0;
     }
 }

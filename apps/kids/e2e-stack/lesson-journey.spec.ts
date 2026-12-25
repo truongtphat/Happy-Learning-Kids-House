@@ -175,6 +175,8 @@ async function createDraft(page: Page, lesson: NewLesson): Promise<void> {
 
 async function writeAndSend(page: Page, lesson: NewLesson): Promise<void> {
   await fill(page, 'objective', lesson.title);
+  await expect(page.getByText(/Choose at least one learning goal/)).toBeVisible();
+  await page.getByLabel('Add a learning goal').selectOption({ index: 1 });
   for (const { format, prompt, write } of lesson.questions) {
     await page.getByRole('button', { name: 'Add question' }).click();
     await page.getByRole('dialog').getByRole('button', { name: format }).click();

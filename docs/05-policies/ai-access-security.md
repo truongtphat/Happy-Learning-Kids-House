@@ -2,7 +2,7 @@
 category: policies
 title: "AI access: security and anti-cheating plan"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-26
 related:
   - 05-policies/security.md
   - 01-product/ai-access-spec.md
@@ -41,7 +41,7 @@ Found by reading the code on 2026-12-23. **Fixed on 2026-12-24 with [M16-15](../
 Good and kept: device codes already solve the same-moment problem, tokens are stored as hashes, everything is closed to anonymous callers by default, and staff and parent accounts are separated and tested.
 
 ## Attack list
-47 ways to cheat. Each has a number, a rule and at least one test with that number.
+50 ways to cheat. Each has a number, a rule and at least one test with that number.
 
 ### A. Getting in without permission
 | No. | Someone tries to … | What stops it | Card |
@@ -68,6 +68,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | B8 | Make someone press "Allow" without knowing: hidden frame, prepared link, foreign page | No frames, the choice needs the Studio's session token, the request ends after 10 minutes and one answer | M16-14 |
 | B9 | Ask for more areas than allowed | Only areas the person has; checked again at each call | M16-14 |
 | B10 | Send a false host name so that sign-in information points elsewhere | Our address comes from the settings, never from the request | M16-14 |
+| B11 | Find a token in logs or the browser history, because a tool put it into the address | A token counts only in the header. In the address or a form it is refused | M16-TS |
 
 ### C. Getting more rights
 | No. | Someone tries to … | What stops it | Card |
@@ -75,7 +76,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | C1 | Call any other part of the API as contributor or guest | Deny by default. A test reads **all** addresses from the running app and fails for each one without a decided rule | M16-01 |
 | C2 | Use the id of someone else's draft, proposal, upload, connection or numbers | Every search is limited to the owner; answer as for an unknown id | M16-03 |
 | C3 | Use an admin's connection to publish | MCP gives nobody admin power | M16-04 |
-| C4 | Keep rights after they were taken: old token, call already running | Rights are read from the database at each call and again when saving | M16-15 |
+| C4 | Keep rights after they were taken: old token, call already running | Rights are read from the database at each call and again right before saving. Whoever takes access away waits for the calls that are saving (`AiAccessLock`), so nothing is saved after "off" | M16-15 |
 | C5 | Call a tool that is not in the list shown | Area is checked in the call, not only in the list | M16-04 |
 | C6 | Send fields that only the server may set: author, state, "made with" | Unknown fields are refused | M16-04 |
 
@@ -86,21 +87,23 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | D2 | **Change it after you looked:** save at the same moment as you publish | Publishing and accepting name the exact content you saw (hash). Something else → "changed, look again" | M16-02 |
 | D3 | Remove the mark "made with AI" by copying or a new version | The mark is inherited. Work by a contributor or guest always needs an admin, with or without mark | M16-02 |
 | D4 | Replace a picture after acceptance | Files never change; a new picture is a new id | M16-06 |
-| D5 | Hide text: invisible or right-to-left characters, similar letters, only in Vietnamese, in picture descriptions, in feedback | Such characters are refused; the review lists **every** text in both languages, also those not seen on screen | M16-02 |
-| D6 | Hide a link, phone number or address: "w w w", words, line breaks | Text is cleaned first, then checked; unclear → marked for you | M16-02 |
+| D5 | Hide text: invisible or right-to-left characters, similar letters, only in Vietnamese, in picture descriptions, in feedback | Such characters are refused; the review lists **every** text in both languages, also those not seen on screen. Ids and goal codes, which the review does not show, follow the same rules and have at most 64 characters; only a random id (UUID) may look like a phone number, because one in four does | M16-02 |
+| D6 | Hide a link, phone number or address: "w w w", words, line breaks | Text is cleaned first, then checked; unclear, such as digits as words → marked for you. In titles and names, where no mark is shown, unclear is refused too. A number split over several answers is not found | M16-02 |
 | D7 | Send different data to the check and to the app: double or unknown fields, odd numbers | Strict reading; we save what was checked, not what was sent | M16-02 |
 | D8 | Go around the check by sending to review directly | The check runs in the service that every way uses | M16-02 |
 | D9 | Take the name of an existing or archived lesson, and so its children's progress | Names are unique for ever, also after archiving | M16-02 |
 | D10 | A wrong answer marked as correct | Counts and sums are calculated; the review shows the correct answer of each question; the rest is your judgment | M16-02 |
 | D11 | Text that gives orders to your own AI during review | Other people's work is never given to your AI by our tools; texts are marked as data | M16-04 |
 | D12 | Make you accept a long list without looking | No "accept all"; each opens on its own | M16-08 |
+| D13 | Hide orders for an AI in a name, reason, note or idea: the invisible copy of the alphabet, letters that show nothing, piles of marks | Whole characters are checked, not halves of them, and all that shows nothing is refused | M16-TS |
+| D14 | Write a link so that a person can read it and the check cannot: `example(.)com`, other signs that look like a dot, numbers as an address, emoji digits | They are read as a dot or digit first; words joined by a dot, `//name` and number addresses are marked for you | M16-TS |
 
 ### E. Going around limits and faking numbers
 | No. | Someone tries to … | What stops it | Card |
 |---|---|---|---|
 | E1 | Many calls at the same moment | Counted in one database step before the work. Counting fails → refused | M16-04 |
 | E2 | More accounts, keys, tools or connections | Counted per person; new people need you; also a limit for everyone except you together: 5,000 calls a day | M16-04 |
-| E3 | Failing calls to stay below the limit | Every call counts, also refused ones | M16-04 |
+| E3 | Failing calls to stay below the limit | Every call counts, also refused ones, and reading a guide as a file or using a prompt | M16-04 |
 | E4 | Pretend to be another AI tool in the numbers | The name comes from the connection. For guests it is shown as "said by the tool" | M16-04 |
 | E5 | Look better: withdraw bad work, split work into many small parts | Withdrawn work has its own number; the number of decisions is always shown; only your decisions count | M16-09 |
 | E6 | Break the page or a file with a name such as code or a formula | Names are plain text, limited, and escaped everywhere | M16-09 |
@@ -111,10 +114,11 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | No. | Someone tries to … | What stops it | Card |
 |---|---|---|---|
 | F1 | Read or change data of families by any tool, id or odd input | MCP uses **its own database login without rights to those tables**. A mistake in our code then gives an error, not data | M16-04 |
-| F2 | Learn something from error messages, times or logs | Errors have only our codes; keys, emails and texts are never logged | M16-04 |
+| F2 | Learn something from error messages, times or logs | Errors have only our codes; keys, emails and texts are never logged, nor the names a tool sends. The MCP package may not write to the log, only our own guard | M16-04 |
 | F3 | Connect an AI tool to a parent account | The sign-in accepts Studio accounts only | M16-14 |
 
 ## What stays possible
+- **Finding out whether an email has an account, with effort.** The answer to a request never tells. But someone who asks with another person's email and then signs in with the new password learns it from whether that works. Only checking emails would prevent this, and we have no email service. Each try costs one of 3 requests an hour and shows up in the security log.
 - A person you approved gives their access to someone else. We see unusual use, not the person.
 - A bad program on an approved person's computer uses their connection. It can only make drafts.
 - Content that is wrong but looks right. Your review is the last check; there is no automatic replacement.
@@ -146,7 +150,7 @@ Attack tests run only against a throwaway local copy, never against the online a
 |---|---|---|
 | 1 | You, on your own computer | Gate and security review passed |
 | 2 | You, online | Second step at admin sign-in; the main switch tried online; backup restored once |
-| 3 | One person you know, 2 weeks | Contributor terms checked by the lawyer; log looked at weekly |
+| 3 | One person you know, 2 weeks | Contributor terms and [their privacy part](../01-product/ai-access-spec.md#privacy-of-contributors) checked by the lawyer; an account can be deleted although its work stays (not built yet); log looked at weekly |
 | 4 | Others | No open finding above low from step 3; your decision |
 
 Recommended before step 4: a check by an independent security tester. It costs money, so you decide.

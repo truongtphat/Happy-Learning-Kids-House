@@ -1,6 +1,6 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Tests.Integration;
@@ -26,13 +26,14 @@ public sealed class SaveAgainstPublishTests(PostgresApiFactory factory)
         var lessonId = await LessonTestData.SeedLessonAsync(factory);
         var admin = await StaffTestAccounts.SeedAsync(factory, StaffRole.Admin);
         using var client = await StaffTestAccounts.SignInAsync(factory, admin);
-        using var created = await client.PostAsync($"/staff/lessons/{lessonId}/versions", null, TestContext.Current.CancellationToken);
-        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        await LessonTestClient.StartVersionAsync(client, lessonId);
+        using var saved = await LessonTestClient.SaveAsync(client, lessonId, await LessonTestClient.ReadyContentAsync(factory, lessonId));
+        Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
 
         using var scope = factory.Services.CreateScope();
         var slowSave = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
         var draft = await slowSave.LessonVersions.SingleAsync(version => version.LessonId == lessonId, TestContext.Current.CancellationToken);
-        using var submitted = await TransitionAsync(client, lessonId, "in_review");
+        using var submitted = await LessonTestClient.MoveAsync(client, lessonId, "in_review");
         Assert.Equal(HttpStatusCode.OK, submitted.StatusCode);
         draft.ContentJson = "{\"title\":\"Not reviewed\"}";
 
@@ -51,14 +52,17 @@ public sealed class SaveAgainstPublishTests(PostgresApiFactory factory)
         var slug = await ApiTestClient.QueryDatabaseAsync(app, db =>
             db.Lessons.Where(lesson => lesson.Id == lessonId).Select(lesson => lesson.Slug).SingleAsync(TestContext.Current.CancellationToken));
 
-        for (var version = 1; version <= Rounds; version++)
-        {
-            using var created = await client.PostAsync($"/staff/lessons/{lessonId}/versions", null, TestContext.Current.CancellationToken);
-            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var content = await LessonTestClient.ReadyContentAsync(factory, lessonId);
+        await LessonTestClient.SendReadyLessonAsync(factory, client, lessonId);
+        using var first = await LessonTestClient.MoveAsync(client, lessonId, "published");
 
-            var saves = Enumerable.Range(0, 4).Select(save => SaveAsync(client, lessonId, version, $"v{version} save {save}")).ToList();
+        for (var version = 2; version <= Rounds + 1; version++)
+        {
+            await LessonTestClient.StartVersionAsync(client, lessonId);
+
+            var saves = Enumerable.Range(0, 4).Select(save => SaveAsync(client, lessonId, version, content, $"v{version} save {save}")).ToList();
             using var submitted = await SubmitUntilAcceptedAsync(client, lessonId, version);
-            using var published = await TransitionAsync(client, lessonId, "published", version);
+            using var published = await LessonTestClient.MoveAsync(client, lessonId, "published", version);
             var answers = await Task.WhenAll(saves);
 
             Assert.Equal(HttpStatusCode.OK, published.StatusCode);
@@ -71,7 +75,7 @@ public sealed class SaveAgainstPublishTests(PostgresApiFactory factory)
     {
         while (true)
         {
-            var response = await TransitionAsync(client, lessonId, "in_review", version);
+            var response = await LessonTestClient.MoveAsync(client, lessonId, "in_review", version);
             if (response.StatusCode == HttpStatusCode.OK)
             {
                 return response;
@@ -83,12 +87,11 @@ public sealed class SaveAgainstPublishTests(PostgresApiFactory factory)
         }
     }
 
-    private static Task<HttpResponseMessage> TransitionAsync(HttpClient client, Guid lessonId, string to, int version = 1) =>
-        client.PostAsJsonAsync($"/staff/lessons/{lessonId}/versions/{version}/transition", new { to, note = (string?)null }, TestContext.Current.CancellationToken);
-
-    private static async Task<HttpStatusCode> SaveAsync(HttpClient client, Guid lessonId, int version, string title)
+    private static async Task<HttpStatusCode> SaveAsync(HttpClient client, Guid lessonId, int version, JsonObject content, string title)
     {
-        using var response = await client.PutAsJsonAsync($"/staff/lessons/{lessonId}/versions/{version}", new { content = new { marker = title } }, TestContext.Current.CancellationToken);
+        var marked = content.DeepClone();
+        marked["objective"]!["en"] = title;
+        using var response = await LessonTestClient.SaveAsync(client, lessonId, marked, version);
         return response.StatusCode;
     }
 
@@ -108,6 +111,6 @@ public sealed class SaveAgainstPublishTests(PostgresApiFactory factory)
     private static string? MarkerOf(string json)
     {
         using var document = JsonDocument.Parse(json);
-        return document.RootElement.TryGetProperty("marker", out var marker) ? marker.GetString() : null;
+        return document.RootElement.GetProperty("objective").GetProperty("en").GetString();
     }
 }
