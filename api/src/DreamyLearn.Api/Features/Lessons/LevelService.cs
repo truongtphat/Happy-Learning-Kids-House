@@ -78,28 +78,46 @@ public sealed class LevelService(DreamyLearnDbContext db)
             return LevelProblem.IslandNotFound;
         }
 
-        var levels = await db.Levels.Where(level => level.IslandId == islandId).OrderBy(level => level.Sort).ToListAsync(cancellationToken);
-        if (levelIds.Count != levels.Count || !levelIds.ToHashSet().SetEquals(levels.Select(level => level.Id)))
+        var (moves, problem) = await PlanOrderAsync(islandId, levelIds, cancellationToken);
+        if (problem is not null)
         {
-            return LevelProblem.OrderMismatch;
+            return problem;
         }
 
-        var places = levels.ConvertAll(level => level.Sort);
-        var moved = levels.Where(level => places[IndexOf(levelIds, level.Id)] != level.Sort).ToList();
-        var movedIds = moved.ConvertAll(level => level.Id);
-        if (await db.Lessons.AnyAsync(lesson => movedIds.Contains(lesson.LevelId), cancellationToken))
+        foreach (var (level, place) in moves)
         {
-            return LevelProblem.LevelHasLessons;
-        }
-
-        foreach (var level in moved)
-        {
-            level.Sort = places[IndexOf(levelIds, level.Id)];
+            level.Sort = place;
         }
 
         await db.SaveChangesAsync(cancellationToken);
         await CommitAsync(transaction, cancellationToken);
         return null;
+    }
+
+    /// <summary>Why this order is not possible now, or null.</summary>
+    public async Task<LevelProblem?> FindOrderProblemAsync(Guid islandId, IReadOnlyList<Guid> levelIds, CancellationToken cancellationToken) =>
+        (await PlanOrderAsync(islandId, levelIds, cancellationToken)).Problem;
+
+    private async Task<(IReadOnlyList<(Level Level, int Place)> Moves, LevelProblem? Problem)> PlanOrderAsync(
+        Guid islandId,
+        IReadOnlyList<Guid> levelIds,
+        CancellationToken cancellationToken)
+    {
+        var levels = await db.Levels.Where(level => level.IslandId == islandId).OrderBy(level => level.Sort).ToListAsync(cancellationToken);
+        if (levelIds.Count != levels.Count || !levelIds.ToHashSet().SetEquals(levels.Select(level => level.Id)))
+        {
+            return ([], LevelProblem.OrderMismatch);
+        }
+
+        var places = levels.ConvertAll(level => level.Sort);
+        var moves = levels
+            .Select(level => (Level: level, Place: places[IndexOf(levelIds, level.Id)]))
+            .Where(move => move.Place != move.Level.Sort)
+            .ToList();
+        var movedIds = moves.ConvertAll(move => move.Level.Id);
+        return await db.Lessons.AnyAsync(lesson => movedIds.Contains(lesson.LevelId), cancellationToken)
+            ? ([], LevelProblem.LevelHasLessons)
+            : (moves, null);
     }
 
     // Null inside the transaction of a caller, who then commits.

@@ -22,6 +22,8 @@ public sealed class ProposalProblems
         [InvalidText] = "This text is empty, too long, or has invisible characters.",
         [NewOrOrder] = "Give either a title for a new level, or a new order.",
         [UnknownIsland] = "This island does not exist.",
+        [LevelProblemCodes.Of(LevelProblem.OrderMismatch)] = "The order must name every level of the island once.",
+        [LevelProblemCodes.Of(LevelProblem.LevelHasLessons)] = "A level that has lessons keeps its place. Only levels without lessons can move.",
         [UnknownScene] = "This scene does not exist.",
         [SceneContentRules.InvalidScene] = "The scene has a choice, a place, an id or a file name that is not possible. The guide lists what is.",
         [SceneContentRules.MissingPicture] = "The scene needs a background.",

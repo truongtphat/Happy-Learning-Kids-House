@@ -51,9 +51,13 @@ public sealed class LevelProposal(DreamyLearnDbContext db, LevelService levels) 
         ProposalProblems problems,
         CancellationToken cancellationToken)
     {
-        if (await FindIslandAsync(content, cancellationToken) is null)
+        if (await FindIslandAsync(content, cancellationToken) is not { } island)
         {
             problems.Add(ProposalProblems.UnknownIsland, "island");
+        }
+        else if (content.Order is { } order && await levels.FindOrderProblemAsync(island, order, cancellationToken) is { } problem)
+        {
+            problems.Add(LevelProblemCodes.Of(problem), "order");
         }
     }
 

@@ -975,7 +975,7 @@
       "crayons": "Replaces the crayons in the Studio. Children get them after you publish the Art corner.",
       "level": "Adds the level in the Studio. It is empty, so children do not see it yet.",
       "idea": "Only marks it as wanted. Nothing else changes.",
-      "level-order": "Children see the new order the next time their app is online."
+      "level-order": "Changes the order in the Studio. Only levels without lessons can move, so children do not notice."
     },
     "before": "Now",
     "after": "After accepting",
@@ -1002,7 +1002,9 @@
       "too_many_pictures": "The Art corner is full. Remove a picture first.",
       "picture_too_large": "This picture has too much detail.",
       "unknown_island": "This island does not exist.",
-      "unknown_scene": "The scene it is based on is not published any more."
+      "unknown_scene": "The scene it is based on is not published any more.",
+      "level_order_mismatch": "The order does not name every level of the island once. A level may have been added since.",
+      "level_has_lessons": "A level that has lessons cannot move."
     },
     "acceptOrder": "Use this order"
   },

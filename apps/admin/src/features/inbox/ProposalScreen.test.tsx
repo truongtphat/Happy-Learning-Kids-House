@@ -122,7 +122,7 @@ describe('what is shown', () => {
       'Up to 20Up to 10',
     );
     expect(screen.getByRole('button', { name: 'Use this order' })).toBeInTheDocument();
-    expect(screen.getByText(/Children see the new order/)).toBeInTheDocument();
+    expect(screen.getByText(/Only levels without lessons can move/)).toBeInTheDocument();
   });
 });
 

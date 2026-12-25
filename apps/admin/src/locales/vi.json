@@ -975,7 +975,7 @@
       "crayons": "Thay bộ bút màu trong Studio. Trẻ nhận được sau khi bạn xuất bản Góc vẽ.",
       "level": "Thêm cấp độ trong Studio. Cấp độ còn trống nên trẻ chưa nhìn thấy.",
       "idea": "Chỉ đánh dấu là muốn làm. Không có gì khác thay đổi.",
-      "level-order": "Trẻ sẽ thấy thứ tự mới khi ứng dụng có mạng lần tới."
+      "level-order": "Thay đổi thứ tự trong Studio. Chỉ cấp độ chưa có bài học mới đổi chỗ được, nên trẻ không nhận thấy."
     },
     "before": "Hiện tại",
     "after": "Sau khi nhận",
@@ -1002,7 +1002,9 @@
       "too_many_pictures": "Góc vẽ đã đầy. Hãy xóa một tranh trước.",
       "picture_too_large": "Tranh này quá nhiều chi tiết.",
       "unknown_island": "Đảo này không tồn tại.",
-      "unknown_scene": "Cảnh gốc không còn được xuất bản."
+      "unknown_scene": "Cảnh gốc không còn được xuất bản.",
+      "level_order_mismatch": "Thứ tự không nêu mỗi cấp độ của đảo đúng một lần. Có thể vừa có cấp độ mới.",
+      "level_has_lessons": "Không thể đổi chỗ cấp độ đã có bài học."
     },
     "acceptOrder": "Dùng thứ tự này"
   },

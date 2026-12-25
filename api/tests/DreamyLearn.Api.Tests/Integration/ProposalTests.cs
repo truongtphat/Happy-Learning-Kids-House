@@ -150,11 +150,14 @@ public sealed class ProposalTests(PostgresApiFactory factory) : IAsyncLifetime
             db.Levels.Where(level => level.IslandId == island.Id).OrderBy(level => level.Sort).Select(level => level.Id).ToListAsync(Token));
         Assert.Equal([second, first], levels);
 
-        // Someone added a level since: this order no longer fits, also when confirmed.
-        var tooFew = await MakeAsync("level", new JsonObject { ["island"] = island.Slug, ["order"] = new JsonArray(first) });
+        // Someone adds a level: this order no longer fits, also when confirmed.
+        var tooFew = await MakeAsync("level", new JsonObject { ["island"] = island.Slug, ["order"] = new JsonArray(first, second) });
+        await AcceptedAsync(await MakeAsync("level", ProposalExamples.Level(island.Slug)));
         using var refused = await AcceptAsync(tooFew, evenIfNewer: true);
-        Assert.Equal(["level_order_mismatch"], await ApiTestClient.ErrorCodesAsync(refused));
-        Assert.Equal("open", (await ReadAsync(_admin, tooFew)).Proposal.Status);
+        var shown = await ReadAsync(_admin, tooFew);
+        Assert.Equal(["proposal_not_ready"], await ApiTestClient.ErrorCodesAsync(refused));
+        Assert.Equal("open", shown.Proposal.Status);
+        Assert.Equal(("level_order_mismatch", "order"), shown.Problems.Select(problem => (problem.Code, problem.Path)).Single());
     }
 
     [Fact]

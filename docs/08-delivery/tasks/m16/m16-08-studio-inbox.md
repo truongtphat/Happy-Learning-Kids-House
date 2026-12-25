@@ -59,5 +59,5 @@ You see everything that waits for you in one place and decide quickly.
 | "All texts" lists every field except fixed ones, also a field nobody knows | A text hidden in an unexpected place must be seen |
 | The test for D12 checks that only single proposals have addresses to decide; the Studio's part is in `InboxScreen.test.tsx` | |
 | The source of uploaded pictures is not shown yet | `media_asset` gets it with M16-06 |
-| A new order of levels says "Use this order", not "Accept as draft" | The catalog is read live, so children get the order at once |
+| A new order of levels says "Use this order", not "Accept as draft" | It makes no draft, it changes the order. Only levels without lessons can move, so children do not notice; an order that is not possible is shown as a problem |
 | Unapproved contributors have no inbox | The server refuses it |

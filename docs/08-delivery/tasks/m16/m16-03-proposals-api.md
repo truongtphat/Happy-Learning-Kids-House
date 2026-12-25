@@ -39,7 +39,7 @@ public interface IProposalKind
 | `scene` | a new scene draft; for a changed copy also a new one, named "… (proposal)" |
 | `coloring-picture` | a hidden picture |
 | `crayons` | the kit draft; asks first when the kit changed since the proposal was made |
-| `level` | the level, seen by children only with published lessons; or the order, which children get at once |
+| `level` | the level or the order. Children notice neither: a level shows only with published lessons, and only levels without lessons can move |
 | `idea` | nothing; marks it as wanted |
 
 | Method and address | Who | Does |

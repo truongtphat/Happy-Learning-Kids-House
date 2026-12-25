@@ -1,6 +1,6 @@
 import type { Proposal } from './inbox-api';
 
-/** What accepting does: the kind, or `level-order`, the only one that children notice at once. */
+/** What accepting does: the kind, or `level-order` for a new order of levels. */
 export type ProposalEffect = string;
 
 export function effectOf({ proposal, content }: Proposal): ProposalEffect {
