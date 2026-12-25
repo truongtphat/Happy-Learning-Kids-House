@@ -21,18 +21,18 @@ public static partial class SceneContentRules
 
     private const int SchemaVersion = 1;
     private const int MaxNameLength = 40;
-    private const int MaxFriends = 6;
+    public const int MaxFriends = 6;
     private const int MaxFriendIdLength = 40;
 
-    private static readonly string[] _headItems =
+    public static IReadOnlyList<string> HeadItems { get; } =
     [
         "none", "leaf-crown", "diving-mask", "astronaut-visor", "flower-wreath",
         "straw-hat", "explorer-hat", "glasses", "party-hat",
     ];
-    private static readonly string[] _scarfColors = ["mustard", "coral", "teal", "lilac", "cream"];
-    private static readonly string[] _backpackColors = ["blue", "green", "rose", "plum", "sand"];
-    private static readonly string[] _moves = ["none", "hop", "swim", "crawl"];
-    private static readonly string[] _cheerKinds = ["none", "petals", "bubbles", "stars", "leaves"];
+    public static IReadOnlyList<string> ScarfColors { get; } = ["mustard", "coral", "teal", "lilac", "cream"];
+    public static IReadOnlyList<string> BackpackColors { get; } = ["blue", "green", "rose", "plum", "sand"];
+    public static IReadOnlyList<string> Moves { get; } = ["none", "hop", "swim", "crawl"];
+    public static IReadOnlyList<string> CheerKinds { get; } = ["none", "petals", "bubbles", "stars", "leaves"];
 
     public static SceneContent Blank { get; } =
         new(SchemaVersion, new SceneOutfit("none", "mustard", "green"), [], new SceneCheer("none"));
@@ -91,10 +91,10 @@ public static partial class SceneContentRules
     private static bool IsValid(SceneContent scene) =>
         scene.SchemaVersion == SchemaVersion
         && (scene.Background is null || IsPicture(scene.Background))
-        && _headItems.Contains(scene.Outfit.Head)
-        && _scarfColors.Contains(scene.Outfit.Scarf)
-        && _backpackColors.Contains(scene.Outfit.Backpack)
-        && _cheerKinds.Contains(scene.Cheer.Kind)
+        && HeadItems.Contains(scene.Outfit.Head)
+        && ScarfColors.Contains(scene.Outfit.Scarf)
+        && BackpackColors.Contains(scene.Outfit.Backpack)
+        && CheerKinds.Contains(scene.Cheer.Kind)
         && (scene.Cheer.Crossing is null || IsPicture(scene.Cheer.Crossing))
         && scene.Friends.Count <= MaxFriends
         && scene.Friends.All(IsValid)
@@ -106,7 +106,7 @@ public static partial class SceneContentRules
         && IsPicture(friend.Image)
         && IsValid(friend.Place)
         && (friend.PhonePlace is null || IsValid(friend.PhonePlace))
-        && _moves.Contains(friend.Move);
+        && Moves.Contains(friend.Move);
 
     private static bool IsValid(ScenePlace place) =>
         place is { X: >= -10 and <= 110, Bottom: >= -10 and <= 110, Width: >= 2 and <= 40 };

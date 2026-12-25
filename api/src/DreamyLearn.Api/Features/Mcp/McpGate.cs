@@ -1,4 +1,6 @@
 using DreamyLearn.Api.Features.AiSignIn;
+using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Media.Uploads;
 using Microsoft.AspNetCore.Http.Features;
 
 namespace DreamyLearn.Api.Features.Mcp;
@@ -29,7 +31,9 @@ public sealed class McpGate(RequestDelegate next, AiSignInOptions options)
             return Task.CompletedTask;
         }
 
-        if (context.Request.ContentLength > MaxBodyBytes)
+        // The upload explains itself when a file is too large, so it only needs a little more room than its own limit.
+        var isUpload = context.Request.Path.StartsWithSegments(UploadAddress.Folder, StringComparison.OrdinalIgnoreCase);
+        if (!isUpload && context.Request.ContentLength > MaxBodyBytes)
         {
             context.Response.StatusCode = StatusCodes.Status413PayloadTooLarge;
             return Task.CompletedTask;
@@ -38,7 +42,7 @@ public sealed class McpGate(RequestDelegate next, AiSignInOptions options)
         // For bodies that do not say their length.
         if (context.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } size)
         {
-            size.MaxRequestBodySize = MaxBodyBytes;
+            size.MaxRequestBodySize = isUpload ? MediaRequestValidator.MaxImageBytes + MaxBodyBytes : MaxBodyBytes;
         }
 
         return next(context);

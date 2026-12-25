@@ -3,6 +3,7 @@ using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Mcp.Usage;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Media.Uploads;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Auth;
@@ -63,6 +64,7 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
             var storage = scope.ServiceProvider.GetRequiredService<IMediaStorage>();
             var deletedUploads = await WaitingUploads.DeleteUnusedAsync(db, storage, DateTimeOffset.UtcNow, cancellationToken);
             LogDeletedUploads(deletedUploads);
+            await PictureUploads.DeleteOldAddressesAsync(db, DateTimeOffset.UtcNow, cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {

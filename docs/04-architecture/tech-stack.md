@@ -47,6 +47,7 @@ Everything installed is listed here, and nothing else; `check_tech_docs.py` comp
 | `EFCore.NamingConventions` | `snake_case` names | Readable SQL without quotes |
 | `OpenIddict.Server.AspNetCore`, `OpenIddict.Validation.AspNetCore`, `OpenIddict.Validation.ServerIntegration`, `OpenIddict.EntityFrameworkCore` | Auth for AI tools: OAuth with PKCE, tokens in our database | A sign-in protocol is not something to write ourselves. Only these parts: the combined package brings client code whose logging generator breaks the build |
 | `ModelContextProtocol.AspNetCore` | The `/mcp` address for AI tools | The official package for the protocol |
+| `SkiaSharp`, `SkiaSharp.NativeAssets.Linux.NoDependencies` | Draws uploads of AI tools again as clean WebP | From Microsoft, free for every use (MIT), reads and writes WebP and brings its own files for our Linux server. `ImageSharp` needs a paid licence for some uses |
 | `Microsoft.AspNetCore.Authentication.JwtBearer`, `Microsoft.Bcl.Cryptography` | Checks access tokens | Part of the platform; the second is pinned only for a security fix |
 | `Microsoft.AspNetCore.OpenApi`, `Microsoft.OpenApi`, `Microsoft.Extensions.ApiDescription.Server` | Describes the API for the client | Written during the build, no running server needed |
 

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLoadable } from '../../../shared/api/use-loadable';
 import { Notice } from '../../../shared/ui/Notice';
 import type { LessonDraft } from '../../editor/draft-ops';
+import { PictureOrigins } from '../../media/PictureOrigins';
 import { getVersion, type LessonVersion } from '../lessons-api';
 import { AllTexts } from './AllTexts';
 import { lessonChanges } from './lesson-diff';
@@ -18,6 +19,7 @@ export function ReviewDetails({ lessonId, version, content }: ReviewDetailsProps
 
   return (
     <div className="flex flex-col gap-2">
+      <PictureOrigins pictures={version.pictures} />
       {published > 0 && published !== Number(version.version) ? (
         <Fold title={t('review.changesSince', { version: published })}>
           <ChangesSince lessonId={lessonId} published={published} content={content} />

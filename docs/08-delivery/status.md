@@ -50,7 +50,7 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
-- **M16, before going online:** choose a password for `ConnectionStrings__Mcp` and run `prepare-mcp-login` after the migrations; create `SecondStep__Key` (keep a copy outside the server), `AiSignIn__SigningKey` and `AiSignIn__EncryptionKey` ([commands](../04-architecture/infrastructure.md#settings)), and set up the second step right after creating the admin account ([M16-16](tasks/m16/m16-16-admin-second-step.md)). Read the texts under `secondStep`, `aiAccess`, `inbox` and `review` in the Studio's `vi.json`.
+- **M16, before going online:** choose a password for `ConnectionStrings__Mcp` and run `prepare-mcp-login` after the migrations; create `SecondStep__Key` (keep a copy outside the server), `AiSignIn__SigningKey` and `AiSignIn__EncryptionKey` ([commands](../04-architecture/infrastructure.md#settings)), and set up the second step right after creating the admin account ([M16-16](tasks/m16/m16-16-admin-second-step.md)). Read the texts under `secondStep`, `aiAccess`, `inbox`, `review` and `media.origins` in the Studio's `vi.json`.
 - **M16, before M16-11:** update Codex on this computer to 0.180.0 or later; the installed 0.142.0 cannot connect.
 - **M15, after the merge:** make one scene alone in the Studio ([guide](../03-content/making-scenes.md)); read the new texts under `scenes` in the Studio's `en.json` and `vi.json`; look at Nunu's clothes. Pictures for four themes ([M15-01](tasks/m15/m15-01-theme-art.md)). A local database needs the migrations `AddScenes` and `AddSceneUse` and one `import-catalog`.
 - **M14, after the merge:** try the crayon on a real tablet and iPad with finger, pen and a resting hand ([M14-13](tasks/m14/m14-13-milestone-review.md)). Final coloring pictures and raft ([M14-01](tasks/m14/m14-01-coloring-pictures.md)).
@@ -62,7 +62,8 @@ related:
 ## Recent handoff notes
 - 2026-12-25 (M16-04): `/mcp` and `/mcp/guest` answer with the first two tools, limits and numbers. An existing database needs the migration `AddAiUsage`, then `prepare-mcp-login`.
 - 2026-12-25 (M16-08): the Studio has the inbox; lessons in review list all texts, right answers and changes. Migration `AddLessonSentAt`, then `prepare-mcp-login` again. 
-- 2026-12-25 (M16-05): AI tools can plan, write, check, correct and send lessons, and propose levels. Next: M16-06, M16-09, M16-10.
+- 2026-12-25 (M16-06): AI tools can upload pictures and propose scenes, coloring pictures, crayons and ideas; the review shows where a picture comes from. Migration `AddPictureUpload`, then `prepare-mcp-login` again. Next: M16-09, M16-10.
+- 2026-12-25 (M16-05): AI tools can plan, write, check, correct and send lessons, and propose levels.
 - 2026-12-25 (M16-14, M16-07): AI tools can sign in, and the Studio has the pages for it: asking, approving, guests, connecting, security log. Tried with the real Claude Code and Codex 0.180.0. Not pushed yet. An existing database needs the migrations `AddAiSignIn` and `AddMadeWith`.
 - 2026-12-25 (M16-02): the server checks every lesson before review and publishing, and publishes only what was on the screen.
 - 2026-12-25 (M16-03): the inbox for AI-made scenes, pictures, crayons, levels and ideas exists in the API (migration `AddProposals`). Next: M16-04 and M16-08.

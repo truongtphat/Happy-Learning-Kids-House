@@ -170,14 +170,14 @@ public static class ProposalEndpoints
         var pictures = await db.MediaAssets.AsNoTracking()
             .UsableBy(proposal.StaffId)
             .Where(asset => keys.Contains(asset.R2Key))
-            .Select(asset => new { asset.R2Key, asset.Id })
+            .Select(ContentPicture.Of)
             .ToListAsync(cancellationToken);
         return TypedResults.Ok(new ProposalResponse(
             ToListItem(proposal, row.MadeBy),
             JsonElement.Parse(proposal.ContentJson),
             LessonJson.Hash(proposal.ContentJson),
             isOpen && await proposals.HasNewerStateAsync(proposal, cancellationToken),
-            pictures.ConvertAll(asset => new ProposalPicture(PictureFiles.NameOf(asset.R2Key), asset.Id)),
+            pictures,
             isOpen ? await proposals.FindProblemsAsync(proposal, cancellationToken) : [],
             proposal.MadeId));
     }

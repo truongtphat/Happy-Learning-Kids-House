@@ -420,7 +420,13 @@
       "choose": "Chọn tệp",
       "name": "Tên hình ảnh"
     },
-    "search": "Tìm hình ảnh"
+    "search": "Tìm hình ảnh",
+    "origins": {
+      "title": "Nguồn của các hình",
+      "check": "Hãy xem bạn có từng thấy hình này hoặc nhân vật trong hình ở nơi khác không.",
+      "source": "Nguồn: {{source}}",
+      "drawnWith": "Vẽ bằng: {{tool}}"
+    }
   },
   "common": {
     "cancel": "Hủy",

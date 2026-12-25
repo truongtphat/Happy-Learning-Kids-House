@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Tests.Lessons;
 using DreamyLearn.Api.Tests.Packs;
 using DreamyLearn.Api.Tests.StaffAuth;
@@ -59,7 +60,7 @@ public sealed class LessonInboxTests(PostgresApiFactory factory)
         var version = await admin.GetFromJsonAsync<LessonVersionResponse>($"/staff/lessons/{lesson}/versions/1", Token);
         var someoneElses = await admin.GetFromJsonAsync<LessonVersionResponse>($"/staff/lessons/{foreign}/versions/1", Token);
 
-        Assert.Equal(new LessonPicture(file, mediaId), Assert.Single(version!.Pictures));
+        Assert.Equal(new ContentPicture(file, mediaId, Source: null, DrawnWith: null), Assert.Single(version!.Pictures));
         Assert.Empty(someoneElses!.Pictures);
         Assert.Equal(HttpStatusCode.NotFound, await StatusAsync(other, $"/staff/media/{mediaId}/content"));
     }

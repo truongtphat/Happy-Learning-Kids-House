@@ -89,9 +89,12 @@ describe('what is shown', () => {
   it('shows a coloring picture that is not in the library yet', async () => {
     const content = { name: { en: 'Turtle', vi: 'Rùa' }, theme: 'sea', picture: 'a.webp' };
     open(
-      proposalOf('coloring-picture', content, { pictures: [{ file: 'a.webp', mediaId: 'm1' }] }),
+      proposalOf('coloring-picture', content, {
+        pictures: [{ file: 'a.webp', mediaId: 'm1', source: 'Own work', drawnWith: 'Gemini' }],
+      }),
     );
-    expect(await screen.findByText('picture m1')).toBeInTheDocument();
+    expect(await screen.findAllByText('picture m1')).toHaveLength(2);
+    expect(screen.getByText('Source: Own work')).toBeInTheDocument();
     expect(screen.getByText('Rùa')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try it on the desk' })).toBeInTheDocument();
   });

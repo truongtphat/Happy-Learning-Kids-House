@@ -66,6 +66,7 @@ erDiagram
   lesson ||--o{ lesson_curriculum : teaches
   curriculum_tag ||--o{ lesson_curriculum : "is taught by"
   voice |o--o{ media_asset : speaks
+  staff_user ||--o{ picture_upload : "may send"
   media_asset ||--o{ coloring_page : "is the picture of"
   scene ||--o{ scene_version : "published as"
   scene |o--o{ island : "is shown on"
@@ -108,7 +109,8 @@ lesson            (id, level_id, slug [unique in the whole app], sort, title jso
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, sent_at?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
-media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?, owner_id?, uploaded_at?, made_with?)   -- owner_id: an upload by an AI tool that only its maker may use; empty: it is in the library
+media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?, owner_id?, uploaded_at?, made_with?, source?, drawn_with?)   -- source, drawn_with: where an upload comes from and what drew it, in the words of its maker, for the review; owner_id: an upload by an AI tool that only its maker may use; empty: it is in the library
+picture_upload    (id, hash [unique], staff_id, name, use: Lesson|Coloring|Background|Friend, source, drawn_with, made_with, expires_at, used_at?)   -- permission for one picture, 10 minutes, one use; only the hash of its address is stored
 content_proposal  (id, kind: scene|coloring-picture|crayons|level|idea, title, content_json jsonb, based_on?, status: open|accepted|declined|withdrawn, note?, staff_id, made_with, created_at, updated_at, decided_at?, made_id?)   -- everything an AI tool makes except lessons. based_on: what its maker saw (version, time or order), to notice something newer; made_id: the draft it became
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
 art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
@@ -150,6 +152,7 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 | `metric_counter` | After 400 days |
 | `progress_event` | Never, not decided ([question 10](../01-product/open-questions.md)) |
 | `lesson_version` | Never: progress refers to its number |
+| `picture_upload` | By the daily cleanup after they expire |
 | `media_asset` | Uploads by AI tools that nothing uses, after 30 days, with their file. The library never |
 
 ## Sync contract

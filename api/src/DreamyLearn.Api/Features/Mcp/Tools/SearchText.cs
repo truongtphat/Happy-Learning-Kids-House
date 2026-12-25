@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace DreamyLearn.Api.Features.Mcp.Tools.Lessons;
+namespace DreamyLearn.Api.Features.Mcp.Tools;
 
 /// <summary>Compares words without accents and capitals, so "dem den muoi" finds "Đếm đến mười".</summary>
 public static class SearchText

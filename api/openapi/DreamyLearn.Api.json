@@ -7387,6 +7387,36 @@
           }
         }
       },
+      "ContentPicture": {
+        "required": [
+          "file",
+          "mediaId",
+          "source",
+          "drawnWith"
+        ],
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "mediaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "drawnWith": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "ContentProblem": {
         "required": [
           "code",
@@ -8468,22 +8498,6 @@
           }
         }
       },
-      "LessonPicture": {
-        "required": [
-          "file",
-          "mediaId"
-        ],
-        "type": "object",
-        "properties": {
-          "file": {
-            "type": "string"
-          },
-          "mediaId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
       "LessonProgressDto": {
         "required": [
           "lessonId",
@@ -8721,7 +8735,7 @@
           "pictures": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/LessonPicture"
+              "$ref": "#/components/schemas/ContentPicture"
             }
           }
         }
@@ -9585,22 +9599,6 @@
           }
         }
       },
-      "ProposalPicture": {
-        "required": [
-          "file",
-          "mediaId"
-        ],
-        "type": "object",
-        "properties": {
-          "file": {
-            "type": "string"
-          },
-          "mediaId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
       "ProposalResponse": {
         "required": [
           "proposal",
@@ -9628,7 +9626,7 @@
           "pictures": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ProposalPicture"
+              "$ref": "#/components/schemas/ContentPicture"
             }
           },
           "problems": {

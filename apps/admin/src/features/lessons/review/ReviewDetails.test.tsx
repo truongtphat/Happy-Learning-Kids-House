@@ -12,9 +12,11 @@ vi.mock('../lessons-api', async (importOriginal) => ({
   getVersion: vi.fn(),
 }));
 
+vi.mock('../../media/MediaPicture', () => ({ MediaPicture: () => null }));
+
 const lesson = buildLessonPack();
 const version = (number: number, content: unknown) =>
-  ({ version: number, publishedVersion: 1, content }) as unknown as LessonVersion;
+  ({ version: number, publishedVersion: 1, content, pictures: [] }) as unknown as LessonVersion;
 
 it('lists all texts with right answers, and what is different for children', async () => {
   const before = { ...lesson, objective: { en: 'Old goal', vi: 'Mục tiêu cũ' } };
@@ -34,4 +36,11 @@ it('has nothing to compare for a new lesson', () => {
   const first = { ...version(1, lesson), publishedVersion: null };
   render(<ReviewDetails lessonId="l1" version={first} content={lesson} />);
   expect(screen.queryByText(/What changed/)).not.toBeInTheDocument();
+});
+
+it('tells where an uploaded picture comes from', () => {
+  const upload = { file: 'a.webp', mediaId: 'm1', source: 'Own work', drawnWith: 'Gemini' };
+  const reviewed = { ...version(1, lesson), publishedVersion: null, pictures: [upload] };
+  render(<ReviewDetails lessonId="l1" version={reviewed} content={lesson} />);
+  expect(screen.getByText('Source: Own work')).toBeInTheDocument();
 });

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DreamyLearn.Api.Features.Lessons.Checks;
+using DreamyLearn.Api.Features.Media;
 
 namespace DreamyLearn.Api.Features.Proposals;
 
@@ -19,8 +20,6 @@ public sealed record ProposalListItem(
     DateTimeOffset? DecidedAt,
     string? Note);
 
-public sealed record ProposalPicture(string File, Guid MediaId);
-
 /// <param name="Proposal">What the list shows too.</param>
 /// <param name="Content">The proposal itself; its fields depend on the kind.</param>
 /// <param name="ContentHash">Names exactly this content when accepting.</param>
@@ -33,7 +32,7 @@ public sealed record ProposalResponse(
     JsonElement Content,
     string ContentHash,
     bool HasNewerState,
-    IReadOnlyList<ProposalPicture> Pictures,
+    IReadOnlyList<ContentPicture> Pictures,
     IReadOnlyList<ContentProblem> Problems,
     Guid? MadeId);
 

@@ -13,6 +13,8 @@ public sealed class CrayonsProposal(DreamyLearnDbContext db) : ProposalKind<Cray
 {
     private const string NoKitYet = "none";
 
+    public static string MarkOf(DateTimeOffset? changedAt) => changedAt?.ToString("O", CultureInfo.InvariantCulture) ?? NoKitYet;
+
     public override string Name => "crayons";
 
     public override string Area => AiAreas.Coloring;
@@ -36,7 +38,7 @@ public sealed class CrayonsProposal(DreamyLearnDbContext db) : ProposalKind<Cray
     protected override async Task<string?> FindMarkAsync(CrayonsContent content, CancellationToken cancellationToken)
     {
         var changedAt = await Db.ArtKits.Select(kit => (DateTimeOffset?)kit.UpdatedAt).SingleOrDefaultAsync(cancellationToken);
-        return changedAt?.ToString("O", CultureInfo.InvariantCulture) ?? NoKitYet;
+        return MarkOf(changedAt);
     }
 
     protected override async Task<Acceptance> AcceptAsync(CrayonsContent content, CancellationToken cancellationToken)

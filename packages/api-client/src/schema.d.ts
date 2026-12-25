@@ -1578,6 +1578,13 @@ export interface components {
             isLocal: boolean;
             areas: string[];
         };
+        ContentPicture: {
+            file: string;
+            /** Format: uuid */
+            mediaId: string;
+            source: null | string;
+            drawnWith: null | string;
+        };
         ContentProblem: {
             code: string;
             path: string;
@@ -1850,11 +1857,6 @@ export interface components {
             lessons: components["schemas"]["LessonListItemResponse"][];
             hasMore: boolean;
         };
-        LessonPicture: {
-            file: string;
-            /** Format: uuid */
-            mediaId: string;
-        };
         LessonProgressDto: {
             lessonId: string;
             /** Format: int32 */
@@ -1907,7 +1909,7 @@ export interface components {
             madeBy: null | string;
             /** Format: int32 */
             publishedVersion: null | number | string;
-            pictures: components["schemas"]["LessonPicture"][];
+            pictures: components["schemas"]["ContentPicture"][];
         };
         LessonVersionSummaryResponse: {
             /** Format: int32 */
@@ -2110,17 +2112,12 @@ export interface components {
             decidedAt: null | string;
             note: null | string;
         };
-        ProposalPicture: {
-            file: string;
-            /** Format: uuid */
-            mediaId: string;
-        };
         ProposalResponse: {
             proposal: components["schemas"]["ProposalListItem"];
             content: components["schemas"]["JsonElement"];
             contentHash: string;
             hasNewerState: boolean;
-            pictures: components["schemas"]["ProposalPicture"][];
+            pictures: components["schemas"]["ContentPicture"][];
             problems: components["schemas"]["ContentProblem"][];
             /** Format: uuid */
             madeId: null | string;

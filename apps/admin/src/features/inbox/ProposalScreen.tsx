@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useLoadable } from '../../shared/api/use-loadable';
 import { useDateFormat } from '../../shared/i18n/use-date-format';
 import { Notice } from '../../shared/ui/Notice';
+import { PictureOrigins } from '../media/PictureOrigins';
 import { useSession } from '../session/session';
 import type { StaffResult } from '../session/staff-call';
 import { DecisionBar } from './DecisionBar';
@@ -93,6 +94,7 @@ function OpenedProposal({ opened, onReload }: OpenedProposalProps) {
       {hasNewerState ? <Notice tone="warning">{t('inbox.newer')}</Notice> : null}
       <ProposalProblems problems={problems} />
       <KindView proposal={opened} />
+      <PictureOrigins pictures={opened.pictures} />
       {isAdmin && isOpen ? (
         <DecisionBar
           effect={effectOf(opened)}

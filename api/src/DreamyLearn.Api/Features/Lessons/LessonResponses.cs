@@ -2,6 +2,7 @@ using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Lessons.Checks;
+using DreamyLearn.Api.Features.Media;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
@@ -68,9 +69,7 @@ public sealed record LessonVersionResponse(
     IReadOnlyList<ContentProblem> ReviewNotes,
     string? MadeBy,
     int? PublishedVersion,
-    IReadOnlyList<LessonPicture> Pictures);
-
-public sealed record LessonPicture(string File, Guid MediaId);
+    IReadOnlyList<ContentPicture> Pictures);
 
 public static class LessonResponseMapper
 {

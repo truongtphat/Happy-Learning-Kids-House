@@ -338,7 +338,7 @@ sequenceDiagram
 **Limit:** a bad program on the person's own computer can pretend to be a known tool. The page therefore shows the local address and asks if the person started it.
 
 ### An AI tool calls
-Every call passes `McpGate` (origin, at most 512 KB), the sign-in of its address, and then `ToolGuard`.
+Every call passes `McpGate` (origin, at most 512 KB, more only for pictures), the sign-in of its address, and then `ToolGuard`.
 
 ```mermaid
 flowchart TB
@@ -365,6 +365,36 @@ flowchart TB
 | A tool without `ForArea` or `ForEveryArea` | Hidden and refused, and a test fails | Forgotten means closed |
 | A session of the Studio or a parent at `/mcp` | 401 without looking at it | The restricted login cannot check sessions, and need not |
 | The name of a guest's tool | Shown as "said by the tool" | Nobody checks it. For connections it comes from `KnownAiTools` |
+
+### An AI tool uploads a picture
+Picture data never goes through the conversation: that would be slow and costly. The tool's own program sends the file, and it knows nothing about the connection, so **the address is the permission**.
+
+```mermaid
+sequenceDiagram
+  participant T as AI tool
+  participant A as API
+  participant S as Storage
+  T->>A: start_picture_upload (name, use, source, tool)
+  A-->>T: address with a random secret, 10 minutes
+  T->>A: PUT file
+  A->>A: use the address up, ask again for access
+  A->>A: at most 2 MB, PNG, JPG or WebP, at most 4096 points a side
+  A->>A: draw it again, one picture at a time
+  A->>S: new file, always WebP
+  A-->>T: file name for a lesson, scene or coloring picture
+```
+
+| Case | What happens | Why |
+|---|---|---|
+| Address late, used, guessed, or access ended since | 404 `upload_address_not_valid`, for all the same | Nobody learns which addresses exist |
+| File refused | The address is used up; the answer says why | One rule for every case, and no endless tries |
+| Small file with a giant picture | Refused after reading its first bytes | Unpacking it could stop the server |
+| Photo with place, camera or author | Gone, and the photo is turned upright | Only the drawn points are kept |
+| Many pictures at once | They wait for each other | One can take 85 MB of memory |
+| A picture was reviewed | It never changes; a new upload is a new file | What was approved is what children get |
+| 50 MB that nothing uses (admin 500) | `too_many_waiting_uploads` | Nobody fills the disk |
+
+Code: `Features/Media/Uploads`, `Features/Media/Pictures`.
 
 Limits: `CallLimits.cs`, from the [spec](../01-product/ai-access-spec.md#limits). A person's connections share one count.
 

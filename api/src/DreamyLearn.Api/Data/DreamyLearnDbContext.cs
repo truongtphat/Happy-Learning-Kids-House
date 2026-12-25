@@ -15,6 +15,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<LessonVersion> LessonVersions => Set<LessonVersion>();
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<PictureUpload> PictureUploads => Set<PictureUpload>();
     public DbSet<ContentProposal> ContentProposals => Set<ContentProposal>();
     public DbSet<ColoringPage> ColoringPages => Set<ColoringPage>();
     public DbSet<ArtKit> ArtKits => Set<ArtKit>();
@@ -506,11 +507,29 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
                 .HasForeignKey(asset => asset.VoiceId)
                 .OnDelete(DeleteBehavior.Restrict);
             entity.Property(asset => asset.MadeWith).HasMaxLength(LessonVersion.MaxToolNameLength);
+            entity.Property(asset => asset.Source).HasMaxLength(PictureUpload.MaxSourceLength);
+            entity.Property(asset => asset.DrawnWith).HasMaxLength(PictureUpload.MaxDrawnWithLength);
             entity.HasIndex(asset => asset.OwnerId).HasFilter("owner_id IS NOT NULL");
             entity.HasOne<StaffUser>()
                 .WithMany()
                 .HasForeignKey(asset => asset.OwnerId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<PictureUpload>(entity =>
+        {
+            entity.ToTable("picture_upload");
+            entity.HasKey(upload => upload.Id);
+            entity.Property(upload => upload.Id).ValueGeneratedNever();
+            entity.Property(upload => upload.Hash).HasMaxLength(64);
+            entity.Property(upload => upload.Name).HasMaxLength(MediaAsset.MaxNameLength);
+            entity.Property(upload => upload.Use).HasConversion<string>().HasMaxLength(20);
+            entity.Property(upload => upload.Source).HasMaxLength(PictureUpload.MaxSourceLength);
+            entity.Property(upload => upload.DrawnWith).HasMaxLength(PictureUpload.MaxDrawnWithLength);
+            entity.Property(upload => upload.MadeWith).HasMaxLength(LessonVersion.MaxToolNameLength);
+            entity.HasIndex(upload => upload.Hash).IsUnique();
+            entity.HasIndex(upload => upload.StaffId);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(upload => upload.StaffId).OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Voice>(entity =>

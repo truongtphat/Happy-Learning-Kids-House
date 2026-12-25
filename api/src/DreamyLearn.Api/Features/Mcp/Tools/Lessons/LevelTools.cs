@@ -1,12 +1,8 @@
 using System.ComponentModel;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
-using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Languages;
-using DreamyLearn.Api.Features.Proposals;
 using DreamyLearn.Api.Features.Proposals.Kinds;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Protocol;
@@ -15,14 +11,9 @@ using ModelContextProtocol.Server;
 namespace DreamyLearn.Api.Features.Mcp.Tools.Lessons;
 
 [McpServerToolType]
-public sealed class LevelTools(DreamyLearnDbContext db, ProposalService proposals, AiSignInOptions options)
+public sealed class LevelTools(DreamyLearnDbContext db, ProposalWriter proposals)
 {
     private const string Kind = "level";
-
-    private static readonly JsonSerializerOptions _withoutEmpty = new(JsonSerializerDefaults.Web)
-    {
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-    };
 
     [ForArea(AiAreas.Lessons, AiAreas.Levels)]
     [McpServerTool(Name = "list_levels", Title = "List islands and levels", ReadOnly = true, OpenWorld = false)]
@@ -75,9 +66,6 @@ public sealed class LevelTools(DreamyLearnDbContext db, ProposalService proposal
         [Description("For a new order: orderMark from list_levels.")] string? orderMark = null,
         CancellationToken cancellationToken = default)
     {
-        var caller = request.Caller();
-        var content = JsonSerializer.SerializeToElement(new { island, title, contentLanguage, order }, _withoutEmpty);
-        var result = await proposals.CreateAsync(new ProposalMaker(caller.StaffId, caller.Role, caller.Client), Kind, content, orderMark, cancellationToken);
-        return ProposalAnswer.Of(result, options);
+        return await proposals.CreateAsync(request.Caller(), Kind, new { island, title, contentLanguage, order }, orderMark, cancellationToken);
     }
 }

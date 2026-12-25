@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-06 MCP tools: pictures, Art corner, scenes, ideas"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -46,3 +46,17 @@ One file per tool as in M16-05. Upload: late, twice, guessed address, person pau
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built (2026-12-25).** Eleven tools in `Features/Mcp/Tools/Design/`; the upload in `Features/Media/Uploads/` and `Features/Media/Pictures/`; migration `AddPictureUpload`; the Studio shows source and tool under "Where the pictures come from".
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Package `SkiaSharp` 4.159.0 | [Decision log](../../../06-decisions/decision-log.md) |
+| Every use has its own size, from the Studio and the lesson guide (`PictureUse.cs`) | A scene may have only 200 KB in all, and an AI tool cannot shrink pictures well |
+| `Friend` loses the white around the figure, with the Studio's rule | Else every friend would stand in a white box |
+| A refused file uses the address up | "One use" without exceptions |
+| `list_art_corner` also shows hidden crayon boxes, but no hidden pictures | A crayon proposal replaces all boxes; one left out would be gone |
+| `find_pictures`, `start_picture_upload`, `update_proposal`, `withdraw_proposal` are for every area; changing a proposal needs its area | As in the plan. Taking back is always possible |
+| The rules are tested with the same numbers and small patterns as in the Studio; the picture files in the tests are drawn by the tests | M14-11 has no picture files |
+| All tools except pictures are tested in one file | They share most steps |
+
+**Limit:** AI tools that may not reach the internet themselves, such as some websites, cannot send a file. They can use the library.

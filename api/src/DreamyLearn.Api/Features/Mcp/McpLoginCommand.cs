@@ -17,6 +17,7 @@ public static class McpLoginCommand
         GRANT SELECT ON island, level, lesson, lesson_version, lesson_curriculum, curriculum_tag, media_asset, voice,
             scene, scene_version, coloring_page, art_kit, content_proposal TO {0};
         GRANT INSERT ON lesson, lesson_version, media_asset, content_proposal TO {0};
+        GRANT SELECT, INSERT, UPDATE (used_at) ON picture_upload TO {0};
         GRANT UPDATE (content_json, status, author_id, review_note, reviewer_id, made_with, sent_at) ON lesson_version TO {0};
         GRANT UPDATE (title, content_json, based_on, status, made_with, updated_at) ON content_proposal TO {0};
 

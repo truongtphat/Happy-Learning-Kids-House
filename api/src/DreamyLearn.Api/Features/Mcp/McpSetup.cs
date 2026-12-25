@@ -1,6 +1,7 @@
 using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Mcp.Tools;
+using DreamyLearn.Api.Features.Mcp.Tools.Design;
 using DreamyLearn.Api.Features.Mcp.Tools.Lessons;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
@@ -21,6 +22,7 @@ public static class McpSetup
     {
         services.AddScoped<CallLimits>();
         services.AddScoped<CallRecorder>();
+        services.AddScoped<ProposalWriter>();
         services.AddScoped<LessonFinder>();
         services.AddScoped<OpenDraftLimit>();
         services.AddScoped<LessonAnswers>();
@@ -40,6 +42,10 @@ public static class McpSetup
             .WithTools<LessonReadTools>()
             .WithTools<LessonWriteTools>()
             .WithTools<AudioTools>()
+            .WithTools<PictureTools>()
+            .WithTools<ArtCornerTools>()
+            .WithTools<SceneTools>()
+            .WithTools<ProposalTools>()
             .WithRequestFilters(filters => filters.AddListToolsFilter(ToolGuard.ShowOnlyOwn).AddCallToolFilter(ToolGuard.Guard));
         return services;
     }

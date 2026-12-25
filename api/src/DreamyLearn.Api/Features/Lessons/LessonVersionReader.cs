@@ -40,7 +40,7 @@ public sealed class LessonVersionReader(DreamyLearnDbContext db)
     }
 
     // Same owners as when publishing: someone else's waiting picture is missing here too.
-    private async Task<IReadOnlyList<LessonPicture>> FindPicturesAsync(LessonVersion version, JsonElement content, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<ContentPicture>> FindPicturesAsync(LessonVersion version, JsonElement content, CancellationToken cancellationToken)
     {
         var keys = ContentPath.ValuesOf(content, PictureField).Distinct().Select(PictureFiles.KeyOf).ToList();
         if (keys.Count == 0)
@@ -53,11 +53,10 @@ public sealed class LessonVersionReader(DreamyLearnDbContext db)
             .Select(other => other.AuthorId!.Value)
             .Distinct()
             .ToListAsync(cancellationToken);
-        var pictures = await db.MediaAssets.AsNoTracking()
+        return await db.MediaAssets.AsNoTracking()
             .UsableBy(makers)
             .Where(asset => keys.Contains(asset.R2Key))
-            .Select(asset => new { asset.R2Key, asset.Id })
+            .Select(ContentPicture.Of)
             .ToListAsync(cancellationToken);
-        return pictures.ConvertAll(asset => new LessonPicture(PictureFiles.NameOf(asset.R2Key), asset.Id));
     }
 }

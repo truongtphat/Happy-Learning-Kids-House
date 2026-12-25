@@ -38,6 +38,7 @@ function version(status: string, authorId: string, content: unknown = { title: '
     authorId,
     reviewerId: null,
     reviewNote: null,
+    pictures: [],
     publishedAt: null,
     content,
     contentHash: `hash of ${JSON.stringify(content)}`,

@@ -1,4 +1,5 @@
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Media.Uploads;
 using DreamyLearn.Api.Features.Proposals;
 
 namespace DreamyLearn.Api.Features.Mcp;
@@ -24,6 +25,7 @@ public static class McpErrors
     public const string SlugTaken = "slug_taken";
     public const string OpenVersionExists = "open_version_exists";
     public const string TooManyDrafts = "too_many_open_drafts";
+    public const string InvalidPictureText = "invalid_picture_text";
 
     private static readonly Dictionary<string, string> _hints = new(StringComparer.Ordinal)
     {
@@ -43,6 +45,9 @@ public static class McpErrors
         [SlugTaken] = "This slug was used before and is never given again. Choose another or leave it out.",
         [OpenVersionExists] = "You already have an open version of this lesson. Continue with that one; list_my_work shows it.",
         [TooManyDrafts] = "This person has too many open lesson drafts. Finish and send some of them first.",
+        [InvalidPictureText] = "Give a name (at most 80 characters), a source (at most 300) and a tool (at most 60), without invisible characters.",
+        [PictureUploads.TooManyWaiting] = "This person has too many pictures that nothing uses yet. Use them in a lesson or a proposal first.",
+        [ProposalErrors.NotOpen] = "This proposal is decided or withdrawn already. Make a new one.",
         [ProposalErrors.TooManyOpen] = "This person has too many open proposals. Wait until some are decided.",
         [LessonRequestValidator.InvalidTitle] = "A title needs both languages, at most 80 characters each, without code or links.",
         [LessonRequestValidator.InvalidSlug] = "A slug has at most 60 small letters, digits and single dashes. Leave it out to get one from the title.",

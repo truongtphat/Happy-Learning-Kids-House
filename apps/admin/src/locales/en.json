@@ -420,7 +420,13 @@
       "choose": "Choose files",
       "name": "Picture name"
     },
-    "search": "Find a picture"
+    "search": "Find a picture",
+    "origins": {
+      "title": "Where the pictures come from",
+      "check": "Look whether you know the picture or a figure in it from somewhere else.",
+      "source": "Source: {{source}}",
+      "drawnWith": "Drawn with: {{tool}}"
+    }
   },
   "common": {
     "cancel": "Cancel",

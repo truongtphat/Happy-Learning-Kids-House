@@ -18,6 +18,8 @@ using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Mcp;
 using DreamyLearn.Api.Features.Mcp.Usage;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Media.Pictures;
+using DreamyLearn.Api.Features.Media.Uploads;
 using DreamyLearn.Api.Features.Metrics;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.Paths;
@@ -163,6 +165,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 var aiSignInOptions = AiSignInOptions.Read(builder.Configuration, builder.Environment.IsDevelopment());
 builder.Services.AddAiSignIn(aiSignInOptions, builder.Environment.IsDevelopment());
 builder.Services.AddAiTools();
+builder.Services.AddSingleton<PictureCleaner>();
+builder.Services.AddScoped<PictureUploads>();
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
 builder.Services.AddAuthorization(StaffPolicies.Configure);
@@ -242,6 +246,7 @@ app.MapAuthorizeEndpoints();
 app.MapConnectionEndpoints();
 app.MapUsageEndpoints();
 app.MapAiTools();
+app.MapPictureUploads();
 
 app.Run();
 return 0;

@@ -78,6 +78,10 @@ public sealed class MediaAsset
     public Guid? OwnerId { get; set; }
     public DateTimeOffset? UploadedAt { get; set; }
     public string? MadeWith { get; set; }
+
+    // Where the picture comes from and what drew it, as the maker says. For the review.
+    public string? Source { get; set; }
+    public string? DrawnWith { get; set; }
 }
 
 public sealed class Voice
