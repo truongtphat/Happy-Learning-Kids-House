@@ -12,6 +12,7 @@ namespace DreamyLearn.Api.Features.Scenes;
 public static class SceneEndpoints
 {
     public const string SceneChanged = "scene_changed";
+    public const string SceneInUse = "scene_in_use";
 
     private const string NotFoundCode = "not_found";
 
@@ -72,7 +73,11 @@ public static class SceneEndpoints
             select new { Scene = scene, PublishedJson = published == null ? null : published.ContentJson })
             .ToListAsync(cancellationToken);
 
-        return TypedResults.Ok(scenes.Select(row => SceneMapper.ToListItem(row.Scene, row.PublishedJson)).ToList());
+        var uses = await SceneUses.ReadAsync(db, sceneId: null, cancellationToken);
+
+        return TypedResults.Ok(scenes
+            .Select(row => SceneMapper.ToListItem(row.Scene, row.PublishedJson, uses[row.Scene.Id].ToList()))
+            .ToList());
     }
 
     private static async Task<IResult> CreateScene(NewSceneRequest request, DreamyLearnDbContext db, CancellationToken cancellationToken)
@@ -221,8 +226,16 @@ public static class SceneEndpoints
             return SceneNotFound();
         }
 
+        // Saved before the question who uses it, so nobody can choose the scene in between.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         scene.Archived = archived;
         await db.SaveChangesAsync(cancellationToken);
+        if (archived && await SceneUses.AnyAsync(db, id, cancellationToken))
+        {
+            return InUse();
+        }
+
+        await transaction.CommitAsync(cancellationToken);
         return TypedResults.Ok(await ToResponseAsync(db, scene, cancellationToken));
     }
 
@@ -244,7 +257,8 @@ public static class SceneEndpoints
             .Where(version => version.SceneId == scene.Id && version.Version == scene.CurrentPublishedVersion)
             .Select(version => version.ContentJson)
             .FirstOrDefaultAsync(cancellationToken);
-        return SceneMapper.ToResponse(scene, publishedJson, versions);
+        var uses = await SceneUses.ReadAsync(db, scene.Id, cancellationToken);
+        return SceneMapper.ToResponse(scene, publishedJson, versions, uses[scene.Id].ToList());
     }
 
     private static Task<Scene?> FindAsync(DreamyLearnDbContext db, Guid id, CancellationToken cancellationToken) =>
@@ -268,6 +282,9 @@ public static class SceneEndpoints
 
     private static ProblemHttpResult Changed() =>
         ApiProblem.Create(StatusCodes.Status409Conflict, "The scene was changed a moment ago.", SceneChanged);
+
+    private static ProblemHttpResult InUse() =>
+        ApiProblem.Create(StatusCodes.Status409Conflict, "An island or a lesson uses this scene.", SceneInUse);
 
     private static ProblemHttpResult SceneNotFound() =>
         ApiProblem.Create(StatusCodes.Status404NotFound, "Scene not found.", NotFoundCode);

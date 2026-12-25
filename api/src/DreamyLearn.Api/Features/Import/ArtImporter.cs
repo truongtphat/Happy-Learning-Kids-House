@@ -25,17 +25,23 @@ public static class ArtImporter
         var paths = Directory.GetFiles(artDirectory, FilePattern);
         foreach (var path in paths)
         {
-            await ImportPictureAsync(db, storage, path, cancellationToken);
+            await ImportPictureAsync(db, storage, path, Path.GetFileName(path), cancellationToken);
         }
 
         await db.SaveChangesAsync(cancellationToken);
         return paths.Length;
     }
 
-    private static async Task ImportPictureAsync(DreamyLearnDbContext db, IMediaStorage storage, string path, CancellationToken cancellationToken)
+    // Saving the new row is up to the caller.
+    public static async Task ImportPictureAsync(
+        DreamyLearnDbContext db,
+        IMediaStorage storage,
+        string path,
+        string fileName,
+        CancellationToken cancellationToken)
     {
         // Packs find a picture by the file name at the end of its key, and lessons use these names.
-        var key = $"media/image/{Path.GetFileName(path)}";
+        var key = $"media/image/{fileName}";
         await using var content = File.OpenRead(path);
         await storage.SaveAsync(key, content, ContentType, cancellationToken);
 
@@ -50,7 +56,7 @@ public static class ArtImporter
         {
             Id = Guid.CreateVersion7(),
             R2Key = key,
-            Name = Path.GetFileNameWithoutExtension(path).Replace('-', ' '),
+            Name = Path.GetFileNameWithoutExtension(fileName).Replace('-', ' '),
             Kind = MediaKind.Image,
             Bytes = content.Length,
         });

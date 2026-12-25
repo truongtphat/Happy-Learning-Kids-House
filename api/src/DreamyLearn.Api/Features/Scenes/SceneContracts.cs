@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Languages;
 
@@ -47,6 +48,18 @@ public sealed record SceneDraftRequest(JsonElement Content, LocalizedTextInput? 
 
 public sealed record PublishSceneRequest(DateTimeOffset? DraftUpdatedAt);
 
+/// <param name="Kind"><c>island</c> or <c>lesson</c>.</param>
+/// <param name="Id">The id of that island or lesson.</param>
+/// <param name="Name">Its name, to show where a scene is used.</param>
+public sealed record SceneUse(string Kind, Guid Id, LocalizedTextResponse Name);
+
+// null takes the scene away; leaving the field out is a mistake.
+public sealed record SceneChoiceRequest([property: JsonRequired] Guid? SceneId);
+
+public sealed record SceneChoiceResponse(Guid? SceneId);
+
+public sealed record StaffIslandResponse(Guid Id, string Slug, LocalizedTextResponse Name, string Status, Guid? SceneId);
+
 public sealed record SceneListItem(
     Guid Id,
     string Slug,
@@ -54,7 +67,8 @@ public sealed record SceneListItem(
     string State,
     int? PublishedVersion,
     string? Background,
-    string Head);
+    string Head,
+    IReadOnlyList<SceneUse> UsedBy);
 
 public sealed record SceneVersionItem(int Version, DateTimeOffset PublishedAt);
 
@@ -66,4 +80,5 @@ public sealed record SceneResponse(
     int? PublishedVersion,
     SceneContent Content,
     DateTimeOffset DraftUpdatedAt,
-    IReadOnlyList<SceneVersionItem> Versions);
+    IReadOnlyList<SceneVersionItem> Versions,
+    IReadOnlyList<SceneUse> UsedBy);

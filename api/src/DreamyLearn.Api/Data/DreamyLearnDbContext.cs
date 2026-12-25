@@ -255,6 +255,10 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasIndex(island => island.Slug).IsUnique();
             entity.Property(island => island.NameJson).HasColumnType("jsonb");
             entity.Property(island => island.Status).HasConversion<string>();
+            entity.HasOne<Scene>()
+                .WithMany()
+                .HasForeignKey(island => island.SceneId)
+                .OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(island => island.Levels)
                 .WithOne()
                 .HasForeignKey(level => level.IslandId)
@@ -281,6 +285,10 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasIndex(lesson => lesson.Slug).IsUnique();
             entity.HasIndex(lesson => lesson.LevelId);
             entity.Property(lesson => lesson.TitleJson).HasColumnType("jsonb");
+            entity.HasOne<Scene>()
+                .WithMany()
+                .HasForeignKey(lesson => lesson.SceneId)
+                .OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(lesson => lesson.Versions)
                 .WithOne()
                 .HasForeignKey(version => version.LessonId)

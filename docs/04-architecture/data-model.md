@@ -68,6 +68,8 @@ erDiagram
   voice |o--o{ media_asset : speaks
   media_asset ||--o{ coloring_page : "is the picture of"
   scene ||--o{ scene_version : "published as"
+  scene |o--o{ island : "is shown on"
+  scene |o--o{ lesson : "is shown in"
   voice |o--o{ child_profile : "is chosen by"
 ```
 
@@ -85,9 +87,9 @@ child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
 staff_user        (id, email, password_hash, role: admin|author|reviewer)
 
 -- Content structure
-island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon)
+island            (id, slug, sort, color, name jsonb{en,vi}, status: live|coming_soon, scene_id?)
 level             (id, island_id, sort, title jsonb, content_language: en|vi|null)
-lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?)  -- title feeds the public catalog
+lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?, scene_id?)  -- title feeds the public catalog; scene_id empty: the scene of the island
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)

@@ -414,6 +414,10 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("name_json");
 
+                    b.Property<Guid?>("SceneId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scene_id");
+
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -431,6 +435,9 @@ namespace DreamyLearn.Api.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_island");
+
+                    b.HasIndex("SceneId")
+                        .HasDatabaseName("ix_island_scene_id");
 
                     b.HasIndex("Slug")
                         .IsUnique()
@@ -537,6 +544,10 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("level_id");
 
+                    b.Property<Guid?>("SceneId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scene_id");
+
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -557,6 +568,9 @@ namespace DreamyLearn.Api.Data.Migrations
 
                     b.HasIndex("LevelId")
                         .HasDatabaseName("ix_lesson_level_id");
+
+                    b.HasIndex("SceneId")
+                        .HasDatabaseName("ix_lesson_scene_id");
 
                     b.HasIndex("Slug")
                         .IsUnique()
@@ -1285,6 +1299,15 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_device_link_code_child_profile_child_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.Scene", null)
+                        .WithMany()
+                        .HasForeignKey("SceneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_island_scenes_scene_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LearningPath", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.ParentAccount", null)
@@ -1337,6 +1360,12 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_lesson_level_level_id");
+
+                    b.HasOne("DreamyLearn.Api.Data.Entities.Scene", null)
+                        .WithMany()
+                        .HasForeignKey("SceneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_lesson_scenes_scene_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonCurriculum", b =>

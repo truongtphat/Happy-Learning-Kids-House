@@ -932,6 +932,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/staff/islands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ListStaffIslands"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/staff/islands/{id}/scene": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChooseIslandScene"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/staff/lessons/{id}/scene": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ChooseLessonScene"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -989,12 +1037,14 @@ export interface components {
             id: string;
             status: string;
             levels: components["schemas"]["CatalogLevelResponse"][];
+            scene?: null | components["schemas"]["CatalogSceneResponse"];
         };
         CatalogLessonResponse: {
             lessonId: string;
             /** Format: int32 */
             version: number | string;
             title: components["schemas"]["LocalizedTextResponse"];
+            scene?: null | components["schemas"]["CatalogSceneResponse"];
         };
         CatalogLevelResponse: {
             id: string;
@@ -1006,6 +1056,11 @@ export interface components {
             /** Format: int32 */
             schemaVersion: number | string;
             islands: components["schemas"]["CatalogIslandResponse"][];
+        };
+        CatalogSceneResponse: {
+            sceneId: string;
+            /** Format: int32 */
+            version: number | string;
         };
         ChangeColoringPictureRequest: {
             name: null | components["schemas"]["ArtName"];
@@ -1513,6 +1568,14 @@ export interface components {
             kind: string;
             crossing?: null | string;
         };
+        SceneChoiceRequest: {
+            /** Format: uuid */
+            sceneId: null | string;
+        };
+        SceneChoiceResponse: {
+            /** Format: uuid */
+            sceneId: null | string;
+        };
         SceneContent: {
             /** Format: int32 */
             schemaVersion: number | string;
@@ -1551,6 +1614,7 @@ export interface components {
             publishedVersion: null | number | string;
             background: null | string;
             head: string;
+            usedBy: components["schemas"]["SceneUse"][];
         };
         SceneOutfit: {
             head: string;
@@ -1577,6 +1641,13 @@ export interface components {
             /** Format: date-time */
             draftUpdatedAt: string;
             versions: components["schemas"]["SceneVersionItem"][];
+            usedBy: components["schemas"]["SceneUse"][];
+        };
+        SceneUse: {
+            kind: string;
+            /** Format: uuid */
+            id: string;
+            name: components["schemas"]["LocalizedTextResponse"];
         };
         SceneVersionItem: {
             /** Format: int32 */
@@ -1602,6 +1673,15 @@ export interface components {
             lessonsCompleted: number | string;
             /** Format: int32 */
             lessonsTotal: number | string;
+        };
+        StaffIslandResponse: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: components["schemas"]["LocalizedTextResponse"];
+            status: string;
+            /** Format: uuid */
+            sceneId: null | string;
         };
         StaffLevelResponse: {
             /** Format: uuid */
@@ -5298,6 +5378,168 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ListStaffIslands: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffIslandResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChooseIslandScene: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SceneChoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SceneChoiceResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ChooseLessonScene: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SceneChoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SceneChoiceResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

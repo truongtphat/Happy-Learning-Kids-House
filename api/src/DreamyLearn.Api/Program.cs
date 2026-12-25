@@ -174,6 +174,7 @@ app.MapDraftingEndpoints();
 app.MapMetricsEndpoints();
 app.MapArtCornerEndpoints();
 app.MapSceneEndpoints();
+app.MapSceneUseEndpoints();
 
 app.Run();
 return 0;

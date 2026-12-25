@@ -4303,6 +4303,211 @@
           }
         }
       }
+    },
+    "/staff/islands": {
+      "get": {
+        "tags": [
+          "Staff Scenes"
+        ],
+        "operationId": "ListStaffIslands",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StaffIslandResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/islands/{id}/scene": {
+      "put": {
+        "tags": [
+          "Staff Scenes"
+        ],
+        "operationId": "ChooseIslandScene",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneChoiceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneChoiceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/lessons/{id}/scene": {
+      "put": {
+        "tags": [
+          "Staff Scenes"
+        ],
+        "operationId": "ChooseLessonScene",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SceneChoiceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneChoiceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4581,6 +4786,16 @@
             "items": {
               "$ref": "#/components/schemas/CatalogLevelResponse"
             }
+          },
+          "scene": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogSceneResponse"
+              }
+            ]
           }
         }
       },
@@ -4605,6 +4820,16 @@
           },
           "title": {
             "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "scene": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogSceneResponse"
+              }
+            ]
           }
         }
       },
@@ -4656,6 +4881,26 @@
             "items": {
               "$ref": "#/components/schemas/CatalogIslandResponse"
             }
+          }
+        }
+      },
+      "CatalogSceneResponse": {
+        "required": [
+          "sceneId",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -6712,6 +6957,36 @@
           }
         }
       },
+      "SceneChoiceRequest": {
+        "required": [
+          "sceneId"
+        ],
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "SceneChoiceResponse": {
+        "required": [
+          "sceneId"
+        ],
+        "type": "object",
+        "properties": {
+          "sceneId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
       "SceneContent": {
         "required": [
           "schemaVersion",
@@ -6833,7 +7108,8 @@
           "state",
           "publishedVersion",
           "background",
-          "head"
+          "head",
+          "usedBy"
         ],
         "type": "object",
         "properties": {
@@ -6867,6 +7143,12 @@
           },
           "head": {
             "type": "string"
+          },
+          "usedBy": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneUse"
+            }
           }
         }
       },
@@ -6932,7 +7214,8 @@
           "publishedVersion",
           "content",
           "draftUpdatedAt",
-          "versions"
+          "versions",
+          "usedBy"
         ],
         "type": "object",
         "properties": {
@@ -6970,6 +7253,32 @@
             "items": {
               "$ref": "#/components/schemas/SceneVersionItem"
             }
+          },
+          "usedBy": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneUse"
+            }
+          }
+        }
+      },
+      "SceneUse": {
+        "required": [
+          "kind",
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
           }
         }
       },
@@ -7079,6 +7388,38 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "StaffIslandResponse": {
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "status",
+          "sceneId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/LocalizedTextResponse"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sceneId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },

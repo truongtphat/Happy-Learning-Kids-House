@@ -8,6 +8,7 @@ public sealed class Island
     public required string Color { get; set; }
     public required string NameJson { get; set; }
     public required IslandStatus Status { get; set; }
+    public Guid? SceneId { get; set; }
     public List<Level> Levels { get; } = [];
 }
 
@@ -31,6 +32,9 @@ public sealed class Lesson
     public required int Sort { get; set; }
     public required string TitleJson { get; set; }
     public int? CurrentPublishedVersion { get; set; }
+
+    // Empty: the lesson uses the scene of its island.
+    public Guid? SceneId { get; set; }
     public List<LessonVersion> Versions { get; } = [];
 }
 

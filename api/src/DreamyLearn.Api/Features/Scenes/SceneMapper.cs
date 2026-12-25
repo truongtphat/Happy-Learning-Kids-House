@@ -13,7 +13,8 @@ public static class SceneMapper
 
     /// <param name="scene">The scene with its draft.</param>
     /// <param name="publishedJson">The content of its current version.</param>
-    public static SceneListItem ToListItem(Scene scene, string? publishedJson)
+    /// <param name="usedBy">The islands and lessons that show it.</param>
+    public static SceneListItem ToListItem(Scene scene, string? publishedJson, IReadOnlyList<SceneUse> usedBy)
     {
         var content = SceneJson.Read<SceneContent>(scene.DraftJson);
         return new SceneListItem(
@@ -23,10 +24,15 @@ public static class SceneMapper
             StateOf(scene, publishedJson),
             scene.CurrentPublishedVersion,
             content.Background,
-            content.Outfit.Head);
+            content.Outfit.Head,
+            usedBy);
     }
 
-    public static SceneResponse ToResponse(Scene scene, string? publishedJson, IReadOnlyList<SceneVersionItem> versions) => new(
+    public static SceneResponse ToResponse(
+        Scene scene,
+        string? publishedJson,
+        IReadOnlyList<SceneVersionItem> versions,
+        IReadOnlyList<SceneUse> usedBy) => new(
         scene.Id,
         scene.Slug,
         NameOf(scene),
@@ -34,7 +40,8 @@ public static class SceneMapper
         scene.CurrentPublishedVersion,
         SceneJson.Read<SceneContent>(scene.DraftJson),
         scene.DraftUpdatedAt,
-        versions);
+        versions,
+        usedBy);
 
     public static SceneFile ToFile(Scene scene, SceneContent content) => new(
         content.SchemaVersion,

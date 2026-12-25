@@ -50,6 +50,26 @@ internal sealed class SceneClient(HttpClient admin, WebApplicationFactory<Progra
     public async Task<SceneResponse> PostAsync(SceneResponse scene, string action) =>
         await ReadAsync(await SendAsync(HttpMethod.Post, $"/{scene.Id}/{action}", null, HttpStatusCode.OK));
 
+    // A scene that children can see, with one picture.
+    public async Task<SceneResponse> CreatePublishedAsync()
+    {
+        var scene = await CreateAsync();
+        return await PublishAsync(await SaveAsync(scene, scene.Content with { Background = await AddPictureAsync() }));
+    }
+
+    /// <param name="place"><c>islands/{id}</c> or <c>lessons/{id}</c>.</param>
+    /// <param name="sceneId">The scene, or null for none.</param>
+    /// <param name="expected">The status the API must answer.</param>
+    public async Task<HttpResponseMessage> ChooseAsync(string place, Guid? sceneId, HttpStatusCode expected = HttpStatusCode.OK)
+    {
+        var response = await admin.PutAsJsonAsync($"/staff/{place}/scene", new { sceneId }, Token);
+        Assert.Equal(expected, response.StatusCode);
+        return response;
+    }
+
+    public async Task<StaffIslandResponse> IslandAsync(Guid id) =>
+        Assert.Single((await admin.GetFromJsonAsync<List<StaffIslandResponse>>("/staff/islands", Token))!, island => island.Id == id);
+
     public static object Draft(SceneResponse scene, SceneContent content) => new { content, name = scene.Name, scene.DraftUpdatedAt };
 
     public async Task<string> AddPictureAsync(int bytes = 64)

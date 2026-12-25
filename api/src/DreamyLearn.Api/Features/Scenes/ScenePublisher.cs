@@ -2,13 +2,14 @@ using System.Text;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Packs;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Scenes;
 
 public sealed record ScenePictures(IReadOnlyList<MediaAsset> Found, IReadOnlyList<string> Missing);
 
-public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storage)
+public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storage, CatalogPublisher catalog)
 {
     private const string MediaFolder = "media/image";
 
@@ -29,7 +30,14 @@ public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storag
     public async Task PublishAsync(Scene scene, SceneFile file, IReadOnlyList<MediaAsset> pictures, CancellationToken cancellationToken)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AddVersionAsync(scene, file, pictures, cancellationToken);
+        await catalog.PublishAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
 
+    // The new version and its files, inside the transaction of the caller.
+    public async Task AddVersionAsync(Scene scene, SceneFile file, IReadOnlyList<MediaAsset> pictures, CancellationToken cancellationToken)
+    {
         var latest = await db.SceneVersions
             .Where(version => version.SceneId == scene.Id)
             .MaxAsync(version => (int?)version.Version, cancellationToken);
@@ -57,8 +65,6 @@ public sealed class ScenePublisher(DreamyLearnDbContext db, IMediaStorage storag
             .ToList();
         await SaveJsonAsync($"{folder}/files.json", SceneJson.Write(new SceneFileList(entries)), cancellationToken);
         await SaveJsonAsync($"{folder}/scene.json", json, cancellationToken);
-
-        await transaction.CommitAsync(cancellationToken);
     }
 
     private async Task CopyAsync(MediaAsset picture, string folder, CancellationToken cancellationToken)

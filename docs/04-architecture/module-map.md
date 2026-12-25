@@ -76,7 +76,7 @@ Apps never import each other. Packages never import an app.
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
-| `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
+| `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneUseEndpoints.cs` chooses the scene of an island or lesson. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
@@ -85,7 +85,7 @@ Apps never import each other. Packages never import an app.
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
-| `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty |
+| `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty, and adds a scene only when its short name is new |
 | `Lessons` | New lessons, versions, status changes, the list of levels |
 | `Media` | Upload and storage |
 | `Metrics` | Anonymous totals |
