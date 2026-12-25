@@ -38,6 +38,9 @@ public sealed class FilledDatabase : IAsyncLifetime
         SELECT child.id, lesson.id, 1, 1, now()
         FROM child_profile AS child, (SELECT id FROM lesson LIMIT 20) AS lesson;
 
+        INSERT INTO lesson_practice (child_id, lesson_id, visits, questions, first_try_correct, last_played_at)
+        SELECT child_id, lesson_id, 1, 1, 1, now() FROM lesson_progress;
+
         RESET session_replication_role;
         ANALYZE;
         """;

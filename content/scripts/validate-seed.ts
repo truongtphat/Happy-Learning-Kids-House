@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { type Catalog, validateCatalog, validateLessonPack } from '@dreamylearn/lesson-schema';
 
+import { readArtCorner } from '../src/art-corner';
 import { catalogScenes, readScene } from '../src/scenes';
 
 const CONTENT_DIR = join(import.meta.dirname, '..');
@@ -86,6 +87,15 @@ function checkScenes(catalog: Catalog, problems: string[]): number {
   }
 }
 
+function checkArtCorner(problems: string[]): number {
+  try {
+    return readArtCorner(CONTENT_DIR).pictures.length;
+  } catch (error) {
+    problems.push(`✗ ${(error as Error).message}`);
+    return 0;
+  }
+}
+
 const problems: string[] = [];
 const catalogJson = loadJson(CATALOG_FILE, problems);
 const catalogResult = catalogJson === undefined ? undefined : validateCatalog(catalogJson);
@@ -119,9 +129,10 @@ if (catalogResult?.ok) {
   }
 
   const sceneCount = checkScenes(catalogResult.value, problems);
+  const pictureCount = checkArtCorner(problems);
   if (problems.length === 0) {
     console.log(
-      `OK: ${catalogLessons.length} lessons and ${sceneCount} scenes valid, catalog valid`,
+      `OK: ${catalogLessons.length} lessons, ${sceneCount} scenes and ${pictureCount} coloring pictures valid, catalog valid`,
     );
   }
 }

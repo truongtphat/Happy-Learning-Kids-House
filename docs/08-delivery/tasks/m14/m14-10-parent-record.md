@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-10 Parent area: lesson record, Art corner, sign-out warning"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -49,3 +49,10 @@ The adult sees the [learning record](../../../01-product/learning-record-spec.md
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `i18n-check` and `ux-review` skills.
 
 ## Report
+
+Done 2026-12-25.
+- `signOut` gives back what would be lost (`unsavedProgress`, `drawings`), so one question names both.
+- Deleting the account warns about drawings, too; the card had left it out.
+- The code for another child is used up when it is sent, and only the answer tells which child it is for. So the warning stands above the button, with "If this code is for another child".
+- A lesson that is no longer in the catalog is left out.
+- `summary.recent` is not read any more. Remove the field from the API in the next milestone.

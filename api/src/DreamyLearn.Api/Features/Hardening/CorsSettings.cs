@@ -27,7 +27,7 @@ public static class CorsSettings
     public static IServiceCollection AddKidsCors(this IServiceCollection services, IReadOnlyList<string> origins) =>
         services.AddCors(options => options.AddPolicy(PolicyName, policy => policy
             .WithOrigins(origins.ToArray())
-            .WithMethods("GET", "POST", "PUT", "DELETE")
+            .WithMethods("GET", "POST", "PUT", "PATCH", "DELETE")
             .WithHeaders("Content-Type", "Authorization")
             .AllowCredentials()
             .SetPreflightMaxAge(TimeSpan.FromMinutes(10))));

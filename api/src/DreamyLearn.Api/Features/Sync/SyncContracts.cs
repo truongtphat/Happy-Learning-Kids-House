@@ -14,7 +14,7 @@ public sealed record SyncRequest(
 // SourceId is the random number of this child on this device; Today is the device's own date.
 public sealed record PlayTime(Guid SourceId, string? Today, IReadOnlyList<PlayDay>? Days);
 
-public sealed record PlayDay(string? Date, int Seconds);
+public sealed record PlayDay(string? Date, int Seconds, int ArtSeconds = 0, int Drawings = 0);
 
 public sealed record SyncEvent(
     Guid Id,

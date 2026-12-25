@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "pictures": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": { "en": "Under the sea", "vi": "Dưới biển" },
+      "theme": "sea",
+      "image": "00000000-0000-0000-0000-000000000002.webp"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "bright",
+      "name": { "en": "Bright", "vi": "Rực rỡ" },
+      "colors": ["#d8433b", "#2f62ae"]
+    }
+  ],
+  "sizes": [12, 48]
+}

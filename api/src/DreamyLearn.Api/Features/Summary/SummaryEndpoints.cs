@@ -21,6 +21,13 @@ public static class SummaryEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequireAuthorization();
 
+        endpoints.MapGet("/children/{id:guid}/lesson-record", GetLessonRecord)
+            .WithName("GetLessonRecord")
+            .WithTags("Summary")
+            .Produces<IReadOnlyList<LessonRecordDto>>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization();
+
         return endpoints;
     }
 
@@ -52,7 +59,7 @@ public static class SummaryEndpoints
         var playDayRows = await db.ChildPlayDays
             .AsNoTracking()
             .Where(entry => entry.ChildId == id && entry.Day >= firstPlayDay)
-            .Select(entry => new { entry.Day, entry.Seconds })
+            .Select(entry => new { entry.Day, Play = new DayPlay(entry.Seconds, entry.ArtSeconds, entry.Drawings) })
             .ToListAsync(cancellationToken);
 
         var completedLessonIds = progressRows
@@ -74,7 +81,7 @@ public static class SummaryEndpoints
 
         return TypedResults.Ok(new SummaryResponse(
             SummaryBuilder.Totals(progressRows),
-            SummaryBuilder.PlayDays(playDayRows.Select(row => (row.Day, row.Seconds)), lastPlayDay),
+            SummaryBuilder.PlayDays(playDayRows.Select(row => (row.Day, row.Play)), lastPlayDay),
             SummaryBuilder.Skills(
                 publishedGoals.Select(goal => (goal.LessonId, goal.Framework, goal.Code)),
                 completedLessonIds),
@@ -83,5 +90,27 @@ public static class SummaryEndpoints
                 .Select(row => new RecentLessonDto(recentSlugs[row.LessonId], row.BestStars, row.CompletedAt!.Value))
                 .ToList(),
             SummaryBuilder.Path(await ChildPathReader.ReadAsync(db, id, cancellationToken), completedLessonIds)));
+    }
+
+    private static async Task<IResult> GetLessonRecord(
+        Guid id,
+        ClaimsPrincipal user,
+        DreamyLearnDbContext db,
+        CancellationToken cancellationToken)
+    {
+        var parentId = user.GetParentId();
+        var ownsChild = await db.ChildProfiles.AnyAsync(
+            child => child.Id == id && child.ParentId == parentId,
+            cancellationToken);
+        if (!ownsChild)
+        {
+            return TypedResults.NotFound();
+        }
+
+        var record = await LessonRecordQuery.ForChildren(db, [id])
+            .Select(row => row.Lesson)
+            .ToListAsync(cancellationToken);
+
+        return TypedResults.Ok(record);
     }
 }

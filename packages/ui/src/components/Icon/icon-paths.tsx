@@ -11,6 +11,11 @@ export const ICON_PATHS = {
   map: <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" />,
   home: <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />,
   sprout: <path d="M12 20v-8M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-4 3-6 7-6 0 4-3 6-7 6z" />,
+  undo: <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />,
+  redo: <path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />,
+  zoomIn: <path d="M3.5 10.5a7 7 0 1 0 14 0 7 7 0 1 0-14 0M16 16l5 5M10.5 7.5v6M7.5 10.5h6" />,
+  zoomOut: <path d="M3.5 10.5a7 7 0 1 0 14 0 7 7 0 1 0-14 0M16 16l5 5M7.5 10.5h6" />,
+  bin: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />,
   adult: (
     <>
       <circle cx="12" cy="8" r="3.5" />

@@ -9,8 +9,12 @@ import { DashboardScreen } from './DashboardScreen';
 import { getChildSummary } from './summary-api';
 
 vi.mock('../access/access-api', () => ({ getPass: vi.fn(), openPass: vi.fn() }));
+vi.mock('./lesson-record-api', () => ({
+  getLessonRecord: vi.fn(async () => ({ ok: true, data: [] })),
+}));
 vi.mock('./summary-api', () => ({ getChildSummary: vi.fn() }));
-vi.mock('../../packs', () => ({
+vi.mock('../../packs', async (original) => ({
+  ...(await original<typeof import('../../packs')>()),
   useCatalog: () => ({
     status: 'ready',
     value: {
@@ -71,7 +75,7 @@ describe('DashboardScreen', () => {
     } as never);
   });
 
-  it('showsTotalsSkillsAndRecent', async () => {
+  it('showsTotalsAndSkills', async () => {
     mockedGetChildSummary.mockResolvedValue({ ok: true, data: FULL_SUMMARY } as never);
     render(<DashboardScreen child={CHILD} />);
 
@@ -79,7 +83,6 @@ describe('DashboardScreen', () => {
     expect(screen.getByText('30')).toBeInTheDocument();
     expect(screen.queryByText('41')).not.toBeInTheDocument();
     expect(screen.getByText('1 of 2 lessons')).toBeInTheDocument();
-    expect(screen.getByText('Count to 5')).toBeInTheDocument();
   });
 
   it('addsUpTheMinutesOfTheWeek', async () => {
@@ -185,7 +188,7 @@ describe('DashboardScreen', () => {
     ).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
 
-    expect(await screen.findByText('No lessons finished yet.')).toBeInTheDocument();
+    expect(await screen.findByText('Lessons will show up here.')).toBeInTheDocument();
     expect(mockedGetChildSummary).toHaveBeenCalledTimes(2);
   });
 
@@ -196,6 +199,6 @@ describe('DashboardScreen', () => {
     expect(
       await screen.findByText('Skills show up here after the first lessons.'),
     ).toBeInTheDocument();
-    expect(screen.getByText('No lessons finished yet.')).toBeInTheDocument();
+    expect(await screen.findByText('Lessons will show up here.')).toBeInTheDocument();
   });
 });

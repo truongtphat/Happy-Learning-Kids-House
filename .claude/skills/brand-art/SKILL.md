@@ -23,6 +23,11 @@ Use `content/art/prompts.json` (shared watercolor style + one subject per slug) 
 - **Scene:** `content/scenes/<id>/` with `scene.json`, `background.webp` (1600 px wide, no movement or characters in it) and friends (512 px); ≤ 200 KB in all. The lower half must work cut to an upright phone: look for straight edges there. Raise `version` once a scene is published, then `pnpm --filter @dreamylearn/content validate`.
 - Show the result with `pnpm --filter kids e2e:demo` (videos in `apps/kids/demo-results/`).
 
+## Coloring pictures (Art corner)
+- Prompt and wishes: `docs/08-delivery/tasks/m14/m14-01-coloring-pictures.md`. Black lines on white, at least 8 px thick at 1400 px, big closed shapes, no gray, no text.
+- One picture for now: add it in the Studio (Art corner → Pictures), which cleans a scan and hides it until it has both names.
+- For every new installation: `content/art-corner/pictures/<id>-<N>.webp` (1400 × 1400, only the lines, ≤ 100 KB) plus an entry in `content/art-corner/art-corner.json`. A changed picture gets the next number, because drawings on devices keep the old one.
+
 ## Reviewing an image
 Check, and report only what fails:
 1. Clearly a **capybara**: boxy head, long flat blunt snout, tiny high ears, no tail (not a bear).

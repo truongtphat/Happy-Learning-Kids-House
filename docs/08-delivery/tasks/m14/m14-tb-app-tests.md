@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-TB Gate: Art corner and learning record from end to end"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -41,3 +41,18 @@ Prove the whole way: Studio → child → offline → parent.
 | 8 | `i18n-check` and `ux-review` skills | clean |
 
 ## Report
+
+Done 2026-12-25. The gate passes.
+
+| # | Result |
+|---|---|
+| 1 | All unit tests pass |
+| 2 | 139 of 150 KB |
+| 3 | 1,014 browser tests: 433 passed, 570 skipped on purpose (they set their own sizes), 11 failed with four browsers on a full computer: ten time-outs and one measured pause. All 11 pass with two browsers |
+| 4 | 20 of 20. Two failed at first: they looked for a sentence the lesson record replaced. `child-access` checked that this old sentence was hidden, which proved nothing; it now checks for a real result |
+| 5 | Studio 6 of 6. One time-out while a browser was starting on a full computer; it passes alone |
+| 6 | 60 s of drawing, processor 4× slower: 95 % of movements under 4.9 ms, 99.9 % under 16 ms, memory level at about 6.4 MB |
+| 7 | Normal speed: no pause. 4× slower: **one of 140 to 190 ms at the first save, found and fixed.** The browser unpacked the line picture at that moment; now it is unpacked and made small in the background. The longest pause left is 53 ms, not from saving |
+| 8 | Both languages complete, no unused text; the screens were looked at on phone, tablet and computer |
+
+**Not proven here:** how the crayon feels on a real tablet, with finger, pen and a resting hand.

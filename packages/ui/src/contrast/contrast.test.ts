@@ -34,7 +34,7 @@ describe('contrast', () => {
 
   it('reads every theme color', () => {
     const colors = readThemeColors(themeCss);
-    expect(Object.keys(colors)).toHaveLength(18);
+    expect(Object.keys(colors)).toHaveLength(19);
     expect(colors.paper).toBe('#faf7f2');
   });
 });

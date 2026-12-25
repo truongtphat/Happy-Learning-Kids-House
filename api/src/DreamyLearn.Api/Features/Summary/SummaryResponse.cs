@@ -11,7 +11,7 @@ public sealed record PathProgressDto(string Title, int LessonsCompleted, int Les
 
 public sealed record SummaryTotals(int LessonsCompleted, int Stars, int Attempts);
 
-public sealed record PlayDayDto(string Date, int Seconds);
+public sealed record PlayDayDto(string Date, int Seconds, int ArtSeconds, int Drawings);
 
 public sealed record SkillDto(string Framework, string Code, int LessonsCompleted, int LessonsTotal);
 

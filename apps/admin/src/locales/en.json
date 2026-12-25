@@ -7,7 +7,8 @@
     "loading": "Loading…",
     "voices": "Voices",
     "media": "Media library",
-    "home": "Home"
+    "home": "Home",
+    "artCorner": "Art corner"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -407,5 +408,97 @@
     "drafts": "Drafts to finish",
     "coverage": "Live lessons by island",
     "nothing": "Nothing is waiting for you."
+  },
+  "artCorner": {
+    "title": "Art corner",
+    "adminsOnly": "Only admins manage the Art corner.",
+    "tabs": {
+      "pictures": "Pictures",
+      "crayons": "Crayons"
+    },
+    "name": {
+      "en": "Name in English",
+      "vi": "Name in Vietnamese"
+    },
+    "theme": "Theme",
+    "themes": {
+      "friends": "Friends",
+      "sea": "Sea",
+      "garden": "Garden",
+      "space": "Space",
+      "dinosaurs": "Dinosaurs",
+      "farm": "Farm",
+      "forest": "Forest",
+      "other": "Other"
+    },
+    "shown": "Children see it",
+    "hidden": "Hidden",
+    "try": "Try",
+    "show": "Show to children",
+    "hide": "Hide",
+    "remove": "Remove",
+    "removeQuestion": "Remove for good?",
+    "saving": "Saving…",
+    "saveCrayons": "Save crayons",
+    "pictures": {
+      "empty": "No pictures yet.",
+      "noName": "Picture without a name",
+      "up": "Move up: {{name}}",
+      "down": "Move down: {{name}}",
+      "startedStay": "Started drawings stay as they are."
+    },
+    "add": {
+      "title": "Add pictures",
+      "help": "Dark lines on white paper. White becomes see-through.",
+      "files": "PNG, JPG or WebP, up to 12 MB",
+      "choose": "Choose pictures",
+      "before": "Before",
+      "after": "After",
+      "strength": "Line strength",
+      "submit": "Add, hidden for now"
+    },
+    "boxes": {
+      "title": "Crayon boxes",
+      "box": "Box {{number}}",
+      "add": "Add a box",
+      "addColor": "Add a color",
+      "color": "Color {{number}}",
+      "code": "Code of color {{number}}",
+      "removeColor": "Remove color {{number}}",
+      "drawingsStay": "Drawings keep their colors."
+    },
+    "sizes": {
+      "title": "Crayon sizes",
+      "size": "Size {{number}}",
+      "add": "Add a size",
+      "remove": "Remove size {{number}}"
+    },
+    "original": {
+      "button": "Back to the original crayons",
+      "question": "This replaces all boxes and sizes. Nothing changes until you save."
+    },
+    "publish": {
+      "waiting_one": "Not published yet: {{count}} change",
+      "waiting_other": "Not published yet: {{count}} changes",
+      "button": "Publish",
+      "done": "Published",
+      "saveFirst": "Save the crayons first.",
+      "change": {
+        "added": "New: {{name}}",
+        "changed": "Changed: {{name}}",
+        "removed": "No longer there: {{name}}",
+        "order": "Order of the pictures",
+        "boxes": "Crayon boxes",
+        "sizes": "Crayon sizes"
+      }
+    },
+    "errors": {
+      "missingName": "Give it a name in both languages first.",
+      "noVisibleBox": "Children need at least one box.",
+      "tooMuchDetail": "Too much detail. Use a simpler picture.",
+      "tooManyPictures": "There is room for 60 pictures. Remove one first.",
+      "changedElsewhere": "Someone changed this a moment ago. This is the newest state; try again.",
+      "wrongFile": "Not added: {{names}}. Use PNG, JPG or WebP files up to 12 MB."
+    }
   }
 }

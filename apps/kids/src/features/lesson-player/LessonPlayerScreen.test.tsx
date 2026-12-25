@@ -183,6 +183,7 @@ describe('LessonPlayerScreen', () => {
       lessonId: 'lang-letters-01',
       lessonVersion: 1,
       stars: 3,
+      seconds: expect.any(Number),
     });
     expect(recordEvent).toHaveBeenCalled();
   });

@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Options;
+using DreamyLearn.Api.Features.Hardening;
 using System.Net;
 using System.Text;
 using DreamyLearn.Api.Data.Entities;
@@ -56,6 +58,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["DELETE /children/{id:guid}/pin"] = Callers.Parent,
         ["POST /children/{id:guid}/pin/verify"] = Callers.Parent,
         ["GET /children/{id:guid}/summary"] = Callers.Parent,
+        ["GET /children/{id:guid}/lesson-record"] = Callers.Parent,
         ["PUT /children/{id:guid}/path"] = Callers.Parent,
         ["GET /children/{id:guid}/pass"] = Callers.Parent,
         ["PUT /children/{id:guid}/pass"] = Callers.Parent,
@@ -86,6 +89,13 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["PUT /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Author | Callers.Admin,
         ["POST /staff/media"] = Callers.Author | Callers.Admin,
         ["POST /staff/lessons/{lessonId:guid}/versions/{version:int}/tts"] = Callers.Reviewer | Callers.Admin,
+        ["GET /staff/art-corner"] = Callers.Admin,
+        ["POST /staff/art-corner/pictures"] = Callers.Admin,
+        ["PATCH /staff/art-corner/pictures/{id:guid}"] = Callers.Admin,
+        ["PUT /staff/art-corner/pictures/order"] = Callers.Admin,
+        ["DELETE /staff/art-corner/pictures/{id:guid}"] = Callers.Admin,
+        ["PUT /staff/art-corner/kit"] = Callers.Admin,
+        ["POST /staff/art-corner/publish"] = Callers.Admin,
         ["POST /staff/voices"] = Callers.Admin,
         ["PUT /staff/voices/{id:guid}"] = Callers.Admin,
         ["DELETE /staff/voices/{id:guid}"] = Callers.Admin,
@@ -121,6 +131,19 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         }
 
         Assert.Empty(wrong);
+    }
+
+    // The Studio and the kids app call from another address: a method that is missing here fails only in a browser.
+    [Fact]
+    public void BrowsersMayUseEveryMethod()
+    {
+        var services = new ServiceCollection().AddKidsCors(["https://studio.example.com"]).BuildServiceProvider();
+        var policy = services.GetRequiredService<IOptions<Microsoft.AspNetCore.Cors.Infrastructure.CorsOptions>>()
+            .Value.GetPolicy(CorsSettings.PolicyName)!;
+
+        var used = Addresses().Select(address => address.Split(' ')[0]).Distinct();
+
+        Assert.Empty(used.Except(policy.Methods));
     }
 
     private List<string> Addresses() => factory.Services.GetServices<EndpointDataSource>()

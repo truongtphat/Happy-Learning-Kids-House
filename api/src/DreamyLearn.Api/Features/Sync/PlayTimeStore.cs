@@ -15,23 +15,23 @@ public static class PlayTimeStore
         DateTimeOffset now,
         CancellationToken cancellationToken)
     {
-        var secondsByDay = PlayDayRules.ValidDays(playTime?.Days ?? [], now);
-        if (playTime is null || secondsByDay.Count == 0)
+        var playByDay = PlayDayRules.ValidDays(playTime?.Days ?? [], now);
+        if (playTime is null || playByDay.Count == 0)
         {
             return;
         }
 
-        var days = secondsByDay.Keys.ToList();
+        var days = playByDay.Keys.ToList();
         var rows = await db.ChildPlayDays
             .Where(entry => entry.ChildId == childId && days.Contains(entry.Day))
             .ToListAsync(cancellationToken);
 
-        foreach (var (day, seconds) in secondsByDay)
+        foreach (var (day, sent) in playByDay)
         {
             var row = rows.Find(entry => entry.Day == day && entry.SourceId == playTime.SourceId);
             if (row is not null)
             {
-                row.Seconds = PlayDayRules.Merge(row.Seconds, seconds);
+                (row.Seconds, row.ArtSeconds, row.Drawings) = PlayDayRules.Merge(new DayPlay(row.Seconds, row.ArtSeconds, row.Drawings), sent);
                 row.UpdatedAt = now;
             }
             else if (rows.Count(entry => entry.Day == day) < MaxSourcesPerDay)
@@ -41,7 +41,9 @@ public static class PlayTimeStore
                     ChildId = childId,
                     Day = day,
                     SourceId = playTime.SourceId,
-                    Seconds = seconds,
+                    Seconds = sent.Seconds,
+                    ArtSeconds = sent.ArtSeconds,
+                    Drawings = sent.Drawings,
                     UpdatedAt = now,
                 });
             }
@@ -60,12 +62,12 @@ public static class PlayTimeStore
     {
         var today = PlayDayRules.LocalToday(playTime?.Today, now);
         var ownSource = playTime?.SourceId;
-        var seconds = await db.ChildPlayDays
+        var playElsewhere = await db.ChildPlayDays
             .AsNoTracking()
             .Where(entry => entry.ChildId == childId && entry.Day == today && (ownSource == null || entry.SourceId != ownSource))
-            .Select(entry => entry.Seconds)
+            .Select(entry => new DayPlay(entry.Seconds, 0, 0))
             .ToListAsync(cancellationToken);
 
-        return new PlayedElsewhere(PlayDayRules.Format(today), PlayDayRules.DayTotal(seconds));
+        return new PlayedElsewhere(PlayDayRules.Format(today), PlayDayRules.DayTotal(playElsewhere).Seconds);
     }
 }

@@ -1,4 +1,5 @@
 using DreamyLearn.Api.Features.Summary;
+using DreamyLearn.Api.Features.Sync;
 
 namespace DreamyLearn.Api.Tests.Summary;
 
@@ -19,7 +20,7 @@ public sealed class SummaryBuilderTests
     [Fact]
     public void PlayDaysFillZeros()
     {
-        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 12, 15), 240)], _today);
+        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 12, 15), new DayPlay(240))], _today);
 
         Assert.Equal(0, playDays.Single(day => day.Date == "2026-12-14").Seconds);
         Assert.Equal(240, playDays.Single(day => day.Date == "2026-12-15").Seconds);
@@ -30,7 +31,7 @@ public sealed class SummaryBuilderTests
     {
         var day = new DateOnly(2026, 12, 15);
 
-        var playDays = SummaryBuilder.PlayDays([(day, 240), (day, 600)], _today);
+        var playDays = SummaryBuilder.PlayDays([(day, new DayPlay(240)), (day, new DayPlay(600))], _today);
 
         Assert.Equal(840, playDays.Single(entry => entry.Date == "2026-12-15").Seconds);
     }
@@ -38,7 +39,7 @@ public sealed class SummaryBuilderTests
     [Fact]
     public void PlayDaysIgnoresRowsOutsideTheWindow()
     {
-        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 11, 20), 600)], _today);
+        var playDays = SummaryBuilder.PlayDays([(new DateOnly(2026, 11, 20), new DayPlay(600))], _today);
 
         Assert.All(playDays, day => Assert.Equal(0, day.Seconds));
     }

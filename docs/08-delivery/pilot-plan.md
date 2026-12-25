@@ -48,6 +48,7 @@ Note facts, not opinions. One line per event, with a timestamp.
 | Activities | Which of the nine formats does a child understand alone, and which cause hesitation, mis-taps or repeated failures? |
 | Typed answers | Can the child find the letters and marks on the keyboard? Does a right answer ever count as wrong? Write it down word for word. |
 | Scenes | Does the child look at the question or at the scenery? Do they wait for the celebration to end, or tap Next? |
+| Art corner | Does it help the child come back to lessons, or replace them? Does the crayon follow the finger? Does a resting hand leave marks? |
 | Language lessons | Does the child understand the question? It is in the language being taught, without a translation. Do the pictures help, or does an adult explain it? |
 | Audio | Do they tap to hear it? Missing or unclear voice? |
 | Reading | Do they read the text or rely on audio and pictures? |

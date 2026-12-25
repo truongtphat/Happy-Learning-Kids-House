@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-13 Milestone review"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -33,3 +33,14 @@ Close M14.
 9. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+
+Everything the agent can do is done, 2026-12-25. **Open: the user's review of the demos, then the pull request is merged.**
+1. **Open, the user:** ten minutes of coloring on a real tablet and an iPad, with finger and pen; reading the record of a real lesson day.
+2. The five first pictures stay for now ([M14-01](m14-01-coloring-pictures.md)).
+3. README: Art corner, lesson record, coloring pictures in the Studio, and a recording.
+4. `brand-art` has a section on coloring pictures; the rules and the skills fit.
+5. Demos in `demo-results/m14/` (not in git), on computer and phone: the Art corner in English and Vietnamese; a picture from the Studio to the child and the numbers for the parent; a lesson from the Studio to the parent's record.
+6. The prototype is deleted; git keeps it.
+7. The pilot plan asks whether the Art corner helps the child come back to lessons, or replaces them.
+8. M15 still fits; its plan lists [what is there to use](../../m15-plan.md#what-m13-and-m14-left-to-use).
+9. `status.md` is up to date. Next milestone: remove `summary.recent` from the API, which nothing shows any more.

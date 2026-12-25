@@ -19,9 +19,9 @@ related:
 **Every child learns under the supervision of a responsible adult, who can see how long the child spends in the app.** This also holds for custom paths, family lessons, AI help and classes.
 
 - **One purpose.** Data about a child, including time, is collected only so that adults can supervise and help the child develop well. That includes saving the child's own progress and showing what they practised. It is never used for ads, selling, profiling, ranking children or training AI.
-- **Only what supervision needs.** Time in DreamyLearn per day and learning progress. Never other apps or websites, location, camera, microphone, screen recordings or live watching.
+- **Only what supervision needs.** Time in DreamyLearn per day, of which in the Art corner, the number of drawings, learning progress, and per lesson the time and the answers that were right the first time. **Never a drawing itself:** drawings stay on the device. Never other apps or websites, location, camera, microphone, screen recordings or live watching.
 - **Only the child's own adults see it.** Today that is the parent or guardian. A teacher needs the parent's approval first ([roles](../01-product/child-access-spec.md#after-the-pilot)).
-- **Shown to help, not to blame.** Calm wording, no comparison with other children, no alarm. The child sees no counter or warning.
+- **Shown to help, not to blame.** Calm wording, no comparison with other children, no alarm. The child sees no counter or warning. The adult is asked before drawings are deleted from a device.
 - **New data about a child needs a reason.** If it does not help an adult supervise or support the child, we do not collect it.
 
 Anonymous usage totals are not data about a child, because they are not linked to any child, device or account ([list](privacy-notice.md#what-the-app-stores-source-of-truth-for-both-notices)). They stay separate and are never joined with a child's data.

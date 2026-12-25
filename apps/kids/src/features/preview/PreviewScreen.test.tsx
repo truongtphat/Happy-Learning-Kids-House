@@ -6,6 +6,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import i18n from '../../shared/i18n/i18n';
+import { useDrawing } from '../art-corner/drawings/use-drawing';
+import { ART_CORNER, buildDrawing } from '../art-corner/testing';
 import { recordCompletion, recordEvent } from '../progress';
 import { PreviewScreen } from './PreviewScreen';
 import { usePreviewLesson } from './use-preview-lesson';
@@ -43,6 +45,15 @@ function renderPreview() {
   });
   render(<RouterProvider router={router} />);
 }
+
+vi.mock('../art-corner/drawings/use-drawing', () => ({
+  useDrawing: vi.fn(() => ({
+    engine: null,
+    hasFailed: false,
+    tools: { canUndo: false, canRedo: false, zoom: 1 },
+    save: async () => undefined,
+  })),
+}));
 
 describe('PreviewScreen', () => {
   beforeEach(async () => {
@@ -90,5 +101,22 @@ describe('PreviewScreen', () => {
     renderPreview();
     expect(screen.getByRole('alert')).toHaveTextContent('objective: Required');
     expect(screen.queryByRole('note')).not.toBeInTheDocument();
+  });
+
+  it('shows a coloring picture on the desk, keeps nothing, and closes with back', async () => {
+    const close = vi.spyOn(window, 'close').mockReturnValue(undefined);
+    const createObjectURL = () => 'blob:x';
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
+    const drawing = buildDrawing({ lines: new Blob(['lines']) });
+    vi.mocked(usePreviewLesson).mockReturnValue({
+      status: 'coloring',
+      receivedAt: 1,
+      desk: { corner: ART_CORNER, drawing },
+    });
+    renderPreview();
+    expect(await screen.findByRole('heading', { name: 'Fish' })).toBeInTheDocument();
+    expect(vi.mocked(useDrawing).mock.lastCall![3]).toBe(false);
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await vi.waitFor(() => expect(close).toHaveBeenCalled());
   });
 });

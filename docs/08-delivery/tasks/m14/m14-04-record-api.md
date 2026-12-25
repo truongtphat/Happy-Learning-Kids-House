@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-04 API: learning record for lessons and the Art corner"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -64,3 +64,8 @@ Event payloads (types stay `started`, `answered`, `completed`): `answered` `{ co
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+
+Done 2026-12-25. 571 API tests pass; client generated again.
+- The record is read by one query (`LessonRecordQuery`) for the parent's page and for the download.
+- A time that is missing or impossible is left out. `seconds` stays empty until the first good one.
+- The rows are always locked in the same order, so two syncs cannot block each other. Tested with eight at once.

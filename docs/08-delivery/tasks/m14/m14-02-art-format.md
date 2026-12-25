@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-02 Shared format and the first five pictures"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -62,3 +62,7 @@ Themes: `friends`, `sea`, `garden`, `space`, `dinosaurs`, `farm`, `forest`, `oth
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `pnpm --filter @dreamylearn/content validate` → no error.
 
 ## Report
+
+Done 2026-12-25. The five drawings are 50 to 64 KB each.
+- The drawings live in `content/src/coloring-drawings.ts`; reading and copying in `content/src/art-corner.ts`, with its tests next to it instead of in `build-packs.test.ts`.
+- `pnpm --filter @dreamylearn/content draw-coloring-pages` draws them again. A changed drawing needs a new number in its file name.

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pictures": [
+    {
+      "id": "nunu",
+      "name": {
+        "en": "Nunu",
+        "vi": "Nunu"
+      },
+      "theme": "friends",
+      "image": "nunu-1.webp"
+    },
+    {
+      "id": "fish",
+      "name": {
+        "en": "Under the sea",
+        "vi": "Dưới biển"
+      },
+      "theme": "sea",
+      "image": "fish-1.webp"
+    },
+    {
+      "id": "butterfly",
+      "name": {
+        "en": "Butterfly garden",
+        "vi": "Vườn bướm"
+      },
+      "theme": "garden",
+      "image": "butterfly-1.webp"
+    },
+    {
+      "id": "rocket",
+      "name": {
+        "en": "Space rocket",
+        "vi": "Tên lửa"
+      },
+      "theme": "space",
+      "image": "rocket-1.webp"
+    },
+    {
+      "id": "dino",
+      "name": {
+        "en": "Little dinosaur",
+        "vi": "Khủng long nhỏ"
+      },
+      "theme": "dinosaurs",
+      "image": "dino-1.webp"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "bright",
+      "name": {
+        "en": "Bright",
+        "vi": "Rực rỡ"
+      },
+      "colors": [
+        "#d8433b",
+        "#ee8a35",
+        "#f5cb3c",
+        "#9cc74b",
+        "#3f8f4f",
+        "#6cbbe0",
+        "#2f62ae",
+        "#7f55a5",
+        "#ec86ab",
+        "#f2bd97",
+        "#8a5a37",
+        "#33302e"
+      ]
+    },
+    {
+      "id": "soft",
+      "name": {
+        "en": "Soft",
+        "vi": "Dịu nhẹ"
+      },
+      "colors": [
+        "#f2a8a0",
+        "#f8c79b",
+        "#fae7a0",
+        "#d3e5a4",
+        "#a5d3b0",
+        "#a9dcd6",
+        "#b5d9f0",
+        "#a9b8e3",
+        "#cbb4e0",
+        "#f3bfd6",
+        "#dccbb8",
+        "#b9bec2"
+      ]
+    },
+    {
+      "id": "nature",
+      "name": {
+        "en": "Skin and nature",
+        "vi": "Màu da và thiên nhiên"
+      },
+      "colors": [
+        "#fbdcc4",
+        "#efc09a",
+        "#d99d70",
+        "#b5764a",
+        "#83502f",
+        "#53321f",
+        "#6b7a3a",
+        "#2f5d43",
+        "#a99a5b",
+        "#c4693f",
+        "#7d8a90",
+        "#f4f1ea"
+      ]
+    }
+  ],
+  "sizes": [12, 24, 46, 80, 130]
+}

@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-08 Kids: drawing screen"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -62,3 +62,12 @@ With finger and, if there is one, a pen: is the color right under the finger? Do
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `pnpm --filter kids build` and `size` → ≤ 150 KB. `ux-review` skill at 375 × 667, 390 × 844, 780 × 375, 820 × 1180, 1180 × 820 and 1366 × 768.
 
 ## Report
+
+Done 2026-12-25, except your try on a real tablet: it is a follow-up in [status](../../status.md), because this milestone is built without stops.
+- The address of a new drawing is `/draw/new/:pictureId/:drawingId`. The id is chosen in the gallery, so a page that the tablet loads again finds the drawing.
+- Color names compare colors as the eye sees them (Oklab, hue before lightness). With plain RGB the soft green was called "gray".
+- Crayons are real radio buttons, so arrow keys work without own code.
+- Until the app is closed, the next picture starts with the crayon used last.
+- Paper on 375 × 667: 347 px, more than planned.
+- First screen of the kids app: 139.1 KB (limit 150).
+- The browser tests found one serious fault that the unit tests had not: nothing was saved, because a dynamic import ended the transaction. Fixed; the rule is in [system flows](../../../04-architecture/system-flows.md#drawing).

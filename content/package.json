@@ -2,6 +2,9 @@
   "name": "@dreamylearn/content",
   "private": true,
   "type": "module",
+  "exports": {
+    "./art-corner.json": "./art-corner/art-corner.json"
+  },
   "scripts": {
     "validate": "tsx scripts/validate-seed.ts",
     "build-packs": "tsx scripts/build-packs.ts",
@@ -10,6 +13,7 @@
     "gemini-art": "tsx scripts/gemini-art.ts",
     "cloudflare-art": "tsx scripts/cloudflare-art.ts",
     "convert-art": "tsx scripts/convert-art.ts",
+    "draw-coloring-pages": "tsx scripts/draw-coloring-pages.ts",
     "draw-figures": "tsx scripts/draw-figures.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

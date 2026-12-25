@@ -4,21 +4,21 @@ const CHILD_ID = 'e2e-child';
 const DAY_MS = 86_400_000;
 
 type ChildPath = { title: string; lessonIds: string[] };
-type ChildOptions = { daysLeft?: number; pinHash?: string; path?: ChildPath };
+type ChildOptions = { childId?: string; daysLeft?: number; pinHash?: string; path?: ChildPath };
 
 /** Makes this browser a child's own device, as after opening it with a code from an adult. */
 export async function openForChild(
   page: Page,
-  { daysLeft = 30, pinHash, path }: ChildOptions = {},
+  { childId = CHILD_ID, daysLeft = 30, pinHash, path }: ChildOptions = {},
 ) {
   const endsAt = new Date(Date.now() + daysLeft * DAY_MS).toISOString();
   await page.context().route('**/device/sync', (route) => answerSync(route, endsAt, pinHash, path));
   await page.goto('/');
   const settings = {
-    activeChildId: CHILD_ID,
-    linkedChildId: CHILD_ID,
-    [`access:${CHILD_ID}`]: JSON.stringify({ endsAt, pinHash }),
-    [`path:${CHILD_ID}`]: JSON.stringify(path ?? null),
+    activeChildId: childId,
+    linkedChildId: childId,
+    [`access:${childId}`]: JSON.stringify({ endsAt, pinHash }),
+    [`path:${childId}`]: JSON.stringify(path ?? null),
   };
   await expect(() => page.evaluate(saveSettings, settings)).toPass({ timeout: 10_000 });
 }

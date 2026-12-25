@@ -5,7 +5,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ADULT_INPUT } from '../../../shared/ui/adult-input';
+import { DrawingsWarning } from '../../../shared/ui/DrawingsWarning';
 import { clearAccountLocalData } from '../../progress/clear-account-data';
+import { countDrawings } from '../../progress/count-drawings';
 import { getTimeLimitMinutes, TIME_LIMIT_OPTIONS } from '../../time-limit';
 import { type ChildProfile, saveTimeLimit } from '../children-api';
 import { PrivacyLink } from '../PrivacyLink';
@@ -22,6 +24,8 @@ type SettingsScreenProps = { child?: ChildProfile; onAccountDeleted: () => void 
 type ExportStatus = 'idle' | 'done' | 'error';
 
 type DeleteStatus = 'idle' | 'wrongPassword' | 'error';
+
+const countAllDrawings = () => countDrawings({});
 
 export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps) {
   const { t, i18n } = useTranslation();
@@ -156,6 +160,7 @@ export function SettingsScreen({ child, onAccountDeleted }: SettingsScreenProps)
               {confirmingDelete ? (
                 <div className="flex flex-col gap-4">
                   <p>{t('settings.deleteWarning')}</p>
+                  <DrawingsWarning count={countAllDrawings} />
                   <Field label={t('settings.deletePassword')}>
                     <input
                       type="password"

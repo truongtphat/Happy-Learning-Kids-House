@@ -57,6 +57,49 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("access_pass", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ArtKit", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BoxesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("boxes_json");
+
+                    b.Property<DateTimeOffset?>("PublishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("published_at");
+
+                    b.Property<string>("PublishedJson")
+                        .HasColumnType("text")
+                        .HasColumnName("published_json");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("SizesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("sizes_json");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_art_kit");
+
+                    b.ToTable("art_kit", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_art_kit_only_one", "id = 1");
+                        });
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>
                 {
                     b.Property<Guid>("ChildId")
@@ -70,6 +113,14 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.Property<Guid>("SourceId")
                         .HasColumnType("uuid")
                         .HasColumnName("source_id");
+
+                    b.Property<int>("ArtSeconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("art_seconds");
+
+                    b.Property<int>("Drawings")
+                        .HasColumnType("integer")
+                        .HasColumnName("drawings");
 
                     b.Property<int>("Seconds")
                         .HasColumnType("integer")
@@ -176,6 +227,54 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasDatabaseName("ix_child_reward_reward_id");
 
                     b.ToTable("child_reward", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ColoringPage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("MediaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("media_id");
+
+                    b.Property<string>("NameJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("name_json");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<bool>("Shown")
+                        .HasColumnType("boolean")
+                        .HasColumnName("shown");
+
+                    b.Property<int>("Sort")
+                        .HasColumnType("integer")
+                        .HasColumnName("sort");
+
+                    b.Property<string>("Theme")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("theme");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_coloring_page");
+
+                    b.HasIndex("MediaId")
+                        .HasDatabaseName("ix_coloring_page_media_id");
+
+                    b.ToTable("coloring_page", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.CurriculumTag", b =>
@@ -483,6 +582,45 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasDatabaseName("ix_lesson_curriculum_curriculum_tag_id");
 
                     b.ToTable("lesson_curriculum", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonPractice", b =>
+                {
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("child_id");
+
+                    b.Property<Guid>("LessonId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("lesson_id");
+
+                    b.Property<int>("FirstTryCorrect")
+                        .HasColumnType("integer")
+                        .HasColumnName("first_try_correct");
+
+                    b.Property<DateTimeOffset>("LastPlayedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_played_at");
+
+                    b.Property<int>("Questions")
+                        .HasColumnType("integer")
+                        .HasColumnName("questions");
+
+                    b.Property<int?>("Seconds")
+                        .HasColumnType("integer")
+                        .HasColumnName("seconds");
+
+                    b.Property<int>("Visits")
+                        .HasColumnType("integer")
+                        .HasColumnName("visits");
+
+                    b.HasKey("ChildId", "LessonId")
+                        .HasName("pk_lesson_practice");
+
+                    b.HasIndex("LessonId")
+                        .HasDatabaseName("ix_lesson_practice_lesson_id");
+
+                    b.ToTable("lesson_practice", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonProgress", b =>
@@ -1038,6 +1176,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_child_reward_reward_reward_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ColoringPage", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.MediaAsset", null)
+                        .WithMany()
+                        .HasForeignKey("MediaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_coloring_page_media_asset_media_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLink", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
@@ -1127,6 +1275,23 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_lesson_curriculum_lesson_lesson_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonPractice", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_lesson_practice_child_profile_child_id");
+
+                    b.HasOne("DreamyLearn.Api.Data.Entities.Lesson", null)
+                        .WithMany()
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_lesson_practice_lesson_lesson_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LessonProgress", b =>

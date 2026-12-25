@@ -8,6 +8,7 @@ import {
   validateLessonPack,
 } from '@dreamylearn/lesson-schema';
 
+import { hasArtCorner, writeArtCorner } from './art-corner';
 import { catalogScenes, writeScene } from './scenes';
 
 const IMAGE_EXTENSIONS = new Set(['.webp', '.avif', '.png', '.jpg', '.jpeg']);
@@ -38,6 +39,7 @@ export function buildPacks(contentDir: string, outDir: string): BuildResult {
   }
   const scenes = catalogScenes(catalogResult.value);
   for (const ref of scenes) files += writeScene(contentDir, outDir, ref);
+  if (hasArtCorner(contentDir)) files += writeArtCorner(contentDir, outDir);
   writeFileSync(join(outDir, 'catalog.json'), JSON.stringify(catalogResult.value));
   return { lessons, scenes: scenes.length, files: files + 1 };
 }

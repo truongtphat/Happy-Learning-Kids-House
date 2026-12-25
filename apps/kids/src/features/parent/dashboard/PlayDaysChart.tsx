@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-import type { ChildSummary } from './summary-api';
+import type { PlayedDay } from './play-weeks';
 import { barPercent, toMinutes, weekdayLabel } from './summary-format';
 
-type PlayDaysChartProps = { days: ChildSummary['playDays'] };
+type PlayDaysChartProps = { days: readonly PlayedDay[] };
 
 const TRACK_HEIGHT_CLASS = 'h-28';
 

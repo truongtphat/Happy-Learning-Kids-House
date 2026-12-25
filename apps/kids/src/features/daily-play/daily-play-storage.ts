@@ -1,7 +1,8 @@
 import { toLocalDate } from '../../shared/date/local-date';
 import {
-  addPlaySeconds,
+  addPlay,
   dropSentDays,
+  type Play,
   type PlayDay,
   type PlayDays,
   readPlayDays,
@@ -24,8 +25,8 @@ export function secondsPlayedToday(childId: string, now: Date = new Date()): num
   return secondsOn(loadPlayDays(childId), toLocalDate(now));
 }
 
-export function countPlaySeconds(childId: string, seconds: number, now: Date = new Date()): void {
-  savePlayDays(childId, addPlaySeconds(loadPlayDays(childId), toLocalDate(now), seconds));
+export function countPlay(childId: string, play: Play, now: Date = new Date()): void {
+  savePlayDays(childId, addPlay(loadPlayDays(childId), toLocalDate(now), play));
 }
 
 export function removeSentDays(childId: string, sent: PlayDay[], today: string): void {

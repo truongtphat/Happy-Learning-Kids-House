@@ -25,6 +25,7 @@ related:
 | `paper` | `#FAF7F2` | App background: warm off-white, less glare than pure white | – |
 | `card` | `#FFFDF9` | Cards, panels | – |
 | `surface-muted` | `#F1ECE3` | Sections, disabled backgrounds | – |
+| `desk` | `#E9DFCE` | The desk around the paper in the Art corner | – |
 | `border` | `#DDD5C8` | Dividers, card outlines (decorative only) | – |
 | `ink` | `#2F3437` | Main text: soft charcoal, not pure black | 11.8:1 on paper ✅ AAA |
 | `ink-soft` | `#5B6166` | Secondary text | 5.9:1 ✅ AA |
@@ -45,7 +46,7 @@ Muted tints, used only on the island landmark, its card's edge or icon, **never 
 Language `#7FA6C4` · Math `#D2B26E` · Science `#8FB48D` · Logic `#A99CC8` · Stories `#CF9E91`
 
 ## Rules
-1. **60-30-10:** about 60% neutral background, 30% cards/surfaces, ≤ 10% accent. **Exception:** on the welcome, map, island and lesson-end screens the approved art may fill the screen; text there always sits on a plain card. **Lesson screens** may have a calm scene with muted colors around the lesson; the question, objects and answers always sit on one plain card, and the scene is still while the child thinks.
+1. **60-30-10:** about 60% neutral background, 30% cards/surfaces, ≤ 10% accent. **Exception:** on the welcome, map, island and lesson-end screens the approved art may fill the screen; text there always sits on a plain card. **The drawing desk** shows crayons, size dots and what the child painted in any color: crayons are the material, not the interface. Everything else on the desk uses the palette, and the desk and the paper stay calm. **Lesson screens** may have a calm scene with muted colors around the lesson; the question, objects and answers always sit on one plain card, and the scene is still while the child thinks.
 2. **At most 2 accent colors per screen** (besides neutrals and the island marker). One `primary` action per screen.
 3. **Meaning never depends on color alone:** pair it with an icon, shape, text or sound (✓ / ↻, a star shape), which also supports color-blind children.
 4. **Text:** always `ink` or `ink-soft` on light neutrals or soft tints. Never colored text on colored backgrounds.

@@ -2,7 +2,7 @@
 category: architecture
 title: "System flows"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 04-architecture/data-model.md
@@ -47,6 +47,26 @@ sequenceDiagram
 - **Catalog network first, packs cache first:** the catalog changes, a pack version never does.
 - A file that is broken or missing never breaks play: no sound → text, no scene → plain screen.
 
+## Drawing
+A drawing stays on the device. Only the time and the number of drawings of a day are synced.
+
+```mermaid
+sequenceDiagram
+  actor C as Child
+  participant E as Engine (canvas)
+  participant S as Drawing saver
+  participant I as IndexedDB
+  C->>E: stroke, undo
+  E->>S: changed parts of the paper (16 tiles)
+  Note over S: 2 s after the last stroke, on back,<br/>when hidden, before a break, at the time limit
+  S->>I: changed tiles + small picture + dates, all in one transaction
+  Note over S,I: child changed or drawing thrown away: nothing is written
+```
+
+- **Tiles:** a stroke writes the parts it touched, not the whole paper, so saving never makes drawing slow.
+- **The end of the time** is looked for once a minute. The stroke is finished and saved first; then a card says that the drawing is safe.
+- **In a transaction only database calls may be awaited.** Anything else, also a dynamic import, ends it in a real browser. The simulated database of the unit tests does not notice; `e2e/draw.spec.ts` does.
+
 ## Sync
 Runs in the background when the app starts, comes back online or becomes visible, and after a lesson; at most every 30 seconds. After a failure it waits 30 s, then 1 min, 2 min and so on up to 10 min. Code: `features/sync` and `Features/Sync`.
 
@@ -60,7 +80,7 @@ sequenceDiagram
   K->>A: POST /sync, or /device/sync on a linked device
   A->>A: is this child yours? are the events valid?
   A->>D: add only events with an unknown id
-  A->>D: merge into lesson_progress
+  A->>D: merge into lesson_progress, add new events to lesson_practice
   A->>D: play time, stickers, renewals
   A->>D: read what changed since the cursor
   A-->>K: progress, stickers, access, path, new cursor
@@ -176,10 +196,12 @@ flowchart LR
   check --> packs["build-packs"]
   art["content/art"] --> packs
   scenes["content/scenes"] --> packs
+  coloring["content/art-corner"] --> packs
+  coloring -- "only when empty" --> import
   packs --> site["apps/kids/public/packs<br/>what children play today"]
   seed --> import["import-catalog"]
   art --> import
   import --> db[("PostgreSQL<br/>for the Studio, sync, parent area")]
 ```
 
-Both come from the same files, so lesson names and versions agree. The import can be repeated safely.
+Both come from the same files, so lesson names and versions agree. The import can be repeated safely. The Art corner is filled once; then the Studio owns it and publishes `packs/art-corner/art-corner.json` itself: pictures first, the file last, so a failed copy leaves the old one complete.

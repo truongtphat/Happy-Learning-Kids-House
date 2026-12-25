@@ -2,7 +2,7 @@
 category: delivery
 title: "M14 plan: Art corner and learning record"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 01-product/art-corner-spec.md
   - 01-product/learning-record-spec.md
@@ -13,7 +13,7 @@ related:
 
 # M14 plan: Art corner and learning record
 
-**Approved on 2026-12-23. Nothing is built; it starts after [M18](m18-plan.md), [M20](m20-plan.md) and [M21](m21-plan.md)** (decided 2026-12-24; before: after M13).
+**Approved on 2026-12-23, built on 2026-12-25** after [M18](m18-plan.md), [M20](m20-plan.md) and [M21](m21-plan.md). State: [status](status.md).
 
 ## Goal
 1. A child can draw and color freely, and continue any time ([spec](../01-product/art-corner-spec.md)).

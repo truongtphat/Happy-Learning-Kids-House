@@ -2,7 +2,7 @@
 category: architecture
 title: "The journey of a lesson: from creating to finishing"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/system-flows.md
   - 03-content/content-workflow.md
@@ -98,14 +98,13 @@ flowchart TB
 | 7. Learn | One question at a time, answers checked on the device | No sound: text. No scene: plain screen. Own words (`short-answer` with a sample): the text stays on the screen, with no event, count or star | `LessonRun.tsx`, `session.ts`, `registry.ts` |
 | 8. Finish | Stars, stickers, offer of the next lesson | – | `scoring.ts`, `complete-lesson.ts`, `CompletionView.tsx` |
 | 9. Save and sync | First on the device, then to the server, never counted twice | Tried again later by itself | `progress-store.ts`, `run-sync.ts`, `SyncEndpoints.cs` |
-| 10. See | Lessons, stars, skills and time of the child | Not synced yet: shown later | `SummaryBuilder.cs`, `DashboardScreen.tsx` |
+| 10. See | Lessons, stars, skills and time of the child; for each lesson the time and how many answers were right the first time | Not synced yet: shown later. A lesson from before the time was recorded: "–" | `SummaryBuilder.cs`, `LessonRecordQuery.cs`, `DashboardScreen.tsx`, `LessonRecord.tsx` |
 
 **On purpose, nothing flows back to the author:** there are no totals over all children ([decision log](../06-decisions/decision-log.md)). Authors learn what works from the pilot and from adults.
 
 ## What will change this journey
 | Milestone | Step |
 |---|---|
-| [M14](../08-delivery/m14-plan.md) | 9 and 10: time and first tries per lesson |
 | [M16](../08-delivery/m16-plan.md) | 1 to 3: AI tools make drafts; the server checks the content |
 | M3-11 | 4 to 5: published lessons reach children |
 

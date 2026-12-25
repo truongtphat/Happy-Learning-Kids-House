@@ -9,7 +9,7 @@ import {
   renewOnDevice,
   setLinkedChildId,
 } from '../access/access-store';
-import { countPlaySeconds, loadPlayDays } from '../daily-play/daily-play-storage';
+import { countPlay, loadPlayDays } from '../daily-play/daily-play-storage';
 import { getActivePath } from '../my-path';
 import { setAccessToken } from '../parent/session-token';
 import { getActiveChildId, setActiveChildId } from '../progress/active-child';
@@ -331,8 +331,8 @@ describe('runSync', () => {
       (POST.mock.calls[call]?.[1].body as { playTime?: unknown }).playTime;
 
     beforeEach(() => {
-      countPlaySeconds(CHILD, 600, dayBefore);
-      countPlaySeconds(CHILD, 90, thisDay);
+      countPlay(CHILD, { seconds: 600, artSeconds: 120, drawings: 2 }, dayBefore);
+      countPlay(CHILD, { seconds: 90 }, thisDay);
     });
 
     it('sends days played offline, then keeps only today', async () => {
@@ -342,11 +342,11 @@ describe('runSync', () => {
       await runSync(deps(client));
       await runSync(deps(client));
 
-      const today = { date: '2026-12-17', seconds: 90 };
+      const today = { date: '2026-12-17', seconds: 90, artSeconds: 0, drawings: 0 };
       expect(sentPlayTime(POST)).toEqual({
         sourceId,
         today: '2026-12-17',
-        days: [{ date: '2026-12-16', seconds: 600 }, today],
+        days: [{ date: '2026-12-16', seconds: 600, artSeconds: 120, drawings: 2 }, today],
       });
       expect(sentPlayTime(POST, 1)).toEqual({ sourceId, today: '2026-12-17', days: [today] });
     });
@@ -359,7 +359,7 @@ describe('runSync', () => {
       await runSync(deps(client));
 
       expect(POST.mock.calls[0]?.[0]).toBe('/device/sync');
-      expect(loadPlayDays(CHILD).days).toEqual([{ date: '2026-12-17', seconds: 90 }]);
+      expect(loadPlayDays(CHILD).days).toMatchObject([{ date: '2026-12-17', seconds: 90 }]);
     });
 
     it('keeps every day when the sync fails', async () => {

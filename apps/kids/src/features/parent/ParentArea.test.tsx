@@ -27,7 +27,9 @@ async function openAndLogOut() {
 
 describe('ParentArea log out', () => {
   it('warnsBeforeLosingUnsavedProgress', async () => {
-    mockedSignOut.mockResolvedValueOnce('unsavedProgress').mockResolvedValueOnce('signedOut');
+    mockedSignOut
+      .mockResolvedValueOnce({ unsavedProgress: true, drawings: 0 })
+      .mockResolvedValueOnce('signedOut');
     await openAndLogOut();
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/not saved/i);
@@ -38,12 +40,27 @@ describe('ParentArea log out', () => {
   });
 
   it('canStayLoggedIn', async () => {
-    mockedSignOut.mockResolvedValueOnce('unsavedProgress');
+    mockedSignOut.mockResolvedValueOnce({ unsavedProgress: true, drawings: 0 });
     await openAndLogOut();
 
     await userEvent.click(await screen.findByRole('button', { name: /stay logged in/i }));
 
     expect(screen.queryByRole('alert')).toBeNull();
     expect(mockedSignOut).toHaveBeenCalledOnce();
+  });
+
+  it('namesTheDrawingsAndTheProgressInOneQuestion', async () => {
+    mockedSignOut
+      .mockResolvedValueOnce({ unsavedProgress: true, drawings: 3 })
+      .mockResolvedValueOnce('signedOut');
+    await openAndLogOut();
+
+    const question = await screen.findByRole('alert');
+    expect(question).toHaveTextContent(/not saved to your account/i);
+    expect(question).toHaveTextContent(/3 drawings on this device will be deleted/i);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out and delete them' }));
+    expect(mockedSignOut).toHaveBeenLastCalledWith({ discardUnsaved: true });
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });

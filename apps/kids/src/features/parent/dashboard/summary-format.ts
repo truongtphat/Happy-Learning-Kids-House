@@ -4,6 +4,11 @@ export function toMinutes(seconds: number | string): number {
   return Math.round(Number(seconds) / 60);
 }
 
+/** Less than a minute is still some time; none at all stays 0. */
+export function startedMinutes(seconds: number | string): number {
+  return Number(seconds) > 0 ? Math.max(1, toMinutes(seconds)) : 0;
+}
+
 /** Added up in seconds, so seven rounded days cannot drift from the real total. */
 export function totalMinutes(days: readonly { seconds: number | string }[]): number {
   return toMinutes(days.reduce((sum, { seconds }) => sum + Number(seconds), 0));

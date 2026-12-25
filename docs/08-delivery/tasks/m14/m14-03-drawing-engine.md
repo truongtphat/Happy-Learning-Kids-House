@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M14-03 Drawing engine"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m14-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -88,3 +88,11 @@ export function createDrawingEngine(paper: HTMLElement, canvas: HTMLCanvasElemen
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+
+Done 2026-12-25. Same values as the prototype. Differences, none of them visible in a stroke:
+- Three more small modules: `paper.ts`, `tiles.ts`, `layers.ts`.
+- Zoom is counted in paper widths, so turning the tablet keeps the same part in view.
+- A finger that the browser loses without telling (`lostpointercapture`) ends the stroke.
+- A mark taken back by a zoom counts as changed, because a save may have read it.
+- The first half step of a fast stroke is uneven, as in the prototype; the test starts after it.
+- After a pen was used, fingers do not draw until the drawing is opened again, as in the prototype. To watch on a real tablet.

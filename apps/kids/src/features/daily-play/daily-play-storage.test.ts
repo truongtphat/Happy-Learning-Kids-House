@@ -1,11 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  countPlaySeconds,
-  loadPlayDays,
-  removeSentDays,
-  secondsPlayedToday,
-} from './daily-play-storage';
+import { countPlay, loadPlayDays, removeSentDays, secondsPlayedToday } from './daily-play-storage';
 
 const SATURDAY = new Date(2026, 11, 19, 10);
 const SUNDAY = new Date(2026, 11, 20, 10);
@@ -20,8 +15,8 @@ afterEach(() => {
 
 describe('daily play storage', () => {
   it('counts per child, each with its own source', () => {
-    countPlaySeconds('child-1', 30, SUNDAY);
-    countPlaySeconds('child-2', 90, SUNDAY);
+    countPlay('child-1', { seconds: 30 }, SUNDAY);
+    countPlay('child-2', { seconds: 90 }, SUNDAY);
 
     expect(secondsPlayedToday('child-1', SUNDAY)).toBe(30);
     expect(secondsPlayedToday('child-2', SUNDAY)).toBe(90);
@@ -29,14 +24,14 @@ describe('daily play storage', () => {
   });
 
   it('keeps one source while days come and go', () => {
-    countPlaySeconds('child-1', 30, SATURDAY);
+    countPlay('child-1', { seconds: 30 }, SATURDAY);
     const { sourceId, days } = loadPlayDays('child-1');
-    countPlaySeconds('child-1', 10, SUNDAY);
+    countPlay('child-1', { seconds: 10 }, SUNDAY);
     removeSentDays('child-1', days, '2026-12-20');
 
     expect(loadPlayDays('child-1')).toEqual({
       sourceId,
-      days: [{ date: '2026-12-20', seconds: 10 }],
+      days: [{ date: '2026-12-20', seconds: 10, artSeconds: 0, drawings: 0 }],
     });
   });
 
@@ -47,7 +42,7 @@ describe('daily play storage', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('blocked');
     });
-    countPlaySeconds('child-1', 30, SUNDAY);
+    countPlay('child-1', { seconds: 30 }, SUNDAY);
     expect(secondsPlayedToday('child-1', SUNDAY)).toBe(0);
   });
 });

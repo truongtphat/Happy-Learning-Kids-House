@@ -21,7 +21,7 @@ import { findCurrentIsland } from './current-island';
 import { WorldMap } from './WorldMap';
 
 export function WorldMapScreen() {
-  useAccessGuard();
+  const access = useAccessGuard();
   useTimeUpRedirect();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -63,6 +63,7 @@ export function WorldMapScreen() {
           progress={progress}
           myPathStars={myLessons.length > 0 ? pathStars(myLessons, progress) : undefined}
           currentPlaceId={nextInPath ? 'path' : current?.island.id}
+          onOpenArt={access === 'open' ? () => navigate('/draw') : undefined}
           onOpenPath={() => navigate(PATH_ADDRESS)}
           onOpen={(islandId) => navigate(`/island/${islandId}`)}
         />

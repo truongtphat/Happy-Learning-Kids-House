@@ -7,7 +7,8 @@
     "loading": "Đang tải…",
     "voices": "Giọng đọc",
     "media": "Thư viện đa phương tiện",
-    "home": "Trang chính"
+    "home": "Trang chính",
+    "artCorner": "Góc vẽ"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -407,5 +408,97 @@
     "drafts": "Bản nháp cần hoàn thành",
     "coverage": "Bài đã xuất bản theo đảo",
     "nothing": "Hiện không có việc nào đang chờ."
+  },
+  "artCorner": {
+    "title": "Góc vẽ",
+    "adminsOnly": "Chỉ quản trị viên quản lý Góc vẽ.",
+    "tabs": {
+      "pictures": "Tranh tô màu",
+      "crayons": "Bút màu"
+    },
+    "name": {
+      "en": "Tên tiếng Anh",
+      "vi": "Tên tiếng Việt"
+    },
+    "theme": "Chủ đề",
+    "themes": {
+      "friends": "Bạn bè",
+      "sea": "Biển",
+      "garden": "Khu vườn",
+      "space": "Vũ trụ",
+      "dinosaurs": "Khủng long",
+      "farm": "Nông trại",
+      "forest": "Khu rừng",
+      "other": "Khác"
+    },
+    "shown": "Bé nhìn thấy",
+    "hidden": "Đang ẩn",
+    "try": "Thử",
+    "show": "Cho bé thấy",
+    "hide": "Ẩn",
+    "remove": "Xóa",
+    "removeQuestion": "Xóa hẳn?",
+    "saving": "Đang lưu…",
+    "saveCrayons": "Lưu bút màu",
+    "pictures": {
+      "empty": "Chưa có tranh nào.",
+      "noName": "Tranh chưa có tên",
+      "up": "Chuyển lên: {{name}}",
+      "down": "Chuyển xuống: {{name}}",
+      "startedStay": "Tranh đang vẽ dở vẫn giữ nguyên."
+    },
+    "add": {
+      "title": "Thêm tranh",
+      "help": "Nét đậm trên giấy trắng. Phần trắng sẽ trong suốt.",
+      "files": "PNG, JPG hoặc WebP, tối đa 12 MB",
+      "choose": "Chọn tranh",
+      "before": "Trước",
+      "after": "Sau",
+      "strength": "Độ đậm của nét",
+      "submit": "Thêm, tạm thời ẩn"
+    },
+    "boxes": {
+      "title": "Các hộp bút",
+      "box": "Hộp {{number}}",
+      "add": "Thêm hộp",
+      "addColor": "Thêm màu",
+      "color": "Màu {{number}}",
+      "code": "Mã màu {{number}}",
+      "removeColor": "Xóa màu {{number}}",
+      "drawingsStay": "Tranh đã vẽ vẫn giữ màu."
+    },
+    "sizes": {
+      "title": "Cỡ bút",
+      "size": "Cỡ {{number}}",
+      "add": "Thêm cỡ",
+      "remove": "Xóa cỡ {{number}}"
+    },
+    "original": {
+      "button": "Về bộ bút màu ban đầu",
+      "question": "Tất cả hộp và cỡ bút sẽ được thay. Chưa có gì thay đổi cho đến khi bạn lưu."
+    },
+    "publish": {
+      "waiting_one": "Chưa xuất bản: {{count}} thay đổi",
+      "waiting_other": "Chưa xuất bản: {{count}} thay đổi",
+      "button": "Xuất bản",
+      "done": "Đã xuất bản",
+      "saveFirst": "Hãy lưu bút màu trước.",
+      "change": {
+        "added": "Mới: {{name}}",
+        "changed": "Đã sửa: {{name}}",
+        "removed": "Không còn: {{name}}",
+        "order": "Thứ tự các tranh",
+        "boxes": "Các hộp bút",
+        "sizes": "Cỡ bút"
+      }
+    },
+    "errors": {
+      "missingName": "Hãy đặt tên bằng cả hai ngôn ngữ trước.",
+      "noVisibleBox": "Bé cần ít nhất một hộp bút.",
+      "tooMuchDetail": "Tranh quá nhiều chi tiết. Hãy dùng tranh đơn giản hơn.",
+      "tooManyPictures": "Chỉ có chỗ cho 60 tranh. Hãy xóa bớt một tranh.",
+      "changedElsewhere": "Có người vừa thay đổi mục này. Đây là bản mới nhất, hãy thử lại.",
+      "wrongFile": "Chưa thêm được: {{names}}. Hãy dùng tệp PNG, JPG hoặc WebP, tối đa 12 MB."
+    }
   }
 }

@@ -2,7 +2,7 @@
 category: architecture
 title: "Data model"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/overview.md
   - 04-architecture/database-design.md
@@ -34,10 +34,12 @@ erDiagram
   direction LR
   child_profile ||--o{ progress_event : answers
   child_profile ||--o{ lesson_progress : "best result"
+  child_profile ||--o{ lesson_practice : "time and first tries"
   child_profile ||--o{ child_play_day : "time per day"
   child_profile ||--o{ child_reward : earned
   progress_event }o--|| lesson : about
   lesson_progress }o--|| lesson : about
+  lesson_practice }o--|| lesson : about
   child_reward }o--|| reward : is
 ```
 
@@ -64,10 +66,11 @@ erDiagram
   lesson ||--o{ lesson_curriculum : teaches
   curriculum_tag ||--o{ lesson_curriculum : "is taught by"
   voice |o--o{ media_asset : speaks
+  media_asset ||--o{ coloring_page : "is the picture of"
   voice |o--o{ child_profile : "is chosen by"
 ```
 
-Without relations: `metric_counter` on purpose, so totals cannot lead to a person. `refresh_token` belongs to a parent **or** a member of staff, so the database cannot check it ([exception](database-design.md#techniques-in-use)).
+Without relations: `art_kit`, the one row of crayons, and `metric_counter` on purpose, so totals cannot lead to a person. `refresh_token` belongs to a parent **or** a member of staff, so the database cannot check it ([exception](database-design.md#techniques-in-use)).
 
 ## Tables
 ```
@@ -88,6 +91,8 @@ lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
+coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
+art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
 curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
 lesson_curriculum (lesson_id, curriculum_tag_id)
@@ -98,7 +103,8 @@ progress_event    (id uuid [client-generated → idempotent], child_id, lesson_i
 lesson_progress   (child_id, lesson_id, best_stars, completed_at, attempts, updated_at)   -- derived / upserted
 reward            (id, slug, name jsonb, image)
 child_reward      (child_id, reward_id, earned_at)
-child_play_day    (child_id, day, source_id, seconds, updated_at)   -- source_id: random number per child and device
+lesson_practice   (child_id, lesson_id, visits, seconds, questions, first_try_correct, last_played_at)   -- for the adult only, never sent to devices; seconds empty: no time known
+child_play_day    (child_id, day, source_id, seconds, art_seconds, drawings, updated_at)   -- source_id: random number per child and device
 
 -- Learning paths: published lessons a parent put in order
 learning_path      (id, parent_id, title, created_at, updated_at)

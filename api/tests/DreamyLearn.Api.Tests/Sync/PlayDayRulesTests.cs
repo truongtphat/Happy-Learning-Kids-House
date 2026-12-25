@@ -12,7 +12,7 @@ public sealed class PlayDayRulesTests
     [InlineData("2025-11-13")]
     public void KeepsPossibleDays(string date)
     {
-        Assert.Equal(600, Assert.Single(PlayDayRules.ValidDays([new PlayDay(date, 600)], _now)).Value);
+        Assert.Equal(600, Assert.Single(PlayDayRules.ValidDays([new PlayDay(date, 600)], _now)).Value.Seconds);
     }
 
     [Theory]
@@ -41,7 +41,7 @@ public sealed class PlayDayRulesTests
     {
         var days = PlayDayRules.ValidDays([null, new PlayDay("2030-01-01", 60), new PlayDay("2026-12-17", 120)], _now);
 
-        Assert.Equal([new KeyValuePair<DateOnly, int>(new DateOnly(2026, 12, 17), 120)], days);
+        Assert.Equal([new KeyValuePair<DateOnly, DayPlay>(new DateOnly(2026, 12, 17), new DayPlay(120))], days);
     }
 
     [Fact]
@@ -49,21 +49,31 @@ public sealed class PlayDayRulesTests
     {
         var days = PlayDayRules.ValidDays([new PlayDay("2026-12-18", 300), new PlayDay("2026-12-18", 200)], _now);
 
-        Assert.Equal(300, Assert.Single(days).Value);
+        Assert.Equal(300, Assert.Single(days).Value.Seconds);
     }
 
     [Fact]
     public void DayTotalAddsSourcesUpToOneDay()
     {
-        Assert.Equal(900, PlayDayRules.DayTotal([600, 300]));
-        Assert.Equal(86400, PlayDayRules.DayTotal([80000, 80000]));
+        Assert.Equal(new DayPlay(900, 90, 3), PlayDayRules.DayTotal([new DayPlay(600, 60, 1), new DayPlay(300, 30, 2)]));
+        Assert.Equal(new DayPlay(86400), PlayDayRules.DayTotal([new DayPlay(80000), new DayPlay(80000)]));
     }
 
     [Fact]
     public void MergeNeverLowers()
     {
-        Assert.Equal(600, PlayDayRules.Merge(600, 300));
-        Assert.Equal(600, PlayDayRules.Merge(300, 600));
+        Assert.Equal(new DayPlay(600, 60, 3), PlayDayRules.Merge(new DayPlay(600, 20, 3), new DayPlay(300, 60, 1)));
+    }
+
+    [Theory]
+    [InlineData(-5, -1, 0, 0)]
+    [InlineData(601, 201, 600, 200)]
+    [InlineData(600, 200, 600, 200)]
+    public void AnImpossibleArtValueIsCutAndTheDayIsKept(int artSeconds, int drawings, int keptSeconds, int keptDrawings)
+    {
+        var days = PlayDayRules.ValidDays([new PlayDay("2026-12-18", 600, artSeconds, drawings)], _now);
+
+        Assert.Equal(new DayPlay(600, keptSeconds, keptDrawings), Assert.Single(days).Value);
     }
 
     [Theory]

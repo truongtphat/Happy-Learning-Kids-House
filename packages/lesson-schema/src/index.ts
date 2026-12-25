@@ -75,6 +75,25 @@ export {
 } from './activities/sort-groups/schema';
 export { tapChoiceFormat } from './activities/tap-choice';
 export { type TapChoiceActivity, tapChoiceSchema } from './activities/tap-choice/schema';
+export {
+  type ArtCorner,
+  artCornerSchema,
+  COLORING_THEMES,
+  type ColoringPicture,
+  coloringPictureSchema,
+  type ColoringTheme,
+  type CrayonBox,
+  crayonBoxSchema,
+  crayonColorSchema,
+  crayonSizesSchema,
+  MAX_COLORING_PICTURES,
+  MAX_CRAYON_BOXES,
+  MAX_CRAYON_SIZES,
+  MAX_CRAYONS_PER_BOX,
+  MIN_CRAYON_SIZES,
+  THICKEST_CRAYON,
+  THINNEST_CRAYON,
+} from './art-corner';
 export { type AudioSlot, audioSlotSchema } from './audio';
 export {
   type Catalog,
@@ -138,6 +157,7 @@ export {
 export { sceneForLesson } from './scene-for-lesson';
 export { packBytes, type PickVoice, selectPackFiles } from './select-pack-files';
 export {
+  validateArtCorner,
   validateCatalog,
   type Validated,
   validateLessonPack,

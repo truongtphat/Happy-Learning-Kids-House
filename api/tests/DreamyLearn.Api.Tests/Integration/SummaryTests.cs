@@ -57,7 +57,7 @@ public sealed class SummaryTests(PostgresApiFactory factory)
 
         var playDays = (await ApiTestClient.ReadAsync<SummaryResponse>(response)).PlayDays;
         Assert.Equal(28, playDays.Count);
-        Assert.Equal(new PlayDayDto(localToday, 300), playDays[^1]);
+        Assert.Equal(new PlayDayDto(localToday, 300, 0, 0), playDays[^1]);
     }
 
     [Fact]

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@dreamylearn/api-client": "workspace:*",
+    "@dreamylearn/content": "workspace:*",
     "@dreamylearn/language": "workspace:*",
     "@dreamylearn/lesson-schema": "workspace:*",
     "@dreamylearn/ui": "workspace:*",

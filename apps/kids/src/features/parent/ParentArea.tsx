@@ -9,7 +9,7 @@ import { ParentGate } from './ParentGate';
 import { ParentTabs } from './ParentTabs';
 import { restore, useSession } from './session';
 import { Panel } from './shared/Panel';
-import { signOut } from './sign-out';
+import { signOut, type SignOutLosses } from './sign-out';
 
 export function ParentArea() {
   const { t } = useTranslation();
@@ -17,7 +17,7 @@ export function ParentArea() {
   const session = useSession();
   const [gatePassed, setGatePassed] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [unsavedProgress, setUnsavedProgress] = useState(false);
+  const [losses, setLosses] = useState<SignOutLosses>();
 
   useEffect(() => {
     if (gatePassed && session.status === 'unknown') void restore();
@@ -30,7 +30,8 @@ export function ParentArea() {
   async function leave(discardUnsaved: boolean) {
     setSigningOut(true);
     try {
-      setUnsavedProgress((await signOut({ discardUnsaved })) === 'unsavedProgress');
+      const result = await signOut({ discardUnsaved });
+      setLosses(result === 'signedOut' ? undefined : result);
     } finally {
       setSigningOut(false);
     }
@@ -60,11 +61,12 @@ export function ParentArea() {
         />
       }
     >
-      {signedIn && unsavedProgress ? (
+      {signedIn && losses ? (
         <div role="alert" className="flex flex-col gap-3 rounded-3xl bg-retry-soft p-5 text-lg">
-          <p>{t('account.unsavedProgress')}</p>
+          {losses.unsavedProgress ? <p>{t('account.unsavedProgress')}</p> : null}
+          {losses.drawings > 0 ? <p>{t('signOut.drawings', { count: losses.drawings })}</p> : null}
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => setUnsavedProgress(false)}>
+            <Button size="sm" onClick={() => setLosses(undefined)}>
               {t('account.staySignedIn')}
             </Button>
             <Button
@@ -73,7 +75,7 @@ export function ParentArea() {
               onClick={() => void leave(true)}
               disabled={signingOut}
             >
-              {t('account.logoutAnyway')}
+              {t(losses.drawings > 0 ? 'signOut.deleteDrawings' : 'account.logoutAnyway')}
             </Button>
           </div>
         </div>
