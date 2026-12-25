@@ -630,6 +630,23 @@
       "notFound": "Không tìm thấy cảnh hoặc nơi dùng này.",
       "notPublished": "Hãy xuất bản cảnh này trước.",
       "tooMany": "Chỉ có chỗ cho 200 cảnh."
+    },
+    "canvas": {
+      "screen": "Màn hình",
+      "moment": "Thời điểm",
+      "help": "Kéo bạn nhỏ để di chuyển. Kéo góc để đổi cỡ, kéo nút tròn để xoay.",
+      "friends": "Các bạn trong cảnh",
+      "friend": "{{name}}, bạn thứ {{number}} trên {{total}}",
+      "placed": "{{name}}: cách mép trái {{x}}%, cách mặt đất {{bottom}}%",
+      "sized": "{{name}}: cỡ {{width}}%",
+      "ordered": "{{name}}: giờ là thứ {{number}} trên {{total}}, bạn cuối cùng ở trước",
+      "removed": "Đã xóa {{name}}",
+      "motionOff": "Không có gì chuyển động vì thiết bị này đang bật chế độ giảm chuyển động.",
+      "tryAgain": "Thử lại"
+    },
+    "conflict": {
+      "loadNewer": "Tải bản mới hơn",
+      "keepMine": "Giữ bản của tôi thành bản sao"
     }
   }
 }

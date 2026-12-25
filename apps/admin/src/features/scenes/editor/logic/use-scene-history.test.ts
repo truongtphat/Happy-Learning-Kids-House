@@ -24,6 +24,17 @@ describe('useSceneHistory', () => {
     expect(result.current.canUndo).toBe(false);
   });
 
+  it('puts the old value back when a drag is cancelled', () => {
+    const { result, set } = setup();
+    set(1);
+    set(2, 'move f1');
+    set(3, 'move f1');
+    act(() => result.current.cancelGesture());
+    expect(result.current.value).toBe(1);
+    act(() => result.current.cancelGesture());
+    expect(result.current.value).toBe(1);
+  });
+
   it('keeps 50 steps', () => {
     const { result, set } = setup();
     for (let value = 1; value <= MAX_STEPS + 1; value += 1) set(value);

@@ -12,7 +12,7 @@ type History<T> = {
 
 type Action<T> =
   | { type: 'change'; change: (value: T) => T; gesture?: string }
-  | { type: 'end' | 'undo' | 'redo' }
+  | { type: 'end' | 'cancel' | 'undo' | 'redo' }
   | { type: 'reset'; value: T };
 
 function reduce<T>(history: History<T>, action: Action<T>): History<T> {
@@ -31,6 +31,11 @@ function reduce<T>(history: History<T>, action: Action<T>): History<T> {
     }
     case 'end':
       return gesture === undefined ? history : { past, value, future };
+    case 'cancel': {
+      const before = past.at(-1);
+      if (gesture === undefined || before === undefined) return history;
+      return { past: past.slice(0, -1), value: before, future };
+    }
     case 'undo': {
       const previous = past.at(-1);
       if (previous === undefined) return history;
@@ -58,6 +63,8 @@ export function useSceneHistory<T>(initial: T) {
       [],
     ),
     endGesture: useCallback(() => dispatch({ type: 'end' }), []),
+    /** Puts back what was there before the gesture. */
+    cancelGesture: useCallback(() => dispatch({ type: 'cancel' }), []),
     undo: useCallback(() => dispatch({ type: 'undo' }), []),
     redo: useCallback(() => dispatch({ type: 'redo' }), []),
     reset: useCallback((value: T) => dispatch({ type: 'reset', value }), []),

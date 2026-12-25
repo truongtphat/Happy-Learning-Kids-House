@@ -25,12 +25,14 @@ public static class ArtImporter
         var paths = Directory.GetFiles(artDirectory, FilePattern);
         foreach (var path in paths)
         {
-            await ImportPictureAsync(db, storage, path, Path.GetFileName(path), cancellationToken);
+            await ImportPictureAsync(db, storage, path, Path.GetFileName(path), NameFor(path), cancellationToken);
         }
 
         await db.SaveChangesAsync(cancellationToken);
         return paths.Length;
     }
+
+    public static string NameFor(string path) => Path.GetFileNameWithoutExtension(path).Replace('-', ' ');
 
     // Saving the new row is up to the caller.
     public static async Task ImportPictureAsync(
@@ -38,6 +40,7 @@ public static class ArtImporter
         IMediaStorage storage,
         string path,
         string fileName,
+        string name,
         CancellationToken cancellationToken)
     {
         // Packs find a picture by the file name at the end of its key, and lessons use these names.
@@ -56,7 +59,7 @@ public static class ArtImporter
         {
             Id = Guid.CreateVersion7(),
             R2Key = key,
-            Name = Path.GetFileNameWithoutExtension(fileName).Replace('-', ' '),
+            Name = name,
             Kind = MediaKind.Image,
             Bytes = content.Length,
         });

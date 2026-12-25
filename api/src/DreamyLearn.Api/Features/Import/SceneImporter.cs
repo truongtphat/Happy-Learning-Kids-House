@@ -55,7 +55,9 @@ public static class SceneImporter
 
         foreach (var picture in SceneContentRules.Pictures(shipped))
         {
-            await ArtImporter.ImportPictureAsync(db, storage, Path.Combine(folder, picture), MediaName(slug, picture), cancellationToken);
+            // Read aloud in the Studio's editor: "bird (Forest)".
+            var pictureName = $"{ArtImporter.NameFor(picture)} ({name.En})";
+            await ArtImporter.ImportPictureAsync(db, storage, Path.Combine(folder, picture), MediaName(slug, picture), pictureName, cancellationToken);
         }
 
         var content = WithMediaNames(slug, shipped);

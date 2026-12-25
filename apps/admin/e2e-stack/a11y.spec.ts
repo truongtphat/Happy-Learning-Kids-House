@@ -48,6 +48,10 @@ for (const language of ['en', 'vi'] as const) {
         await page.locator('main button').first().click();
         await expect(page.getByRole('dialog').getByRole('radio').first()).toBeVisible();
         await checkEverySize(page, 'scenes, new scene');
+        await page.keyboard.press('Escape');
+        await page.getByRole('listitem').first().getByRole('link').click();
+        await expect(page.locator('[data-friend-handle]').first()).toBeVisible();
+        await checkEverySize(page, 'scene editor');
       }
     }
 

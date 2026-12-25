@@ -16,6 +16,7 @@ export const TOOL_ICON_PATHS = {
       <path d="M3 19c3-6 6-6 9-2 3-3 6-3 9 2zM8 13V8M5.5 8a2.5 2.5 0 0 1 5 0c0 2-5 2-5 0z" />
     </>
   ),
+  redo: <path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />,
   voice: (
     <>
       <rect x="9" y="3" width="6" height="11" rx="3" />

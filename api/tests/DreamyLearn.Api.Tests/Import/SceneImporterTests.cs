@@ -53,6 +53,7 @@ public sealed class SceneImporterTests(PostgresApiFactory factory) : IAsyncLifet
         Assert.Equal(Directory.GetDirectories(_shipped).Length, await ImportAsync(_shipped));
 
         Assert.Equal(("forest", null, "sea"), await ChosenAsync());
+        Assert.Equal("bird (Forest)", await WithDatabaseAsync(db => db.MediaAssets.Where(asset => asset.R2Key == "media/image/scene-forest-bird.webp").Select(asset => asset.Name).SingleAsync(Token)));
         foreach (var folder in Directory.GetDirectories(_shipped))
         {
             var slug = Path.GetFileName(folder);

@@ -630,6 +630,23 @@
       "notFound": "This scene or place was not found.",
       "notPublished": "Publish this scene first.",
       "tooMany": "There is room for 200 scenes."
+    },
+    "canvas": {
+      "screen": "Screen",
+      "moment": "Moment",
+      "help": "Drag a friend to move it. Pull the corner to change its size, and the round handle to turn it.",
+      "friends": "Friends in the scene",
+      "friend": "{{name}}, friend {{number}} of {{total}}",
+      "placed": "{{name}}: {{x}}% from the left, {{bottom}}% from the ground",
+      "sized": "{{name}}: size {{width}}%",
+      "ordered": "{{name}}: now {{number}} of {{total}}, the last one is in front",
+      "removed": "{{name}} removed",
+      "motionOff": "Nothing moves because this device is set to reduced motion.",
+      "tryAgain": "Try again"
+    },
+    "conflict": {
+      "loadNewer": "Load the newer one",
+      "keepMine": "Keep mine as a copy"
     }
   }
 }
