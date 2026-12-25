@@ -24,8 +24,8 @@ public sealed class LessonListTests(PostgresApiFactory factory)
         Assert.Null(untouched.LatestAuthorId);
         Assert.Equal("Test island", untouched.IslandName.En);
         Assert.Equal("Dao thu", untouched.IslandName.Vi);
-        Assert.Equal("Level 1", untouched.LevelTitle.En);
-        Assert.StartsWith("lesson-island-", untouched.IslandSlug, StringComparison.Ordinal);
+        Assert.Equal("Level", untouched.LevelTitle.En);
+        Assert.Equal(LessonTestData.IslandSlug, untouched.IslandSlug);
 
         using var created = await client.PostAsync($"/staff/lessons/{lessonId}/versions", null, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);

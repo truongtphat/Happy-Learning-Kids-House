@@ -86,6 +86,168 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Staff Lessons"
+        ],
+        "operationId": "CreateStaffLevel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLevelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffLevelResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/islands/{id}/levels/order": {
+      "put": {
+        "tags": [
+          "Staff Lessons"
+        ],
+        "operationId": "OrderStaffLevels",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LevelOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/children/{id}/path": {
@@ -6871,6 +7033,42 @@
                 "$ref": "#/components/schemas/LocalizedTextInput"
               }
             ]
+          },
+          "slug": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "content": { }
+        }
+      },
+      "CreateLevelRequest": {
+        "required": [
+          "islandId",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "islandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedTextInput"
+              }
+            ]
+          },
+          "contentLanguage": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -7703,6 +7901,25 @@
           }
         }
       },
+      "LessonProblem": {
+        "required": [
+          "code",
+          "path",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
       "LessonProgressDto": {
         "required": [
           "lessonId",
@@ -7828,6 +8045,12 @@
               "null",
               "string"
             ]
+          },
+          "contentHash": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -7850,7 +8073,10 @@
           "reviewerId",
           "reviewNote",
           "publishedAt",
-          "content"
+          "content",
+          "contentHash",
+          "madeWith",
+          "reviewNotes"
         ],
         "type": "object",
         "properties": {
@@ -7894,6 +8120,21 @@
           },
           "content": {
             "$ref": "#/components/schemas/JsonElement"
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "madeWith": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reviewNotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonProblem"
+            }
           }
         }
       },
@@ -7945,6 +8186,24 @@
               "string"
             ],
             "format": "date-time"
+          }
+        }
+      },
+      "LevelOrderRequest": {
+        "required": [
+          "levelIds"
+        ],
+        "type": "object",
+        "properties": {
+          "levelIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         }
       },
@@ -9476,7 +9735,8 @@
           "islandSlug",
           "islandName",
           "title",
-          "contentLanguage"
+          "contentLanguage",
+          "islandId"
         ],
         "type": "object",
         "properties": {
@@ -9498,6 +9758,10 @@
               "null",
               "string"
             ]
+          },
+          "islandId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },

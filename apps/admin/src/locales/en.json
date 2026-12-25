@@ -81,17 +81,38 @@
       "reviewerIsAuthor": "A reviewer cannot publish a version they wrote.",
       "notDraft": "Only drafts can be edited.",
       "noteRequired": "Add a note for the author.",
-      "invalidContent": "The content must be a JSON object.",
+      "invalidContent": "The content cannot be saved like this.",
       "notFound": "This lesson or version was not found.",
       "notVersionAuthor": "Only the author or an admin can edit this draft.",
       "versionConflict": "Someone else changed this lesson at the same time. Reload and try again.",
       "placeMismatch": "The lesson no longer matches its level. Its place and language cannot be changed.",
-      "invalidTitle": "Write a title in both languages: one line, up to 80 characters, without \"<\"."
+      "invalidTitle": "Write a title in both languages: one line, up to 80 characters, without \"<\".",
+      "notReady": "The lesson is not ready yet.",
+      "changedSince": "This changed since you opened it. You now see the newest version; look again.",
+      "adminNeeded": "An AI tool worked on this lesson, so only an admin can publish it."
     },
     "search": "Find a lesson",
     "noMatch": "No lesson matches. Try another word or status.",
     "teaches": "Teaches",
-    "onlyFirst": "The list shows the first {{count}} lessons only."
+    "onlyFirst": "The list shows the first {{count}} lessons only.",
+    "problems": {
+      "unreadable_json": "The JSON has a field twice or is nested too deeply.",
+      "odd_number": "Use plain whole numbers.",
+      "unknown_field": "There is a field that does not belong here.",
+      "hidden_character": "There is an invisible or unusual character. Type this text again.",
+      "foreign_letter": "Only letters and digits of English and Vietnamese are possible.",
+      "missing_text": "A text is missing in one language.",
+      "markup": "Code such as HTML is not possible.",
+      "link": "Web addresses are not possible.",
+      "contact": "Email addresses and phone numbers are not possible.",
+      "wrong_sum": "The answer marked as right does not solve the sum.",
+      "bad_file_name": "A picture or sound has an impossible file name.",
+      "missing_media": "A picture or sound is not uploaded.",
+      "unknown_goal": "Add at least one learning goal that we know.",
+      "maybe_link": "This could be a web address or another app.",
+      "maybe_phone": "This could be a phone number.",
+      "check_sum": "Please check the sum."
+    }
   },
   "newLesson": {
     "title": "New lesson",
@@ -257,7 +278,8 @@
       "publishTitle": "Publish this lesson?",
       "publishText": "Children get it the next time their device is online.",
       "noteTitle": "What should the author change?",
-      "intro": "You are reviewing. Play it on the right, then decide."
+      "intro": "You are reviewing. Play it on the right, then decide.",
+      "pleaseCheck": "Please look at these places:"
     },
     "groups": {
       "heading": "Groups and items",

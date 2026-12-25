@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-02 API: new levels, full content checks"
-status: todo
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -61,3 +61,16 @@ Levels can be created through the API, and the server finds every problem the St
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built (2026-12-25).** All 83 published lessons pass, without problems and without notes. 10,000 random broken lessons do not crash the check.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| `<` is refused only at the start of a tag | Children answer with `<` and `>` in the comparison lessons |
+| Only levels without lessons change places (`level_has_lessons`) | Published lessons carry the number of their level |
+| The rules are several files in `Features/Lessons/Checks/` | One file would mix format, characters, links and sums |
+| Also publishing runs the check | Lessons may stand in review from before this rule |
+| An admin is needed as soon as **any** earlier version was made with an AI tool or by a contributor | Then a copy cannot lose it |
+| The Studio changed too: it sends the hash, lists problems and unclear places | Publishing would not work without the hash |
+| Sums are worked out in questions like "3 + 4 = ?" and in filled blanks | Attack D10 |
+
+**Limit:** a phone number split over several answers is not found; the reviewer sees all texts (M16-08).

@@ -135,6 +135,8 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["POST /staff/art-corner/publish"] = Callers.Admin,
         ["GET /staff/islands"] = Callers.Admin,
         ["PUT /staff/islands/{id:guid}/scene"] = Callers.Admin,
+        ["PUT /staff/islands/{id:guid}/levels/order"] = Callers.Admin,
+        ["POST /staff/levels"] = Callers.Admin,
         ["PUT /staff/lessons/{id:guid}/scene"] = Callers.Admin,
         ["GET /staff/scenes"] = Callers.Admin,
         ["POST /staff/scenes"] = Callers.Admin,

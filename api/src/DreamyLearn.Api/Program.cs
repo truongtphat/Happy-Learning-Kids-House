@@ -119,6 +119,8 @@ builder.Services.AddScoped<ScenePublisher>();
 builder.Services.AddScoped<AiAccessCheck>();
 builder.Services.AddScoped<LessonPublicationService>();
 builder.Services.AddScoped<LessonDraftService>();
+builder.Services.AddScoped<LessonReadiness>();
+builder.Services.AddScoped<LevelService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
 builder.Services.AddSingleton<PasswordHasher<ChildProfile>>();
 builder.Services.AddSingleton<PasswordHasher<StaffUser>>();

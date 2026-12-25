@@ -1,6 +1,7 @@
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
+using DreamyLearn.Api.Features.Lessons.Checks;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
@@ -28,7 +29,8 @@ public sealed record StaffLevelResponse(
     string IslandSlug,
     LocalizedTextResponse IslandName,
     LocalizedTextResponse Title,
-    string? ContentLanguage);
+    string? ContentLanguage,
+    Guid IslandId);
 
 public sealed record LessonDetailResponse(
     Guid Id,
@@ -47,6 +49,9 @@ public sealed record LessonVersionSummaryResponse(
     string? ReviewNote,
     DateTimeOffset? PublishedAt);
 
+/// <param name="ContentHash">Sent back when publishing, so that only what was shown is published.</param>
+/// <param name="MadeWith">The AI tool that worked on it, if any.</param>
+/// <param name="ReviewNotes">During review: what a person should look at.</param>
 public sealed record LessonVersionResponse(
     int Version,
     string Status,
@@ -54,7 +59,10 @@ public sealed record LessonVersionResponse(
     Guid? ReviewerId,
     string? ReviewNote,
     DateTimeOffset? PublishedAt,
-    JsonElement Content);
+    JsonElement Content,
+    string ContentHash,
+    string? MadeWith,
+    IReadOnlyList<LessonProblem> ReviewNotes);
 
 public static class LessonResponseMapper
 {
@@ -68,12 +76,19 @@ public static class LessonResponseMapper
         version.ReviewNote,
         version.PublishedAt);
 
-    public static LessonVersionResponse ToVersionResponse(LessonVersion version) => new(
+    public static LessonVersionResponse ToVersionResponse(LessonVersion version)
+    {
+        var content = JsonSerializer.Deserialize<JsonElement>(version.ContentJson, _jsonOptions);
+        return new(
         version.Version,
         LessonVersionStatusNames.ToWireName(version.Status),
         version.AuthorId,
         version.ReviewerId,
         version.ReviewNote,
         version.PublishedAt,
-        JsonSerializer.Deserialize<JsonElement>(version.ContentJson, _jsonOptions));
+        content,
+        LessonJson.Hash(version.ContentJson),
+        version.MadeWith,
+        version.Status == LessonVersionStatus.InReview ? LessonContentRules.CheckForReview(content).Notes : []);
+    }
 }

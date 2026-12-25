@@ -90,7 +90,7 @@ Apps never import each other. Packages never import an app.
 | `Health` | `/health` |
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
 | `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty, and adds a scene only when its short name is new |
-| `Lessons` | New lessons, versions, status changes, the list of levels |
+| `Lessons` | New lessons, versions, status changes, levels. `Checks/` judges the content without the database, `LessonReadiness.cs` adds goals and files; every way to review or publish asks it |
 | `Media` | Upload and storage |
 | `Metrics` | Anonymous totals |
 | `Packs` | Builds packs and the catalog |

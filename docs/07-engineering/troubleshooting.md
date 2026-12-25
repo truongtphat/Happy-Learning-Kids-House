@@ -2,7 +2,7 @@
 category: engineering
 title: "Troubleshooting"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/infrastructure.md
   - 04-architecture/system-flows.md
@@ -27,7 +27,13 @@ Something does not work: look here first. Codes are what the API returns in `err
 | `pack_too_large` | More than 800 KB | Smaller pictures |
 | `not_draft`, `version_conflict` | Someone changed the version | Load it again |
 | `lesson_place_mismatch` | `lessonId`, `island`, `level` or `contentLanguage` in the content differ from the level of the lesson | Put the old values back; [the level decides](../03-content/bilingual-model.md#who-decides-the-language) |
-| `invalid_title` | A title is missing, longer than 80 characters, has a line break or `<` | Correct the title |
+| `invalid_title` | A title is missing, longer than 80 characters, has a line break, `<`, a link or an unusual character | Correct the title |
+| `invalid_content` | Double or unknown fields, odd numbers, hidden characters, or too large | `problems` in the answer names each place |
+| `lesson_not_ready` | The lesson breaks a rule for review | `problems` in the answer names each place and rule (`LessonProblem.cs` has all) |
+| `changed_since`, `content_hash_needed` | Publishing must name the content that was shown (`contentHash`), and it has changed | Load it again, look, publish |
+| `admin_needed` | An AI tool or a contributor worked on this lesson | An admin publishes it |
+| `slug_taken`, `invalid_slug` | The chosen name exists, also in the archive, or is not possible | Another name: lowercase letters, digits, hyphens |
+| `level_has_lessons` | Published lessons carry the number of their level | Only empty levels change places |
 | `reviewer_is_author` | Nobody publishes their own work, except an admin | Ask another reviewer |
 
 ## Symptoms

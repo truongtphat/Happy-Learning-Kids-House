@@ -839,6 +839,11 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("lesson_id");
 
+                    b.Property<string>("MadeWith")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("made_with");
+
                     b.Property<string>("PackHash")
                         .HasColumnType("text")
                         .HasColumnName("pack_hash");

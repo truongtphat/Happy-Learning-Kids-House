@@ -423,6 +423,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.HasKey(version => version.Id);
             entity.HasIndex(version => new { version.LessonId, version.Version }).IsUnique();
             entity.Property(version => version.ContentJson).HasColumnType("jsonb");
+            entity.Property(version => version.MadeWith).HasMaxLength(LessonVersion.MaxToolNameLength);
             entity.Property(version => version.Status).HasConversion<string>();
             entity.Property(version => version.RowVersion).HasColumnName("xmin").IsRowVersion();
             entity.HasOne<StaffUser>()

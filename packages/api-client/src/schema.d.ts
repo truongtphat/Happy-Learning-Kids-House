@@ -45,6 +45,22 @@ export interface paths {
         };
         get: operations["ListStaffLevels"];
         put?: never;
+        post: operations["CreateStaffLevel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/staff/islands/{id}/levels/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["OrderStaffLevels"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1482,6 +1498,14 @@ export interface components {
             /** Format: uuid */
             levelId: string;
             title: null | components["schemas"]["LocalizedTextInput"];
+            slug?: null | string;
+            content?: unknown;
+        };
+        CreateLevelRequest: {
+            /** Format: uuid */
+            islandId: string;
+            title: null | components["schemas"]["LocalizedTextInput"];
+            contentLanguage?: null | string;
         };
         DeclineRequest: {
             note: null | string;
@@ -1699,6 +1723,11 @@ export interface components {
             lessons: components["schemas"]["LessonListItemResponse"][];
             hasMore: boolean;
         };
+        LessonProblem: {
+            code: string;
+            path: string;
+            text: string;
+        };
         LessonProgressDto: {
             lessonId: string;
             /** Format: int32 */
@@ -1728,6 +1757,7 @@ export interface components {
         LessonTransitionRequest: {
             to: null | string;
             note: null | string;
+            contentHash?: null | string;
         };
         LessonVersionContentRequest: {
             content: components["schemas"]["JsonElement"];
@@ -1744,6 +1774,9 @@ export interface components {
             /** Format: date-time */
             publishedAt: null | string;
             content: components["schemas"]["JsonElement"];
+            contentHash: string;
+            madeWith: null | string;
+            reviewNotes: components["schemas"]["LessonProblem"][];
         };
         LessonVersionSummaryResponse: {
             /** Format: int32 */
@@ -1756,6 +1789,9 @@ export interface components {
             reviewNote: null | string;
             /** Format: date-time */
             publishedAt: null | string;
+        };
+        LevelOrderRequest: {
+            levelIds: null | string[];
         };
         LinkCodeResponse: {
             code: string;
@@ -2126,6 +2162,8 @@ export interface components {
             islandName: components["schemas"]["LocalizedTextResponse"];
             title: components["schemas"]["LocalizedTextResponse"];
             contentLanguage: null | string;
+            /** Format: uuid */
+            islandId: string;
         };
         StaffLoginRequest: {
             email: null | string;
@@ -2328,6 +2366,144 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateStaffLevel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLevelRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffLevelResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    OrderStaffLevels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LevelOrderRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

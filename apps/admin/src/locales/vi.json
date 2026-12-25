@@ -81,17 +81,38 @@
       "reviewerIsAuthor": "Người duyệt không thể xuất bản phiên bản do chính mình viết.",
       "notDraft": "Chỉ có thể sửa bản nháp.",
       "noteRequired": "Hãy thêm ghi chú cho tác giả.",
-      "invalidContent": "Nội dung phải là một đối tượng JSON.",
+      "invalidContent": "Không thể lưu nội dung như thế này.",
       "notFound": "Không tìm thấy bài học hoặc phiên bản này.",
       "notVersionAuthor": "Chỉ tác giả hoặc quản trị viên mới sửa được bản nháp này.",
       "versionConflict": "Có người vừa sửa bài học này cùng lúc. Hãy tải lại và thử lần nữa.",
       "placeMismatch": "Bài học không còn khớp với cấp độ. Không thể đổi vị trí và ngôn ngữ của bài học.",
-      "invalidTitle": "Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có \"<\"."
+      "invalidTitle": "Hãy viết tiêu đề bằng cả hai ngôn ngữ: một dòng, tối đa 80 ký tự, không có \"<\".",
+      "notReady": "Bài học chưa sẵn sàng.",
+      "changedSince": "Nội dung đã thay đổi từ khi bạn mở. Bạn đang xem bản mới nhất; hãy xem lại.",
+      "adminNeeded": "Công cụ AI đã tham gia soạn bài học này nên chỉ quản trị viên mới được xuất bản."
     },
     "search": "Tìm bài học",
     "noMatch": "Không có bài nào khớp. Hãy thử từ khác hoặc trạng thái khác.",
     "teaches": "Dạy",
-    "onlyFirst": "Danh sách chỉ hiện {{count}} bài học đầu tiên."
+    "onlyFirst": "Danh sách chỉ hiện {{count}} bài học đầu tiên.",
+    "problems": {
+      "unreadable_json": "JSON có trường bị lặp hoặc lồng quá sâu.",
+      "odd_number": "Hãy dùng số nguyên đơn giản.",
+      "unknown_field": "Có một trường không thuộc về đây.",
+      "hidden_character": "Có ký tự ẩn hoặc lạ. Hãy gõ lại đoạn chữ này.",
+      "foreign_letter": "Chỉ dùng được chữ cái và chữ số tiếng Anh và tiếng Việt.",
+      "missing_text": "Thiếu đoạn chữ ở một ngôn ngữ.",
+      "markup": "Không dùng được mã như HTML.",
+      "link": "Không được có địa chỉ trang web.",
+      "contact": "Không được có email hay số điện thoại.",
+      "wrong_sum": "Đáp án được đánh dấu đúng không khớp với phép tính.",
+      "bad_file_name": "Tên tệp hình ảnh hoặc âm thanh không hợp lệ.",
+      "missing_media": "Hình ảnh hoặc âm thanh chưa được tải lên.",
+      "unknown_goal": "Hãy thêm ít nhất một mục tiêu học tập đã có.",
+      "maybe_link": "Đây có thể là địa chỉ trang web hoặc ứng dụng khác.",
+      "maybe_phone": "Đây có thể là số điện thoại.",
+      "check_sum": "Hãy kiểm tra lại phép tính."
+    }
   },
   "newLesson": {
     "title": "Bài học mới",
@@ -257,7 +278,8 @@
       "publishTitle": "Xuất bản bài học này?",
       "publishText": "Các bé sẽ nhận bài khi thiết bị có mạng lần tới.",
       "noteTitle": "Tác giả cần sửa gì?",
-      "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định."
+      "intro": "Bạn đang duyệt. Hãy chơi thử ở bên phải rồi quyết định.",
+      "pleaseCheck": "Hãy xem kỹ những chỗ này:"
     },
     "groups": {
       "heading": "Nhóm và mục",

@@ -5,5 +5,8 @@ public static class SupportedLanguages
 {
     public static IReadOnlyList<string> All { get; } = ["en", "vi"];
 
+    /// <summary>The one that a text always has.</summary>
+    public static string Default => All[0];
+
     public static bool Contains(string? code) => code is not null && All.Contains(code, StringComparer.Ordinal);
 }

@@ -4,6 +4,7 @@ using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Tests.Lessons;
 using DreamyLearn.Api.Tests.Packs;
 using DreamyLearn.Api.Tests.Security;
 using DreamyLearn.Api.Tests.StaffAuth;
@@ -47,7 +48,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         var content = (await ReadVersionAsync(client, first.Id)).Content;
         Assert.Equal(first.Slug, content.GetProperty("lessonId").GetString());
         Assert.Equal(level.IslandSlug, content.GetProperty("island").GetString());
-        Assert.Equal(1, content.GetProperty("level").GetInt32());
+        Assert.Equal(level.Number, content.GetProperty("level").GetInt32());
         Assert.Equal(language, content.TryGetProperty("contentLanguage", out var taught) ? taught.GetString() : null);
     }
 
@@ -116,7 +117,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         using var author = await AuthorAsync();
         var lesson = await CreateAsync(author, level.Id, "Stays here");
 
-        using var moved = await SaveAsync(author, lesson.Id, new { lessonId = lesson.Slug, island = level.IslandSlug, level = 1, contentLanguage = "en" });
+        using var moved = await SaveAsync(author, lesson.Id, new { lessonId = lesson.Slug, island = level.IslandSlug, level = level.Number, contentLanguage = "en" });
 
         Assert.Equal(HttpStatusCode.BadRequest, moved.StatusCode);
         Assert.Equal(["lesson_place_mismatch"], await ApiTestClient.ErrorCodesAsync(moved));
@@ -131,8 +132,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         using var reviewer = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Reviewer));
         var toSend = await CreateAsync(author, level.Id, "To send");
         var toPublish = await CreateAsync(author, level.Id, "To publish");
-        using var sent = await MoveAsync(author, toPublish.Id, "in_review");
-        Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+        await SendAsync(author, toPublish.Id);
         await ApiTestClient.QueryDatabaseAsync(factory, db => db.Levels
             .Where(candidate => candidate.Id == level.Id)
             .ExecuteUpdateAsync(setters => setters.SetProperty(candidate => candidate.ContentLanguage, (string?)null), Token));
@@ -155,10 +155,9 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         var lesson = await CreateAsync(author, level.Id, $"New {Guid.NewGuid():N}");
         Assert.DoesNotContain(lesson.Slug, await reviewer.GetStringAsync("/catalog", Token), StringComparison.Ordinal);
 
-        using var sent = await MoveAsync(author, lesson.Id, "in_review");
+        await SendAsync(author, lesson.Id);
         using var published = await MoveAsync(reviewer, lesson.Id, "published");
 
-        Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
         Assert.Equal(HttpStatusCode.OK, published.StatusCode);
         Assert.Contains(lesson.Slug, await reviewer.GetStringAsync("/catalog", Token), StringComparison.Ordinal);
         var pack = await File.ReadAllTextAsync(Path.Combine(root.Path, "packs", lesson.Slug, "v1", "lesson.json"), Token);
@@ -200,25 +199,10 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         Assert.False(lessons.HasMore);
     }
 
-    private async Task<(Guid Id, string IslandSlug)> SeedLevelAsync(string? contentLanguage)
+    private async Task<(Guid Id, string IslandSlug, int Number)> SeedLevelAsync(string? contentLanguage)
     {
-        var island = new Island
-        {
-            Id = Guid.NewGuid(),
-            Slug = $"create-{Guid.NewGuid():N}",
-            Sort = 50,
-            Color = "#8FBFA8",
-            NameJson = "{\"en\":\"Island\",\"vi\":\"Đảo\"}",
-            Status = IslandStatus.Live,
-        };
-        var level = new Level { Id = Guid.NewGuid(), IslandId = island.Id, Sort = 0, TitleJson = "{\"en\":\"Level\",\"vi\":\"Cấp\"}", ContentLanguage = contentLanguage };
-        await ApiTestClient.QueryDatabaseAsync(factory, db =>
-        {
-            db.Add(island);
-            db.Add(level);
-            return db.SaveChangesAsync(Token);
-        });
-        return (level.Id, island.Slug);
+        var level = await ApiTestClient.QueryDatabaseAsync(factory, db => LessonTestData.AddLevelAsync(db, contentLanguage));
+        return (level.Id, LessonTestData.IslandSlug, level.Sort + 1);
     }
 
     private async Task<HttpClient> AuthorAsync(WebApplicationFactory<Program>? app = null) =>
@@ -247,7 +231,15 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         client.PutAsJsonAsync($"{LessonsPath}/{lessonId}/versions/1", new { content }, Token);
 
     private static Task<HttpResponseMessage> MoveAsync(HttpClient client, Guid lessonId, string to) =>
-        client.PostAsJsonAsync($"{LessonsPath}/{lessonId}/versions/1/transition", new { to, note = (string?)null }, Token);
+        LessonTestClient.MoveAsync(client, lessonId, to);
+
+    private async Task SendAsync(HttpClient client, Guid lessonId)
+    {
+        using var saved = await LessonTestClient.SaveAsync(client, lessonId, await LessonTestClient.ReadyContentAsync(factory, lessonId));
+        Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
+        using var sent = await MoveAsync(client, lessonId, "in_review");
+        Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+    }
 
     private static async Task<LessonVersionResponse> ReadVersionAsync(HttpClient client, Guid lessonId) =>
         (await client.GetFromJsonAsync<LessonVersionResponse>($"{LessonsPath}/{lessonId}/versions/1", Token))!;

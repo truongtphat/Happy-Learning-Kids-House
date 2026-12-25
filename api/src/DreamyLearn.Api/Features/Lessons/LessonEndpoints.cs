@@ -7,6 +7,7 @@ using DreamyLearn.Api.Features.Catalog;
 using DreamyLearn.Api.Features.Curriculum;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Languages;
+using DreamyLearn.Api.Features.Lessons.Checks;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.StaffAuth;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -24,6 +25,11 @@ public static class LessonEndpoints
     private const string NotVersionAuthorCode = "not_version_author";
     private const string VersionConflictCode = "version_conflict";
     private const string PlaceMismatchCode = "lesson_place_mismatch";
+    private const string SlugTakenCode = "slug_taken";
+    private const string NotReadyCode = "lesson_not_ready";
+    private const string AdminNeededCode = "admin_needed";
+    private const string HashNeededCode = "content_hash_needed";
+    private const string ChangedSinceCode = "changed_since";
 
     public static IEndpointRouteBuilder MapLessonEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -153,16 +159,17 @@ public static class LessonEndpoints
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
     {
-        var errors = LessonRequestValidator.ValidateTitle(request.Title);
+        var errors = LessonRequestValidator.ValidateNewLesson(request);
         if (errors.Count > 0)
         {
             return InvalidRequest(errors);
         }
 
         var title = new LocalizedTextResponse(request.Title!.En!.Trim(), request.Title.Vi!.Trim());
-        var (created, problem) = await drafts.CreateLessonAsync(request.LevelId, title, user.GetStaffId(), cancellationToken);
-        return created is null
-            ? DraftNotPossible(problem)
+        var result = await drafts.CreateLessonAsync(
+            new NewLesson(request.LevelId, title, request.Slug, request.Content), WriterOf(user), cancellationToken);
+        return result.Version is not { } created
+            ? DraftNotPossible(result)
             : TypedResults.Created(
                 $"/staff/lessons/{created.LessonId}",
                 await ReadDetailAsync(db, created.LessonId, cancellationToken));
@@ -218,9 +225,9 @@ public static class LessonEndpoints
         LessonDraftService drafts,
         CancellationToken cancellationToken)
     {
-        var (created, problem) = await drafts.StartVersionAsync(lessonId, user.GetStaffId(), cancellationToken);
-        return created is null
-            ? DraftNotPossible(problem)
+        var result = await drafts.StartVersionAsync(lessonId, WriterOf(user), cancellationToken);
+        return result.Version is not { } created
+            ? DraftNotPossible(result)
             : TypedResults.Created(
                 $"/staff/lessons/{lessonId}/versions/{created.Version}",
                 LessonResponseMapper.ToVersionResponse(created));
@@ -240,10 +247,9 @@ public static class LessonEndpoints
             return InvalidRequest(errors);
         }
 
-        var (saved, problem) = await drafts.SaveAsync(
-            lessonId, version, request.Content, user.GetStaffId(), user.GetStaffRole(), cancellationToken);
-        return saved is null
-            ? DraftNotPossible(problem)
+        var result = await drafts.SaveAsync(lessonId, version, request.Content, WriterOf(user), cancellationToken);
+        return result.Version is not { } saved
+            ? DraftNotPossible(result)
             : TypedResults.Ok(LessonResponseMapper.ToVersionResponse(saved));
     }
 
@@ -253,6 +259,7 @@ public static class LessonEndpoints
         LessonTransitionRequest request,
         LessonPublicationService publication,
         LessonDraftService drafts,
+        LessonReadiness readiness,
         ClaimsPrincipal user,
         DreamyLearnDbContext db,
         CancellationToken cancellationToken)
@@ -268,6 +275,12 @@ public static class LessonEndpoints
             return InvalidRequest([LessonRequestValidator.InvalidStatus]);
         }
 
+        if (target == LessonVersionStatus.InReview)
+        {
+            var sent = await drafts.SendToReviewAsync(lessonId, version, request.Note, WriterOf(user), cancellationToken);
+            return sent.Version is null ? DraftNotPossible(sent) : TypedResults.Ok(LessonResponseMapper.ToSummary(sent.Version));
+        }
+
         var stored = await FindVersionAsync(db, lessonId, version, cancellationToken);
         if (stored is null)
         {
@@ -275,7 +288,13 @@ public static class LessonEndpoints
         }
 
         var staffId = user.GetStaffId();
-        var decision = LessonTransitions.Allowed(stored.Status, target, user.GetStaffRole(), stored.AuthorId == staffId);
+        var needsAdmin = target == LessonVersionStatus.Published && await NeedsAdminAsync(db, stored, cancellationToken);
+        var decision = LessonTransitions.Allowed(stored.Status, target, user.GetStaffRole(), stored.AuthorId == staffId, needsAdmin);
+        if (decision == LessonTransitionDecision.AdminNeeded)
+        {
+            return Problem(StatusCodes.Status409Conflict, "Only an admin publishes work of an AI tool.", [AdminNeededCode]);
+        }
+
         if (decision == LessonTransitionDecision.ReviewerIsAuthor)
         {
             return Problem(StatusCodes.Status409Conflict, "A reviewer cannot publish a version they authored.", [ReviewerIsAuthorCode]);
@@ -286,10 +305,10 @@ public static class LessonEndpoints
             return Problem(StatusCodes.Status409Conflict, "This status change is not allowed.", [InvalidTransitionCode]);
         }
 
-        if (target is LessonVersionStatus.InReview or LessonVersionStatus.Published
-            && !await drafts.FitsItsLevelAsync(lessonId, JsonElement.Parse(stored.ContentJson), cancellationToken))
+        if (target == LessonVersionStatus.Published
+            && await FindPublishingProblemAsync(stored, request.ContentHash, drafts, readiness, cancellationToken) is { } problem)
         {
-            return DraftNotPossible(DraftProblem.PlaceMismatch);
+            return problem;
         }
 
         stored.Status = target;
@@ -331,11 +350,53 @@ public static class LessonEndpoints
         return TypedResults.Ok(LessonResponseMapper.ToSummary(stored));
     }
 
+    // The row's mark (xmin) makes the save fail when the content changes after this check.
+    private static async Task<ProblemHttpResult?> FindPublishingProblemAsync(
+        LessonVersion stored,
+        string? shownHash,
+        LessonDraftService drafts,
+        LessonReadiness readiness,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrEmpty(shownHash))
+        {
+            return InvalidRequest([HashNeededCode]);
+        }
+
+        if (shownHash != LessonJson.Hash(stored.ContentJson))
+        {
+            return Problem(StatusCodes.Status409Conflict, "The content changed since it was shown.", [ChangedSinceCode]);
+        }
+
+        if (!await drafts.FitsItsLevelAsync(stored.LessonId, JsonElement.Parse(stored.ContentJson), cancellationToken))
+        {
+            return DraftNotPossible(DraftProblem.PlaceMismatch);
+        }
+
+        var problems = await readiness.FindProblemsAsync(stored, cancellationToken);
+        return problems.Count == 0 ? null : DraftNotPossible(new DraftResult(null, DraftProblem.NotReady, problems));
+    }
+
+    // Looks at every version up to this one, so a copy does not lose the mark of its source.
+    private static Task<bool> NeedsAdminAsync(DreamyLearnDbContext db, LessonVersion version, CancellationToken cancellationToken) => (
+        from candidate in db.LessonVersions
+        join author in db.StaffUsers on candidate.AuthorId equals author.Id into authors
+        from author in authors.DefaultIfEmpty()
+        where candidate.LessonId == version.LessonId && candidate.Version <= version.Version
+            && (candidate.MadeWith != null || author.Role == StaffRole.Contributor || author.Role == StaffRole.Guest)
+        select candidate.Id).AnyAsync(cancellationToken);
+
+    private static DraftWriter WriterOf(ClaimsPrincipal user) => new(user.GetStaffId(), user.GetStaffRole());
+
     private static ProblemHttpResult VersionConflict() =>
         Problem(StatusCodes.Status409Conflict, "This version was changed a moment ago.", [VersionConflictCode]);
 
-    private static ProblemHttpResult DraftNotPossible(DraftProblem? problem) => problem switch
+    private static ProblemHttpResult DraftNotPossible(DraftResult result) => result.Problem switch
     {
+        DraftProblem.SlugTaken => Problem(StatusCodes.Status409Conflict, "This name is already in use.", [SlugTakenCode]),
+        DraftProblem.NotAllowed => Problem(StatusCodes.Status409Conflict, "This status change is not allowed.", [InvalidTransitionCode]),
+        DraftProblem.UnreadableContent => ContentProblem("The content cannot be saved like this.", LessonRequestValidator.InvalidContent, result.Details!),
+        DraftProblem.NotReady => ContentProblem("The lesson is not ready yet.", NotReadyCode, result.Details!),
         DraftProblem.LessonNotFound => LessonNotFound(),
         DraftProblem.VersionNotFound => VersionNotFound(),
         DraftProblem.NotVersionAuthor => Problem(StatusCodes.Status403Forbidden, "Only the author or an admin can edit this version.", [NotVersionAuthorCode]),
@@ -344,8 +405,14 @@ public static class LessonEndpoints
         DraftProblem.VersionExists => Problem(StatusCodes.Status409Conflict, "Version already exists.", [VersionConflictCode]),
         DraftProblem.LevelNotFound => Problem(StatusCodes.Status404NotFound, "Level not found.", [NotFoundCode]),
         DraftProblem.PlaceMismatch => Problem(StatusCodes.Status400BadRequest, "The lesson does not match its level.", [PlaceMismatchCode]),
-        _ => throw new ArgumentOutOfRangeException(nameof(problem), problem, null),
+        _ => throw new ArgumentOutOfRangeException(nameof(result), result.Problem, null),
     };
+
+    private static ProblemHttpResult ContentProblem(string title, string code, IReadOnlyList<LessonProblem> problems) =>
+        TypedResults.Problem(
+            title: title,
+            statusCode: StatusCodes.Status400BadRequest,
+            extensions: new Dictionary<string, object?> { ["errors"] = new[] { code }, ["problems"] = problems });
 
     private static Task<LessonVersion?> FindVersionAsync(
         DreamyLearnDbContext db,

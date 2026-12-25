@@ -104,7 +104,7 @@ level             (id, island_id, sort, title jsonb, content_language: en|vi|nul
 lesson            (id, level_id, slug [unique in the whole app], sort, title jsonb {en,vi}, current_published_version?, scene_id?)  -- title feeds the public catalog; scene_id empty: the scene of the island
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
-                   author_id, reviewer_id?, review_note?, pack_url?, pack_hash?, published_at?)
+                   author_id, reviewer_id?, review_note?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
 media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
 art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
