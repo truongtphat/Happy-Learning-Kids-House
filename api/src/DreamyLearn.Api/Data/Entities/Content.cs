@@ -72,6 +72,11 @@ public sealed class MediaAsset
     public Guid? VoiceId { get; set; }
     public required long Bytes { get; set; }
     public int? DurationMs { get; set; }
+
+    // Set while an upload by an AI tool waits: only its maker may use it. Empty: it is in the library.
+    public Guid? OwnerId { get; set; }
+    public DateTimeOffset? UploadedAt { get; set; }
+    public string? MadeWith { get; set; }
 }
 
 public sealed class Voice

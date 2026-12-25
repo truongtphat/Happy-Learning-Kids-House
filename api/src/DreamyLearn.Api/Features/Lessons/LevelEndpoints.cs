@@ -79,10 +79,10 @@ public static class LevelEndpoints
 
     private static ProblemHttpResult NotPossible(LevelProblem? problem) => problem switch
     {
-        LevelProblem.IslandNotFound => Problem(StatusCodes.Status404NotFound, "Island not found.", ["not_found"]),
-        LevelProblem.TooManyLevels => Problem(StatusCodes.Status409Conflict, "The island is full.", ["too_many_levels"]),
-        LevelProblem.OrderMismatch => Problem(StatusCodes.Status409Conflict, "The list is not the levels of this island.", ["level_order_mismatch"]),
-        LevelProblem.LevelHasLessons => Problem(StatusCodes.Status409Conflict, "A level with lessons keeps its place.", ["level_has_lessons"]),
+        LevelProblem.IslandNotFound => Problem(StatusCodes.Status404NotFound, "Island not found.", [LevelProblemCodes.Of(LevelProblem.IslandNotFound)]),
+        LevelProblem.TooManyLevels => Problem(StatusCodes.Status409Conflict, "The island is full.", [LevelProblemCodes.Of(LevelProblem.TooManyLevels)]),
+        LevelProblem.OrderMismatch => Problem(StatusCodes.Status409Conflict, "The list is not the levels of this island.", [LevelProblemCodes.Of(LevelProblem.OrderMismatch)]),
+        LevelProblem.LevelHasLessons => Problem(StatusCodes.Status409Conflict, "A level with lessons keeps its place.", [LevelProblemCodes.Of(LevelProblem.LevelHasLessons)]),
         _ => throw new ArgumentOutOfRangeException(nameof(problem), problem, null),
     };
 

@@ -63,13 +63,7 @@ public sealed class LessonReviewSafetyTests(PostgresApiFactory factory)
         using var author = await ClientAsync(app, StaffRole.Author);
         using var reviewer = await ClientAsync(app, StaffRole.Reviewer);
         using var admin = await ClientAsync(app, StaffRole.Admin);
-        var firstAuthor = await StaffTestAccounts.SeedAsync(factory, StaffRole.Author);
-        if (firstAuthorRole == StaffRole.Contributor)
-        {
-            await ApiTestClient.QueryDatabaseAsync(factory, db => db.StaffUsers.Where(staff => staff.Id == firstAuthor.Id).ExecuteUpdateAsync(
-                setters => setters.SetProperty(staff => staff.Role, firstAuthorRole).SetProperty(staff => staff.AccessState, AccessState.Approved), Token));
-        }
-
+        var firstAuthor = await StaffTestAccounts.SeedAsync(factory, firstAuthorRole, AccessState.Approved);
         var lessonId = await LessonTestData.SeedLessonAsync(factory);
         var content = await LessonTestClient.ReadyContentAsync(factory, lessonId);
         await WithDraftsAsync(async drafts =>

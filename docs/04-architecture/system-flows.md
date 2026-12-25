@@ -284,6 +284,22 @@ sequenceDiagram
 
 Requests without an answer go after 30 days and declined ones after 90, with the account; the security log after 180 (`AiAccessCleanup`, once a day).
 
+### A proposal becomes a draft
+```mermaid
+flowchart TB
+  tool["AI tool makes a scene, picture,<br/>crayons, level or idea"] --> check{"Rules of the Studio,<br/>own or library pictures?"}
+  check -->|"no"| back["Answer lists every problem"]
+  check -->|"yes"| open["Open proposal,<br/>nothing else changes"]
+  open --> look["Admin looks and decides"]
+  look -->|"declines, with a note"| note["The tool can read the note"]
+  look -->|"accepts what was shown"| same{"Still the same content?"}
+  same -->|"no"| look
+  same -->|"yes"| newer{"Something newer<br/>than its maker saw?"}
+  newer -->|"yes: asks once"| look
+  newer -->|"no, or confirmed"| draft["Draft or hidden thing,<br/>its pictures join the library"]
+```
+Nothing is published here. The row is locked while deciding, so accepting twice makes one thing (`ProposalService.cs`).
+
 ### An AI tool connects
 With the person's Studio account, in the browser (`Features/AiSignIn`). The package OpenIddict does the protocol (OAuth with PKCE); who may connect is our part.
 

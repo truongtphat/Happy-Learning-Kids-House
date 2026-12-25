@@ -105,7 +105,8 @@ lesson            (id, level_id, slug [unique in the whole app], sort, title jso
 lesson_version    (id, lesson_id, version, content jsonb,
                    status: draft|in_review|published|archived,
                    author_id, reviewer_id?, review_note?, made_with? [name of the AI tool, later versions inherit it], pack_url?, pack_hash?, published_at?)
-media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?)
+media_asset       (id, r2_key, name?, kind: image|audio, locale?, voice_id?, bytes, duration_ms?, owner_id?, uploaded_at?, made_with?)   -- owner_id: an upload by an AI tool that only its maker may use; empty: it is in the library
+content_proposal  (id, kind: scene|coloring-picture|crayons|level|idea, title, content_json jsonb, based_on?, status: open|accepted|declined|withdrawn, note?, staff_id, made_with, created_at, updated_at, decided_at?, made_id?)   -- everything an AI tool makes except lessons. based_on: what its maker saw (version, time or order), to notice something newer; made_id: the draft it became
 coloring_page     (id, name jsonb {en,vi}, theme, media_id, shown, sort, updated_at)   -- pictures of the Art corner; at most 60
 art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, published_json?)   -- one row: crayons always change together; published_json is what children have now
 scene             (id, slug [unique], name jsonb {en,vi}, archived, current_published_version?, draft jsonb, draft_updated_at, created_at)   -- one draft per scene; at most 200
@@ -146,6 +147,7 @@ metric_counter    (day, name, bucket, device: phone|tablet|desktop, count)
 | `metric_counter` | After 400 days |
 | `progress_event` | Never, not decided ([question 10](../01-product/open-questions.md)) |
 | `lesson_version` | Never: progress refers to its number |
+| `media_asset` | Uploads by AI tools that nothing uses, after 30 days, with their file. The library never |
 
 ## Sync contract
 - `POST /sync` stores a batch of `progress_event`s for one child, merges them into `lesson_progress`, and returns that child's `lesson_progress` and `child_reward` rows changed since a `since` cursor.

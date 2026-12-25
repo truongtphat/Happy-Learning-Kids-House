@@ -408,7 +408,7 @@ public static class LessonEndpoints
         _ => throw new ArgumentOutOfRangeException(nameof(result), result.Problem, null),
     };
 
-    private static ProblemHttpResult ContentProblem(string title, string code, IReadOnlyList<LessonProblem> problems) =>
+    private static ProblemHttpResult ContentProblem(string title, string code, IReadOnlyList<ContentProblem> problems) =>
         TypedResults.Problem(
             title: title,
             statusCode: StatusCodes.Status400BadRequest,

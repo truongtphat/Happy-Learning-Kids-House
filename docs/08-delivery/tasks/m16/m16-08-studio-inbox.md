@@ -2,7 +2,7 @@
 category: delivery
 title: "M16-08 Studio: inbox"
 status: todo
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -28,6 +28,7 @@ You see everything that waits for you in one place and decide quickly.
 - The inbox has lessons in review and open proposals, oldest first, with filters by kind and person.
 - **Look before deciding:** scenes in the real frame of M15-08 without handles; coloring pictures on the real desk of M14-11; crayons as crayons; levels as before and after; ideas as text.
 - **"All texts"** lists every text in both languages, also picture descriptions, feedback and spoken text, with the correct answer of each question. Publishing and accepting send the hash of what was shown.
+- Pictures that wait for acceptance are not in the library list: a proposal names them with their ids; the preview of a lesson needs the same (`preview-pictures.ts`).
 - No "accept all".
 - "Accept as draft" opens the right editor. The button never says "publish".
 - Decline needs a reason, because the AI reads it and does better.

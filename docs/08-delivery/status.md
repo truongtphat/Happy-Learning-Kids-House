@@ -61,7 +61,8 @@ related:
 
 ## Recent handoff notes
 - 2026-12-25 (M16-14, M16-07): AI tools can sign in, and the Studio has the pages for it: asking, approving, guests, connecting, security log. Tried with the real Claude Code and Codex 0.180.0. Not pushed yet. `/mcp` has no tools before M16-04, and guest keys have no address to work at before it. An existing database needs the migrations `AddAiSignIn` and `AddMadeWith`.
-- 2026-12-25 (M16-02): the server checks every lesson before review and publishing, and publishes only what was on the screen. Next: M16-03.
+- 2026-12-25 (M16-02): the server checks every lesson before review and publishing, and publishes only what was on the screen.
+- 2026-12-25 (M16-03): the inbox for AI-made scenes, pictures, crayons, levels and ideas exists in the API (migration `AddProposals`). Next: M16-04 and M16-08.
 - 2026-12-25 (M16-01, M16-16): accounts, requests, check word, guests, password links, and the second step for staff are built on `milestone/m16`, not pushed yet. An existing database needs the migrations `AddAiAccess`, `AddSessionRound` and `AddSecondStep`. AI access and requests are off until an admin turns them on. Next: M16-14 (AI sign-in), which starts with a trial and stops the plan if it fails.
 - 2026-12-25 (M15 closed): the scene maker is complete, from an empty scene to the child's lesson, also offline. All suites and the security review pass. The user approved all remaining milestones: pull request, green checks, merge, next. Next: M16, starting with M16-01.
 - 2026-12-25 (M15-05, gate M15-TA): an island or a lesson can be given a scene, children get it with the next catalog, and the import brings in the two shipped scenes. The gate passes. An existing database needs the migration `AddSceneUse` and one more import. Next: M15-04, M15-06 and M15-07, then M15-10 and M15-08; after M15-08 the user tries the editor. Still not pushed.

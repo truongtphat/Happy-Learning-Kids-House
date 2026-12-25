@@ -1,5 +1,6 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.Summary;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ public sealed class LessonPublicationService(DreamyLearnDbContext db, PackBuilde
         var pack = await builder.BuildAsync(lesson, version, cancellationToken);
         version.PackUrl = pack.PackUrl;
         version.PackHash = pack.PackHash;
+        await WaitingUploads.MoveToLibraryAsync(db, pack.MediaKeys, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
         await catalog.PublishAsync(cancellationToken);
 

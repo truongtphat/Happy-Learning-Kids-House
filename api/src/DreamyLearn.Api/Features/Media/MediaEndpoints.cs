@@ -147,7 +147,7 @@ public static class MediaEndpoints
             return InvalidRequest(errors);
         }
 
-        var assets = db.MediaAssets.AsNoTracking();
+        var assets = db.MediaAssets.AsNoTracking().InLibrary();
         if (MediaRequestValidator.TryParseKind(query.Kind, out var kind))
         {
             assets = assets.Where(asset => asset.Kind == kind);

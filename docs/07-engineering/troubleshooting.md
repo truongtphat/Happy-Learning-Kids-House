@@ -33,6 +33,8 @@ Something does not work: look here first. Codes are what the API returns in `err
 | `changed_since`, `content_hash_needed` | Publishing must name the content that was shown (`contentHash`), and it has changed | Load it again, look, publish |
 | `admin_needed` | An AI tool or a contributor worked on this lesson | An admin publishes it |
 | `slug_taken`, `invalid_slug` | The chosen name exists, also in the archive, or is not possible | Another name: lowercase letters, digits, hyphens |
+| `newer_state` | The scene, crayons or levels changed since this proposal was made | Look at both; accepting again with `evenIfNewer` takes it anyway |
+| `proposal_not_open`, `proposal_not_ready` | It was decided already, or breaks a rule now | `problems` in the answer names each place |
 | `level_has_lessons` | Published lessons carry the number of their level | Only empty levels change places |
 | `reviewer_is_author` | Nobody publishes their own work, except an admin | Ask another reviewer |
 

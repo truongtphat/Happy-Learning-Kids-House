@@ -15,6 +15,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<LessonVersion> LessonVersions => Set<LessonVersion>();
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<ContentProposal> ContentProposals => Set<ContentProposal>();
     public DbSet<ColoringPage> ColoringPages => Set<ColoringPage>();
     public DbSet<ArtKit> ArtKits => Set<ArtKit>();
     public DbSet<Scene> Scenes => Set<Scene>();
@@ -436,15 +437,46 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        modelBuilder.Entity<ContentProposal>(entity =>
+        {
+            entity.ToTable("content_proposal", table => table.HasCheckConstraint(
+                "ck_content_proposal_decided_has_a_time",
+                "status NOT IN ('Accepted', 'Declined') OR decided_at IS NOT NULL"));
+            entity.HasKey(proposal => proposal.Id);
+            entity.Property(proposal => proposal.Id).ValueGeneratedNever();
+            entity.Property(proposal => proposal.Kind).HasMaxLength(20);
+            entity.Property(proposal => proposal.Title).HasMaxLength(ContentProposal.MaxTitleLength);
+            entity.Property(proposal => proposal.ContentJson).HasColumnType("jsonb");
+            entity.Property(proposal => proposal.BasedOn).HasMaxLength(ContentProposal.MaxMarkLength);
+            entity.Property(proposal => proposal.Status).HasConversion<string>().HasMaxLength(20);
+            entity.Property(proposal => proposal.Note).HasMaxLength(ContentProposal.MaxNoteLength);
+            entity.Property(proposal => proposal.MadeWith).HasMaxLength(LessonVersion.MaxToolNameLength);
+            // Ids grow with time, so they also give the order.
+            entity.HasIndex(proposal => new { proposal.Status, proposal.Id });
+            entity.HasIndex(proposal => new { proposal.StaffId, proposal.Id });
+            entity.HasOne<StaffUser>()
+                .WithMany()
+                .HasForeignKey(proposal => proposal.StaffId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
         modelBuilder.Entity<MediaAsset>(entity =>
         {
-            entity.ToTable("media_asset");
+            entity.ToTable("media_asset", table => table.HasCheckConstraint(
+                "ck_media_asset_owned_has_a_time",
+                "owner_id IS NULL OR uploaded_at IS NOT NULL"));
             entity.HasKey(asset => asset.Id);
             entity.Property(asset => asset.Kind).HasConversion<string>();
             entity.Property(asset => asset.Name).HasMaxLength(MediaAsset.MaxNameLength);
             entity.HasOne<Voice>()
                 .WithMany()
                 .HasForeignKey(asset => asset.VoiceId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.Property(asset => asset.MadeWith).HasMaxLength(LessonVersion.MaxToolNameLength);
+            entity.HasIndex(asset => asset.OwnerId).HasFilter("owner_id IS NOT NULL");
+            entity.HasOne<StaffUser>()
+                .WithMany()
+                .HasForeignKey(asset => asset.OwnerId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
 

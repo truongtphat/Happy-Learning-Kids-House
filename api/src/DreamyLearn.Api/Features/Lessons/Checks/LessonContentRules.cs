@@ -7,7 +7,7 @@ namespace DreamyLearn.Api.Features.Lessons.Checks;
 
 /// <param name="Problems">Must be solved before review.</param>
 /// <param name="Notes">For the person who reviews: possible problems that only a person can judge.</param>
-public sealed record LessonCheckResult(IReadOnlyList<LessonProblem> Problems, IReadOnlyList<LessonProblem> Notes);
+public sealed record LessonCheckResult(IReadOnlyList<ContentProblem> Problems, IReadOnlyList<ContentProblem> Notes);
 
 /// <summary>Everything about a lesson's content that can be judged without the database.</summary>
 public static partial class LessonContentRules
@@ -20,7 +20,7 @@ public static partial class LessonContentRules
 
     /// <summary>For a draft, which may be unfinished but not ambiguous.</summary>
     /// <returns>The content to store, or null with the problems.</returns>
-    public static (string? Json, IReadOnlyList<LessonProblem> Problems) ReadDraft(JsonElement content)
+    public static (string? Json, IReadOnlyList<ContentProblem> Problems) ReadDraft(JsonElement content)
     {
         var problems = new ProblemList();
         if (LessonJson.ReadStrict(content, problems) is not { } read)

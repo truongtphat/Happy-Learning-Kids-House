@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-03 API: proposals"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -67,3 +67,15 @@ public interface IProposalKind
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built (2026-12-25).** All five kinds are accepted into drafts or hidden things; nothing reaches the published files.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Two codes: `changed_since` (the proposal changed after you looked) and `newer_state` (the scene, crayons or order changed) | The first means "look again", the second can be confirmed with `evenIfNewer` |
+| `ProposalService` also makes, changes and withdraws proposals, without an address in the API | Only the tools of M16-06 need it. The limit of 30 open ones is counted here (admin 300) |
+| Authors and reviewers see their own proposals too | They may use AI tools with their account |
+| Someone else's waiting upload counts as missing, also in lessons | Attack C2 would have worked through a lesson |
+| Creating a scene or picture and a level inside another step moved to shared code | The Studio and the inbox use the same |
+| `media_asset` has `owner_id`, `uploaded_at`, `made_with` | Owner and the 30 days |
+
+**For M16-06:** set these three fields when a picture is uploaded; source and tool still need their fields. **For M16-08:** the library does not list waiting uploads; a proposal names its pictures with their ids, and lessons need the same for the preview.

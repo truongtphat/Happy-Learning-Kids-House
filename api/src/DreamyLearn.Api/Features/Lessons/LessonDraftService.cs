@@ -30,7 +30,7 @@ public sealed record DraftWriter(Guid StaffId, StaffRole Role, string? MadeWith 
 public sealed record NewLesson(Guid LevelId, LocalizedTextResponse Title, string? Slug = null, JsonElement? Content = null);
 
 /// <param name="Details">What is wrong with the content, for <see cref="DraftProblem.UnreadableContent"/> and <see cref="DraftProblem.NotReady"/>.</param>
-public readonly record struct DraftResult(LessonVersion? Version, DraftProblem? Problem, IReadOnlyList<LessonProblem>? Details = null)
+public readonly record struct DraftResult(LessonVersion? Version, DraftProblem? Problem, IReadOnlyList<ContentProblem>? Details = null)
 {
     public static implicit operator DraftResult(LessonVersion version) => new(version, null);
 

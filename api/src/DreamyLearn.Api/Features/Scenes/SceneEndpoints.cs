@@ -88,11 +88,6 @@ public static class SceneEndpoints
             return ApiProblem.BadRequest(nameError);
         }
 
-        if (await db.Scenes.CountAsync(cancellationToken) >= SceneContentRules.MaxScenes)
-        {
-            return ApiProblem.BadRequest(SceneContentRules.TooManyScenes);
-        }
-
         var draftJson = SceneJson.Write(SceneContentRules.Blank);
         if (request.CopyOf is { } copyOf)
         {
@@ -105,18 +100,11 @@ public static class SceneEndpoints
             draftJson = copied;
         }
 
-        var now = Now();
-        var added = new Scene
+        var (added, error) = await SceneDrafts.CreateAsync(db, name, draftJson, cancellationToken);
+        if (added is null)
         {
-            Id = Guid.CreateVersion7(),
-            Slug = await SceneSlugs.MakeAsync(db, name.En, cancellationToken),
-            NameJson = SceneJson.Write(name),
-            DraftJson = draftJson,
-            DraftUpdatedAt = now,
-            CreatedAt = now,
-        };
-        db.Scenes.Add(added);
-        await db.SaveChangesAsync(cancellationToken);
+            return ApiProblem.BadRequest(error!);
+        }
 
         return TypedResults.Created((string?)null, await ToResponseAsync(db, added, cancellationToken));
     }
@@ -243,7 +231,7 @@ public static class SceneEndpoints
     {
         scene.DraftJson = SceneJson.Write(content);
         scene.NameJson = SceneJson.Write(name);
-        scene.DraftUpdatedAt = Now();
+        scene.DraftUpdatedAt = SceneDrafts.Now();
     }
 
     private static async Task<SceneResponse> ToResponseAsync(DreamyLearnDbContext db, Scene scene, CancellationToken cancellationToken)
@@ -263,13 +251,6 @@ public static class SceneEndpoints
 
     private static Task<Scene?> FindAsync(DreamyLearnDbContext db, Guid id, CancellationToken cancellationToken) =>
         db.Scenes.FirstOrDefaultAsync(scene => scene.Id == id, cancellationToken);
-
-    // PostgreSQL keeps millionths of a second; anything finer would never equal the stored time again.
-    private static DateTimeOffset Now()
-    {
-        var now = DateTimeOffset.UtcNow;
-        return now.AddTicks(-(now.Ticks % TimeSpan.TicksPerMicrosecond));
-    }
 
     private static LocalizedTextResponse Trim(LocalizedTextInput? name) =>
         new(name?.En?.Trim() ?? string.Empty, name?.Vi?.Trim() ?? string.Empty);

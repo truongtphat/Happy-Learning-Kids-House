@@ -1,7 +1,9 @@
+using System.Text.Json;
+
 namespace DreamyLearn.Api.Features.Lessons.Checks;
 
 /// <param name="Path">Where it is in the lesson, for example <c>activities.2.choices</c>; empty for the lesson as a whole.</param>
-public sealed record LessonProblem(string Code, string Path, string Text);
+public sealed record ContentProblem(string Code, string Path, string Text);
 
 public static class LessonProblems
 {
@@ -96,18 +98,18 @@ public static class LessonProblems
 
     public static IReadOnlyCollection<string> Codes => _texts.Keys;
 
-    public static LessonProblem Create(string code, string path) => new(code, path, _texts[code]);
+    public static ContentProblem Create(string code, string path) => new(code, path, _texts[code]);
 }
 
 public sealed class ProblemList
 {
-    private readonly List<LessonProblem> _found = [];
+    private readonly List<ContentProblem> _found = [];
 
-    public IReadOnlyList<LessonProblem> Found => _found;
+    public IReadOnlyList<ContentProblem> Found => _found;
 
     public void Add(string code, string path) => _found.Add(LessonProblems.Create(code, path));
 
-    public void AddRange(IEnumerable<LessonProblem> problems) => _found.AddRange(problems);
+    public void AddRange(IEnumerable<ContentProblem> problems) => _found.AddRange(problems);
 }
 
 public static class ContentPath
@@ -115,4 +117,13 @@ public static class ContentPath
     public static string Join(string parent, string child) => parent.Length == 0 ? child : $"{parent}.{child}";
 
     public static string Join(string parent, int index) => $"{parent}.{index}";
+
+    /// <summary>Every place where exactly this text stands.</summary>
+    public static IEnumerable<string> Find(JsonElement value, string text, string path = "") => value.ValueKind switch
+    {
+        JsonValueKind.Object => value.EnumerateObject().SelectMany(property => Find(property.Value, text, Join(path, property.Name))),
+        JsonValueKind.Array => value.EnumerateArray().SelectMany((entry, index) => Find(entry, text, Join(path, index))),
+        JsonValueKind.String when value.ValueEquals(text) => [path],
+        _ => [],
+    };
 }

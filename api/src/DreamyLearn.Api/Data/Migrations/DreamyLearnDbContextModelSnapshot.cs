@@ -352,6 +352,86 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("coloring_page", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ContentProposal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("BasedOn")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("based_on");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("content_json");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decided_at");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid?>("MadeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("made_id");
+
+                    b.Property<string>("MadeWith")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("made_with");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("note");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("title");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_content_proposal");
+
+                    b.HasIndex("StaffId", "Id")
+                        .HasDatabaseName("ix_content_proposal_staff_id_id");
+
+                    b.HasIndex("Status", "Id")
+                        .HasDatabaseName("ix_content_proposal_status_id");
+
+                    b.ToTable("content_proposal", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_content_proposal_decided_has_a_time", "status NOT IN ('Accepted', 'Declined') OR decided_at IS NOT NULL");
+                        });
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.CurriculumTag", b =>
                 {
                     b.Property<Guid>("Id")
@@ -953,15 +1033,28 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("locale");
 
+                    b.Property<string>("MadeWith")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("made_with");
+
                     b.Property<string>("Name")
                         .HasMaxLength(80)
                         .HasColumnType("character varying(80)")
                         .HasColumnName("name");
 
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("owner_id");
+
                     b.Property<string>("R2Key")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("r2key");
+
+                    b.Property<DateTimeOffset?>("UploadedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("uploaded_at");
 
                     b.Property<Guid?>("VoiceId")
                         .HasColumnType("uuid")
@@ -970,10 +1063,17 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.HasKey("Id")
                         .HasName("pk_media_asset");
 
+                    b.HasIndex("OwnerId")
+                        .HasDatabaseName("ix_media_asset_owner_id")
+                        .HasFilter("owner_id IS NOT NULL");
+
                     b.HasIndex("VoiceId")
                         .HasDatabaseName("ix_media_asset_voice_id");
 
-                    b.ToTable("media_asset", (string)null);
+                    b.ToTable("media_asset", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_media_asset_owned_has_a_time", "owner_id IS NULL OR uploaded_at IS NOT NULL");
+                        });
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.MetricCounter", b =>
@@ -1869,6 +1969,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_coloring_page_media_asset_media_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ContentProposal", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_content_proposal_staff_user_staff_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.DeviceLink", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.ChildProfile", null)
@@ -2063,6 +2173,12 @@ namespace DreamyLearn.Api.Data.Migrations
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.MediaAsset", b =>
                 {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_media_asset_staff_user_owner_id");
+
                     b.HasOne("DreamyLearn.Api.Data.Entities.Voice", null)
                         .WithMany()
                         .HasForeignKey("VoiceId")

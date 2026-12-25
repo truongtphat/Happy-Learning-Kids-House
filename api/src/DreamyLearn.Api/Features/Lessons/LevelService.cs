@@ -3,6 +3,7 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Catalog;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace DreamyLearn.Api.Features.Lessons;
 
@@ -12,6 +13,18 @@ public enum LevelProblem
     TooManyLevels,
     OrderMismatch,
     LevelHasLessons,
+}
+
+public static class LevelProblemCodes
+{
+    public static string Of(LevelProblem problem) => problem switch
+    {
+        LevelProblem.IslandNotFound => "not_found",
+        LevelProblem.TooManyLevels => "too_many_levels",
+        LevelProblem.OrderMismatch => "level_order_mismatch",
+        LevelProblem.LevelHasLessons => "level_has_lessons",
+        _ => throw new ArgumentOutOfRangeException(nameof(problem), problem, null),
+    };
 }
 
 public sealed class LevelService(DreamyLearnDbContext db)
@@ -27,7 +40,7 @@ public sealed class LevelService(DreamyLearnDbContext db)
         string? contentLanguage,
         CancellationToken cancellationToken)
     {
-        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await using var transaction = await BeginAsync(cancellationToken);
         if (!await LockIslandAsync(islandId, cancellationToken))
         {
             return (null, LevelProblem.IslandNotFound);
@@ -49,7 +62,7 @@ public sealed class LevelService(DreamyLearnDbContext db)
         };
         db.Levels.Add(created);
         await db.SaveChangesAsync(cancellationToken);
-        await transaction.CommitAsync(cancellationToken);
+        await CommitAsync(transaction, cancellationToken);
         return (created, null);
     }
 
@@ -59,7 +72,7 @@ public sealed class LevelService(DreamyLearnDbContext db)
     /// </summary>
     public async Task<LevelProblem?> ReorderAsync(Guid islandId, IReadOnlyList<Guid> levelIds, CancellationToken cancellationToken)
     {
-        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await using var transaction = await BeginAsync(cancellationToken);
         if (!await LockIslandAsync(islandId, cancellationToken))
         {
             return LevelProblem.IslandNotFound;
@@ -85,9 +98,16 @@ public sealed class LevelService(DreamyLearnDbContext db)
         }
 
         await db.SaveChangesAsync(cancellationToken);
-        await transaction.CommitAsync(cancellationToken);
+        await CommitAsync(transaction, cancellationToken);
         return null;
     }
+
+    // Null inside the transaction of a caller, who then commits.
+    private async Task<IDbContextTransaction?> BeginAsync(CancellationToken cancellationToken) =>
+        db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(cancellationToken) : null;
+
+    private static Task CommitAsync(IDbContextTransaction? transaction, CancellationToken cancellationToken) =>
+        transaction?.CommitAsync(cancellationToken) ?? Task.CompletedTask;
 
     // Two changes at once: the second waits, so two levels never get the same place.
     private async Task<bool> LockIslandAsync(Guid islandId, CancellationToken cancellationToken) =>

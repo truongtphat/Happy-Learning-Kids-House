@@ -80,7 +80,7 @@ Apps never import each other. Packages never import an app.
 | `AiAccess` | Who may work with an AI tool and on what: areas, state, guest keys, check word, main switch |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
 | `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneUseEndpoints.cs` chooses the scene of an island or lesson. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
-| `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
+| `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions, old requests and unused uploads |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
 | `Curriculum` | Learning goals taken from lesson content |
@@ -91,10 +91,11 @@ Apps never import each other. Packages never import an app.
 | `Languages` | The list of languages, and reading `{ en, vi }` from the database |
 | `Import` | `import-catalog`: repository → database. Fills the Art corner only when it is empty, and adds a scene only when its short name is new |
 | `Lessons` | New lessons, versions, status changes, levels. `Checks/` judges the content without the database, `LessonReadiness.cs` adds goals and files; every way to review or publish asks it |
-| `Media` | Upload and storage |
+| `Media` | Upload and storage. `WaitingUploads.cs`: uploads that belong to their maker until something with them is accepted |
 | `Metrics` | Anonymous totals |
 | `Packs` | Builds packs and the catalog |
 | `Paths` | Learning paths of parents |
+| `Proposals` | The inbox for what AI tools make, except lessons. One class per kind in `Kinds/`; checks and creation are those of the Studio |
 | `Rewards` | Rules for stickers |
 | `StaffAuth` | Staff sign-in, roles, sessions, second step, password again for sensitive actions |
 | `Summary` | Parent dashboard |

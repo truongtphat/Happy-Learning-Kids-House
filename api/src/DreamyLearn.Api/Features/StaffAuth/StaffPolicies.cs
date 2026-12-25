@@ -12,6 +12,8 @@ public static class StaffPolicies
     // Everybody who can sign in at the Studio, also while waiting: enough to see one's own state, nothing else.
     public const string StudioAccount = "StudioAccount";
     public const string Contributor = "Contributor";
+    // Lists where an admin sees everything and everybody else only their own.
+    public const string OwnWork = "OwnWork";
     public const string StaffOnly = "StaffOnly";
     public const string StaffAdmin = "StaffAdmin";
     public const string StaffAuthor = "StaffAuthor";
@@ -25,6 +27,7 @@ public static class StaffPolicies
         // Named one by one, so a new role gets nothing until someone decides it.
         StudioAccount => role is StaffRole.Admin or StaffRole.Author or StaffRole.Reviewer or StaffRole.Contributor,
         Contributor => role == StaffRole.Contributor && state == AccessState.Approved,
+        OwnWork => Allows(role, StaffOnly, state) || Allows(role, Contributor, state),
         StaffOnly => role is StaffRole.Admin or StaffRole.Author or StaffRole.Reviewer,
         StaffAdmin => role == StaffRole.Admin,
         StaffAuthor => role is StaffRole.Admin or StaffRole.Author,
@@ -45,6 +48,7 @@ public static class StaffPolicies
         options.AddPolicy(ParentOnly, parentOnly);
         options.AddPolicy(StudioAccount, StaffPolicy(StudioAccount));
         options.AddPolicy(Contributor, StaffPolicy(Contributor));
+        options.AddPolicy(OwnWork, StaffPolicy(OwnWork));
         options.AddPolicy(StaffOnly, StaffPolicy(StaffOnly));
         options.AddPolicy(StaffAdmin, StaffPolicy(StaffAdmin));
         options.AddPolicy(StaffAuthor, StaffPolicy(StaffAuthor));

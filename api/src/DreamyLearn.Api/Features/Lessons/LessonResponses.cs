@@ -62,7 +62,7 @@ public sealed record LessonVersionResponse(
     JsonElement Content,
     string ContentHash,
     string? MadeWith,
-    IReadOnlyList<LessonProblem> ReviewNotes);
+    IReadOnlyList<ContentProblem> ReviewNotes);
 
 public static class LessonResponseMapper
 {

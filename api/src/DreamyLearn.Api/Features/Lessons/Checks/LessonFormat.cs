@@ -79,7 +79,7 @@ public static class LessonFormat
 
     public static IReadOnlyCollection<string> Types => _activityByType.Keys;
 
-    public static IReadOnlyList<LessonProblem> Check(JsonElement lesson)
+    public static IReadOnlyList<ContentProblem> Check(JsonElement lesson)
     {
         var problems = new ProblemList();
         _lesson(lesson, string.Empty, problems);
