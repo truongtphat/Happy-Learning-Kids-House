@@ -35,7 +35,7 @@ public sealed class PictureToolsTests(PostgresApiFactory factory) : IAsyncLifeti
     {
         var (makerId, tool) = await ContributorAsync();
         var (_, other) = await ContributorAsync();
-        var name = $"Đèn lồng {Guid.NewGuid():N}";
+        var name = $"Đèn lồng {UniqueText.Letters()}";
 
         var file = await _host.UploadAsync(tool, name: name);
 
@@ -69,10 +69,10 @@ public sealed class PictureToolsTests(PostgresApiFactory factory) : IAsyncLifeti
         var (makerId, tool) = await ContributorAsync();
         var address = await tool.AddressAsync();
 
-        var answers = await Attack.AtOnceAsync(() => _host.SendAsync(address, PictureSamples.Figure()), calls: 20);
+        var answers = await Attack.AtOnceAsync(() => _host.SendAsync(address, PictureSamples.Figure()));
 
         Assert.Single(answers, HttpStatusCode.OK);
-        Assert.Equal(19, answers.Count(answer => answer == HttpStatusCode.NotFound));
+        Assert.Equal(Attack.CallsAtOnce - 1, answers.Count(answer => answer == HttpStatusCode.NotFound));
         Assert.Equal(1, await CountAsync(makerId));
     }
 

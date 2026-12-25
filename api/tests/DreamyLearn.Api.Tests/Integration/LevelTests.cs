@@ -16,7 +16,7 @@ public sealed class LevelTests(PostgresApiFactory factory)
 {
     private const string LevelsPath = "/staff/levels";
     private const string LessonsPath = "/staff/lessons";
-    private const int AtOnce = 10;
+    private const int AtOnce = Attack.CallsAtOnce;
 
     private static readonly object _title = new { en = "New level", vi = "Cấp mới" };
 

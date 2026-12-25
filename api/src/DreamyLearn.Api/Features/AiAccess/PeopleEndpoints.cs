@@ -187,6 +187,7 @@ public static class PeopleEndpoints
         CancellationToken cancellationToken)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         var person = await StaffAccountLock.TakeAsync(db, id, cancellationToken);
         if (person is null or { Role: StaffRole.Guest })
         {

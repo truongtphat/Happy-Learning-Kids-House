@@ -55,6 +55,7 @@ public static class AiSettingsEndpoints
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         await db.Database.ExecuteSqlAsync(
             $"""
             INSERT INTO ai_settings (id, access_on, requests_on) VALUES ({AiSettings.OnlyId}, {accessOn}, {requestsOn})

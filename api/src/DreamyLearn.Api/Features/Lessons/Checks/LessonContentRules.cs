@@ -12,7 +12,9 @@ public sealed record LessonCheckResult(IReadOnlyList<ContentProblem> Problems, I
 /// <summary>Everything about a lesson's content that can be judged without the database.</summary>
 public static partial class LessonContentRules
 {
-    // Never read by a child or shown as text.
+    private const int MaxIdLength = 64;
+
+    // Never read by a child or shown as text, and so not seen by the reviewer either.
     private static readonly HashSet<string> _notText = new(StringComparer.Ordinal)
     {
         "id", "lessonId", "type", "island", "contentLanguage", "input", "group", "thinkingPose", "curriculum",
@@ -61,10 +63,14 @@ public static partial class LessonContentRules
         {
             case JsonValueKind.Object:
                 CheckLanguages(value, path, problems);
-                foreach (var property in value.EnumerateObject().Where(property => !_notText.Contains(property.Name)))
+                foreach (var property in value.EnumerateObject())
                 {
                     var childPath = ContentPath.Join(path, property.Name);
-                    if (property.Name is "image" or "promptAudio" or "targetAudio")
+                    if (_notText.Contains(property.Name))
+                    {
+                        CheckNotShown(property.Value, childPath, problems);
+                    }
+                    else if (property.Name is "image" or "promptAudio" or "targetAudio")
                     {
                         CheckFileNames(property.Value, childPath, problems);
                     }
@@ -85,6 +91,37 @@ public static partial class LessonContentRules
                 break;
             case JsonValueKind.String:
                 CheckText(value.GetString()!, path, problems, notes);
+                break;
+        }
+    }
+
+    // Nothing may hide where nobody looks: these reach the children's devices with the lesson.
+    private static void CheckNotShown(JsonElement value, string path, ProblemList problems)
+    {
+        switch (value.ValueKind)
+        {
+            case JsonValueKind.Object:
+                foreach (var property in value.EnumerateObject())
+                {
+                    CheckNotShown(property.Value, ContentPath.Join(path, property.Name), problems);
+                }
+
+                break;
+            case JsonValueKind.Array:
+                var index = 0;
+                foreach (var entry in value.EnumerateArray())
+                {
+                    CheckNotShown(entry, ContentPath.Join(path, index++), problems);
+                }
+
+                break;
+            case JsonValueKind.String:
+                var text = value.GetString()!;
+                if ((text.Length > MaxIdLength ? LessonProblems.WrongLength : FindTextProblem(text)) is { } code)
+                {
+                    problems.Add(code, path);
+                }
+
                 break;
         }
     }
@@ -125,6 +162,10 @@ public static partial class LessonContentRules
     public static string? FindTextProblem(string text) =>
         LessonCharacters.FindProblem(text)
         ?? (Tag().IsMatch(text) ? LessonProblems.Markup : ContactCheck.Find(text).Certain);
+
+    /// <summary>For titles and names. No reviewer sees a mark next to these, so what is unclear is refused as well.</summary>
+    /// <returns>The code of the first problem, or null.</returns>
+    public static string? FindNameProblem(string text) => FindTextProblem(text) ?? ContactCheck.Find(text).Unclear;
 
     private static void CheckFileNames(JsonElement value, string path, ProblemList problems)
     {

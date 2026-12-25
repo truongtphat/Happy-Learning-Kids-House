@@ -16,6 +16,7 @@ public static class PictureUploadEndpoint
         [PictureCleaner.UnsupportedMedia] = "This is not a complete PNG, JPG or WebP picture.",
         [PictureCleaner.TooManyPoints] = "A picture may have at most 4096 points on each side.",
         [PictureCleaner.TooDetailed] = "The picture has too much detail for the size limit. Make it simpler.",
+        [PictureUploads.AddressNotValid] = "The access has ended.",
         [PictureUploads.TooManyWaiting] = "This person has too many pictures that nothing uses yet.",
     };
 

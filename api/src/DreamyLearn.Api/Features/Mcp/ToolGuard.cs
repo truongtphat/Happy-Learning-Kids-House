@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
 using ModelContextProtocol;
@@ -106,6 +107,14 @@ public static partial class ToolGuard
 
         try
         {
+            await using var saving = tool.OnlyReads
+                ? null
+                : await AiAccessLock.HoldToSaveAsync(request.Services!.GetRequiredService<DreamyLearnDbContext>(), cancellationToken);
+            if (saving is not null && !await MayStillUseAsync(request, tool, cancellationToken))
+            {
+                return (ToolAnswer.Problem(McpErrors.AreaMissing), AiCallOutcome.Refused);
+            }
+
             var answer = await next(request, cancellationToken);
             // Every answer of ours has structured content; without it the package reports a failure.
             return answer.StructuredContent is null
@@ -123,6 +132,11 @@ public static partial class ToolGuard
             return (ToolAnswer.Problem(McpErrors.InternalError), AiCallOutcome.Failed);
         }
     }
+
+    // The rights may have been taken away since the call began.
+    private static async Task<bool> MayStillUseAsync(MessageContext request, McpTool tool, CancellationToken cancellationToken) =>
+        (await FindCallerAsync(request, cancellationToken)).MayUse(tool)
+        && await request.Services!.GetRequiredService<AiAccessCheck>().IsStillOpenAsync(request.User!, cancellationToken);
 
     private static async Task NoteRefusedAsync(IServiceProvider services, McpCaller caller)
     {

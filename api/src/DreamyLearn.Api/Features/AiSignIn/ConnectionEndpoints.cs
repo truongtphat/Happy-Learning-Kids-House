@@ -143,6 +143,8 @@ public static class ConnectionEndpoints
         TimeProvider clock,
         CancellationToken cancellationToken)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         var mine = VisibleTo(user, db).Where(connection => connection.Id == id);
         var subject = await mine.Select(connection => connection.Subject).FirstOrDefaultAsync(cancellationToken);
         if (subject is null || await AiConnections.EndAsync(mine, cancellationToken) == 0)
@@ -152,6 +154,7 @@ public static class ConnectionEndpoints
 
         SecurityLog.Add(db, SecurityEvents.AiToolDisconnected, clock.GetUtcNow(), Guid.Parse(subject), user.GetStaffId());
         await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
         return TypedResults.NoContent();
     }
 

@@ -37,7 +37,7 @@ public sealed class StaffSessions(DreamyLearnDbContext db, TokenService tokens, 
     public AuthResponse WithFreshPassword(StaffUser staff, DateTimeOffset now) =>
         Answer(tokens.CreateStaffAccessToken(staff, now, passwordAt: now));
 
-    // Call it with the account locked (StaffAccountLock). The new round refuses access tokens that are already out.
+    // Call it with AiAccessLock taken to end access, then the account locked (StaffAccountLock). The new round refuses access tokens that are already out.
     public async Task EndAllAsync(StaffUser staff, DateTimeOffset now, CancellationToken cancellationToken)
     {
         staff.SessionRound++;

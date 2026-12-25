@@ -273,9 +273,9 @@ public sealed class SecondStepTests : IDisposable
         return CurrentCode(secret);
     }
 
-    private static string CurrentCode(byte[] secret) => Totp.CodeAt(secret, Totp.StepAt(DateTimeOffset.UtcNow));
+    internal static string CurrentCode(byte[] secret) => Totp.CodeAt(secret, Totp.StepAt(DateTimeOffset.UtcNow));
 
-    private static byte[] FromBase32(string text)
+    internal static byte[] FromBase32(string text)
     {
         const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
         var bits = string.Concat(text.Select(letter => Convert.ToString(Alphabet.IndexOf(letter, StringComparison.Ordinal), 2).PadLeft(5, '0')));

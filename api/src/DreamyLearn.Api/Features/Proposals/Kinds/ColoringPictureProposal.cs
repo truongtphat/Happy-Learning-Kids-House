@@ -2,7 +2,9 @@ using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.ArtCorner;
+using DreamyLearn.Api.Features.Lessons.Checks;
 using DreamyLearn.Api.Features.Media;
+using DreamyLearn.Api.Features.Packs;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Proposals.Kinds;
@@ -27,6 +29,10 @@ public sealed class ColoringPictureProposal(DreamyLearnDbContext db) : ProposalK
     {
         problems.AddRange(ArtCornerRules.CheckPicture(content.Name, content.Theme, shown: true), string.Empty);
         ProposalNames.Check(content.Name, "name", problems);
+        if (!PackFileNames.IsValid(content.Picture))
+        {
+            problems.Add(LessonProblems.BadFileName, "picture");
+        }
     }
 
     protected override Task CheckReferencesAsync(

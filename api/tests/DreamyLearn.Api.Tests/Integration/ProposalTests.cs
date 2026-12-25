@@ -25,7 +25,7 @@ public sealed class ProposalTests(PostgresApiFactory factory) : IAsyncLifetime
 {
     private const string Address = "/staff/proposals";
     private const string Tool = "Claude Code";
-    private const int AtOnce = 8;
+    private const int AtOnce = Attack.CallsAtOnce;
 
     private readonly TempMediaRoot _root = new();
     private WebApplicationFactory<Program> _host = null!;

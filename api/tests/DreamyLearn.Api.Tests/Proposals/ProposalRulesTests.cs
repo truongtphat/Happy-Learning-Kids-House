@@ -1,8 +1,11 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.Languages;
+using DreamyLearn.Api.Features.Lessons;
 using DreamyLearn.Api.Features.Proposals;
 using DreamyLearn.Api.Features.Proposals.Kinds;
+using DreamyLearn.Api.Tests.Security;
 
 namespace DreamyLearn.Api.Tests.Proposals;
 
@@ -40,6 +43,7 @@ public sealed class ProposalRulesTests
     [InlineData("""{"title":" ","text":"x"}""", "invalid_text", "title")]
     [InlineData("""{"title":"A\u202eB","text":"x"}""", "invalid_text", "title")]
     [InlineData("""{"title":"A","text":"a\u0000b"}""", "invalid_text", "text")]
+    [InlineData("""{"title":"A","text":"a\ue000b"}""", "invalid_text", "text")]
     public void WhatCannotBeReadIsRefused(string json, string code, string path)
     {
         var problem = Assert.Single(Kind("idea").Read(JsonElement.Parse(json)).Problems);
@@ -56,6 +60,31 @@ public sealed class ProposalRulesTests
         Refused("idea", idea => idea["title"] = new string('a', 121), "invalid_text", "title");
         Refused("idea", idea => idea["text"] = new string('a', 10_001), "invalid_text", "text");
         Refused("idea", idea => idea["text"] = new string('a', 70_000), "invalid_content", string.Empty);
+    }
+
+    // Found with random data, see RandomDataTests.
+    [Theory]
+    [InlineData("""{"id":"bird","image":"bird.webp","place":{"x":1e999,"bottom":5,"width":8},"move":"hop"}""", "invalid_field", "scene.friends.0.place.x")]
+    [InlineData("""{"id":"a\u202eb","image":"bird.webp","place":{"x":9,"bottom":5,"width":8},"move":"hop"}""", "hidden_character", "scene.friends.0.id")]
+    public void AFriendWithAnEndlessPlaceOrAHiddenCharacterIsRefused(string friend, string code, string path) =>
+        Refused("scene", scene => scene["scene"]!["friends"] = new JsonArray(JsonNode.Parse(friend)), code, path);
+
+    [Theory]
+    [InlineData("a\u202eb.webp")]
+    [InlineData("../secret.webp")]
+    public void APictureIsNamedByAFileNameOnly(string picture) =>
+        Refused("coloring-picture", proposal => proposal["picture"] = picture, "bad_file_name", "picture");
+
+    // Nobody would see a mark next to a name, so an unclear one is refused too.
+    [Theory]
+    [Trait(Attack.Number, "D6")]
+    [InlineData("+1-2-3-4-5-6-7-8-90901234567", "maybe_phone")]
+    [InlineData("Find me on Zalo", "maybe_link")]
+    public void ANameThatMayBeAContactIsRefused(string name, string code)
+    {
+        Refused("level", level => level["title"]!["en"] = name, "invalid_title", string.Empty);
+        Refused("scene", scene => scene["name"]!["en"] = name, code, "name.en");
+        Assert.NotEmpty(LessonRequestValidator.ValidateTitle(new LocalizedTextInput(name, "Tên")));
     }
 
     [Fact]

@@ -167,7 +167,7 @@ public sealed class AiSignInTests(PostgresApiFactory factory) : IAsyncLifetime
         var request = await _tool.AskAsync();
         using var other = await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, StaffRole.Admin));
 
-        var answers = await Attack.AtOnceAsync(() => AiToolClient.AnswerAsync(_admin, request), calls: 10);
+        var answers = await Attack.AtOnceAsync(() => AiToolClient.AnswerAsync(_admin, request));
         using var late = await AiToolClient.AnswerAsync(other, request);
         using var read = await other.GetAsync($"/staff/ai-connect/{request}", Token);
 

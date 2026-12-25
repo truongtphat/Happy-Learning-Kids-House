@@ -22,7 +22,11 @@ owns: []
 Close M16.
 
 ## Steps
-1. README: "Design lessons with your own AI", with a recording.
+1. README, **asked for by the user on 2026-12-25: AI must be clearly visible, with demos.** Move "AI factor" up, right after the introduction, with short recordings of the real app:
+   - "Design lessons with your own AI": connect a tool, it makes a lesson, a person reviews and publishes, a child plays it;
+   - the check for people: inbox, the review with every text, accept or decline;
+   - what exists already: a lesson draft from a topic, and AI voices, if they can be shown without a paid key; otherwise say so in words.
+   Only what really works; the [media rules](../../../07-engineering/readme-maintenance.md) apply.
 2. `docs/03-content/designing-with-ai.md`: connect, good requests, review, disconnect a tool, guests.
 3. Skills and project-rules check: `author-lesson` may use the tools instead of files; decide which is the main way.
 4. **Full end-to-end run and demos** of everything new, then stop for the user's review ([rule](../../execution-model.md#end-to-end-run-and-demos-for-the-user)).

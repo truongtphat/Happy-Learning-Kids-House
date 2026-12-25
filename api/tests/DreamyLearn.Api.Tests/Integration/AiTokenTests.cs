@@ -126,7 +126,7 @@ public sealed class AiTokenTests : IAsyncLifetime
     {
         var tokens = await _tool.ConnectAsync(_person);
 
-        var answers = await Attack.AtOnceAsync(() => _tool.RenewAsync(tokens.Refresh), calls: 20);
+        var answers = await Attack.AtOnceAsync(() => _tool.RenewAsync(tokens.Refresh));
 
         // A copy that arrives early enough ends the connection before the first call is done: then nobody gets one.
         Assert.InRange(answers.Count(answer => answer == HttpStatusCode.OK), 0, 1);

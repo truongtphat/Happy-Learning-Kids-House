@@ -212,11 +212,10 @@ public sealed class AccessRequestTests(PostgresApiFactory factory)
         var address = Attack.RandomAddress();
 
         var answers = await Attack.AtOnceAsync(
-            () => AiAccessClient.RequestAsync(anonymous, AiAccessClient.RequestBody(ApiTestClient.NewEmail()), address),
-            calls: 10);
+            () => AiAccessClient.RequestAsync(anonymous, AiAccessClient.RequestBody(ApiTestClient.NewEmail()), address));
 
         Assert.Equal(3, answers.Count(answer => answer == HttpStatusCode.Accepted));
-        Assert.Equal(7, answers.Count(answer => answer == HttpStatusCode.TooManyRequests));
+        Assert.Equal(Attack.CallsAtOnce - 3, answers.Count(answer => answer == HttpStatusCode.TooManyRequests));
         await DeleteWaitingAsync();
     }
 
@@ -230,11 +229,10 @@ public sealed class AccessRequestTests(PostgresApiFactory factory)
         await SeedPeopleAsync(95, AccessState.Waiting, DateTimeOffset.UtcNow);
 
         var answers = await Attack.AtOnceAsync(
-            () => AiAccessClient.RequestAsync(anonymous, AiAccessClient.RequestBody(ApiTestClient.NewEmail())),
-            calls: 20);
+            () => AiAccessClient.RequestAsync(anonymous, AiAccessClient.RequestBody(ApiTestClient.NewEmail())));
 
         Assert.Equal(5, answers.Count(answer => answer == HttpStatusCode.Accepted));
-        Assert.Equal(15, answers.Count(answer => answer == HttpStatusCode.Conflict));
+        Assert.Equal(Attack.CallsAtOnce - 5, answers.Count(answer => answer == HttpStatusCode.Conflict));
         await DeleteWaitingAsync();
     }
 

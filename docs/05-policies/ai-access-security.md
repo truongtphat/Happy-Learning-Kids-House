@@ -75,7 +75,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | C1 | Call any other part of the API as contributor or guest | Deny by default. A test reads **all** addresses from the running app and fails for each one without a decided rule | M16-01 |
 | C2 | Use the id of someone else's draft, proposal, upload, connection or numbers | Every search is limited to the owner; answer as for an unknown id | M16-03 |
 | C3 | Use an admin's connection to publish | MCP gives nobody admin power | M16-04 |
-| C4 | Keep rights after they were taken: old token, call already running | Rights are read from the database at each call and again when saving | M16-15 |
+| C4 | Keep rights after they were taken: old token, call already running | Rights are read from the database at each call and again right before saving. Whoever takes access away waits for the calls that are saving (`AiAccessLock`), so nothing is saved after "off" | M16-15 |
 | C5 | Call a tool that is not in the list shown | Area is checked in the call, not only in the list | M16-04 |
 | C6 | Send fields that only the server may set: author, state, "made with" | Unknown fields are refused | M16-04 |
 
@@ -86,8 +86,8 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | D2 | **Change it after you looked:** save at the same moment as you publish | Publishing and accepting name the exact content you saw (hash). Something else → "changed, look again" | M16-02 |
 | D3 | Remove the mark "made with AI" by copying or a new version | The mark is inherited. Work by a contributor or guest always needs an admin, with or without mark | M16-02 |
 | D4 | Replace a picture after acceptance | Files never change; a new picture is a new id | M16-06 |
-| D5 | Hide text: invisible or right-to-left characters, similar letters, only in Vietnamese, in picture descriptions, in feedback | Such characters are refused; the review lists **every** text in both languages, also those not seen on screen | M16-02 |
-| D6 | Hide a link, phone number or address: "w w w", words, line breaks | Text is cleaned first, then checked; unclear, such as digits as words → marked for you. A number split over several answers is not found | M16-02 |
+| D5 | Hide text: invisible or right-to-left characters, similar letters, only in Vietnamese, in picture descriptions, in feedback | Such characters are refused; the review lists **every** text in both languages, also those not seen on screen. Ids and goal codes, which the review does not show, follow the same rules and have at most 64 characters | M16-02 |
+| D6 | Hide a link, phone number or address: "w w w", words, line breaks | Text is cleaned first, then checked; unclear, such as digits as words → marked for you. In titles and names, where no mark is shown, unclear is refused too. A number split over several answers is not found | M16-02 |
 | D7 | Send different data to the check and to the app: double or unknown fields, odd numbers | Strict reading; we save what was checked, not what was sent | M16-02 |
 | D8 | Go around the check by sending to review directly | The check runs in the service that every way uses | M16-02 |
 | D9 | Take the name of an existing or archived lesson, and so its children's progress | Names are unique for ever, also after archiving | M16-02 |

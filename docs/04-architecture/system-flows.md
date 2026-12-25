@@ -348,7 +348,9 @@ flowchart TB
   area -->|"no"| refused
   area -->|"yes"| fields{"Only known arguments?"}
   fields -->|"no"| problem["Answer with code,<br/>places and a hint"]
-  fields -->|"yes"| run["Tool runs, with the<br/>restricted database login"]
+  fields -->|"yes"| still{"Tool saves something:<br/>access still open?"}
+  still -->|"no"| refused
+  still -->|"yes, or it only reads"| run["Tool runs, with the<br/>restricted database login"]
   run --> answer["Answer, or internal_error<br/>without any detail"]
   refused --> record["Numbers: ai_call, ai_usage_day"]
   problem --> record
@@ -357,6 +359,7 @@ flowchart TB
 
 | Case | What happens | Why |
 |---|---|---|
+| Access ends while a call is running | The call saves before the admin gets the answer, or not at all | Calls that save share a database lock (`AiAccessLock`); switching off, pausing, disconnecting, ending a key, a new password or second step and a copied token take it alone. Uploads follow the same rule |
 | Counting fails | `try_again_later` | Without a count there is no limit |
 | Recording fails | The call works; the log notes it | Numbers are only nice to have |
 | 50 refused calls in this and the last ten minutes (admin 500) | `connection_paused` until the tool has been quiet for up to 20 minutes; one entry in the security log | A tool that repeats a refused call would go on for ever |

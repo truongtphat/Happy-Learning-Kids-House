@@ -42,10 +42,17 @@ public sealed class SceneProposal(DreamyLearnDbContext db) : ProposalKind<SceneP
         if (SceneContentRules.Read(JsonElement.Parse(SceneJson.Write(content.Scene))) is null)
         {
             problems.Add(SceneContentRules.InvalidScene, "scene");
+            return;
         }
-        else if (content.Scene.Background is null)
+
+        if (content.Scene.Background is null)
         {
             problems.Add(SceneContentRules.MissingPicture, "scene.background");
+        }
+
+        for (var index = 0; index < content.Scene.Friends.Count; index++)
+        {
+            problems.CheckText(content.Scene.Friends[index].Id, $"scene.friends.{index}.id");
         }
     }
 

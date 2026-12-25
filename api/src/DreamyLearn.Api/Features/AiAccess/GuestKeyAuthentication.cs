@@ -23,6 +23,7 @@ public sealed class GuestKeyAuthentication(
 {
     public const string SchemeName = "GuestKey";
     public const string Address = "/mcp/guest";
+    public const string KeyClaim = "guest_key";
 
     private const string BearerScheme = "Bearer";
 
@@ -56,6 +57,7 @@ public sealed class GuestKeyAuthentication(
                 new Claim(JwtRegisteredClaimNames.Sub, key.StaffId.ToString()),
                 new Claim(AccountClaims.Account, AccountClaims.ValueOf(AccountKind.Staff)),
                 new Claim(AccountClaims.Role, AccountClaims.ValueOf(StaffRole.Guest)),
+                new Claim(KeyClaim, key.Id.ToString()),
             ],
             SchemeName);
         return AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(identity), SchemeName));

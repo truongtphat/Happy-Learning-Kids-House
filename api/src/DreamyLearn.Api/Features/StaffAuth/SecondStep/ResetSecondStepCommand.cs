@@ -24,6 +24,7 @@ public static class ResetSecondStepCommand
 
         var now = DateTimeOffset.UtcNow;
         await using var transaction = await db.Database.BeginTransactionAsync();
+        await AiAccessLock.TakeToEndAccessAsync(db, CancellationToken.None);
         var staff = await StaffAccountLock.TakeAsync(db, id, CancellationToken.None);
         await scope.ServiceProvider.GetRequiredService<SecondStepStore>().RemoveAsync(id, CancellationToken.None);
         SecurityLog.Add(db, SecurityEvents.SecondStepReset, now, id);

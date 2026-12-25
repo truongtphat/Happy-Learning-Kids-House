@@ -1,9 +1,11 @@
 using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.JsonWebTokens;
+using OpenIddict.Abstractions;
 
 namespace DreamyLearn.Api.Features.AiAccess;
 
@@ -25,6 +27,14 @@ public sealed class AiAccessCheck(DreamyLearnDbContext db)
             // A guest has no session; the key itself was checked at sign-in.
             ? ReadAsync(staffId, caller.FindStaffRole() == StaffRole.Guest ? _ => true : caller.IsOfSessionRound, cancellationToken)
             : Task.FromResult<AiPerson?>(null);
+
+    /// <summary>Whether this very connection or key still exists. Signing in checks it too; this is for a call that is already running.</summary>
+    public Task<bool> IsStillOpenAsync(ClaimsPrincipal caller, CancellationToken cancellationToken) =>
+        Guid.TryParse(caller.FindFirst(GuestKeyAuthentication.KeyClaim)?.Value, out var keyId)
+            ? db.GuestKeys.AnyAsync(key => key.Id == keyId && key.EndedAt == null, cancellationToken)
+            : Guid.TryParse(caller.GetAuthorizationId(), out var connectionId)
+                ? AiConnections.Open(db).AnyAsync(connection => connection.Id == connectionId, cancellationToken)
+                : Task.FromResult(false);
 
     private async Task<AiPerson?> ReadAsync(Guid staffId, Func<int, bool> isOfRound, CancellationToken cancellationToken)
     {

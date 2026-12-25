@@ -58,10 +58,10 @@ public sealed class ProposalProblems
         }
     }
 
-    /// <summary>For a text that children or parents will read.</summary>
+    /// <summary>For a name or title that children or parents will read.</summary>
     public void CheckText(string text, string path)
     {
-        if (LessonContentRules.FindTextProblem(text) is { } code)
+        if (LessonContentRules.FindNameProblem(text) is { } code)
         {
             Add(code, path);
         }

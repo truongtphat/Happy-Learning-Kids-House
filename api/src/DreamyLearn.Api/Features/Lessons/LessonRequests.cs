@@ -61,7 +61,7 @@ public static class LessonRequestValidator
         !string.IsNullOrWhiteSpace(text)
         && text.Trim().Length <= MaxTitleLength
         && !text.Contains('<', StringComparison.Ordinal)
-        && LessonContentRules.FindTextProblem(text.Trim()) is null;
+        && LessonContentRules.FindNameProblem(text.Trim()) is null;
 
     public static IReadOnlyList<string> ValidateContent(JsonElement content)
     {

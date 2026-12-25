@@ -103,6 +103,7 @@ public static class GuestEndpoints
 
         var now = clock.GetUtcNow();
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         var ended = await db.GuestKeys
             .Where(key => key.StaffId == id && key.EndedAt == null)
             .ExecuteUpdateAsync(setters => setters.SetProperty(key => key.EndedAt, (DateTimeOffset?)now), cancellationToken);

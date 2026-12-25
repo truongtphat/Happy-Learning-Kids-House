@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-TS Gate: attack tests"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 05-policies/ai-access-security.md

@@ -15,6 +15,11 @@ internal static class RandomChange
     {
         var places = new List<(JsonNode Parent, object Key)>();
         Collect(root, places);
+        if (places.Count == 0)
+        {
+            return;
+        }
+
         var (parent, key) = places[random.Next(places.Count)];
         var value = JsonNode.Parse(_values[random.Next(_values.Length)]);
         switch (parent, key, random.Next(4))

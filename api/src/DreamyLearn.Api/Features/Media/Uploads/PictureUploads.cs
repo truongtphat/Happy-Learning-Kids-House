@@ -80,6 +80,12 @@ public sealed class PictureUploads(DreamyLearnDbContext db, IMediaStorage storag
 
         // Uploads of one person at the same moment are counted one after the other.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToSaveAsync(db, cancellationToken);
+        if (!await StillHasAccessAsync(upload.StaffId, clock.GetUtcNow(), cancellationToken))
+        {
+            return new UploadResult(null, AddressNotValid);
+        }
+
         await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtextextended({upload.StaffId.ToString()}, 2))", cancellationToken);
         if (!await HasRoomAsync(upload.StaffId, content.Length, cancellationToken))
         {

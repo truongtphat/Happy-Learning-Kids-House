@@ -47,6 +47,26 @@ public sealed class LessonContentRulesTests
         });
     }
 
+    // Found with random data: the reviewer never sees these fields, but they are published with the lesson.
+    [Fact]
+    [Trait(Attack.Number, "D5")]
+    public void NothingHidesInAnIdOrAGoal()
+    {
+        Assert.Equal([(LessonProblems.Markup, "activities.0.id")], ProblemsOf(LessonWithId("a<script>b")));
+        Assert.Equal([(LessonProblems.Link, "activities.0.id")], ProblemsOf(LessonWithId("www.example.com")));
+        Assert.Equal([(LessonProblems.WrongLength, "activities.0.id")], ProblemsOf(LessonWithId(new string('a', 65))));
+        var goal = LessonExamples.Lesson();
+        goal["curriculum"]![0]!["code"] = "example.com";
+        Assert.Equal([(LessonProblems.Link, "curriculum.0.code")], ProblemsOf(goal));
+
+        static JsonObject LessonWithId(string id)
+        {
+            var lesson = LessonExamples.Lesson();
+            lesson["activities"]![0]!["id"] = id;
+            return lesson;
+        }
+    }
+
     [Fact]
     public void EveryFieldOfTheLessonIsNeeded()
     {
@@ -293,35 +313,6 @@ public sealed class LessonContentRulesTests
 
         Assert.Empty(result.Problems);
         Assert.Equal(isMarked ? [LessonProblems.CheckSum] : [], result.Notes.Select(note => note.Code));
-    }
-
-    // Broken data in every shape: it never crashes the check, and what passes is a lesson the format accepts.
-    [Fact]
-    public void RandomChangesNeverCrashTheCheck()
-    {
-        const int Rounds = 10_000;
-        var random = new Random(16);
-        var good = LessonExamples.Of("good").Select(entry => entry.Example["activity"]!).ToList();
-
-        for (var round = 0; round < Rounds; round++)
-        {
-            JsonNode lesson = LessonExamples.Lesson(good[round % good.Count]);
-            for (var change = 0; change <= round % 3; change++)
-            {
-                RandomChange.Apply(lesson, random);
-            }
-
-            var content = LessonExamples.Element(lesson);
-            var result = LessonContentRules.CheckForReview(content);
-            var (stored, _) = LessonContentRules.ReadDraft(content);
-
-            if (result.Problems.Count == 0)
-            {
-                Assert.NotNull(stored);
-                Assert.Empty(LessonFormat.Check(JsonElement.Parse(stored)));
-                Assert.Equal(LessonJson.Hash(content.GetRawText()), LessonJson.Hash(stored));
-            }
-        }
     }
 
     private static List<(string Code, string Path)> ProblemsOf(JsonNode lesson) =>

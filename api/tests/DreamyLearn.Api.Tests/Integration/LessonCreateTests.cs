@@ -31,7 +31,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         var level = await SeedLevelAsync(language);
         var staff = await StaffTestAccounts.SeedAsync(factory, role);
         using var client = await StaffTestAccounts.SignInAsync(factory, staff);
-        var title = $"First {Guid.NewGuid():N}";
+        var title = $"First {UniqueText.Letters()}";
 
         var first = await CreateAsync(client, level.Id, title);
         var second = await CreateAsync(client, level.Id, title);
@@ -100,7 +100,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
     {
         var level = await SeedLevelAsync(null);
         using var author = await AuthorAsync();
-        var title = $"Together {Guid.NewGuid():N}";
+        var title = $"Together {UniqueText.Letters()}";
 
         var answers = await Attack.AtOnceAsync(() => PostAsync(author, level.Id, title), AtOnce);
 
@@ -152,7 +152,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         var level = await SeedLevelAsync("vi");
         using var author = await AuthorAsync(app);
         using var reviewer = await StaffTestAccounts.SignInAsync(app, await StaffTestAccounts.SeedAsync(factory, StaffRole.Reviewer));
-        var lesson = await CreateAsync(author, level.Id, $"New {Guid.NewGuid():N}");
+        var lesson = await CreateAsync(author, level.Id, $"New {UniqueText.Letters()}");
         Assert.DoesNotContain(lesson.Slug, await reviewer.GetStringAsync("/catalog", Token), StringComparison.Ordinal);
 
         await SendAsync(author, lesson.Id);
@@ -175,7 +175,7 @@ public sealed class LessonCreateTests(PostgresApiFactory factory)
         var levelId = await ApiTestClient.QueryDatabaseAsync(factory, db =>
             (from level in db.Levels join island in db.Islands on level.IslandId equals island.Id where island.Slug == islandSlug select level.Id).SingleAsync(Token));
         using var author = await AuthorAsync();
-        var created = await CreateAsync(author, levelId, $"Studio {Guid.NewGuid():N}");
+        var created = await CreateAsync(author, levelId, $"Studio {UniqueText.Letters()}");
 
         await ImportAsync(catalog);
 

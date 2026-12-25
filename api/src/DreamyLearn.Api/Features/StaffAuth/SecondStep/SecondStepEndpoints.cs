@@ -149,6 +149,7 @@ public static class SecondStepEndpoints
     {
         var now = clock.GetUtcNow();
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         var (staff, problem) = await FindSetupOwnerAsync(request.Ticket, user, db, store, tickets, now, cancellationToken);
         if (staff is null)
         {

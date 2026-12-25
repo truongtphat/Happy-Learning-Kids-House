@@ -31,11 +31,14 @@ public sealed class UsedTwiceHandler(IOpenIddictTokenManager tokens, DreamyLearn
             return;
         }
 
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         if (await AiConnections.EndAsync(AiConnections.Open(db).Where(connection => connection.Id == connectionId), cancellationToken) > 0)
         {
             var staffId = Guid.Parse((await tokens.GetSubjectAsync(token, cancellationToken))!);
             SecurityLog.Add(db, SecurityEvents.AiToolDisconnected, clock.GetUtcNow(), staffId, detail: LogDetail);
             await db.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
         }
     }
 }

@@ -19,6 +19,7 @@ public static class ProposalJson
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
         MaxDepth = LessonJson.MaxDepth,
+        Converters = { new FiniteNumber() },
     };
 
     private static readonly JsonSerializerOptions _stored = new(JsonSerializerDefaults.Web)
@@ -50,6 +51,15 @@ public static class ProposalJson
 
     public static T Read<T>(string contentJson) =>
         JsonSerializer.Deserialize<T>(contentJson, _stored) ?? throw new InvalidOperationException("A proposal has no content.");
+
+    // 1e999 is valid JSON, but reading makes "endless" of it, which cannot be written again.
+    private sealed class FiniteNumber : JsonConverter<double>
+    {
+        public override double Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            reader.TokenType == JsonTokenType.Number && reader.TryGetDouble(out var value) && double.IsFinite(value) ? value : throw new JsonException();
+
+        public override void Write(Utf8JsonWriter writer, double value, JsonSerializerOptions options) => writer.WriteNumberValue(value);
+    }
 
     // "$.friends[0].place" becomes "friends.0.place", as in lessons.
     private static string PathOf(Exception exception) => (exception as JsonException)?.Path is { } path

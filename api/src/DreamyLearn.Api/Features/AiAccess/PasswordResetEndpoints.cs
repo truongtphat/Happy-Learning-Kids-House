@@ -103,6 +103,7 @@ public static class PasswordResetEndpoints
         }
 
         var staffId = await db.PasswordResets.Where(reset => reset.Hash == hash).Select(reset => reset.StaffId).FirstAsync(cancellationToken);
+        await AiAccessLock.TakeToEndAccessAsync(db, cancellationToken);
         var person = await StaffAccountLock.TakeAsync(db, staffId, cancellationToken);
         // The role may have changed since the link was made.
         if (person is not { Role: StaffRole.Contributor })

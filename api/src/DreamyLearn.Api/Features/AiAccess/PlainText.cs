@@ -19,5 +19,6 @@ public static class PlainText
         && char.GetUnicodeCategory(character) is UnicodeCategory.Control
             or UnicodeCategory.Format
             or UnicodeCategory.LineSeparator
-            or UnicodeCategory.ParagraphSeparator;
+            or UnicodeCategory.ParagraphSeparator
+            or UnicodeCategory.PrivateUse;
 }
