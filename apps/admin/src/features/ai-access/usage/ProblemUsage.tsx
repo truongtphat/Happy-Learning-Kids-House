@@ -25,6 +25,7 @@ export function ProblemUsage({ usage }: { usage: Usage }) {
     <Panel title={t('aiAccess.usage.problems')}>
       <p className="mb-2 text-ink-soft">{t('aiAccess.usage.problemsHint')}</p>
       <UsageTable
+        label={t('aiAccess.usage.problems')}
         rows={usage.problems.slice(0, MOST)}
         keyOf={({ tool, code }) => `${tool} ${code}`}
         columns={[

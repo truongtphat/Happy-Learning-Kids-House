@@ -39,7 +39,7 @@ function Tool({ name, children }: { name: string; children: ReactNode }) {
 function Command({ text, name }: { text: string; name: string }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <pre className="min-w-0 flex-1 overflow-x-auto rounded-xl bg-surface-muted px-4 py-3">
+      <pre className="min-w-0 flex-1 whitespace-pre-wrap wrap-anywhere rounded-xl bg-surface-muted px-4 py-3">
         <code>{text}</code>
       </pre>
       <CopyButton text={text} name={name} />

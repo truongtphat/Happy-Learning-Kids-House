@@ -42,6 +42,7 @@ export function DailyCalls({ usage }: { usage: Usage }) {
             {t('aiAccess.usage.asTable')}
           </summary>
           <UsageTable
+            label={t('aiAccess.usage.perDay')}
             rows={daysWithCalls}
             keyOf={({ day }) => day}
             columns={[

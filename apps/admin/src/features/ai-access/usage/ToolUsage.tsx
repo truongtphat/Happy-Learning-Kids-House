@@ -13,6 +13,7 @@ export function ToolUsage({ usage }: { usage: Usage }) {
   return (
     <Panel title={t('aiAccess.usage.tools')}>
       <UsageTable
+        label={t('aiAccess.usage.tools')}
         rows={toolRows(usage)}
         keyOf={({ tool }) => tool}
         columns={[

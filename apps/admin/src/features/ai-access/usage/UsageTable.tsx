@@ -8,17 +8,18 @@ export type UsageColumn<T> = {
 };
 
 type UsageTableProps<T> = {
+  label: string;
   columns: UsageColumn<T>[];
   rows: readonly T[];
   keyOf: (row: T) => string;
 };
 
 /** The first column names the row. On a phone the table scrolls by itself, not the page. */
-export function UsageTable<T>({ columns, rows, keyOf }: UsageTableProps<T>) {
+export function UsageTable<T>({ label, columns, rows, keyOf }: UsageTableProps<T>) {
   const align = (column: UsageColumn<T>) =>
     column.isNumber ? 'text-right tabular-nums' : 'text-left';
   return (
-    <div className="relative overflow-x-auto" tabIndex={0} role="group">
+    <div className="relative overflow-x-auto" tabIndex={0} role="group" aria-label={label}>
       <table className="w-full">
         <thead className="text-ink-soft">
           <tr>

@@ -17,6 +17,7 @@ export function PeopleUsage({ usage }: { usage: Usage }) {
   return (
     <Panel title={t('aiAccess.usage.people')}>
       <UsageTable<PersonRow>
+        label={t('aiAccess.usage.people')}
         rows={personRows(usage, language)}
         keyOf={({ id }) => id}
         columns={[
