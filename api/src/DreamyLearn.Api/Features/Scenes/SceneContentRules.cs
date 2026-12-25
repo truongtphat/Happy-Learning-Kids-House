@@ -20,9 +20,13 @@ public static partial class SceneContentRules
     public const int MaxContentBytes = 16 * 1024;
 
     private const int SchemaVersion = 1;
-    private const int MaxNameLength = 40;
+    internal const int MaxNameLength = 40;
     public const int MaxFriends = 6;
     private const int MaxFriendIdLength = 40;
+    internal const int LowestPlace = -10;
+    internal const int HighestPlace = 110;
+    internal const int SmallestWidth = 2;
+    internal const int LargestWidth = 40;
 
     public static IReadOnlyList<string> HeadItems { get; } =
     [
@@ -109,7 +113,7 @@ public static partial class SceneContentRules
         && Moves.Contains(friend.Move);
 
     private static bool IsValid(ScenePlace place) =>
-        place is { X: >= -10 and <= 110, Bottom: >= -10 and <= 110, Width: >= 2 and <= 40 };
+        place is { X: >= LowestPlace and <= HighestPlace, Bottom: >= LowestPlace and <= HighestPlace, Width: >= SmallestWidth and <= LargestWidth };
 
     private static bool IsPicture(string name) => PictureName().IsMatch(name);
 

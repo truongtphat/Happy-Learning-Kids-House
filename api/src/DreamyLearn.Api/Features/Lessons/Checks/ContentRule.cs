@@ -79,6 +79,10 @@ public static class ContentRules
     };
 
     /// <summary>Names nobody chose in advance, all with the same kind of value.</summary>
+    public static ContentRule ListOf(ContentRule entryRule, NumberRange range) => ListOf(entryRule, range.Min, range.Max);
+
+    public static ContentRule Whole(NumberRange range) => Whole(range.Min, range.Max);
+
     public static ContentRule MapOf(ContentRule entryRule) => (value, path, problems) =>
     {
         if (value.ValueKind != JsonValueKind.Object)

@@ -28,6 +28,8 @@ Use `content/art/prompts.json` (shared watercolor style + one subject per slug) 
 - One picture for now: add it in the Studio (Art corner → Pictures), which cleans a scan and hides it until it has both names.
 - For every new installation: `content/art-corner/pictures/<id>-<N>.webp` (1400 × 1400, only the lines, ≤ 100 KB) plus an entry in `content/art-corner/art-corner.json`. A changed picture gets the next number, because drawings on devices keep the old one.
 
+AI tools of other people read the short versions of these rules in `api/src/DreamyLearn.Api/Features/Mcp/Guides/art.md` and `scenes.md`: change both together.
+
 ## Reviewing an image
 Check, and report only what fails:
 1. Clearly a **capybara**: boxy head, long flat blunt snout, tiny high ears, no tail (not a bear).

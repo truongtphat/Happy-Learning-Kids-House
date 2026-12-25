@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
+using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 
@@ -53,14 +54,36 @@ public static partial class ToolGuard
             return answer;
         };
 
-    private static async Task<string?> FindRefusalAsync(IServiceProvider services, McpCaller caller, McpTool? tool, CancellationToken cancellationToken)
+    /// <summary>Guides and prompts hold nothing secret, but reading them counts too. They are not in the usage numbers.</summary>
+    public static McpRequestHandler<TRequest, TResult> GuardReading<TRequest, TResult>(McpRequestHandler<TRequest, TResult> next)
+        where TRequest : RequestParams =>
+        async (request, cancellationToken) =>
+        {
+            var services = request.Services!;
+            var caller = await FindCallerAsync(request, cancellationToken);
+            var refusal = await FindLimitAsync(services, caller, cancellationToken) ?? (caller.Areas.Count > 0 ? null : McpErrors.AreaMissing);
+            if (refusal is null)
+            {
+                return await next(request, cancellationToken);
+            }
+
+            if (refusal != McpErrors.CannotCount)
+            {
+                await NoteRefusedAsync(services, caller);
+            }
+
+            throw new McpProtocolException(McpErrors.HintFor(refusal), McpErrorCode.InvalidRequest);
+        };
+
+    private static async Task<string?> FindRefusalAsync(IServiceProvider services, McpCaller caller, McpTool? tool, CancellationToken cancellationToken) =>
+        await FindLimitAsync(services, caller, cancellationToken)
+        ?? (tool is null ? McpErrors.UnknownTool : caller.MayUse(tool) ? null : McpErrors.AreaMissing);
+
+    private static async Task<string?> FindLimitAsync(IServiceProvider services, McpCaller caller, CancellationToken cancellationToken)
     {
         try
         {
-            if (await services.GetRequiredService<CallLimits>().CountAsync(caller, cancellationToken) is { } limit)
-            {
-                return limit;
-            }
+            return await services.GetRequiredService<CallLimits>().CountAsync(caller, cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -68,8 +91,6 @@ public static partial class ToolGuard
             LogFailed(LoggerOf(services), "count", exception.GetType().Name);
             return McpErrors.CannotCount;
         }
-
-        return tool is null ? McpErrors.UnknownTool : caller.MayUse(tool) ? null : McpErrors.AreaMissing;
     }
 
     private static async Task<(CallToolResult Answer, AiCallOutcome Outcome)> RunAsync(

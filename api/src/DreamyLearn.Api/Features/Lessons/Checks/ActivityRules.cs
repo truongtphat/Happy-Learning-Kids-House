@@ -9,9 +9,6 @@ internal static partial class ActivityRules
 {
     public const string Placeholder = "…";
 
-    private const int MinTiles = 2;
-    private const int MaxTiles = 6;
-
     public static void Check(JsonElement lesson, ProblemList problems)
     {
         var activities = lesson.GetProperty("activities");
@@ -173,7 +170,7 @@ internal static partial class ActivityRules
             return;
         }
 
-        if (blanks.GetArrayLength() + extra.Count is < MinTiles or > MaxTiles)
+        if (blanks.GetArrayLength() + extra.Count is var tileCount && (tileCount < LessonLimits.Tiles.Min || tileCount > LessonLimits.Tiles.Max))
         {
             problems.Add(LessonProblems.TileCount, extraPath);
         }

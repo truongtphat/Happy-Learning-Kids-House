@@ -9,7 +9,7 @@ public sealed record IdeaContent(string Title, string Text);
 /// <summary>Something that needs code, such as a new island. Accepting only marks it as wanted.</summary>
 public sealed class IdeaProposal(DreamyLearnDbContext db) : ProposalKind<IdeaContent>(db)
 {
-    private const int MaxTextLength = 10_000;
+    internal const int MaxTextLength = 10_000;
 
     public override string Name => "idea";
 

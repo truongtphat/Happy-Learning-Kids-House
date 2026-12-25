@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-10 Guides for the AI"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -47,3 +47,12 @@ Any AI writes lessons that fit us, without knowing the repo.
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built (2026-12-25).** Seven guides, `GuideLibrary`, `GuideFacts`, resources `guide://dreamylearn/<name>`, three prompts.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| The guides are in `Features/Mcp/Guides/`, not in `content/ai-guides/` | They are part of the program and change with its rules |
+| Nine kinds of activity, not five | M20 added four. Two are in the complete lesson, the other seven have an example of their own |
+| The numbers of the lesson format moved to `LessonLimits.cs` | The checks and the guides read the same ones |
+| Reading a guide as a file and using a prompt count for the limits, but are not in the usage numbers | Those are per tool |
+| The Vietnamese guide was written by AI | Please read `vietnamese.md`: every other AI tool will follow it |

@@ -100,7 +100,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 |---|---|---|---|
 | E1 | Many calls at the same moment | Counted in one database step before the work. Counting fails → refused | M16-04 |
 | E2 | More accounts, keys, tools or connections | Counted per person; new people need you; also a limit for everyone except you together: 5,000 calls a day | M16-04 |
-| E3 | Failing calls to stay below the limit | Every call counts, also refused ones | M16-04 |
+| E3 | Failing calls to stay below the limit | Every call counts, also refused ones, and reading a guide as a file or using a prompt | M16-04 |
 | E4 | Pretend to be another AI tool in the numbers | The name comes from the connection. For guests it is shown as "said by the tool" | M16-04 |
 | E5 | Look better: withdraw bad work, split work into many small parts | Withdrawn work has its own number; the number of decisions is always shown; only your decisions count | M16-09 |
 | E6 | Break the page or a file with a name such as code or a formula | Names are plain text, limited, and escaped everywhere | M16-09 |

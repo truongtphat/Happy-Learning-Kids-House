@@ -15,7 +15,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using ModelContextProtocol;
 using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
 
 namespace DreamyLearn.Api.Tests.Integration;
 
@@ -56,12 +58,44 @@ public sealed class McpTests(PostgresApiFactory factory) : IAsyncLifetime
                 var names = (await tool.ListToolsAsync(cancellationToken: Token)).Select(listed => listed.Name).ToList();
                 Assert.Contains("get_guide", names);
                 Assert.Contains("list_my_work", names);
-                Assert.Contains("start", (await tool.AskAsync("get_guide")).GetProperty("guides").EnumerateArray().Select(name => name.GetString()));
+                Assert.Contains("start", (await tool.AskAsync("get_guide")).GetProperty("guides").EnumerateArray().Select(guide => guide.GetProperty("name").GetString()));
                 Assert.Contains("DreamyLearn", (await tool.AskAsync("get_guide", new { name = "start" })).GetProperty("text").GetString(), StringComparison.Ordinal);
                 Assert.Equal("not_found", await tool.CodeAsync("get_guide", new { name = "../secrets" }));
                 await tool.DisposeAsync();
             }
         }
+    }
+
+    [Fact]
+    public async Task GuidesAreAlsoFilesAndThereAreThreePrompts()
+    {
+        var (_, guest) = await _host.AddGuestAsync();
+        var guide = Assert.Single(await guest.ListResourcesAsync(cancellationToken: Token), file => file.Name == "lessons");
+        var text = Assert.IsType<TextResourceContents>(Assert.Single((await guide.ReadAsync(cancellationToken: Token)).Contents)).Text;
+        Assert.Equal((await guest.AskAsync("get_guide", new { name = "lessons" })).GetProperty("text").GetString(), text);
+
+        Assert.Equal(
+            ["design_lesson", "fill_curriculum_gap", "improve_vietnamese"],
+            (await guest.ListPromptsAsync(cancellationToken: Token)).Select(prompt => prompt.Name).Order(StringComparer.Ordinal));
+        var asked = await guest.GetPromptAsync("design_lesson", new Dictionary<string, object?> { ["goal"] = "Tell the time" }, cancellationToken: Token);
+        Assert.Contains("Tell the time", Assert.IsType<TextContentBlock>(Assert.Single(asked.Messages).Content).Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "E3")]
+    public async Task ReadingGuidesCountsAndEndsWithTheAccess()
+    {
+        var (_, guest) = await _host.AddGuestAsync();
+        for (var call = 0; call < CallLimits.PerMinute; call++)
+        {
+            await guest.ReadResourceAsync("guide://dreamylearn/start", cancellationToken: Token);
+        }
+
+        var refused = await Assert.ThrowsAsync<McpProtocolException>(async () => await guest.ReadResourceAsync("guide://dreamylearn/start", cancellationToken: Token));
+        Assert.Contains("Wait one minute", refused.Message, StringComparison.Ordinal);
+        await Assert.ThrowsAsync<McpProtocolException>(async () =>
+            await guest.GetPromptAsync("fill_curriculum_gap", new Dictionary<string, object?> { ["subject"] = "math" }, cancellationToken: Token));
+        Assert.Equal("limit_reached", await guest.CodeAsync("get_guide"));
     }
 
     [Fact]

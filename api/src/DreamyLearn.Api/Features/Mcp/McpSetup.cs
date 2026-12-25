@@ -1,5 +1,6 @@
 using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.AiSignIn;
+using DreamyLearn.Api.Features.Mcp.Guides;
 using DreamyLearn.Api.Features.Mcp.Tools;
 using DreamyLearn.Api.Features.Mcp.Tools.Design;
 using DreamyLearn.Api.Features.Mcp.Tools.Lessons;
@@ -46,7 +47,13 @@ public static class McpSetup
             .WithTools<ArtCornerTools>()
             .WithTools<SceneTools>()
             .WithTools<ProposalTools>()
-            .WithRequestFilters(filters => filters.AddListToolsFilter(ToolGuard.ShowOnlyOwn).AddCallToolFilter(ToolGuard.Guard));
+            .WithResources(GuideResources.All)
+            .WithPrompts<LessonPrompts>()
+            .WithRequestFilters(filters => filters
+                .AddListToolsFilter(ToolGuard.ShowOnlyOwn)
+                .AddCallToolFilter(ToolGuard.Guard)
+                .AddReadResourceFilter(ToolGuard.GuardReading)
+                .AddGetPromptFilter(ToolGuard.GuardReading));
         return services;
     }
 

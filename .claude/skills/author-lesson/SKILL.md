@@ -32,4 +32,6 @@ Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson cont
 
 Tiles and the number pad come before the keyboard: use `short-answer` only for a word the lesson has already practised, once per lesson, as the last or second last question. Its picture must be a file (`image`); an emoji is not possible.
 
+**AI tools of other people** read `api/src/DreamyLearn.Api/Features/Mcp/Guides/{lessons,vietnamese,curriculum}.md`. When a rule here changes, change it there in the same commit ([how](../../../docs/03-content/content-workflow.md#guides-for-ai-tools)).
+
 **Long words:** prefer answers of at most six letters when three or more stand in a row. Play a new lesson with `pnpm --filter kids e2e all-lessons --project=desktop --grep <lesson-id>`: it fails when a word breaks in the middle on a small phone.

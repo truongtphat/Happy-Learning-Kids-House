@@ -24,14 +24,14 @@ public static partial class ArtCornerRules
     public const int MaxPictures = 60;
     public const int MaxPictureBytes = 100 * 1024;
 
-    private const int MaxNameLength = 40;
+    internal const int MaxNameLength = 40;
     private const int MaxBoxIdLength = 64;
-    private const int MaxBoxes = 6;
-    private const int MaxColors = 12;
-    private const int MinSizes = 2;
-    private const int MaxSizes = 6;
-    private const int ThinnestCrayon = 6;
-    private const int ThickestCrayon = 180;
+    internal const int MaxBoxes = 6;
+    internal const int MaxColors = 12;
+    internal const int MinSizes = 2;
+    internal const int MaxSizes = 6;
+    internal const int ThinnestCrayon = 6;
+    internal const int ThickestCrayon = 180;
 
     public static IReadOnlyList<string> Themes { get; } = ["friends", "sea", "garden", "space", "dinosaurs", "farm", "forest", "other"];
 
