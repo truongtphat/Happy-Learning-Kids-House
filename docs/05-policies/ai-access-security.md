@@ -114,7 +114,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | No. | Someone tries to … | What stops it | Card |
 |---|---|---|---|
 | F1 | Read or change data of families by any tool, id or odd input | MCP uses **its own database login without rights to those tables**. A mistake in our code then gives an error, not data | M16-04 |
-| F2 | Learn something from error messages, times or logs | Errors have only our codes; keys, emails and texts are never logged | M16-04 |
+| F2 | Learn something from error messages, times or logs | Errors have only our codes; keys, emails and texts are never logged, nor the names a tool sends. The MCP package may not write to the log, only our own guard | M16-04 |
 | F3 | Connect an AI tool to a parent account | The sign-in accepts Studio accounts only | M16-14 |
 
 ## What stays possible

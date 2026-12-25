@@ -65,7 +65,15 @@ public static partial class ToolGuard
             var refusal = await FindLimitAsync(services, caller, cancellationToken) ?? (caller.Areas.Count > 0 ? null : McpErrors.AreaMissing);
             if (refusal is null)
             {
-                return await next(request, cancellationToken);
+                try
+                {
+                    return await next(request, cancellationToken);
+                }
+                catch (Exception exception) when (exception is not (McpException or OperationCanceledException))
+                {
+                    LogFailed(LoggerOf(services), "reading", exception.GetType().Name);
+                    throw;
+                }
             }
 
             if (refusal != McpErrors.CannotCount)

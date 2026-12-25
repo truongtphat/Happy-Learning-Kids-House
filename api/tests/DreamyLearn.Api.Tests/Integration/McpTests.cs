@@ -320,6 +320,25 @@ public sealed class McpTests(PostgresApiFactory factory) : IAsyncLifetime
         Assert.DoesNotContain(key, _host.Logs.All, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [Trait(Attack.Number, "F2")]
+    [InlineData("tools/call", """{"name":"private-words\nfail: made up","arguments":{}}""")]
+    [InlineData("tools/call", """{"name":"get_guide","arguments":{"private-words":"private-words"}}""")]
+    [InlineData("resources/read", """{"uri":"guide://private-words"}""")]
+    [InlineData("prompts/get", """{"name":"private-words","arguments":{"goal":"private-words"}}""")]
+    [InlineData("private-words", "{}")]
+    [InlineData("notifications/private-words", "{}")]
+    public async Task NothingAToolSaysIsInTheLog(string method, string values)
+    {
+        var (key, _) = await _host.AddGuestAsync();
+
+        using var answer = await PostAsync("/mcp/guest", key, body: $$"""{"jsonrpc":"2.0","id":1,"method":"{{method}}","params":{{values}}}""");
+
+        Assert.True((int)answer.StatusCode < 500);
+        Assert.NotEmpty(_host.Logs.All);
+        Assert.DoesNotContain("private-words", _host.Logs.All, StringComparison.Ordinal);
+    }
+
     private static async Task RefusedAsync(DreamyLearnDbContext db, string sql)
     {
 #pragma warning disable EF1002

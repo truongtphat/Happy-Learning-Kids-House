@@ -14,6 +14,7 @@ namespace DreamyLearn.Api.Features.Mcp;
 public static class McpSetup
 {
     private const string GuestPolicy = "AiGuest";
+    private const string PackageLog = "ModelContextProtocol";
 
     private static readonly string[] _streamMethods = [HttpMethods.Get, HttpMethods.Delete];
 
@@ -24,6 +25,8 @@ public static class McpSetup
 
     public static IServiceCollection AddAiTools(this IServiceCollection services)
     {
+        // The package logs the names a tool sends, which can be any text. ToolGuard logs our mistakes instead.
+        services.AddLogging(logging => logging.AddFilter(PackageLog, LogLevel.None));
         services.AddScoped<CallLimits>();
         services.AddScoped<CallRecorder>();
         services.AddScoped<ProposalWriter>();

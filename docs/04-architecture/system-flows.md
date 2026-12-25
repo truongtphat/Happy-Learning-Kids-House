@@ -363,6 +363,7 @@ flowchart TB
 | Access ends while a call is running | The call saves before the admin gets the answer, or not at all | Calls that save share a database lock (`AiAccessLock`); switching off, pausing, disconnecting, ending a key, a new password or second step and a copied token take it alone. Uploads follow the same rule |
 | Counting fails | `try_again_later` | Without a count there is no limit |
 | Recording fails | The call works; the log notes it | Numbers are only nice to have |
+| A tool or guide of ours crashes | `internal_error`; the log has only the tool and the kind of mistake. The MCP package itself is silent | It would log every name a tool sends, which can be any text or a made-up line |
 | 50 refused calls in this and the last ten minutes (admin 500) | `connection_paused` until the tool has been quiet for up to 20 minutes; one entry in the security log | A tool that repeats a refused call would go on for ever |
 | Everyone together is at 5,000 calls a day | Refused for everyone except the admin | Nobody can use up the admin's day |
 | Unknown argument, such as `status` | `invalid_arguments` | Leaving it out silently looks like it worked |
