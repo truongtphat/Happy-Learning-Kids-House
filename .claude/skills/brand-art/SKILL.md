@@ -20,7 +20,7 @@ Use `content/art/prompts.json` (shared watercolor style + one subject per slug) 
 
 ## Nunu poses and lesson scenes
 - **Pose:** cut out, 480 px high, feet on the lower edge, ≤ 25 KB, `apps/kids/public/art/nunu/<pose>-v1.webp`. Draw the scarf outline into `packages/image-pipeline/nunu-outlines.json` (pose pixels), run `pnpm --filter @dreamylearn/image-pipeline nunu-layers <artDir> <pose>`, then add size and eye position in `apps/kids/src/shared/ui/nunu.ts`. Check every outfit color by eye: gaps in the scarf and color on the chest are the usual faults.
-- **Scene:** `content/scenes/<id>/` with `scene.json`, `background.webp` (1600 px wide, no movement or characters in it) and friends (512 px); ≤ 200 KB in all. The lower half must work cut to an upright phone: look for straight edges there. Raise `version` once a scene is published, then `pnpm --filter @dreamylearn/content validate`.
+- **Scene:** made in the Studio ([guide](../../../docs/03-content/making-scenes.md)); it sizes the pictures and removes the white. Only the scenes a new database starts with are files: `content/scenes/<id>/` with `scene.json`, `background.webp` (1600 px wide, no movement or characters in it) and friends (512 px); ≤ 200 KB in all. The lower half must work cut to an upright phone: look for straight edges there. Raise `version` once a scene is published, then `pnpm --filter @dreamylearn/content validate`.
 - Show the result with `pnpm --filter kids e2e:demo` (videos in `apps/kids/demo-results/`).
 
 ## Coloring pictures (Art corner)

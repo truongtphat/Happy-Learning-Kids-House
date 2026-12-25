@@ -2,7 +2,7 @@
 category: delivery
 title: "M15-13 Security review"
 status: todo
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -11,7 +11,7 @@ milestone: M15
 feature: M15-REV
 type: review
 wave: 10
-depends_on: [M15-12]
+depends_on: [M15-TB]
 model: main
 owns: [docs/05-policies/]
 ---
