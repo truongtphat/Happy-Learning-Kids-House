@@ -629,7 +629,10 @@
       "nameTooLong": "A name has at most 40 letters.",
       "notFound": "This scene or place was not found.",
       "notPublished": "Publish this scene first.",
-      "tooMany": "There is room for 200 scenes."
+      "tooMany": "There is room for 200 scenes.",
+      "cannotPrepare": "This browser cannot prepare pictures. Use Chrome or Edge.",
+      "tooDetailed": "This picture has too much detail. Use a simpler one.",
+      "wrongFile": "This file cannot be used. Choose PNG, JPG or WebP, at most 12 MB."
     },
     "canvas": {
       "screen": "Screen",
@@ -647,6 +650,37 @@
     "conflict": {
       "loadNewer": "Load the newer one",
       "keepMine": "Keep mine as a copy"
+    },
+    "panel": {
+      "back": "Back to the whole scene",
+      "chooseBackground": "Choose a background",
+      "choosePicture": "Choose a picture",
+      "remove": "Remove",
+      "search": "Find a picture",
+      "noPictures": "No picture found.",
+      "uploadHelp": "PNG, JPG or WebP, at most 12 MB",
+      "pictureName": "Name of the picture",
+      "before": "Before",
+      "after": "After",
+      "preparing": "Preparing the picture…",
+      "totalSize": "All pictures: {{size}} of 200 KB",
+      "percent": "{{label}} (%)",
+      "degrees": "{{label}} (°)",
+      "full": "A scene has room for six friends.",
+      "order": "Order",
+      "hiddenHere": "Hidden on phones, so it has no place here."
+    },
+    "colors": {
+      "mustard": "Mustard",
+      "coral": "Coral",
+      "teal": "Teal",
+      "lilac": "Lilac",
+      "cream": "Cream",
+      "blue": "Blue",
+      "green": "Green",
+      "rose": "Rose",
+      "plum": "Plum",
+      "sand": "Sand"
     }
   }
 }

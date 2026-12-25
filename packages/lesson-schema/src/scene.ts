@@ -100,8 +100,9 @@ export type SceneDraft = z.infer<typeof sceneDraftSchema>;
 export type SceneRef = z.infer<typeof sceneRefSchema>;
 
 /** Every picture a scene needs, each once. */
-export function sceneImages(scene: Scene): string[] {
-  const images = [scene.background, ...scene.friends.map((friend) => friend.image)];
+export function sceneImages(scene: Scene | SceneDraft): string[] {
+  const images = scene.friends.map((friend) => friend.image);
+  if (scene.background) images.unshift(scene.background);
   if (scene.cheer.crossing) images.push(scene.cheer.crossing);
   return [...new Set(images)];
 }

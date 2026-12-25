@@ -38,10 +38,11 @@ const limitPosition = (value: number) => limit(value, MIN_POSITION, MAX_POSITION
 export const placeOn = (friend: SceneFriend, screen: Screen): ScenePlace | undefined =>
   screen === 'wide' ? friend.place : friend.phonePlace;
 
+const isNear = (a: ScenePlace, b: ScenePlace) =>
+  Math.abs(a.x - b.x) < b.width / 2 && Math.abs(a.bottom - b.bottom) < b.width;
+
 function freePlace(places: readonly ScenePlace[], taken: readonly ScenePlace[]): ScenePlace {
-  const free = places.find(
-    (place) => !taken.some(({ x, bottom }) => x === place.x && bottom === place.bottom),
-  );
+  const free = places.find((place) => !taken.some((other) => isNear(other, place)));
   return { ...(free ?? places[0]!) };
 }
 

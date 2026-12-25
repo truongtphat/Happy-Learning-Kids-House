@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M15-11 Studio: checks and publishing"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
   - 08-delivery/roadmap-tasks.md

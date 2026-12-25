@@ -5,7 +5,6 @@ import { Link, useParams } from 'react-router';
 import { useLoadable } from '../../../shared/api/use-loadable';
 import { Notice } from '../../../shared/ui/Notice';
 import { listMedia } from '../../media/media-api';
-import { mediaFileName, mediaName } from '../../media/media-name';
 import type { StaffResult } from '../../session/staff-call';
 import { readSceneContent } from '../scene-content';
 import { getScene } from '../scenes-api';
@@ -22,13 +21,12 @@ async function openScene(sceneId: string): Promise<StaffResult<OpenScene>> {
   if (!scene.ok) return scene;
   const content = readSceneContent(scene.data);
   if (!content) return { ok: false, errorKey: 'errors.generic' };
-  const pictures = media.ok ? media.data : [];
   return {
     ok: true,
     data: {
       detail: scene.data,
       content,
-      pictureNames: new Map(pictures.map((asset) => [mediaFileName(asset), mediaName(asset)])),
+      pictures: media.ok ? media.data : [],
     },
   };
 }

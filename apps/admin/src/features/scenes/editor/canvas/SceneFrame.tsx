@@ -21,7 +21,7 @@ const SIZES = {
   tablet: { width: 820, height: 1180 },
   phone: { width: 390, height: 844 },
 } as const;
-type Size = keyof typeof SIZES;
+export type ScreenSize = keyof typeof SIZES;
 
 /** The kids app celebrates this long, plus a moment to look at it. */
 const CELEBRATION_MS = 4_500;
@@ -29,6 +29,8 @@ const CELEBRATION_MS = 4_500;
 type SceneFrameProps = HandleActions & {
   kidsOrigin: string;
   scene: SceneDraft;
+  size: ScreenSize;
+  onSize: (size: ScreenSize) => void;
   selectedId: string | undefined;
   nameOf: (friend: SceneFriend) => string;
   loadPictures: LoadPictures;
@@ -38,6 +40,8 @@ type SceneFrameProps = HandleActions & {
 export function SceneFrame({
   kidsOrigin,
   scene,
+  size,
+  onSize,
   selectedId,
   nameOf,
   loadPictures,
@@ -46,7 +50,6 @@ export function SceneFrame({
   const { t } = useTranslation();
   const language = useLanguage();
   const frame = useRef<HTMLIFrameElement>(null);
-  const [size, setSize] = useState<Size>('wide');
   const [moment, setMoment] = useState<Moment>('thinking');
   const [isCelebrating, setIsCelebrating] = useState(false);
   const { isReady, hasFailed, layout, play, tryAgain, attempt } = useSceneFrame({
@@ -78,7 +81,7 @@ export function SceneFrame({
         <FilterButtons
           label={t('scenes.canvas.screen')}
           value={size}
-          onChange={setSize}
+          onChange={onSize}
           options={[
             { value: 'wide', label: t('scenes.screens.wide') },
             { value: 'tablet', label: t('scenes.screens.tablet') },

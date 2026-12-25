@@ -629,7 +629,10 @@
       "nameTooLong": "Tên có tối đa 40 chữ.",
       "notFound": "Không tìm thấy cảnh hoặc nơi dùng này.",
       "notPublished": "Hãy xuất bản cảnh này trước.",
-      "tooMany": "Chỉ có chỗ cho 200 cảnh."
+      "tooMany": "Chỉ có chỗ cho 200 cảnh.",
+      "cannotPrepare": "Trình duyệt này không chuẩn bị được hình. Hãy dùng Chrome hoặc Edge.",
+      "tooDetailed": "Hình này quá nhiều chi tiết. Hãy dùng hình đơn giản hơn.",
+      "wrongFile": "Không dùng được tệp này. Hãy chọn PNG, JPG hoặc WebP, tối đa 12 MB."
     },
     "canvas": {
       "screen": "Màn hình",
@@ -647,6 +650,37 @@
     "conflict": {
       "loadNewer": "Tải bản mới hơn",
       "keepMine": "Giữ bản của tôi thành bản sao"
+    },
+    "panel": {
+      "back": "Về lại cả cảnh",
+      "chooseBackground": "Chọn nền",
+      "choosePicture": "Chọn hình",
+      "remove": "Xóa",
+      "search": "Tìm hình",
+      "noPictures": "Không tìm thấy hình nào.",
+      "uploadHelp": "PNG, JPG hoặc WebP, tối đa 12 MB",
+      "pictureName": "Tên hình",
+      "before": "Trước",
+      "after": "Sau",
+      "preparing": "Đang chuẩn bị hình…",
+      "totalSize": "Tất cả hình: {{size}}/200 KB",
+      "percent": "{{label}} (%)",
+      "degrees": "{{label}} (°)",
+      "full": "Một cảnh có chỗ cho sáu bạn.",
+      "order": "Thứ tự",
+      "hiddenHere": "Đang ẩn trên điện thoại nên không có vị trí ở đây."
+    },
+    "colors": {
+      "mustard": "Vàng mù tạt",
+      "coral": "San hô",
+      "teal": "Xanh ngọc",
+      "lilac": "Tím nhạt",
+      "cream": "Kem",
+      "blue": "Xanh dương",
+      "green": "Xanh lá",
+      "rose": "Hồng",
+      "plum": "Tím mận",
+      "sand": "Màu cát"
     }
   }
 }
