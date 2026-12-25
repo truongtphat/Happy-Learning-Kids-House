@@ -62,6 +62,7 @@ related:
 ## Recent handoff notes
 - 2026-12-25 (M16-04): `/mcp` and `/mcp/guest` answer with the first two tools, limits and numbers. An existing database needs the migration `AddAiUsage`, then `prepare-mcp-login`.
 - 2026-12-25 (M16-08): the Studio has the inbox; lessons in review list all texts, right answers and changes. Migration `AddLessonSentAt`, then `prepare-mcp-login` again. 
+- 2026-12-25 (M16-09): the Studio shows how AI access is used. Every attack on the list has a test. Next: M16-10.
 - 2026-12-25 (M16-06): AI tools can upload pictures and propose scenes, coloring pictures, crayons and ideas; the review shows where a picture comes from. Migration `AddPictureUpload`, then `prepare-mcp-login` again. Next: M16-09, M16-10.
 - 2026-12-25 (M16-05): AI tools can plan, write, check, correct and send lessons, and propose levels.
 - 2026-12-25 (M16-14, M16-07): AI tools can sign in, and the Studio has the pages for it: asking, approving, guests, connecting, security log. Tried with the real Claude Code and Codex 0.180.0. Not pushed yet. An existing database needs the migrations `AddAiSignIn` and `AddMadeWith`.

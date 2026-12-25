@@ -15,6 +15,8 @@ export type SecurityEvent = Schemas['SecurityEventResponse'];
 export type ConnectRequest = Schemas['ConnectRequestResponse'];
 export type AiConnection = Schemas['AiConnectionResponse'];
 
+export type Usage = Schemas['UsageResponse'];
+
 export const REQUEST_ENDED = 'aiAccess.connect.ended';
 
 const ERROR_KEYS = {
@@ -103,6 +105,10 @@ export const saveSettings = (body: AiSettings): Promise<StaffResult<AiSettings>>
 
 export const loadSecurityLog = (): Promise<StaffResult<SecurityEvent[]>> =>
   call(() => client().GET('/staff/ai-access/log'));
+
+/** Days in UTC, both included. */
+export const loadUsage = (from: string, to: string): Promise<StaffResult<Usage>> =>
+  call(() => client().GET('/staff/ai-usage', { params: { query: { From: from, To: to } } }));
 
 export const loadConnectRequest = (id: string): Promise<StaffResult<ConnectRequest>> =>
   call(() => client().GET('/staff/ai-connect/{id}', byId(id)));

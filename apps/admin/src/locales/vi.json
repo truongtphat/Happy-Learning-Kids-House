@@ -772,7 +772,8 @@
       "connect": "Công cụ đã kết nối",
       "people": "Mọi người",
       "guests": "Khách",
-      "log": "Nhật ký bảo mật"
+      "log": "Nhật ký bảo mật",
+      "usage": "Mức sử dụng"
     },
     "areas": {
       "lessons": "Bài học",
@@ -930,6 +931,64 @@
       "terms": "Vui lòng đồng ý với điều khoản đóng góp.",
       "checkWord": "Từ kiểm tra chưa đúng. Sau năm lần sai, yêu cầu sẽ bị từ chối.",
       "changed": "Nội dung đã thay đổi từ khi bạn mở. Hãy xem lại."
+    },
+    "usage": {
+      "period": "Thời gian",
+      "days": "{{days}} ngày",
+      "onlyYours": "Đây là số liệu của riêng bạn.",
+      "empty": "Không có công cụ AI nào được dùng trong thời gian này.",
+      "notRecorded": "Chúng tôi không bao giờ ghi lại nội dung đã hỏi hay đã viết. Chi phí của AI nằm trong tài khoản của người dùng nó. Ngày được tính theo giờ UTC.",
+      "tiles": {
+        "calls": "Lượt gọi",
+        "errors": "Lượt gọi bị lỗi",
+        "made": "Bản nháp và đề xuất đã tạo",
+        "accepted": "Được duyệt, trong số đã quyết định"
+      },
+      "withdrawnToo": "trong đó {{number}} đã rút lại",
+      "partOf": "{{part}} trên {{whole}}",
+      "seconds": "{{value}} giây",
+      "perDay": "Lượt gọi mỗi ngày",
+      "callsInAll_one": "Tổng cộng {{number}} lượt gọi",
+      "callsInAll_other": "Tổng cộng {{number}} lượt gọi",
+      "callsOnDay_one": "{{number}} lượt gọi ngày {{day}}",
+      "callsOnDay_other": "{{number}} lượt gọi ngày {{day}}",
+      "barsHint": "{{name}}: chọn ngày bằng phím mũi tên",
+      "asTable": "Xem dạng bảng",
+      "otherTools": "Công cụ khác",
+      "saidByTool": "{{name}} (công cụ tự xưng)",
+      "tools": "Công cụ",
+      "people": "Mọi người",
+      "problems": "Vấn đề thường gặp nhất",
+      "problemsHint": "Vấn đề đầu tiên của mỗi câu trả lời. Nếu cùng một vấn đề lặp lại nhiều lần thì hướng dẫn chưa rõ.",
+      "columns": {
+        "day": "Ngày",
+        "tool": "Công cụ",
+        "calls": "Lượt gọi",
+        "errors": "Lỗi",
+        "time": "Thời gian trung bình",
+        "last": "Dùng lần cuối",
+        "person": "Người",
+        "made": "Đã tạo",
+        "accepted": "Được duyệt",
+        "declined": "Bị từ chối",
+        "withdrawn": "Đã rút lại",
+        "waiting": "Đang chờ",
+        "rounds": "Số lần gửi đến khi được duyệt",
+        "problem": "Vấn đề",
+        "guide": "Hướng dẫn",
+        "count": "Số lần"
+      },
+      "codes": {
+        "area_missing": "Không được phép trong phạm vi này",
+        "limit_reached": "Quá nhiều lượt gọi trong một phút",
+        "day_limit_reached": "Đã hết lượt gọi trong ngày",
+        "connection_paused": "Tạm dừng sau nhiều lượt bị từ chối",
+        "unknown_tool": "Công cụ này không tồn tại",
+        "invalid_arguments": "Thông số sai hoặc bị thiếu",
+        "not_found": "Không tồn tại hoặc không thuộc về họ",
+        "internal_error": "Lỗi của chúng tôi",
+        "changed_since": "Đã thay đổi từ khi đọc"
+      }
     }
   },
   "inbox": {

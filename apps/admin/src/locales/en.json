@@ -772,7 +772,8 @@
       "connect": "Connected tools",
       "people": "People",
       "guests": "Guests",
-      "log": "Security log"
+      "log": "Security log",
+      "usage": "Usage"
     },
     "areas": {
       "lessons": "Lessons",
@@ -930,6 +931,64 @@
       "terms": "Please accept the contributor terms.",
       "checkWord": "This is not the check word. After five wrong words the request is declined.",
       "changed": "This changed since you opened it. Look again."
+    },
+    "usage": {
+      "period": "Time",
+      "days": "{{days}} days",
+      "onlyYours": "These are your own numbers.",
+      "empty": "No AI tool was used in this time.",
+      "notRecorded": "We never record what was asked or written. What the AI costs is in the account of the person who uses it. Days are counted in UTC.",
+      "tiles": {
+        "calls": "Calls",
+        "errors": "Calls with an error",
+        "made": "Drafts and proposals made",
+        "accepted": "Accepted, of those decided"
+      },
+      "withdrawnToo": "{{number}} of them taken back",
+      "partOf": "{{part}} of {{whole}}",
+      "seconds": "{{value}} s",
+      "perDay": "Calls per day",
+      "callsInAll_one": "{{number}} call in all",
+      "callsInAll_other": "{{number}} calls in all",
+      "callsOnDay_one": "{{number}} call on {{day}}",
+      "callsOnDay_other": "{{number}} calls on {{day}}",
+      "barsHint": "{{name}}: choose a day with the arrow keys",
+      "asTable": "Show as a table",
+      "otherTools": "Other tools",
+      "saidByTool": "{{name}} (says the tool itself)",
+      "tools": "Tools",
+      "people": "People",
+      "problems": "Most frequent problems",
+      "problemsHint": "The first problem of each answer. The same one again and again means that the guide is not clear.",
+      "columns": {
+        "day": "Day",
+        "tool": "Tool",
+        "calls": "Calls",
+        "errors": "Errors",
+        "time": "Average time",
+        "last": "Last used",
+        "person": "Person",
+        "made": "Made",
+        "accepted": "Accepted",
+        "declined": "Declined",
+        "withdrawn": "Taken back",
+        "waiting": "Waiting",
+        "rounds": "Rounds until accepted",
+        "problem": "Problem",
+        "guide": "Guide",
+        "count": "Times"
+      },
+      "codes": {
+        "area_missing": "Not allowed in this area",
+        "limit_reached": "Too many calls in a minute",
+        "day_limit_reached": "Calls for the day used up",
+        "connection_paused": "Paused after many refused calls",
+        "unknown_tool": "This tool does not exist",
+        "invalid_arguments": "Wrong or missing arguments",
+        "not_found": "Does not exist, or is not theirs",
+        "internal_error": "Our mistake",
+        "changed_since": "Changed since it was read"
+      }
     }
   },
   "inbox": {

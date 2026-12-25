@@ -97,7 +97,7 @@ ai_tool           (id, client_id [unique], display_name, redirect_uris, permissi
 ai_connection     (id, application_id, subject [staff id], status, creation_date, …)   -- one per "Allow"; every token belongs to one and ends with it
 ai_token          (id, application_id, authorization_id, reference_id [unique, hashed], payload [encrypted], status, expiration_date, …)
 ai_scope          (id, name, …)   -- comes with the package, stays empty
-ai_call           (id, at, staff_id, client, tool, outcome: Done|Problem|Refused|Failed, code?, duration_ms, request_bytes, answer_bytes, item_id?)   -- one per call, 90 days. Never what was written or asked
+ai_call           (id, at, staff_id, client, tool, outcome: Done|Problem|Refused|Failed, code?, duration_ms, request_bytes, answer_bytes, item_id?)   -- one per call, 90 days. code: the first problem in the content, else of the call. Never what was written or asked
 ai_usage_day      (day, staff_id, client, tool, calls, problems, refused, failed, total_ms)   -- key: the first four; totals, 400 days
 ai_call_count     (who, window: Minute|Day|Refused, starts_at, calls)   -- key: the first three; only for limits, 2 days. who: person, connection, or zeros for everyone together
 ai_settings       (id, access_on, requests_on)   -- one row; without it AI access is off

@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-09 Studio: usage metrics"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -50,3 +50,12 @@ Answer three questions: Is it used? Does it work? Is the result good?
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `i18n-check` skill.
 
 ## Report
+**Built (2026-12-25).** `features/ai-access/usage/`, as the tab "Usage" under AI access; contributors have it too. Looked at in the browser with sample numbers: desktop, phone, both languages.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| One row of bars for each AI tool, all with the same scale and color, instead of colored parts in one bar | Nothing depends on color, and the calm palette has no colors for this. At most four rows; the smaller ones join as "Other tools" |
+| One table shows the same numbers as the bars; a day is also read by pointer or arrow keys | A focus stop for each of 90 bars would be tiring |
+| The guide is named, not linked | Guides are texts for AI tools (M16-10); the Studio has no page for them |
+| The API now records the first problem in the content instead of only `invalid_content`, also when the call itself worked | Otherwise the list could not show which guide is unclear |
+| E5 and E6 are tested on the server, E6 also on the page | Names are cleaned there and shown as plain text here |

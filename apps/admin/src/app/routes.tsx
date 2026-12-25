@@ -106,6 +106,13 @@ export const appRoutes: RouteObject[] = [
             }),
           },
           {
+            path: 'usage',
+            hydrateFallbackElement: <></>,
+            lazy: async () => ({
+              Component: (await import('../features/ai-access/usage/UsageScreen')).UsageScreen,
+            }),
+          },
+          {
             path: 'log',
             hydrateFallbackElement: <></>,
             lazy: async () => ({

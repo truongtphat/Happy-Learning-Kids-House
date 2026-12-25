@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.Mcp;
 using DreamyLearn.Api.Features.Mcp.Usage;
+using DreamyLearn.Api.Features.Proposals;
 using DreamyLearn.Api.Tests.Mcp;
 using DreamyLearn.Api.Tests.Proposals;
 using DreamyLearn.Api.Tests.Security;
@@ -130,6 +131,7 @@ public sealed class McpLimitTests(PostgresApiFactory factory) : IAsyncLifetime
 
     [Fact]
     [Trait(Attack.Number, "E4")]
+    [Trait(Attack.Number, "E6")]
     public async Task TheNameOfTheToolComesFromTheConnection()
     {
         var (personId, studio, person) = await _host.ConnectAsync(StaffRole.Contributor, "Something Else", AiAreas.Ideas);
@@ -166,6 +168,40 @@ public sealed class McpLimitTests(PostgresApiFactory factory) : IAsyncLifetime
         var stored = await ApiTestClient.QueryDatabaseAsync(factory, async db =>
             string.Join('\n', await db.Database.SqlQuery<string>($"SELECT ai_call::text AS \"Value\" FROM ai_call UNION ALL SELECT ai_usage_day::text FROM ai_usage_day").ToListAsync(Token)));
         Assert.DoesNotContain(Marker, stored, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "E5")]
+    public async Task TakingBackWorkDoesNotMakeTheNumbersBetter()
+    {
+        var (_, studio, person) = await _host.ConnectAsync(StaffRole.Contributor, areas: AiAreas.Ideas);
+        using var _ = studio;
+        var ids = new List<Guid>();
+        foreach (var title in new[] { "Good", "Bad", "Taken back", "Waiting" })
+        {
+            ids.Add((await person.AskAsync("propose_idea", new { title, text = "Text" })).GetProperty("id").GetGuid());
+        }
+
+        Assert.Null(await person.CodeAsync("update_proposal", new { proposalId = ids[0], content = new { title = "Good", text = "Better" } }));
+        await person.AskAsync("withdraw_proposal", new { proposalId = ids[2] });
+        var good = await _host.Admin.GetFromJsonAsync<ProposalResponse>($"/staff/proposals/{ids[0]}", Token);
+        using var ownDecision = await studio.PostAsJsonAsync($"/staff/proposals/{ids[1]}/accept", new { good!.ContentHash }, Token);
+        using var accepted = await _host.Admin.PostAsJsonAsync($"/staff/proposals/{ids[0]}/accept", new { good.ContentHash }, Token);
+        using var declined = await _host.Admin.PostAsJsonAsync($"/staff/proposals/{ids[1]}/decline", new { note = "No" }, Token);
+
+        Assert.Equal((HttpStatusCode.Forbidden, HttpStatusCode.OK, HttpStatusCode.OK), (ownDecision.StatusCode, accepted.StatusCode, declined.StatusCode));
+        var work = Assert.Single((await UsageAsync(studio)).Work);
+        Assert.Equal((4, 1, 1, 1, 1, 2), (work.Made, work.Accepted, work.Declined, work.Withdrawn, work.Waiting, work.Rounds));
+    }
+
+    [Fact]
+    public async Task TheFirstProblemOfTheContentIsCounted()
+    {
+        var (_, studio, person) = await _host.ConnectAsync(StaffRole.Contributor, areas: AiAreas.Ideas);
+        using var _ = studio;
+        await person.AskAsync("propose_idea", new { title = " ", text = "Text" });
+
+        Assert.Equal(new UsageProblem("propose_idea", "invalid_text", 1), Assert.Single((await UsageAsync(studio)).Problems));
     }
 
     [Fact]
