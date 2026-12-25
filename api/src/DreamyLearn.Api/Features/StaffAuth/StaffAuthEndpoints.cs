@@ -85,7 +85,7 @@ public static class StaffAuthEndpoints
         }
 
         var staff = await db.StaffUsers.FirstOrDefaultAsync(user => user.Email == email, cancellationToken);
-        if (staff is null)
+        if (staff?.PasswordHash is null)
         {
             passwordHasher.VerifyHashedPassword(ThrowAwayStaff(), _dummyHash, password);
             return InvalidCredentials();

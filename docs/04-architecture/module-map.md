@@ -76,6 +76,7 @@ Apps never import each other. Packages never import an app.
 |---|---|
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
+| `AiAccess` | Who may work with an AI tool and on what: areas, state, guest keys, check word, main switch |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
 | `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneUseEndpoints.cs` chooses the scene of an island or lesson. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |

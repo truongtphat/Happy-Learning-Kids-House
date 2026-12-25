@@ -61,3 +61,6 @@ People can ask for access by making an account, you decide, and you can let in g
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**In progress (2026-12-25).** Built: tables with their database rules (`AddAiAccess`), `AiAreas`, `GuestKeyRules`, `CheckWord`, `AiAccessCheck`. Still to do: all endpoints, the policy `Contributor` and `/staff/me` for contributors, `GuestKeyAuthentication`, security events, clean-up of old requests, attack tests A1, A2, A4 to A7 and C1, the API client.
+- One table more than planned: `ai_settings` for the two switches; without its row everything is off.
+- Authors and reviewers have only the areas they are given; the admin has all.

@@ -35,9 +35,22 @@ public sealed class ChildProfile
 public sealed class StaffUser
 {
     public required Guid Id { get; set; }
-    public required string Email { get; set; }
-    public required string PasswordHash { get; set; }
+    // Guests have neither email nor password, so they cannot sign in.
+    public required string? Email { get; set; }
+    public required string? PasswordHash { get; set; }
     public required StaffRole Role { get; set; }
+
+    // Only for contributors and guests, except the areas and a pause.
+    public string? Name { get; set; }
+    public string[] Areas { get; set; } = [];
+    public AccessState? AccessState { get; set; }
+    public string? Reason { get; set; }
+    public string? Note { get; set; }
+    public string? TermsVersion { get; set; }
+    public string? CheckWord { get; set; }
+    public int CheckMisses { get; set; }
+    public DateTimeOffset? RequestedAt { get; set; }
+    public DateTimeOffset? DecidedAt { get; set; }
 }
 
 public enum StaffRole
@@ -45,4 +58,6 @@ public enum StaffRole
     Admin,
     Author,
     Reviewer,
+    Contributor,
+    Guest,
 }

@@ -33,6 +33,10 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<LearningPath> LearningPaths => Set<LearningPath>();
     public DbSet<LearningPathItem> LearningPathItems => Set<LearningPathItem>();
     public DbSet<LearningPathChild> LearningPathChildren => Set<LearningPathChild>();
+    public DbSet<GuestKey> GuestKeys => Set<GuestKey>();
+    public DbSet<PasswordReset> PasswordResets => Set<PasswordReset>();
+    public DbSet<SecurityEvent> SecurityEvents => Set<SecurityEvent>();
+    public DbSet<AiSettings> AiSettings => Set<AiSettings>();
     public DbSet<MetricCounter> MetricCounters => Set<MetricCounter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -45,6 +49,47 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureMetrics(modelBuilder);
         ConfigureArtCorner(modelBuilder);
         ConfigureScenes(modelBuilder);
+        ConfigureAiAccess(modelBuilder);
+    }
+
+    private static void ConfigureAiAccess(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<GuestKey>(entity =>
+        {
+            entity.ToTable("guest_key");
+            entity.HasKey(key => key.Id);
+            entity.Property(key => key.Id).ValueGeneratedNever();
+            entity.Property(key => key.Hash).HasMaxLength(64);
+            entity.HasIndex(key => key.Hash).IsUnique();
+            entity.HasIndex(key => key.StaffId);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(key => key.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<PasswordReset>(entity =>
+        {
+            entity.ToTable("password_reset");
+            entity.HasKey(reset => reset.Hash);
+            entity.Property(reset => reset.Hash).HasMaxLength(64);
+            entity.HasIndex(reset => reset.StaffId);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(reset => reset.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<SecurityEvent>(entity =>
+        {
+            entity.ToTable("security_event");
+            entity.HasKey(entry => entry.Id);
+            entity.Property(entry => entry.Id).ValueGeneratedNever();
+            entity.Property(entry => entry.Kind).HasMaxLength(40);
+            entity.Property(entry => entry.Detail).HasMaxLength(100);
+            entity.HasIndex(entry => entry.At);
+        });
+
+        modelBuilder.Entity<AiSettings>(entity =>
+        {
+            entity.ToTable("ai_settings", table => table.HasCheckConstraint("ck_ai_settings_only_one", $"id = {Entities.AiSettings.OnlyId}"));
+            entity.HasKey(settings => settings.Id);
+            entity.Property(settings => settings.Id).ValueGeneratedNever();
+        });
     }
 
     private static void ConfigureScenes(ModelBuilder modelBuilder)
@@ -237,11 +282,25 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
 
         modelBuilder.Entity<StaffUser>(entity =>
         {
-            entity.ToTable("staff_user");
+            entity.ToTable("staff_user", table =>
+            {
+                table.HasCheckConstraint(
+                    "ck_staff_user_only_guests_without_sign_in",
+                    "(role = 'Guest') = (email IS NULL) AND (role = 'Guest') = (password_hash IS NULL)");
+                table.HasCheckConstraint(
+                    "ck_staff_user_outsiders_have_a_state",
+                    "role NOT IN ('Contributor', 'Guest') OR access_state IS NOT NULL");
+            });
             entity.HasKey(staff => staff.Id);
             entity.Property(staff => staff.Email).HasMaxLength(320);
             entity.HasIndex(staff => staff.Email).IsUnique();
             entity.Property(staff => staff.Role).HasConversion<string>();
+            entity.Property(staff => staff.AccessState).HasConversion<string>().HasMaxLength(20);
+            entity.Property(staff => staff.Name).HasMaxLength(80);
+            entity.Property(staff => staff.Reason).HasMaxLength(500);
+            entity.Property(staff => staff.Note).HasMaxLength(500);
+            entity.Property(staff => staff.TermsVersion).HasMaxLength(20);
+            entity.Property(staff => staff.CheckWord).HasMaxLength(40);
         });
     }
 

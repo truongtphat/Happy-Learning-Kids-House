@@ -57,6 +57,29 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("access_pass", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("AccessOn")
+                        .HasColumnType("boolean")
+                        .HasColumnName("access_on");
+
+                    b.Property<bool>("RequestsOn")
+                        .HasColumnType("boolean")
+                        .HasColumnName("requests_on");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_settings");
+
+                    b.ToTable("ai_settings", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_ai_settings_only_one", "id = 1");
+                        });
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ArtKit", b =>
                 {
                     b.Property<int>("Id")
@@ -395,6 +418,51 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasDatabaseName("ix_device_link_code_code_hash");
 
                     b.ToTable("device_link_code", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.GuestKey", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("hash");
+
+                    b.Property<DateTimeOffset?>("LastUsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_used_at");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_guest_key");
+
+                    b.HasIndex("Hash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_guest_key_hash");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_guest_key_staff_id");
+
+                    b.ToTable("guest_key", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
@@ -910,6 +978,34 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("parent_account", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.PasswordReset", b =>
+                {
+                    b.Property<string>("Hash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("hash");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<DateTimeOffset?>("UsedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("used_at");
+
+                    b.HasKey("Hash")
+                        .HasName("pk_password_reset");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_password_reset_staff_id");
+
+                    b.ToTable("password_reset", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ProgressEvent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1133,6 +1229,44 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("scene_version", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SecurityEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<Guid?>("ById")
+                        .HasColumnType("uuid")
+                        .HasColumnName("by_id");
+
+                    b.Property<string>("Detail")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("detail");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid?>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_security_event");
+
+                    b.HasIndex("At")
+                        .HasDatabaseName("ix_security_event_at");
+
+                    b.ToTable("security_event", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.StaffUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1140,21 +1274,66 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
-                    b.Property<string>("Email")
+                    b.Property<string>("AccessState")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("access_state");
+
+                    b.PrimitiveCollection<string[]>("Areas")
                         .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("areas");
+
+                    b.Property<int>("CheckMisses")
+                        .HasColumnType("integer")
+                        .HasColumnName("check_misses");
+
+                    b.Property<string>("CheckWord")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("check_word");
+
+                    b.Property<DateTimeOffset?>("DecidedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("decided_at");
+
+                    b.Property<string>("Email")
                         .HasMaxLength(320)
                         .HasColumnType("character varying(320)")
                         .HasColumnName("email");
 
+                    b.Property<string>("Name")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("note");
+
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("password_hash");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("reason");
+
+                    b.Property<DateTimeOffset?>("RequestedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_at");
 
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("role");
+
+                    b.Property<string>("TermsVersion")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("terms_version");
 
                     b.HasKey("Id")
                         .HasName("pk_staff_user");
@@ -1163,7 +1342,12 @@ namespace DreamyLearn.Api.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_staff_user_email");
 
-                    b.ToTable("staff_user", (string)null);
+                    b.ToTable("staff_user", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_staff_user_only_guests_without_sign_in", "(role = 'Guest') = (email IS NULL) AND (role = 'Guest') = (password_hash IS NULL)");
+
+                            t.HasCheckConstraint("ck_staff_user_outsiders_have_a_state", "role NOT IN ('Contributor', 'Guest') OR access_state IS NOT NULL");
+                        });
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Voice", b =>
@@ -1297,6 +1481,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_device_link_code_child_profile_child_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.GuestKey", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_guest_key_staff_user_staff_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
@@ -1458,6 +1652,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasForeignKey("VoiceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_media_asset_voices_voice_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.PasswordReset", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_password_reset_staff_user_staff_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ProgressEvent", b =>
