@@ -91,6 +91,7 @@ public sealed class AiTokenTests : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.BadRequest, copy.StatusCode);
         await AssertEndedAsync(tokens);
+        Assert.Equal(1, await CountUsedTwiceAsync());
     }
 
     [Fact]
@@ -116,8 +117,7 @@ public sealed class AiTokenTests : IAsyncLifetime
         await AssertCannotRenewAsync(first.Refresh);
 
         await AssertEndedAsync(second);
-        Assert.Equal(1, await ApiTestClient.QueryDatabaseAsync(_factory, db => db.SecurityEvents.CountAsync(
-            entry => entry.Kind == SecurityEvents.AiToolDisconnected && entry.StaffId == _account.Id && entry.Detail == UsedTwiceHandler.LogDetail, Token)));
+        Assert.Equal(1, await CountUsedTwiceAsync());
     }
 
     [Fact]
@@ -201,6 +201,54 @@ public sealed class AiTokenTests : IAsyncLifetime
     }
 
     [Fact]
+    [Trait(Attack.Number, "B11")]
+    public async Task ATokenCountsOnlyInTheHeader()
+    {
+        var token = (await _tool.ConnectAsync(_person)).Access;
+
+        using var inTheAddress = await _tool.Http.PostAsJsonAsync($"/mcp?access_token={token}", new { }, Token);
+        using var form = new FormUrlEncodedContent([new("access_token", token)]);
+        using var inTheBody = await _tool.Http.PostAsync("/mcp", form, Token);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, inTheAddress.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, inTheBody.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, await _tool.McpStatusAsync(token));
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "B7")]
+    public async Task AForgedSessionOfTheStudioIsRefused()
+    {
+        var real = _person.DefaultRequestHeaders.Authorization!.Parameter!.Split('.');
+        // Everything is right except the signature.
+        var head = $"{real[0]}.{real[1]}";
+        var otherKey = $"{head}.{WebEncoders.Base64UrlEncode(HMACSHA256.HashData(RandomNumberGenerator.GetBytes(32), Encoding.ASCII.GetBytes(head)))}";
+        var changed = $"{real[0]}.{Encode(Decode(real[1]).Replace("}", " }", StringComparison.Ordinal))}.{real[2]}";
+        var unsigned = $"{Encode("""{"alg":"none","typ":"JWT"}""")}.{real[1]}.";
+
+        foreach (var forged in new[] { otherKey, changed, unsigned, $"{head}." })
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, await StudioStatusAsync(forged));
+        }
+
+        Assert.Equal(HttpStatusCode.OK, await StudioStatusAsync(string.Join('.', real)));
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "C4")]
+    public async Task AConnectionFromBeforeANewPasswordIsRefusedEvenIfItWasLeftOpen()
+    {
+        var tokens = await _tool.ConnectAsync(_person);
+
+        await ApiTestClient.QueryDatabaseAsync(_factory, db => db.StaffUsers.Where(staff => staff.Id == _account.Id)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(staff => staff.SessionRound, staff => staff.SessionRound + 1), Token));
+
+        Assert.Equal(HttpStatusCode.Forbidden, await _tool.McpStatusAsync(tokens.Access));
+        await AssertCannotRenewAsync(tokens.Refresh);
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "C4")]
     public async Task PausingWorksAtOnceAndResumingToo()
     {
         var author = await StaffTestAccounts.SeedAsync(_factory, StaffRole.Author);
@@ -284,6 +332,9 @@ public sealed class AiTokenTests : IAsyncLifetime
         await AssertCannotRenewAsync(living.Refresh);
     }
 
+    private Task<int> CountUsedTwiceAsync() => ApiTestClient.QueryDatabaseAsync(_factory, db => db.SecurityEvents.CountAsync(
+        entry => entry.Kind == SecurityEvents.AiToolDisconnected && entry.StaffId == _account.Id && entry.Detail == UsedTwiceHandler.LogDetail, Token));
+
     // Uses the refresh token, so that the given pair is a copy afterwards.
     private async Task<AiTokens> UseAsync(AiTokens tokens)
     {
@@ -322,6 +373,16 @@ public sealed class AiTokenTests : IAsyncLifetime
         using var response = await person.DeleteAsync($"/staff/ai-connections/{id}", Token);
         return response.StatusCode;
     }
+
+    private async Task<HttpStatusCode> StudioStatusAsync(string token)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/staff/me");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var response = await _tool.Http.SendAsync(request, Token);
+        return response.StatusCode;
+    }
+
+    private static string Decode(string text) => Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(text));
 
     private static string Encode(string text) => WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(text));
 

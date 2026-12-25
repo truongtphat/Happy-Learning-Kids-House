@@ -1,0 +1,10 @@
+title = "DreamyLearn"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "dreamylearn-guest-key"
+description = "Key of a guest for AI tools. End that guest in the Studio and add a new one."
+regex = '''\bdlk_[A-Za-z0-9_-]{43}(?:[^A-Za-z0-9_-]|$)'''
+keywords = ["dlk_"]

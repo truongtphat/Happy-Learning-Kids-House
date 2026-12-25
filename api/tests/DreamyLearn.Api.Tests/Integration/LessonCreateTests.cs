@@ -19,6 +19,7 @@ namespace DreamyLearn.Api.Tests.Integration;
 public sealed class LessonCreateTests(PostgresApiFactory factory)
 {
     private const string LessonsPath = "/staff/lessons";
+    // The server looks for a free name a few times; LevelTests sends 50 at once and checks that no name is given twice.
     private const int AtOnce = 5;
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;

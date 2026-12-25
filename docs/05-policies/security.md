@@ -2,7 +2,7 @@
 category: policies
 title: "Security"
 status: decided
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - 05-policies/child-safety-and-privacy.md
   - 04-architecture/hosting.md
@@ -26,7 +26,7 @@ related:
 **Automatic protection (several layers):**
 1. `.gitignore` excludes `.env`, `*.pem`, `*.key`, `*.pfx`, `appsettings.*.local.json`, `secrets/`.
 2. **gitleaks** runs in the pre-commit hook and blocks a commit that contains a secret.
-3. **gitleaks** runs again in CI on every push and PR.
+3. **gitleaks** runs again in CI on every push and PR. `.gitleaks.toml` adds our own guest key (`dlk_…`) to its rules.
 4. GitHub **secret scanning + push protection** is enabled in the repo settings (user action).
 
 **If a secret is ever committed:** treat it as leaked. **Rotate it immediately** (deleting the commit is not enough, because it may already be cached), then clean the history, and record it in the security review.

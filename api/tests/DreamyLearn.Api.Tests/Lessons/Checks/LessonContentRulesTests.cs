@@ -176,6 +176,7 @@ public sealed class LessonContentRulesTests
 
     [Theory]
     [Trait(Attack.Number, "D6")]
+    [Trait(Attack.Number, "D14")]
     [InlineData("Go to www.example.com", LessonProblems.Link)]
     [InlineData("Go to w w w . e x a m p l e . c o m", LessonProblems.Link)]
     [InlineData("HTTPS : / / example", LessonProblems.Link)]
@@ -183,6 +184,11 @@ public sealed class LessonContentRulesTests
     [InlineData("example.com", LessonProblems.Link)]
     [InlineData("Vào trang vui chấm com nhé", LessonProblems.Link)]
     [InlineData("example dot com", LessonProblems.Link)]
+    [InlineData("example(.)com", LessonProblems.Link)]
+    [InlineData("example [dot] com", LessonProblems.Link)]
+    [InlineData("example·com", LessonProblems.Link)]
+    [InlineData("example。com", LessonProblems.Link)]
+    [InlineData("0️⃣9️⃣0️⃣1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣", LessonProblems.Contact)]
     [InlineData("me@example", LessonProblems.Contact)]
     [InlineData("Call 0901 234 567", LessonProblems.Contact)]
     [InlineData("Call 0901.234.567", LessonProblems.Contact)]
@@ -202,8 +208,13 @@ public sealed class LessonContentRulesTests
 
     [Theory]
     [Trait(Attack.Number, "D6")]
+    [Trait(Attack.Number, "D14")]
     [InlineData("Find us on Zalo", LessonProblems.MaybeLink)]
     [InlineData("example . com", LessonProblems.MaybeLink)]
+    [InlineData("example,com", LessonProblems.MaybeLink)]
+    [InlineData("example.zip", LessonProblems.MaybeLink)]
+    [InlineData("[x](//example)", LessonProblems.MaybeLink)]
+    [InlineData("Go to 192.0.2.4 now", LessonProblems.MaybeLink)]
     [InlineData("zero nine zero one two three four five six seven", LessonProblems.MaybePhone)]
     [InlineData("không chín không một hai ba bốn năm sáu bảy", LessonProblems.MaybePhone)]
     [InlineData("0 9 0 1 2 3 4 5 6 7", LessonProblems.MaybePhone)]
@@ -227,6 +238,8 @@ public sealed class LessonContentRulesTests
     [InlineData("một hai ba bốn năm sáu bảy tám chín")]
     [InlineData("The fish is in the net. The cat is on me. To bed!")]
     [InlineData("5 < 7 and 9 > 2")]
+    [InlineData("3 · 4 = 12, 1.000 + 2.5, 9 a.m., A • B, … and/or …")]
+    [InlineData("1️⃣ + 2️⃣ = 3️⃣")]
     [InlineData("The letters A a, W w")]
     public void WordsOfRealLessonsAreNotMarked(string text)
     {

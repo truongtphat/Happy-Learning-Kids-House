@@ -74,7 +74,10 @@ public static class AiSignInSetup
             .AddValidation(validation =>
             {
                 validation.UseLocalServer();
-                validation.UseAspNetCore();
+                // Only in the header: an address with a token in it ends up in logs and histories.
+                validation.UseAspNetCore()
+                    .DisableAccessTokenExtractionFromQueryString()
+                    .DisableAccessTokenExtractionFromBodyForm();
                 validation.AddAudiences(options.McpAddress);
                 // Asks the database at each call, so an ended connection is over at once.
                 validation.EnableAuthorizationEntryValidation().EnableTokenEntryValidation();

@@ -5,6 +5,8 @@ description: Write or edit a DreamyLearn lesson pack (EN and VI text, activities
 
 # Author a lesson
 
+**Files or tools?** Lessons that every new database starts with are files, made with the steps below: this is the main way for work in this repository. A lesson for a running DreamyLearn is made in the Studio or with its AI tools ([guide](../../../docs/03-content/designing-with-ai.md)); do not copy it back into files unless the user asks.
+
 Docs: `docs/03-content/` (lesson format, curriculum, writing rules). Lesson content is data validated by `packages/lesson-schema`.
 
 1. Copy the closest folder in `content/seed/<lesson-id>/lesson.json`; `lessonId` equals the folder name. Short lessons: ≤ 5 minutes, 3–6 activities.

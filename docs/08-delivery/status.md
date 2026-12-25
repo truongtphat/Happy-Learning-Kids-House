@@ -2,7 +2,7 @@
 category: delivery
 title: "Project status (handoff entry point)"
 status: living
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - 08-delivery/execution-model.md
   - 08-delivery/roadmap-tasks.md
@@ -60,6 +60,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-26 (M16-TS): the attack gate passed; three gaps found and fixed (B11, D13, D14). Next: the security review M16-12 and the milestone review M16-13. M16-11 needs the user.
 - 2026-12-25 (M16-04): `/mcp` and `/mcp/guest` answer with the first two tools, limits and numbers. An existing database needs the migration `AddAiUsage`, then `prepare-mcp-login`.
 - 2026-12-25 (M16-08): the Studio has the inbox; lessons in review list all texts, right answers and changes. Migration `AddLessonSentAt`, then `prepare-mcp-login` again. 
 - 2026-12-25 (M16-10): AI tools have seven guides and three ready-made requests. Next: the gates M16-TA and M16-TS, then the reviews.

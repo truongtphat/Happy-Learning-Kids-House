@@ -64,6 +64,38 @@ public sealed class LessonWriteToolsTests(PostgresApiFactory factory) : IAsyncLi
     }
 
     [Fact]
+    [Trait(Attack.Number, "D1")]
+    public async Task SendingALessonAsksForAReviewAndPublishesNothingEvenForAnAdmin()
+    {
+        var (_, tool) = await ConnectAsync(StaffRole.Admin);
+        var lessonId = LessonIdOf(await tool.CreateAsync(await AddLevelAsync(factory)));
+
+        Assert.Null(await tool.CodeAsync("submit_lesson", new { lessonId, version = 1 }));
+
+        var stored = await FindAsync(lessonId);
+        Assert.Equal((LessonVersionStatus.InReview, null), (stored.Status, stored.PublishedAt));
+        Assert.Null(await ApiTestClient.QueryDatabaseAsync(factory, db =>
+            db.Lessons.Where(lesson => lesson.Id == lessonId).Select(lesson => lesson.CurrentPublishedVersion).SingleAsync(Token)));
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "D11")]
+    public async Task OnlyOwnLessonsAreListed()
+    {
+        var (_, owner) = await ConnectAsync();
+        var (_, other) = await ConnectAsync();
+        var (_, admin) = await ConnectAsync(StaffRole.Admin);
+        var lessonId = LessonIdOf(await owner.CreateAsync(await AddLevelAsync(factory)));
+
+        async Task<IEnumerable<Guid>> ListedAsync(McpClient tool) =>
+            (await tool.AskAsync("list_my_work", new { kind = "Lessons" })).GetProperty("items").EnumerateArray().Select(LessonIdOf).ToList();
+
+        Assert.Equal([lessonId], await ListedAsync(owner));
+        Assert.Empty(await ListedAsync(other));
+        Assert.Empty(await ListedAsync(admin));
+    }
+
+    [Fact]
     public async Task ANewLessonGetsItsPlaceItsMakerAndItsToolFromTheServer()
     {
         var levelId = await AddLevelAsync(factory, "en");
@@ -185,9 +217,9 @@ public sealed class LessonWriteToolsTests(PostgresApiFactory factory) : IAsyncLi
             return await db.SaveChangesAsync(Token);
         });
 
-        var answers = await Task.WhenAll(Enumerable.Range(0, 4).Select(number => tool.CreateAsync(levelId, title: $"Letter {number}")));
+        var answers = await Task.WhenAll(Enumerable.Range(0, Attack.CallsAtOnce).Select(number => tool.CreateAsync(levelId, title: $"Letter {number}")));
 
-        Assert.Equal(3, answers.Count(answer => answer.TryGetProperty("error", out var code) && code.GetString() == "too_many_open_drafts"));
+        Assert.Equal(Attack.CallsAtOnce - 1, answers.Count(answer => answer.TryGetProperty("error", out var code) && code.GetString() == "too_many_open_drafts"));
     }
 
     private static Task<JsonElement> UpdateAsync(McpClient tool, JsonElement seen, JsonObject content) => tool.AskAsync(

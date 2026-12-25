@@ -50,7 +50,7 @@ Checked on 2026-12-23: [MCP authorization](https://modelcontextprotocol.io/speci
 **What is missing today** (found while planning): the API cannot create a lesson or a level, only new versions; and it accepts any JSON as lesson content, because the full check runs only in the Studio. Creating lessons comes with [M20-02](tasks/m20/m20-02-create-lesson-api.md); levels and the full check are fixed in M16-02, which also closes a gap noted for the lesson maker.
 
 ## Security
-Security and tests against cheating have [their own plan](../05-policies/ai-access-security.md): 47 ways to cheat, each with a rule and a test, and a separate gate (M16-TS). A failed attack test stops the milestone.
+Security and tests against cheating have [their own plan](../05-policies/ai-access-security.md): 50 ways to cheat, each with a rule and a test, and a separate gate (M16-TS). A failed attack test stops the milestone.
 
 ## Order of work
 | Wave | Cards |

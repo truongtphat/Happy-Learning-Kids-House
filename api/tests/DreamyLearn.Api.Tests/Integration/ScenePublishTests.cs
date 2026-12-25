@@ -3,6 +3,7 @@ using System.Text.Json;
 using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.Scenes;
 using DreamyLearn.Api.Tests.Packs;
+using DreamyLearn.Api.Tests.Security;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -120,11 +121,7 @@ public sealed class ScenePublishTests(PostgresApiFactory factory) : IAsyncLifeti
     {
         var scene = await WithPicturesAsync();
 
-        var statuses = await Task.WhenAll(Enumerable.Range(0, 4).Select(async _ =>
-        {
-            using var admin = await SceneClient.SignInAsync(factory, _host);
-            return await admin.TryPublishAsync(scene);
-        }));
+        var statuses = await Task.WhenAll(Enumerable.Range(0, Attack.CallsAtOnce).Select(_ => _admin.TryPublishAsync(scene)));
 
         Assert.All(statuses, status => Assert.True(status is HttpStatusCode.OK or HttpStatusCode.Conflict, $"{status}"));
         var versions = await ApiTestClient.QueryDatabaseAsync(factory, db => db.SceneVersions.CountAsync(version => version.SceneId == scene.Id, Token));

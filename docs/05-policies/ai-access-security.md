@@ -2,7 +2,7 @@
 category: policies
 title: "AI access: security and anti-cheating plan"
 status: decided
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - 05-policies/security.md
   - 01-product/ai-access-spec.md
@@ -41,7 +41,7 @@ Found by reading the code on 2026-12-23. **Fixed on 2026-12-24 with [M16-15](../
 Good and kept: device codes already solve the same-moment problem, tokens are stored as hashes, everything is closed to anonymous callers by default, and staff and parent accounts are separated and tested.
 
 ## Attack list
-47 ways to cheat. Each has a number, a rule and at least one test with that number.
+50 ways to cheat. Each has a number, a rule and at least one test with that number.
 
 ### A. Getting in without permission
 | No. | Someone tries to … | What stops it | Card |
@@ -68,6 +68,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | B8 | Make someone press "Allow" without knowing: hidden frame, prepared link, foreign page | No frames, the choice needs the Studio's session token, the request ends after 10 minutes and one answer | M16-14 |
 | B9 | Ask for more areas than allowed | Only areas the person has; checked again at each call | M16-14 |
 | B10 | Send a false host name so that sign-in information points elsewhere | Our address comes from the settings, never from the request | M16-14 |
+| B11 | Find a token in logs or the browser history, because a tool put it into the address | A token counts only in the header. In the address or a form it is refused | M16-TS |
 
 ### C. Getting more rights
 | No. | Someone tries to … | What stops it | Card |
@@ -94,6 +95,8 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | D10 | A wrong answer marked as correct | Counts and sums are calculated; the review shows the correct answer of each question; the rest is your judgment | M16-02 |
 | D11 | Text that gives orders to your own AI during review | Other people's work is never given to your AI by our tools; texts are marked as data | M16-04 |
 | D12 | Make you accept a long list without looking | No "accept all"; each opens on its own | M16-08 |
+| D13 | Hide orders for an AI in a name, reason, note or idea: the invisible copy of the alphabet, letters that show nothing, piles of marks | Whole characters are checked, not halves of them, and all that shows nothing is refused | M16-TS |
+| D14 | Write a link so that a person can read it and the check cannot: `example(.)com`, other signs that look like a dot, numbers as an address, emoji digits | They are read as a dot or digit first; words joined by a dot, `//name` and number addresses are marked for you | M16-TS |
 
 ### E. Going around limits and faking numbers
 | No. | Someone tries to … | What stops it | Card |
@@ -147,7 +150,7 @@ Attack tests run only against a throwaway local copy, never against the online a
 |---|---|---|
 | 1 | You, on your own computer | Gate and security review passed |
 | 2 | You, online | Second step at admin sign-in; the main switch tried online; backup restored once |
-| 3 | One person you know, 2 weeks | Contributor terms checked by the lawyer; log looked at weekly |
+| 3 | One person you know, 2 weeks | Contributor terms and [their privacy part](../01-product/ai-access-spec.md#privacy-of-contributors) checked by the lawyer; an account can be deleted although its work stays (not built yet); log looked at weekly |
 | 4 | Others | No open finding above low from step 3; your decision |
 
 Recommended before step 4: a check by an independent security tester. It costs money, so you decide.

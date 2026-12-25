@@ -39,7 +39,8 @@ public static partial class ContactCheck
     /// <returns>Codes of <see cref="LessonProblems"/>: certain ones are refused, unclear ones are shown to the reviewer.</returns>
     public static (string? Certain, string? Unclear) Find(string text)
     {
-        var plain = text.Normalize(NormalizationForm.FormKC).ToLowerInvariant();
+        var plain = EmojiParts().Replace(text.Normalize(NormalizationForm.FormKC).ToLowerInvariant(), string.Empty);
+        plain = HiddenDot().Replace(plain, ".");
         var joined = SpelledOut().Replace(plain, string.Empty);
         var (certainPhone, unclearPhone) = FindPhone(plain);
 
@@ -98,6 +99,14 @@ public static partial class ContactCheck
         return numbers.Zip(numbers.Skip(1)).All(pair => pair.Second - pair.First == step);
     }
 
+    // The digit in a keycap emoji is a normal digit with these two behind it.
+    [GeneratedRegex(@"[\uFE0E\uFE0F\u20E3]")]
+    private static partial Regex EmojiParts();
+
+    // "example(.)com", "example [dot] com" and other signs that look like a dot.
+    [GeneratedRegex(@"\s*[(\[{]\s*(?:\.|dot|chấm)\s*[)\]}]\s*|(?<=[\p{L}\d])[\u3002\u00B7\u2022\u2027\u2219\u22C5\u2024](?=\p{L})")]
+    private static partial Regex HiddenDot();
+
     // The space between two single letters: "w w w" is read as "www".
     [GeneratedRegex(@"(?<=(?<![\p{L}\d])\p{L})\s+(?=\p{L}(?![\p{L}\d]))")]
     private static partial Regex SpelledOut();
@@ -105,7 +114,7 @@ public static partial class ContactCheck
     [GeneratedRegex(@"https?\s*:|:\s*/\s*/|\bwww\b|[\p{L}\d]\.(com|net|org|vn|edu|gov|info|io|app|me|co|tv|ly|link|site|online|shop|xyz|top|gg|dev)\b|\b(dot|chấm)\s+(com|net|org|vn)\b")]
     private static partial Regex CertainLink();
 
-    [GeneratedRegex(@"[\p{L}\d]\s*\.\s*(com|net|org|vn|edu|gov|info|io)\b|\b(facebook|zalo|youtube|tiktok|instagram|telegram|whatsapp|messenger|discord|roblox)\b")]
+    [GeneratedRegex(@"[\p{L}\d]\s*\.\s*(com|net|org|vn|edu|gov|info|io)\b|\b(facebook|zalo|youtube|tiktok|instagram|telegram|whatsapp|messenger|discord|roblox)\b|//\s*[\p{L}\d]|(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])|[\p{L}\d]{2}\.\p{L}{2,}|[\p{L}\d],(?:com|net|org|vn)\b")]
     private static partial Regex UnclearLink();
 
     [GeneratedRegex(@"\p{L}+")]

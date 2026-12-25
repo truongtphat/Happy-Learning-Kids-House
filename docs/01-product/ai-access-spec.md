@@ -2,7 +2,7 @@
 category: product
 title: "AI access: design DreamyLearn with Claude, Codex and other AI tools (MCP)"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-26
 related:
   - 08-delivery/m16-plan.md
   - 03-content/content-workflow.md
@@ -81,6 +81,15 @@ A parent who wants to design content makes a contributor account, also with the 
 
 ### Contributor terms
 Own work or freely usable, no copied characters or brands; no personal data or photos of children; DreamyLearn may use, change and publish it; use is recorded as listed under [metrics](#metrics). The exact text needs the lawyer before anyone but the user gets access.
+
+### Privacy of contributors
+Draft for the lawyer; it is shown together with the terms. **Requests stay off until it is confirmed.**
+
+- **We store:** name, email, password (only as a hash), the reason and areas of the request, which terms were accepted, the decision and its note, the work itself, and what stands under [metrics](#metrics).
+- **For what:** to decide on the request, to know who made what, and to keep the app safe. Nothing is sold or used for advertising.
+- **Who sees it:** the admin. Families see neither names nor numbers. The person's AI tool is their own; its maker's rules apply to what is typed there.
+- **How long:** a waiting request 30 days, a declined one 90 days, the security log 180 days, single calls 90 days, daily totals 400 days. The account stays until its owner asks for its end; published work stays without the name.
+- **Rights:** see, correct, delete, take back the consent, by asking the admin. Deleting an account that made something is not built yet and comes before the first other person.
 
 ## Connections and keys
 - A connection made by signing in works for MCP only, never for the Studio or the rest of the API. It ends after 90 days without use.

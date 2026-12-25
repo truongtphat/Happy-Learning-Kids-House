@@ -78,6 +78,18 @@ public sealed class PictureCleanerTests : IDisposable
         Assert.Null((await _cleaner.CleanAsync(PictureSamples.Blank(PictureCleaner.MaxSide, 10), PictureUse.Lesson, Token)).Error);
     }
 
+    // Complete and correct, so only the list of kinds refuses it.
+    [Fact]
+    [Trait(Attack.Number, "E7")]
+    public async Task ACompletePictureOfAnotherKindIsRefused()
+    {
+        var gif = Convert.FromBase64String("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+        using var opened = PictureSamples.Open(gif);
+        Assert.Equal(1, opened.Width);
+
+        Assert.Equal(PictureCleaner.UnsupportedMedia, await ProblemAsync(gif));
+    }
+
     [Fact]
     public async Task WhatIsNoCompletePictureIsRefused()
     {

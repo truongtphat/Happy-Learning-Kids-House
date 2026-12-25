@@ -2,7 +2,7 @@
 category: architecture
 title: "System flows"
 status: living
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - 04-architecture/overview.md
   - 04-architecture/data-model.md
@@ -331,6 +331,7 @@ sequenceDiagram
 | Paused, area taken away, main switch off | `/mcp` refuses at the next call (403), renewing too; after resuming the connection works again | `AiAccessCheck` is asked each time |
 | New password or second step | All connections end | Like every session |
 | False `Host` header | Changes no address we announce | They come from `AiSignIn__PublicOrigin` |
+| Token in the address or in a form instead of the header | 401 | Addresses end up in logs and in the browser history |
 | Token of the Studio at `/mcp`, or the reverse | 401 | Two kinds of token, each with its own check |
 
 `AiSignInCleanup` removes ended connections and expired tokens once a day. Used tokens stay until they expire: they show that one was copied.

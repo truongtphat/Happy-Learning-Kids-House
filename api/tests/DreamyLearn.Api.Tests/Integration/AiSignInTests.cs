@@ -8,6 +8,8 @@ using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Tests.Security;
 using DreamyLearn.Api.Tests.StaffAuth;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using OpenIddict.Abstractions;
 
 namespace DreamyLearn.Api.Tests.Integration;
 
@@ -79,6 +81,24 @@ public sealed class AiSignInTests(PostgresApiFactory factory) : IAsyncLifetime
     public async Task AnUnknownToolGetsAPageAndNoRedirect(string? id)
     {
         Assert.Equal(NotAllowedPage, (await _tool.OpenAsync(("client_id", id))).AbsoluteUri);
+    }
+
+    [Fact]
+    [Trait(Attack.Number, "B1")]
+    public async Task AToolThatIsStoredButNoLongerOnTheListIsUnknown()
+    {
+        const string Former = "https://former.example/client.json";
+        await _tool.OpenAsync();
+        using (var scope = factory.Services.CreateScope())
+        {
+            var tools = scope.ServiceProvider.GetRequiredService<IOpenIddictApplicationManager>();
+            var stored = new OpenIddictApplicationDescriptor();
+            await tools.PopulateAsync(stored, (await tools.FindByClientIdAsync(AiToolClient.ClaudeCode, Token))!, Token);
+            stored.ClientId = Former;
+            await tools.CreateAsync(stored, Token);
+        }
+
+        Assert.Equal(NotAllowedPage, (await _tool.OpenAsync(("client_id", Former))).AbsoluteUri);
     }
 
     [Fact]

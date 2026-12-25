@@ -58,6 +58,24 @@ public static class MediaEndpoints
         return endpoints;
     }
 
+    // Null for another kind of body, or a form that breaks off.
+    private static async Task<IFormCollection?> ReadFormAsync(HttpRequest request, CancellationToken cancellationToken)
+    {
+        if (!request.HasFormContentType)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await request.ReadFormAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is InvalidDataException or IOException and not BadHttpRequestException)
+        {
+            return null;
+        }
+    }
+
     private static async Task<IResult> UploadMedia(
         HttpRequest request,
         DreamyLearnDbContext db,
@@ -76,7 +94,11 @@ public static class MediaEndpoints
             bodySizeFeature.MaxRequestBodySize = MediaRequestValidator.MaxUploadBodyBytes;
         }
 
-        var form = await request.ReadFormAsync(cancellationToken);
+        if (await ReadFormAsync(request, cancellationToken) is not { } form)
+        {
+            return Problem(StatusCodes.Status400BadRequest, "Send the file as a form.", UnsupportedMediaCode);
+        }
+
         var fields = new MediaUploadRequest(FormValue(form, "kind"), FormValue(form, "locale"), FormValue(form, "voiceId"), FormValue(form, "name")?.Trim());
         var file = form.Files.GetFile(FormFileName);
         var errors = MediaRequestValidator.ValidateUpload(fields, file is not null);

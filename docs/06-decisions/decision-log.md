@@ -2,7 +2,7 @@
 category: decisions
 title: "Decision log"
 status: living
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - 01-product/vision-and-decisions.md
   - 01-product/open-questions.md
@@ -14,6 +14,8 @@ Newest first. Each entry: date, decision, why, and where the details live.
 
 | Date | Decision | Why | Details |
 |---|---|---|---|
+| 2026-12-26 | **A token of an AI tool counts only in the header.** Names, reasons, notes and ideas are checked by whole characters and refuse everything that shows nothing. Lookalike dots, `example(.)com` and emoji digits are read as what they look like; number addresses, `//name` and words joined by a dot are marked for the reviewer. gitleaks knows the guest key (`dlk_`) | Found by the free attack: tokens in addresses end up in logs, and invisible letters can give orders to an AI that reads the text | [Attacks B11, D13, D14](../05-policies/ai-access-security.md#attack-list) |
+| 2026-12-26 | **Before another person gets access, their account must be deletable,** also when they have made something | The database keeps an author with their lessons, so today a contributor's name and email could not be removed on request. Nobody but the user has access until then | [Opening step by step](../05-policies/ai-access-security.md#opening-step-by-step) |
 | 2026-12-25 | **Taking AI access away waits for calls that are saving,** and each such call looks at the rights again. Titles and names with a possible phone number or app name are refused, not only marked. Ids and goal codes in lessons are checked like texts | Found by the attack gate: a running call could save after "off"; the review shows no mark at titles and does not show ids. A database lock needs no new table and no rights to one | [Attacks C4, D5, D6](../05-policies/ai-access-security.md#attack-list), [flow](../04-architecture/system-flows.md#an-ai-tool-calls) |
 | 2026-12-25 | **Learning goals are a list of their own,** `content/goals.json`, with names in both languages. `import-catalog` brings them in, also without a lesson. The Studio offers them by name instead of asking for a code, and says when one is missing; AI tools see the goals with the fewest lessons first | Before, the server knew only goals of published lessons, so a gap in the curriculum could not be found, and an author learned only at the end that a goal is needed | [Codes](../03-content/curriculum-codes.md) |
 | 2026-12-25 | **Pictures of AI tools are drawn again on the server, with the new package `SkiaSharp`,** and only that copy is kept. The tool sends the file to an address that works once; a refused file uses it up too. Hidden crayon boxes are shown to AI tools, hidden pictures are not | Attacks D4, E7 and E8: no hidden data, no giant pictures, nothing changes after the review. SkiaSharp is free for every use and runs on our server. A crayon proposal replaces all boxes, so a hidden one that nobody mentioned would be lost | [Flow](../04-architecture/system-flows.md#an-ai-tool-uploads-a-picture) |
