@@ -8,7 +8,8 @@ import { listMedia } from '../../media/media-api';
 import type { StaffResult } from '../../session/staff-call';
 import { readSceneContent } from '../scene-content';
 import { getScene } from '../scenes-api';
-import { type OpenScene, SceneEditor } from './SceneEditor';
+import { SceneEditor } from './SceneEditor';
+import type { OpenScene } from './use-scene-document';
 
 export function SceneEditorScreen() {
   const { sceneId = '' } = useParams();

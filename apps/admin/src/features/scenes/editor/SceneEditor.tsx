@@ -1,6 +1,6 @@
 import { localize } from '@dreamylearn/language';
 import { useLanguage } from '@dreamylearn/language/i18n';
-import type { SceneDraft, SceneFriend } from '@dreamylearn/lesson-schema';
+import type { SceneFriend } from '@dreamylearn/lesson-schema';
 import { Button, Icon, ToolIcon } from '@dreamylearn/ui';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,39 +9,22 @@ import { Link, useNavigate } from 'react-router';
 import { IconButton } from '../../../shared/ui/IconButton';
 import { Notice } from '../../../shared/ui/Notice';
 import { useUnsavedChangesGuard } from '../../editor/use-unsaved-changes-guard';
-import type { MediaAsset } from '../../media/media-api';
 import { mediaFileName, mediaName, suggestedName } from '../../media/media-name';
 import { createPictureLoader } from '../../preview/preview-pictures';
 import { SceneStateBadge } from '../list/SceneStateBadge';
-import { readSceneContent } from '../scene-content';
-import {
-  createScene,
-  getScene,
-  saveSceneDraft,
-  type SceneDetail,
-  type SceneName,
-} from '../scenes-api';
-import { SceneFrame, type ScreenSize } from './canvas/SceneFrame';
+import { SceneFrame } from './canvas/SceneFrame';
+import type { ScreenSize } from './canvas/screen-sizes';
 import type { AutosaveState } from './logic/scene-autosave';
 import { addFriend, setBackground, setCrossing } from './logic/scene-ops';
-import { useSceneAutosave } from './logic/use-scene-autosave';
-import { useSceneHistory } from './logic/use-scene-history';
 import { FriendPanel } from './panels/FriendPanel';
 import { OutfitPanel } from './panels/OutfitPanel';
 import { PicturePanel } from './panels/PicturePanel';
 import { PicturePicker } from './panels/PicturePicker';
 import { ScenePanel } from './panels/ScenePanel';
+import { PublishDialog } from './publish/PublishDialog';
+import { VersionList } from './publish/VersionList';
+import { type OpenScene, useSceneDocument } from './use-scene-document';
 import { useUndoKeys } from './use-undo-keys';
-
-export type OpenScene = {
-  detail: SceneDetail;
-  content: SceneDraft;
-  /** The media library: names, sizes and what can be chosen. */
-  pictures: MediaAsset[];
-};
-
-/** What is saved and undone together. */
-type Edited = { content: SceneDraft; name: SceneName };
 
 type Picking = 'background' | 'crossing' | 'friend';
 const PICKING_TITLES: Record<Picking, string> = {
@@ -62,40 +45,20 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
   const { t } = useTranslation();
   const language = useLanguage();
   const navigate = useNavigate();
-  const { detail } = opened;
+  const scene = useSceneDocument(opened);
+  const { edited, change, changeScene, endGesture, cancelGesture, published, saving, busy } = scene;
   const [pictures, setPictures] = useState(opened.pictures);
-  const [first] = useState<Edited>(() => ({ content: opened.content, name: detail.name }));
-  const history = useSceneHistory(first);
-  const { value: edited, change, endGesture, cancelGesture } = history;
-  const [state, setState] = useState(detail.state);
-  const { state: saving, accept } = useSceneAutosave(
-    edited,
-    { value: first, draftUpdatedAt: detail.draftUpdatedAt },
-    async (value, draftUpdatedAt) => {
-      const result = await saveSceneDraft(detail.id, { ...value, draftUpdatedAt });
-      if (result.ok) setState(result.data.state);
-      return result;
-    },
-  );
   const [selectedId, setSelectedId] = useState<string>();
   const [size, setSize] = useState<ScreenSize>('wide');
   const [picking, setPicking] = useState<Picking>();
-  const [errorKey, setErrorKey] = useState<string>();
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [wasPublished, setWasPublished] = useState(false);
   const [copyId, setCopyId] = useState<string>();
-  const [busy, setBusy] = useState(false);
   const [loadPictures] = useState(createPictureLoader);
   const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
   useUnsavedChangesGuard(saving.status !== 'saved');
-  useUndoKeys(history.undo, history.redo);
+  useUndoKeys(scene.undo, scene.redo);
 
-  const changeScene = useCallback(
-    (update: (scene: SceneDraft) => SceneDraft, gesture?: string) =>
-      change((current) => {
-        const content = update(current.content);
-        return content === current.content ? current : { ...current, content };
-      }, gesture),
-    [change],
-  );
   const pictureName = useCallback(
     (file: string) => {
       const asset = pictures.find((picture) => mediaFileName(picture) === file);
@@ -122,41 +85,6 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
     if (copyId && saving.status === 'saved') void navigate(`/scenes/${copyId}`);
   }, [copyId, saving.status, navigate]);
 
-  async function loadNewer() {
-    setBusy(true);
-    setErrorKey(undefined);
-    const result = await getScene(detail.id);
-    setBusy(false);
-    const content = result.ok ? readSceneContent(result.data) : undefined;
-    if (!result.ok || !content) {
-      setErrorKey(result.ok ? 'errors.generic' : result.errorKey);
-      return;
-    }
-    const newer = { content, name: result.data.name };
-    accept(newer, result.data.draftUpdatedAt);
-    history.reset(newer);
-    setState(result.data.state);
-  }
-
-  async function keepMine() {
-    setBusy(true);
-    setErrorKey(undefined);
-    const copy = await createScene(edited.name);
-    const saved = copy.ok
-      ? await saveSceneDraft(copy.data.id, {
-          ...edited,
-          draftUpdatedAt: copy.data.draftUpdatedAt,
-        })
-      : copy;
-    setBusy(false);
-    if (!saved.ok) {
-      setErrorKey(saved.errorKey);
-      return;
-    }
-    accept(edited, detail.draftUpdatedAt);
-    setCopyId(saved.data.id);
-  }
-
   return (
     <div className="mx-auto flex max-w-[100rem] flex-col gap-4">
       <header className="flex flex-wrap items-center gap-3">
@@ -172,7 +100,7 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
           {localize(edited.name, language)}
         </h1>
         <div>
-          <SceneStateBadge state={state} />
+          <SceneStateBadge state={published.state} />
         </div>
         <p role="status" className="text-ink-soft">
           {t(SAVE_TEXTS[saving.status])}
@@ -181,29 +109,37 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
           <IconButton
             label={t('scenes.undo')}
             icon={<Icon name="undo" />}
-            disabled={!history.canUndo}
-            onClick={history.undo}
+            disabled={!scene.canUndo}
+            onClick={scene.undo}
           />
           <IconButton
             label={t('scenes.redo')}
             icon={<ToolIcon name="redo" />}
-            disabled={!history.canRedo}
-            onClick={history.redo}
+            disabled={!scene.canRedo}
+            onClick={scene.redo}
           />
+          <Button
+            size="compact"
+            className="ml-2"
+            disabled={!kidsOrigin || busy || saving.status === 'conflict'}
+            onClick={() => setIsPublishing(true)}
+          >
+            {t('scenes.publish')}
+          </Button>
         </div>
       </header>
       {saving.status === 'conflict' ? (
         <Notice tone="warning">
           <p>{t('scenes.changedElsewhere')}</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Button size="compact" disabled={busy} onClick={() => void loadNewer()}>
+            <Button size="compact" disabled={busy} onClick={() => void scene.loadNewer()}>
               {t('scenes.conflict.loadNewer')}
             </Button>
             <Button
               size="compact"
               variant="secondary"
               disabled={busy}
-              onClick={() => void keepMine()}
+              onClick={() => void scene.keepMine().then(setCopyId)}
             >
               {t('scenes.conflict.keepMine')}
             </Button>
@@ -211,7 +147,12 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
         </Notice>
       ) : null}
       {saving.status === 'failed' ? <Notice tone="error">{t(saving.errorKey)}</Notice> : null}
-      {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
+      {scene.errorKey ? <Notice tone="error">{t(scene.errorKey)}</Notice> : null}
+      {wasPublished && published.state === 'published' ? (
+        <Notice tone="success">
+          {t('scenes.state.published')}. {t('scenes.reachesChildren')}
+        </Notice>
+      ) : null}
       <div className="grid items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_21rem]">
         {kidsOrigin ? (
           <SceneFrame
@@ -260,10 +201,37 @@ export function SceneEditor({ opened }: { opened: OpenScene }) {
                 pictureName={pictureName}
                 onChooseCrossing={() => setPicking('crossing')}
               />
+              <VersionList
+                versions={published.versions}
+                busy={busy}
+                onUseAgain={(version) => void scene.useVersionAgain(version)}
+              />
             </>
           )}
         </div>
       </div>
+      {isPublishing ? (
+        <PublishDialog
+          kidsOrigin={kidsOrigin}
+          scene={edited.content}
+          name={edited.name}
+          usedBy={opened.detail.usedBy}
+          pictures={pictures}
+          pictureName={pictureName}
+          loadPictures={loadPictures}
+          publish={scene.publish}
+          onPublished={() => {
+            setIsPublishing(false);
+            setWasPublished(true);
+          }}
+          onShow={({ friendId, size: checkedSize }) => {
+            setIsPublishing(false);
+            setSelectedId(friendId);
+            if (checkedSize) setSize(checkedSize);
+          }}
+          onClose={() => setIsPublishing(false)}
+        />
+      ) : null}
       {picking ? (
         <PicturePicker
           title={t(PICKING_TITLES[picking])}

@@ -35,6 +35,12 @@ function addPictures(kept: Pictures, received: Pictures): Pictures {
   return added.length === 0 ? kept : { ...kept, ...Object.fromEntries(added) };
 }
 
+/** Every message brings new objects; an equal outfit stays the same one, or Nunu is dressed again at every step of a drag. */
+function keepOutfit(scene: SceneDraft, last: SceneDraft | undefined): SceneDraft {
+  const isSame = last && JSON.stringify(last.outfit) === JSON.stringify(scene.outfit);
+  return isSame ? { ...scene, outfit: last.outfit } : scene;
+}
+
 /** null: the scene is broken, so the last good one stays. */
 export function readScene(
   message: SceneMessage,
@@ -48,7 +54,7 @@ export function readScene(
   return {
     status: 'scene',
     receivedAt,
-    scene: result.value,
+    scene: keepOutfit(result.value, last?.scene),
     pictures: addPictures(last?.pictures ?? {}, readPictures(message.pictures)),
     moment: hasMoment ? (message.moment as SceneMoment) : (last?.moment ?? 'thinking'),
     momentAt: hasMoment ? receivedAt : (last?.momentAt ?? receivedAt),

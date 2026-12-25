@@ -6,7 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { listMedia } from '../../media/media-api';
-import { createScene, getScene, saveSceneDraft } from '../scenes-api';
+import { createScene, getScene, restoreSceneVersion, saveSceneDraft } from '../scenes-api';
 import type { HandleActions } from './canvas/FriendHandle';
 import { moveFriend } from './logic/scene-ops';
 import { SceneEditorScreen } from './SceneEditorScreen';
@@ -114,6 +114,30 @@ describe('SceneEditorScreen', () => {
     expect(draft.draftUpdatedAt).toBe('c0');
     expect(draft.content.friends[0]?.place).toMatchObject({ x: 5 });
     expect(router.state.location.pathname).toBe('/scenes/copy');
+  });
+
+  it('uses an earlier version again, and undoes that', async () => {
+    const versions = [1, 2].map((version) => ({ version, publishedAt: '2026-12-01T10:00:00Z' }));
+    const earlier = buildSceneDraft({ friends: [] });
+    vi.mocked(getScene).mockResolvedValue(detail({ state: 'published', versions }));
+    vi.mocked(restoreSceneVersion).mockResolvedValue(
+      detail({ state: 'changed', versions, content: earlier, draftUpdatedAt: 't1' }),
+    );
+    vi.mocked(saveSceneDraft).mockResolvedValue(detail({ draftUpdatedAt: 't2', versions }));
+    await open();
+    press('Use this version again: Version 1');
+    await wait();
+    expect(restoreSceneVersion).toHaveBeenCalledWith('s1', 1);
+    expect(screen.getByText('Changed since publishing')).toBeInTheDocument();
+    await wait(5_000);
+    expect(saveSceneDraft).not.toHaveBeenCalled();
+
+    press('Undo');
+    await wait(1_000);
+    expect(saveSceneDraft).toHaveBeenCalledWith(
+      's1',
+      expect.objectContaining({ content, draftUpdatedAt: 't1' }),
+    );
   });
 
   it('says what is missing', async () => {

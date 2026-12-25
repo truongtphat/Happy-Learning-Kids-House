@@ -56,6 +56,20 @@ describe('a scene from the Studio', () => {
     for (const scene of broken) expect(read(message({ scene }))).toBeNull();
   });
 
+  it('keeps an equal outfit, so Nunu is not dressed again while a friend moves', () => {
+    const sceneOf = (state: PreviewState | null) =>
+      state?.status === 'scene' ? state.scene : null;
+    const first = read(message({ scene: structuredClone(draft) }));
+    const moved = { ...structuredClone(draft), friends: [] };
+    const second = read(message({ scene: moved }), { last: first });
+    expect(sceneOf(second)?.friends).toEqual([]);
+    expect(sceneOf(second)?.outfit).toBe(sceneOf(first)?.outfit);
+    const redressed = { ...draft, outfit: { ...draft.outfit, head: 'straw-hat' } };
+    expect(sceneOf(read(message({ scene: redressed }), { last: second }))?.outfit.head).toBe(
+      'straw-hat',
+    );
+  });
+
   it('keeps pictures for later messages and takes only files', () => {
     const first = read(message({ pictures: { 'bird.webp': bird, 'x.webp': 'https://x.example' } }));
     expect(first).toMatchObject({ pictures: { 'bird.webp': bird } });

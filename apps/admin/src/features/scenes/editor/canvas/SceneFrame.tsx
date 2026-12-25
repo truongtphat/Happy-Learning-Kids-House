@@ -13,15 +13,9 @@ import { type Covered, coveredByCard, screenOf, toRect } from '../logic/geometry
 import { placeOn } from '../logic/scene-ops';
 import type { HandleActions } from './FriendHandle';
 import { HandleLayer } from './HandleLayer';
+import { SCREEN_SIZES, SCREENS, type ScreenSize } from './screen-sizes';
 import { useScale } from './use-scale';
 import { type Moment, useSceneFrame } from './use-scene-frame';
-
-const SIZES = {
-  wide: { width: 1366, height: 768 },
-  tablet: { width: 820, height: 1180 },
-  phone: { width: 390, height: 844 },
-} as const;
-export type ScreenSize = keyof typeof SIZES;
 
 /** The kids app celebrates this long, plus a moment to look at it. */
 const CELEBRATION_MS = 4_500;
@@ -59,7 +53,7 @@ export function SceneFrame({
     language,
     loadPictures,
   });
-  const { width, height } = SIZES[size];
+  const { width, height } = SCREEN_SIZES[size];
   const [room, scale] = useScale(width, height);
   const celebration = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(celebration.current), []);
@@ -82,11 +76,7 @@ export function SceneFrame({
           label={t('scenes.canvas.screen')}
           value={size}
           onChange={onSize}
-          options={[
-            { value: 'wide', label: t('scenes.screens.wide') },
-            { value: 'tablet', label: t('scenes.screens.tablet') },
-            { value: 'phone', label: t('scenes.screens.phone') },
-          ]}
+          options={SCREENS.map((value) => ({ value, label: t(`scenes.screens.${value}`) }))}
         />
         <FilterButtons
           label={t('scenes.canvas.moment')}

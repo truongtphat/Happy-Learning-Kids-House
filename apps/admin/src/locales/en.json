@@ -535,7 +535,6 @@
     },
     "pictures": {
       "title": "Pictures",
-      "background": "Background",
       "addFriend": "Add a friend",
       "upload": "Upload",
       "removeWhite": "Make the white background see-through"
@@ -681,6 +680,14 @@
       "rose": "Rose",
       "plum": "Plum",
       "sand": "Sand"
+    },
+    "publishing": {
+      "looking": "Looking at every screen…",
+      "allGood": "Everything looks right.",
+      "error": "Fix first:",
+      "warning": "Please check:",
+      "publish": "Publish",
+      "saveFirst": "The newest changes are not saved yet, so nothing was done. Try again in a moment."
     }
   }
 }

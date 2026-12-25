@@ -535,7 +535,6 @@
     },
     "pictures": {
       "title": "Hình",
-      "background": "Nền",
       "addFriend": "Thêm bạn",
       "upload": "Tải lên",
       "removeWhite": "Làm trong suốt nền trắng"
@@ -681,6 +680,14 @@
       "rose": "Hồng",
       "plum": "Tím mận",
       "sand": "Màu cát"
+    },
+    "publishing": {
+      "looking": "Đang xem từng màn hình…",
+      "allGood": "Mọi thứ đều ổn.",
+      "error": "Cần sửa:",
+      "warning": "Nên xem lại:",
+      "publish": "Xuất bản",
+      "saveFirst": "Các thay đổi mới nhất chưa được lưu nên chưa có gì được thực hiện. Hãy thử lại sau giây lát."
     }
   }
 }
