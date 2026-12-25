@@ -8,7 +8,8 @@
     "voices": "Giọng đọc",
     "media": "Thư viện đa phương tiện",
     "home": "Trang chính",
-    "artCorner": "Góc vẽ"
+    "artCorner": "Góc vẽ",
+    "scenes": "Cảnh"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -499,6 +500,127 @@
       "tooManyPictures": "Chỉ có chỗ cho 60 tranh. Hãy xóa bớt một tranh.",
       "changedElsewhere": "Có người vừa thay đổi mục này. Đây là bản mới nhất, hãy thử lại.",
       "wrongFile": "Chưa thêm được: {{names}}. Hãy dùng tệp PNG, JPG hoặc WebP, tối đa 12 MB."
+    }
+  },
+  "scenes": {
+    "title": "Cảnh",
+    "new": "Cảnh mới",
+    "name": "Tên",
+    "create": "Tạo",
+    "adminsOnly": "Chỉ quản trị viên quản lý các cảnh.",
+    "empty": "Chưa có cảnh nào ở đây.",
+    "blank": "Trống",
+    "fromTemplate": "Từ mẫu",
+    "copy": "Tạo bản sao",
+    "state": {
+      "draft": "Bản nháp",
+      "published": "Đã xuất bản",
+      "changed": "Có thay đổi chưa xuất bản",
+      "archived": "Đã lưu trữ"
+    },
+    "usedOn": "Đang dùng ở: {{places}}",
+    "unused": "Chưa dùng",
+    "archive": "Lưu trữ",
+    "bringBack": "Khôi phục",
+    "inUse": "Cảnh này đang được dùng. Hãy chọn cảnh khác ở đó trước.",
+    "screens": {
+      "wide": "Máy tính",
+      "tablet": "Máy tính bảng",
+      "phone": "Điện thoại"
+    },
+    "moments": {
+      "thinking": "Đang nghĩ",
+      "right": "Trả lời đúng",
+      "wrong": "Trả lời sai"
+    },
+    "pictures": {
+      "title": "Hình",
+      "background": "Nền",
+      "addFriend": "Thêm bạn",
+      "upload": "Tải lên",
+      "removeWhite": "Làm trong suốt nền trắng"
+    },
+    "friend": {
+      "size": "Cỡ",
+      "turn": "Xoay",
+      "mirror": "Lật",
+      "movement": "Chuyển động",
+      "inFront": "Ra trước",
+      "behind": "Ra sau",
+      "hideOnPhones": "Ẩn trên điện thoại",
+      "showOnPhones": "Hiện trên điện thoại"
+    },
+    "moves": {
+      "none": "Không",
+      "hop": "Nhảy",
+      "swim": "Bơi",
+      "crawl": "Bò"
+    },
+    "cheer": {
+      "title": "Ăn mừng",
+      "crossing": "Hình bay ngang",
+      "none": "Không",
+      "petals": "Cánh hoa",
+      "bubbles": "Bong bóng",
+      "stars": "Ngôi sao",
+      "leaves": "Lá cây"
+    },
+    "outfit": {
+      "title": "Nunu đội",
+      "scarf": "Khăn",
+      "backpack": "Ba lô"
+    },
+    "head": {
+      "none": "Không",
+      "leaf-crown": "Vương miện lá",
+      "diving-mask": "Kính lặn",
+      "astronaut-visor": "Mũ phi hành gia",
+      "flower-wreath": "Vòng hoa",
+      "straw-hat": "Mũ rơm",
+      "explorer-hat": "Mũ thám hiểm",
+      "glasses": "Kính",
+      "party-hat": "Mũ tiệc"
+    },
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "saved": "Đã lưu",
+    "saving": "Đang lưu…",
+    "notSaved": "Chưa lưu được. Đang thử lại.",
+    "changedElsewhere": "Cảnh này đã được sửa ở cửa sổ khác. Tải bản mới hơn?",
+    "partlyBehindCard": "Bị thẻ câu hỏi che một phần",
+    "publish": "Kiểm tra và xuất bản",
+    "reachesChildren": "Bé sẽ thấy khi có mạng lần tới.",
+    "earlierVersions": "Các bản trước",
+    "useVersionAgain": "Dùng lại bản này",
+    "use": {
+      "island": "Cảnh của đảo",
+      "lesson": "Cảnh của bài",
+      "sameAsIsland": "Giống đảo",
+      "none": "Không có cảnh"
+    },
+    "pose": {
+      "title": "Nunu khi đang nghĩ",
+      "automatic": "Tự động"
+    },
+    "needsKidsAddress": "Cần có địa chỉ ứng dụng của bé để mở trình sửa.",
+    "checks": {
+      "missingName": "Hãy đặt tên cảnh bằng cả hai ngôn ngữ.",
+      "missingBackground": "Hãy chọn nền.",
+      "missingPicture": "Thiếu {{name}}. Hãy chọn hình khác.",
+      "tooLarge": "Tổng dung lượng hình quá lớn: {{size}}/200 KB.",
+      "outside": "{{name}} nằm ngoài khung hình trên {{screen}}.",
+      "hidden": "{{name}} bị câu hỏi che hết trên {{screen}}.",
+      "partlyHidden": "{{name}} bị câu hỏi che một phần trên {{screen}}.",
+      "coversNunu": "{{name}} che Nunu trên {{screen}}.",
+      "tooManyOnPhones": "Chỉ hiện tối đa hai bạn trên điện thoại.",
+      "nothingMoves": "Không có gì chuyển động khi trả lời đúng."
+    },
+    "errors": {
+      "invalid": "Chưa lưu được cảnh. Hãy hoàn tác thay đổi cuối và thử lại.",
+      "nameTooLong": "Tên có tối đa 40 chữ.",
+      "notFound": "Không tìm thấy cảnh hoặc nơi dùng này.",
+      "notPublished": "Hãy xuất bản cảnh này trước.",
+      "tooMany": "Chỉ có chỗ cho 200 cảnh."
     }
   }
 }

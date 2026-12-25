@@ -31,6 +31,21 @@ export const appRoutes: RouteObject[] = [
       { path: 'voices', element: <VoiceListScreen /> },
       { path: 'media', element: <MediaLibraryScreen /> },
       { path: 'art-corner', element: <ArtCornerScreen /> },
+      {
+        path: 'scenes',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/scenes/list/ScenesScreen')).ScenesScreen,
+        }),
+      },
+      {
+        path: 'scenes/:sceneId',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/scenes/editor/SceneEditorScreen'))
+            .SceneEditorScreen,
+        }),
+      },
     ],
   },
 ];

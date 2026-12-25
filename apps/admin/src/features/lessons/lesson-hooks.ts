@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 
+import { useLoadable } from '../../shared/api/use-loadable';
 import {
   type ApiResult,
   getCurrentStaffId,
@@ -10,34 +11,7 @@ import {
   listLevels,
 } from './lessons-api';
 
-export type Loadable<T> =
-  { status: 'loading' } | { status: 'ready'; data: T } | { status: 'failed'; errorKey: string };
-
 export type LessonsForStaff = { lessons: LessonListItem[]; hasMore: boolean; staffId: string };
-
-// Returns the loaded value and a reload function; `load` must be stable (useCallback) for its inputs.
-function useLoadable<T>(load: () => Promise<ApiResult<T>>): [Loadable<T>, () => void] {
-  const [state, setState] = useState<Loadable<T>>({ status: 'loading' });
-  const [revision, setRevision] = useState(0);
-
-  useEffect(() => {
-    let active = true;
-    void load().then((result) => {
-      if (!active) return;
-      setState(
-        result.ok
-          ? { status: 'ready', data: result.data }
-          : { status: 'failed', errorKey: result.errorKey },
-      );
-    });
-    return () => {
-      active = false;
-    };
-  }, [load, revision]);
-
-  const reload = useCallback(() => setRevision((value) => value + 1), []);
-  return [state, reload];
-}
 
 async function loadLessonsAndStaffId(): Promise<ApiResult<LessonsForStaff>> {
   const [lessons, staffId] = await Promise.all([listLessons(), getCurrentStaffId()]);
