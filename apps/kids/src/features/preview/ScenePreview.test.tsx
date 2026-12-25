@@ -68,6 +68,8 @@ describe('ScenePreview', () => {
   it('tells the Studio where things are, and again only after a change', async () => {
     await renderScene();
     const part = { x: 0, y: 0, width: 100, height: 50 };
+    // The heading is on the page a moment before the effect that measures.
+    await vi.waitFor(() => expect(layouts()).not.toHaveLength(0));
     expect(layouts()).toEqual([
       [
         {
