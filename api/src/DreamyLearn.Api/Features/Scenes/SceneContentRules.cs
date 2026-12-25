@@ -24,11 +24,15 @@ public static partial class SceneContentRules
     private const int MaxFriends = 6;
     private const int MaxFriendIdLength = 40;
 
-    private static readonly string[] _headItems = ["none", "leaf-crown", "diving-mask"];
+    private static readonly string[] _headItems =
+    [
+        "none", "leaf-crown", "diving-mask", "astronaut-visor", "flower-wreath",
+        "straw-hat", "explorer-hat", "glasses", "party-hat",
+    ];
     private static readonly string[] _scarfColors = ["mustard", "coral", "teal", "lilac", "cream"];
     private static readonly string[] _backpackColors = ["blue", "green", "rose", "plum", "sand"];
     private static readonly string[] _moves = ["none", "hop", "swim", "crawl"];
-    private static readonly string[] _cheerKinds = ["none", "petals", "bubbles"];
+    private static readonly string[] _cheerKinds = ["none", "petals", "bubbles", "stars", "leaves"];
 
     public static SceneContent Blank { get; } =
         new(SchemaVersion, new SceneOutfit("none", "mustard", "green"), [], new SceneCheer("none"));

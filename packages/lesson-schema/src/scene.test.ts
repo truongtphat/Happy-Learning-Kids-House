@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sceneImages, sceneRefSchema } from './scene';
+import { CHEER_KINDS, HEAD_ITEMS, sceneImages, sceneRefSchema } from './scene';
 import { buildScene } from './testing/build-scene';
 import { validateScene } from './validate';
 
@@ -22,6 +22,14 @@ describe('scene', () => {
     const wideOnly = { ...bird, phonePlace: undefined };
     expect(validateScene(buildScene({ friends: [] })).ok).toBe(true);
     expect(validateScene(buildScene({ friends: [wideOnly] })).ok).toBe(true);
+  });
+
+  it.each(HEAD_ITEMS)('accepts the head item %s', (head) => {
+    expect(validateScene(buildScene({ outfit: { ...buildScene().outfit, head } })).ok).toBe(true);
+  });
+
+  it.each(CHEER_KINDS)('accepts the cheer %s', (kind) => {
+    expect(validateScene(buildScene({ cheer: { kind } })).ok).toBe(true);
   });
 
   it.each([

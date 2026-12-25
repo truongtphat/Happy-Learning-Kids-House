@@ -4,11 +4,21 @@ import { localizedTextSchema } from './localized-text';
 import { packFilePathSchema } from './pack-manifest';
 import { sceneIdSchema } from './reserved-ids';
 
-export const HEAD_ITEMS = ['none', 'leaf-crown', 'diving-mask'] as const;
+export const HEAD_ITEMS = [
+  'none',
+  'leaf-crown',
+  'diving-mask',
+  'astronaut-visor',
+  'flower-wreath',
+  'straw-hat',
+  'explorer-hat',
+  'glasses',
+  'party-hat',
+] as const;
 export const SCARF_COLORS = ['mustard', 'coral', 'teal', 'lilac', 'cream'] as const;
 export const BACKPACK_COLORS = ['blue', 'green', 'rose', 'plum', 'sand'] as const;
 export const FRIEND_MOVES = ['none', 'hop', 'swim', 'crawl'] as const;
-export const CHEER_KINDS = ['none', 'petals', 'bubbles'] as const;
+export const CHEER_KINDS = ['none', 'petals', 'bubbles', 'stars', 'leaves'] as const;
 export const MAX_FRIENDS = 6;
 
 const sceneImageSchema = packFilePathSchema.regex(/\.webp$/, 'must be a .webp file');

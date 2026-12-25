@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "background": "background.webp",
+  "outfit": {
+    "head": "astronaut-visor",
+    "scarf": "mustard",
+    "backpack": "green"
+  },
+  "friends": [],
+  "cheer": {
+    "kind": "stars",
+    "crossing": "rocket.webp"
+  }
+}

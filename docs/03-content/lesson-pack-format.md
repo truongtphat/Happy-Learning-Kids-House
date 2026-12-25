@@ -2,7 +2,7 @@
 category: content
 title: "Lesson pack format"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 03-content/audio-and-voices.md
   - 03-content/curriculum.md
@@ -109,10 +109,12 @@ A scene is the calm picture around a lesson: data, never code. It lives in `pack
 |---|---|
 | `sceneId`, `name` | Lowercase letters, digits, hyphens, up to 40; name `{ en, vi }` |
 | `background` | One flat `.webp` file, as all pictures here |
-| `outfit` | Nunu's `head` item, `scarf` and `backpack` color, from fixed lists |
+| `outfit` | Nunu's `head` item (`none`, `leaf-crown`, `diving-mask`, `astronaut-visor`, `flower-wreath`, `straw-hat`, `explorer-hat`, `glasses`, `party-hat`), `scarf` and `backpack` color, from fixed lists |
 | `friends` | Up to 6: `image`, `place`, optional `phonePlace` (left out: hidden on phones), `turn`, `flip`, `move` |
-| `cheer` | After a right answer: `kind`, and optionally `crossing`, a picture that crosses the screen |
+| `cheer` | After a right answer: `kind` (`none`, `petals`, `bubbles`, `stars`, `leaves`), and optionally `crossing`, a picture that crosses the screen |
 
 A place is `{ x, bottom, width }` in percent of the play area between the top and bottom bars. `bottom` is measured from the ground, so feet stay on it on every screen.
+
+**A value the app does not know:** an app that was not updated treats the whole scene as missing and shows the lesson on its plain screen. The lesson itself is not affected.
 
 `scenes`, `art-corner` and `catalog` cannot be lesson or scene ids, because they are names in the `packs/` folder.

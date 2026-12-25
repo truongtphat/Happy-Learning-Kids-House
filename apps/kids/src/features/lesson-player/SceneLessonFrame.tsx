@@ -42,7 +42,13 @@ export function SceneLessonFrame({
           {topBar}
         </div>
         <div ref={playArea} data-play-area className="scene-play-area relative min-h-0 flex-1">
-          {scene && celebrating ? <SceneCheer cheer={scene.cheer} pictureUrl={pictureUrl} /> : null}
+          {scene && celebrating ? (
+            <SceneCheer
+              cheer={scene.cheer}
+              pictureUrl={pictureUrl}
+              movingFriends={scene.friends.filter(({ move }) => move !== 'none').length}
+            />
+          ) : null}
           {scene ? (
             <SceneFriends
               friends={scene.friends}
