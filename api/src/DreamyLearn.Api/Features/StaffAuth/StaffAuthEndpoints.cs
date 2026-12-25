@@ -188,6 +188,8 @@ public static class StaffAuthEndpoints
         var staff = await db.StaffUsers.AsNoTracking().FirstAsync(person => person.Id == staffId, cancellationToken);
         return TypedResults.Ok(new StaffMeResponse(
             staff.Id,
+            staff.Name,
+            staff.Email,
             AccountClaims.ValueOf(staff.Role),
             staff.AccessState is { } state ? AccountClaims.ValueOf(state) : null,
             AiAccessCheck.AreasOf(staff.Role, staff.AccessState, staff.Areas),

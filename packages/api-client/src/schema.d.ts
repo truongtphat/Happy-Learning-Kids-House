@@ -2141,6 +2141,8 @@ export interface components {
         StaffMeResponse: {
             /** Format: uuid */
             id: string;
+            name: null | string;
+            email: null | string;
             role: string;
             accessState: null | string;
             areas: string[];

@@ -35,6 +35,7 @@ describe('AppLayout', () => {
       'Lessons',
       'Media library',
       'Voices',
+      'AI access',
     ]);
     expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Lessons');
   });
@@ -45,6 +46,23 @@ describe('AppLayout', () => {
     expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Art corner');
     expect(screen.getByRole('link', { name: 'Scenes' })).toHaveAttribute('href', '/scenes');
   });
+
+  it.each(['waiting', 'approved', 'declined', 'paused'])(
+    'a contributor (%s) sees only AI access, also at another address',
+    (accessState) => {
+      vi.mocked(useSession).mockReturnValue({
+        status: 'signedIn',
+        role: 'contributor',
+        accessState,
+      });
+      renderAt('/lessons');
+
+      const link = within(screen.getByRole('navigation')).getByRole('link');
+      expect(link).toHaveTextContent('AI access');
+      expect(link).toHaveAttribute('aria-current', 'page');
+      expect(screen.queryByRole('link', { name: 'Sign-in safety' })).not.toBeInTheDocument();
+    },
+  );
 
   it('shows the role and switches the language', async () => {
     renderAt('/');

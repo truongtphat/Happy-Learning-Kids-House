@@ -10,7 +10,8 @@
     "home": "Trang chính",
     "artCorner": "Góc vẽ",
     "scenes": "Cảnh",
-    "signInSafety": "An toàn đăng nhập"
+    "signInSafety": "An toàn đăng nhập",
+    "aiAccess": "Quyền dùng AI"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -39,7 +40,8 @@
   "roles": {
     "admin": "Quản trị viên",
     "author": "Tác giả",
-    "reviewer": "Người duyệt"
+    "reviewer": "Người duyệt",
+    "contributor": "Người đóng góp"
   },
   "lessons": {
     "title": "Bài học",
@@ -406,7 +408,10 @@
     "edit": "Sửa",
     "all": "Tất cả",
     "listen": "Nghe thử",
-    "clearFilters": "Xóa bộ lọc"
+    "clearFilters": "Xóa bộ lọc",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Hãy chọn đoạn chữ và sao chép thủ công."
   },
   "home": {
     "title": "Việc cần làm",
@@ -724,5 +729,176 @@
     "passwordAgain": "Nhập lại mật khẩu",
     "passwordAgainWhy": "Đây là việc quan trọng, nên chúng tôi kiểm tra xem có đúng là bạn không.",
     "continue": "Tiếp tục"
+  },
+  "aiAccess": {
+    "title": "Quyền dùng AI",
+    "areasLabel": "Phạm vi",
+    "noAreas": "chưa có",
+    "done": "Xong",
+    "toSignIn": "Đến trang đăng nhập",
+    "mayMake": "Với công cụ AI, bạn có thể tạo bản nháp cho: {{areas}}. Chỉ quản trị viên mới xuất bản.",
+    "tabs": {
+      "connect": "Công cụ đã kết nối",
+      "people": "Mọi người",
+      "guests": "Khách",
+      "log": "Nhật ký bảo mật"
+    },
+    "areas": {
+      "lessons": "Bài học",
+      "curriculum": "Mục tiêu học tập",
+      "levels": "Cấp độ",
+      "coloring": "Góc vẽ",
+      "scenes": "Cảnh",
+      "pictures": "Hình ảnh",
+      "sound": "Âm thanh",
+      "ideas": "Ý tưởng"
+    },
+    "states": {
+      "waiting": "Đang chờ",
+      "approved": "Đã duyệt",
+      "declined": "Bị từ chối",
+      "paused": "Đã tạm dừng"
+    },
+    "request": {
+      "title": "Xin quyền truy cập",
+      "explain": "Cùng tạo bài học, cảnh và hình ảnh bằng công cụ AI của bạn. Mỗi yêu cầu đều có người đọc.",
+      "name": "Tên của bạn",
+      "reason": "Bạn muốn tạo nội dung gì?",
+      "send": "Gửi yêu cầu",
+      "closed": "Hiện chúng tôi chưa nhận yêu cầu.",
+      "thanks": "Cảm ơn bạn. Hãy đăng nhập bằng email này để xem câu trả lời."
+    },
+    "terms": {
+      "title": "Điều khoản đóng góp",
+      "accept": "Tôi đồng ý với điều khoản đóng góp.",
+      "ownWork": "Chỉ dùng tác phẩm của bạn hoặc tác phẩm được phép dùng tự do. Không sao chép nhân vật hay thương hiệu.",
+      "noPersonalData": "Không có dữ liệu cá nhân và không có ảnh trẻ em.",
+      "mayUse": "DreamyLearn được dùng, chỉnh sửa và xuất bản nội dung bạn tạo.",
+      "isRecorded": "Chúng tôi ghi lại thời điểm và người dùng công cụ, không ghi nội dung đã viết."
+    },
+    "newPassword": {
+      "title": "Mật khẩu mới",
+      "label": "Mật khẩu, ít nhất 10 ký tự",
+      "save": "Lưu mật khẩu",
+      "done": "Mật khẩu mới đã được lưu. Bạn cần kết nối lại các công cụ AI.",
+      "linkEnded": "Liên kết này không còn dùng được. Hãy xin liên kết mới."
+    },
+    "state": {
+      "waiting": "Yêu cầu của bạn đang chờ.",
+      "checkWord": "Từ kiểm tra của bạn: {{word}}. Hãy nói từ này cho người duyệt, qua điện thoại hoặc gặp trực tiếp.",
+      "declined": "Yêu cầu của bạn đã bị từ chối.",
+      "reason": "Lý do: {{reason}}",
+      "paused": "Quyền của bạn đang tạm dừng. Nội dung bạn đã tạo vẫn được giữ."
+    },
+    "connect": {
+      "title": "Kết nối công cụ AI",
+      "signInFirst": "Một công cụ AI muốn kết nối. Hãy đăng nhập trước.",
+      "wants": "{{tool}} muốn dùng tài khoản DreamyLearn của bạn",
+      "account": "Tài khoản: {{email}}",
+      "notYou": "Không phải bạn? Đăng xuất",
+      "may": "Công cụ có thể: đọc nội dung đã xuất bản và tạo bản nháp cho {{areas}}. Công cụ không thể xuất bản, xóa hay xem thông tin gia đình.",
+      "onlyIfYou": "Chỉ cho phép nếu chính bạn đã bắt đầu việc này.",
+      "goesToComputer": "Câu trả lời sẽ được gửi đến một chương trình trên máy tính này ({{address}}). Chúng tôi không thể kiểm tra đó là chương trình nào.",
+      "goesTo": "Câu trả lời sẽ được gửi đến {{address}}.",
+      "allow": "Cho phép",
+      "refuse": "Không cho phép",
+      "noAccess": "Tài khoản của bạn hiện chưa có quyền dùng AI. Hãy hỏi quản trị viên.",
+      "unknownTool": "Công cụ AI này không thể kết nối. Các công cụ được hỗ trợ: Claude Code, Codex và Claude. Hãy cập nhật công cụ rồi thử lại.",
+      "ended": "Yêu cầu này đã hết hạn. Hãy bắt đầu lại trong công cụ AI của bạn."
+    },
+    "connections": {
+      "title": "Công cụ đã kết nối",
+      "none": "Chưa có công cụ AI nào được kết nối.",
+      "disconnect": "Ngắt kết nối"
+    },
+    "help": {
+      "title": "Cách kết nối",
+      "claudeCode": "Nhập lệnh này trong cửa sổ dòng lệnh. Sau đó gõ /mcp trong Claude Code, chọn dreamylearn và đăng nhập.",
+      "codex": "Nhập cả hai dòng trong cửa sổ dòng lệnh. Codex phải từ phiên bản 0.180.0 trở lên.",
+      "claudeWeb": "Trang web và ứng dụng Claude",
+      "claudeWebSteps": "Thêm trình kết nối tùy chỉnh với địa chỉ này trong phần cài đặt. Chỉ dùng được khi DreamyLearn đã trực tuyến."
+    },
+    "switch": {
+      "isOn": "Quyền dùng AI đang bật",
+      "isOff": "Quyền dùng AI đang tắt",
+      "turnOn": "Bật quyền dùng AI",
+      "turnOff": "Tắt toàn bộ quyền dùng AI",
+      "turnOffNow": "Tắt",
+      "turnOffExplain": "Mọi công cụ AI và khách sẽ bị dừng ngay. Bản nháp vẫn được giữ và bạn có thể bật lại.",
+      "requests": "Người mới có thể xin quyền truy cập"
+    },
+    "people": {
+      "requests": "Yêu cầu",
+      "emailNotChecked": "Email chưa được xác minh. Chỉ duyệt người bạn quen biết.",
+      "approve": "Duyệt",
+      "decline": "Từ chối",
+      "reason": "Lý do",
+      "enterCheckWord": "Nhập từ kiểm tra mà người đó đã nói với bạn.",
+      "changeAreas": "Đổi phạm vi",
+      "save": "Lưu",
+      "pause": "Tạm dừng quyền",
+      "resume": "Tiếp tục",
+      "passwordLink": "Liên kết đặt lại mật khẩu",
+      "passwordLinkExplain": "Chỉ gửi liên kết này cho đúng người đó. Liên kết dùng được một lần, trong 24 giờ.",
+      "nobodyWaits": "Không có ai đang chờ."
+    },
+    "guests": {
+      "explain": "Dành cho người không có tài khoản. Khách nhận một khóa tự hết hạn.",
+      "new": "Thêm quyền cho khách",
+      "name": "Tên của khách",
+      "duration": "Thời hạn",
+      "validFor": "Có hiệu lực {{count}} ngày",
+      "acceptedTerms": "Người này đã đồng ý với điều khoản đóng góp.",
+      "make": "Tạo khóa",
+      "keyTitle": "Khóa của khách",
+      "copyNow": "Hãy sao chép khóa ngay. Khóa sẽ không hiện lại.",
+      "steps": "Các bước cho khách, không kèm khóa",
+      "stepsIntro": "Lưu khóa bạn nhận riêng vào biến môi trường DREAMYLEARN_KEY. Sau đó thêm DreamyLearn vào công cụ AI của bạn:",
+      "keySaved": "Tôi đã sao chép khóa",
+      "until": "Đến {{date}}",
+      "lastUsed": "Dùng lần cuối {{date}}",
+      "neverUsed": "Chưa dùng",
+      "expired": "Đã hết hạn",
+      "ended": "Đã kết thúc",
+      "end": "Kết thúc quyền",
+      "endExplain": "Khóa ngừng hoạt động ngay. Nội dung khách đã tạo vẫn được giữ."
+    },
+    "log": {
+      "explain": "Những gì đã xảy ra với tài khoản và quyền truy cập trong 180 ngày qua.",
+      "by": "bởi {{name}}",
+      "deletedAccount": "tài khoản đã xóa",
+      "kinds": {
+        "access_requested": "Đã xin quyền",
+        "request_for_existing_account": "Yêu cầu bằng email đã có tài khoản",
+        "check_word_wrong": "Sai từ kiểm tra",
+        "access_approved": "Đã duyệt",
+        "access_declined": "Đã từ chối",
+        "areas_changed": "Đã đổi phạm vi",
+        "access_paused": "Đã tạm dừng quyền",
+        "access_resumed": "Đã tiếp tục quyền",
+        "password_link_made": "Đã tạo liên kết mật khẩu",
+        "password_reset": "Đã đặt mật khẩu mới",
+        "guest_added": "Đã thêm khách",
+        "guest_ended": "Đã kết thúc quyền của khách",
+        "ai_tool_connected": "Đã kết nối công cụ AI",
+        "ai_tool_disconnected": "Đã ngắt kết nối công cụ AI",
+        "settings_changed": "Đã đổi cài đặt quyền dùng AI",
+        "admin_signed_in": "Quản trị viên đã đăng nhập",
+        "second_step_set_up": "Đã thiết lập bước xác minh thứ hai",
+        "second_step_wrong": "Sai mã khi đăng nhập",
+        "second_step_reset": "Đã đặt lại bước xác minh thứ hai"
+      }
+    },
+    "errors": {
+      "tooManyWaiting": "Có quá nhiều yêu cầu đang chờ. Hãy thử lại sau vài ngày.",
+      "name": "Hãy nhập tên, tối đa 80 ký tự.",
+      "email": "Hãy kiểm tra email.",
+      "password": "Hãy chọn mật khẩu có ít nhất 10 ký tự.",
+      "text": "Hãy viết một đoạn ngắn, tối đa 500 ký tự.",
+      "areas": "Hãy chọn ít nhất một phạm vi.",
+      "terms": "Vui lòng đồng ý với điều khoản đóng góp.",
+      "checkWord": "Từ kiểm tra chưa đúng. Sau năm lần sai, yêu cầu sẽ bị từ chối.",
+      "changed": "Nội dung đã thay đổi từ khi bạn mở. Hãy xem lại."
+    }
   }
 }

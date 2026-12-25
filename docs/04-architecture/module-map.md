@@ -68,6 +68,7 @@ Apps never import each other. Packages never import an app.
 | `art-corner` | Coloring pictures and crayons, for admins only. `clean-lines.ts` turns a scan into see-through line art, `kit-draft.ts` holds the crayon limits, `unpublished-changes.ts` names what changes for children. Pictures save each change by itself, crayons are saved together |
 | `preview` | The kids app inside the editor, and the drawing desk in its own window |
 | `scenes` | Scenes behind lessons, for admins only. `list` is the page with all scenes, `editor` the scene editor, `use` chooses the scene of an island or lesson, `scenes-api.ts` has every call. Loaded only when opened |
+| `ai-access` | Asking for access, deciding, guests, connecting AI tools (`/connect`), security log |
 | `session` | Staff sign-in, second step, `usePasswordAgain` for sensitive actions |
 | `voices` | Voices |
 

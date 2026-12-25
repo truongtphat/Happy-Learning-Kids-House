@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { loadRequestInfo } from '../ai-access/ai-access-api';
 import { confirmSetup, enterSecondStep, startSetup } from './second-step';
 import { loadRole, login } from './session';
 import { SignInScreen } from './SignInScreen';
@@ -14,6 +15,7 @@ vi.mock('./session', () => ({
   loadRole: vi.fn(),
   TICKET_ENDED: 'errors.ticket_not_valid',
 }));
+vi.mock('../ai-access/ai-access-api', () => ({ loadRequestInfo: vi.fn() }));
 vi.mock('./second-step', () => ({
   enterSecondStep: vi.fn(),
   startSetup: vi.fn(),
@@ -41,6 +43,27 @@ const signIn = () => userEvent.click(screen.getByRole('button', { name: 'Sign in
 describe('SignInScreen', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    vi.mocked(loadRequestInfo).mockResolvedValue({
+      ok: true,
+      data: { isOpen: false, termsVersion: 'v1' },
+    });
+  });
+
+  it('leads to the request for access only while requests are open', async () => {
+    const { unmount } = renderScreen();
+    await waitFor(() => expect(loadRequestInfo).toHaveBeenCalled());
+    expect(screen.queryByRole('link', { name: 'Request access' })).not.toBeInTheDocument();
+    unmount();
+
+    vi.mocked(loadRequestInfo).mockResolvedValue({
+      ok: true,
+      data: { isOpen: true, termsVersion: 'v1' },
+    });
+    renderScreen();
+    expect(await screen.findByRole('link', { name: 'Request access' })).toHaveAttribute(
+      'href',
+      '/request-access',
+    );
   });
 
   it('submitsEmailAndPassword', async () => {

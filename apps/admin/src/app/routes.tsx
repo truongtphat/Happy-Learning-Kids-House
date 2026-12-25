@@ -17,6 +17,28 @@ import { RequireStaff } from './RequireStaff';
 export const appRoutes: RouteObject[] = [
   { path: '/sign-in', element: <SignInScreen /> },
   {
+    path: '/connect',
+    hydrateFallbackElement: <></>,
+    lazy: async () => ({
+      Component: (await import('../features/ai-access/access/ConnectScreen')).ConnectScreen,
+    }),
+  },
+  {
+    path: '/request-access',
+    hydrateFallbackElement: <></>,
+    lazy: async () => ({
+      Component: (await import('../features/ai-access/access/RequestAccessScreen'))
+        .RequestAccessScreen,
+    }),
+  },
+  {
+    path: '/new-password',
+    hydrateFallbackElement: <></>,
+    lazy: async () => ({
+      Component: (await import('../features/ai-access/access/NewPasswordScreen')).NewPasswordScreen,
+    }),
+  },
+  {
     path: '/',
     element: (
       <RequireStaff>
@@ -33,6 +55,44 @@ export const appRoutes: RouteObject[] = [
       { path: 'media', element: <MediaLibraryScreen /> },
       { path: 'sign-in-safety', element: <SignInSafetyScreen /> },
       { path: 'art-corner', element: <ArtCornerScreen /> },
+      {
+        path: 'ai-access',
+        hydrateFallbackElement: <></>,
+        lazy: async () => ({
+          Component: (await import('../features/ai-access/access/AiAccessLayout')).AiAccessLayout,
+        }),
+        children: [
+          {
+            index: true,
+            hydrateFallbackElement: <></>,
+            lazy: async () => ({
+              Component: (await import('../features/ai-access/access/MyAccessScreen'))
+                .MyAccessScreen,
+            }),
+          },
+          {
+            path: 'people',
+            hydrateFallbackElement: <></>,
+            lazy: async () => ({
+              Component: (await import('../features/ai-access/access/PeopleList')).PeopleList,
+            }),
+          },
+          {
+            path: 'guests',
+            hydrateFallbackElement: <></>,
+            lazy: async () => ({
+              Component: (await import('../features/ai-access/access/GuestList')).GuestList,
+            }),
+          },
+          {
+            path: 'log',
+            hydrateFallbackElement: <></>,
+            lazy: async () => ({
+              Component: (await import('../features/ai-access/access/SecurityLog')).SecurityLog,
+            }),
+          },
+        ],
+      },
       {
         path: 'scenes',
         hydrateFallbackElement: <></>,

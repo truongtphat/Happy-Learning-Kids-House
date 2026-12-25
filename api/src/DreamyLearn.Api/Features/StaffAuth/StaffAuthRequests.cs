@@ -11,6 +11,8 @@ public sealed record StaffLoginResponse(string? AccessToken, int? ExpiresInSecon
 // The check word is only there while the request waits: the person tells it to the admin outside the app.
 public sealed record StaffMeResponse(
     Guid Id,
+    string? Name,
+    string? Email,
     string Role,
     string? AccessState,
     IReadOnlyList<string> Areas,

@@ -9563,6 +9563,8 @@
       "StaffMeResponse": {
         "required": [
           "id",
+          "name",
+          "email",
           "role",
           "accessState",
           "areas",
@@ -9574,6 +9576,18 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "role": {
             "type": "string"

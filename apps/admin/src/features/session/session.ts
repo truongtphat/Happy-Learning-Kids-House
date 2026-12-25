@@ -6,7 +6,9 @@ import { readProblemCodes } from '../../shared/api/problem';
 import { setAccessToken } from './session-token';
 
 export type SessionState =
-  { status: 'unknown' } | { status: 'signedOut' } | { status: 'signedIn'; role: string };
+  | { status: 'unknown' }
+  | { status: 'signedOut' }
+  | { status: 'signedIn'; role: string; accessState?: string };
 
 type Failure = { ok: false; errorKey: string };
 export type SessionResult = { ok: true } | Failure;
@@ -64,7 +66,11 @@ export async function loadRole(): Promise<SessionResult> {
     if (!keepsSession(response)) signOutLocally();
     return failure(response?.status ?? 0, error);
   }
-  setState({ status: 'signedIn', role: data.role });
+  setState({
+    status: 'signedIn',
+    role: data.role,
+    accessState: data.accessState ?? undefined,
+  });
   return { ok: true };
 }
 

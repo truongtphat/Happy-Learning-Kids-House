@@ -10,7 +10,8 @@
     "home": "Home",
     "artCorner": "Art corner",
     "scenes": "Scenes",
-    "signInSafety": "Sign-in safety"
+    "signInSafety": "Sign-in safety",
+    "aiAccess": "AI access"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -39,7 +40,8 @@
   "roles": {
     "admin": "Admin",
     "author": "Author",
-    "reviewer": "Reviewer"
+    "reviewer": "Reviewer",
+    "contributor": "Contributor"
   },
   "lessons": {
     "title": "Lessons",
@@ -406,7 +408,10 @@
     "edit": "Edit",
     "all": "All",
     "listen": "Listen",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the text and copy it by hand."
   },
   "home": {
     "title": "What needs you",
@@ -724,5 +729,176 @@
     "passwordAgain": "Enter your password again",
     "passwordAgainWhy": "This is a sensitive step, so we check that it is really you.",
     "continue": "Continue"
+  },
+  "aiAccess": {
+    "title": "AI access",
+    "areasLabel": "Areas",
+    "noAreas": "none",
+    "done": "Done",
+    "toSignIn": "To the sign-in page",
+    "mayMake": "With an AI tool you can make drafts for: {{areas}}. Only an admin publishes them.",
+    "tabs": {
+      "connect": "Connected tools",
+      "people": "People",
+      "guests": "Guests",
+      "log": "Security log"
+    },
+    "areas": {
+      "lessons": "Lessons",
+      "curriculum": "Learning goals",
+      "levels": "Levels",
+      "coloring": "Art corner",
+      "scenes": "Scenes",
+      "pictures": "Pictures",
+      "sound": "Sound",
+      "ideas": "Ideas"
+    },
+    "states": {
+      "waiting": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined",
+      "paused": "Paused"
+    },
+    "request": {
+      "title": "Request access",
+      "explain": "Help make lessons, scenes and pictures with your own AI tool. A person reads every request.",
+      "name": "Your name",
+      "reason": "What would you like to make?",
+      "send": "Send request",
+      "closed": "We are not taking requests now.",
+      "thanks": "Thank you. Sign in with this email to see the answer."
+    },
+    "terms": {
+      "title": "Contributor terms",
+      "accept": "I accept the contributor terms.",
+      "ownWork": "Only your own work, or work that anyone may use. No copied characters or brands.",
+      "noPersonalData": "No personal data and no photos of children.",
+      "mayUse": "DreamyLearn may use, change and publish what you make.",
+      "isRecorded": "We record when a tool was used and by whom, not what was written."
+    },
+    "newPassword": {
+      "title": "New password",
+      "label": "Password, at least 10 characters",
+      "save": "Save password",
+      "done": "Your new password is saved. Your AI tools must be connected again.",
+      "linkEnded": "This link does not work any more. Ask for a new one."
+    },
+    "state": {
+      "waiting": "Your request is waiting.",
+      "checkWord": "Your check word: {{word}}. Tell it to the person who approves you, by phone or in person.",
+      "declined": "Your request was declined.",
+      "reason": "Reason: {{reason}}",
+      "paused": "Your access is paused. Your work is kept."
+    },
+    "connect": {
+      "title": "Connect an AI tool",
+      "signInFirst": "An AI tool wants to connect. Sign in first.",
+      "wants": "{{tool}} wants to use your DreamyLearn account",
+      "account": "Account: {{email}}",
+      "notYou": "Not you? Sign out",
+      "may": "It can: read published content, and make drafts for {{areas}}. It cannot publish, delete, or see families.",
+      "onlyIfYou": "Allow only if you started this yourself.",
+      "goesToComputer": "The answer goes to a program on this computer ({{address}}). We cannot check which program it is.",
+      "goesTo": "The answer goes to {{address}}.",
+      "allow": "Allow",
+      "refuse": "Don't allow",
+      "noAccess": "Your account has no AI access now. Ask an admin.",
+      "unknownTool": "This AI tool cannot connect. Tools we know: Claude Code, Codex and Claude. Update your tool and try again.",
+      "ended": "This request has ended. Start again in your AI tool."
+    },
+    "connections": {
+      "title": "Connected tools",
+      "none": "No AI tool is connected.",
+      "disconnect": "Disconnect"
+    },
+    "help": {
+      "title": "How to connect",
+      "claudeCode": "Type this in a terminal. Then type /mcp in Claude Code, choose dreamylearn and sign in.",
+      "codex": "Type both lines in a terminal. Codex must be version 0.180.0 or later.",
+      "claudeWeb": "Claude website and apps",
+      "claudeWebSteps": "Add a custom connector with this address in the settings. It works only when DreamyLearn is online."
+    },
+    "switch": {
+      "isOn": "AI access is on",
+      "isOff": "AI access is off",
+      "turnOn": "Turn on AI access",
+      "turnOff": "Turn off all AI access",
+      "turnOffNow": "Turn off",
+      "turnOffExplain": "Every AI tool and guest is stopped at once. Drafts are kept, and you can turn it on again.",
+      "requests": "New people may request access"
+    },
+    "people": {
+      "requests": "Requests",
+      "emailNotChecked": "The email is not checked. Approve only people you know.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "reason": "Reason",
+      "enterCheckWord": "Enter the check word the person told you.",
+      "changeAreas": "Change areas",
+      "save": "Save",
+      "pause": "Pause access",
+      "resume": "Resume",
+      "passwordLink": "New password link",
+      "passwordLinkExplain": "Send this link only to this person. It works once, for 24 hours.",
+      "nobodyWaits": "Nobody is waiting."
+    },
+    "guests": {
+      "explain": "For people without an account. A guest gets a key that ends by itself.",
+      "new": "New guest access",
+      "name": "Name of the guest",
+      "duration": "How long",
+      "validFor": "Valid for {{count}} days",
+      "acceptedTerms": "This person accepted the contributor terms.",
+      "make": "Make key",
+      "keyTitle": "Guest key",
+      "copyNow": "Copy this key now. It cannot be shown again.",
+      "steps": "Steps for the guest, without the key",
+      "stepsIntro": "Save the key you get separately as the environment variable DREAMYLEARN_KEY. Then add DreamyLearn to your AI tool:",
+      "keySaved": "I copied the key",
+      "until": "Until {{date}}",
+      "lastUsed": "Last used {{date}}",
+      "neverUsed": "Never used",
+      "expired": "Expired",
+      "ended": "Ended",
+      "end": "End access",
+      "endExplain": "The key stops working at once. The work of the guest is kept."
+    },
+    "log": {
+      "explain": "What happened with accounts and access in the last 180 days.",
+      "by": "by {{name}}",
+      "deletedAccount": "deleted account",
+      "kinds": {
+        "access_requested": "Access requested",
+        "request_for_existing_account": "Request with an email that already has an account",
+        "check_word_wrong": "Wrong check word",
+        "access_approved": "Approved",
+        "access_declined": "Declined",
+        "areas_changed": "Areas changed",
+        "access_paused": "Access paused",
+        "access_resumed": "Access resumed",
+        "password_link_made": "Password link made",
+        "password_reset": "New password set",
+        "guest_added": "Guest added",
+        "guest_ended": "Guest access ended",
+        "ai_tool_connected": "AI tool connected",
+        "ai_tool_disconnected": "AI tool disconnected",
+        "settings_changed": "AI access settings changed",
+        "admin_signed_in": "Admin signed in",
+        "second_step_set_up": "Second step set up",
+        "second_step_wrong": "Wrong code at sign-in",
+        "second_step_reset": "Second step reset"
+      }
+    },
+    "errors": {
+      "tooManyWaiting": "Too many requests are waiting. Try again in a few days.",
+      "name": "Enter a name, up to 80 characters.",
+      "email": "Check the email.",
+      "password": "Choose a password with at least 10 characters.",
+      "text": "Write a short text, up to 500 characters.",
+      "areas": "Choose at least one area.",
+      "terms": "Please accept the contributor terms.",
+      "checkWord": "This is not the check word. After five wrong words the request is declined.",
+      "changed": "This changed since you opened it. Look again."
+    }
   }
 }

@@ -2,9 +2,11 @@ import { otherLanguage } from '@dreamylearn/language';
 import { changeLanguage, useLanguage } from '@dreamylearn/language/i18n';
 import { Icon, ToolIcon } from '@dreamylearn/ui';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet } from 'react-router';
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
 
 import { logout, useSession } from '../features/session/session';
+
+const AI_ACCESS = '/ai-access';
 
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home', icon: <Icon name="home" />, end: true },
@@ -25,6 +27,7 @@ const NAV_ITEMS = [
     end: false,
     adminsOnly: true,
   },
+  { to: AI_ACCESS, labelKey: 'nav.aiAccess', icon: <ToolIcon name="plug" />, end: false },
 ];
 
 const MENU_ENTRY_CLASSES =
@@ -35,7 +38,15 @@ export function AppLayout() {
   const { t } = useTranslation();
   const session = useSession();
   const isAdmin = session.status === 'signedIn' && session.role === 'admin';
+  const isContributor = session.status === 'signedIn' && session.role === 'contributor';
   const nextLanguage = otherLanguage(useLanguage());
+  const { pathname } = useLocation();
+  const items = NAV_ITEMS.filter((item) =>
+    isContributor ? item.to === AI_ACCESS : isAdmin || !item.adminsOnly,
+  );
+
+  // The server refuses contributors everywhere else, so other pages would only show errors.
+  if (isContributor && !pathname.startsWith(AI_ACCESS)) return <Navigate to={AI_ACCESS} replace />;
 
   return (
     <div className="flex min-h-dvh flex-col min-[900px]:flex-row">
@@ -50,7 +61,7 @@ export function AppLayout() {
           aria-label={t('nav.title')}
           className="flex flex-wrap gap-1 max-[900px]:order-last max-[900px]:w-full min-[900px]:flex-col"
         >
-          {NAV_ITEMS.filter((item) => isAdmin || !item.adminsOnly).map((item) => (
+          {items.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -66,10 +77,12 @@ export function AppLayout() {
           {session.status === 'signedIn' ? (
             <>
               <p className="px-3 text-ink-soft">{t(`roles.${session.role}`)}</p>
-              <NavLink to="/sign-in-safety" className={MENU_ENTRY_CLASSES}>
-                <ToolIcon name="lock" />
-                <span className="max-sm:sr-only">{t('nav.signInSafety')}</span>
-              </NavLink>
+              {isContributor ? null : (
+                <NavLink to="/sign-in-safety" className={MENU_ENTRY_CLASSES}>
+                  <ToolIcon name="lock" />
+                  <span className="max-sm:sr-only">{t('nav.signInSafety')}</span>
+                </NavLink>
+              )}
             </>
           ) : null}
           <button
