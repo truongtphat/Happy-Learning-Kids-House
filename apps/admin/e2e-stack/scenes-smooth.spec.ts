@@ -5,7 +5,6 @@ import { REVIEWER, signIn } from './sign-in';
 
 // Recording would be measured too, and a graphics driver can pause for half a second on its own.
 test.use({ trace: 'off', video: 'off', launchOptions: { args: ['--disable-gpu'] } });
-test.skip(({ viewport }) => viewport?.width !== 1366, 'The editor is made for a computer.');
 
 test('dragging stays smooth on a slow computer', async ({ page }, testInfo) => {
   test.setTimeout(120_000);

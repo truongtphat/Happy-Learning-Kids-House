@@ -2,7 +2,7 @@
 category: content
 title: "Curriculum tag codes"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 03-content/curriculum.md
   - 04-architecture/data-model.md
@@ -102,7 +102,8 @@ Subject `vietnamese` (part of the programme "Ngữ văn"), grade 1. Topics seen 
 
 - Descriptions are short and original; they point at the official topic and do not copy it.
 - A lesson lists every code that applies, and at least one per framework where the framework covers it.
-- New codes follow the patterns above and are added here first, then to the catalog seed.
+- New codes follow the patterns above and are added here first, then with a name in both languages to `content/goals.json`. `import-catalog` brings them into the database, also without a lesson.
+- The Studio offers goals by name when a lesson is written, and AI tools see those with the fewest lessons first. A lesson can be sent to review only with a goal we know.
 
 ## Sources
 

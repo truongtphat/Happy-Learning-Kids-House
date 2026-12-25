@@ -20,6 +20,25 @@ describe('collectChecks', () => {
     expect(collectChecks(buildLessonPack({ activities }))).toEqual([]);
   });
 
+  it.each([
+    [],
+    [{ framework: 'cambridge-yle' as const, code: '' }],
+    [
+      { framework: 'cambridge-yle' as const, code: '' },
+      { framework: 'cambridge-yle' as const, code: '' },
+    ],
+  ])('asks for a learning goal once', (...curriculum) => {
+    expect(summary(buildLessonPack({ curriculum }))).toEqual([
+      'curriculum editor.checks.goalMissing',
+    ]);
+  });
+
+  it('asks for a first question in our words only', () => {
+    expect(summary(buildLessonPack({ activities: [] }))).toEqual([
+      'activities editor.checks.needsRight',
+    ]);
+  });
+
   it('names a missing text once, although the schema reports it too', () => {
     const draft = buildLessonPack({
       objective: { en: '', vi: 'Đếm' },

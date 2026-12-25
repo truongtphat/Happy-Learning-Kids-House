@@ -64,6 +64,14 @@ const CUSTOM_SCHEMA_TEXTS: Record<string, string> = {
 };
 const COUNT_MISSING = 'choices must include the count';
 
+const GOALS = 'curriculum';
+// The server also refuses a lesson that names no goal; without this the author would learn it only then.
+const GOAL_MISSING: LessonCheck = {
+  path: GOALS,
+  field: GOALS,
+  text: { key: 'editor.checks.goalMissing' },
+};
+
 function isMissing(text: string | string[] | undefined): boolean {
   if (Array.isArray(text)) return text.length === 0 || text.some(isMissing);
   const trimmed = text?.trim() ?? '';
@@ -126,6 +134,7 @@ function schemaChecks(draft: LessonDraft): LessonCheck[] {
   if (result.ok) return [];
   return result.errors.map((line) => {
     const { path, message, activityIndex } = parseIssue(line);
+    if (path.startsWith(GOALS)) return GOAL_MISSING;
     const field = activityIndex === undefined ? path : path.split('.').slice(2).join('.');
     return { path, activityIndex, field, text: schemaText(draft, path, message, activityIndex) };
   });
@@ -137,7 +146,8 @@ function schemaText(
   message: string,
   activityIndex: number | undefined,
 ): CheckText {
-  const key = CUSTOM_SCHEMA_TEXTS[message];
+  const isEmptyLesson = path === 'activities' && !draft.activities?.length;
+  const key = isEmptyLesson ? 'editor.checks.needsRight' : CUSTOM_SCHEMA_TEXTS[message];
   if (key) return { key };
   const activity = activityIndex === undefined ? undefined : draft.activities?.[activityIndex];
   if (message === COUNT_MISSING && activity?.type === 'count-objects') {
@@ -152,6 +162,7 @@ export function collectChecks(draft: LessonDraft): LessonCheck[] {
     ...missingTexts([
       { field: 'objective', labelKey: 'editor.fields.objective', value: draft.objective },
     ]),
+    ...(draft.curriculum?.length ? [] : [GOAL_MISSING]),
     ...(draft.activities ?? []).flatMap(readMissingTexts),
   ];
   // "prompt.en is empty" from the schema is the same problem as "Prompt: English is missing".
@@ -160,7 +171,9 @@ export function collectChecks(draft: LessonDraft): LessonCheck[] {
   const others = schemaChecks(draft).filter(
     (check) => !('schemaText' in check.text) || !isAlreadyListed(check.path),
   );
-  return [...texts, ...others].sort(
+  // The schema can report one problem in two ways, which reads the same here.
+  const unique = new Map([...texts, ...others].map((check) => [JSON.stringify(check), check]));
+  return [...unique.values()].sort(
     (first, second) => (first.activityIndex ?? -1) - (second.activityIndex ?? -1),
   );
 }

@@ -147,21 +147,18 @@
       "minutes": "Estimated minutes",
       "stars": "Stars",
       "xp": "XP reward",
-      "curriculum": "Curriculum",
-      "framework": "Framework",
-      "code": "Code",
-      "addTag": "Add curriculum tag",
-      "removeTag": "Remove tag",
       "prompt": "Prompt",
       "hint": "Hint",
       "correct": "Feedback when correct",
       "retry": "Feedback to try again",
       "enLabel": "{{label}} (English)",
-      "viLabel": "{{label}} (Vietnamese)"
-    },
-    "frameworks": {
-      "cambridge-yle": "Cambridge YLE",
-      "vn-gdpt-2018": "Vietnam GDPT 2018"
+      "viLabel": "{{label}} (Vietnamese)",
+      "goals": "Learning goals",
+      "addGoal": "Add a learning goal",
+      "chooseGoal": "Choose a goal",
+      "noGoal": "No goal",
+      "removeGoal": "Remove: {{name}}",
+      "remove": "Remove"
     },
     "activities": {
       "title": "Activities",
@@ -263,7 +260,8 @@
       "oneLetter": "Each tile must be one letter",
       "numberRange": "The answer must be a number from 0 to 999",
       "answerKind": "Give right answers or a possible answer, not both",
-      "needsRight": "Add a question with a right answer. Own words do not earn stars."
+      "needsRight": "Add a question with a right answer. Own words do not earn stars.",
+      "goalMissing": "Choose at least one learning goal"
     },
     "sections": {
       "feedback": "Hint and feedback",

@@ -95,7 +95,11 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["POST /connect/token"] = Callers.Everyone,
         // Only a connection of an AI tool gets in, and none of these callers is one; see AiTokenTests.
         ["POST /mcp"] = Callers.None,
+        ["GET /mcp"] = Callers.None,
+        ["DELETE /mcp"] = Callers.None,
         ["POST /mcp/guest"] = Callers.Guest,
+        ["GET /mcp/guest"] = Callers.Guest,
+        ["DELETE /mcp/guest"] = Callers.Guest,
         // The secret in the address is the permission.
         ["PUT /mcp/uploads/{secret}"] = Callers.Everyone,
         ["GET /staff/ai-usage"] = Callers.Staff | Callers.ContributorApproved,
@@ -116,6 +120,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["GET /staff/ai-access/log"] = Callers.Admin,
         ["GET /staff/lessons"] = Callers.Staff,
         ["GET /staff/levels"] = Callers.Staff,
+        ["GET /staff/goals"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
         ["GET /staff/inbox/lessons"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/lessons/{lessonId:guid}/versions/{version:int}"] = Callers.Staff | Callers.ContributorApproved,

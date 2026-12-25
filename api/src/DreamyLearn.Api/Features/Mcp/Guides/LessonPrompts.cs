@@ -27,10 +27,10 @@ public sealed class LessonPrompts
         + AtTheEnd;
 
     [McpServerPrompt(Name = "fill_curriculum_gap", Title = "Fill a curriculum gap")]
-    [Description("Finds learning goals without a lesson and makes one for the goal you choose.")]
+    [Description("Finds learning goals with few lessons and makes one for the goal you choose.")]
     public static string FillCurriculumGap([Description("math, english or vietnamese.")] string subject) =>
         $"Find a gap in the DreamyLearn curriculum and fill it. Subject: {subject}\n\n"
-        + "First read the guides start, curriculum, lessons and vietnamese. Use list_curriculum with onlyWithoutLessons, and list_levels. "
+        + "First read the guides start, curriculum, lessons and vietnamese. Use list_curriculum, where the goals with the fewest lessons come first, and list_levels. "
         + "Propose the three goals that children need next, with a reason for each, and let me choose. Then plan one lesson, show me the plan, and create the draft after my yes."
         + AtTheEnd;
 }

@@ -147,21 +147,18 @@
       "minutes": "Thời gian ước tính (phút)",
       "stars": "Số sao",
       "xp": "Điểm kinh nghiệm",
-      "curriculum": "Chương trình học",
-      "framework": "Khung chương trình",
-      "code": "Mã",
-      "addTag": "Thêm mã chương trình",
-      "removeTag": "Xóa mã",
       "prompt": "Câu hỏi",
       "hint": "Gợi ý",
       "correct": "Phản hồi khi đúng",
       "retry": "Phản hồi khi cần thử lại",
       "enLabel": "{{label}} (tiếng Anh)",
-      "viLabel": "{{label}} (tiếng Việt)"
-    },
-    "frameworks": {
-      "cambridge-yle": "Cambridge YLE",
-      "vn-gdpt-2018": "GDPT Việt Nam 2018"
+      "viLabel": "{{label}} (tiếng Việt)",
+      "goals": "Mục tiêu học tập",
+      "addGoal": "Thêm mục tiêu học tập",
+      "chooseGoal": "Chọn một mục tiêu",
+      "noGoal": "Chưa có mục tiêu",
+      "removeGoal": "Xóa: {{name}}",
+      "remove": "Xóa"
     },
     "activities": {
       "title": "Hoạt động",
@@ -263,7 +260,8 @@
       "oneLetter": "Mỗi thẻ chỉ có một chữ cái",
       "numberRange": "Đáp án phải là số từ 0 đến 999",
       "answerKind": "Hãy nhập đáp án đúng hoặc câu trả lời mẫu, không dùng cả hai",
-      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao."
+      "needsRight": "Hãy thêm một câu hỏi có đáp án đúng. Câu tự kể không được tính sao.",
+      "goalMissing": "Chọn ít nhất một mục tiêu học tập"
     },
     "sections": {
       "feedback": "Gợi ý và phản hồi",

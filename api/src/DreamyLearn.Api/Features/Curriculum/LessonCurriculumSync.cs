@@ -11,7 +11,7 @@ public sealed record CurriculumRef(string Framework, string Subject, string Leve
 // so the parent dashboard can show progress per skill.
 public static class LessonCurriculumSync
 {
-    private const string NoDescription = "{}";
+    internal const string NoDescription = "{}";
 
     private static readonly Dictionary<string, string> _subjectByFramework = new()
     {

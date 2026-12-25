@@ -463,6 +463,49 @@
         }
       }
     },
+    "/staff/goals": {
+      "get": {
+        "tags": [
+          "Staff Lessons"
+        ],
+        "operationId": "ListLearningGoals",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GoalResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/children/{id}/path": {
       "put": {
         "tags": [
@@ -8170,6 +8213,40 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "GoalResponse": {
+        "required": [
+          "framework",
+          "subject",
+          "level",
+          "code",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "framework": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LocalizedTextResponse"
+              }
+            ]
           }
         }
       },

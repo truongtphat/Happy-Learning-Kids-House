@@ -117,7 +117,7 @@ art_kit           (id = 1, boxes jsonb, sizes jsonb, updated_at, published_at?, 
 scene             (id, slug [unique], name jsonb {en,vi}, archived, current_published_version?, draft jsonb, draft_updated_at, created_at)   -- one draft per scene; at most 200
 scene_version     (scene_id, version, content jsonb, published_at)   -- key: scene_id, version; the published scene.json, never changed. "Changed since publishing" is not stored: the draft differs from the current version
 voice             (id, name, locale, accent?, kind: human|tts, tts_provider_voice?, sample_url, active)
-curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb)  -- unique: framework, code
+curriculum_tag    (id, framework: vn-gdpt-2018|cambridge-yle, subject, grade_or_level, code, description jsonb: name {en, vi})  -- unique: framework, code; from content/goals.json
 lesson_curriculum (lesson_id, curriculum_tag_id)
 
 -- Progress & rewards

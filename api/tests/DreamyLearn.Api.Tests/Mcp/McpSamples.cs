@@ -7,7 +7,7 @@ public static class McpSamples
     {
         "get_guide" => [null, new { name = "start" }],
         "list_my_work" => [new { kind = "Lessons" }, new { kind = "Proposals", cursor = staffId }],
-        "list_curriculum" => [null, new { subject = "math", onlyWithoutLessons = true }],
+        "list_curriculum" => [null, new { subject = "math" }],
         "list_levels" or "list_missing_audio" => [null],
         "propose_level" => [new { island = "stories", title = new { en = "Extra", vi = "Thêm" } }, new { island = "stories", order = Array.Empty<Guid>() }],
         "list_lessons" => [null, new { search = "count" }],

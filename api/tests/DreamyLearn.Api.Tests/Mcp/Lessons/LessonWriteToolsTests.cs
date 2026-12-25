@@ -32,8 +32,11 @@ public sealed class LessonWriteToolsTests(PostgresApiFactory factory) : IAsyncLi
         var levelId = await AddLevelAsync(factory);
         var (_, tool) = await ConnectAsync();
 
-        var goals = await tool.AskAsync("list_curriculum", new { onlyWithoutLessons = true });
-        Assert.Contains(goals.GetProperty("goals").EnumerateArray(), found => found.GetProperty("code").GetString() == goal);
+        var goals = await tool.AskAsync("list_curriculum");
+        var listed = goals.GetProperty("goals").EnumerateArray().ToList();
+        Assert.Equal(0, Assert.Single(listed, found => found.GetProperty("code").GetString() == goal).GetProperty("lessons").GetInt32());
+        var counts = listed.ConvertAll(found => found.GetProperty("lessons").GetInt32());
+        Assert.Equal(counts.Order(), counts);
 
         var content = Content();
         content["curriculum"] = LessonTestClient.Goals($"no-{goal}");

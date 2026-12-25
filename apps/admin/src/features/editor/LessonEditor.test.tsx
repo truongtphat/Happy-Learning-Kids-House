@@ -9,6 +9,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { type LessonDraft } from './draft-ops';
 import { LessonEditor } from './LessonEditor';
 
+vi.mock('./goals-api');
+
 function renderEditor(overrides: { draft?: LessonDraft; readOnly?: boolean } = {}) {
   const onChange = vi.fn();
   render(

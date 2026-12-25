@@ -18,6 +18,8 @@ import {
 } from './lessons-api';
 import { VersionScreen } from './VersionScreen';
 
+vi.mock('../editor/goals-api');
+
 vi.mock('../session/session', () => ({ useSession: vi.fn() }));
 vi.mock('./lessons-api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./lessons-api')>()),

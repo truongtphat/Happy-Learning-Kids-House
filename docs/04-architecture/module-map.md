@@ -84,7 +84,7 @@ Apps never import each other. Packages never import an app.
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions, old requests and unused uploads |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
-| `Curriculum` | Learning goals taken from lesson content |
+| `Curriculum` | Learning goals: their list for the Studio, and the links from lessons |
 | `AiSignIn` | Sign-in for AI tools: known tools, "Allow", connections, tokens for `/mcp` |
 | `Drafting` | AI drafts (no provider connected) |
 | `Hardening` | Rate limits, headers, CORS, error format |
