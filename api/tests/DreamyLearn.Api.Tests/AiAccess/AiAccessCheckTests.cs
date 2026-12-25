@@ -35,8 +35,21 @@ public sealed class AiAccessCheckTests
     {
         foreach (var policy in new[] { StaffPolicies.StaffOnly, StaffPolicies.StaffAdmin, StaffPolicies.StaffAuthor, StaffPolicies.StaffReviewer })
         {
-            Assert.False(StaffPolicies.Allows(role, policy), policy);
+            Assert.False(StaffPolicies.Allows(role, policy, AccessState.Approved), policy);
         }
+    }
+
+    [Theory]
+    [InlineData(StaffRole.Contributor, AccessState.Approved, true, true)]
+    [InlineData(StaffRole.Contributor, AccessState.Waiting, true, false)]
+    [InlineData(StaffRole.Contributor, AccessState.Declined, true, false)]
+    [InlineData(StaffRole.Contributor, AccessState.Paused, true, false)]
+    [InlineData(StaffRole.Contributor, null, true, false)]
+    [InlineData(StaffRole.Guest, AccessState.Approved, false, false)]
+    public void AContributorWorksOnlyWhenApprovedAndAGuestNeverEnters(StaffRole role, AccessState? state, bool canSignIn, bool canWork)
+    {
+        Assert.Equal(canSignIn, StaffPolicies.Allows(role, StaffPolicies.StudioAccount, state));
+        Assert.Equal(canWork, StaffPolicies.Allows(role, StaffPolicies.Contributor, state));
     }
 
     [Fact]

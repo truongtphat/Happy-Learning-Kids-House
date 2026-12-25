@@ -1330,6 +1330,10 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasColumnType("text")
                         .HasColumnName("role");
 
+                    b.Property<int>("SessionRound")
+                        .HasColumnType("integer")
+                        .HasColumnName("session_round");
+
                     b.Property<string>("TermsVersion")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")

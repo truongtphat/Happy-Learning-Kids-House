@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -49,7 +50,7 @@ public static class StaffAuthEndpoints
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
         group.MapGet("/me", Me)
             .WithName("GetStaffMe")
-            .RequireAuthorization(StaffPolicies.StaffOnly)
+            .RequireAuthorization(StaffPolicies.StudioAccount)
             .Produces<StaffMeResponse>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
@@ -103,8 +104,18 @@ public static class StaffAuthEndpoints
         }
 
         signInLimiter.Succeeded(limitKey);
+        // A new password may be saved while this one is checked: then this sign-in must not survive it.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var checkedRound = staff.SessionRound;
+        await StaffAccountLock.TakeAsync(db, staff.Id, cancellationToken);
+        if (await db.StaffUsers.CountAsync(user => user.Id == staff.Id && user.SessionRound == checkedRound, cancellationToken) == 0)
+        {
+            return InvalidCredentials();
+        }
+
         var session = IssueSession(db, tokenService, authOptions.Value, httpContext.Response, staff, Guid.NewGuid(), now);
         await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         return TypedResults.Ok(session);
     }
@@ -161,8 +172,18 @@ public static class StaffAuthEndpoints
         return TypedResults.NoContent();
     }
 
-    private static Ok<StaffMeResponse> Me(ClaimsPrincipal user) =>
-        TypedResults.Ok(new StaffMeResponse(user.GetStaffId(), AccountClaims.ValueOf(user.GetStaffRole())));
+    private static async Task<Ok<StaffMeResponse>> Me(ClaimsPrincipal user, DreamyLearnDbContext db, CancellationToken cancellationToken)
+    {
+        var staffId = user.GetStaffId();
+        var staff = await db.StaffUsers.AsNoTracking().FirstAsync(person => person.Id == staffId, cancellationToken);
+        return TypedResults.Ok(new StaffMeResponse(
+            staff.Id,
+            AccountClaims.ValueOf(staff.Role),
+            staff.AccessState is { } state ? AccountClaims.ValueOf(state) : null,
+            AiAccessCheck.AreasOf(staff.Role, staff.AccessState, staff.Areas),
+            staff.Note,
+            staff.AccessState == AccessState.Waiting ? staff.CheckWord : null));
+    }
 
     private static AuthResponse IssueSession(
         DreamyLearnDbContext db,
@@ -189,7 +210,7 @@ public static class StaffAuthEndpoints
         response.Cookies.Append(RefreshCookieName, issued.Token, RefreshCookieOptions(expiresAt));
 
         return new AuthResponse(
-            tokenService.CreateAccessToken(staff.Id, now, AccountKind.Staff, staff.Role),
+            tokenService.CreateAccessToken(staff.Id, now, AccountKind.Staff, staff.Role, staff.SessionRound),
             options.AccessTokenMinutes * 60);
     }
 

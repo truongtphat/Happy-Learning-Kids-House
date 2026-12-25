@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using DreamyLearn.Api.Data.Entities;
@@ -8,10 +9,14 @@ public static class AccountClaims
 {
     public const string Account = "account";
     public const string Role = "role";
+    public const string AccessState = "access_state";
+    public const string SessionRound = "session_round";
 
     public static string ValueOf(AccountKind kind) => kind.ToString().ToLowerInvariant();
 
     public static string ValueOf(StaffRole role) => role.ToString().ToLowerInvariant();
+
+    public static string ValueOf(AccessState state) => state.ToString().ToLowerInvariant();
 }
 
 public static class ClaimsPrincipalExtensions
@@ -32,20 +37,33 @@ public static class ClaimsPrincipalExtensions
         return Enum.TryParse<StaffRole>(value, ignoreCase: true, out var role) && Enum.IsDefined(role) ? role : null;
     }
 
+    public static AccessState? FindAccessState(this ClaimsPrincipal principal) =>
+        Enum.TryParse<AccessState>(principal.FindFirst(AccountClaims.AccessState)?.Value, ignoreCase: true, out var state)
+        && Enum.IsDefined(state) ? state : null;
+
+    // Tokens made before rounds existed belong to the first one.
+    public static bool IsOfSessionRound(this ClaimsPrincipal principal, int round) =>
+        (principal.FindFirst(AccountClaims.SessionRound)?.Value ?? "0") == round.ToString(CultureInfo.InvariantCulture);
+
     public static StaffRole GetStaffRole(this ClaimsPrincipal principal) =>
         principal.FindStaffRole() ?? throw new UnauthorizedAccessException("The access token has no staff role.");
 
-    public static void ReplaceStaffRole(this ClaimsPrincipal principal, StaffRole role)
+    public static void ReplaceStaffRole(this ClaimsPrincipal principal, StaffRole role, AccessState? state = null)
     {
         foreach (var identity in principal.Identities)
         {
-            foreach (var claim in identity.FindAll(claim => claim.Type is ClaimTypes.Role or AccountClaims.Role).ToList())
+            foreach (var claim in identity.FindAll(claim => claim.Type is ClaimTypes.Role or AccountClaims.Role or AccountClaims.AccessState).ToList())
             {
                 identity.RemoveClaim(claim);
             }
         }
 
-        principal.Identities.First().AddClaim(new Claim(AccountClaims.Role, AccountClaims.ValueOf(role)));
+        var current = principal.Identities.First();
+        current.AddClaim(new Claim(AccountClaims.Role, AccountClaims.ValueOf(role)));
+        if (state is { } accessState)
+        {
+            current.AddClaim(new Claim(AccountClaims.AccessState, AccountClaims.ValueOf(accessState)));
+        }
     }
 
     private static Guid GetSubjectId(ClaimsPrincipal principal, AccountKind kind, string missingSubjectMessage)

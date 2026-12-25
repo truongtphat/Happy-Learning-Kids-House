@@ -9,6 +9,9 @@ namespace DreamyLearn.Api.Features.StaffAuth;
 public static class StaffPolicies
 {
     public const string ParentOnly = "ParentOnly";
+    // Everybody who can sign in at the Studio, also while waiting: enough to see one's own state, nothing else.
+    public const string StudioAccount = "StudioAccount";
+    public const string Contributor = "Contributor";
     public const string StaffOnly = "StaffOnly";
     public const string StaffAdmin = "StaffAdmin";
     public const string StaffAuthor = "StaffAuthor";
@@ -17,9 +20,11 @@ public static class StaffPolicies
 
     private const int StaffLoginPermitsPerMinute = 5;
 
-    public static bool Allows(StaffRole role, string policy) => policy switch
+    public static bool Allows(StaffRole role, string policy, AccessState? state = null) => policy switch
     {
         // Named one by one, so a new role gets nothing until someone decides it.
+        StudioAccount => role is StaffRole.Admin or StaffRole.Author or StaffRole.Reviewer or StaffRole.Contributor,
+        Contributor => role == StaffRole.Contributor && state == AccessState.Approved,
         StaffOnly => role is StaffRole.Admin or StaffRole.Author or StaffRole.Reviewer,
         StaffAdmin => role == StaffRole.Admin,
         StaffAuthor => role is StaffRole.Admin or StaffRole.Author,
@@ -38,6 +43,8 @@ public static class StaffPolicies
         options.DefaultPolicy = parentOnly;
         options.FallbackPolicy = parentOnly;
         options.AddPolicy(ParentOnly, parentOnly);
+        options.AddPolicy(StudioAccount, StaffPolicy(StudioAccount));
+        options.AddPolicy(Contributor, StaffPolicy(Contributor));
         options.AddPolicy(StaffOnly, StaffPolicy(StaffOnly));
         options.AddPolicy(StaffAdmin, StaffPolicy(StaffAdmin));
         options.AddPolicy(StaffAuthor, StaffPolicy(StaffAuthor));
@@ -58,6 +65,6 @@ public static class StaffPolicies
     private static AuthorizationPolicy StaffPolicy(string policy) => new AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser()
         .RequireClaim(AccountClaims.Account, AccountClaims.ValueOf(AccountKind.Staff))
-        .RequireAssertion(context => context.User.FindStaffRole() is { } role && Allows(role, policy))
+        .RequireAssertion(context => context.User.FindStaffRole() is { } role && Allows(role, policy, context.User.FindAccessState()))
         .Build();
 }

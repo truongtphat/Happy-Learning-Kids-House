@@ -16,7 +16,7 @@ public static class CreateStaffCommand
 
     public static async Task<int> RunAsync(IServiceProvider services, string email, string role)
     {
-        if (!Enum.TryParse<StaffRole>(role, ignoreCase: true, out var staffRole) || !Enum.IsDefined(staffRole))
+        if (!Enum.TryParse<StaffRole>(role, ignoreCase: true, out var staffRole) || !StaffPolicies.Allows(staffRole, StaffPolicies.StaffOnly))
         {
             Console.Error.WriteLine("Role must be admin, author or reviewer.");
             return 1;

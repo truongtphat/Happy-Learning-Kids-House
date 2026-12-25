@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using DreamyLearn.Api.Data.Entities;
@@ -35,7 +36,8 @@ public sealed class TokenService
         Guid subjectId,
         DateTimeOffset now,
         AccountKind accountKind = AccountKind.Parent,
-        StaffRole? role = null)
+        StaffRole? role = null,
+        int sessionRound = 0)
     {
         var claims = new List<Claim>
         {
@@ -45,6 +47,7 @@ public sealed class TokenService
         if (role is { } staffRole)
         {
             claims.Add(new Claim(AccountClaims.Role, AccountClaims.ValueOf(staffRole)));
+            claims.Add(new Claim(AccountClaims.SessionRound, sessionRound.ToString(CultureInfo.InvariantCulture)));
         }
 
         var token = new JwtSecurityToken(

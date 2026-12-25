@@ -2,7 +2,7 @@
 category: policies
 title: "AI access: security and anti-cheating plan"
 status: decided
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 05-policies/security.md
   - 01-product/ai-access-spec.md
@@ -115,6 +115,7 @@ Good and kept: device codes already solve the same-moment problem, tokens are st
 | F3 | Connect an AI tool to a parent account | The sign-in accepts Studio accounts only | M16-14 |
 
 ## What stays possible
+- **Finding out whether an email has an account, with effort.** The answer to a request never tells. But someone who asks with another person's email and then signs in with the new password learns it from whether that works. Only checking emails would prevent this, and we have no email service. Each try costs one of 3 requests an hour and shows up in the security log.
 - A person you approved gives their access to someone else. We see unusual use, not the person.
 - A bad program on an approved person's computer uses their connection. It can only make drafts.
 - Content that is wrong but looks right. Your review is the last check; there is no automatic replacement.

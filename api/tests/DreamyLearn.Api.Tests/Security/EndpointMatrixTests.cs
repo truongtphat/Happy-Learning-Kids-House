@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Options;
 using DreamyLearn.Api.Features.Hardening;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Tests.Integration;
@@ -19,8 +20,14 @@ public enum Callers
     Author = 4,
     Reviewer = 8,
     Admin = 16,
+    ContributorWaiting = 32,
+    ContributorApproved = 64,
+    ContributorDeclined = 128,
+    ContributorPaused = 256,
+    Guest = 512,
     Staff = Author | Reviewer | Admin,
-    Everyone = Anonymous | Parent | Staff,
+    Contributors = ContributorWaiting | ContributorApproved | ContributorDeclined | ContributorPaused,
+    Everyone = Anonymous | Parent | Staff | Contributors | Guest,
 }
 
 // Who may call which address. The addresses come from the running app: a new one without a row here fails.
@@ -72,7 +79,22 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["DELETE /paths/{id:guid}"] = Callers.Parent,
         ["POST /sync"] = Callers.Parent,
 
-        ["GET /staff/me"] = Callers.Staff,
+        ["GET /ai-access/requests"] = Callers.Everyone,
+        ["POST /ai-access/requests"] = Callers.Everyone,
+        ["POST /staff/password-reset"] = Callers.Everyone,
+
+        ["GET /staff/me"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/ai-access/people"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/approve"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/decline"] = Callers.Admin,
+        ["PATCH /staff/ai-access/people/{id:guid}"] = Callers.Admin,
+        ["POST /staff/ai-access/people/{id:guid}/password-link"] = Callers.Admin,
+        ["GET /staff/ai-access/guests"] = Callers.Admin,
+        ["POST /staff/ai-access/guests"] = Callers.Admin,
+        ["DELETE /staff/ai-access/guests/{id:guid}"] = Callers.Admin,
+        ["GET /staff/ai-access/settings"] = Callers.Admin,
+        ["PUT /staff/ai-access/settings"] = Callers.Admin,
+        ["GET /staff/ai-access/log"] = Callers.Admin,
         ["GET /staff/lessons"] = Callers.Staff,
         ["GET /staff/levels"] = Callers.Staff,
         ["GET /staff/lessons/{lessonId:guid}"] = Callers.Staff,
@@ -113,6 +135,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
     };
 
     [Fact]
+    [Trait(Attack.Number, "C1")]
     public void EveryAddressHasADecidedRule()
     {
         var addresses = Addresses();
@@ -122,11 +145,17 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
     }
 
     [Theory]
+    [Trait(Attack.Number, "C1")]
     [InlineData(Callers.Anonymous)]
     [InlineData(Callers.Parent)]
     [InlineData(Callers.Author)]
     [InlineData(Callers.Reviewer)]
     [InlineData(Callers.Admin)]
+    [InlineData(Callers.ContributorWaiting)]
+    [InlineData(Callers.ContributorApproved)]
+    [InlineData(Callers.ContributorDeclined)]
+    [InlineData(Callers.ContributorPaused)]
+    [InlineData(Callers.Guest)]
     public async Task EachKindOfPersonReachesOnlyTheirAddresses(Callers caller)
     {
         using var client = await ClientAsync(caller);
@@ -172,11 +201,25 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         Callers.Author => await StaffAsync(StaffRole.Author),
         Callers.Reviewer => await StaffAsync(StaffRole.Reviewer),
         Callers.Admin => await StaffAsync(StaffRole.Admin),
+        Callers.ContributorWaiting => await StaffAsync(StaffRole.Contributor, AccessState.Waiting),
+        Callers.ContributorApproved => await StaffAsync(StaffRole.Contributor, AccessState.Approved),
+        Callers.ContributorDeclined => await StaffAsync(StaffRole.Contributor, AccessState.Declined),
+        Callers.ContributorPaused => await StaffAsync(StaffRole.Contributor, AccessState.Paused),
+        Callers.Guest => await GuestAsync(),
         _ => throw new ArgumentOutOfRangeException(nameof(caller)),
     };
 
-    private async Task<HttpClient> StaffAsync(StaffRole role) =>
-        await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, role));
+    private async Task<HttpClient> StaffAsync(StaffRole role, AccessState? state = null) =>
+        await StaffTestAccounts.SignInAsync(factory, await StaffTestAccounts.SeedAsync(factory, role, state));
+
+    private async Task<HttpClient> GuestAsync()
+    {
+        using var admin = await StaffAsync(StaffRole.Admin);
+        var guest = await AiAccessClient.AddGuestAsync(admin);
+        var client = ApiTestClient.CreateAnonymousClient(factory);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", guest.Key);
+        return client;
+    }
 
     // Ids are random and bodies are empty, so an allowed call ends in "not found" or "invalid" and changes nothing.
     private static async Task<bool> ReachesAsync(HttpClient client, string address)

@@ -84,7 +84,7 @@ refresh_token     (id, parent_id [account id], account_kind: parent|staff, famil
                    created_at, expires_at, used_at?, revoked_at?)
 child_profile     (id, parent_id, nickname, avatar_id, birth_year, ui_locale,
                    voice_en_id?, voice_vi_id?, auto_voice bool, daily_limit_minutes, picture_pin_hash?, created_at)
-staff_user        (id, email?, password_hash?, role: admin|author|reviewer|contributor|guest, name?, areas text[], access_state?: waiting|approved|declined|paused, reason?, note?, terms_version?, check_word?, check_misses, requested_at?, decided_at?)   -- only a guest has no email and password; contributors and guests always have a state (both checked by the database)
+staff_user        (id, email?, password_hash?, role: admin|author|reviewer|contributor|guest, session_round, name?, areas text[], access_state?: waiting|approved|declined|paused, reason?, note?, terms_version?, check_word?, check_misses, requested_at?, decided_at?)   -- `session_round` goes up when all sessions end, so older access tokens stop working at once; only a guest has no email and password; contributors and guests always have a state (both checked by the database)
 guest_key         (id, staff_id, hash, created_at, expires_at, last_used_at?, ended_at?)   -- SHA-256 of the key, which is shown once
 password_reset    (hash, staff_id, expires_at, used_at?)   -- one-time link for contributors
 security_event    (id, at, kind, staff_id?, by_id?, detail?)   -- codes only; no foreign keys, so the log outlives an account

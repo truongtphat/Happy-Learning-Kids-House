@@ -5,7 +5,14 @@ namespace DreamyLearn.Api.Features.StaffAuth;
 
 public sealed record StaffLoginRequest(string? Email, string? Password);
 
-public sealed record StaffMeResponse(Guid Id, string Role);
+// The check word is only there while the request waits: the person tells it to the admin outside the app.
+public sealed record StaffMeResponse(
+    Guid Id,
+    string Role,
+    string? AccessState,
+    IReadOnlyList<string> Areas,
+    string? Note,
+    string? CheckWord);
 
 public static class StaffAuthRequestValidator
 {
@@ -17,7 +24,7 @@ public static class StaffAuthRequestValidator
     private static readonly Regex _emailPattern = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.CultureInvariant);
 
     public static bool IsValidEmail(string normalizedEmail) =>
-        normalizedEmail.Length <= MaxEmailLength && _emailPattern.IsMatch(normalizedEmail);
+        normalizedEmail.Length <= MaxEmailLength && !normalizedEmail.Any(char.IsControl) && _emailPattern.IsMatch(normalizedEmail);
 
     public static IReadOnlyList<string> ValidateLogin(StaffLoginRequest request)
     {

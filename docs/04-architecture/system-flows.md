@@ -218,6 +218,40 @@ An admin gives an island or a single lesson a scene (`PUT /staff/islands/{id}/sc
 | Choosing and archiving at once | The choice locks the scene row (`FOR SHARE`); archiving saves first, then asks who uses it | Otherwise both could succeed |
 | Two changes of the catalog at once | The second waits (`pg_advisory_xact_lock` in `CatalogPublisher`) | Otherwise the later file could miss the earlier change |
 
+## Access for AI tools
+Who may work with an AI tool, and on what (`Features/AiAccess`). The connection itself follows with M16-14 and M16-04.
+
+```mermaid
+sequenceDiagram
+  participant P as Person
+  participant A as API
+  participant U as Admin (Studio)
+  P->>A: POST /ai-access/requests
+  A-->>P: 202, the same for a known and an unknown email
+  P->>A: sign in, GET /staff/me
+  A-->>P: waiting, with the check word
+  P-->>U: says the check word, by phone or in person
+  U->>A: approve, with check word and areas
+  Note over A: 5 wrong words decline the request
+  P->>A: GET /staff/me
+  A-->>P: approved, with the areas
+```
+
+`AiAccessCheck` answers at every call: main switch on, person approved and not paused, and which areas. Guests have no account: they send a key, which `GuestKeyAuthentication` accepts only at `/mcp/guest`.
+
+| Case | What happens | Why |
+|---|---|---|
+| Requests or all AI access are off, also when nothing was ever set | 409 `requests_closed` | Off until the admin decides |
+| 100 requests wait | 409 `too_many_waiting`; the settings row is locked meanwhile | Many calls at once cannot pass the limit |
+| Email already has an account | Same steps and answer; the account is not changed, the log notes it | Nobody learns who has an account from this call |
+| Unknown field in a request | 400 | Nobody can slip in a role or a state |
+| Wrong check word | 400 `wrong_check_word`; the account row is locked, so every try counts | 50 tries at once are still only 5 |
+| Resuming someone who waits or was declined | 409 `not_approved` | It would go around the check word |
+| New password by link | All refresh tokens end, and `session_round` goes up | Access tokens already given out would work for up to 15 minutes more |
+| Sign-in with the old password during that change | Refused: sign-in locks the account and compares the round | Its session would otherwise survive |
+
+Requests without an answer go after 30 days and declined ones after 90, with the account; the security log after 180 (`AiAccessCleanup`, once a day).
+
 ## Content from the repository
 The 83 lessons live in Git and take two ways.
 

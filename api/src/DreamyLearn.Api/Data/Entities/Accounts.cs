@@ -39,6 +39,8 @@ public sealed class StaffUser
     public required string? Email { get; set; }
     public required string? PasswordHash { get; set; }
     public required StaffRole Role { get; set; }
+    // Goes up when all sessions end; an access token of an earlier round is refused.
+    public int SessionRound { get; set; }
 
     // Only for contributors and guests, except the areas and a pause.
     public string? Name { get; set; }

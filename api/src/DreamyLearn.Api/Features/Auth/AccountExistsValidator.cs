@@ -38,17 +38,17 @@ public static class AccountExistsValidator
         CancellationToken cancellationToken)
     {
         var staffId = principal.GetStaffId();
-        var role = await db.StaffUsers
+        var stored = await db.StaffUsers
             .Where(staff => staff.Id == staffId)
-            .Select(staff => (StaffRole?)staff.Role)
+            .Select(staff => new { staff.Role, staff.AccessState, staff.SessionRound })
             .FirstOrDefaultAsync(cancellationToken);
-        if (role is null)
+        if (stored is null || !principal.IsOfSessionRound(stored.SessionRound))
         {
             context.Fail(AccountGone);
             return;
         }
 
-        principal.ReplaceStaffRole(role.Value);
+        principal.ReplaceStaffRole(stored.Role, stored.AccessState);
     }
 
     private static Task<bool> ParentExistsAsync(Guid parentId, DreamyLearnDbContext db, CancellationToken cancellationToken) =>

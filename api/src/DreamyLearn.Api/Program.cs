@@ -24,6 +24,7 @@ using DreamyLearn.Api.Features.Summary;
 using DreamyLearn.Api.Features.Sync;
 using DreamyLearn.Api.Features.Tts;
 using DreamyLearn.Api.Features.Voices;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -42,6 +43,8 @@ builder.WebHost.ConfigureKestrel(options =>
 });
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+// A request that cannot be read is the caller's mistake (400), in development too: tests and production then see the same.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 
 // Only the Cloudflare Tunnel container can reach the API port (the deploy keeps it unpublished), so its forwarded client IP is trusted.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
@@ -120,7 +123,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
         };
         options.Events = new JwtBearerEvents { OnTokenValidated = AccountExistsValidator.ValidateAsync };
-    });
+    })
+    .AddScheme<AuthenticationSchemeOptions, GuestKeyAuthentication>(GuestKeyAuthentication.SchemeName, configureOptions: null);
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
 builder.Services.AddAuthorization(StaffPolicies.Configure);
@@ -177,6 +181,11 @@ app.MapMetricsEndpoints();
 app.MapArtCornerEndpoints();
 app.MapSceneEndpoints();
 app.MapSceneUseEndpoints();
+app.MapAccessRequestEndpoints();
+app.MapPeopleEndpoints();
+app.MapPasswordResetEndpoints();
+app.MapGuestEndpoints();
+app.MapAiSettingsEndpoints();
 
 app.Run();
 return 0;
