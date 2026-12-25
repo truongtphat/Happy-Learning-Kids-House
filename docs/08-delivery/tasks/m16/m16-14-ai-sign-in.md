@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M16-14 API: sign-in for AI tools"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
@@ -90,3 +90,16 @@ AI tool ─► /connect/token ─► access token + refresh token
 - A used refresh token still works for 30 seconds. We allow no second use (B5).
 - A code used twice is refused, but the access token given out first kept working. It must end the connection (B4).
 - PKCE `plain`, a missing PKCE, an unknown tool and another resource are refused already.
+
+**Built (2026-12-25).** All rules of this card; attacks B1 to B10 and F3 have tests. The whole API suite passes (881).
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Also in the list: Claude in the browser and desktop app, way back `https://claude.ai/api/mcp/auth_callback` | Published by the maker like the other two. **Not tried**, only checked by tests of the list |
+| More files: `AiConnections`, `AiSignInOptions`, `KnownToolHandler`, `UsedTwiceHandler`, `AiSignInCleanup` | One task per file |
+| Four OpenIddict packages, not the combined one | It brings client code whose logging generator breaks our build |
+| B3 cannot be prevented, only shown | Test: the page gets the local address, the connection is in the list and in the log. The warning itself comes with M16-07 |
+| Two renewals at the same moment can end the connection | Strict on purpose ([flow](../../../04-architecture/system-flows.md#an-ai-tool-connects)) |
+| `/mcp` has no tools yet | M16-04 |
+
+**Not tried:** the finished sign-in with the real Claude Code and Codex. It needs the Studio page of M16-07.

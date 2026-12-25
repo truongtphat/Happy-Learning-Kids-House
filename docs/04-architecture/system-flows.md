@@ -251,7 +251,7 @@ An admin gives an island or a single lesson a scene (`PUT /staff/islands/{id}/sc
 | Two changes of the catalog at once | The second waits (`pg_advisory_xact_lock` in `CatalogPublisher`) | Otherwise the later file could miss the earlier change |
 
 ## Access for AI tools
-Who may work with an AI tool, and on what (`Features/AiAccess`). The connection itself follows with M16-14 and M16-04.
+Who may work with an AI tool, and on what (`Features/AiAccess`). How a tool connects is [below](#an-ai-tool-connects).
 
 ```mermaid
 sequenceDiagram
@@ -283,6 +283,43 @@ sequenceDiagram
 | Sign-in with the old password during that change | Refused: sign-in locks the account and compares the round | Its session would otherwise survive |
 
 Requests without an answer go after 30 days and declined ones after 90, with the account; the security log after 180 (`AiAccessCleanup`, once a day).
+
+### An AI tool connects
+With the person's Studio account, in the browser (`Features/AiSignIn`). The package OpenIddict does the protocol (OAuth with PKCE); who may connect is our part.
+
+```mermaid
+sequenceDiagram
+  participant T as AI tool
+  participant B as Browser (Studio)
+  participant A as API
+  T->>A: /mcp without token
+  A-->>T: 401, where the sign-in is
+  T->>B: opens /connect/authorize
+  B->>A: tool, way back, PKCE
+  A-->>B: Studio page /connect with the request (10 min)
+  B->>A: "Allow", with the normal session
+  A-->>B: address with a one-time answer (1 min)
+  B->>A: opens that address
+  A-->>T: code (1 min), to the way back
+  T->>A: /connect/token with code and PKCE proof
+  A-->>T: access token (15 min), refresh token (90 days without use)
+```
+
+| Case | What happens | Why |
+|---|---|---|
+| Tool not in `KnownAiTools`, or another way back | Page in the Studio, nothing goes to the address that was sent | It could belong to an attacker |
+| Id of a tool is a web address | Compared as text, **never fetched** | A caller could make the server open any address |
+| Another port of a local address | Allowed, everything else must match | The tool takes a free port each time |
+| Request changed after "Allow" | Refused: the whole text is compared with the stored one | The person allowed that request, not another |
+| Code or refresh token used a second time | 400 and the connection ends, also when both come at once (`UsedTwiceHandler`) | One of the two is a copy, and nobody knows which |
+| Paused, area taken away, main switch off | `/mcp` refuses at the next call (403), renewing too; after resuming the connection works again | `AiAccessCheck` is asked each time |
+| New password or second step | All connections end | Like every session |
+| False `Host` header | Changes no address we announce | They come from `AiSignIn__PublicOrigin` |
+| Token of the Studio at `/mcp`, or the reverse | 401 | Two kinds of token, each with its own check |
+
+`AiSignInCleanup` removes ended connections and expired tokens once a day. Used tokens stay until they expire: they show that one was copied.
+
+**Limit:** a bad program on the person's own computer can pretend to be a known tool. The page therefore shows the local address and asks if the person started it.
 
 ## Content from the repository
 The 83 lessons live in Git and take two ways.

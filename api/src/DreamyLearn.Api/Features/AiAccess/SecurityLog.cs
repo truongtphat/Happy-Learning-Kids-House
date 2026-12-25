@@ -17,6 +17,8 @@ public static class SecurityEvents
     public const string PasswordReset = "password_reset";
     public const string GuestAdded = "guest_added";
     public const string GuestEnded = "guest_ended";
+    public const string AiToolConnected = "ai_tool_connected";
+    public const string AiToolDisconnected = "ai_tool_disconnected";
     public const string SettingsChanged = "settings_changed";
     public const string AdminSignedIn = "admin_signed_in";
     public const string SecondStepSetUp = "second_step_set_up";

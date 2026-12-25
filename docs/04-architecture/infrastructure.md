@@ -65,6 +65,9 @@ Real values are only in a git-ignored `.env`, GitHub secrets or on the server ([
 | `Jwt__SigningKey` | Signs access tokens, at least 32 bytes (secret) | API does not start; in development a new one at each start |
 | `SecondStep__Key` | Encrypts the second step of staff: 32 random bytes as base64, `openssl rand -base64 32` (secret). **Keep a copy:** with another key every second step must be reset | API does not start; in development the second step is not available |
 | `SecondStep__Required` | `true` tries the online rule in development | Required outside development, optional there |
+| `AiSignIn__PublicOrigin`, `AiSignIn__StudioOrigin` | Our own addresses for the sign-in of AI tools, `https://…` without a path. Never taken from the request | API does not start; in development `localhost:5080` and `localhost:5174` |
+| `AiSignIn__SigningKey` | Signs tokens of AI tools (secret): `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -outform DER \| openssl base64 -A` | API does not start; in development a new one at each start |
+| `AiSignIn__EncryptionKey` | Encrypts those tokens (secret): `openssl rand -base64 32`. With other keys every AI tool must connect again | As above |
 | `Cors__AllowedOrigins__0`, `__1` … | Which websites may call the API: kids app and Studio | Development: only the kids app on `localhost:5173`. Otherwise none |
 | `Media__LocalRoot` | Folder for media and packs | Default folder |
 | `RateLimiting__GlobalPermitPerMinute`, `RateLimiting__AuthPermitPerMinute` | Limits, mainly for tests | 300 and 10 |

@@ -16,6 +16,7 @@ public sealed class ModelTests
         "access_pass", "device_link", "device_link_code",
         "guest_key", "password_reset", "security_event", "ai_settings",
         "second_step", "recovery_code", "known_computer",
+        "ai_connect_request", "ai_tool", "ai_connection", "ai_token", "ai_scope",
         "learning_path", "learning_path_item", "learning_path_child",
     ];
 

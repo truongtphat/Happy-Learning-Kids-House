@@ -3,6 +3,7 @@ using System.Text;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Access;
 using DreamyLearn.Api.Features.Account;
 using DreamyLearn.Api.Features.ArtCorner;
@@ -140,6 +141,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     })
     .AddScheme<AuthenticationSchemeOptions, GuestKeyAuthentication>(GuestKeyAuthentication.SchemeName, configureOptions: null);
 
+var aiSignInOptions = AiSignInOptions.Read(builder.Configuration, builder.Environment.IsDevelopment());
+builder.Services.AddAiSignIn(aiSignInOptions, builder.Environment.IsDevelopment());
+builder.Services.AddMcpServer().WithHttpTransport(options => options.Stateless = true);
+
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
 builder.Services.AddAuthorization(StaffPolicies.Configure);
 
@@ -206,6 +211,9 @@ app.MapPeopleEndpoints();
 app.MapPasswordResetEndpoints();
 app.MapGuestEndpoints();
 app.MapAiSettingsEndpoints();
+app.MapAuthorizeEndpoints();
+app.MapConnectionEndpoints();
+app.MapMcp(AiSignInOptions.McpPath).RequireAuthorization(AiSignInSetup.ConnectedPolicy);
 
 app.Run();
 return 0;

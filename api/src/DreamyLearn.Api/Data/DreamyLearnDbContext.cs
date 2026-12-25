@@ -1,5 +1,6 @@
 using DreamyLearn.Api.Data.Entities;
 using Microsoft.EntityFrameworkCore;
+using OpenIddict.EntityFrameworkCore.Models;
 
 namespace DreamyLearn.Api.Data;
 
@@ -36,6 +37,7 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<SecondStep> SecondSteps => Set<SecondStep>();
     public DbSet<RecoveryCode> RecoveryCodes => Set<RecoveryCode>();
     public DbSet<KnownComputer> KnownComputers => Set<KnownComputer>();
+    public DbSet<AiConnectRequest> AiConnectRequests => Set<AiConnectRequest>();
     public DbSet<GuestKey> GuestKeys => Set<GuestKey>();
     public DbSet<PasswordReset> PasswordResets => Set<PasswordReset>();
     public DbSet<SecurityEvent> SecurityEvents => Set<SecurityEvent>();
@@ -54,6 +56,34 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureScenes(modelBuilder);
         ConfigureAiAccess(modelBuilder);
         ConfigureSecondStep(modelBuilder);
+        ConfigureAiSignIn(modelBuilder);
+    }
+
+    // OpenIddict brings its own four tables; here they only get names that say what they hold for us.
+    private static void ConfigureAiSignIn(ModelBuilder modelBuilder)
+    {
+        modelBuilder.UseOpenIddict<Guid>();
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreApplication<Guid>>().ToTable("ai_tool");
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreAuthorization<Guid>>(entity =>
+        {
+            entity.ToTable("ai_connection");
+            // The package only indexes by tool first; we ask by person.
+            entity.HasIndex(connection => connection.Subject);
+        });
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreToken<Guid>>().ToTable("ai_token");
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreScope<Guid>>().ToTable("ai_scope");
+
+        modelBuilder.Entity<AiConnectRequest>(entity =>
+        {
+            entity.ToTable("ai_connect_request");
+            entity.HasKey(request => request.Id);
+            entity.Property(request => request.Id).ValueGeneratedNever();
+            entity.Property(request => request.ToolId).HasMaxLength(100);
+            entity.Property(request => request.Query).HasMaxLength(2_000);
+            entity.Property(request => request.AnswerHash).HasMaxLength(64);
+            entity.HasIndex(request => request.AnswerHash).IsUnique();
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(request => request.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
     }
 
     private static void ConfigureSecondStep(ModelBuilder modelBuilder)

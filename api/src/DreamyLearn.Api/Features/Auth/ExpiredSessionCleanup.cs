@@ -1,5 +1,6 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.AiSignIn;
 using Microsoft.EntityFrameworkCore;
 
 namespace DreamyLearn.Api.Features.Auth;
@@ -53,6 +54,7 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
             var deleted = await DeleteExpiredAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeleted(deleted);
             await db.KnownComputers.Where(computer => computer.ExpiresAt < DateTimeOffset.UtcNow).ExecuteDeleteAsync(cancellationToken);
+            await AiSignInCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             var deletedRequests = await AiAccessCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeletedRequests(deletedRequests);
         }

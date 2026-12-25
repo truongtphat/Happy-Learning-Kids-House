@@ -1,6 +1,7 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.AiAccess;
+using DreamyLearn.Api.Features.AiSignIn;
 using DreamyLearn.Api.Features.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -42,6 +43,7 @@ public sealed class StaffSessions(DreamyLearnDbContext db, TokenService tokens, 
         staff.SessionRound++;
         await db.SaveChangesAsync(cancellationToken);
         await db.KnownComputers.Where(computer => computer.StaffId == staff.Id).ExecuteDeleteAsync(cancellationToken);
+        await AiConnections.EndAllOfAsync(db, staff.Id, cancellationToken);
 
         // A refresh that is running meanwhile may still add a token, so this repeats until none is left.
         int revoked;

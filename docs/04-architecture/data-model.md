@@ -91,6 +91,11 @@ security_event    (id, at, kind, staff_id?, by_id?, detail?)   -- codes only; no
 second_step       (staff_id, secret?, pending_secret?, last_used_step)   -- secrets encrypted (AES-GCM) with a key that is not in the database; pending until a first code was typed
 recovery_code     (hash, staff_id)   -- deleted when used
 known_computer    (hash, staff_id, expires_at)   -- "remember this computer", 30 days
+ai_connect_request (id, tool_id, query, expires_at, staff_id?, is_allowed?, answer_hash?, used_at?)   -- an AI tool waits for "Allow": 10 minutes, one answer, used once
+ai_tool           (id, client_id [unique], display_name, redirect_uris, permissions, …)   -- copy of the fixed list `KnownAiTools`. This and the next three are the tables of OpenIddict under our names
+ai_connection     (id, application_id, subject [staff id], status, creation_date, …)   -- one per "Allow"; every token belongs to one and ends with it
+ai_token          (id, application_id, authorization_id, reference_id [unique, hashed], payload [encrypted], status, expiration_date, …)
+ai_scope          (id, name, …)   -- comes with the package, stays empty
 ai_settings       (id, access_on, requests_on)   -- one row; without it AI access is off
 
 -- Content structure

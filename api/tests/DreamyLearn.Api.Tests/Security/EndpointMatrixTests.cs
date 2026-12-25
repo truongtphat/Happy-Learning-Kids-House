@@ -90,6 +90,15 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["GET /staff/me"] = Callers.Staff | Callers.Contributors,
         ["GET /staff/second-step"] = Callers.Staff,
         ["POST /staff/confirm-password"] = Callers.Staff,
+        // The package checks tool, way back and code; see AiSignInTests.
+        ["GET /connect/authorize"] = Callers.Everyone,
+        ["POST /connect/token"] = Callers.Everyone,
+        // Only a connection of an AI tool gets in, and none of these callers is one; see AiTokenTests.
+        ["POST /mcp"] = Callers.None,
+        ["GET /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
+        ["POST /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/ai-connections"] = Callers.Staff | Callers.Contributors,
+        ["DELETE /staff/ai-connections/{id:guid}"] = Callers.Staff | Callers.Contributors,
         ["GET /staff/ai-access/people"] = Callers.Admin,
         ["POST /staff/ai-access/people/{id:guid}/approve"] = Callers.Admin,
         ["POST /staff/ai-access/people/{id:guid}/decline"] = Callers.Admin,
@@ -246,6 +255,12 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
 
         Attack.FromAnotherAddress(request);
         using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        // Sent on to a page of the Studio, which this server does not have.
+        if (response.RequestMessage!.RequestUri!.Host != client.BaseAddress!.Host)
+        {
+            return true;
+        }
 
         // Sign-in itself also answers 401 or 403, but only the access check sends no body.
         var refused = response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden

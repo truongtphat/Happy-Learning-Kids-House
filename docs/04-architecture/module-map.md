@@ -83,6 +83,7 @@ Apps never import each other. Packages never import an app.
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |
 | `Curriculum` | Learning goals taken from lesson content |
+| `AiSignIn` | Sign-in for AI tools: known tools, "Allow", connections, tokens for `/mcp` |
 | `Drafting` | AI drafts (no provider connected) |
 | `Hardening` | Rate limits, headers, CORS, error format |
 | `Health` | `/health` |
