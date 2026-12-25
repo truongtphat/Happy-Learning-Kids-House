@@ -7,6 +7,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,7 @@ public static class PasswordResetEndpoints
             .WithTags("Staff AI access")
             .WithName("CreatePasswordLink")
             .RequireAuthorization(StaffPolicies.StaffAdmin)
+            .RequireFreshPassword()
             .Produces<PasswordLinkResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
@@ -79,6 +81,7 @@ public static class PasswordResetEndpoints
         PasswordResetRequest request,
         DreamyLearnDbContext db,
         PasswordHasher<StaffUser> passwordHasher,
+        StaffSessions sessions,
         TimeProvider clock,
         CancellationToken cancellationToken)
     {
@@ -109,7 +112,7 @@ public static class PasswordResetEndpoints
 
         person.PasswordHash = passwordHasher.HashPassword(person, request.Password!);
         SecurityLog.Add(db, SecurityEvents.PasswordReset, now, staffId, staffId);
-        await StaffSessions.EndAllAsync(db, person, now, cancellationToken);
+        await sessions.EndAllAsync(person, now, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
         return TypedResults.NoContent();

@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,7 @@ public static class GuestEndpoints
             .ProducesProblem(StatusCodes.Status403Forbidden);
         group.MapGet("", List).WithName("ListGuests").Produces<IReadOnlyList<GuestResponse>>();
         group.MapPost("", Add).WithName("AddGuest")
+            .RequireFreshPassword()
             .Produces<NewGuestResponse>(StatusCodes.Status201Created)
             .ProducesProblem(StatusCodes.Status400BadRequest);
         group.MapDelete("/{id:guid}", End).WithName("EndGuest")

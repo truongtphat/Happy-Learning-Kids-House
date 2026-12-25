@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,7 @@ public static class PeopleEndpoints
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-        one.MapPost("/approve", Approve).WithName("ApprovePerson").Produces<PersonResponse>();
+        one.MapPost("/approve", Approve).WithName("ApprovePerson").RequireFreshPassword().Produces<PersonResponse>();
         one.MapPost("/decline", Decline).WithName("DeclinePerson").Produces<PersonResponse>();
         one.MapPatch("", Change).WithName("ChangePerson").Produces<PersonResponse>();
 
@@ -130,6 +131,12 @@ public static class PeopleEndpoints
         if (areas is null && request.Paused is null)
         {
             return Task.FromResult<IResult>(ApiProblem.BadRequest(AiAccessErrors.NothingToChange));
+        }
+
+        // Pausing must always be quick; only giving rights needs the password again.
+        if ((areas is not null || request.Paused is false) && !FreshPassword.IsFresh(user, clock.GetUtcNow()))
+        {
+            return Task.FromResult<IResult>(FreshPassword.Problem());
         }
 
         return ChangeLockedAsync(db, id, person =>

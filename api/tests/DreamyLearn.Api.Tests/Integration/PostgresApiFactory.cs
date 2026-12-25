@@ -20,12 +20,15 @@ public sealed class PostgresApiFactory : WebApplicationFactory<Program>, IAsyncL
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder(PostgresImage).Build();
     private readonly string _signingKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(SigningKeyBytes));
 
+    private readonly string _secondStepKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+
     public string ConnectionString => _container.GetConnectionString();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("ConnectionStrings:Default", _container.GetConnectionString());
         builder.UseSetting("Jwt:SigningKey", _signingKey);
+        builder.UseSetting("SecondStep:Key", _secondStepKey);
         builder.UseSetting("RateLimiting:AuthPermitPerMinute", TestPermitsPerMinute);
         // The tests replay a token at once and expect what a late copy gets; Security/RefreshRaceTests uses the real ten seconds.
         builder.UseSetting("Jwt:RefreshReuseGraceSeconds", "0");

@@ -52,6 +52,7 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
             var db = scope.ServiceProvider.GetRequiredService<DreamyLearnDbContext>();
             var deleted = await DeleteExpiredAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeleted(deleted);
+            await db.KnownComputers.Where(computer => computer.ExpiresAt < DateTimeOffset.UtcNow).ExecuteDeleteAsync(cancellationToken);
             var deletedRequests = await AiAccessCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeletedRequests(deletedRequests);
         }

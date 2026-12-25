@@ -33,6 +33,16 @@ describe('staff session', () => {
     expect(getSessionState()).toEqual({ status: 'signedIn', role: 'author' });
   });
 
+  it('keeps the person outside while the second step is missing', async () => {
+    client.POST.mockResolvedValueOnce(reply(200, { ticket: 'ticket-1', next: 'code' }));
+
+    const result = await login('staff@example.com', 'a-long-password');
+
+    expect(result).toEqual({ ok: true, next: { step: 'code', ticket: 'ticket-1' } });
+    expect(getAccessToken()).toBeUndefined();
+    expect(getSessionState().status).toBe('unknown');
+  });
+
   it('failedLoginLeavesTheSessionSignedOut', async () => {
     client.POST.mockResolvedValueOnce(reply(401));
 

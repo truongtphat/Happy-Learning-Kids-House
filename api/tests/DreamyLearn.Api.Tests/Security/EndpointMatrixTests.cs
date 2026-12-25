@@ -82,8 +82,14 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["GET /ai-access/requests"] = Callers.Everyone,
         ["POST /ai-access/requests"] = Callers.Everyone,
         ["POST /staff/password-reset"] = Callers.Everyone,
+        // These three check the ticket or the session themselves; see SecondStepTests.
+        ["POST /staff/second-step"] = Callers.Everyone,
+        ["POST /staff/second-step/setup"] = Callers.Everyone,
+        ["POST /staff/second-step/setup/confirm"] = Callers.Everyone,
 
         ["GET /staff/me"] = Callers.Staff | Callers.Contributors,
+        ["GET /staff/second-step"] = Callers.Staff,
+        ["POST /staff/confirm-password"] = Callers.Staff,
         ["GET /staff/ai-access/people"] = Callers.Admin,
         ["POST /staff/ai-access/people/{id:guid}/approve"] = Callers.Admin,
         ["POST /staff/ai-access/people/{id:guid}/decline"] = Callers.Admin,

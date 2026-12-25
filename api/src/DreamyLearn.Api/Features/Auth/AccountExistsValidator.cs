@@ -1,8 +1,10 @@
 using System.Security.Claims;
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Data.Entities;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace DreamyLearn.Api.Features.Auth;
 
@@ -40,9 +42,12 @@ public static class AccountExistsValidator
         var staffId = principal.GetStaffId();
         var stored = await db.StaffUsers
             .Where(staff => staff.Id == staffId)
-            .Select(staff => new { staff.Role, staff.AccessState, staff.SessionRound })
+            .Select(staff => new { staff.Role, staff.AccessState, staff.SessionRound, IsSetUp = db.SecondSteps.Any(step => step.StaffId == staff.Id && step.Secret != null) })
             .FirstOrDefaultAsync(cancellationToken);
-        if (stored is null || !principal.IsOfSessionRound(stored.SessionRound))
+        var options = context.HttpContext.RequestServices.GetRequiredService<IOptions<SecondStepOptions>>().Value;
+        if (stored is null
+            || !principal.IsOfSessionRound(stored.SessionRound)
+            || SecondStepRules.IsMissing(stored.Role, stored.IsSetUp, options.Required))
         {
             context.Fail(AccountGone);
             return;

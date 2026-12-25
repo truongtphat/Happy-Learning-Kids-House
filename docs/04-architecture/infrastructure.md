@@ -2,7 +2,7 @@
 category: architecture
 title: "Infrastructure and integrations"
 status: living
-updated: 2026-12-24
+updated: 2026-12-25
 related:
   - 04-architecture/hosting.md
   - 04-architecture/overview.md
@@ -63,6 +63,8 @@ Real values are only in a git-ignored `.env`, GitHub secrets or on the server ([
 |---|---|---|
 | `ConnectionStrings__Default` | API → database (secret) | API does not start (except in development) |
 | `Jwt__SigningKey` | Signs access tokens, at least 32 bytes (secret) | API does not start; in development a new one at each start |
+| `SecondStep__Key` | Encrypts the second step of staff: 32 random bytes as base64, `openssl rand -base64 32` (secret). **Keep a copy:** with another key every second step must be reset | API does not start; in development the second step is not available |
+| `SecondStep__Required` | `true` tries the online rule in development | Required outside development, optional there |
 | `Cors__AllowedOrigins__0`, `__1` … | Which websites may call the API: kids app and Studio | Development: only the kids app on `localhost:5173`. Otherwise none |
 | `Media__LocalRoot` | Folder for media and packs | Default folder |
 | `RateLimiting__GlobalPermitPerMinute`, `RateLimiting__AuthPermitPerMinute` | Limits, mainly for tests | 300 and 10 |
@@ -79,6 +81,7 @@ Real values are only in a git-ignored `.env`, GitHub secrets or on the server ([
 | Change the database | `dotnet ef database update --connection …`; the API never does it by itself |
 | Load the lessons of the repository | `import-catalog <folder>` ([steps](../../infra/README.md)) |
 | Create a staff account | `create-staff <email> <role>`, no public sign-up for staff |
+| Lost phone and recovery codes | `reset-second-step <email>`: removes the second step and ends all sessions; set it up again at once |
 
 ## From change to `main`
 

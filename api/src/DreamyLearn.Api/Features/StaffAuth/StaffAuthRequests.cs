@@ -5,6 +5,9 @@ namespace DreamyLearn.Api.Features.StaffAuth;
 
 public sealed record StaffLoginRequest(string? Email, string? Password);
 
+// Either the session, or a ticket and what comes next: "code" or "setup".
+public sealed record StaffLoginResponse(string? AccessToken, int? ExpiresInSeconds, string? Ticket, string? Next);
+
 // The check word is only there while the request waits: the person tells it to the admin outside the app.
 public sealed record StaffMeResponse(
     Guid Id,

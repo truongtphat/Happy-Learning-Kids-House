@@ -7,6 +7,7 @@ import { LessonListScreen } from '../features/lessons/LessonListScreen';
 import { NewLessonScreen } from '../features/lessons/NewLessonScreen';
 import { VersionScreen } from '../features/lessons/VersionScreen';
 import { MediaLibraryScreen } from '../features/media/MediaLibraryScreen';
+import { SignInSafetyScreen } from '../features/session/SignInSafetyScreen';
 import { SignInScreen } from '../features/session/SignInScreen';
 import { VoiceListScreen } from '../features/voices/VoiceListScreen';
 import { AppLayout } from './AppLayout';
@@ -30,6 +31,7 @@ export const appRoutes: RouteObject[] = [
       { path: 'lessons/:lessonId/versions/:version', element: <VersionScreen /> },
       { path: 'voices', element: <VoiceListScreen /> },
       { path: 'media', element: <MediaLibraryScreen /> },
+      { path: 'sign-in-safety', element: <SignInSafetyScreen /> },
       { path: 'art-corner', element: <ArtCornerScreen /> },
       {
         path: 'scenes',

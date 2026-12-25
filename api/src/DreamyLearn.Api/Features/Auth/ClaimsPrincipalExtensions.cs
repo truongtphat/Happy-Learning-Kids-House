@@ -11,6 +11,7 @@ public static class AccountClaims
     public const string Role = "role";
     public const string AccessState = "access_state";
     public const string SessionRound = "session_round";
+    public const string PasswordAt = "password_at";
 
     public static string ValueOf(AccountKind kind) => kind.ToString().ToLowerInvariant();
 

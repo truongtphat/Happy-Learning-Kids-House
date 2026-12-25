@@ -18,6 +18,10 @@ public static class SecurityEvents
     public const string GuestAdded = "guest_added";
     public const string GuestEnded = "guest_ended";
     public const string SettingsChanged = "settings_changed";
+    public const string AdminSignedIn = "admin_signed_in";
+    public const string SecondStepSetUp = "second_step_set_up";
+    public const string SecondStepWrong = "second_step_wrong";
+    public const string SecondStepReset = "second_step_reset";
 }
 
 public static class SecurityLog

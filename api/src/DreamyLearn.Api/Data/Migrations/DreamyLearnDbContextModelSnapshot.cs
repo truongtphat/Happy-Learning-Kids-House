@@ -514,6 +514,30 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("island", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.KnownComputer", b =>
+                {
+                    b.Property<string>("Hash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("hash");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.HasKey("Hash")
+                        .HasName("pk_known_computer");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_known_computer_staff_id");
+
+                    b.ToTable("known_computer", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LearningPath", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1058,6 +1082,26 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("progress_event", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RecoveryCode", b =>
+                {
+                    b.Property<string>("Hash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("hash");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.HasKey("Hash")
+                        .HasName("pk_recovery_code");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_recovery_code_staff_id");
+
+                    b.ToTable("recovery_code", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1227,6 +1271,30 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasName("pk_scene_version");
 
                     b.ToTable("scene_version", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SecondStep", b =>
+                {
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<long>("LastUsedStep")
+                        .HasColumnType("bigint")
+                        .HasColumnName("last_used_step");
+
+                    b.Property<byte[]>("PendingSecret")
+                        .HasColumnType("bytea")
+                        .HasColumnName("pending_secret");
+
+                    b.Property<byte[]>("Secret")
+                        .HasColumnType("bytea")
+                        .HasColumnName("secret");
+
+                    b.HasKey("StaffId")
+                        .HasName("pk_second_step");
+
+                    b.ToTable("second_step", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SecurityEvent", b =>
@@ -1506,6 +1574,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_island_scenes_scene_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.KnownComputer", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_known_computer_staff_user_staff_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.LearningPath", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.ParentAccount", null)
@@ -1685,6 +1763,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_progress_event_lesson_lesson_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.RecoveryCode", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_recovery_code_staff_user_staff_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SceneVersion", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.Scene", null)
@@ -1693,6 +1781,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_scene_version_scene_scene_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SecondStep", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithOne()
+                        .HasForeignKey("DreamyLearn.Api.Data.Entities.SecondStep", "StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_second_step_staff_user_staff_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>

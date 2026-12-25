@@ -32,33 +32,22 @@ public sealed class TokenService
         _signingCredentials = new SigningCredentials(new SymmetricSecurityKey(keyBytes), SecurityAlgorithms.HmacSha256);
     }
 
-    public string CreateAccessToken(
-        Guid subjectId,
-        DateTimeOffset now,
-        AccountKind accountKind = AccountKind.Parent,
-        StaffRole? role = null,
-        int sessionRound = 0)
+    public string CreateAccessToken(Guid parentId, DateTimeOffset now) => Create(AccountKind.Parent, parentId, now);
+
+    // `passwordAt`: when the password was typed; null when the session was only renewed.
+    public string CreateStaffAccessToken(StaffUser staff, DateTimeOffset now, DateTimeOffset? passwordAt)
     {
-        var claims = new List<Claim>
+        List<Claim> claims =
+        [
+            new(AccountClaims.Role, AccountClaims.ValueOf(staff.Role)),
+            new(AccountClaims.SessionRound, staff.SessionRound.ToString(CultureInfo.InvariantCulture)),
+        ];
+        if (passwordAt is { } typedAt)
         {
-            new(JwtRegisteredClaimNames.Sub, subjectId.ToString()),
-            new(AccountClaims.Account, AccountClaims.ValueOf(accountKind)),
-        };
-        if (role is { } staffRole)
-        {
-            claims.Add(new Claim(AccountClaims.Role, AccountClaims.ValueOf(staffRole)));
-            claims.Add(new Claim(AccountClaims.SessionRound, sessionRound.ToString(CultureInfo.InvariantCulture)));
+            claims.Add(new Claim(AccountClaims.PasswordAt, typedAt.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)));
         }
 
-        var token = new JwtSecurityToken(
-            issuer: _options.Issuer,
-            audience: _options.Audience,
-            claims: claims,
-            notBefore: now.UtcDateTime,
-            expires: now.AddMinutes(_options.AccessTokenMinutes).UtcDateTime,
-            signingCredentials: _signingCredentials);
-
-        return new JwtSecurityTokenHandler().WriteToken(token);
+        return Create(AccountKind.Staff, staff.Id, now, claims);
     }
 
     public IssuedRefreshToken CreateRefreshToken()
@@ -69,4 +58,22 @@ public sealed class TokenService
 
     public string HashRefreshToken(string token) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+
+    private string Create(AccountKind accountKind, Guid subjectId, DateTimeOffset now, IReadOnlyList<Claim>? more = null)
+    {
+        var token = new JwtSecurityToken(
+            issuer: _options.Issuer,
+            audience: _options.Audience,
+            claims:
+            [
+                new(JwtRegisteredClaimNames.Sub, subjectId.ToString()),
+                new(AccountClaims.Account, AccountClaims.ValueOf(accountKind)),
+                .. more ?? [],
+            ],
+            notBefore: now.UtcDateTime,
+            expires: now.AddMinutes(_options.AccessTokenMinutes).UtcDateTime,
+            signingCredentials: _signingCredentials);
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
 }

@@ -4,6 +4,7 @@ using DreamyLearn.Api.Data.Entities;
 using DreamyLearn.Api.Features.Auth;
 using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,6 +46,12 @@ public static class AiSettingsEndpoints
         if (request is not { AccessOn: { } accessOn, RequestsOn: { } requestsOn })
         {
             return ApiProblem.BadRequest(AiAccessErrors.NothingToChange);
+        }
+
+        // Turning everything off must always be quick; only leaving something on needs the password again.
+        if ((accessOn || requestsOn) && !FreshPassword.IsFresh(user, clock.GetUtcNow()))
+        {
+            return FreshPassword.Problem();
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);

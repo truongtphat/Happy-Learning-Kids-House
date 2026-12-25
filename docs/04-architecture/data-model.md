@@ -88,6 +88,9 @@ staff_user        (id, email?, password_hash?, role: admin|author|reviewer|contr
 guest_key         (id, staff_id, hash, created_at, expires_at, last_used_at?, ended_at?)   -- SHA-256 of the key, which is shown once
 password_reset    (hash, staff_id, expires_at, used_at?)   -- one-time link for contributors
 security_event    (id, at, kind, staff_id?, by_id?, detail?)   -- codes only; no foreign keys, so the log outlives an account
+second_step       (staff_id, secret?, pending_secret?, last_used_step)   -- secrets encrypted (AES-GCM) with a key that is not in the database; pending until a first code was typed
+recovery_code     (hash, staff_id)   -- deleted when used
+known_computer    (hash, staff_id, expires_at)   -- "remember this computer", 30 days
 ai_settings       (id, access_on, requests_on)   -- one row; without it AI access is off
 
 -- Content structure

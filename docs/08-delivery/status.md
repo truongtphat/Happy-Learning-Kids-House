@@ -50,6 +50,7 @@ related:
 4. M2 follow-ups still open: Nunu pose cutouts (your art) to replace placeholders; a by-hand touch/keyboard drag-match pass; check the CSP `_headers` on the deployed Pages site; the lint warning in `activities/shared/ItemPicture.tsx` (move `itemName` out).
 
 ## Waiting on the user
+- **M16, before going online:** create `SecondStep__Key`, keep a copy outside the server, and set up the second step right after creating the admin account ([M16-16](tasks/m16/m16-16-admin-second-step.md)). Read the texts under `secondStep` in the Studio's `vi.json`.
 - **M15, after the merge:** make one scene alone in the Studio ([guide](../03-content/making-scenes.md)); read the new texts under `scenes` in the Studio's `en.json` and `vi.json`; look at Nunu's clothes. Pictures for four themes ([M15-01](tasks/m15/m15-01-theme-art.md)). A local database needs the migrations `AddScenes` and `AddSceneUse` and one `import-catalog`.
 - **M14, after the merge:** try the crayon on a real tablet and iPad with finger, pen and a resting hand ([M14-13](tasks/m14/m14-13-milestone-review.md)). Final coloring pictures and raft ([M14-01](tasks/m14/m14-01-coloring-pictures.md)).
 - Review of the Vietnamese parent feedback form ([pilot plan](pilot-plan.md#vietnamese-version)), before the first pilot family.
@@ -58,6 +59,7 @@ related:
 - Open questions (not blocking M0): [open-questions.md](../01-product/open-questions.md).
 
 ## Recent handoff notes
+- 2026-12-25 (M16-01, M16-16): accounts, requests, check word, guests, password links, and the second step for staff are built on `milestone/m16`, not pushed yet. An existing database needs the migrations `AddAiAccess`, `AddSessionRound` and `AddSecondStep`. AI access and requests are off until an admin turns them on. Next: M16-14 (AI sign-in), which starts with a trial and stops the plan if it fails.
 - 2026-12-25 (M15 closed): the scene maker is complete, from an empty scene to the child's lesson, also offline. All suites and the security review pass. The user approved all remaining milestones: pull request, green checks, merge, next. Next: M16, starting with M16-01.
 - 2026-12-25 (M15-05, gate M15-TA): an island or a lesson can be given a scene, children get it with the next catalog, and the import brings in the two shipped scenes. The gate passes. An existing database needs the migration `AddSceneUse` and one more import. Next: M15-04, M15-06 and M15-07, then M15-10 and M15-08; after M15-08 the user tries the editor. Still not pushed.
 - 2026-12-25 (M15-02, M15-03): the scenes API (drafts, versions, publishing) and the scene preview in the kids app are built on `milestone/m15`, not pushed yet. An existing database needs the migration `AddScenes`. **On this computer** Playwright's own browser is missing after the last update: use `PLAYWRIGHT_CHANNEL=msedge`, or run `pnpm --filter kids exec playwright install chromium`.

@@ -9,7 +9,8 @@
     "media": "Thư viện đa phương tiện",
     "home": "Trang chính",
     "artCorner": "Góc vẽ",
-    "scenes": "Cảnh"
+    "scenes": "Cảnh",
+    "signInSafety": "An toàn đăng nhập"
   },
   "signIn": {
     "title": "Đăng nhập nhân viên",
@@ -29,7 +30,11 @@
     "missing_file": "Hãy chọn tệp để tải lên.",
     "invalid_kind": "Hãy chọn loại tệp hợp lệ.",
     "invalid_locale": "Hãy chọn ngôn ngữ hợp lệ.",
-    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại."
+    "voice_not_found": "Giọng đọc đã chọn không còn tồn tại.",
+    "wrong_code": "Mã này chưa đúng hoặc đã được dùng. Hãy đợi mã tiếp theo rồi thử lại.",
+    "wrong_password": "Mật khẩu chưa đúng.",
+    "password_needed": "Hãy nhập lại mật khẩu để làm việc này.",
+    "ticket_not_valid": "Đã quá thời gian. Hãy nhập lại email và mật khẩu."
   },
   "roles": {
     "admin": "Quản trị viên",
@@ -689,5 +694,35 @@
       "publish": "Xuất bản",
       "saveFirst": "Các thay đổi mới nhất chưa được lưu nên chưa có gì được thực hiện. Hãy thử lại sau giây lát."
     }
+  },
+  "secondStep": {
+    "screenTitle": "An toàn đăng nhập",
+    "title": "Bước xác minh thứ hai",
+    "explain": "Sau mật khẩu, bạn nhập thêm 6 số từ một ứng dụng trên điện thoại. Khi đó, chỉ có mật khẩu bị lộ thì vẫn chưa đủ để đăng nhập.",
+    "required": "Tài khoản của bạn có thể xuất bản nội dung cho trẻ em, nên cần bước xác minh thứ hai. Việc này mất khoảng hai phút.",
+    "scan": "Mở một ứng dụng xác thực trên điện thoại và quét hình này. Ứng dụng xác thực nào cũng được, và miễn phí.",
+    "qrLabel": "Hình mã cho ứng dụng xác thực",
+    "typeSecret": "Không có máy ảnh? Hãy nhập khóa này vào ứng dụng:",
+    "enterCode": "Nhập 6 số trong ứng dụng của bạn",
+    "finish": "Bật",
+    "isOn": "Bước xác minh thứ hai đang bật.",
+    "isOff": "Bước xác minh thứ hai đang tắt.",
+    "codesLeft_one": "Còn {{count}} mã khôi phục.",
+    "codesLeft_other": "Còn {{count}} mã khôi phục.",
+    "setUp": "Thiết lập",
+    "setUpAgain": "Điện thoại mới hoặc mã khôi phục mới",
+    "notAvailable": "Chưa dùng được bước xác minh thứ hai ở đây: máy chủ chưa có khóa cho việc này.",
+    "recoveryCode": "Mã khôi phục",
+    "recoveryCodes": "Các mã khôi phục",
+    "saveCodes": "Hãy lưu các mã khôi phục này ngay, không lưu trên cùng điện thoại. Mỗi mã giúp bạn đăng nhập một lần nếu mất điện thoại. Các mã sẽ không hiện lại.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "saved": "Tôi đã lưu",
+    "useRecoveryCode": "Dùng mã khôi phục",
+    "useApp": "Dùng ứng dụng",
+    "remember": "Ghi nhớ máy này trong 30 ngày",
+    "passwordAgain": "Nhập lại mật khẩu",
+    "passwordAgainWhy": "Đây là việc quan trọng, nên chúng tôi kiểm tra xem có đúng là bạn không.",
+    "continue": "Tiếp tục"
   }
 }

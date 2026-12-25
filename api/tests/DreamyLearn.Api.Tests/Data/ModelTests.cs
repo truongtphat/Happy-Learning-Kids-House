@@ -15,6 +15,7 @@ public sealed class ModelTests
         "reward", "child_reward", "refresh_token", "child_play_day", "metric_counter",
         "access_pass", "device_link", "device_link_code",
         "guest_key", "password_reset", "security_event", "ai_settings",
+        "second_step", "recovery_code", "known_computer",
         "learning_path", "learning_path_item", "learning_path_child",
     ];
 

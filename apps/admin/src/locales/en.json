@@ -9,7 +9,8 @@
     "media": "Media library",
     "home": "Home",
     "artCorner": "Art corner",
-    "scenes": "Scenes"
+    "scenes": "Scenes",
+    "signInSafety": "Sign-in safety"
   },
   "signIn": {
     "title": "Staff sign in",
@@ -29,7 +30,11 @@
     "missing_file": "Choose a file to upload.",
     "invalid_kind": "Choose a valid kind.",
     "invalid_locale": "Choose a valid language.",
-    "voice_not_found": "The selected voice no longer exists."
+    "voice_not_found": "The selected voice no longer exists.",
+    "wrong_code": "This code is not right or was already used. Wait for the next one and try again.",
+    "wrong_password": "The password is not right.",
+    "password_needed": "Enter your password again to do this.",
+    "ticket_not_valid": "That took too long. Enter your email and password again."
   },
   "roles": {
     "admin": "Admin",
@@ -689,5 +694,35 @@
       "publish": "Publish",
       "saveFirst": "The newest changes are not saved yet, so nothing was done. Try again in a moment."
     }
+  },
+  "secondStep": {
+    "screenTitle": "Sign-in safety",
+    "title": "Second step",
+    "explain": "After your password you also type 6 digits from an app on your phone. Then a stolen password alone is not enough.",
+    "required": "Your account can publish to children, so it needs a second step. This takes about two minutes.",
+    "scan": "Open an authenticator app on your phone and scan this picture. Any such app works, and it is free.",
+    "qrLabel": "Code picture for the authenticator app",
+    "typeSecret": "No camera? Type this key into the app:",
+    "enterCode": "Enter the 6 digits from your app",
+    "finish": "Turn on",
+    "isOn": "The second step is on.",
+    "isOff": "The second step is off.",
+    "codesLeft_one": "{{count}} recovery code left.",
+    "codesLeft_other": "{{count}} recovery codes left.",
+    "setUp": "Set up",
+    "setUpAgain": "New phone or new recovery codes",
+    "notAvailable": "The second step is not available here: the server has no key for it.",
+    "recoveryCode": "Recovery code",
+    "recoveryCodes": "Recovery codes",
+    "saveCodes": "Save these recovery codes now, not on the same phone. Each one signs you in once if you lose your phone. They are not shown again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "saved": "I saved them",
+    "useRecoveryCode": "Use a recovery code",
+    "useApp": "Use the app",
+    "remember": "Remember this computer for 30 days",
+    "passwordAgain": "Enter your password again",
+    "passwordAgainWhy": "This is a sensitive step, so we check that it is really you.",
+    "continue": "Continue"
   }
 }

@@ -33,6 +33,9 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<LearningPath> LearningPaths => Set<LearningPath>();
     public DbSet<LearningPathItem> LearningPathItems => Set<LearningPathItem>();
     public DbSet<LearningPathChild> LearningPathChildren => Set<LearningPathChild>();
+    public DbSet<SecondStep> SecondSteps => Set<SecondStep>();
+    public DbSet<RecoveryCode> RecoveryCodes => Set<RecoveryCode>();
+    public DbSet<KnownComputer> KnownComputers => Set<KnownComputer>();
     public DbSet<GuestKey> GuestKeys => Set<GuestKey>();
     public DbSet<PasswordReset> PasswordResets => Set<PasswordReset>();
     public DbSet<SecurityEvent> SecurityEvents => Set<SecurityEvent>();
@@ -50,6 +53,36 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
         ConfigureArtCorner(modelBuilder);
         ConfigureScenes(modelBuilder);
         ConfigureAiAccess(modelBuilder);
+        ConfigureSecondStep(modelBuilder);
+    }
+
+    private static void ConfigureSecondStep(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<SecondStep>(entity =>
+        {
+            entity.ToTable("second_step");
+            entity.HasKey(step => step.StaffId);
+            entity.Property(step => step.StaffId).ValueGeneratedNever();
+            entity.HasOne<StaffUser>().WithOne().HasForeignKey<SecondStep>(step => step.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<RecoveryCode>(entity =>
+        {
+            entity.ToTable("recovery_code");
+            entity.HasKey(code => code.Hash);
+            entity.Property(code => code.Hash).HasMaxLength(64);
+            entity.HasIndex(code => code.StaffId);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(code => code.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<KnownComputer>(entity =>
+        {
+            entity.ToTable("known_computer");
+            entity.HasKey(computer => computer.Hash);
+            entity.Property(computer => computer.Hash).HasMaxLength(64);
+            entity.HasIndex(computer => computer.StaffId);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(computer => computer.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
     }
 
     private static void ConfigureAiAccess(ModelBuilder modelBuilder)

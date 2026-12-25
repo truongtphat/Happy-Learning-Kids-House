@@ -20,6 +20,7 @@ using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.Paths;
 using DreamyLearn.Api.Features.Scenes;
 using DreamyLearn.Api.Features.StaffAuth;
+using DreamyLearn.Api.Features.StaffAuth.SecondStep;
 using DreamyLearn.Api.Features.Summary;
 using DreamyLearn.Api.Features.Sync;
 using DreamyLearn.Api.Features.Tts;
@@ -86,6 +87,19 @@ if (string.IsNullOrEmpty(authOptions.SigningKey))
 }
 
 builder.Services.AddSingleton(Options.Create(authOptions));
+var secondStepOptions = builder.Configuration.GetSection(SecondStepOptions.SectionName).Get<SecondStepOptions>() ?? new SecondStepOptions();
+secondStepOptions.Required |= !builder.Environment.IsDevelopment();
+if (secondStepOptions.Required && string.IsNullOrEmpty(secondStepOptions.Key))
+{
+    throw new InvalidOperationException("SecondStep:Key is not configured.");
+}
+
+builder.Services.AddSingleton(Options.Create(secondStepOptions));
+// Made here, so a wrong key stops the start and not the first sign-in.
+builder.Services.AddSingleton(new SecretBox(Options.Create(secondStepOptions)));
+builder.Services.AddSingleton<SecondStepTickets>();
+builder.Services.AddScoped<SecondStepStore>();
+builder.Services.AddScoped<StaffSessions>();
 builder.Services.AddSingleton<TokenService>();
 builder.Services.AddSingleton<SignInLimiter>();
 builder.Services.AddHostedService<ExpiredSessionCleanup>();
@@ -141,6 +155,11 @@ if (args is [CreateStaffCommand.Name, var staffEmail, var staffRole])
     return await CreateStaffCommand.RunAsync(app.Services, staffEmail, staffRole);
 }
 
+if (args is [ResetSecondStepCommand.Name, var resetEmail])
+{
+    return await ResetSecondStepCommand.RunAsync(app.Services, resetEmail);
+}
+
 app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
@@ -163,6 +182,7 @@ app.MapHealthEndpoints();
 app.MapCatalogEndpoints();
 app.MapAuthEndpoints();
 app.MapStaffAuthEndpoints();
+app.MapSecondStepEndpoints();
 app.MapLessonEndpoints();
 app.MapLevelEndpoints();
 app.MapVoiceEndpoints();

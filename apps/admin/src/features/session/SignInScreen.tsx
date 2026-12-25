@@ -1,29 +1,40 @@
-import { Button } from '@dreamylearn/ui';
-import { type FormEvent, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { INPUT_CLASSES } from '../../shared/ui/input-classes';
-import { Notice } from '../../shared/ui/Notice';
 import { Panel } from '../../shared/ui/Panel';
-import { login } from './session';
+import { PasswordForm } from './PasswordForm';
+import { type SecondStepSetup as Setup, startSetup } from './second-step';
+import { SecondStepForm } from './SecondStepForm';
+import { SecondStepSetup } from './SecondStepSetup';
+import { loadRole, TICKET_ENDED } from './session';
+
+type Step =
+  | { name: 'password'; errorKey?: string }
+  | { name: 'code'; ticket: string }
+  | { name: 'setup'; ticket: string; setup: Setup };
 
 export function SignInScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorKey, setErrorKey] = useState<string>();
-  const [sending, setSending] = useState(false);
+  const [step, setStep] = useState<Step>({ name: 'password' });
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSending(true);
-    setErrorKey(undefined);
-    const result = await login(email, password);
-    setSending(false);
-    if (result.ok) navigate('/', { replace: true });
-    else setErrorKey(result.errorKey);
+  const enter = () => navigate('/', { replace: true });
+  const startAgain = () => setStep({ name: 'password', errorKey: TICKET_ENDED });
+
+  async function openSetup(ticket: string) {
+    const result = await startSetup(ticket);
+    setStep(
+      result.ok
+        ? { name: 'setup', ticket, setup: result.data }
+        : { name: 'password', errorKey: result.errorKey },
+    );
+  }
+
+  async function finishSetup() {
+    const result = await loadRole();
+    if (result.ok) enter();
+    else setStep({ name: 'password', errorKey: result.errorKey });
   }
 
   return (
@@ -31,34 +42,31 @@ export function SignInScreen() {
       <Panel>
         <div className="mb-5 flex items-center gap-3">
           <img src="/icon-192.png" alt="" className="size-12 rounded-xl" />
-          <h1 className="font-heading text-2xl font-semibold">{t('signIn.title')}</h1>
+          <h1 className="font-heading text-2xl font-semibold">
+            {t(step.name === 'password' ? 'signIn.title' : 'secondStep.title')}
+          </h1>
         </div>
-        <form onSubmit={submit} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-2">
-            {t('signIn.email')}
-            <input
-              type="email"
-              autoComplete="username"
-              className={INPUT_CLASSES}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </label>
-          <label className="flex flex-col gap-2">
-            {t('signIn.password')}
-            <input
-              type="password"
-              autoComplete="current-password"
-              className={INPUT_CLASSES}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </label>
-          {errorKey ? <Notice tone="error">{t(errorKey)}</Notice> : null}
-          <Button type="submit" size="compact" disabled={sending}>
-            {sending ? t('signIn.submitting') : t('signIn.submit')}
-          </Button>
-        </form>
+        {step.name === 'password' ? (
+          <PasswordForm
+            key={step.errorKey}
+            startErrorKey={step.errorKey}
+            onDone={({ next }) => {
+              if (!next) enter();
+              else if (next.step === 'setup') void openSetup(next.ticket);
+              else setStep({ name: 'code', ticket: next.ticket });
+            }}
+          />
+        ) : null}
+        {step.name === 'code' ? (
+          <SecondStepForm ticket={step.ticket} onDone={enter} onTicketEnded={startAgain} />
+        ) : null}
+        {step.name === 'setup' ? (
+          <SecondStepSetup
+            setup={step.setup}
+            ticket={step.ticket}
+            onDone={() => void finishSetup()}
+          />
+        ) : null}
       </Panel>
     </main>
   );

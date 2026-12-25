@@ -123,6 +123,38 @@ sequenceDiagram
   end
 ```
 
+### Second step for staff
+Who can publish to children or let people in needs more than a password (`Features/StaffAuth/SecondStep`): **required for admin and reviewer** except in development, optional for authors.
+
+```mermaid
+sequenceDiagram
+  participant S as Studio
+  participant A as API
+  S->>A: POST /staff/login
+  alt nothing missing, or a remembered computer
+    A-->>S: session
+  else set up
+    A-->>S: ticket (5 min), next: code
+    S->>A: POST /staff/second-step: ticket and 6 digits, or a recovery code
+    A-->>S: session
+  else required, not set up yet
+    A-->>S: ticket (5 min), next: setup
+    S->>A: setup, then setup/confirm with a first code
+    A-->>S: session and 8 recovery codes; all other sessions end
+  end
+```
+
+| Case | What happens | Why |
+|---|---|---|
+| Ticket used as access token, or for another step | Refused: other audience, and it names its step | The password alone must open nothing |
+| Code used twice, also at the same moment | 400 `wrong_code`: the account is locked while the last used step is saved | Someone may look over the shoulder |
+| Five wrong codes | 429, with growing waits, counted per account and not per ticket | 6 digits can be guessed otherwise |
+| Rights given with a password older than 10 minutes | 403 `password_needed`; the Studio asks and repeats the call | An open Studio on an unattended computer |
+| Pausing someone or switching everything off | Needs no password | Stopping must be quick |
+| Phone and recovery codes lost | `reset-second-step` on the server | A way over the internet would be a way around it |
+
+**Limit:** until the first setup the password alone is enough to do that setup. So set it up right after creating an account or resetting it.
+
 ## A child's access
 Children never sign in. An adult opens the app for them ([spec](../01-product/child-access-spec.md)).
 

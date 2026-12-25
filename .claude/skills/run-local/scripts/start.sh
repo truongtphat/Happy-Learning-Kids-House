@@ -12,6 +12,7 @@ cat > "$S/env.sh" <<ENV
 export ASPNETCORE_ENVIRONMENT=Development
 export ConnectionStrings__Default="Host=127.0.0.1;Port=15433;Database=$DB;Username=$PGU;Password=$PGP"
 export Jwt__SigningKey="$(openssl rand -hex 32)"
+export SecondStep__Key="$(openssl rand -base64 32)"
 export Cors__AllowedOrigins__0=http://localhost:5173
 export Cors__AllowedOrigins__1=http://localhost:5174
 export Media__LocalRoot="$S/media"

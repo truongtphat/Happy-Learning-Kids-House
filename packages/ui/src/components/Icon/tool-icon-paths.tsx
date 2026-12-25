@@ -38,6 +38,12 @@ export const TOOL_ICON_PATHS = {
   upload: <path d="M12 16V5M7 10l5-5 5 5M5 19h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
   pencil: <path d="M4 20l1-4L16 5l3 3L8 19z" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="8" />

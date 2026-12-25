@@ -64,7 +64,13 @@ export function AppLayout() {
         </nav>
         <div className="ml-auto flex items-center gap-1 min-[900px]:mt-auto min-[900px]:ml-0 min-[900px]:flex-col min-[900px]:items-stretch min-[900px]:border-t min-[900px]:border-border min-[900px]:pt-3">
           {session.status === 'signedIn' ? (
-            <p className="px-3 text-ink-soft">{t(`roles.${session.role}`)}</p>
+            <>
+              <p className="px-3 text-ink-soft">{t(`roles.${session.role}`)}</p>
+              <NavLink to="/sign-in-safety" className={MENU_ENTRY_CLASSES}>
+                <ToolIcon name="lock" />
+                <span className="max-sm:sr-only">{t('nav.signInSafety')}</span>
+              </NavLink>
+            </>
           ) : null}
           <button
             type="button"
