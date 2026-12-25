@@ -6,6 +6,7 @@ using DreamyLearn.Api.Features.Mcp.Tools.Design;
 using DreamyLearn.Api.Features.Mcp.Tools.Lessons;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Http.HttpResults;
 using ModelContextProtocol.Protocol;
 
 namespace DreamyLearn.Api.Features.Mcp;
@@ -13,6 +14,8 @@ namespace DreamyLearn.Api.Features.Mcp;
 public static class McpSetup
 {
     private const string GuestPolicy = "AiGuest";
+
+    private static readonly string[] _streamMethods = [HttpMethods.Get, HttpMethods.Delete];
 
     private const string Instructions =
         "You help a person make lessons, pictures and scenes for DreamyLearn, a calm learning app for children aged 6 to 8. "
@@ -62,8 +65,22 @@ public static class McpSetup
     // Two addresses, because a guest's 401 must not send the tool to the sign-in. Browsers of other pages get no answer (no CORS).
     public static IEndpointRouteBuilder MapAiTools(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapMcp(AiSignInOptions.McpPath).RequireAuthorization(AiSignInSetup.ConnectedPolicy).WithMetadata(new DisableCorsAttribute());
-        endpoints.MapMcp(GuestKeyAuthentication.Address).RequireAuthorization(GuestPolicy).WithMetadata(new DisableCorsAttribute());
+        MapAddress(endpoints, AiSignInOptions.McpPath, AiSignInSetup.ConnectedPolicy);
+        MapAddress(endpoints, GuestKeyAuthentication.Address, GuestPolicy);
         return endpoints;
+    }
+
+    private static void MapAddress(IEndpointRouteBuilder endpoints, string address, string policy)
+    {
+        endpoints.MapMcp(address).RequireAuthorization(policy).WithMetadata(new DisableCorsAttribute());
+        // A tool asks this way for a stream, which we do not have. Without this answer our default policy says 401,
+        // and the tool believes that its sign-in failed.
+        endpoints.MapMethods(address, _streamMethods, AnswerNoStream).RequireAuthorization(policy).WithMetadata(new DisableCorsAttribute()).ExcludeFromDescription();
+    }
+
+    private static StatusCodeHttpResult AnswerNoStream(HttpResponse response)
+    {
+        response.Headers.Allow = HttpMethods.Post;
+        return TypedResults.StatusCode(StatusCodes.Status405MethodNotAllowed);
     }
 }

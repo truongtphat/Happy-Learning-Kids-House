@@ -269,7 +269,7 @@ sequenceDiagram
   A-->>P: approved, with the areas
 ```
 
-`AiAccessCheck` answers at every call: main switch on, person approved and not paused, and which areas. Guests have no account: they send a key, which `GuestKeyAuthentication` accepts only at `/mcp/guest`.
+`AiAccessCheck` answers at every call: main switch on, person approved and not paused, and which areas. Guests have no account: they send a key, which `GuestKeyAuthentication` accepts only at `/mcp/guest`. Both addresses answer `GET` and `DELETE` with 405 to whoever has access: we offer no stream. A 401 there makes AI tools believe that their sign-in failed, and they show no tools.
 
 | Case | What happens | Why |
 |---|---|---|

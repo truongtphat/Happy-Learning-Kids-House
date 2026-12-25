@@ -222,6 +222,31 @@ public sealed class McpTests(PostgresApiFactory factory) : IAsyncLifetime
     }
 
     [Theory]
+    [InlineData("GET")]
+    [InlineData("DELETE")]
+    public async Task AToolLearnsThatThereIsNoStreamAndNotThatItsSignInFailed(string method)
+    {
+        using var tool = new AiToolClient(_host.App);
+        var access = (await tool.ConnectAsync(_host.Admin)).Access;
+        var (key, _) = await _host.AddGuestAsync();
+        using var client = _host.App.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = false });
+
+        foreach (var (address, credential, expected) in new[]
+        {
+            ("/mcp", access, HttpStatusCode.MethodNotAllowed),
+            ("/mcp/guest", key, HttpStatusCode.MethodNotAllowed),
+            ("/mcp", "nonsense", HttpStatusCode.Unauthorized),
+            ("/mcp/guest", "nonsense", HttpStatusCode.Unauthorized),
+        })
+        {
+            using var request = new HttpRequestMessage(new HttpMethod(method), address);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", credential);
+            using var response = await client.SendAsync(request, Token);
+            Assert.Equal(expected, response.StatusCode);
+        }
+    }
+
+    [Theory]
     [InlineData("https://evil.example.com", HttpStatusCode.Forbidden)]
     [InlineData("null", HttpStatusCode.Forbidden)]
     [InlineData("https://claude.ai.evil.example.com", HttpStatusCode.Forbidden)]
