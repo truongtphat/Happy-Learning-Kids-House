@@ -25,10 +25,15 @@ public sealed class McpLimitTests(PostgresApiFactory factory) : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         _host = await McpTestHost.StartAsync(factory);
-        await ApiTestClient.QueryDatabaseAsync(factory, db => db.AiCallCounts.ExecuteDeleteAsync(Token));
+        await ForgetCallsAsync();
     }
 
-    public ValueTask DisposeAsync() => _host.DisposeAsync();
+    // The limit for everybody together would also stop the tests that run after these.
+    public async ValueTask DisposeAsync()
+    {
+        await ForgetCallsAsync();
+        await _host.DisposeAsync();
+    }
 
     [Fact]
     [Trait(Attack.Number, "E1")]
@@ -249,6 +254,8 @@ public sealed class McpLimitTests(PostgresApiFactory factory) : IAsyncLifetime
     }
 
     private static async Task<UsageResponse> UsageAsync(HttpClient studio) => (await studio.GetFromJsonAsync<UsageResponse>("/staff/ai-usage", Token))!;
+
+    private Task<int> ForgetCallsAsync() => ApiTestClient.QueryDatabaseAsync(factory, db => db.AiCallCounts.ExecuteDeleteAsync(Token));
 
     private Task<int> SetDayAsync(Guid who, int calls) => ApiTestClient.QueryDatabaseAsync(factory, db =>
     {

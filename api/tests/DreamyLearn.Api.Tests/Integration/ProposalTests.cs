@@ -131,7 +131,7 @@ public sealed class ProposalTests(PostgresApiFactory factory) : IAsyncLifetime
     {
         var island = await ApiTestClient.QueryDatabaseAsync(factory, async db =>
         {
-            var added = new Island { Id = Guid.NewGuid(), Slug = $"proposed-{Guid.NewGuid():N}", Sort = 70, Color = "#8FBFA8", NameJson = "{\"en\":\"I\",\"vi\":\"I\"}", Status = IslandStatus.Live };
+            var added = new Island { Id = Guid.NewGuid(), Slug = $"proposed-{UniqueText.Letters()}", Sort = 70, Color = "#8FBFA8", NameJson = "{\"en\":\"I\",\"vi\":\"I\"}", Status = IslandStatus.Live };
             db.Add(added);
             await db.SaveChangesAsync(Token);
             return added;

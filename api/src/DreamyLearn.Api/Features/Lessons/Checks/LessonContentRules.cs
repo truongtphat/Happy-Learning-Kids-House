@@ -13,6 +13,7 @@ public sealed record LessonCheckResult(IReadOnlyList<ContentProblem> Problems, I
 public static partial class LessonContentRules
 {
     private const int MaxIdLength = 64;
+    private const int RandomIdLength = 36;
 
     // Never read by a child or shown as text, and so not seen by the reviewer either.
     private static readonly HashSet<string> _notText = new(StringComparer.Ordinal)
@@ -117,7 +118,7 @@ public static partial class LessonContentRules
                 break;
             case JsonValueKind.String:
                 var text = value.GetString()!;
-                if ((text.Length > MaxIdLength ? LessonProblems.WrongLength : FindTextProblem(text)) is { } code)
+                if ((text.Length > MaxIdLength ? LessonProblems.WrongLength : IsRandomId(text) ? null : FindTextProblem(text)) is { } code)
                 {
                     problems.Add(code, path);
                 }
@@ -166,6 +167,12 @@ public static partial class LessonContentRules
     /// <summary>For titles and names. No reviewer sees a mark next to these, so what is unclear is refused as well.</summary>
     /// <returns>The code of the first problem, or null.</returns>
     public static string? FindNameProblem(string text) => FindTextProblem(text) ?? ContactCheck.Find(text).Unclear;
+
+    /// <summary>For ids, which no reviewer sees. A random id (UUID) holds no words, but often digits like a phone number.</summary>
+    /// <returns>The code of the first problem, or null.</returns>
+    public static string? FindIdProblem(string id) => IsRandomId(id) ? null : FindNameProblem(id);
+
+    private static bool IsRandomId(string text) => text.Length == RandomIdLength && Guid.TryParseExact(text, "D", out _);
 
     private static void CheckFileNames(JsonElement value, string path, ProblemList problems)
     {

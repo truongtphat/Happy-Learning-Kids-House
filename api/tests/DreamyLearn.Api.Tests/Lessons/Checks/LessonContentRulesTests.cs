@@ -47,6 +47,15 @@ public sealed class LessonContentRulesTests
         });
     }
 
+    // Random ids are full of digits, and one in four has a row that could be a phone number.
+    [Theory]
+    [InlineData("01234567-8901-4234-8567-890123456789", null)]
+    [InlineData("b3f1a2c4-1234-4567-8901-23456789abcd", null)]
+    [InlineData("01234567890", LessonProblems.Contact)]
+    [InlineData("01234567-8901-4234-8567-890123456789x", LessonProblems.MaybePhone)]
+    [InlineData("call-12345678", LessonProblems.MaybePhone)]
+    public void ARandomIdIsNoPhoneNumber(string id, string? expected) => Assert.Equal(expected, LessonContentRules.FindIdProblem(id));
+
     // Found with random data: the reviewer never sees these fields, but they are published with the lesson.
     [Fact]
     [Trait(Attack.Number, "D5")]

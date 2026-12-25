@@ -51,7 +51,7 @@ Close M16.
 
 | Suite | Result |
 |---|---|
-| API | 1,210 of 1,210 |
+| API | 1,216 of 1,216, in one go, in three different orders |
 | Web unit tests | 2,313 of 2,313; first load 139.2 of 150 KB |
 | Kids app in the browser | 446 passed, 570 skipped on purpose, 1 failed once: zooming with two fingers. It passed in the run before and 20 of 20 afterwards; the cause was not found |
 | Kids app with the real server, also offline | 20 of 20 |
@@ -62,3 +62,5 @@ Close M16.
 - The layout check called Nunu's picture missing when the pose changed while other pictures loaded: 20 false alarms on a busy computer. It now waits until all are done, and still reports a picture that is really missing (tried with one).
 - The review showed `curriculum.0.subject`; it says "Subject of the goal" now.
 - The Studio journey looked at the inbox before the next screen was there.
+- The limit tests left the shared daily limit used up, so 39 later tests were refused on GitHub. Here the suite had run in parts, each with its own database, which hid it. The tests clean up now, and [one run in one go](../../../07-engineering/testing-and-refactoring.md#1b-when-tests-run) is part of the way to a pull request.
+- **A bug of the attack gate's own fix:** ids were checked for phone numbers, and one random id (UUID) in four looks like one. The Studio gives crayon boxes such ids, so an AI tool could often not propose a change to them. Random ids are allowed now. Found because a test with a random name failed in one of two complete runs.

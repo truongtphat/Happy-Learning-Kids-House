@@ -66,4 +66,12 @@ public sealed class ProposalProblems
             Add(code, path);
         }
     }
+
+    public void CheckId(string id, string path)
+    {
+        if (LessonContentRules.FindIdProblem(id) is { } code)
+        {
+            Add(code, path);
+        }
+    }
 }

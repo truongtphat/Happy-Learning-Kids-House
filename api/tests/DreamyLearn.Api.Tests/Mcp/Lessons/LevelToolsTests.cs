@@ -49,7 +49,7 @@ public sealed class LevelToolsTests(PostgresApiFactory factory) : IAsyncLifetime
     {
         var (_, studio, tool) = await _host.ConnectAsync(StaffRole.Contributor, areas: AiAreas.Levels);
         using var _ = studio;
-        var slug = $"levels-{Guid.NewGuid():N}";
+        var slug = $"levels-{UniqueText.Letters()}";
         var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
         await ApiTestClient.QueryDatabaseAsync(factory, async db =>
         {

@@ -52,7 +52,7 @@ public sealed class SceneProposal(DreamyLearnDbContext db) : ProposalKind<SceneP
 
         for (var index = 0; index < content.Scene.Friends.Count; index++)
         {
-            problems.CheckText(content.Scene.Friends[index].Id, $"scene.friends.{index}.id");
+            problems.CheckId(content.Scene.Friends[index].Id, $"scene.friends.{index}.id");
         }
     }
 

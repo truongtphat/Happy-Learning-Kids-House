@@ -27,7 +27,7 @@ public sealed class LessonReadToolsTests(PostgresApiFactory factory) : IAsyncLif
     [Fact]
     public async Task LessonsAreFoundInBothLanguagesWithoutAccents()
     {
-        var word = $"w{Guid.NewGuid():N}"[..12];
+        var word = $"w{UniqueText.Letters()}"[..12];
         var (_, tool) = await ConnectAsync();
         var lessonId = LessonIdOf(await tool.CreateAsync(await AddLevelAsync(factory), Content($"Count {word}", $"Đếm đến mười {word}")));
 
@@ -45,7 +45,7 @@ public sealed class LessonReadToolsTests(PostgresApiFactory factory) : IAsyncLif
     [Trait(Attack.Number, "C2")]
     public async Task OnlyPublishedLessonsOfOthersAreListedAndReadWithoutTheirNote()
     {
-        var word = $"w{Guid.NewGuid():N}"[..12];
+        var word = $"w{UniqueText.Letters()}"[..12];
         var levelId = await AddLevelAsync(factory);
         var (_, owner) = await ConnectAsync();
         var (_, other) = await ConnectAsync(StaffRole.Admin);

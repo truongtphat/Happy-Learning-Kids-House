@@ -30,7 +30,7 @@ public sealed class CrayonsProposal(DreamyLearnDbContext db) : ProposalKind<Cray
         problems.AddRange(ArtCornerRules.CheckKit(content.Boxes, content.Sizes), string.Empty);
         for (var index = 0; index < content.Boxes.Count; index++)
         {
-            problems.CheckText(content.Boxes[index].Id, $"boxes.{index}.id");
+            problems.CheckId(content.Boxes[index].Id, $"boxes.{index}.id");
             ProposalNames.Check(content.Boxes[index].Name, $"boxes.{index}.name", problems);
         }
     }

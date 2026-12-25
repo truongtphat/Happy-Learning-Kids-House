@@ -142,7 +142,7 @@ public sealed class LessonReviewSafetyTests(PostgresApiFactory factory)
         var lessonId = await LessonTestData.SeedLessonAsync(factory);
         await LessonTestClient.StartVersionAsync(author, lessonId);
         var content = await LessonTestClient.ReadyContentAsync(factory, lessonId);
-        content["curriculum"] = LessonTestClient.Goals($"unknown-{Guid.NewGuid():N}");
+        content["curriculum"] = LessonTestClient.Goals($"unknown-{UniqueText.Letters()}");
         content["activities"]![0]!["choices"]![1]!["image"] = "not-uploaded.webp";
         using var saved = await LessonTestClient.SaveAsync(author, lessonId, content);
 

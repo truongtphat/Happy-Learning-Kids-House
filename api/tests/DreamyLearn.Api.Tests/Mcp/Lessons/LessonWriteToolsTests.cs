@@ -27,7 +27,7 @@ public sealed class LessonWriteToolsTests(PostgresApiFactory factory) : IAsyncLi
     [Fact]
     public async Task FromAGoalWithoutLessonsToAReview()
     {
-        var goal = $"story-{Guid.NewGuid():N}";
+        var goal = $"story-{UniqueText.Letters()}";
         await LessonTestClient.AddGoalAsync(factory, goal);
         var levelId = await AddLevelAsync(factory);
         var (_, tool) = await ConnectAsync();
@@ -136,7 +136,7 @@ public sealed class LessonWriteToolsTests(PostgresApiFactory factory) : IAsyncLi
     {
         var levelId = await AddLevelAsync(factory);
         var (_, tool) = await ConnectAsync();
-        var slug = $"taken-{Guid.NewGuid():N}";
+        var slug = $"taken-{UniqueText.Letters()}";
         object Named() => new { levelId, title = new { en = "A", vi = "A" }, content = Content(), slug };
 
         Assert.Null(await tool.CodeAsync("create_lesson", Named()));

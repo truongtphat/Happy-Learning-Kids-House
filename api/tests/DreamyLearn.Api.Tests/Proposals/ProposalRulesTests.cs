@@ -87,6 +87,21 @@ public sealed class ProposalRulesTests
         Assert.NotEmpty(LessonRequestValidator.ValidateTitle(new LocalizedTextInput(name, "Tên")));
     }
 
+    // The Studio gives a new box such an id.
+    [Fact]
+    public void ARandomIdIsFineAlsoWithManyDigits()
+    {
+        const string id = "01234567-8901-4234-8567-890123456789";
+        var crayons = Example("crayons");
+        crayons["boxes"]![0]!["id"] = id;
+        var scene = Example("scene");
+        scene["scene"]!["friends"]!.AsArray().Add(JsonNode.Parse(
+            $$"""{"id":"{{id}}","image":"bird.webp","place":{"x":9,"bottom":5,"width":8},"move":"hop"}"""));
+
+        Assert.Empty(Read("crayons", crayons).Problems);
+        Assert.Empty(Read("scene", scene).Problems);
+    }
+
     [Fact]
     public void NamesThatChildrenSeeAreChecked()
     {
@@ -95,6 +110,7 @@ public sealed class ProposalRulesTests
         Refused("scene", scene => scene["name"]!["vi"] = "Ao\u200b", "hidden_character", "name.vi");
         Refused("scene", scene => scene["name"]!["en"] = new string('a', 41), "name_too_long", "name");
         Refused("crayons", crayons => crayons["boxes"]![0]!["name"]!["en"] = "<b>Soft</b>", "markup", "boxes.0.name.en");
+        Refused("crayons", crayons => crayons["boxes"]![0]!["id"] = "call-12345678", "maybe_phone", "boxes.0.id");
         Refused("level", level => level["title"]!["en"] = "Call 0901234567", "invalid_title", string.Empty);
     }
 
