@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-14 API: sign-in for AI tools"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -73,3 +73,20 @@ AI tool ─► /connect/token ─► access token + refresh token
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Trial (2026-12-25): passed, the plan holds.** Bare server with OpenIddict 7.10.1 and `ModelContextProtocol.AspNetCore` 2.5.0, real Claude Code 2.1.354 and Codex, with separate settings folders.
+
+| Question | Answer |
+|---|---|
+| Web address as id | Yes, a plain text id for the package. Claude Code: `https://claude.ai/oauth/claude-code-client-metadata`, Codex: `https://chatgpt.com/oauth/codex/client.json` |
+| Any local port | Yes, when the tool is stored as "native" and its way back without a port. Other path, host or `https` is refused |
+| Find the sign-in and connect | Both. Claude Code already speaks MCP 2026-07-28 |
+| Stay connected | Claude Code: yes, renewed after the token had ended. **Codex: not tried**, only its sign-in; follows in M16-11 |
+| Call the tool | Yes, with a token from the same flow in a script. **Not yet by the tools' own models**; follows in M16-11 |
+
+**Codex must be current.** 0.142.0, installed on this computer, cannot connect: it wants to register itself, and with an id given beforehand it adds a random part to the way back, which our exact match refuses. 0.180.0 works. The connect help (M16-07) says so.
+
+**To set, because the package's defaults do not fit our rules**
+- `token_endpoint_auth_methods_supported` must name `none`, and the issuer must be written the same everywhere, with the final slash.
+- A used refresh token still works for 30 seconds. We allow no second use (B5).
+- A code used twice is refused, but the access token given out first kept working. It must end the connection (B4).
+- PKCE `plain`, a missing PKCE, an unknown tool and another resource are refused already.
