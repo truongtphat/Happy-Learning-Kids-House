@@ -57,6 +57,96 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("access_pass", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiCall", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("AnswerBytes")
+                        .HasColumnType("integer")
+                        .HasColumnName("answer_bytes");
+
+                    b.Property<DateTimeOffset>("At")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("at");
+
+                    b.Property<string>("Client")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("client");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("code");
+
+                    b.Property<int>("DurationMs")
+                        .HasColumnType("integer")
+                        .HasColumnName("duration_ms");
+
+                    b.Property<Guid?>("ItemId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("item_id");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("outcome");
+
+                    b.Property<int>("RequestBytes")
+                        .HasColumnType("integer")
+                        .HasColumnName("request_bytes");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<string>("Tool")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("tool");
+
+                    b.HasKey("Id")
+                        .HasName("pk_ai_call");
+
+                    b.HasIndex("At")
+                        .HasDatabaseName("ix_ai_call_at");
+
+                    b.HasIndex("StaffId", "At")
+                        .HasDatabaseName("ix_ai_call_staff_id_at");
+
+                    b.ToTable("ai_call", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiCallCount", b =>
+                {
+                    b.Property<Guid>("Who")
+                        .HasColumnType("uuid")
+                        .HasColumnName("who");
+
+                    b.Property<string>("Window")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("window");
+
+                    b.Property<DateTimeOffset>("StartsAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("starts_at");
+
+                    b.Property<int>("Calls")
+                        .HasColumnType("integer")
+                        .HasColumnName("calls");
+
+                    b.HasKey("Who", "Window", "StartsAt")
+                        .HasName("pk_ai_call_count");
+
+                    b.ToTable("ai_call_count", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiConnectRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -130,6 +220,55 @@ namespace DreamyLearn.Api.Data.Migrations
                         {
                             t.HasCheckConstraint("ck_ai_settings_only_one", "id = 1");
                         });
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiUsageDay", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<Guid>("StaffId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("staff_id");
+
+                    b.Property<string>("Client")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("client");
+
+                    b.Property<string>("Tool")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("tool");
+
+                    b.Property<int>("Calls")
+                        .HasColumnType("integer")
+                        .HasColumnName("calls");
+
+                    b.Property<int>("Failed")
+                        .HasColumnType("integer")
+                        .HasColumnName("failed");
+
+                    b.Property<int>("Problems")
+                        .HasColumnType("integer")
+                        .HasColumnName("problems");
+
+                    b.Property<int>("Refused")
+                        .HasColumnType("integer")
+                        .HasColumnName("refused");
+
+                    b.Property<long>("TotalMs")
+                        .HasColumnType("bigint")
+                        .HasColumnName("total_ms");
+
+                    b.HasKey("Day", "StaffId", "Client", "Tool")
+                        .HasName("pk_ai_usage_day");
+
+                    b.HasIndex("StaffId")
+                        .HasDatabaseName("ix_ai_usage_day_staff_id");
+
+                    b.ToTable("ai_usage_day", (string)null);
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ArtKit", b =>
@@ -1901,6 +2040,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_access_pass_child_profile_child_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiCall", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_call_staff_user_staff_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiConnectRequest", b =>
                 {
                     b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
@@ -1908,6 +2057,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasForeignKey("StaffId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("fk_ai_connect_request_staff_user_staff_id");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.AiUsageDay", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.StaffUser", null)
+                        .WithMany()
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_ai_usage_day_staff_user_staff_id");
                 });
 
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ChildPlayDay", b =>

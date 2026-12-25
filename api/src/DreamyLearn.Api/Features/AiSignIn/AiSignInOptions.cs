@@ -8,6 +8,8 @@ public sealed class AiSignInOptions
     public const string SectionName = "AiSignIn";
     public const string McpPath = "/mcp";
 
+    public static bool IsForAiTools(PathString path) => path.StartsWithSegments(McpPath, StringComparison.OrdinalIgnoreCase);
+
     private const int EncryptionKeyBytes = 32;
 
     // Our own addresses come from here and never from the Host header, which a caller can write.

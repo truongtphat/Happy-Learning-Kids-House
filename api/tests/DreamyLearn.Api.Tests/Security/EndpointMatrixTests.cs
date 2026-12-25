@@ -95,6 +95,8 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
         ["POST /connect/token"] = Callers.Everyone,
         // Only a connection of an AI tool gets in, and none of these callers is one; see AiTokenTests.
         ["POST /mcp"] = Callers.None,
+        ["POST /mcp/guest"] = Callers.Guest,
+        ["GET /staff/ai-usage"] = Callers.Staff | Callers.ContributorApproved,
         ["GET /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
         ["POST /staff/ai-connect/{id:guid}"] = Callers.Staff | Callers.Contributors,
         ["GET /staff/ai-connections"] = Callers.Staff | Callers.Contributors,
@@ -236,6 +238,7 @@ public sealed class EndpointMatrixTests(PostgresApiFactory factory)
     private async Task<HttpClient> GuestAsync()
     {
         using var admin = await StaffAsync(StaffRole.Admin);
+        await AiAccessClient.SetAsync(admin, accessOn: true, requestsOn: false);
         var guest = await AiAccessClient.AddGuestAsync(admin);
         var client = ApiTestClient.CreateAnonymousClient(factory);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", guest.Key);

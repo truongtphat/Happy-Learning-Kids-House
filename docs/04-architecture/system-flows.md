@@ -337,6 +337,37 @@ sequenceDiagram
 
 **Limit:** a bad program on the person's own computer can pretend to be a known tool. The page therefore shows the local address and asks if the person started it.
 
+### An AI tool calls
+Every call passes `McpGate` (origin, at most 512 KB), the sign-in of its address, and then `ToolGuard`.
+
+```mermaid
+flowchart TB
+  call["Call of a tool"] --> count{"Counted, and<br/>within the limits?"}
+  count -->|"no, or counting fails"| refused["Refused, nothing runs"]
+  count -->|"yes"| area{"Tool exists and<br/>belongs to an area of the person?"}
+  area -->|"no"| refused
+  area -->|"yes"| fields{"Only known arguments?"}
+  fields -->|"no"| problem["Answer with code,<br/>places and a hint"]
+  fields -->|"yes"| run["Tool runs, with the<br/>restricted database login"]
+  run --> answer["Answer, or internal_error<br/>without any detail"]
+  refused --> record["Numbers: ai_call, ai_usage_day"]
+  problem --> record
+  answer --> record
+```
+
+| Case | What happens | Why |
+|---|---|---|
+| Counting fails | `try_again_later` | Without a count there is no limit |
+| Recording fails | The call works; the log notes it | Numbers are only nice to have |
+| 50 refused calls in this and the last ten minutes (admin 500) | `connection_paused` until the tool has been quiet for up to 20 minutes; one entry in the security log | A tool that repeats a refused call would go on for ever |
+| Everyone together is at 5,000 calls a day | Refused for everyone except the admin | Nobody can use up the admin's day |
+| Unknown argument, such as `status` | `invalid_arguments` | Leaving it out silently looks like it worked |
+| A tool without `ForArea` or `ForEveryArea` | Hidden and refused, and a test fails | Forgotten means closed |
+| A session of the Studio or a parent at `/mcp` | 401 without looking at it | The restricted login cannot check sessions, and need not |
+| The name of a guest's tool | Shown as "said by the tool" | Nobody checks it. For connections it comes from `KnownAiTools` |
+
+Limits: `CallLimits.cs`, from the [spec](../01-product/ai-access-spec.md#limits). A person's connections share one count.
+
 ## Content from the repository
 The 83 lessons live in Git and take two ways.
 

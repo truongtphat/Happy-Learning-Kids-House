@@ -45,9 +45,9 @@ public sealed class ProposalService(DreamyLearnDbContext db, IEnumerable<IPropos
             return new ProposalResult(null, ProposalErrors.InvalidContent, problems);
         }
 
-        // The person's row is locked, so proposals at the same moment are counted one after the other.
+        // Proposals of one person at the same moment are counted one after the other.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        await db.Database.ExecuteSqlAsync($"SELECT 1 FROM staff_user WHERE id = {maker.StaffId} FOR UPDATE", cancellationToken);
+        await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtextextended({maker.StaffId.ToString()}, 0))", cancellationToken);
         var open = await db.ContentProposals.CountAsync(
             proposal => proposal.StaffId == maker.StaffId && proposal.Status == ProposalStatus.Open,
             cancellationToken);

@@ -43,6 +43,9 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
     public DbSet<PasswordReset> PasswordResets => Set<PasswordReset>();
     public DbSet<SecurityEvent> SecurityEvents => Set<SecurityEvent>();
     public DbSet<AiSettings> AiSettings => Set<AiSettings>();
+    public DbSet<AiCall> AiCalls => Set<AiCall>();
+    public DbSet<AiUsageDay> AiUsageDays => Set<AiUsageDay>();
+    public DbSet<AiCallCount> AiCallCounts => Set<AiCallCount>();
     public DbSet<MetricCounter> MetricCounters => Set<MetricCounter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -146,6 +149,36 @@ public sealed class DreamyLearnDbContext(DbContextOptions<DreamyLearnDbContext> 
             entity.Property(entry => entry.Kind).HasMaxLength(40);
             entity.Property(entry => entry.Detail).HasMaxLength(100);
             entity.HasIndex(entry => entry.At);
+        });
+
+        modelBuilder.Entity<AiCall>(entity =>
+        {
+            entity.ToTable("ai_call");
+            entity.HasKey(call => call.Id);
+            entity.Property(call => call.Id).ValueGeneratedNever();
+            entity.Property(call => call.Client).HasMaxLength(LessonVersion.MaxToolNameLength);
+            entity.Property(call => call.Tool).HasMaxLength(60);
+            entity.Property(call => call.Code).HasMaxLength(60);
+            entity.Property(call => call.Outcome).HasConversion<string>().HasMaxLength(20);
+            entity.HasIndex(call => call.At);
+            entity.HasIndex(call => new { call.StaffId, call.At });
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(call => call.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<AiUsageDay>(entity =>
+        {
+            entity.ToTable("ai_usage_day");
+            entity.HasKey(total => new { total.Day, total.StaffId, total.Client, total.Tool });
+            entity.Property(total => total.Client).HasMaxLength(LessonVersion.MaxToolNameLength);
+            entity.Property(total => total.Tool).HasMaxLength(60);
+            entity.HasOne<StaffUser>().WithMany().HasForeignKey(total => total.StaffId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<AiCallCount>(entity =>
+        {
+            entity.ToTable("ai_call_count");
+            entity.HasKey(count => new { count.Who, count.Window, count.StartsAt });
+            entity.Property(count => count.Window).HasConversion<string>().HasMaxLength(10);
         });
 
         modelBuilder.Entity<AiSettings>(entity =>

@@ -1,6 +1,7 @@
 using DreamyLearn.Api.Data;
 using DreamyLearn.Api.Features.AiAccess;
 using DreamyLearn.Api.Features.AiSignIn;
+using DreamyLearn.Api.Features.Mcp.Usage;
 using DreamyLearn.Api.Features.Media;
 using Microsoft.EntityFrameworkCore;
 
@@ -56,6 +57,7 @@ public sealed partial class ExpiredSessionCleanup(IServiceScopeFactory scopes, I
             LogDeleted(deleted);
             await db.KnownComputers.Where(computer => computer.ExpiresAt < DateTimeOffset.UtcNow).ExecuteDeleteAsync(cancellationToken);
             await AiSignInCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
+            await UsageCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             var deletedRequests = await AiAccessCleanup.DeleteOldAsync(db, DateTimeOffset.UtcNow, cancellationToken);
             LogDeletedRequests(deletedRequests);
             var storage = scope.ServiceProvider.GetRequiredService<IMediaStorage>();

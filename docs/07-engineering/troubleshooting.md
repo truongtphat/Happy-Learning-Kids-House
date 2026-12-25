@@ -51,6 +51,7 @@ Something does not work: look here first. Codes are what the API returns in `err
 | "This lesson needs the newest app" does not go away after "Update" | The new app is not released yet, but the lesson is. Release the app first, then the lesson |
 | Test "the API has the current list of question formats" fails | `pnpm --filter @dreamylearn/lesson-schema build`, then commit `activity-types.json` |
 | Dragging places nothing, tapping works | The dragged element lies under the pointer and is found instead of the target; it needs `pointer-events: none` while it moves. jsdom cannot show this: `e2e/drag.spec.ts` uses real pointers |
+| AI tools get `try_again_later` or `internal_error` for everything; the log says `42501` | The database login of AI tools has no right to a table: run `prepare-mcp-login`. A new table must be named in `McpLoginCommand.cs` first |
 | API tests fail at once | Docker is not running |
 | API build fails, file in use | A development API is still running |
 | Old app version after a release | The service worker updates at the next start; close all tabs once |

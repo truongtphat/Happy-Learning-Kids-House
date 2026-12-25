@@ -212,6 +212,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/staff/ai-usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetAiUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/register": {
         parameters: {
             query?: never;
@@ -2370,6 +2386,58 @@ export interface components {
             voiceViId: null | string;
             autoVoice: boolean;
         };
+        UsageProblem: {
+            tool: string;
+            code: string;
+            /** Format: int32 */
+            count: number | string;
+        };
+        UsageResponse: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            totals: components["schemas"]["UsageTotal"][];
+            problems: components["schemas"]["UsageProblem"][];
+            work: components["schemas"]["UsageWork"][];
+        };
+        UsageTotal: {
+            /** Format: date */
+            day: string;
+            /** Format: uuid */
+            personId: string;
+            person: null | string;
+            client: string;
+            isSaidByTool: boolean;
+            tool: string;
+            /** Format: int32 */
+            calls: number | string;
+            /** Format: int32 */
+            problems: number | string;
+            /** Format: int32 */
+            refused: number | string;
+            /** Format: int32 */
+            failed: number | string;
+            /** Format: int64 */
+            totalMs: number | string;
+        };
+        UsageWork: {
+            /** Format: uuid */
+            personId: string;
+            person: null | string;
+            /** Format: int32 */
+            made: number | string;
+            /** Format: int32 */
+            waiting: number | string;
+            /** Format: int32 */
+            accepted: number | string;
+            /** Format: int32 */
+            declined: number | string;
+            /** Format: int32 */
+            withdrawn: number | string;
+            /** Format: int32 */
+            rounds: number | string;
+        };
         VerifyPinRequest: {
             pictures: null | string[];
         };
@@ -3031,6 +3099,56 @@ export interface operations {
             };
             /** @description Too Many Requests */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetAiUsage: {
+        parameters: {
+            query?: {
+                From?: string;
+                To?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

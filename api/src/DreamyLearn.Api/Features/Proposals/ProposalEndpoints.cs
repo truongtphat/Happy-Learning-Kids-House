@@ -208,7 +208,7 @@ public static class ProposalEndpoints
         proposal.DecidedAt,
         proposal.Note);
 
-    private static string WireName(ProposalStatus status) => status switch
+    public static string WireName(ProposalStatus status) => status switch
     {
         ProposalStatus.Open => "open",
         ProposalStatus.Accepted => "accepted",

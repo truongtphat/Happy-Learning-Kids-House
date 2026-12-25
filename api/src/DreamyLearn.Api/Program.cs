@@ -15,6 +15,8 @@ using DreamyLearn.Api.Features.Hardening;
 using DreamyLearn.Api.Features.Health;
 using DreamyLearn.Api.Features.Import;
 using DreamyLearn.Api.Features.Lessons;
+using DreamyLearn.Api.Features.Mcp;
+using DreamyLearn.Api.Features.Mcp.Usage;
 using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.Metrics;
 using DreamyLearn.Api.Features.Packs;
@@ -69,12 +71,11 @@ if (corsOrigins.Count > 0)
     builder.Services.AddKidsCors(corsOrigins);
 }
 
-var connectionString = builder.Configuration.GetConnectionString("Default")
-    ?? (builder.Environment.IsDevelopment()
-        ? "Host=localhost;Database=dreamylearn"
-        : throw new InvalidOperationException("ConnectionStrings:Default is not configured."));
-builder.Services.AddDbContext<DreamyLearnDbContext>(options =>
-    options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
+builder.Services.AddSingleton(DatabaseLogins.Read(builder.Configuration, builder.Environment.IsDevelopment()));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDbContext<DreamyLearnDbContext>((services, options) => options
+    .UseNpgsql(services.GetRequiredService<DatabaseLogins>().For(services.GetRequiredService<IHttpContextAccessor>().HttpContext))
+    .UseSnakeCaseNamingConvention());
 
 var authOptions = builder.Configuration.GetSection(AuthOptions.SectionName).Get<AuthOptions>() ?? new AuthOptions();
 if (string.IsNullOrEmpty(authOptions.SigningKey))
@@ -141,13 +142,26 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(authOptions.SigningKey)),
         };
-        options.Events = new JwtBearerEvents { OnTokenValidated = AccountExistsValidator.ValidateAsync };
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                // Sessions of parents and staff mean nothing there, and that database login cannot check them.
+                if (AiSignInOptions.IsForAiTools(context.Request.Path))
+                {
+                    context.NoResult();
+                }
+
+                return Task.CompletedTask;
+            },
+            OnTokenValidated = AccountExistsValidator.ValidateAsync,
+        };
     })
     .AddScheme<AuthenticationSchemeOptions, GuestKeyAuthentication>(GuestKeyAuthentication.SchemeName, configureOptions: null);
 
 var aiSignInOptions = AiSignInOptions.Read(builder.Configuration, builder.Environment.IsDevelopment());
 builder.Services.AddAiSignIn(aiSignInOptions, builder.Environment.IsDevelopment());
-builder.Services.AddMcpServer().WithHttpTransport(options => options.Stateless = true);
+builder.Services.AddAiTools();
 
 // Deny by default: every endpoint needs a signed-in parent unless it opts out with AllowAnonymous().
 builder.Services.AddAuthorization(StaffPolicies.Configure);
@@ -169,6 +183,11 @@ if (args is [ResetSecondStepCommand.Name, var resetEmail])
     return await ResetSecondStepCommand.RunAsync(app.Services, resetEmail);
 }
 
+if (args is [McpLoginCommand.Name])
+{
+    return await McpLoginCommand.RunAsync(app.Services);
+}
+
 app.UseForwardedHeaders();
 // Clients get a ProblemDetails body, never a stack trace.
 app.UseExceptionHandler();
@@ -178,6 +197,7 @@ if (corsOrigins.Count > 0)
     app.UseCors(CorsSettings.PolicyName);
 }
 
+app.UseMcpGate();
 app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
@@ -218,7 +238,8 @@ app.MapGuestEndpoints();
 app.MapAiSettingsEndpoints();
 app.MapAuthorizeEndpoints();
 app.MapConnectionEndpoints();
-app.MapMcp(AiSignInOptions.McpPath).RequireAuthorization(AiSignInSetup.ConnectedPolicy);
+app.MapUsageEndpoints();
+app.MapAiTools();
 
 app.Run();
 return 0;

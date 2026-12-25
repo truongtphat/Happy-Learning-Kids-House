@@ -62,6 +62,7 @@ Real values are only in a git-ignored `.env`, GitHub secrets or on the server ([
 | Setting | For | Without it |
 |---|---|---|
 | `ConnectionStrings__Default` | API → database (secret) | API does not start (except in development) |
+| `ConnectionStrings__Mcp` | AI tools → database (secret), with the login `dreamylearn_mcp`, which has no rights to anything about families. `prepare-mcp-login` creates it; run that after every migration | API does not start; in development AI tools use the main login. At most 70 connections for the API and 20 for AI tools, unless `Maximum Pool Size` says otherwise |
 | `Jwt__SigningKey` | Signs access tokens, at least 32 bytes (secret) | API does not start; in development a new one at each start |
 | `SecondStep__Key` | Encrypts the second step of staff: 32 random bytes as base64, `openssl rand -base64 32` (secret). **Keep a copy:** with another key every second step must be reset | API does not start; in development the second step is not available |
 | `SecondStep__Required` | `true` tries the online rule in development | Required outside development, optional there |

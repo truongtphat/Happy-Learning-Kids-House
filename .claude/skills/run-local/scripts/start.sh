@@ -11,6 +11,7 @@ docker exec dreamylearn-dev-db psql -U "$PGU" -d postgres -c "create database $D
 cat > "$S/env.sh" <<ENV
 export ASPNETCORE_ENVIRONMENT=Development
 export ConnectionStrings__Default="Host=127.0.0.1;Port=15433;Database=$DB;Username=$PGU;Password=$PGP"
+export ConnectionStrings__Mcp="Host=127.0.0.1;Port=15433;Database=$DB;Username=${DB}_mcp;Password=$(openssl rand -hex 16)"
 export Jwt__SigningKey="$(openssl rand -hex 32)"
 export SecondStep__Key="$(openssl rand -base64 32)"
 export AiSignIn__PublicOrigin=http://localhost:5080
@@ -27,6 +28,7 @@ ENV
 cd "$REPO"
 dotnet build api/src/DreamyLearn.Api >/dev/null
 dotnet ef database update --no-build --project api/src/DreamyLearn.Api --connection "$ConnectionStrings__Default" >/dev/null
+dotnet run --no-build --project api/src/DreamyLearn.Api -- prepare-mcp-login >/dev/null
 dotnet run --no-build --project api/src/DreamyLearn.Api -- import-catalog "$REPO/content" >/dev/null
 dotnet run --no-build --project api/src/DreamyLearn.Api -- create-staff reviewer@example.com admin >/dev/null || true
 dotnet run --no-build --project api/src/DreamyLearn.Api -- create-staff author@example.com author >/dev/null || true

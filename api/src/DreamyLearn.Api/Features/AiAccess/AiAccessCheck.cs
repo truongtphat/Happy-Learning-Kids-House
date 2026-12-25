@@ -7,31 +7,40 @@ using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace DreamyLearn.Api.Features.AiAccess;
 
+public sealed record AiPerson(StaffRole Role, IReadOnlyList<string> Areas);
+
 // The one place that answers: may this person use AI access now, and for which areas? Asked again at every call.
 public sealed class AiAccessCheck(DreamyLearnDbContext db)
 {
-    public Task<IReadOnlyList<string>> AreasOfAsync(Guid staffId, CancellationToken cancellationToken) =>
-        ReadAsync(staffId, _ => true, cancellationToken);
+    public async Task<IReadOnlyList<string>> AreasOfAsync(Guid staffId, CancellationToken cancellationToken) =>
+        (await ReadAsync(staffId, _ => true, cancellationToken))?.Areas ?? [];
 
     // For an AI tool's connection: a new password or second step ends it, like every session.
-    public Task<IReadOnlyList<string>> AreasOfConnectionAsync(ClaimsPrincipal connection, CancellationToken cancellationToken) =>
-        Guid.TryParse(connection.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out var staffId)
-            ? ReadAsync(staffId, connection.IsOfSessionRound, cancellationToken)
-            : Task.FromResult<IReadOnlyList<string>>([]);
+    public async Task<IReadOnlyList<string>> AreasOfConnectionAsync(ClaimsPrincipal connection, CancellationToken cancellationToken) =>
+        (await FindPersonAsync(connection, cancellationToken))?.Areas ?? [];
 
-    private async Task<IReadOnlyList<string>> ReadAsync(Guid staffId, Func<int, bool> isOfRound, CancellationToken cancellationToken)
+    /// <summary>The person behind a connection or a guest key, or null when the access has ended.</summary>
+    public Task<AiPerson?> FindPersonAsync(ClaimsPrincipal caller, CancellationToken cancellationToken) =>
+        Guid.TryParse(caller.FindFirst(JwtRegisteredClaimNames.Sub)?.Value, out var staffId)
+            // A guest has no session; the key itself was checked at sign-in.
+            ? ReadAsync(staffId, caller.FindStaffRole() == StaffRole.Guest ? _ => true : caller.IsOfSessionRound, cancellationToken)
+            : Task.FromResult<AiPerson?>(null);
+
+    private async Task<AiPerson?> ReadAsync(Guid staffId, Func<int, bool> isOfRound, CancellationToken cancellationToken)
     {
         var isOn = await db.AiSettings.AnyAsync(settings => settings.AccessOn, cancellationToken);
         if (!isOn)
         {
-            return [];
+            return null;
         }
 
         var person = await db.StaffUsers.AsNoTracking()
             .Where(staff => staff.Id == staffId)
             .Select(staff => new { staff.Role, staff.AccessState, staff.Areas, staff.SessionRound })
             .FirstOrDefaultAsync(cancellationToken);
-        return person is null || !isOfRound(person.SessionRound) ? [] : AreasOf(person.Role, person.AccessState, person.Areas);
+        return person is null || !isOfRound(person.SessionRound)
+            ? null
+            : new AiPerson(person.Role, AreasOf(person.Role, person.AccessState, person.Areas));
     }
 
     // Empty means no access. Named one by one, so a new role gets nothing until someone decides it.

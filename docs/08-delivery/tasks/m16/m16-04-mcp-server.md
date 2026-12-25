@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-04 API: MCP server and usage metrics"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -58,3 +58,15 @@ owns: [api/, packages/api-client/, docs/04-architecture/, .env.example]
 `dotnet build` without warnings, `dotnet format --verify-no-changes` → exit 0. Then `pnpm api:generate` and commit the client.
 
 ## Report
+**Built (2026-12-25).** Both addresses answer the package's own client.
+
+| Different from the card, or worth knowing | Why |
+|---|---|
+| Tests are in `Integration/McpTests.cs`, `Integration/McpLimitTests.cs` and `Mcp/McpArchitectureTests.cs`; `Mcp/McpSamples.cs` needs an example call for each new tool, or a test fails | The tests about limits and numbers need the real database |
+| `prepare-mcp-login` creates the database login, not a deployment script | There is no deployment yet, and the tests use the same command |
+| The pause counts the current and the last ten minutes, so 10 to 20 minutes | One number per ten minutes is enough, and simple |
+| The admin's pause comes after 500 refused calls | Same factor as the other limits |
+| Proposals of one person are counted under an advisory lock instead of a lock on the account row | The restricted login may not change accounts |
+| `rounds` in the numbers: how often accepted work was sent | M16-09 shows the average |
+
+**For M16-05 and M16-06:** new tools need `ForArea`, an answer with `id`, and a line in `McpSamples`. `UsageEndpoints` already names `create_lesson`, `start_lesson_version`, `submit_lesson`, `propose_…` and `update_proposal`; change it there if a tool gets another name. **For M16-10:** `Guides/start.md` is a first version.
