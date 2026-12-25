@@ -13,6 +13,7 @@ import { useUnsavedChangesGuard } from '../editor/use-unsaved-changes-guard';
 import { LivePreview } from '../preview/LivePreview';
 import { openPreview } from '../preview/open-preview';
 import { createPictureLoader } from '../preview/preview-pictures';
+import { useSceneOfLesson } from '../scenes/use/use-scene-of-lesson';
 import { useSession } from '../session/session';
 import {
   availableActions,
@@ -134,6 +135,7 @@ function VersionBody({
   const [doneKey, setDoneKey] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [loadPictures] = useState(createPictureLoader);
+  const scene = useSceneOfLesson(lessonId, lesson?.levelId, role === 'admin');
   const isWideScreen = useWideScreen();
   const kidsOrigin = import.meta.env.VITE_KIDS_ORIGIN ?? '';
   const showsLivePreview = isWideScreen && kidsOrigin !== '';
@@ -250,7 +252,7 @@ function VersionBody({
                 variant="secondary"
                 icon={<Icon name="play" size={20} />}
                 disabled={!kidsOrigin}
-                onClick={() => openPreview(kidsOrigin, draft, loadPictures(draft))}
+                onClick={() => openPreview(kidsOrigin, draft, loadPictures([draft, scene]), scene)}
               >
                 {t('lessons.previewButton')}
               </Button>
@@ -285,6 +287,7 @@ function VersionBody({
                   kidsOrigin={kidsOrigin}
                   content={draft}
                   activityId={activityId}
+                  scene={scene}
                   loadPictures={loadPictures}
                 />
               )

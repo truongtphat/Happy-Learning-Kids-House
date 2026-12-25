@@ -79,7 +79,7 @@ New content means new data, not new code. Add a template only when a lesson trul
 The content tests enforce both for our lessons; the Studio only advises, and never blocks a review.
 
 ## Template fields (schema v1)
-Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try) and `feedback.correct` / `feedback.retry`.
+Every activity has `id`, `type`, `prompt` (`{en, vi}`), optional `promptAudio`, optional `hint` (shown after the 2nd wrong try), optional `thinkingPose` (what Nunu does while the child thinks: `think`, `listen`, `look`, `count`, `carry`, `arrange`, `point`; left out, or without a picture yet, Nunu does what fits the activity) and `feedback.correct` / `feedback.retry`.
 
 An **item** (a choice, a drag item or target, a sequence item, the counted object) has a `label` (plain text for target content such as "B", or `{en, vi}`), plus an optional `image` (a file in the pack) or `symbol` (one emoji, or a group to count such as `🍎🍎`; a space starts a new line: `🐟 🐟🐟🐟`; for seed content without art). The label is the accessible name; `hideLabel: true` shows only the picture.
 

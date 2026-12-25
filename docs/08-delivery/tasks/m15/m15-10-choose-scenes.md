@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M15-10 Studio: scene of an island or lesson, Nunu's pose"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
@@ -49,3 +49,10 @@ Decide where a scene is shown, and how Nunu thinks in a single activity.
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0. `pnpm --filter @dreamylearn/content validate` → no error.
 
 ## Report
+Done 2026-12-25. Tests pass: 364 Studio, 779 kids, 327 lesson format; 83 lessons still valid; kids app 139.19 of 150 KB. Looked at with the real API: scene chosen for a lesson, live preview in that scene.
+- The pose is in `activities/base.ts` (there is no `common.ts`).
+- **Scenes are only for admins in the API,** so authors and reviewers see the live preview without a scene.
+- The preview shows the newest edits of a scene, also before they are published.
+- `scene-content.ts` reads scenes from the API: it writes `null` for a left-out value, which the format refuses. **The editor (M15-08) must use it too.**
+- Until their pictures are drawn, `listen`, `look`, `count`, `carry` and `arrange` look like `think`.
+- **New texts to read:** "Choose a scene", "Scenes of the islands" and the seven poses (`scenes.pose`).

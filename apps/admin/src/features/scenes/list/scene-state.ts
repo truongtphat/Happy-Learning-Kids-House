@@ -7,6 +7,10 @@ export const isArchived = ({ state }: Pick<SceneListItem, 'state'>) => state ===
 
 export const isTemplate = ({ slug }: Pick<SceneListItem, 'slug'>) => TEMPLATE_SLUGS.includes(slug);
 
+/** Only published scenes can be shown to children. */
+export const canBeShown = (scene: SceneListItem) =>
+  !isArchived(scene) && scene.publishedVersion !== null;
+
 /** What a new scene can start from; archived scenes come back first. */
 export function sceneSources(scenes: readonly SceneListItem[]) {
   const usable = scenes.filter((scene) => !isArchived(scene));

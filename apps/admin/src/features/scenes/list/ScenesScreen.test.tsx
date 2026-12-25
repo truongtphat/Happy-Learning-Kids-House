@@ -7,13 +7,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { listMedia } from '../../media/media-api';
 import { useSession } from '../../session/session';
-import {
-  archiveScene,
-  createScene,
-  listScenes,
-  type SceneListItem,
-  unarchiveScene,
-} from '../scenes-api';
+import { archiveScene, createScene, listScenes, unarchiveScene } from '../scenes-api';
+import { buildSceneItem as scene } from '../use/scene-list.fixture';
 import { ScenesScreen } from './ScenesScreen';
 
 vi.mock('../../session/session', () => ({ useSession: vi.fn() }));
@@ -22,20 +17,8 @@ vi.mock('../../media/MediaPicture', () => ({
   MediaPicture: ({ mediaId }: { mediaId: string }) => <span data-media={mediaId} />,
 }));
 vi.mock('../scenes-api');
-
-function scene(slug: string, change: Partial<SceneListItem> = {}): SceneListItem {
-  return {
-    id: slug,
-    slug,
-    name: { en: slug, vi: slug },
-    state: 'published',
-    publishedVersion: 1,
-    background: `${slug}.webp`,
-    head: 'none',
-    usedBy: [],
-    ...change,
-  };
-}
+// Has its own test.
+vi.mock('../use/IslandScenes', () => ({ IslandScenes: () => null }));
 
 const LANGUAGE_ISLAND = { kind: 'island', id: 'i1', name: { en: 'Language', vi: 'Ngôn ngữ' } };
 const SCENES = [

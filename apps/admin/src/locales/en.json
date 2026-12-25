@@ -596,11 +596,20 @@
       "island": "Scene of this island",
       "lesson": "Scene of this lesson",
       "sameAsIsland": "Same as the island",
-      "none": "No scene"
+      "none": "No scene",
+      "choose": "Choose a scene",
+      "islands": "Scenes of the islands"
     },
     "pose": {
       "title": "Nunu while thinking",
-      "automatic": "Automatic"
+      "automatic": "Automatic",
+      "think": "Think",
+      "listen": "Listen",
+      "look": "Look",
+      "count": "Count",
+      "carry": "Carry",
+      "arrange": "Put in order",
+      "point": "Point"
     },
     "needsKidsAddress": "The editor needs the address of the kids app.",
     "checks": {

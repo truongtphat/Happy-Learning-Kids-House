@@ -1,4 +1,6 @@
+import type { SceneDraft } from '@dreamylearn/lesson-schema';
 import { buildLessonPack } from '@dreamylearn/lesson-schema/testing';
+import { buildSceneDraft } from '@dreamylearn/lesson-schema/testing/scene';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,12 +9,13 @@ import { LivePreview, PREVIEW_DELAY_MS } from './LivePreview';
 const KIDS_ORIGIN = 'https://kids.example.test';
 const loadPictures = vi.fn(async () => ({ 'cat.webp': new Blob(['cat']) }));
 
-function preview(content: unknown, activityId?: string) {
+function preview(content: unknown, activityId?: string, scene?: SceneDraft) {
   return (
     <LivePreview
       kidsOrigin={KIDS_ORIGIN}
       content={content}
       activityId={activityId}
+      scene={scene}
       loadPictures={loadPictures}
     />
   );
@@ -65,6 +68,19 @@ describe('LivePreview', () => {
       },
       KIDS_ORIGIN,
     );
+  });
+
+  it('sends the scene along as soon as it is known', async () => {
+    const lesson = buildLessonPack();
+    const scene = buildSceneDraft();
+    const { rerender } = render(preview(lesson));
+    const post = spyOnFrame();
+    reportReady();
+    await pause();
+    rerender(preview(lesson, undefined, scene));
+    await pause();
+    expect(post).toHaveBeenLastCalledWith(expect.objectContaining({ scene }), KIDS_ORIGIN);
+    expect(loadPictures).toHaveBeenLastCalledWith([lesson, scene]);
   });
 
   it('keeps the last good lesson while the draft has schema problems', async () => {

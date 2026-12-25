@@ -1,7 +1,13 @@
 import { allTexts } from '@dreamylearn/language';
-import type { Activity, LocalizedText } from '@dreamylearn/lesson-schema';
+import {
+  type Activity,
+  type LocalizedText,
+  THINKING_POSES,
+  type ThinkingPose,
+} from '@dreamylearn/lesson-schema';
 import { useTranslation } from 'react-i18next';
 
+import { INPUT_CLASSES } from '../../shared/ui/input-classes';
 import type { ActivityFormProps } from './activity-forms';
 import { LocalizedTextField } from './LocalizedTextField';
 
@@ -21,6 +27,30 @@ export function PromptField({ activity, readOnly, onChange }: ActivityFormProps)
       readOnly={readOnly}
       onChange={(prompt) => onChange({ prompt })}
     />
+  );
+}
+
+export function ThinkingPoseField({ activity, readOnly, onChange }: ActivityFormProps) {
+  const { t } = useTranslation();
+  return (
+    <label className="flex flex-col gap-1 self-start">
+      {t('scenes.pose.title')}
+      <select
+        className={INPUT_CLASSES}
+        value={activity.thinkingPose ?? ''}
+        disabled={readOnly}
+        onChange={(event) =>
+          onChange({ thinkingPose: (event.target.value || undefined) as ThinkingPose | undefined })
+        }
+      >
+        <option value="">{t('scenes.pose.automatic')}</option>
+        {THINKING_POSES.map((pose) => (
+          <option key={pose} value={pose}>
+            {t(`scenes.pose.${pose}`)}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

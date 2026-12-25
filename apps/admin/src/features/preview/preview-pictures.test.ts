@@ -1,4 +1,5 @@
 import { buildLessonPack, SAMPLE_ACTIVITIES } from '@dreamylearn/lesson-schema/testing';
+import { buildSceneDraft } from '@dreamylearn/lesson-schema/testing/scene';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getMediaFile, listMedia, type MediaAsset } from '../media/media-api';
@@ -22,6 +23,10 @@ describe('preview pictures', () => {
   it('finds every picture of a lesson once', () => {
     expect(pictureNames(lesson)).toEqual(['dog.png', 'cat.png', 'fish.png']);
     expect(pictureNames({})).toEqual([]);
+    const scene = buildSceneDraft({ cheer: { kind: 'none', crossing: 'butterfly.webp' } });
+    expect(pictureNames([lesson, scene])).toEqual(
+      expect.arrayContaining(['dog.png', 'background.webp', 'bird.webp', 'butterfly.webp']),
+    );
   });
 
   it('loads only pictures from the library, and each one once', async () => {

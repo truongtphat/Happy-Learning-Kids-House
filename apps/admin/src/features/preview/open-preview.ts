@@ -1,3 +1,5 @@
+import type { SceneDraft } from '@dreamylearn/lesson-schema';
+
 import type { PreviewPictures } from './preview-pictures';
 
 export const PREVIEW_PATH = '/preview';
@@ -25,9 +27,10 @@ export function openPreview(
   kidsOrigin: string,
   content: unknown,
   pictures?: Promise<PreviewPictures>,
+  scene?: SceneDraft,
 ): Window | null {
   return openKidsWindow(kidsOrigin, (post) => {
-    const message = { type: PREVIEW_LESSON_MESSAGE, content };
+    const message = { type: PREVIEW_LESSON_MESSAGE, content, scene };
     if (!pictures) return post(message);
     void pictures.then((files) => post({ ...message, pictures: files }));
   });

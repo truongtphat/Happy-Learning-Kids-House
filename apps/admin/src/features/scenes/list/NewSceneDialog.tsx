@@ -1,5 +1,4 @@
-import { localize, type LocalizedText } from '@dreamylearn/language';
-import { useLanguage } from '@dreamylearn/language/i18n';
+import type { LocalizedText } from '@dreamylearn/language';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +7,8 @@ import { Notice } from '../../../shared/ui/Notice';
 import { LocalizedTextField } from '../../editor/LocalizedTextField';
 import { createScene, type SceneListItem } from '../scenes-api';
 import { sceneSources } from './scene-state';
-import { type PictureIds, ScenePicture } from './ScenePicture';
+import type { PictureIds } from './ScenePicture';
+import { SceneRadio } from './SceneRadio';
 
 const MAX_NAME_LENGTH = 40;
 const BLANK = '';
@@ -50,7 +50,7 @@ export function NewSceneDialog({
   }
 
   const choice = (scene: SceneListItem) => (
-    <SourceChoice
+    <SceneRadio
       key={scene.id}
       scene={scene}
       pictureIds={pictureIds}
@@ -79,7 +79,7 @@ export function NewSceneDialog({
         <label className="flex min-h-11 items-center gap-3 font-bold">
           <input
             type="radio"
-            name="source"
+            name="scene"
             className="size-5 accent-primary"
             checked={source === BLANK}
             onChange={() => setSource(BLANK)}
@@ -101,31 +101,5 @@ function SourceGroup({ title, children }: { title: string; children: ReactNode[]
       <p className="mb-2 font-bold">{title}</p>
       <div className="grid grid-cols-2 gap-3">{children}</div>
     </div>
-  );
-}
-
-type SourceChoiceProps = {
-  scene: SceneListItem;
-  pictureIds: PictureIds;
-  checked: boolean;
-  onChoose: () => void;
-};
-
-function SourceChoice({ scene, pictureIds, checked, onChoose }: SourceChoiceProps) {
-  const language = useLanguage();
-  return (
-    <label className="flex cursor-pointer flex-col gap-2 rounded-xl border border-border p-2 has-checked:outline-3 has-checked:outline-primary">
-      <ScenePicture scene={scene} pictureIds={pictureIds} className="rounded-lg" />
-      <span className="flex items-center gap-3 break-words">
-        <input
-          type="radio"
-          name="source"
-          className="size-5 shrink-0 accent-primary"
-          checked={checked}
-          onChange={onChoose}
-        />
-        {localize(scene.name, language)}
-      </span>
-    </label>
   );
 }

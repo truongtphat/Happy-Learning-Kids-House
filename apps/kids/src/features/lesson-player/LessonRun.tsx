@@ -153,7 +153,7 @@ function RunningLesson({
 
   useEffect(() => {
     if (!activity || !isSceneSettled) return;
-    const poses = posesAhead(activity.type, rightCount).map(drawnPose);
+    const poses = posesAhead(activity, rightCount).map(drawnPose);
     preloadPictures([
       ...poses.flatMap((pose) => (outfit ? dressedPoseUrls(pose, outfit) : [poseUrl(pose)])),
       poseUrl('stand'),
@@ -229,6 +229,7 @@ function RunningLesson({
     state.result === 'retry' ? template.retryHelp?.(activity, state.answer, content) : undefined;
   const pose = poseFor({
     activityType: activity.type,
+    thinkingPose: activity.thinkingPose,
     result: state.result,
     hintShown: hint !== undefined,
     rightCount,

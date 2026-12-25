@@ -596,11 +596,20 @@
       "island": "Cảnh của đảo",
       "lesson": "Cảnh của bài",
       "sameAsIsland": "Giống đảo",
-      "none": "Không có cảnh"
+      "none": "Không có cảnh",
+      "choose": "Chọn cảnh",
+      "islands": "Cảnh của các đảo"
     },
     "pose": {
       "title": "Nunu khi đang nghĩ",
-      "automatic": "Tự động"
+      "automatic": "Tự động",
+      "think": "Suy nghĩ",
+      "listen": "Lắng nghe",
+      "look": "Nhìn",
+      "count": "Đếm",
+      "carry": "Mang đồ",
+      "arrange": "Sắp xếp",
+      "point": "Chỉ tay"
     },
     "needsKidsAddress": "Cần có địa chỉ ứng dụng của bé để mở trình sửa.",
     "checks": {

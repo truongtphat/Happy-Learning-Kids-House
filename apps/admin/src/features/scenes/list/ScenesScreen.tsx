@@ -6,18 +6,16 @@ import { useNavigate } from 'react-router';
 import { useLoadable } from '../../../shared/api/use-loadable';
 import { FilterButtons } from '../../../shared/ui/FilterButtons';
 import { Notice } from '../../../shared/ui/Notice';
-import { listMedia } from '../../media/media-api';
-import { mediaFileName } from '../../media/media-name';
 import { useSession } from '../../session/session';
 import type { StaffResult } from '../../session/staff-call';
-import { archiveScene, listScenes, type SceneListItem, unarchiveScene } from '../scenes-api';
+import { loadScenes } from '../load-scenes';
+import { archiveScene, type SceneListItem, unarchiveScene } from '../scenes-api';
+import { IslandScenes } from '../use/IslandScenes';
 import { ArchiveSceneDialog } from './ArchiveSceneDialog';
 import { NewSceneDialog } from './NewSceneDialog';
 import { isArchived } from './scene-state';
 import { SceneCard } from './SceneCard';
-import type { PictureIds } from './ScenePicture';
 
-type LoadedScenes = { scenes: SceneListItem[]; pictureIds: PictureIds };
 type OpenDialog = { kind: 'new'; copyOf?: string } | { kind: 'archive'; scene: SceneListItem };
 
 export function ScenesScreen() {
@@ -31,15 +29,6 @@ export function ScenesScreen() {
       <p>{t('scenes.adminsOnly')}</p>
     </div>
   );
-}
-
-// Without the media list the scenes are still useful, only without their pictures.
-async function loadScenes(): Promise<StaffResult<LoadedScenes>> {
-  const [scenes, media] = await Promise.all([listScenes(), listMedia({ kind: 'image' })]);
-  if (!scenes.ok) return scenes;
-  const pictures = media.ok ? media.data : [];
-  const pictureIds = new Map(pictures.map((asset) => [mediaFileName(asset), asset.id]));
-  return { ok: true, data: { scenes: scenes.data, pictureIds } };
 }
 
 function SceneList() {
@@ -111,6 +100,7 @@ function SceneList() {
               />
             ))}
           </ul>
+          <IslandScenes scenes={scenes} pictureIds={pictureIds} onChanged={reload} />
         </>
       ) : null}
       {dialog?.kind === 'new' ? (

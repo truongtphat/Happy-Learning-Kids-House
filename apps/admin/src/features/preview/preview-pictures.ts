@@ -1,14 +1,17 @@
 import { getMediaFile, listMedia } from '../media/media-api';
 import { mediaFileName } from '../media/media-name';
 
+/** A lesson names its pictures in `image`; a scene also in the other two. */
+const PICTURE_KEYS = ['image', 'background', 'crossing'];
+
 export type PreviewPictures = Record<string, Blob>;
 export type LoadPictures = (content: unknown) => Promise<PreviewPictures>;
 
-/** File names of every picture used anywhere in the lesson. */
+/** File names of every picture used anywhere in the lesson or scene. */
 export function pictureNames(content: unknown): string[] {
   const names = new Set<string>();
   JSON.stringify(content, (key, value: unknown) => {
-    if (key === 'image' && typeof value === 'string') names.add(value);
+    if (PICTURE_KEYS.includes(key) && typeof value === 'string') names.add(value);
     return value;
   });
   return [...names];

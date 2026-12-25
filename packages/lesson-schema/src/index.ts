@@ -5,6 +5,7 @@ export {
   type ActivityOf,
   type ActivityType,
 } from './activities';
+export { THINKING_POSES, type ThinkingPose } from './activities/base';
 export { type Choice, choiceSchema } from './activities/choice';
 export type { ChoiceAnswer } from './activities/choice-answer';
 export {
