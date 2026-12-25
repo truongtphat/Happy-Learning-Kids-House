@@ -1,12 +1,21 @@
 import { isLanguage, type Language } from '@dreamylearn/language';
-import { type LessonPack, validateLessonPack } from '@dreamylearn/lesson-schema';
+import {
+  type LessonPack,
+  type SceneDraft,
+  validateLessonPack,
+  validateSceneDraft,
+} from '@dreamylearn/lesson-schema';
 import { useEffect, useState } from 'react';
 
 import type { OpenDesk } from '../art-corner/desk/open-desk';
 import { type ColoringMessage, readColoring } from './read-coloring';
+import { type Pictures, readPictures } from './read-pictures';
+import { sendToStudio, studioWindow } from './studio-window';
+import { readScene, type SceneMessage, type ScenePreviewState } from './use-preview-scene';
 
 export const PREVIEW_LESSON_MESSAGE = 'preview-lesson';
 export const PREVIEW_COLORING_MESSAGE = 'preview-coloring';
+export const PREVIEW_SCENE_MESSAGE = 'preview-scene';
 export const PREVIEW_READY_MESSAGE = 'preview-ready';
 
 export type PreviewState =
@@ -19,8 +28,11 @@ export type PreviewState =
       startAt: number;
       language?: Language;
       /** Pictures from the media library, by file name; this app has no staff sign-in to load them. */
-      pictures: Record<string, Blob>;
+      pictures: Pictures;
+      /** Shown behind the lesson; its pictures are among `pictures`. */
+      scene?: SceneDraft;
     }
+  | ScenePreviewState
   | { status: 'coloring'; receivedAt: number; desk: OpenDesk; language?: Language }
   | { status: 'invalid'; errors: string[] };
 
@@ -29,25 +41,19 @@ export interface TrustedSender {
   source: unknown;
 }
 
-type PreviewMessage = ColoringMessage & {
-  type?: unknown;
-  content?: unknown;
-  language?: unknown;
-  activityId?: unknown;
-  pictures?: unknown;
-};
-
-function readPictures(value: unknown): Record<string, Blob> {
-  if (typeof value !== 'object' || value === null) return {};
-  return Object.fromEntries(
-    Object.entries(value).filter((entry): entry is [string, Blob] => entry[1] instanceof Blob),
-  );
-}
+type PreviewMessage = ColoringMessage &
+  SceneMessage & {
+    type?: unknown;
+    content?: unknown;
+    language?: unknown;
+    activityId?: unknown;
+  };
 
 // Only the Studio window that opened or contains this page may send something; anything else is ignored.
 export function readPreviewMessage(
   event: MessageEvent,
   trusted: TrustedSender,
+  current?: PreviewState,
 ): PreviewState | null {
   if (event.origin !== trusted.origin || event.source !== trusted.source) return null;
   const data = event.data as PreviewMessage | null;
@@ -58,10 +64,15 @@ export function readPreviewMessage(
       ? { status: 'coloring', receivedAt: event.timeStamp, desk: coloring.value, language }
       : { status: 'invalid', errors: coloring.errors };
   }
+  if (data?.type === PREVIEW_SCENE_MESSAGE) {
+    const last = current?.status === 'scene' ? current : undefined;
+    return readScene(data, event.timeStamp, language, last);
+  }
   if (data?.type !== PREVIEW_LESSON_MESSAGE) return null;
   const result = validateLessonPack(data.content);
   if (!result.ok) return { status: 'invalid', errors: result.errors };
   const pack = result.value;
+  const scene = validateSceneDraft(data.scene);
   return {
     status: 'ready',
     receivedAt: event.timeStamp,
@@ -72,31 +83,22 @@ export function readPreviewMessage(
     ),
     language,
     pictures: readPictures(data.pictures),
+    ...(scene.ok ? { scene: scene.value } : {}),
   };
-}
-
-export function isEmbedded(): boolean {
-  return window.parent !== window;
-}
-
-function senderWindow(): Window | null {
-  return isEmbedded() ? window.parent : (window.opener as Window | null);
 }
 
 export function usePreviewLesson(): PreviewState {
   const [state, setState] = useState<PreviewState>({ status: 'waiting' });
 
   useEffect(() => {
-    const adminOrigin = import.meta.env.VITE_ADMIN_ORIGIN ?? '';
-    const sender = senderWindow();
-    if (!adminOrigin || !sender) return;
+    const studio = studioWindow();
+    if (!studio) return;
 
     const onMessage = (event: MessageEvent) => {
-      const next = readPreviewMessage(event, { origin: adminOrigin, source: sender });
-      if (next) setState(next);
+      setState((current) => readPreviewMessage(event, studio, current) ?? current);
     };
     window.addEventListener('message', onMessage);
-    sender.postMessage({ type: PREVIEW_READY_MESSAGE }, adminOrigin);
+    sendToStudio({ type: PREVIEW_READY_MESSAGE });
     return () => window.removeEventListener('message', onMessage);
   }, []);
 

@@ -1,9 +1,11 @@
 import type { SceneFriend, ScenePlace } from '@dreamylearn/lesson-schema';
 import type { CSSProperties } from 'react';
 
+import type { PictureUrl } from './use-lesson-scene';
+
 type SceneFriendsProps = {
   friends: readonly SceneFriend[];
-  pictureUrl: (file: string) => string;
+  pictureUrl: PictureUrl;
   celebrating: boolean;
 };
 
@@ -36,6 +38,7 @@ export function SceneFriends({ friends, pictureUrl, celebrating }: SceneFriendsP
     >
       <div className={`motion-reduce:animate-none ${celebrating ? MOVES[friend.move] : ''}`}>
         <img
+          key={friend.image}
           src={pictureUrl(friend.image)}
           alt=""
           draggable={false}

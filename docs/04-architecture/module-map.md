@@ -49,7 +49,7 @@ Apps never import each other. Packages never import an app.
 | `next-lesson` | Which lesson comes next |
 | `packs` | Loads, checks and keeps packs and scenes |
 | `parent` | Parent area: account, children, dashboard, paths, settings |
-| `preview` | `/preview` for the Studio: a lesson, or a coloring picture on the drawing desk. Nothing is saved |
+| `preview` | `/preview` for the Studio: a lesson, a coloring picture on the drawing desk, or a scene behind a sample question. `use-report-layout.ts` tells the Studio where play area, card and Nunu are. Nothing is saved |
 | `progress` | IndexedDB: events, results, settings, drawings |
 | `rewards` | Stickers |
 | `scene` | Backgrounds and friends behind a lesson |

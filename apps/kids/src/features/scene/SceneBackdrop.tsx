@@ -1,4 +1,4 @@
-type SceneBackdropProps = { src: string };
+type SceneBackdropProps = { src: string | undefined };
 
 /** Cropped at the sides, never at the ground, so feet stand on it on every screen. */
 export function SceneBackdrop({ src }: SceneBackdropProps) {

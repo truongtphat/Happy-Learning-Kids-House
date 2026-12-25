@@ -1,6 +1,8 @@
 import type { Cheer } from '@dreamylearn/lesson-schema';
 
-type SceneCheerProps = { cheer: Cheer; pictureUrl: (file: string) => string };
+import type { PictureUrl } from './use-lesson-scene';
+
+type SceneCheerProps = { cheer: Cheer; pictureUrl: PictureUrl };
 
 const PETAL_COLORS = ['#e6b3b8', '#8fb381', '#f4e3bd', '#c7b7dc'];
 const CROSSING_ROWS = [

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
-type PictureUrls = { pictures: Record<string, Blob>; urls: Record<string, string> };
+import type { Pictures } from './read-pictures';
+
+type PictureUrls = { pictures: Pictures; urls: Record<string, string> };
 
 /** Gives each picture an address, and releases the addresses when the pictures change. */
-export function usePictureUrls(
-  pictures: Record<string, Blob>,
-): Readonly<Record<string, string>> | undefined {
+export function usePictureUrls(pictures: Pictures): Readonly<Record<string, string>> | undefined {
   const [current, setCurrent] = useState<PictureUrls>();
 
   useEffect(() => {

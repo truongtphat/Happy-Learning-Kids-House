@@ -1,6 +1,6 @@
 import { localize } from '@dreamylearn/language';
 import { useLanguage } from '@dreamylearn/language/i18n';
-import { BottomBar, Button, Icon, ProgressSteps } from '@dreamylearn/ui';
+import { BottomBar, Button, Icon } from '@dreamylearn/ui';
 import {
   type ReactNode,
   useCallback,
@@ -23,14 +23,16 @@ import { countMetric } from '../metrics';
 import { packFileUrl } from '../packs';
 import { recordEvent } from '../progress';
 import { completeLesson, type RewardSlug } from '../rewards';
-import { useCelebration, useLessonScene } from '../scene';
+import { type LessonScene, useCelebration, useLessonScene } from '../scene';
 import { isTimeUpNow } from '../time-limit';
 import { CompletionView, useNextLesson } from './completion';
 import { LeaveQuestion } from './LeaveQuestion';
 import { LessonFrame } from './LessonFrame';
 import { LessonLoadError } from './LessonLoadError';
+import { LessonTopBar } from './LessonTopBar';
 import type { LoadedLesson } from './load-lesson';
 import { poseFor, posesAhead } from './nunu-acting';
+import { QuestionTitle } from './QuestionTitle';
 import { scoreLesson } from './scoring';
 import { createSession, showHint } from './session';
 import type { CheckResult } from './template';
@@ -55,6 +57,8 @@ export type LessonRunProps = LoadedLesson & {
   startAt?: number;
   /** Addresses for files that are not in the lesson pack (preview). */
   fileUrls?: Readonly<Record<string, string>>;
+  /** A scene that is not published yet (preview); shown instead of the one of the lesson. */
+  previewScene?: LessonScene;
   banner?: ReactNode;
 };
 
@@ -77,6 +81,7 @@ function RunningLesson({
   persistProgress = true,
   startAt = 0,
   fileUrls,
+  previewScene,
   banner,
 }: LessonRunProps) {
   const { t } = useTranslation();
@@ -138,7 +143,8 @@ function RunningLesson({
     }).catch(() => undefined);
   }, [pack.lessonId, lessonRef.version, persistProgress]);
 
-  const lessonScene = useLessonScene(sceneRef);
+  const publishedScene = useLessonScene(sceneRef);
+  const lessonScene = previewScene ?? publishedScene;
   const outfit = lessonScene?.scene?.outfit;
   const isSceneSettled = !lessonScene || outfit !== undefined;
   const rightCount = placeInLevel + state.outcomes.length;
@@ -282,26 +288,13 @@ function RunningLesson({
       <LessonFrame
         banner={banner}
         topBar={
-          <>
-            <Button
-              variant="secondary"
-              icon={<Icon name="back" />}
-              // Leaves room for six steps beside it on a small phone, also in Vietnamese.
-              className="whitespace-nowrap max-md:px-4"
-              onClick={() => setAskingToLeave(true)}
-            >
-              {t('nav.back')}
-            </Button>
-            <ProgressSteps
-              total={pack.activities.length}
-              onPicture={lessonScene !== undefined}
-              done={state.activityIndex + (isCorrect ? 1 : 0)}
-              label={t('lesson.progress', {
-                current: state.activityIndex + 1,
-                total: pack.activities.length,
-              })}
-            />
-          </>
+          <LessonTopBar
+            total={pack.activities.length}
+            current={state.activityIndex + 1}
+            done={state.activityIndex + (isCorrect ? 1 : 0)}
+            onPicture={lessonScene !== undefined}
+            onBack={() => setAskingToLeave(true)}
+          />
         }
         nunu={{ pose: drawnPose(pose), label: t(NUNU_LABELS[state.result]), happy: isCorrect }}
         activityId={activity.id}
@@ -319,12 +312,7 @@ function RunningLesson({
             </button>
           ) : undefined,
           text: (
-            <h1
-              lang={content}
-              className="text-balance font-heading text-[length:var(--text-prompt)] leading-tight lg:text-4xl lg:short:text-3xl sideways-phone:text-2xl"
-            >
-              {localize(activity.prompt, content)}
-            </h1>
+            <QuestionTitle language={content}>{localize(activity.prompt, content)}</QuestionTitle>
           ),
         }}
         bottomBar={bottomBar}

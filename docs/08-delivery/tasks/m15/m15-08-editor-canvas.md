@@ -61,4 +61,9 @@ Open a copy of the forest. Move the bird, make it larger, look at the phone, pla
 ## Static checks
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
+## From M15-03
+- Send `moment` only when a moment button is pressed; leave it out while dragging.
+- An upright tablet shows `phonePlace`. Decide by `preview-layout`: card above Nunu → `phonePlace`, card beside Nunu → `place`.
+- Send each picture once; the preview keeps it.
+
 ## Report
