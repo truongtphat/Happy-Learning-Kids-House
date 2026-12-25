@@ -32,6 +32,19 @@ it('lists all texts with right answers, and what is different for children', asy
   expect(getVersion).toHaveBeenCalledWith('l1', 1);
 });
 
+it('names the subject of a goal in words', () => {
+  const goals = lesson.curriculum.map((goal) => ({ ...goal, subject: 'math' }));
+  const content = { ...lesson, curriculum: goals };
+  render(
+    <ReviewDetails
+      lessonId="l1"
+      version={{ ...version(1, content), publishedVersion: null }}
+      content={content}
+    />,
+  );
+  expect(screen.getByText('Subject of the goal 1')).toBeInTheDocument();
+});
+
 it('has nothing to compare for a new lesson', () => {
   const first = { ...version(1, lesson), publishedVersion: null };
   render(<ReviewDetails lessonId="l1" version={first} content={lesson} />);

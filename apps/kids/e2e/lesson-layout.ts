@@ -50,7 +50,9 @@ async function untilPainted(): Promise<void> {
 async function findLayoutProblems(minTarget: number): Promise<string[]> {
   // A fixed list: the scene's pictures may join while the others are still loading.
   const images = [...document.images];
-  await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+  // All at the same moment: Nunu may change the pose while another picture loads. A missing one is complete, but empty.
+  do await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+  while (images.some((image) => !image.complete));
   const problems: string[] = [];
   for (const image of images) {
     if (image.naturalWidth === 0) problems.push(`picture ${image.src} does not show`);

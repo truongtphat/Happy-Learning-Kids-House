@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-13 Milestone review"
-status: todo
-updated: 2026-12-23
+status: done
+updated: 2026-12-26
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md
@@ -35,3 +35,30 @@ Close M16.
 7. Update `status.md`; after the approval, pull request to `main`.
 
 ## Report
+2026-12-26, merged on the user's [standing approval](../../../06-decisions/decision-log.md).
+
+| Step | Result |
+|---|---|
+| 1 | "AI factor" stands right after the introduction, with two recordings of the real app: from connecting a tool to a child playing, and accept or decline. A test program takes the place of the AI tool; the README says so. **Corrected:** the README said that drafts from a topic and AI voices work. No provider is connected, so both are "planned" now |
+| 2 | [Guide](../../../03-content/designing-with-ai.md) |
+| 3 | `author-lesson`: files stay the main way for the lessons of this repo; the tools are for lessons made in the Studio. `run-local`: `KIDS_BUILT=1` for offline tests |
+| 4 | Below. Demo: `SLOW_MO=200 pnpm --filter admin e2e:stack ai-access.spec` |
+| 5 | Done; data model, tech stack and content workflow match the code |
+| 6 | **For the user:** M17 needs an AI provider and a monthly limit |
+| 7 | Done |
+
+**End-to-end run**
+
+| Suite | Result |
+|---|---|
+| API | 1,210 of 1,210 |
+| Web unit tests | 2,313 of 2,313; first load 139.2 of 150 KB |
+| Kids app in the browser | 446 passed, 570 skipped on purpose, 1 failed once: zooming with two fingers. It passed in the run before and 20 of 20 afterwards; the cause was not found |
+| Kids app with the real server, also offline | 20 of 20 |
+| Studio with the real server | 10 passed, 7 skipped (one screen size only), 1 failed because Windows had locked a file; it passed when repeated |
+| Celebration on a slow device | 111 ms once in 21 runs (limit 100), then 10 of 10. The computer was busy with other programs; known since [M15-TB](../m15/m15-tb-studio-tests.md) |
+
+**Fixed on the way**
+- The layout check called Nunu's picture missing when the pose changed while other pictures loaded: 20 false alarms on a busy computer. It now waits until all are done, and still reports a picture that is really missing (tried with one).
+- The review showed `curriculum.0.subject`; it says "Subject of the goal" now.
+- The Studio journey looked at the inbox before the next screen was there.

@@ -13,7 +13,7 @@ related:
 
 # M16 plan: AI access (MCP)
 
-**Approved on 2026-12-23. Nothing is built; it starts after M15.** M16 was "AI scenes" with our own AI provider. It is now AI access for every feature ([spec](../01-product/ai-access-spec.md)); AI built into the Studio moves to M17.
+**Approved on 2026-12-23, built and closed on 2026-12-26** ([review](tasks/m16/m16-13-milestone-review.md)). M16 was "AI scenes" with our own AI provider. It is now AI access for every feature ([spec](../01-product/ai-access-spec.md)); AI built into the Studio moves to M17.
 
 ## Goal
 You tell Claude or Codex "make three lessons about telling time", and find them in the Studio, checked and ready for your review. Others can do the same after you approved them. You see how the tools are used.

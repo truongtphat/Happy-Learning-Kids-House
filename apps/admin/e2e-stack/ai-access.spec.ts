@@ -237,6 +237,8 @@ async function checkReview(page: Page, screen: string): Promise<void> {
 async function openFromInbox(page: Page, title: string): Promise<void> {
   await page.goto('/inbox');
   await page.getByRole('link', { name: `Review: ${title}` }).click();
+  // The list stays until the next screen is loaded, and shows the same words.
+  await expect(page.getByRole('heading', { name: 'Inbox', exact: true })).toBeHidden();
 }
 
 /** Dark lines on white, as the guide asks. */
