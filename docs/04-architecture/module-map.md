@@ -76,6 +76,7 @@ Apps never import each other. Packages never import an app.
 | `Access` | Passes, grown-up PIN, link codes, linked devices |
 | `Account` | Download and delete an account |
 | `ArtCorner` | Coloring pictures and crayons of the Art corner, and publishing them |
+| `Scenes` | Scenes behind lessons: one draft each, numbered versions, publishing and going back. `SceneContentRules.cs` has the limits of `scene.ts`; both are tested with the same examples in `packages/lesson-schema/src/testing/scenes/` |
 | `Auth` | Parent sign-in, tokens, slowdown of guessing, daily deletion of expired sessions |
 | `Catalog` | Published islands, levels and lessons |
 | `Children` | Child profiles and picture PIN |

@@ -147,6 +147,8 @@ export {
   type Outfit,
   SCARF_COLORS,
   type Scene,
+  type SceneDraft,
+  sceneDraftSchema,
   type SceneFriend,
   sceneImages,
   type ScenePlace,
@@ -163,6 +165,7 @@ export {
   validateLessonPack,
   validateManifest,
   validateScene,
+  validateSceneDraft,
   type ValidationResult,
 } from './validate';
 export { type Voice, voiceSchema } from './voice';

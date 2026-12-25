@@ -1040,6 +1040,85 @@ namespace DreamyLearn.Api.Data.Migrations
                     b.ToTable("reward", (string)null);
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Scene", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Archived")
+                        .HasColumnType("boolean")
+                        .HasColumnName("archived");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int?>("CurrentPublishedVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("current_published_version");
+
+                    b.Property<string>("DraftJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("draft_json");
+
+                    b.Property<DateTimeOffset>("DraftUpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("draft_updated_at");
+
+                    b.Property<string>("NameJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("name_json");
+
+                    b.Property<uint>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("slug");
+
+                    b.HasKey("Id")
+                        .HasName("pk_scene");
+
+                    b.HasIndex("Slug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_scene_slug");
+
+                    b.ToTable("scene", (string)null);
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SceneVersion", b =>
+                {
+                    b.Property<Guid>("SceneId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("scene_id");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer")
+                        .HasColumnName("version");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("content_json");
+
+                    b.Property<DateTimeOffset>("PublishedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("published_at");
+
+                    b.HasKey("SceneId", "Version")
+                        .HasName("pk_scene_version");
+
+                    b.ToTable("scene_version", (string)null);
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.StaffUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1369,6 +1448,16 @@ namespace DreamyLearn.Api.Data.Migrations
                         .HasConstraintName("fk_progress_event_lesson_lesson_id");
                 });
 
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.SceneVersion", b =>
+                {
+                    b.HasOne("DreamyLearn.Api.Data.Entities.Scene", null)
+                        .WithMany("Versions")
+                        .HasForeignKey("SceneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_scene_version_scene_scene_id");
+                });
+
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Island", b =>
                 {
                     b.Navigation("Levels");
@@ -1392,6 +1481,11 @@ namespace DreamyLearn.Api.Data.Migrations
             modelBuilder.Entity("DreamyLearn.Api.Data.Entities.ParentAccount", b =>
                 {
                     b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("DreamyLearn.Api.Data.Entities.Scene", b =>
+                {
+                    b.Navigation("Versions");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "background": "background.webp",
+  "outfit": {
+    "head": "leaf-crown",
+    "scarf": "mustard",
+    "backpack": "green"
+  },
+  "friends": [],
+  "cheer": {
+    "kind": "petals"
+  }
+}

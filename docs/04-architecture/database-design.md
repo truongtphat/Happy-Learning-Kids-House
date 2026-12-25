@@ -52,7 +52,7 @@ What the tables really do today, and why.
 | **Key as a rule** | `learning_path_child` has the child alone as key | "One path per child" cannot be broken by code | |
 | **Events plus a kept total** | `progress_event` → `lesson_progress` | The history explains, the total is fast | Two places, one piece of code (`ProgressMerge`) in one save. `lesson_practice` works the same (`LessonPracticeStore`): only new events are added, by the database itself, in the same transaction |
 | **Versions instead of changes** | `lesson_version` | A child finishes the version that was started; easy to go back | More rows |
-| **Optimistic locking with `xmin`** | `lesson_version` | Two people edit one draft: the second is told. PostgreSQL has the counter already | The second person must load again. Not chosen: locks |
+| **Optimistic locking with `xmin`** | `lesson_version`, `coloring_page`, `scene` | Two people edit one draft: the second is told. PostgreSQL has the counter already | The second person must load again. Not chosen: locks |
 | **One-step claim** (`UPDATE … WHERE used_at IS NULL`) | `RefreshRotation` | Of several requests at once exactly one wins | |
 | **Unique key, then try again** | Sync, new versions | Safe with two devices; asking first is not | One more round in rare cases |
 | **Cascade for family, restrict for content** | Foreign keys | Deleting an account leaves nothing; a lesson with results cannot vanish | |

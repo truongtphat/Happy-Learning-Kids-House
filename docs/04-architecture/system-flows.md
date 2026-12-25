@@ -187,6 +187,25 @@ sequenceDiagram
 
 If the build fails after some files were written, they stay in the folder unused. The catalog is written before the commit, so a failure in exactly that moment would leave it ahead of the database until the next publishing.
 
+## Publishing a scene
+Scenes are made by admins in the Studio (`Features/Scenes`). A scene has one draft; publishing makes the next numbered version.
+
+```mermaid
+sequenceDiagram
+  participant S as Studio
+  participant A as API
+  participant D as PostgreSQL
+  participant F as Files (packs)
+  S->>A: publish, with the time of the draft it shows
+  A->>A: other time: 409 scene_changed. Names, pictures, size
+  A->>D: begin, add scene_version n, scene points to n
+  A->>F: pictures, files.json, scene.json in packs/scenes/{slug}/v{n}
+  A->>D: commit
+  Note over A,D: any failure rolls back, children keep the old version
+```
+
+The new row comes before the files on purpose: of two people publishing at once only one gets the number `n`, so nobody writes into the folder of someone else. Trying again after a failure uses the same number and overwrites the unfinished folder.
+
 ## Content from the repository
 The 83 lessons live in Git and take two ways.
 

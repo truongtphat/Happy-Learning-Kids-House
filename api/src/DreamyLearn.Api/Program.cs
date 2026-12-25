@@ -17,6 +17,7 @@ using DreamyLearn.Api.Features.Media;
 using DreamyLearn.Api.Features.Metrics;
 using DreamyLearn.Api.Features.Packs;
 using DreamyLearn.Api.Features.Paths;
+using DreamyLearn.Api.Features.Scenes;
 using DreamyLearn.Api.Features.StaffAuth;
 using DreamyLearn.Api.Features.Summary;
 using DreamyLearn.Api.Features.Sync;
@@ -95,6 +96,7 @@ builder.Services.AddSingleton<IPackSourceReader>(_ => new LocalPackSourceReader(
 builder.Services.AddScoped<PackBuilder>();
 builder.Services.AddScoped<CatalogPublisher>();
 builder.Services.AddScoped<ArtCornerPublisher>();
+builder.Services.AddScoped<ScenePublisher>();
 builder.Services.AddScoped<LessonPublicationService>();
 builder.Services.AddScoped<LessonDraftService>();
 builder.Services.AddSingleton<PasswordHasher<ParentAccount>>();
@@ -171,6 +173,7 @@ app.MapPackEndpoints();
 app.MapDraftingEndpoints();
 app.MapMetricsEndpoints();
 app.MapArtCornerEndpoints();
+app.MapSceneEndpoints();
 
 app.Run();
 return 0;
