@@ -2,7 +2,7 @@
 category: content
 title: "Content workflow (CMS)"
 status: decided
-updated: 2026-12-15
+updated: 2026-12-25
 related:
   - 03-content/lesson-pack-format.md
   - 03-content/curriculum.md
@@ -10,7 +10,7 @@ related:
 
 # Content workflow (CMS)
 
-Content is written in the **admin CMS** with **AI-assisted drafting**. **Teachers and partners** can be authors, and **a human always reviews before publishing**.
+Content is written in the **admin CMS** with **AI-assisted drafting**. **Teachers and partners** can be authors, and **a human always reviews before publishing**. AI tools make drafts and proposals; **only an admin publishes them**.
 
 ## Roles
 | Role | Can |

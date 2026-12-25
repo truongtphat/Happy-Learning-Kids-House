@@ -18,7 +18,7 @@ related:
 - **Phase:** **M7 pilot: everything the agents can build before the pilot is done (M7-01, M7-02, M7-06 to M7-16).** The rest waits for the user. M0–M2 and M4–M6 are built and merged; M3 is built except the deploy (M3-11) and its milestone review (M3-12), which wait for the accounts (M3-10, parked until the user wants to deploy).
 - **Process:** all sub-agents run on Haiku; tests run once per feature at the gates
 - **Security:** every milestone ends with a security review task; see `docs/05-policies/security.md`
-- **Branch:** `milestone/m15` (M14 merged in PR #58; M21 merged in PR #57; M20 merged in PR #56; M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
+- **Branch:** `milestone/m16` (M15 merged in PR #59; M14 merged in PR #58; M21 merged in PR #57; M20 merged in PR #56; M18 merged in PR #54; M13 merged in PR #53; M12 merged in PR #51; M11 merged in PR #48 and #49; M10 in PR #45; M9 in PR #35; M8 in PR #34; child access merged in PR #26; the shared time limit in PR #27; M7-16 in PR #28; the reviewed Vietnamese in PR #29; the Gemini art tool in PR #25)
 
 ## Milestones
 | Milestone | State |
@@ -39,8 +39,8 @@ related:
 | M20 Lessons with a language | ✅ merged 2026-12-24 (PR #56) ([plan](m20-plan.md)) |
 | M21 More question formats | ✅ done 2026-12-25 ([plan](m21-plan.md)). Open for the user: typed answers on a real phone and iPad, new texts |
 | M14 Art corner and learning record | ✅ merged 2026-12-25 (PR #58) ([plan](m14-plan.md)). Open for the user: coloring on a real tablet and iPad, final pictures |
-| M15 Scene maker | ✅ done 2026-12-25 ([plan](m15-plan.md), [guide](../03-content/making-scenes.md)). Open for the user: make one scene alone, four new themes (pictures), new texts |
-| M16 AI access (MCP), M17 AI inside the Studio | 📝 M16 approved 2026-12-23, starts after M15 ([plan](m16-plan.md)); M17 as rows |
+| M15 Scene maker | ✅ merged 2026-12-25 (PR #59) ([plan](m15-plan.md), [guide](../03-content/making-scenes.md)). Open for the user: make one scene alone, four new themes (pictures), new texts |
+| M16 AI access (MCP), M17 AI inside the Studio | 🚧 M16 started 2026-12-25 on `milestone/m16` ([plan](m16-plan.md)); M17 as rows |
 | M11 Grade 1 content | ✅ done 2026-12-23: 57 new lessons, 83 in total ([outline](../03-content/grade-1-outline.md)); PR #48 and #49 |
 
 ## Next steps (in order)

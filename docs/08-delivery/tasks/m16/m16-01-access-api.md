@@ -1,8 +1,8 @@
 ---
 category: delivery
 title: "M16-01 API: accounts, requests and guests"
-status: todo
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 related:
   - 08-delivery/m16-plan.md
   - 08-delivery/roadmap-tasks.md

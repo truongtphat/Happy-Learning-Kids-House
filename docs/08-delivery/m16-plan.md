@@ -2,7 +2,7 @@
 category: delivery
 title: "M16 plan: AI access (MCP)"
 status: decided
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - 01-product/ai-access-spec.md
   - 08-delivery/m15-plan.md
@@ -40,6 +40,12 @@ You tell Claude or Codex "make three lessons about telling time", and find them 
 Checked on 2026-12-23: [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization), [C# package](https://www.nuget.org/packages/modelcontextprotocol.aspnetcore), [Codex](https://developers.openai.com/codex/mcp), [Claude Code](https://code.claude.com/docs/en/mcp), [Claude connectors](https://claude.com/docs/connectors/building/authentication). Tool ids: [client registration](https://modelcontextprotocol.io/specification/latest/basic/authorization/client-registration). These change quickly: M16-00 checks them again.
 
 **Not yet known:** OpenIddict has an open request to support web-address ids ([#2552](https://github.com/openiddict/openiddict-core/issues/2552)), so it does not seem to do so today. Because our list is fixed, we can enter those addresses as ordinary ids and never fetch them; whether that works, also with changing local ports and tokens bound to our address, is shown by the trial at the start of M16-14. If it fails, the plan stops there and we choose again; guest keys do not depend on it.
+
+**Checked again on 2026-12-25 (M16-00):**
+- **The current MCP version is 2026-07-28.** It has no sessions and no opening handshake any more, which is what we planned. The C# package is at 2.5.0; M16-04 checks that it speaks this version and the one before.
+- **The fixed list works without registration.** Tools prefer an id entered beforehand, then a web address as id. Claude Code, Codex and Claude's website have such an address. Claude uses it only when our sign-in announces `client_id_metadata_document_supported: true` and `none` among `token_endpoint_auth_methods_supported`. The specification says a server *should* fetch the document behind the address; we do not, and take only the addresses on our list.
+- **Local ports change:** `localhost` and `127.0.0.1` must be accepted with any port. The answer should carry `iss`.
+- OpenIddict is at 7.10.1 and #2552 is still open, so the trial at the start of M16-14 stays.
 
 **What is missing today** (found while planning): the API cannot create a lesson or a level, only new versions; and it accepts any JSON as lesson content, because the full check runs only in the Studio. Creating lessons comes with [M20-02](tasks/m20/m20-02-create-lesson-api.md); levels and the full check are fixed in M16-02, which also closes a gap noted for the lesson maker.
 

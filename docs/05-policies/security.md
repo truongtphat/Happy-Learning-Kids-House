@@ -41,7 +41,7 @@ related:
 | **Output** | No `dangerouslySetInnerHTML` with user or CMS content. Escape everything |
 | **HTTP** | HTTPS only (Cloudflare). Headers: CSP (no inline scripts, no third-party origins), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'` (from M10 the kids `/preview` page alone allows the Studio's origin). CORS restricted to our own origins |
 | **Uploads (CMS)** | Allowed types and size limits; re-encode images and audio; store on R2 with random keys; never execute or serve uploads as HTML |
-| **AI features** | LLM output is untrusted: schema-validated and human-reviewed before publishing. Never send child data to an LLM |
+| **AI features** | LLM output is untrusted: schema-validated and human-reviewed before publishing. Connected AI tools make drafts and proposals; only an admin publishes ([plan](ai-access-security.md)). Never send child data to an LLM |
 | **Errors and logs** | No stack traces to clients. Never log passwords, tokens or child data beyond IDs |
 | **Infrastructure** | The VPS has no open inbound ports (Cloudflare Tunnel only), SSH by key only, automatic security updates, containers run as non-root, DB not exposed publicly, encrypted backups |
 | **Dependencies** | Minimal dependencies; Dependabot for npm, NuGet and GitHub Actions; `pnpm audit` and `dotnet list package --vulnerable` in CI; actions pinned to versions |
