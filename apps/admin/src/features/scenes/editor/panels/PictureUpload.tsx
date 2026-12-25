@@ -1,5 +1,5 @@
 import { Button } from '@dreamylearn/ui';
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileDrop } from '../../../../shared/ui/FileDrop';
@@ -10,13 +10,12 @@ import { MAX_MEDIA_NAME_LENGTH, suggestedName } from '../../../media/media-name'
 import { PICTURE_TYPES, type PictureUse, preparePicture, readPicture } from './prepare-picture';
 
 type PictureUploadProps = { use: PictureUse; onUploaded: (picture: MediaAsset) => void };
-type Chosen = { url: string; pixels: ImageData };
 type Ready = { file: Blob; url: string };
 
 /** Shrinks a picture, shows it before and after, and adds it to the media library. */
 export function PictureUpload({ use, onUploaded }: PictureUploadProps) {
   const { t } = useTranslation();
-  const [chosen, setChosen] = useState<Chosen>();
+  const [chosen, setChosen] = useState<ImageData>();
   const [name, setName] = useState('');
   const [withoutWhite, setWithoutWhite] = useState(use === 'friend');
   const [ready, setReady] = useState<Ready>();
@@ -25,14 +24,9 @@ export function PictureUpload({ use, onUploaded }: PictureUploadProps) {
 
   useEffect(() => {
     if (!chosen) return;
-    return () => URL.revokeObjectURL(chosen.url);
-  }, [chosen]);
-
-  useEffect(() => {
-    if (!chosen) return;
     let active = true;
     let url: string | undefined;
-    void preparePicture(chosen.pixels, use, withoutWhite).then((result) => {
+    void preparePicture(chosen, use, withoutWhite).then((result) => {
       if (!active) return;
       setErrorKey(result.ok ? undefined : result.errorKey);
       if (!result.ok) return;
@@ -55,7 +49,7 @@ export function PictureUpload({ use, onUploaded }: PictureUploadProps) {
       return;
     }
     setName(suggestedName(file.name));
-    setChosen({ url: URL.createObjectURL(file), pixels });
+    setChosen(pixels);
   }
 
   async function upload() {
@@ -74,8 +68,12 @@ export function PictureUpload({ use, onUploaded }: PictureUploadProps) {
       {chosen ? (
         <>
           <div className="grid grid-cols-2 gap-3">
-            <Sample label={t('scenes.panel.before')} url={chosen.url} />
-            <Sample label={t('scenes.panel.after')} url={ready?.url} />
+            <Sample label={t('scenes.panel.before')}>
+              <Pixels picture={chosen} />
+            </Sample>
+            <Sample label={t('scenes.panel.after')}>
+              {ready ? <img src={ready.url} alt="" className={SAMPLE_CLASSES} /> : null}
+            </Sample>
           </div>
           {ready || errorKey ? null : <p role="status">{t('scenes.panel.preparing')}</p>}
           {use === 'friend' ? (
@@ -134,14 +132,31 @@ export function PictureUpload({ use, onUploaded }: PictureUploadProps) {
   );
 }
 
+const SAMPLE_CLASSES = 'size-full object-contain';
+
 /** On a colored ground, so that see-through parts are visible. */
-function Sample({ label, url }: { label: string; url: string | undefined }) {
+function Sample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex flex-col gap-1">
       <figcaption>{label}</figcaption>
-      <div className="h-36 rounded-lg bg-primary-soft p-2">
-        {url ? <img src={url} alt="" className="size-full object-contain" /> : null}
-      </div>
+      <div className="h-36 rounded-lg bg-primary-soft p-2">{children}</div>
     </figure>
+  );
+}
+
+/** Draws the decoded picture, so the chosen file itself is never shown. */
+function Pixels({ picture }: { picture: ImageData }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    canvas.current?.getContext('2d')?.putImageData(picture, 0, 0);
+  }, [picture]);
+  return (
+    <canvas
+      ref={canvas}
+      aria-hidden="true"
+      width={picture.width}
+      height={picture.height}
+      className={SAMPLE_CLASSES}
+    />
   );
 }
