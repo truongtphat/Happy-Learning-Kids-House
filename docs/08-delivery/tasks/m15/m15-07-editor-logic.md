@@ -1,7 +1,7 @@
 ---
 category: delivery
 title: "M15-07 Studio: editor logic"
-status: in-progress
+status: done
 updated: 2026-12-25
 related:
   - 08-delivery/m15-plan.md
@@ -56,3 +56,9 @@ export function coveredByCard(friend: DOMRectReadOnly, card: DOMRectReadOnly): '
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` → exit 0.
 
 ## Report
+Done 2026-12-25. 22 new tests pass; typecheck, lint and format are clean.
+- The saving itself is in `scene-autosave.ts`, outside React; `use-scene-autosave.ts` connects it to the screen. `saveAll()` saves at once before publishing.
+- Resizing grows to both sides, so the feet stay in the middle.
+- A server error or "too many requests" is tried again like a missing connection. A refused scene is not sent again until something changes.
+- "Load the newer one" and "Keep mine" are actions of the screen (M15-08); `accept()` continues after either.
+- Known limit: if a save arrives but its answer is lost, the next try looks like a change from another window. Nothing is lost, the question is only unnecessary.
