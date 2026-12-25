@@ -22,12 +22,17 @@ public enum DraftProblem
     UnreadableContent,
     NotReady,
     NotAllowed,
+    ChangedSince,
+    OpenVersionExists,
 }
 
 /// <param name="MadeWith">Name of the AI tool, or null for work by hand.</param>
 public sealed record DraftWriter(Guid StaffId, StaffRole Role, string? MadeWith = null);
 
 public sealed record NewLesson(Guid LevelId, LocalizedTextResponse Title, string? Slug = null, JsonElement? Content = null);
+
+/// <param name="SeenHash">The hash of the content this change was made from. With one, a change made meanwhile is never overwritten.</param>
+public sealed record DraftChange(Guid LessonId, int Version, JsonElement Content, string? SeenHash = null);
 
 /// <param name="Details">What is wrong with the content, for <see cref="DraftProblem.UnreadableContent"/> and <see cref="DraftProblem.NotReady"/>.</param>
 public readonly record struct DraftResult(LessonVersion? Version, DraftProblem? Problem, IReadOnlyList<ContentProblem>? Details = null)
@@ -134,35 +139,47 @@ public sealed class LessonDraftService(DreamyLearnDbContext db, LessonReadiness 
         }
     }
 
-    public async Task<bool> FitsItsLevelAsync(Guid lessonId, JsonElement content, CancellationToken cancellationToken)
-    {
-        var place = await (
+    public async Task<bool> FitsItsLevelAsync(Guid lessonId, JsonElement content, CancellationToken cancellationToken) =>
+        LessonPlacement.Fits(content, await FindPlaceAsync(lessonId, cancellationToken));
+
+    public Task<LessonPlace> FindPlaceAsync(Guid lessonId, CancellationToken cancellationToken) => (
             from lesson in db.Lessons.AsNoTracking()
             join level in db.Levels on lesson.LevelId equals level.Id
             join island in db.Islands on level.IslandId equals island.Id
             where lesson.Id == lessonId
             select new LessonPlace(lesson.Slug, island.Slug, level.Sort + 1, level.ContentLanguage))
             .FirstAsync(cancellationToken);
-        return LessonPlacement.Fits(content, place);
-    }
 
     public async Task<DraftResult> StartVersionAsync(Guid lessonId, DraftWriter writer, CancellationToken cancellationToken)
     {
-        if (!await db.Lessons.AnyAsync(lesson => lesson.Id == lessonId, cancellationToken))
+        if (await db.Lessons.AsNoTracking().FirstOrDefaultAsync(lesson => lesson.Id == lessonId, cancellationToken) is not { } lesson)
         {
             return DraftProblem.LessonNotFound;
         }
 
-        var latest = await db.LessonVersions
-            .Where(version => version.LessonId == lessonId)
+        var versions = db.LessonVersions.AsNoTracking().Where(version => version.LessonId == lessonId);
+        var lastNumber = await versions.MaxAsync(version => (int?)version.Version, cancellationToken) ?? 0;
+        // An AI tool builds on what its person may read: own work and what is published, never a draft of someone else.
+        var isTool = writer.MadeWith is not null;
+        var latest = await versions
+            .Where(version => !isTool || version.AuthorId == writer.StaffId || version.Version == lesson.CurrentPublishedVersion)
             .OrderByDescending(version => version.Version)
             .FirstOrDefaultAsync(cancellationToken);
+        if (isTool && latest is null)
+        {
+            return DraftProblem.LessonNotFound;
+        }
+
+        if (isTool && latest!.Status is LessonVersionStatus.Draft or LessonVersionStatus.InReview)
+        {
+            return DraftProblem.OpenVersionExists;
+        }
 
         var created = new LessonVersion
         {
             Id = Guid.NewGuid(),
             LessonId = lessonId,
-            Version = (latest?.Version ?? 0) + 1,
+            Version = lastNumber + 1,
             ContentJson = latest?.ContentJson ?? EmptyContentJson,
             Status = LessonVersionStatus.Draft,
             AuthorId = writer.StaffId,
@@ -183,12 +200,11 @@ public sealed class LessonDraftService(DreamyLearnDbContext db, LessonReadiness 
     }
 
     public async Task<DraftResult> SaveAsync(
-        Guid lessonId,
-        int version,
-        JsonElement content,
+        DraftChange change,
         DraftWriter writer,
         CancellationToken cancellationToken)
     {
+        var (lessonId, version, content, seenHash) = change;
         var stored = await db.LessonVersions.FirstOrDefaultAsync(
             candidate => candidate.LessonId == lessonId && candidate.Version == version,
             cancellationToken);
@@ -205,6 +221,11 @@ public sealed class LessonDraftService(DreamyLearnDbContext db, LessonReadiness 
         if (stored.Status != LessonVersionStatus.Draft)
         {
             return DraftProblem.NotDraft;
+        }
+
+        if (seenHash is not null && seenHash != LessonJson.Hash(stored.ContentJson))
+        {
+            return DraftProblem.ChangedSince;
         }
 
         var (json, problems) = LessonContentRules.ReadDraft(content);

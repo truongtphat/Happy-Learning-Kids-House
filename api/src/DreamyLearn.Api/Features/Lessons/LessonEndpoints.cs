@@ -254,7 +254,7 @@ public static class LessonEndpoints
             return InvalidRequest(errors);
         }
 
-        var result = await drafts.SaveAsync(lessonId, version, request.Content, WriterOf(user), cancellationToken);
+        var result = await drafts.SaveAsync(new DraftChange(lessonId, version, request.Content), WriterOf(user), cancellationToken);
         return result.Version is not { } saved
             ? DraftNotPossible(result)
             : TypedResults.Ok(await reader.ReadAsync(saved, cancellationToken));
@@ -372,7 +372,7 @@ public static class LessonEndpoints
 
         if (shownHash != LessonJson.Hash(stored.ContentJson))
         {
-            return Problem(StatusCodes.Status409Conflict, "The content changed since it was shown.", [ChangedSinceCode]);
+            return DraftNotPossible(DraftProblem.ChangedSince);
         }
 
         if (!await drafts.FitsItsLevelAsync(stored.LessonId, JsonElement.Parse(stored.ContentJson), cancellationToken))
@@ -416,6 +416,7 @@ public static class LessonEndpoints
         DraftProblem.NotDraft => Problem(StatusCodes.Status409Conflict, "Only draft versions can be edited.", [NotDraftCode]),
         DraftProblem.VersionConflict => VersionConflict(),
         DraftProblem.VersionExists => Problem(StatusCodes.Status409Conflict, "Version already exists.", [VersionConflictCode]),
+        DraftProblem.ChangedSince => Problem(StatusCodes.Status409Conflict, "The content changed since it was shown.", [ChangedSinceCode]),
         DraftProblem.LevelNotFound => Problem(StatusCodes.Status404NotFound, "Level not found.", [NotFoundCode]),
         DraftProblem.PlaceMismatch => Problem(StatusCodes.Status400BadRequest, "The lesson does not match its level.", [PlaceMismatchCode]),
         _ => throw new ArgumentOutOfRangeException(nameof(result), result.Problem, null),

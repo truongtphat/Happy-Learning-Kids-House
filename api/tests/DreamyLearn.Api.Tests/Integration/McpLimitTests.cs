@@ -92,19 +92,16 @@ public sealed class McpLimitTests(PostgresApiFactory factory) : IAsyncLifetime
     [Trait(Attack.Number, "E3")]
     public async Task ManyRefusedCallsPauseTheConnection()
     {
-        var (key, guest) = await _host.AddGuestAsync();
-        for (var call = 0; call < CallLimits.RefusedUntilPause; call++)
-        {
-            Assert.Equal("area_missing", await guest.CodeAsync("for_lessons"));
-        }
+        var added = await AiAccessClient.AddGuestAsync(_host.Admin);
+        var guest = await _host.OpenAsync("/mcp/guest", added.Key, "test");
+        var answers = await Task.WhenAll(Enumerable.Range(0, CallLimits.RefusedUntilPause).Select(_ => guest.CodeAsync("for_lessons")));
 
+        Assert.All(answers, answer => Assert.Equal("area_missing", answer));
         Assert.Equal("connection_paused", await guest.CodeAsync("get_guide"));
-        var staffId = await ApiTestClient.QueryDatabaseAsync(factory, db => db.GuestKeys.OrderByDescending(row => row.CreatedAt).Select(row => row.StaffId).FirstAsync(Token));
         Assert.Equal(1, await ApiTestClient.QueryDatabaseAsync(factory, db =>
-            db.SecurityEvents.CountAsync(entry => entry.StaffId == staffId && entry.Kind == SecurityEvents.AiToolPaused, Token)));
+            db.SecurityEvents.CountAsync(entry => entry.StaffId == added.Id && entry.Kind == SecurityEvents.AiToolPaused, Token)));
         _host.Clock.Now += TimeSpan.FromMinutes(21);
         Assert.Null(await guest.CodeAsync("get_guide"));
-        Assert.StartsWith("dlk_", key, StringComparison.Ordinal);
     }
 
     [Fact]

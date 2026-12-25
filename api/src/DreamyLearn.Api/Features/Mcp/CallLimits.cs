@@ -52,10 +52,12 @@ public sealed class CallLimits(DreamyLearnDbContext db, TimeProvider clock)
     public async Task NoteRefusedAsync(McpCaller caller, CancellationToken cancellationToken)
     {
         var now = clock.GetUtcNow();
-        var before = await RefusedLatelyAsync(caller, now, cancellationToken);
-        await AddAsync(caller.ConnectionId, AiCountWindow.Refused, StartOf(now, _refusedWindow), cancellationToken);
+        var start = StartOf(now, _refusedWindow);
+        // Each call gets its own number, so exactly one of many at the same moment reaches the limit and writes the log.
+        var number = await AddAsync(caller.ConnectionId, AiCountWindow.Refused, start, cancellationToken)
+            + await RefusedAsync(caller, start - _refusedWindow, start, cancellationToken);
         var limit = RefusedUntilPause * (caller.Role == StaffRole.Admin ? AdminFactor : 1);
-        if (before + 1 == limit)
+        if (number == limit)
         {
             SecurityLog.Add(db, SecurityEvents.AiToolPaused, now, caller.StaffId);
             await db.SaveChangesAsync(cancellationToken);
@@ -68,13 +70,16 @@ public sealed class CallLimits(DreamyLearnDbContext db, TimeProvider clock)
         return db.AiCallCounts.Where(count => count.StartsAt < limit).ExecuteDeleteAsync(cancellationToken);
     }
 
-    private async Task<int> RefusedLatelyAsync(McpCaller caller, DateTimeOffset now, CancellationToken cancellationToken)
+    private Task<int> RefusedLatelyAsync(McpCaller caller, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var since = StartOf(now, _refusedWindow) - _refusedWindow;
-        return await db.AiCallCounts
-            .Where(count => count.Who == caller.ConnectionId && count.Window == AiCountWindow.Refused && count.StartsAt >= since)
-            .SumAsync(count => count.Calls, cancellationToken);
+        var start = StartOf(now, _refusedWindow);
+        return RefusedAsync(caller, start - _refusedWindow, start + _refusedWindow, cancellationToken);
     }
+
+    private Task<int> RefusedAsync(McpCaller caller, DateTimeOffset from, DateTimeOffset until, CancellationToken cancellationToken) =>
+        db.AiCallCounts
+            .Where(count => count.Who == caller.ConnectionId && count.Window == AiCountWindow.Refused && count.StartsAt >= from && count.StartsAt < until)
+            .SumAsync(count => count.Calls, cancellationToken);
 
     // One statement adds and reads, so two calls never see the same number.
     private async Task<int> AddAsync(Guid who, AiCountWindow window, DateTimeOffset startsAt, CancellationToken cancellationToken) =>

@@ -69,8 +69,8 @@ public sealed class LessonReviewSafetyTests(PostgresApiFactory factory)
         await WithDraftsAsync(async drafts =>
         {
             var writer = new DraftWriter(firstAuthor.Id, firstAuthorRole, madeWith);
-            Assert.NotNull((await drafts.StartVersionAsync(lessonId, writer, Token)).Version);
-            Assert.NotNull((await drafts.SaveAsync(lessonId, 1, JsonElement.Parse(content.ToJsonString()), writer, Token)).Version);
+            Assert.NotNull((await drafts.StartVersionAsync(lessonId, writer with { MadeWith = null }, Token)).Version);
+            Assert.NotNull((await drafts.SaveAsync(new DraftChange(lessonId, 1, JsonElement.Parse(content.ToJsonString())), writer, Token)).Version);
         });
 
         await LessonTestClient.StartVersionAsync(author, lessonId);
